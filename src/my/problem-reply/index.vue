@@ -68,7 +68,8 @@
                 </view>
               </template>
               <template v-else>
-                <view v-for="(item2, index2) in item.childAttributes" :key="index2" class="input-list">
+                <view v-for="(item2, index2) in item.childAttributes" :key="index2" class="input-list need-input">
+                  <view v-if="item2.required" class="required">*</view>
                   <view class="input-list-col">
                     <input
                       v-if="item2.type === 2 || item2.type === 6"
@@ -571,6 +572,18 @@ export default {
           .input-list {
             padding: 38rpx 28rpx 38rpx 80rpx;
             border-bottom: 1rpx solid #e6e6e6;
+            display: flex;
+            align-items: center;
+            &.need-input {
+              padding: 38rpx 28rpx 38rpx 52rpx;
+            }
+            .required {
+              color: red;
+              padding-right: 10rpx;
+            }
+            .input-list-col {
+              flex: 1;
+            }
             &:last-child {
               border-bottom: none !important;
             }
