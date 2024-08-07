@@ -4,10 +4,6 @@
       <text class="tab-one-txt">{{ typeName }}</text>
       <view class="arrow" :class="activeIndex === 0 ? 'arrow-up' : ''"></view>
     </view>
-    <view class="tab-one" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
-      <text class="tab-one-txt">{{ stateName }}</text>
-      <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
-    </view>
     <view class="tab-one" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
       {{ channelName }}
       <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
@@ -15,6 +11,10 @@
     <view class="tab-two" :class="activeIndex === 2 ? 'active-color' : ''" @tap="switchTab(2)">
       {{ timeName }}
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
+    </view>
+    <view class="tab-one" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
+      <text class="tab-one-txt">{{ stateName }}</text>
+      <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
     </view>
     <view
       class="tui-dropdownlist"
@@ -76,6 +76,8 @@
             v-model="rangeValue"
             type="daterange"
             :dateType="dateType"
+            :maxDays="7"
+            :end="endDate"
             @maskClick="maskClick"
             @input="refreshFilterTime"
             @reset="reset"
@@ -179,6 +181,7 @@ export default {
   },
   data() {
     return {
+      endDate: dayjs(new Date()).format('YYYY-MM-DD'),
       rangeValue: [],
       DATA_TYPE,
       salesTypes: [],
@@ -313,7 +316,7 @@ export default {
         }
       }
       this.channelArr = arr
-      const channelName = arr[index].name === '全部' ? '是否回复' : arr[index].name
+      const channelName = arr[index].name === '全部' ? '是否签收' : arr[index].name
       const selectH = 0
       this.$emit('selectChannel', { channelName, selectH, channel })
     },

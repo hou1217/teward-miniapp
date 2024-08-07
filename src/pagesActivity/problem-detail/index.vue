@@ -15,7 +15,11 @@
           <view class="province ellipsis">{{ orderInfo.billTackInfoDTO.sendCity }}</view>
           <view class="name ellipsis">{{ orderInfo.billTackInfoDTO.sendName }}</view>
         </view>
-        <image class="arrow-img" src="https://fscdn.zto.com/fs8/M00/72/EF/CgRUnWaonG-AMm3pAAAEPInWWpA636.png"></image>
+        <view>
+          <view class="bill-status">{{ orderInfo.billTackInfoDTO.billStatus }}</view>
+          <image class="arrow-img" src="https://fscdn.zto.com/fs8/M00/72/EF/CgRUnWaonG-AMm3pAAAEPInWWpA636.png"></image>
+        </view>
+
         <view class="receive-info">
           <view class="province ellipsis">{{ orderInfo.billTackInfoDTO.receiveCity }}</view>
           <view class="name ellipsis">{{ orderInfo.billTackInfoDTO.receiveName }}</view>
@@ -310,6 +314,11 @@ export default {
           width: 210rpx;
           color: #999999;
         }
+      }
+      .bill-status {
+        font-size: 26rpx;
+        text-align: center;
+        color: #1f2835;
       }
       .arrow-img {
         padding-top: 10rpx;
