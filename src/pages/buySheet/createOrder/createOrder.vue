@@ -409,9 +409,9 @@ export default {
         this.getDefaultHistory()
       } else {
         const payPrice = this.getPayPrice()
-        if (payPrice.sheetAmount === '-' || (!payPrice.sheetAmount && payPrice.sheetAmount !== 0)) {
+        if (payPrice.sheetAmount === '--' || (!payPrice.sheetAmount && payPrice.sheetAmount !== 0)) {
           const result = await this.getQueryBalance(payPrice)
-          payPrice.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '-'
+          payPrice.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
         }
         payPrice.isLoadingSingleSheetAmount = false
         this.SET_PAY_PRICE_SITE(JSON.parse(JSON.stringify(payPrice)))
@@ -1653,11 +1653,11 @@ export default {
       await sleep(1000)
       try {
         const result = await that.getQueryBalance(row)
-        payPriceSite.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '-'
+        payPriceSite.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
         payPriceSite.isLoadingSingleSheetAmount = false
         this.SET_PAY_PRICE_SITE(payPriceSite)
       } catch (error) {
-        payPriceSite.sheetAmount = '-'
+        payPriceSite.sheetAmount = '--'
         payPriceSite.isLoadingSingleSheetAmount = false
         this.SET_PAY_PRICE_SITE(payPriceSite)
       }
