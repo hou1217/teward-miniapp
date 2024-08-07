@@ -183,7 +183,7 @@
   },
   "permission": {
     "scope.userLocation": {
-      "desc": "将获取您的具体位置信息，用于向您展示、推荐相关服务时，更为精准的提供您所在范围内的优质服务"
+      "desc": "将获取您的具体位置信息，精准的提供您所在范围内的优质服务"
     }
   },
   "navigateToMiniProgramAppIdList": [
