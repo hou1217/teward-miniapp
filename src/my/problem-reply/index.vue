@@ -62,7 +62,7 @@
                 <view class="input-list">
                   <view class="sender-person">
                     <view class="sender-person-text">
-                      发件网点：{{ replyConfig.problemBillExtendDTO.sendSiteName }}
+                      发件网点：{{ replyConfig.problemBillExtendDTO.sendSiteName || '' }}
                     </view>
                   </view>
                 </view>
@@ -85,9 +85,15 @@
                       type="datetime"
                     />
                     <view v-if="item2.type === 1" class="select-open-area" @tap="showSelectPop(item2, index2)">
-                      <view class="left-text" :class="item2.selectIndex ? '' : 'placeholder'">{{
-                        item2.selectIndex ? item2.selectName : `请选择${item2.attributeName}`
-                      }}</view>
+                      <view
+                        class="left-text"
+                        :class="item2.selectIndex || item2.selectIndex === 0 ? '' : 'placeholder'"
+                        >{{
+                          item2.selectIndex || item2.selectIndex === 0
+                            ? item2.selectName
+                            : `请选择${item2.attributeName}`
+                        }}</view
+                      >
                       <view class="right-icon">
                         <image
                           class="right-image"
