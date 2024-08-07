@@ -76,7 +76,7 @@
                       v-model="item2.value"
                       class="child-input"
                       type="text"
-                      :placeholder="`请输入${item2.type === 2 ? item2.attributeName : ''}`"
+                      :placeholder="`请填写${item2.type === 2 ? item2.attributeName : ''}`"
                     />
                     <uni-datetime-picker
                       v-if="item2.type === 3"
@@ -244,7 +244,9 @@ export default {
               ) {
                 hasError = true
                 uni.showToast({
-                  title: `请输入${filter[j].childAttributes[i].attributeName}`,
+                  title: `请填写${
+                    filter[j].childAttributes[i].type === 2 ? filter[j].childAttributes[i].attributeName : '内容'
+                  }`,
                   icon: 'none',
                   mask: true
                 })
