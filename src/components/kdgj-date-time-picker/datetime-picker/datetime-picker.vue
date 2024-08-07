@@ -116,7 +116,7 @@ export default {
       type: [Boolean],
       default: false
     },
-    maxDays:{
+    maxDays: {
       type: Number,
       default: 31
     }
@@ -540,7 +540,7 @@ export default {
 
       const startTimef = dayjs(this.tempRange.startDate)
       const endTimef = dayjs(this.tempRange.endDate)
-      if (endTimef.diff(startTimef, 'day') > this.maxDays-1) {
+      if (endTimef.diff(startTimef, 'day') > this.maxDays - 1) {
         uni.showToast({
           title: `选择范围不能超过${this.maxDays}天`,
           icon: 'none',
