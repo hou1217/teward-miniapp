@@ -45,7 +45,7 @@
           </view>
           <view class="record-col-right" :class="index === 0 ? 'select' : ''">
             <view class="col-title">{{
-              item.sendPartyType === 0 ? `网点回复（${item.sendSiteName}）` : `商家回复（${item.sendUserName}）`
+              item.sendPartyType === 0 ? `网点 ·${item.sendSiteName}` : `商家 · ${item.sendUserName}`
             }}</view>
             <view class="col-content">{{ item.sendContent }}</view>
             <view class="col-time">{{ item.sendDate }}</view>
@@ -107,7 +107,7 @@ export default {
   },
 
   onLoad(options) {
-    this.problemNo = options.problemNo || 'P1659822922941857897'
+    this.problemNo = options.problemNo
   },
   async onShow() {
     const res = await this.$handleUserLogin()

@@ -62,20 +62,21 @@
                 <view class="input-list">
                   <view class="sender-person">
                     <view class="sender-person-text">
-                      发件网点：{{ replyConfig.problemBillExtendDTO.sendSiteName }}
+                      发件网点：{{ replyConfig.problemBillExtendDTO.sendSiteName || '' }}
                     </view>
                   </view>
                 </view>
               </template>
               <template v-else>
-                <view v-for="(item2, index2) in item.childAttributes" :key="index2" class="input-list">
+                <view v-for="(item2, index2) in item.childAttributes" :key="index2" class="input-list need-input">
+                  <view v-if="item2.required" class="required">*</view>
                   <view class="input-list-col">
                     <input
                       v-if="item2.type === 2 || item2.type === 6"
                       v-model="item2.value"
                       class="child-input"
                       type="text"
-                      :placeholder="`请输入${item2.type === 2 ? item2.attributeName : ''}`"
+                      :placeholder="`请填写${item2.type === 2 ? item2.attributeName : ''}`"
                     />
                     <uni-datetime-picker
                       v-if="item2.type === 3"
@@ -84,9 +85,15 @@
                       type="datetime"
                     />
                     <view v-if="item2.type === 1" class="select-open-area" @tap="showSelectPop(item2, index2)">
-                      <view class="left-text" :class="item2.selectIndex ? '' : 'placeholder'">{{
-                        item2.selectIndex ? item2.selectName : `请选择${item2.attributeName}`
-                      }}</view>
+                      <view
+                        class="left-text"
+                        :class="item2.selectIndex || item2.selectIndex === 0 ? '' : 'placeholder'"
+                        >{{
+                          item2.selectIndex || item2.selectIndex === 0
+                            ? item2.selectName
+                            : `请选择${item2.attributeName}`
+                        }}</view
+                      >
                       <view class="right-icon">
                         <image
                           class="right-image"
@@ -237,7 +244,9 @@ export default {
               ) {
                 hasError = true
                 uni.showToast({
-                  title: `请输入${filter[j].childAttributes[i].attributeName}`,
+                  title: `请填写${
+                    filter[j].childAttributes[i].type === 2 ? filter[j].childAttributes[i].attributeName : '内容'
+                  }`,
                   icon: 'none',
                   mask: true
                 })
@@ -571,6 +580,18 @@ export default {
           .input-list {
             padding: 38rpx 28rpx 38rpx 80rpx;
             border-bottom: 1rpx solid #e6e6e6;
+            display: flex;
+            align-items: center;
+            &.need-input {
+              padding: 38rpx 28rpx 38rpx 52rpx;
+            }
+            .required {
+              color: red;
+              padding-right: 10rpx;
+            }
+            .input-list-col {
+              flex: 1;
+            }
             &:last-child {
               border-bottom: none !important;
             }
