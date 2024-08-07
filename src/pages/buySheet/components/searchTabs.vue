@@ -46,8 +46,8 @@
         />
       </view>
     </view>
-    <view class="site">
-      <view class="site-item" :class="siteChecked.siteName ? '' : 'site-txt-gray'" @tap.stop="openSite">
+    <view v-if="nameValue" class="site">
+      <view class="site-item" :class="nameValue ? '' : 'site-txt-gray'" @tap.stop="openSite">
         {{ siteChecked.siteName || '筛选网点' }}
         <image
           class="site-item-img"
@@ -108,7 +108,9 @@ export default {
   created() {},
   methods: {
     async openSite() {
-      if (!this.nameValue) return
+      if (!this.nameValue) {
+        return
+      }
       const res = await this.initGetLocation()
       if (res && res.latitude && res.longitude) {
         LatOrLongToFixed(res, 6)

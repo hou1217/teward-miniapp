@@ -12,6 +12,7 @@
       :pro="pageName"
       :isVisible="isActivityWitch"
       :mfaGray="mfaGray"
+      :class="objModel.keyword ? 'yearActivityBanner-key' : 'yearActivityBanner'"
       @closed="closedBanner"
       @goLottery="goLottery"
     ></zto-year-activity-banner>
@@ -230,7 +231,7 @@ export default {
       mulSheetArr: [],
       titleTips: '与已选面单结算方式不同',
       contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
-      topH: 283,
+      topH: 220,
 
       siteListByMobile: [], // 面单列表 - 手机号查单
       sitePageTotal: 0, // 总页数
@@ -258,16 +259,32 @@ export default {
     isShowFooterCount(newVal) {
       this.isBottom = newVal ? 112 : 0
     },
-    // 'objModel.keyword': {
-    //   immediate: true,
-    //   handler(val) {
-    //     if (val) {
-    //       this.switchQuery()
-    //     } else {
-    //       this.$set(this.objModel, 'siteChecked', {})
-    //     }
-    //   }
-    // },
+    'objModel.keyword': {
+      immediate: true,
+      handler(val) {
+        if (val) {
+          if (!this.isFirstLoad) {
+            this.$nextTick(() => {
+              if (this.mfaGray && this.isActivityWitch) {
+                this.topH = 461
+              } else {
+                this.topH = 283
+              }
+            })
+          }
+        } else {
+          if (!this.isFirstLoad) {
+            this.$nextTick(() => {
+              if (this.mfaGray && this.isActivityWitch) {
+                this.topH = 398
+              } else {
+                this.topH = 220
+              }
+            })
+          }
+        }
+      }
+    },
     'objModel.siteChecked': {
       immediate: true,
       handler(val) {
@@ -293,12 +310,16 @@ export default {
       if (this.platfrom === 'alipay') {
         this.isActivityWitch = false
       }
-
-      if (this.mfaGray && this.isActivityWitch) {
-        this.topH = 461
-      } else {
-        this.topH = 283
+      if (this.platfrom === 'weixin') {
+        this.$nextTick(() => {
+          if (this.mfaGray && this.isActivityWitch) {
+            this.topH = 398
+          } else {
+            this.topH = 220
+          }
+        })
       }
+
       uni.showLoading()
       this.objModel = {
         ...this.objModel,
@@ -790,7 +811,11 @@ export default {
     },
     closedBanner() {
       this.$nextTick(() => {
-        this.topH = 283
+        if (this.objModel.keyword) {
+          this.topH = 283
+        } else {
+          this.topH = 220
+        }
         this.isActivityWitch = !this.isActivityWitch
       })
     },
@@ -951,5 +976,19 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.yearActivityBanner {
+  ::v-deep {
+    .banner {
+      top: 220rpx !important;
+    }
+  }
+}
+.yearActivityBanner-key {
+  ::v-deep {
+    .banner {
+      top: 283rpx !important;
+    }
+  }
+}
 @import './buySheet.scss';
 </style>

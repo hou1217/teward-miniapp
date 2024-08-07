@@ -37,10 +37,11 @@
                 ><span>{{ item.siteName }}</span
                 ><span class="siteName-code">（编号：{{ item.siteCode }}）</span></view
               >
-              <view class="siteAddress ellipsis"
-                ><span>{{ item.outerPhone ? item.outerPhone : '' }}</span
-                ><span class="siteAddress-sd">{{ item.siteAddress || '' }}</span></view
-              >
+              <view class="siteAddress ellipsis">
+                <!-- <span>{{ item.outerPhone ? item.outerPhone : '' }}</span> -->
+                <!-- <span class="siteAddress-sd">{{ item.siteAddress || '' }}</span> -->
+                {{ item.siteAddress || '' }}
+              </view>
             </view>
             <view v-if="notMore" class="not-more">{{ !siteList.length ? '暂无匹配的网点' : '没有更多了' }}</view>
           </view>
