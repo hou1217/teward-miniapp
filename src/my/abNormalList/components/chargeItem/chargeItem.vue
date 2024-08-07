@@ -12,7 +12,6 @@
                 src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
               ></image>
             </view>
-            <view class="logistics-status-name" @tap.stop.prevent="goDetail(item)">{{ item.logisticsStatusName }}</view>
           </view>
         </view>
 
