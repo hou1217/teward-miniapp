@@ -16,7 +16,7 @@
             :focus="isFocus"
             maxlength="500"
             confirm-type="search"
-            placeholder="请输入运单号（多个用；隔开）"
+            placeholder="请输入运单号（多个单号用“；”间隔）"
             :enableNative="false"
             placeholder-style="color: #B3B3B3;"
             @input="validateSearch"
@@ -282,8 +282,8 @@ export default {
       const params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
-        registerStartTime: `${rangeTime[0]}`,
-        registerEndTime: `${rangeTime[1]}`,
+        registerStartTime: `${rangeTime[0]} 00:00:00`,
+        registerEndTime: `${rangeTime[1]} 23:59:59`,
         problemTypeCode: this.typeCode,
         replyStatus: this.stateType,
         signStatus: this.channelType === 999 ? 0 : this.channelType
