@@ -332,7 +332,7 @@ const getQueryVariable = (url, variable) => {
  * @param province 省
  * @param city     市
  * @param district 区
- * @return 返回空字符串表示校验通过
+ * @return string
  */
 
 const validateAddress = (province, city, district) => {
@@ -349,7 +349,9 @@ const validateAddress = (province, city, district) => {
   if (!cityRes) {
     return '市'
   }
-
+  if (!cityRes.children || cityRes.children.length === 0) {
+    return ''
+  }
   const districtRes = cityRes.children.find(item => item.text === district)
 
   if (!districtRes) {

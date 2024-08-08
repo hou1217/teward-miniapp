@@ -112,7 +112,9 @@
                     <view v-if="item2.type === 7" class="select-open-area" @tap="goSelectCity(item2, index2)">
                       <view class="left-text" :class="selectCity ? '' : 'placeholder'">{{
                         selectCity
-                          ? `${selectCity.receiverName}${selectCity.receiverMobile}${selectCity.receiveProv}${selectCity.receiveCity}${selectCity.receiveDistrict}${selectCity.receiverAddress}`
+                          ? `${selectCity.receiverName}${selectCity.receiverMobile}${selectCity.receiveProv}${
+                              selectCity.receiveCity
+                            }${selectCity.receiveDistrict || ''}${selectCity.receiverAddress}`
                           : `请输入新地址`
                       }}</view>
                       <view class="right-icon">
@@ -327,6 +329,12 @@ export default {
             } else if (filter[j].childAttributes[i].type === 7) {
               obj.code = filter[j].childAttributes[i].attributeCode
               obj.problemAddress = this.selectCity
+              if (!this.selectCity.receiveDistrict) {
+                delete obj.problemAddress.receiveDistrict
+              }
+              if (!this.selectCity.receiveDistrictId) {
+                delete obj.problemAddress.receiveDistrictId
+              }
               replyDetail.childList.push(obj)
             }
           }
