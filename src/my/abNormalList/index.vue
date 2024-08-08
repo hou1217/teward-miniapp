@@ -332,8 +332,8 @@ export default {
       this.hideDropdownList()
       this.isFocus = true
     },
-    onBlur(){
-       this.isFocus = false
+    onBlur() {
+      this.isFocus = false
     },
     // 清空搜索运单条件
     clearWaybill() {
