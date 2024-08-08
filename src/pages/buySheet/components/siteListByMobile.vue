@@ -13,7 +13,7 @@
             v-model="search"
             :searchType="searchType"
             :isFocus="isFocus"
-            :placeholdStr="'请输入网点名称'"
+            :placeholdStr="'请输入网点名称或编码'"
             @focus="focus"
             @blur="blur"
             @input="validateSearch"

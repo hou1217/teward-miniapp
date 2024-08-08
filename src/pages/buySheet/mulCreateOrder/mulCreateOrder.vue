@@ -886,9 +886,9 @@ export default {
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
       for (let index = 0; index < mulSheetCheckedAccountArr.length; index++) {
         const element = mulSheetCheckedAccountArr[index]
-        if (element.sheetAmount === '-' || (!element.sheetAmount && element.sheetAmount !== 0)) {
+        if (element.sheetAmount === '--' || (!element.sheetAmount && element.sheetAmount !== 0)) {
           const result = await that.getQueryBalance(element)
-          element.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '-'
+          element.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
         }
         element.isLoadingSingleSheetAmount = false
       }
@@ -910,11 +910,11 @@ export default {
       await sleep(1000)
       try {
         const result = await that.getQueryBalance(row)
-        item.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '-'
+        item.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
         item.isLoadingSingleSheetAmount = false
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(JSON.parse(JSON.stringify(mulSheetCheckedAccountArr)))
       } catch (error) {
-        item.sheetAmount = '-'
+        item.sheetAmount = '--'
         item.isLoadingSingleSheetAmount = false
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(JSON.parse(JSON.stringify(mulSheetCheckedAccountArr)))
       }
