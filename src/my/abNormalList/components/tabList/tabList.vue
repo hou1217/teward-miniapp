@@ -9,7 +9,7 @@
       <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
     </view>
     <view class="tab-two" :class="activeIndex === 2 ? 'active-color' : ''" @tap="switchTab(2)">
-      {{ timeName }}
+      <text class="datetext">{{ timeName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
     <view class="tab-one" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
@@ -60,8 +60,25 @@
         </view>
       </block>
       <block v-if="activeIndex === 2">
-        <view class="option-list-inner">
+        <view v-if="!isShowCustomerDate" class="statusArr">
           <view
+            v-for="(item, index) in dateTypeList"
+            :key="index"
+            class="tui-item"
+            :data-index="index"
+            @tap.stop="switchTypeByUser(item.type)"
+          >
+            <text class="tui-item-txt" :class="{ active: item.selected }">{{
+              item.type === DATA_TYPE.CUSTOMER && item.type === dateType && timeName ? timeName : item.name
+            }}</text>
+            <image
+              v-if="item.selected"
+              class="tui-item-img"
+              src="https://fscdn.zto.com/fs41/M0B/6D/04/CgRReWawLKuACd1FAAAD53c0DMg245.png"
+              mode="aspectFit"
+            />
+          </view>
+          <!-- <view
             v-for="item in dateTypeList"
             :key="item.type"
             class="time-type-btn"
@@ -69,9 +86,9 @@
             @click="switchTypeByUser(item.type)"
           >
             {{ item.type === DATA_TYPE.CUSTOMER && item.type === dateType && timeName ? timeName : item.name }}
-          </view>
+          </view> -->
         </view>
-        <block v-if="type === DATA_TYPE.CUSTOMER">
+        <block v-if="isShowCustomerDate">
           <datetime-picker
             v-model="rangeValue"
             type="daterange"
@@ -124,7 +141,7 @@ export default {
   props: {
     activeIndex: {
       type: Number,
-      default: -1
+      default: 1
     },
     selectH: {
       type: Number,
@@ -181,6 +198,7 @@ export default {
   },
   data() {
     return {
+      isShowCustomerDate: false,
       endDate: dayjs(new Date()).format('YYYY-MM-DD'),
       rangeValue: [],
       DATA_TYPE,
@@ -267,6 +285,7 @@ export default {
   },
   methods: {
     switchTab(e) {
+      this.isShowCustomerDate = false
       this.$emit('switchTab', e)
     },
     selectType(e) {
@@ -363,6 +382,7 @@ export default {
         case DATA_TYPE.LAST_MONTH:
           break
         case DATA_TYPE.CUSTOMER:
+          this.isShowCustomerDate = true
           break
         default:
           break
@@ -482,6 +502,9 @@ export default {
 
   .tab-two {
     flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     height: 68rpx;
     font-size: 28rpx;
     font-weight: 400;
@@ -491,6 +514,13 @@ export default {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    .datetext {
+      width: auto;
+      max-width: 75%;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
   }
   .active-color {
     color: #006aff;
@@ -665,9 +695,6 @@ export default {
 
     .option-list-inner {
       padding: 10rpx 20rpx;
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
       overflow: visible;
     }
     .time-type-btn {

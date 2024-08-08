@@ -91,8 +91,11 @@
         //文本一行不换行直到遇到换行符
         white-space: nowrap;
       }
+      .itemTop2{
+        margin-top: 28rpx;
+      }
       .itemTop {
-        margin-top: 30rpx;
+        margin-top: 24rpx;
       }
       .latest-pro {
         width: 654rpx;
@@ -184,7 +187,7 @@
   }
   .bottomView{
     width: 100%;
-    height: 110rpx;
+    height: 96rpx;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -192,10 +195,10 @@
     padding: 0 28rpx;
     .detail, .concel, .pay {
       width: 166rpx;
-      height: 54rpx;
-      line-height: 50rpx;
+      height: 56rpx;
+      line-height: 52rpx;
       box-sizing: border-box;
-      border-radius: 44rpx;
+      border-radius: 26rpx;
       border: 2rpx solid #E6E6E6;
       display: flex;
       align-items: center;
