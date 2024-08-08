@@ -139,7 +139,7 @@ export default {
       pageName: 'afterSalesList',
       isFocus: false,
       search: '',
-      activeIndex: -1,
+      activeIndex: 1,
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
@@ -363,11 +363,12 @@ export default {
       } else if (e === 1) {
         this.selectH = 114 * 3
       } else if (e === 2) {
-        if (this.dateType === 'custom') {
-          this.selectH = 477 * 2
-        } else {
-          this.selectH = 44 * 2
-        }
+        this.selectH = 114 * 3
+        // if (this.dateType === 'custom') {
+        //   this.selectH = 450 * 2
+        // } else {
+        //   this.selectH = 114 * 3
+        // }
       } else if (e === 3) {
         this.selectH = 114 * 3
       }
@@ -466,7 +467,7 @@ export default {
           ]
           break
         case 'custom':
-          selectH = 477 * 2
+          selectH = 450 * 2
           if (date[0] && date[1]) {
             const start = date[0].split('-')
             const end = date[1].split('-')
