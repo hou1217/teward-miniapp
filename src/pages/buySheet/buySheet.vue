@@ -6,6 +6,7 @@
       @openSite="openSite"
       @toBuySheetHistory="toBuySheetHistory"
       @focusInput="focusInput"
+      @blurInput="blurInput"
       @input="changeModel"
     ></search-tabs>
     <zto-year-activity-banner
@@ -605,7 +606,10 @@ export default {
           })
       })
     },
-    focusInput(data) {
+    focusInput(val) {
+      this.$set(this.objModel, 'isFocus', val)
+    },
+    blurInput(data) {
       this.updateModel(data)
     },
     updateModel(data) {
