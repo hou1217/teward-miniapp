@@ -321,10 +321,11 @@ export default {
       }
 
       uni.showLoading()
-      this.objModel = {
-        ...this.objModel,
-        showMul: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchRecharge
-      }
+      this.$set(
+        this.objModel,
+        'showMul',
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchRecharge
+      )
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
