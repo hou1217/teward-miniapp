@@ -6,7 +6,7 @@
           >重置</view
         >
         <view class="sheet-popup-close" @tap="close"></view>
-        <view class="sheet-popup-header">网点筛选</view>
+        <view class="sheet-popup-header">筛选网点</view>
         <div class="site-seach">
           <zto-search-input
             ref="siteSeach"
