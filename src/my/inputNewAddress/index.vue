@@ -130,12 +130,12 @@ export default {
     selectAddress(e) {
       console.log(e)
       this.address.receiveCityId = e.code[1]
-      this.address.receiveDistrictId = e.code[2]
+      this.address.receiveDistrictId = e.code[2] || ''
       this.address.receiveProvId = e.code[0]
       this.address.receiveProv = e.text[0]
       this.address.receiveCity = e.text[1]
-      this.address.receiveDistrict = e.text[2]
-      this.receiverAddress = `${e.text[0]}${e.text[1]}${e.text[2]}`
+      this.address.receiveDistrict = e.text[2] || ''
+      this.receiverAddress = `${e.text[0]}${e.text[1]}${e.text[2] || ''}`
       console.log(this.address)
     }
   }

@@ -9,7 +9,7 @@
       <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
     </view>
     <view class="tab-two" :class="activeIndex === 2 ? 'active-color' : ''" @tap="switchTab(2)">
-      {{ timeName }}
+      <text class="datetext">{{ timeName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
     <view class="tab-one" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
@@ -502,6 +502,9 @@ export default {
 
   .tab-two {
     flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     height: 68rpx;
     font-size: 28rpx;
     font-weight: 400;
@@ -511,6 +514,13 @@ export default {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    .datetext {
+      width: auto;
+      max-width: 75%;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
   }
   .active-color {
     color: #006aff;
