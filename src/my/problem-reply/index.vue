@@ -145,6 +145,7 @@
   </view>
 </template>
 <script>
+import dayjs from 'dayjs'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import utils, { isVirtualTelS } from '@/utils/util'
 import {
@@ -155,7 +156,6 @@ import {
   replyProblemByWorkBenchApi
 } from '@/api/problem'
 import ReplySelect from '@/my/problem-reply/components/reply-select.vue'
-import dayjs from 'dayjs'
 
 export default {
   name: 'problem-reply',
