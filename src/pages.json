@@ -939,7 +939,7 @@
           "style": {
             "navigationBarTextStyle": "black",
             "navigationBarBackgroundColor": "#FFF",
-            "enablePullDownRefresh": false,
+            "enablePullDownRefresh": true,
             "navigationBarTitleText": "问题件回复"
           }
         },

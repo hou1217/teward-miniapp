@@ -321,8 +321,8 @@ export default {
               replyDetail.childList.push(obj)
             } else if (filter[j].childAttributes[i].type === 7) {
               obj.code = filter[j].childAttributes[i].attributeCode
-              obj.value = `${this.selectCity.receiverName} ${this.selectCity.receiverMobile} ${this.selectCity.receiveProv}${this.selectCity.receiveCity}${this.selectCity.receiveDistrict}${this.selectCity.receiverAddress}`
-              replyDetail.problemAddress = this.selectCity
+              obj.problemAddress = this.selectCity
+              replyDetail.childList.push(obj)
             }
           }
         }
