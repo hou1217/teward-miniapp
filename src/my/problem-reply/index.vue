@@ -83,6 +83,8 @@
                       v-model="item2.value"
                       :placeholder="`请选择${item2.attributeName}`"
                       type="datetime"
+                      :start="nowTime"
+                      :clearIcon="false"
                     />
                     <view v-if="item2.type === 1" class="select-open-area" @tap="showSelectPop(item2, index2)">
                       <view
@@ -153,6 +155,7 @@ import {
   replyProblemByWorkBenchApi
 } from '@/api/problem'
 import ReplySelect from '@/my/problem-reply/components/reply-select.vue'
+import dayjs from 'dayjs'
 
 export default {
   name: 'problem-reply',
@@ -174,7 +177,8 @@ export default {
       isFirstLoad: true,
       apolloConfig: {},
       showSender: false,
-      showSenderSiteName: false
+      showSenderSiteName: false,
+      nowTime: dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss')
     }
   },
   computed: {
@@ -199,6 +203,7 @@ export default {
   onLoad(options) {
     this.problemNo = options.problemNo
     this.problemTypeCode = options.problemTypeCode
+    console.log('nowTime===', this.nowTime)
   },
   async onShow() {
     const res = await this.$handleUserLogin()
