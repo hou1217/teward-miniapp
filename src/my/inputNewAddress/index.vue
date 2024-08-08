@@ -25,7 +25,8 @@ export default {
     console.log('options====', options)
     if (options.address) {
       this.address = JSON.parse(options.address)
-      this.receiverAddress = `${this.address.receiveProv}${this.address.receiveCity}${this.address.receiveDistrict}`
+      this.receiverAddress = `${this.address.receiveProv}${this.address.receiveCity}${this.address.receiveDistrict ||
+        ''}`
       console.log('this.address====', this.address)
     }
   },
@@ -33,7 +34,6 @@ export default {
     submit() {
       if (
         !this.address.receiveCityId ||
-        !this.address.receiveDistrictId ||
         !this.address.receiveProvId ||
         !this.address.receiverAddress ||
         !this.address.receiverMobile ||
@@ -51,7 +51,7 @@ export default {
         msg = '详细地址不能超过50位字符'
       }
       const { receiveProv, receiveCity, receiveDistrict } = this.address
-      if (!receiveProv || receiveCity === '市' || !receiveCity || !receiveDistrict || receiveDistrict === '区') {
+      if (!receiveProv || receiveCity === '市' || !receiveCity || receiveDistrict === '区') {
         msg = '请选择省市区'
       } else {
         const validateRes = validateAddress(receiveProv, receiveCity, receiveDistrict)
@@ -204,8 +204,7 @@ export default {
             !address.receiverMobile ||
             !address.receiverAddress ||
             !address.receiveProvId ||
-            !address.receiveCityId ||
-            !address.receiveDistrictId
+            !address.receiveCityId
               ? 'disabled'
               : ''
           "
