@@ -68,7 +68,9 @@
             :data-index="index"
             @tap.stop="switchTypeByUser(item.type)"
           >
-            <text class="tui-item-txt" :class="{ active: item.selected }">{{ item.type === DATA_TYPE.CUSTOMER && item.type === dateType && timeName ? timeName : item.name }}</text>
+            <text class="tui-item-txt" :class="{ active: item.selected }">{{
+              item.type === DATA_TYPE.CUSTOMER && item.type === dateType && timeName ? timeName : item.name
+            }}</text>
             <image
               v-if="item.selected"
               class="tui-item-img"
