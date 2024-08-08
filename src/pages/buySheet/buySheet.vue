@@ -729,13 +729,9 @@ export default {
             mobilePhone: that.objModel.keyword
           }
           that.verifyType = 'mobile'
-          const objModel = {
-            ...that.objModel,
-            isFocus: false
-          }
+          that.$set(that.objModel, 'isFocus', false)
           uni.hideKeyboard()
           that.$nextTick(() => {
-            that.objModel = JSON.parse(JSON.stringify(objModel))
             that.$refs.mobilePopup.open()
           })
           return
