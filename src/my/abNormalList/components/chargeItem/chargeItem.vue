@@ -2,7 +2,7 @@
   <view class="record-item">
     <view class="topView">
       <view class="topView-left">
-        <view class="item itemTop">
+        <view class="item itemTop2">
           <view class="item-name yundan">运单号:</view>
           <view class="item-txt">
             <view class="item-txt-code" @tap.stop="jumpOrderway(item)">{{ item.billCode ? item.billCode : '-' }}</view>
@@ -15,7 +15,7 @@
           </view>
         </view>
 
-        <view class="item itemTop">
+        <view class="item itemTop2">
           <view class="item-name">问题件类型:</view>
           <view class="item-txt">{{ item.problemTypeName ? item.problemTypeName : '-' }}</view>
         </view>

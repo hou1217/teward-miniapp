@@ -22,6 +22,7 @@
             @input="validateSearch"
             @confirm="handleSearch"
             @focus="focus"
+            @blur="onBlur"
           />
           <view v-if="search" class="cancel-wrap" @tap="clearWaybill">
             <image
@@ -138,11 +139,11 @@ export default {
       pageName: 'afterSalesList',
       isFocus: false,
       search: '',
-      activeIndex: -1,
+      activeIndex: 1,
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      stateName: '回复状态',
+      stateName: '待回复',
       stateType: '2',
       typeName: '类型',
       typeCode: '',
@@ -229,10 +230,6 @@ export default {
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
     if (this.isLogin && this.isFistLoading) {
-      uni.showLoading({
-        title: '加载中...',
-        mask: true
-      })
       await this.initDictData()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
@@ -310,14 +307,12 @@ export default {
           const isArr = list && Array.isArray(list)
           list = isArr ? list : []
           this.total = res.total
-          uni.hideLoading()
           setTimeout(() => {
             this.listData = content.concat(list)
             this.mescroll.endByPage(isArr ? list.length : 0, res.pageSize)
           }, 500)
         })
         .catch(err => {
-          uni.hideLoading()
           this.mescroll.endByPage(0, 0)
         })
     },
@@ -336,6 +331,9 @@ export default {
     focus() {
       this.hideDropdownList()
       this.isFocus = true
+    },
+    onBlur() {
+      this.isFocus = false
     },
     // 清空搜索运单条件
     clearWaybill() {
@@ -365,11 +363,12 @@ export default {
       } else if (e === 1) {
         this.selectH = 114 * 3
       } else if (e === 2) {
-        if (this.dateType === 'custom') {
-          this.selectH = 477 * 2
-        } else {
-          this.selectH = 44 * 2
-        }
+        this.selectH = 114 * 3
+        // if (this.dateType === 'custom') {
+        //   this.selectH = 450 * 2
+        // } else {
+        //   this.selectH = 114 * 3
+        // }
       } else if (e === 3) {
         this.selectH = 114 * 3
       }
@@ -468,7 +467,7 @@ export default {
           ]
           break
         case 'custom':
-          selectH = 477 * 2
+          selectH = 450 * 2
           if (date[0] && date[1]) {
             const start = date[0].split('-')
             const end = date[1].split('-')
