@@ -1228,7 +1228,7 @@ export default {
         if (res.status) {
           if (res.result && res.result.nickName) {
             uni.reLaunch({
-              url: `/pagesPackage/my-problem/index?from=card&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+              url: `/my/abNormalList/index?from=card&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
             uni.navigateTo({

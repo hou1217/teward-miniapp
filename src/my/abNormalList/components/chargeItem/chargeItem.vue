@@ -29,7 +29,7 @@
         </view>
         <view v-if="item.noReplyReason" class="item itemTop">
           <view class="item-name">无需回复原因:</view>
-          <view class="item-txt">{{ item.noReplyReason }}</view>
+          <view class="item-txter">{{ item.noReplyReason }}</view>
         </view>
         <!-- <view v-if="item.problemExpressReason" class="latest-pro">
           <view class="circle">
