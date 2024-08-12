@@ -24,7 +24,7 @@
 
 <script>
 import canvasdrawer from '../components/canvasdrawer/canvasdrawer'
-import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo } from '../../utils/service'
+import { generateSendingCode, base64src, getSendingCodeInfo } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
