@@ -227,22 +227,22 @@ export default {
     font-weight: 500;
     color: #333;
     text-align: center;
-    border-bottom: 1px solid #eee;
+    // border-bottom: 1px solid #eee;
   }
   .site-seach {
     position: relative;
     height: 92rpx;
     box-sizing: border-box;
-    &::after {
-      position: absolute;
-      content: '';
-      left: 0;
-      bottom: 0;
-      right: 0;
-      height: 1rpx;
-      z-index: 2;
-      border-bottom: 1rpx solid #ededed;
-    }
+    // &::after {
+    //   position: absolute;
+    //   content: '';
+    //   left: 0;
+    //   bottom: 0;
+    //   right: 0;
+    //   height: 1rpx;
+    //   z-index: 2;
+    //   border-bottom: 1rpx solid #ededed;
+    // }
   }
   ::v-deep {
     .search-wrap {
@@ -284,6 +284,7 @@ export default {
         color: #999da3;
         font-size: 28rpx;
         max-width: 640rpx;
+        margin-top: 16rpx;
       }
     }
     .not-more {

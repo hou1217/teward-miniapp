@@ -83,7 +83,7 @@ export default {
   font-size: 28rpx;
   line-height: 40rpx;
   color: #1f2835;
-  background: #f2f3f5;
+  background: #f5f8fc;
   border-bottom: 1rpx solid #f5f5f6;
 
   display: flex;

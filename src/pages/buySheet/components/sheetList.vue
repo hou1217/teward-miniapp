@@ -20,7 +20,7 @@
     <!-- 搜索未匹配 -->
     <view v-if="firstLoad === false && dataType === 'query' && Number(sheetList.length) === 0" class="result-list">
       <zto-list-empty
-        :bgColor="'#f2f3f5'"
+        :bgColor="'#f5f8fc'"
         :titleColor="'#1F2835'"
         emptyText="未找到匹配结果"
         detailEmptyText="请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息"
@@ -72,7 +72,7 @@ export default {
 <style lang="scss" scoped>
 .result-list {
   // background: #fff;
-  background: #f2f3f5;
+  background: #f5f8fc;
   margin-bottom: calc(env(safe-area-inset-bottom));
   .not-more {
     width: 616rpx;
@@ -83,7 +83,7 @@ export default {
     font-family: PingFang SC;
     font-size: 24rpx;
     color: #999da3;
-    background: #f2f3f5;
+    background: #f5f8fc;
   }
 }
 </style>

@@ -343,8 +343,8 @@ export default {
     height: 46rpx;
     box-sizing: border-box;
     width: fit-content;
-    margin-top: 12rpx;
-    margin-bottom: 5rpx;
+    margin-top: 24rpx;
+    margin-bottom: 13rpx;
     overflow: hidden;
     .site-item {
       font-size: 26rpx;
