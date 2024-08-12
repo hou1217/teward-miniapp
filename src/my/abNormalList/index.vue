@@ -161,7 +161,7 @@ export default {
           .format('YYYY-MM-DD')
       ],
       pageNum: 1,
-      pageSize: 5,
+      pageSize: 6,
       listData: [],
       //  上拉加载配置
       mescroll: null,
@@ -170,7 +170,7 @@ export default {
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
         page: { num: 0, size: 6 }, // 默认值
-        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        noMoreSize: 6, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
