@@ -211,7 +211,7 @@ export default {
           width: 18rpx;
           height: 18rpx;
           position: absolute;
-          top: 11rpx;
+          top: 14rpx;
           left: 32rpx;
         }
         .solid {
@@ -258,7 +258,7 @@ export default {
   padding: 20rpx;
   .problem-type {
     position: relative;
-    top: -28rpx;
+    top: -20rpx;
     border-radius: 20rpx;
     background: #ffffff;
     padding: 24rpx 28rpx;

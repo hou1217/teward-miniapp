@@ -263,6 +263,7 @@ export default {
         display: flex;
         align-items: center;
         justify-content: flex-start;
+        width: 204rpx;
         .left-text {
           font-size: 28rpx;
           color: #232b3a;
