@@ -24,7 +24,7 @@
           <view class="item-txt">{{ item.registerTime ? item.registerTime : '-' }}</view>
         </view>
         <view v-if="item.deadlineTime" class="item itemTop">
-          <view class="item-name">最佳处理时间:</view>
+          <view class="item-name">最佳处理截止时间:</view>
           <view class="item-txt">{{ item.deadlineTime ? item.deadlineTime : '-' }}前</view>
         </view>
         <view v-if="item.noReplyReason" class="item itemTop">
