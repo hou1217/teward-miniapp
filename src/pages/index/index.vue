@@ -1208,9 +1208,11 @@ export default {
               url: `/my/abNormalList/index?from=card&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
-            uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
-            })
+            setTimeout(() => {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+              })
+            }, 500)
           }
         } else {
           uni.showToast({
@@ -1235,9 +1237,11 @@ export default {
               url: `/my/afterSalesList/index?from=afterSales&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
-            uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
-            })
+            setTimeout(() => {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
+              })
+            }, 500)
           }
         } else {
           uni.showToast({
