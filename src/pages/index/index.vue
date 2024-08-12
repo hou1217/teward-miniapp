@@ -297,7 +297,6 @@ import {
   cloudPrintScan,
   queryListAdInfo,
   reportAdEvent,
-  getSendingCodeByUser,
   getWeChatUserInfo
 } from '@/utils/service'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
@@ -574,34 +573,12 @@ export default {
     },
     async handleSendCode(url) {
       const that = this
-      let loadUrl = url
-      const des = await this.previewLoadSetImageCode()
-      if (des) {
-        loadUrl = `${loadUrl}?wechatCode=${des.wechatCode}&info=${des.info}`
-      }
-      console.log('----handleSendCode1:', loadUrl)
+      const loadUrl = url
       uni.navigateTo({
         url: loadUrl,
         complete() {
           that.isSendCodeClick = false
         }
-      })
-    },
-    // 预加载寄件码
-    previewLoadSetImageCode() {
-      return new Promise((resolve, reject) => {
-        getSendingCodeByUser({})
-          .then(res => {
-            if (res.status && res.result && res.result.wechatCode) {
-              resolve(res.result)
-              // eslint-disable-next-line
-              return
-            }
-            resolve(false)
-          })
-          .catch(() => {
-            resolve(false)
-          })
       })
     },
     closeQrcodeAuthPopup() {
@@ -695,6 +672,10 @@ export default {
       } else if (options.action === 'openAfterSale') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
+        })
+      } else if (options.action === 'openProblemList') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openProblemList&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
         })
       } else if (options.action === 'openWorkOrderList') {
         uni.navigateTo({
@@ -1202,8 +1183,33 @@ export default {
               url: `/my/afterSalesDetail/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
             })
           } else {
+            setTimeout(() => {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+              })
+            }, 500)
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
+    goProblemList(options) {
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: options.wxRoomId,
+        wxRoomName: options.wxRoomName
+      }).then(res => {
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            uni.reLaunch({
+              url: `/my/abNormalList/index?from=card&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+            })
+          } else {
             uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           }
         } else {
@@ -1260,6 +1266,8 @@ export default {
         this.hasOpenKeFu = true
       } else if (options.action === 'openWorkOrderList') {
         await this.goWorkOrderList(options)
+      } else if (options.action === 'openProblemList') {
+        await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
       } else if (options.action === 'openAfterDetail') {
