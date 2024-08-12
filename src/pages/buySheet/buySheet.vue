@@ -198,7 +198,7 @@ export default {
         page: { num: 0, size: 20 }, // 默认值
         noMoreSize: 8, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
-        bgColor: '#f2f3f5',
+        bgColor: '#f5f8fc',
         textColor: '#333',
         toTop: {
           // 回到顶部按钮,需配置src才显示
@@ -211,7 +211,7 @@ export default {
       },
       downOptions: {
         auto: false,
-        bgColor: '#f2f3f5',
+        bgColor: '#f5f8fc',
         textColor: '#333'
       },
       isBottom: 0,
@@ -267,9 +267,9 @@ export default {
           if (!this.isFirstLoad) {
             this.$nextTick(() => {
               if (this.mfaGray && this.isActivityWitch) {
-                this.topH = 461
+                this.topH = 491
               } else {
-                this.topH = 283
+                this.topH = 313
               }
             })
           }
@@ -277,7 +277,7 @@ export default {
           if (!this.isFirstLoad) {
             this.$nextTick(() => {
               if (this.mfaGray && this.isActivityWitch) {
-                this.topH = 398
+                this.topH = 428
               } else {
                 this.topH = 220
               }
@@ -314,7 +314,7 @@ export default {
       if (this.platfrom === 'weixin') {
         this.$nextTick(() => {
           if (this.mfaGray && this.isActivityWitch) {
-            this.topH = 398
+            this.topH = 428
           } else {
             this.topH = 220
           }
@@ -813,7 +813,7 @@ export default {
     closedBanner() {
       this.$nextTick(() => {
         if (this.objModel.keyword) {
-          this.topH = 283
+          this.topH = 313
         } else {
           this.topH = 220
         }
