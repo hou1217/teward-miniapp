@@ -72,14 +72,23 @@
                       type="text"
                       :placeholder="`请填写${item2.type === 2 ? item2.attributeName : ''}`"
                     />
-                    <uni-datetime-picker
-                      v-if="item2.type === 3"
-                      v-model="item2.value"
-                      :placeholder="`请选择${item2.attributeName}`"
-                      type="datetime"
-                      :start="nowTime"
-                      :clearIcon="false"
-                    />
+                    <view v-if="item2.type === 3" class="select-open-area">
+                      <uni-datetime-picker
+                        :ref="`datetime-${index}`"
+                        v-model="item2.value"
+                        :placeholder="`请选择${item2.attributeName}`"
+                        type="datetime"
+                        :start="nowTime"
+                        :clearIcon="false"
+                      />
+                      <view class="right-icon" @tap="showDateTimePicker(index)">
+                        <image
+                          class="right-image"
+                          src="https://fscdn.zto.com/fs41/M05/45/18/CgRReWZpBpmAByNyAAABQ4NgRAw900.png"
+                        />
+                      </view>
+                    </view>
+
                     <view v-if="item2.type === 1" class="select-open-area" @tap="showSelectPop(item2, index2)">
                       <view
                         class="left-text"
@@ -210,6 +219,10 @@ export default {
     }
   },
   methods: {
+    showDateTimePicker(index) {
+      console.log(this.$refs[`datetime-${index}`][0])
+      this.$refs[`datetime-${index}`][0].show()
+    },
     submit() {
       let hasError = false
       const params = {}
@@ -601,6 +614,21 @@ export default {
             }
             .input-list-col {
               flex: 1;
+              ::v-deep {
+                .uni-date-x--border {
+                  border: none;
+                  .uni-date-x {
+                    background-color: transparent;
+                    .icon-calendar {
+                      display: none;
+                    }
+                    .uni-date__x-input {
+                      line-height: initial;
+                      height: auto;
+                    }
+                  }
+                }
+              }
             }
             &:last-child {
               border-bottom: none !important;
