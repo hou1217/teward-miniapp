@@ -174,7 +174,7 @@ export default {
         showMul: this.showMul,
         siteChecked: this.siteChecked
       }
-      this.$emit('focusInput', objModel)
+      this.$emit('focusInput', this.isFocus)
     },
     blur() {
       this.$nextTick(() => {})
@@ -186,7 +186,7 @@ export default {
         siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
-      this.$emit('focusInput', objModel)
+      this.$emit('blurInput', objModel)
     },
     handleSearch() {
       const objModel = {

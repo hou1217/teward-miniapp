@@ -14,11 +14,9 @@
       <view class="content-title">
         <span>{{ item.shopOne }}</span
         ><span v-if="item.shopTwo" class=" content-title-active">{{ item.shopTwo }}</span
-        ><span>{{ item.shopThree }}</span
+        ><span class="ellipsis">{{ item.shopThree }}</span
         ><span>-</span
-        ><span class="ellipsis" :class="item.shopTwo && item.isHightSite ? 'content-title-active' : ''">
-          {{ item.siteName || '' }}</span
-        >
+        ><span :class="item.shopTwo && item.isHightSite ? 'content-title-active' : ''"> {{ item.siteName || '' }}</span>
       </view>
       <view class="content-de">
         <span>{{ item.eleOne }}</span

@@ -4,27 +4,29 @@
  * @Date: 2023-11-07 10:09:06
 -->
 <template>
-  <view v-if="Number(sheetList.length)" class="result-list">
-    <block v-for="(item, index) in sheetList" :key="index">
-      <sheet-item ref="sheetItem" :item="item" @checkSheetOther="checkSheetOther($event, index)"></sheet-item>
-    </block>
-    <view v-if="dataType === 'query' && notMore" class="not-more">
-      <view>没找到你的面单？</view>
-      <view> 请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息</view>
+  <block>
+    <view v-if="Number(sheetList.length)" class="result-list">
+      <block v-for="(item, index) in sheetList" :key="index">
+        <sheet-item ref="sheetItem" :item="item" @checkSheetOther="checkSheetOther($event, index)"></sheet-item>
+      </block>
+      <view v-if="dataType === 'query' && notMore" class="not-more">
+        <view>没找到你的面单？</view>
+        <view> 请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息</view>
+      </view>
+      <view v-if="dataType === 'user' && notMore" class="not-more">
+        <view>-暂无更多-</view>
+      </view>
     </view>
-    <view v-if="dataType === 'user' && notMore" class="not-more">
-      <view>-暂无更多-</view>
+    <!-- 搜索未匹配 -->
+    <view v-if="firstLoad === false && dataType === 'query' && Number(sheetList.length) === 0" class="result-list">
+      <zto-list-empty
+        :bgColor="'#f2f3f5'"
+        :titleColor="'#1F2835'"
+        emptyText="未找到匹配结果"
+        detailEmptyText="请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息"
+      ></zto-list-empty>
     </view>
-  </view>
-  <!-- 搜索未匹配 -->
-  <!-- <view v-if="firstLoad === false && dataType === 'query' && Number(sheetList.length) === 0" class="result-list">
-    <zto-list-empty
-      :bgColor="'#fff'"
-      :titleColor="'#1F2835'"
-      emptyText="未找到匹配结果"
-      detailEmptyText="请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息"
-    ></zto-list-empty>
-  </view> -->
+  </block>
 </template>
 
 <script>

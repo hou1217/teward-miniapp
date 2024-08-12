@@ -6,7 +6,7 @@
           >重置</view
         >
         <view class="sheet-popup-close" @tap="close"></view>
-        <view class="sheet-popup-header">网点筛选</view>
+        <view class="sheet-popup-header">筛选网点</view>
         <div class="site-seach">
           <zto-search-input
             ref="siteSeach"
@@ -213,13 +213,13 @@ export default {
     }
   }
   .sheet-popup-close {
-    width: 28rpx;
-    height: 28rpx;
-    background: url('https://fscdn.zto.com/fs41/M08/8F/B4/CgRReWQSfXiASxhRAAACRPMyPPk730.png') no-repeat;
-    background-size: 100%;
+    width: 56rpx;
+    height: 56rpx;
+    background: url('https://fscdn.zto.com/fs41/M08/8F/B4/CgRReWQSfXiASxhRAAACRPMyPPk730.png') no-repeat center center;
+    background-size: 50%;
     position: absolute;
-    right: 30rpx;
-    top: 30rpx;
+    right: 14rpx;
+    top: 14rpx;
   }
   .sheet-popup-header {
     line-height: 90rpx;

@@ -6,6 +6,7 @@
       @openSite="openSite"
       @toBuySheetHistory="toBuySheetHistory"
       @focusInput="focusInput"
+      @blurInput="blurInput"
       @input="changeModel"
     ></search-tabs>
     <zto-year-activity-banner
@@ -321,10 +322,11 @@ export default {
       }
 
       uni.showLoading()
-      this.objModel = {
-        ...this.objModel,
-        showMul: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchRecharge
-      }
+      this.$set(
+        this.objModel,
+        'showMul',
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchRecharge
+      )
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
@@ -604,7 +606,10 @@ export default {
           })
       })
     },
-    focusInput(data) {
+    focusInput(val) {
+      this.$set(this.objModel, 'isFocus', val)
+    },
+    blurInput(data) {
       this.updateModel(data)
     },
     updateModel(data) {
