@@ -309,7 +309,7 @@ export default {
           color: #333333;
         }
         .name {
-          padding-top: 20rpx;
+          padding-top: 10rpx;
           font-size: 26rpx;
           width: 210rpx;
           color: #999999;
@@ -334,7 +334,7 @@ export default {
           color: #333333;
         }
         .name {
-          padding-top: 20rpx;
+          padding-top: 10rpx;
           font-size: 26rpx;
           color: #999999;
         }
