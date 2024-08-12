@@ -297,7 +297,6 @@ import {
   cloudPrintScan,
   queryListAdInfo,
   reportAdEvent,
-  getSendingCodeByUser,
   getWeChatUserInfo
 } from '@/utils/service'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
@@ -574,34 +573,12 @@ export default {
     },
     async handleSendCode(url) {
       const that = this
-      let loadUrl = url
-      const des = await this.previewLoadSetImageCode()
-      if (des) {
-        loadUrl = `${loadUrl}?wechatCode=${des.wechatCode}&info=${des.info}`
-      }
-      console.log('----handleSendCode1:', loadUrl)
+      const loadUrl = url
       uni.navigateTo({
         url: loadUrl,
         complete() {
           that.isSendCodeClick = false
         }
-      })
-    },
-    // 预加载寄件码
-    previewLoadSetImageCode() {
-      return new Promise((resolve, reject) => {
-        getSendingCodeByUser({})
-          .then(res => {
-            if (res.status && res.result && res.result.wechatCode) {
-              resolve(res.result)
-              // eslint-disable-next-line
-              return
-            }
-            resolve(false)
-          })
-          .catch(() => {
-            resolve(false)
-          })
       })
     },
     closeQrcodeAuthPopup() {
