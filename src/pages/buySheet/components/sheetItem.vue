@@ -20,7 +20,7 @@
       </view>
       <view class="content-de">
         <span>{{ item.eleOne }}</span
-        ><span v-if="item.shopTwo" class="content-title-active">{{ item.eleTwo }}</span>
+        ><span v-if="item.eleTwo" class="content-title-active">{{ item.eleTwo }}</span>
         <span>{{ item.eleThree }}</span>
       </view>
     </view>
