@@ -22,14 +22,8 @@
         <view class="reply-title">请选择处理方式：</view>
         <view class="radio-list">
           <view v-for="(item, index) in reasonList" :key="item.code" class="radio-col">
-            <view class="select-radio-area">
-              <zto-radio
-                :checked="item.isChecked"
-                size="middle"
-                class="radio"
-                @change="value => changeReason(value, index)"
-              >
-              </zto-radio>
+            <view class="select-radio-area" @tap="changeReason(!item.isChecked, index)">
+              <zto-radio :checked="item.isChecked" size="middle" class="radio"> </zto-radio>
               <view class="radio-text">
                 {{ item.name }}
               </view>
