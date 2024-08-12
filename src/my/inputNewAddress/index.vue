@@ -150,7 +150,7 @@ export default {
           v-model="textareaValue"
           class="textarea"
           placeholder="请粘贴或输入文本，点击“识别”自动识别姓名、电话和地址"
-          placeholder-style="color: #8B93A4;font-size:28rpx;"
+          placeholder-style="color: #8b93a4;font-size:28rpx;"
         ></textarea>
         <view class="analysis-area"
           ><view class="analysis-btn" :class="textareaValue ? '' : 'disabled'" @tap="analysisAddress">识别</view></view
@@ -162,7 +162,12 @@ export default {
             <view class="left-text">姓名</view>
           </view>
           <view class="input-info-col-right">
-            <input v-model="address.receiverName" class="right-input" placeholder="请输入姓名" />
+            <input
+              v-model="address.receiverName"
+              placeholder-style="color: #8b93a4"
+              class="right-input"
+              placeholder="请输入姓名"
+            />
           </view>
         </view>
         <view class="input-info-col">
@@ -170,7 +175,12 @@ export default {
             <view class="left-text">手机号</view>
           </view>
           <view class="input-info-col-right">
-            <input v-model="address.receiverMobile" class="right-input" placeholder="请输入手机号" />
+            <input
+              v-model="address.receiverMobile"
+              placeholder-style="color: #8b93a4"
+              class="right-input"
+              placeholder="请输入手机号"
+            />
           </view>
         </view>
         <view class="input-info-col" @tap="getRegionData">
@@ -189,7 +199,12 @@ export default {
             <view class="left-text">详细地址</view>
           </view>
           <view class="input-info-col-right">
-            <input v-model="address.receiverAddress" class="right-input" placeholder="请输入详细地址" />
+            <input
+              v-model="address.receiverAddress"
+              placeholder-style="color: #8b93a4"
+              class="right-input"
+              placeholder="请输入详细地址"
+            />
           </view>
         </view>
       </view>
@@ -272,10 +287,11 @@ export default {
       .input-info-col-right {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: space-between;
         flex: 1;
         .right-input {
-          text-align: right;
+          width: 100%;
+          text-align: left;
           font-size: 28rpx;
           color: #232b3a;
         }
