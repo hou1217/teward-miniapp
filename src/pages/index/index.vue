@@ -1210,7 +1210,9 @@ export default {
           } else {
             setTimeout(() => {
               uni.navigateTo({
-                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${
+                  options.wxRoomId
+                }&wxRoomName=${options.wxRoomName || ''}`
               })
             }, 500)
           }
