@@ -51,7 +51,7 @@
     "usingComponents": true,
     "permission": {
       "scope.userLocation": {
-        "desc": "你的位置信息将用于选择地址"
+        "desc": "将获取您的具体位置信息，更为精准的提供您所在范围内的优质服务"
       }
     },
     "requiredPrivateInfos": [
@@ -70,7 +70,17 @@
     ]
   },
   "mp-alipay": {
-    "usingComponents": true
+    "usingComponents": true,
+    "permission": {
+      "scope.userLocation": {
+        "desc": "将获取您的具体位置信息，用于向您展示、推荐相关服务时，更为精准的提供您所在范围内的优质服务"
+      }
+    },
+    "requiredPrivateInfos": [
+      "getLocation",
+      "chooseLocation",
+      "chooseAddress"
+    ]
   },
   "mp-baidu": {
     "usingComponents": true
