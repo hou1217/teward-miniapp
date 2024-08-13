@@ -255,7 +255,17 @@ export default {
         getApp().globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--全部')
       }
     }
-    if (options.range) {
+    if (options.type === 'finish') {
+      const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
+      this.stateName = status[0].name
+      this.$set(status[0], 'selected', true)
+      console.log('status===', status)
+      this.dateType = 'today'
+      const obj = this.typeFilter(this.dateType, [], 0)
+      this.selectH = 0
+      this.btnText = obj.text
+      this.range = JSON.parse(JSON.stringify(obj.date))
+    } else if (options.range) {
       this.activeIndex = 2
       const obj = this.typeFilter('custom', options.range.split(','), 0)
       // console.log('----obj:', obj)
