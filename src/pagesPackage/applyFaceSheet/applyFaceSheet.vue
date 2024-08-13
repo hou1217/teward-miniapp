@@ -461,11 +461,11 @@ export default {
       }
       if (qualType === CRE_TYPES.PERSONAL.key) {
         if (!frontUrl) {
-          showTip('请上传身份证正面照片')
+          showTip('请上传身份证人像面')
           return
         }
         if (!backUrl) {
-          showTip('请上传身份证反面照片')
+          showTip('请上传身份证国徽像')
           return
         }
         params = {
