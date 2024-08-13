@@ -955,7 +955,7 @@ export default {
             : null
       }
       const res = await pageSiteInfoApi(params)
-      if (res.status && res.list) {
+      if (res.status && res.list && res.list.length > 0) {
         if (type === 'add') {
           that.siteListByMobile = that.siteListByMobile.concat(res.list)
         } else {

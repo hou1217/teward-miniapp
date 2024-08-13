@@ -46,7 +46,7 @@
                 {{ item.siteAddress || '' }}
               </view>
             </view>
-            <view v-if="notMore" class="not-more">{{ !siteList.length ? '暂无匹配的网点' : '没有更多了' }}</view>
+            <view v-if="notMore" class="not-more">{{ !siteList.length ? '搜索网点无结果' : '没有更多了' }}</view>
           </view>
         </scroll-view>
       </view>
