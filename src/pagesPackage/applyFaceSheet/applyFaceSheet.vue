@@ -465,7 +465,7 @@ export default {
           return
         }
         if (!backUrl) {
-          showTip('请上传身份证国徽像')
+          showTip('请上传身份证国徽面')
           return
         }
         params = {
