@@ -302,6 +302,7 @@ export default {
     this.options = options
     if (options.keyword) {
       this.objModel.keyword = options.keyword
+      this.dataType = 'query'
     }
   },
   async onShow() {
