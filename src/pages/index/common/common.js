@@ -125,7 +125,7 @@ export const normal = {
     detail: '',
     right: true,
     rightTips: 'https://fscdn.zto.com/fs41/M0B/F5/FD/CgRReWSafi-AQwy2AAAEsx1bA00534.png',
-    url: '/pages/buySheet/buySheet',
+    url: '/pages/buySheet/buySheet?keyword=KDGJ22999998298',
     eventId: 'home_buySheet'
   },
   kuaidiyuan: {

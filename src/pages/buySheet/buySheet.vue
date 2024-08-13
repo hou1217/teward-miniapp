@@ -312,13 +312,23 @@ export default {
         this.isActivityWitch = false
       }
       if (this.platfrom === 'weixin') {
-        this.$nextTick(() => {
-          if (this.mfaGray && this.isActivityWitch) {
-            this.topH = 428
-          } else {
-            this.topH = 220
-          }
-        })
+        if (this.objModel.keyword) {
+          this.$nextTick(() => {
+            if (this.mfaGray && this.isActivityWitch) {
+              this.topH = 491
+            } else {
+              this.topH = 313
+            }
+          })
+        } else {
+          this.$nextTick(() => {
+            if (this.mfaGray && this.isActivityWitch) {
+              this.topH = 428
+            } else {
+              this.topH = 220
+            }
+          })
+        }
       }
 
       uni.showLoading()
