@@ -22,7 +22,7 @@
           mode="widthFix"
         ></image>
         <view class="realtips">
-          <view class="tipone">1、请上传身份证国徽像</view>
+          <view class="tipone">1、请上传身份证国徽面</view>
           <view class="tipone">2、证件信息清晰、完整、无遮挡</view>
           <view class="tipone">3、使用临时身份证的商家请选择从相册上传</view>
         </view>
