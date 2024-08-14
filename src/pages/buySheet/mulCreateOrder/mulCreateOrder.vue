@@ -92,6 +92,16 @@
         <view class="num-tips">{{ item.errorTips }}</view>
       </view>
       <view class="item-price">
+        <view class="current-mount flex-c" @tap="refreshSheetAmount(item, index)">
+          <span>面单余额：</span>
+          <span>{{ item.sheetAmount || item.sheetAmount === 0 ? item.sheetAmount : '--' }}</span>
+          <image
+            class="refresh2"
+            :class="item.isLoadingSingleSheetAmount ? 'circle' : ''"
+            src="https://fscdn.zto.com/fs41/M00/97/10/CgRReWaxxbCAYwxLAAAFN_lapHU395.png"
+            mode="aspectFit"
+          />
+        </view>
         <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit"
           >{{ item.unitPrice ? item.unitPrice : '-' }}元/单</view
         >
@@ -164,10 +174,7 @@ import settlementModeConfirm from '../components/settlementModeConfirm/settlemen
 import { showTip, debounce } from '@/utils/util'
 import { wxLogin } from '@/utils/service'
 import { getPropertiesFromApollo } from '@/api/userInfo'
-import {
-  toAppPay,
-  getAlipayWallet
-} from '@/api/buySheet/buySheet'
+import { toAppPay, getAlipayWallet, queryBalanceApi } from '@/api/buySheet/buySheet'
 import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge/index'
 // 配置信息
 const app = getApp()
@@ -244,6 +251,7 @@ export default {
     if (this.loginStauts) {
       this.getNumList()
       this.queryDevice()
+      this.queryCurrentMount()
     }
   },
   onUnload() {},
@@ -872,6 +880,64 @@ export default {
         uni.showLoading()
         this.onSettlementMode()
       }
+    },
+    async queryCurrentMount() {
+      const that = this
+      const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+      for (let index = 0; index < mulSheetCheckedAccountArr.length; index++) {
+        const element = mulSheetCheckedAccountArr[index]
+        if (element.sheetAmount === '--' || (!element.sheetAmount && element.sheetAmount !== 0)) {
+          const result = await that.getQueryBalance(element)
+          element.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
+        }
+        element.isLoadingSingleSheetAmount = false
+      }
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(JSON.parse(JSON.stringify(mulSheetCheckedAccountArr)))
+    },
+    async refreshSheetAmount(row, index) {
+      const sleep = millisecond => {
+        return new Promise(resolve => {
+          setTimeout(() => {
+            resolve()
+          }, millisecond)
+        })
+      }
+      const that = this
+      const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+      const item = mulSheetCheckedAccountArr[index]
+      item.isLoadingSingleSheetAmount = true
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(JSON.parse(JSON.stringify(mulSheetCheckedAccountArr)))
+      await sleep(1000)
+      try {
+        const result = await that.getQueryBalance(row)
+        item.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
+        item.isLoadingSingleSheetAmount = false
+        this.SET_MUL_SHEET_CHECKED_ACCOUNT(JSON.parse(JSON.stringify(mulSheetCheckedAccountArr)))
+      } catch (error) {
+        item.sheetAmount = '--'
+        item.isLoadingSingleSheetAmount = false
+        this.SET_MUL_SHEET_CHECKED_ACCOUNT(JSON.parse(JSON.stringify(mulSheetCheckedAccountArr)))
+      }
+    },
+    getQueryBalance(row) {
+      const postData = {
+        electronicAccount: row?.eleNo,
+        siteCode: row?.siteCode,
+        expressNo: 'ZTO'
+      }
+      return new Promise((resolve, reject) => {
+        queryBalanceApi(postData)
+          .then(res => {
+            if (res.status) {
+              resolve(res.result)
+              return
+            }
+            resolve({})
+          })
+          .catch(err => {
+            resolve({})
+          })
+      })
     }
   }
 }
