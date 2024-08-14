@@ -41,7 +41,7 @@
                 </view>
                 <view class="tips"
                   >身份证
-                  <text class="tips-name">人面像</text>
+                  <text class="tips-name">人像面</text>
                 </view>
               </view>
               <view class="cer_img_content" @tap="onUploadImg('reverseUrl')">
@@ -388,12 +388,12 @@ export default {
         }
 
         if (!(qualificationName && qualificationIDCard && frontUrl)) {
-          showTip('请上传身份证正面')
+          showTip('请上传身份证人像面')
           return
         }
 
         if (!reverseUrl) {
-          showTip('请上传身份证反面')
+          showTip('请上传身份证国徽面')
           return
         }
 

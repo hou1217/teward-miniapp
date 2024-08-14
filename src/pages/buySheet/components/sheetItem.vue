@@ -9,8 +9,20 @@
       <image class="platform-logo-img" :src="item.platformLogo" mode="scaleToFill" />
     </view>
     <view class="content">
-      <view class="content-title">{{ item.shopAndSiteName }}</view>
-      <view class="content-de">{{ item.eleNo }}</view>
+      <!-- <view class="content-title">{{ item.shopAndSiteName }}</view>
+      <view class="content-de">{{ item.eleNo }}</view> -->
+      <view class="content-title">
+        <span>{{ item.shopOne }}</span
+        ><span v-if="item.shopTwo" class=" content-title-active">{{ item.shopTwo }}</span
+        ><span class="ellipsis">{{ item.shopThree }}</span
+        ><span>-</span
+        ><span :class="item.shopTwo && item.isHightSite ? 'content-title-active' : ''"> {{ item.siteName || '' }}</span>
+      </view>
+      <view class="content-de">
+        <span>{{ item.eleOne }}</span
+        ><span v-if="item.eleTwo" class="content-title-active">{{ item.eleTwo }}</span>
+        <span>{{ item.eleThree }}</span>
+      </view>
     </view>
     <image
       v-if="item.tabIndex === 0"
@@ -71,6 +83,7 @@ export default {
   font-size: 28rpx;
   line-height: 40rpx;
   color: #1f2835;
+  background: #f5f8fc;
   border-bottom: 1rpx solid #f5f5f6;
 
   display: flex;
@@ -92,16 +105,31 @@ export default {
     flex: 1;
     margin-left: 8rpx;
     .content-title {
-      width: 450rpx;
+      width: 530rpx;
       height: 32rpx;
+      font-size: 28rpx;
+      font-weight: 400;
       line-height: 32rpx;
       color: #1f2835;
+      display: flex;
+      align-items: center;
       /* 强制转换成一行显示 */
       white-space: nowrap;
       /* 去除超出盒子的文本 */
       overflow: hidden;
       /* 省略超出盒子的文本 */
       text-overflow: ellipsis;
+      .ellipsis {
+        /* 强制转换成一行显示 */
+        white-space: nowrap;
+        /* 去除超出盒子的文本 */
+        overflow: hidden;
+        /* 省略超出盒子的文本 */
+        text-overflow: ellipsis;
+      }
+      .content-title-active {
+        color: #006aff;
+      }
     }
     .content-de {
       font-size: 24rpx;
@@ -109,6 +137,12 @@ export default {
       line-height: 32rpx;
       color: #999da3;
       margin-top: 8rpx;
+      font-size: 24rpx;
+      display: flex;
+      align-items: center;
+      .content-title-active {
+        color: #006aff;
+      }
     }
   }
   .arrow {

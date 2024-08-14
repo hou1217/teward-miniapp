@@ -1,6 +1,18 @@
 body {
   background: #f3f3f3;
 }
+
+.circle {
+  animation: rotate 1s linear infinite; /* 无限循环旋转动画 */
+}
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 .sheet {
   padding: 20rpx;
   &.createwrappad {
@@ -78,6 +90,14 @@ body {
         }
         .type-value-txt{
            flex: 1;
+        }
+        .refresh2 {
+          width: 28rpx;
+          height: 28rpx;
+          cursor: pointer;
+          color: #006aff !important;
+          font-size: 12px !important;
+          margin-left: 10px !important;
         }
       }
       .mobile-text{

@@ -46,10 +46,21 @@
         />
       </view>
     </view>
+    <view v-if="nameValue" class="site">
+      <view class="site-item" :class="nameValue ? '' : 'site-txt-gray'" @tap.stop="openSite">
+        {{ siteChecked.siteName || '筛选网点' }}
+        <image
+          class="site-item-img"
+          src="https://fscdn.zto.com/fs41/M05/88/BC/CgRRbWUon3GAK4NHAAABQU5Ga_U136.png"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
   </view>
 </template>
 
 <script>
+import { LatOrLongToFixed } from '@/utils/util'
 export default {
   name: 'searchTabs',
   components: {},
@@ -71,8 +82,13 @@ export default {
       isShowMul: false,
       nameValue: '',
       currentIndex: 0,
-      isFocus: false
+      isFocus: false,
+      siteChecked: {}
     }
+  },
+  options: {
+    styleIsolation: 'shared',
+    virtualHost: true
   },
   watch: {
     value: {
@@ -82,6 +98,7 @@ export default {
           this.currentIndex = val.currentIndex
           this.isFocus = val.isFocus
           this.isShowMul = val.showMul
+          this.siteChecked = JSON.parse(JSON.stringify(val.siteChecked || {}))
         })
       },
       immediate: true,
@@ -90,11 +107,45 @@ export default {
   },
   created() {},
   methods: {
+    async openSite() {
+      if (!this.nameValue) {
+        return
+      }
+      const res = await this.initGetLocation()
+      if (res && res.latitude && res.longitude) {
+        LatOrLongToFixed(res, 6)
+        this.$emit('openSite', {
+          lat: res.latitude.toString(),
+          lng: res.longitude.toString()
+        })
+      } else {
+        this.$emit('openSite', {})
+      }
+    },
+    initGetLocation() {
+      const that = this
+      return new Promise(resolve => {
+        uni.getLocation({
+          type: 'gcj02',
+          success: res => {
+            console.log('-------initGetLocation-succ:', res)
+            resolve(res)
+          },
+          fail(error) {
+            resolve(null)
+            console.log('-------initGetLocation-error:', error)
+          }
+        })
+      })
+    },
     titleClick(index) {
       if (this.currentIndex === index) return
       const objModel = {
         keyword: this.nameValue,
-        currentIndex: index
+        currentIndex: index,
+        showMul: this.showMul,
+        isFocus: this.isFocus,
+        siteChecked: this.siteChecked
       }
       this.$emit('input', objModel)
     },
@@ -106,6 +157,9 @@ export default {
       // console.log('-----seachSheetChange:', val)
       const objModel = {
         keyword: val,
+        showMul: this.showMul,
+        isFocus: this.isFocus,
+        siteChecked: this.siteChecked,
         currentIndex: this.currentIndex
       }
       this.$emit('input', objModel)
@@ -116,9 +170,11 @@ export default {
       const objModel = {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
-        isFocus: this.isFocus
+        isFocus: this.isFocus,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked
       }
-      this.$emit('focusInput', objModel)
+      this.$emit('focusInput', this.isFocus)
     },
     blur() {
       this.$nextTick(() => {})
@@ -126,14 +182,18 @@ export default {
       const objModel = {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
-      this.$emit('focusInput', objModel)
+      this.$emit('blurInput', objModel)
     },
     handleSearch() {
       const objModel = {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
       this.$emit('input', objModel)
@@ -141,7 +201,10 @@ export default {
     clearWaybill() {
       const objModel = {
         keyword: '',
-        currentIndex: this.currentIndex
+        currentIndex: this.currentIndex,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked,
+        isFocus: this.isFocus
       }
       this.$emit('input', objModel)
     }
@@ -274,6 +337,34 @@ export default {
         top: 50%;
         transform: translate(-50%, -50%);
       }
+    }
+  }
+  .site {
+    height: 46rpx;
+    box-sizing: border-box;
+    width: fit-content;
+    margin-top: 24rpx;
+    margin-bottom: 13rpx;
+    overflow: hidden;
+    .site-item {
+      font-size: 26rpx;
+      color: #1f2835;
+      border-radius: 23rpx;
+      padding-left: 20rpx;
+      padding-right: 20rpx;
+      background: #f2f3f5;
+      width: auto;
+      height: 46rpx;
+      display: flex;
+      align-items: center;
+      &.site-txt-gray {
+        color: #999da3;
+      }
+    }
+    .site-item-img {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 10rpx;
     }
   }
 }

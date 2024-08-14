@@ -683,6 +683,22 @@ const isHasInfo = val => {
   }
   return res
 }
+
+const  LatOrLongToFixed = (point, length) => {
+  if (point.latitude && point.longitude) {
+    point.latitude = Number(Number(point.latitude).toFixed(length))
+    point.longitude = Number(Number(point.longitude).toFixed(length))
+  }
+  if (point.siteLatitude && point.siteLongitude) {
+    point.siteLatitude = Number(point.siteLatitude.toFixed(length))
+    point.siteLongitude = Number(point.siteLongitude.toFixed(length))
+  }
+  if (point.districtLatitude && point.districtLongitude) {
+    point.districtLatitude = Number(point.districtLatitude.toFixed(length))
+    point.districtLongitude = Number(point.districtLongitude.toFixed(length))
+  }
+}
+
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
 
@@ -735,5 +751,6 @@ module.exports = {
   isMobileOrTelS,
   checkProvinceGangAoTai,
   isHasInfo,
+  LatOrLongToFixed,
   helpUrl
 }
