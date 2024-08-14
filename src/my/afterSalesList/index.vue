@@ -256,6 +256,7 @@ export default {
       }
     }
     if (options.type === 'finish') {
+      getApp().globalData.zcatTrack('微信群聊--完结工单--我发起的')
       const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
       this.stateName = status[0].name
       this.$set(status[0], 'selected', true)
