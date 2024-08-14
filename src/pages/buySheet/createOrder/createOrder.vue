@@ -52,6 +52,17 @@
           {{ payPriceSite.unitPrice || payPriceSite.unitPrice === 0 ? payPriceSite.unitPrice : '-' }}元/单 (线下结算)
         </view>
       </view>
+      <view class="sheet-type">
+        <view class="type-title">面单余额</view>
+        <view class="type-value flex-c" @tap="refreshSheetAmount(payPriceSite)"
+          >{{ payPriceSite.sheetAmount || payPriceSite.sheetAmount === 0 ? payPriceSite.sheetAmount : '--' }}
+          <image
+            class="refresh2"
+            :class="payPriceSite.isLoadingSingleSheetAmount ? 'circle' : ''"
+            src="https://fscdn.zto.com/fs41/M00/97/10/CgRReWaxxbCAYwxLAAAFN_lapHU395.png"
+            mode="aspectFit"
+        /></view>
+      </view>
       <view
         class="sheet-type last linefeed"
         :class="{
@@ -98,31 +109,6 @@
         </view>
       </view>
     </view>
-    <!-- <view class="sheet-paytype">
-      <view class="paytype-title">支付方式</view>
-      <view v-if="isSettlementMode" class="paytype-box">
-        <view class="paytype-icon settlementMode"></view>
-        <view class="paytype-name">线下结算</view>
-        <view class="paytype-icon select" :class="{ radio: true }"></view>
-      </view>
-      <block v-if="!isSettlementMode">
-        <view class="paytype-box">
-          <view
-            class="paytype-icon"
-            :class="[{ weixin: platfrom === 'weixin' }, { alipay: platfrom === 'alipay' }]"
-          ></view>
-          <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
-          <view v-if="platfrom === 'alipay'" class="paytype-hint">推荐</view>
-          <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
-        </view>
-        <view v-if="platfrom === 'weixin' && showWallet" class="paytype-box line">
-          <view class="paytype-icon wallet"></view>
-          <view class="paytype-name">钱包支付（余额：{{ walletObj.totalMoney }}）</view>
-          <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
-          <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
-        </view>
-      </block>
-    </view> -->
     <view class="sheet-paytype">
       <view class="paytype-title">支付方式</view>
       <view
@@ -300,7 +286,8 @@ import {
   createRechargeAppOrder,
   electronicRechargeOrderDetailApi,
   getDefaultElectronicAccountRechargeScene,
-  walletRegisterQueryApi
+  walletRegisterQueryApi,
+  queryBalanceApi
 } from '@/api/buySheet/buySheet'
 // 配置信息
 const app = getApp()
@@ -422,6 +409,13 @@ export default {
         this.getDefaultHistory()
       } else {
         const payPrice = this.getPayPrice()
+        if (payPrice.sheetAmount === '--' || (!payPrice.sheetAmount && payPrice.sheetAmount !== 0)) {
+          const result = await this.getQueryBalance(payPrice)
+          payPrice.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
+        }
+        payPrice.isLoadingSingleSheetAmount = false
+        this.SET_PAY_PRICE_SITE(JSON.parse(JSON.stringify(payPrice)))
+
         if (this.isFirstLoad) {
           this.payTyper = this.getDefaultPayType(payPrice)
           if (payPrice.quantity) {
@@ -725,9 +719,7 @@ export default {
     },
     // 获取应付金额
     async getAmount() {
-      console.log('---1')
       if (this.numChecked) {
-        console.log('---2')
         if (!this.payTyper) {
           return
         }
@@ -793,10 +785,8 @@ export default {
       })
       payPriceSite.payTypeList = tempPayTypeData
       this.SET_PAY_PRICE_SITE(payPriceSite)
-      console.log('------00')
       // 钱包、预支付钱包不满足
       if (isBalanceSmallPayType) {
-        console.log('------11')
         // 是否有可支付的方式
         let isHas = false
         for (let index = 0; index < tempPayTypeData.length; index++) {
@@ -814,9 +804,7 @@ export default {
             break
           }
         }
-        console.log('------22')
         if (!isHas) {
-          console.log('------33')
           // this.payTyper = ''
           // await this.getAmount()
         }
@@ -1649,6 +1637,49 @@ export default {
       }
       uni.navigateTo({
         url: `${this.$urls.YEARACTIVITY}?source=2`
+      })
+    },
+    async refreshSheetAmount(row, index) {
+      const sleep = millisecond => {
+        return new Promise(resolve => {
+          setTimeout(() => {
+            resolve()
+          }, millisecond)
+        })
+      }
+      const that = this
+      that.$set(that.payPriceSite, 'isLoadingSingleSheetAmount', true)
+      const payPriceSite = that.payPriceSite
+      await sleep(1000)
+      try {
+        const result = await that.getQueryBalance(row)
+        payPriceSite.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
+        payPriceSite.isLoadingSingleSheetAmount = false
+        this.SET_PAY_PRICE_SITE(payPriceSite)
+      } catch (error) {
+        payPriceSite.sheetAmount = '--'
+        payPriceSite.isLoadingSingleSheetAmount = false
+        this.SET_PAY_PRICE_SITE(payPriceSite)
+      }
+    },
+    getQueryBalance() {
+      const postData = {
+        electronicAccount: this.sheetCheckedAccount?.eleNo,
+        siteCode: this.sheetCheckedAccount?.siteCode,
+        expressNo: 'ZTO'
+      }
+      return new Promise((resolve, reject) => {
+        queryBalanceApi(postData)
+          .then(res => {
+            if (res.status) {
+              resolve(res.result)
+              return
+            }
+            resolve({})
+          })
+          .catch(err => {
+            resolve({})
+          })
       })
     }
   }
