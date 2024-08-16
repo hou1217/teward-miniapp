@@ -259,10 +259,20 @@ export default {
     if (options.type) {
       if (options.type === 'finish') {
         getApp().globalData.zcatTrack('微信群聊--完结工单--我发起的')
-        const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
-        this.stateName = status[0].name
-        this.$set(status[0], 'selected', true)
-        console.log('status===', status)
+        const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
+        afterSalesStatus.forEach(item => {
+          if (['third_finished'].includes(item.enumKey)) {
+            this.$set(item, 'selected', true)
+            this.stateName = item.name
+          } else {
+            this.$set(item, 'selected', false)
+          }
+        })
+        this.afterSalesStatus = afterSalesStatus
+        // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
+        // this.stateName = status[0].name
+        // this.$set(status[0], 'selected', true)
+        // console.log('status===', status)
         this.dateType = 'today'
         const obj = this.typeFilter(this.dateType, [], 0)
         this.selectH = 0
@@ -270,18 +280,38 @@ export default {
         this.range = JSON.parse(JSON.stringify(obj.date))
       } else if (options.type === 'third_finish') {
         getApp().globalData.zcatTrack('微信群聊--完结工单--全部')
-        const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
-        this.stateName = status[0].name
-        this.$set(status[0], 'selected', true)
-        console.log('status===', status)
+        const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
+        afterSalesStatus.forEach(item => {
+          if (['third_finished'].includes(item.enumKey)) {
+            this.$set(item, 'selected', true)
+            this.stateName = item.name
+          } else {
+            this.$set(item, 'selected', false)
+          }
+        })
+        this.afterSalesStatus = afterSalesStatus
+        // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
+        // this.stateName = status[0].name
+        // this.$set(status[0], 'selected', true)
+        // console.log('status===', status)
         this.channelType = null
         this.channelName = '全部'
       } else if (options.type === 'third_processing') {
         getApp().globalData.zcatTrack('微信群聊--处理中工单--全部')
-        const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_processing')
-        this.stateName = status[0].name
-        this.$set(status[0], 'selected', true)
-        console.log('status===', status)
+        const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
+        afterSalesStatus.forEach(item => {
+          if (['third_processing'].includes(item.enumKey)) {
+            this.$set(item, 'selected', true)
+            this.stateName = item.name
+          } else {
+            this.$set(item, 'selected', false)
+          }
+        })
+        this.afterSalesStatus = afterSalesStatus
+        // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_processing')
+        // this.stateName = status[0].name
+        // this.$set(status[0], 'selected', true)
+        // console.log('status===', status)
         this.channelType = null
         this.channelName = '全部'
       } else if (options.type === 'intercept') {
