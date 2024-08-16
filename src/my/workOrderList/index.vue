@@ -230,11 +230,19 @@ export default {
       })
     },
     getList() {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       queryWxRoomWorkOrderStatisticsApi({
         pageNum: 1,
         pageSize: 100,
         groupId: this.options.wxRoomId
       }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        uni.stopPullDownRefresh()
         if (res.status) {
           const list = res.result || []
           this.startDate = list[res.result.length - 1].date
@@ -242,7 +250,11 @@ export default {
           this.list = list
           this.obj = list[0]
           this.date = list[0].date
-          uni.stopPullDownRefresh()
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
         }
       })
     }
