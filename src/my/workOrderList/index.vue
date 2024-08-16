@@ -135,12 +135,16 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
+  async onLoad(options) {
     this.options = options
     console.log('workList option==============', this.options)
     uni.setNavigationBarTitle({
       title: options.wxRoomName ? `【${options.wxRoomName}】-工单日报` : '工单日报'
     })
+    const res = await this.$handleUserLogin()
+    if (res) {
+      this.getList()
+    }
     // if (options.comeBackFrom === 'nickName') {
     //   this.goAfterSalesList(options.date)
     // }
@@ -148,12 +152,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  async onShow() {
-    const res = await this.$handleUserLogin()
-    if (res) {
-      this.getList()
-    }
-  },
+  async onShow() {},
   onShareAppMessage() {
     const title = '点击查看每日工单统计，还可查看详情了解每日工单进度哦~'
     const path = `/pages/index/index?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}`
