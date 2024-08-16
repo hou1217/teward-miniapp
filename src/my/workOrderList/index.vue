@@ -189,17 +189,17 @@ export default {
     goAfterSalesList(type, groupId) {
       uni.showLoading()
       if (groupId) {
-        getApp().globalData.zcatTrack(
-          '微信群聊--工单列表--查看本群工单详情',
-          this.options.wxRoomName,
-          this.options.wxRoomId
-        )
-      } else {
         if (type) {
           getApp().globalData.zcatTrack('微信群聊--工单列表--查看详情', this.options.wxRoomName, type)
         } else {
-          getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
+          getApp().globalData.zcatTrack(
+            '微信群聊--工单列表--查看本群工单详情',
+            this.options.wxRoomName,
+            this.options.wxRoomId
+          )
         }
+      } else {
+        getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
       }
       getWxRoomBoundUserInfoApi({
         wxRoomId: this.options.wxRoomId,
