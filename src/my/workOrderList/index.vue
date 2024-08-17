@@ -16,19 +16,17 @@
             <view class="work-order-num-number">{{ obj.total }}</view>
           </view>
         </view>
-        <view class="work-order-num-col" @tap="goAfterSalesList('third_finish', options.wxRoomId)">
+        <view class="work-order-num-col">
           <view class="work-order-num-title">已完结</view>
           <view class="work-order-num-wrap"
-            ><view class="work-order-num-number">{{ obj.finishNum }}</view>
-            <image class="right-icon" src="https://fscdn.zto.com/fs41/M04/57/BC/CgRRbWa98IGAUHKDAAABmUVyG_E585.png"
-          /></view>
+            ><view class="work-order-num-number">{{ obj.finishNum }}</view> /></view
+          >
         </view>
-        <view class="work-order-num-col" @tap="goAfterSalesList('third_processing', options.wxRoomId)">
+        <view class="work-order-num-col">
           <view class="work-order-num-title">处理中</view>
           <view class="work-order-num-wrap"
-            ><view class="work-order-num-number">{{ obj.processingNum }}</view>
-            <image class="right-icon" src="https://fscdn.zto.com/fs41/M04/57/BC/CgRRbWa98IGAUHKDAAABmUVyG_E585.png"
-          /></view>
+            ><view class="work-order-num-number">{{ obj.processingNum }}</view> /></view
+          >
         </view>
       </view>
       <view class="btn-list">
