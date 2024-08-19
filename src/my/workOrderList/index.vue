@@ -19,13 +19,13 @@
         <view class="work-order-num-col">
           <view class="work-order-num-title">已完结</view>
           <view class="work-order-num-wrap"
-            ><view class="work-order-num-number">{{ obj.finishNum }}</view> /></view
+            ><view class="work-order-num-number">{{ obj.finishNum }}</view></view
           >
         </view>
         <view class="work-order-num-col">
           <view class="work-order-num-title">处理中</view>
           <view class="work-order-num-wrap"
-            ><view class="work-order-num-number">{{ obj.processingNum }}</view> /></view
+            ><view class="work-order-num-number">{{ obj.processingNum }}</view></view
           >
         </view>
       </view>
