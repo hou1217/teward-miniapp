@@ -115,7 +115,12 @@
         v-for="(item, index) in payPriceSite.payTypeList"
         :key="index"
         class="paytype-box"
-        :class="item.status !== 'enable' || getPayTypeStatus(item) ? 'paytype-box-gray' : ''"
+        :class="
+          item.status !== 'enable' ||
+          (item.status === 'enable' && (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item)))
+            ? 'paytype-box-gray'
+            : ''
+        "
         @click="onChangePayType(item)"
       >
         <view
@@ -149,7 +154,28 @@
             >
               {{ subitem }}
             </span>
-            <span v-if="getPayTypeStatus(item)" class="tag-item">余额不足</span>
+
+            <span
+              v-if="
+                item.status === 'enable' &&
+                  (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
+                  getSiteAmountNotEnoughPayTypeStatus(item)
+              "
+              class="tag-item"
+              >不支持</span
+            >
+            <span
+              v-else-if="
+                item.status === 'enable' &&
+                  (item.payType === PAY_TYPE_CHANNEL.WEIXIN ||
+                    item.payType === PAY_TYPE_CHANNEL.ALIPAY ||
+                    item.payType === PAY_TYPE_CHANNEL.SETTLEMENTMODE) &&
+                  getSiteAmountNotEnoughPayTypeStatus(item)
+              "
+              class="tag-item"
+              >无法充值</span
+            >
+            <span v-else-if="getPayTypeStatus(item)" class="tag-item">余额不足</span>
           </view>
 
           <view
@@ -164,7 +190,9 @@
           class="paytype-icon select"
           :class="{
             radio: item.status === 'enable' && payTyper === item.payType,
-            noselect: item.status !== 'enable' || (payTyper !== item.payType && getPayTypeStatus(item))
+            noselect:
+              item.status !== 'enable' ||
+              (payTyper !== item.payType && (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item)))
           }"
         ></view>
         <view
@@ -380,6 +408,20 @@ export default {
       const flag = payPrice && payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY
       // console.log('-----flag', flag)
       return flag
+    },
+    isSiteAmountNotEnough() {
+      const { payPriceSite, numChecked } = this
+      if (!numChecked || Number.isNaN(numChecked)) {
+        return false
+      }
+      if (!payPriceSite.siteAmount || Number.isNaN(payPriceSite.siteAmount)) {
+        return false
+      }
+      return Number(numChecked) > Number(payPriceSite.siteAmount)
+    },
+    isOverdraftSiteAmount() {
+      const { payPriceSite } = this
+      return !!payPriceSite.overdraftSiteAmount || false
     }
   },
   onLoad(options) {
@@ -538,6 +580,15 @@ export default {
         tips = '当前预付款钱包余额不足，请充值后使用'
         flag = false
       }
+
+      if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && !!item.siteAmountsNotEnough) {
+        tips = '网点面单余额不足时，不支持用预付款钱包支付'
+        flag = false
+      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && !!item.siteAmountsNotEnough) {
+        tips = '网点面单余额不足时，不支持用管家钱包支付'
+        flag = false
+      }
+
       if (!flag) {
         uni.showModal({
           title: '提示',
@@ -553,6 +604,12 @@ export default {
         })
         return
       }
+
+      if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.SETTLEMENTMODE && !!item.siteAmountsNotEnough) {
+        tips = '网点面单余额不足时，无法充值，请调整充值数量或联系网点补充库存后再充值'
+        flag = false
+      }
+
       if (this.payTyper === item.payType) return
       this.payTyper = item.payType
       if (this.numChecked) {
@@ -730,13 +787,6 @@ export default {
           siteCode: sheetChecked.siteCode,
           quantity: this.numChecked
         }
-        // 1-支付宝支付，2-汇付-微信支付，3-汇付-企业网银支付，4-汇付-个人网银支付，5-汇付-线下银行卡转账，6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付，10-钱包-pc支付，11-钱包-小程序支付，12-钱包-app支付，13-线下月结' 14-预付款钱包;
-        // if (this.platfrom === 'alipay') {
-        //   params.payType = 7
-        // }
-        // if (this.isSettlementMode) {
-        //   params.payType = 13
-        // }
         const res = await getPayFee(params)
         if (res.status && res.result) {
           const payPrice = this.getPayPrice()
@@ -765,6 +815,7 @@ export default {
     },
     async validatePayType(payTypeList) {
       let isBalanceSmallPayType = false
+      let isSiteAmountsNotEnough = false
       let tempPayTypeData = JSON.parse(JSON.stringify(payTypeList))
       const payPriceSite = JSON.parse(JSON.stringify(this.payPriceSite))
       tempPayTypeData = tempPayTypeData.map(ele => {
@@ -781,22 +832,37 @@ export default {
             }
           }
         }
+
+        if (ele && ele.status === 'enable') {
+          if (this.getSiteAmountNotEnoughPayTypeStatus(ele)) {
+            ele.siteAmountsNotEnough = true
+            if (this.payTyper === ele.payType) {
+              isSiteAmountsNotEnough = true
+            }
+          } else {
+            ele.siteAmountsNotEnough = false
+          }
+        }
+
         return { ...ele }
       })
       payPriceSite.payTypeList = tempPayTypeData
       this.SET_PAY_PRICE_SITE(payPriceSite)
       // 钱包、预支付钱包不满足
-      if (isBalanceSmallPayType) {
+      if (isBalanceSmallPayType || isSiteAmountsNotEnough) {
         // 是否有可支付的方式
         let isHas = false
         for (let index = 0; index < tempPayTypeData.length; index++) {
           const element = tempPayTypeData[index]
+          // 网点余额不足
+
           if (
             (element.status === 'enable' &&
-              ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType)) ||
+              ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+              !this.getSiteAmountNotEnoughPayTypeStatus(element)) ||
             (element.status === 'enable' &&
               [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
-              element.balanceIsNotEnough === false)
+              (element.balanceIsNotEnough === false || !this.getSiteAmountNotEnoughPayTypeStatus(element)))
           ) {
             isHas = true
             this.payTyper = element.payType
@@ -1523,6 +1589,31 @@ export default {
         item.status === 'enable' &&
         !isPay
       )
+    },
+    // 判断item.status === 'enable'时 是否网点余额不足，走逻辑判断支付方式是否可用
+    getSiteAmountNotEnoughPayTypeStatus(item) {
+      const { payPriceSite, isSiteAmountNotEnough, isOverdraftSiteAmount } = this
+      if (!isSiteAmountNotEnough) return false
+      if (
+        isSiteAmountNotEnough &&
+        (item.payType === PAY_TYPE_CHANNEL.WEIXIN ||
+          item.payType === PAY_TYPE_CHANNEL.PRWALLET ||
+          item.payType === PAY_TYPE_CHANNEL.WALLET ||
+          item.payType === PAY_TYPE_CHANNEL.SETTLEMENTMODE)
+      ) {
+        return true
+      }
+
+      if (
+        isSiteAmountNotEnough &&
+        isOverdraftSiteAmount &&
+        payPriceSite.settlementMode === PAY_TYPE.SPOT &&
+        item.payType === PAY_TYPE_CHANNEL.ALIPAY
+      ) {
+        return false
+      }
+
+      return true
     },
     clearSite() {
       this.SET_SITE_CHECKED_ACCOUNT({})
