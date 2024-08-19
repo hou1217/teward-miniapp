@@ -1239,12 +1239,15 @@ export default {
         if (res.status) {
           if (res.result && res.result.nickName) {
             uni.reLaunch({
-              url: `/my/afterSalesList/index?from=afterSales&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+              url: `/my/afterSalesList/index?from=afterSales&type=${options.type || ''}&action=${
+                options.action
+              }&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
             setTimeout(() => {
               uni.navigateTo({
-                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&type=${options.type ||
+                  ''}&wxRoomId=${options.wxRoomId}`
               })
             }, 500)
           }
