@@ -298,6 +298,7 @@ export default {
       const scene = this.options.scene
       const action = this.options.action
       const wxRoomId = this.options.wxRoomId
+      const type = this.options.type
       const wxRoomName = this.options.wxRoomName
       const billCode = this.options.billCode
       const workCode = this.options.workCode
@@ -310,7 +311,8 @@ export default {
       const wc = workCode ? `&workCode=${workCode}` : ''
       const bc = billCode ? `&billCode=${billCode}` : ''
       const shc = shevlesCode ? `?shevlesCode=${shevlesCode}` : ''
-      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}`
+      const tp = type ? `&type=${type}` : ''
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}${tp}`
       uni.navigateTo({
         url
       })

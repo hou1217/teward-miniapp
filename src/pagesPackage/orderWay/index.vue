@@ -595,8 +595,8 @@ export default {
         originLat,
         originLng,
         destinationLat,
-        destinationLng,
-        type: carType
+        destinationLng
+        // type: carType // 不传默认为1，车辆
       })
         .then(res => {
           if (res.status) {
