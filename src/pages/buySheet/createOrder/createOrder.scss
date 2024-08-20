@@ -113,6 +113,7 @@ body {
         line-height: 52rpx;
         font-size: 36rpx;
         color: #1F2835;
+        position: relative;
         input {
           margin: 0;
           padding: 0;
@@ -147,6 +148,17 @@ body {
           width:30rpx;
           font-weight: 400;
           color: #1F2835;
+        }
+        .num-tips {
+          position: absolute;
+          left: 0;
+          bottom: -20px;
+          width: 550rpx;
+          color: #FF9900;
+          font-size: 24rpx;
+          &-error {
+            color: #F5242D;
+          }
         }
       }
 

@@ -115,16 +115,27 @@
     </view>
     <view class="sheet-paytype">
       <view class="paytype-title">支付方式</view>
-      <view v-if="isSettlementMode" class="paytype-box">
-        <view class="paytype-icon settlementMode"></view>
+      <view
+        v-if="isSettlementMode"
+        class="paytype-box"
+        :class="!payTyper ? 'paytype-box-gray' : ''"
+        @click="onChangePayType"
+      >
+        <view class="paytype-icon" :class="'settlementMode' + !payTyper ? '-gray' : ''"></view>
         <view class="paytype-name">线下结算</view>
-        <view class="paytype-icon select" :class="{ radio: true }"></view>
+        <view class="paytype-icon select" :class="{ radio: payTyper, noselect: !payTyper }"></view>
       </view>
-      <view v-if="!isSettlementMode" class="paytype-box">
-        <view class="paytype-icon alipay"></view>
+      <view
+        v-if="!isSettlementMode"
+        class="paytype-box"
+        :class="!payTyper ? 'paytype-box-gray' : ''"
+        @click="onChangePayType"
+      >
+        <view class="paytype-icon" :class="!payTyper ? 'alipay-gray' : 'alipay'"></view>
         <view class="paytype-name">支付宝</view>
         <view class="paytype-hint">0手续费</view>
-        <view class="paytype-icon select" :class="{ radio: payTyper === 1 }"></view>
+        <span v-if="!payTyper" class="tag-item">无法充值</span>
+        <view class="paytype-icon select" :class="{ radio: payTyper, noselect: !payTyper }"></view>
       </view>
     </view>
     <view class="space-empty"></view>
@@ -147,7 +158,7 @@
           含{{ sheetAmount.serviceFee }}元手续费
         </view>
       </view>
-      <view class="sheet-submit" @tap="onPay">提交</view>
+      <view class="sheet-submit" :class="!payTyper ? 'sheet-submit-disable' : ''" @tap="onPay">提交</view>
     </view>
     <!-- 购买协议 -->
     <agreement ref="agreement" @agreeAgreement="agreeAgreement"></agreement>
@@ -161,6 +172,19 @@
       @concel="concelSettlement"
       @confirm="confirmSettlement"
     ></settlementModeConfirm>
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :size="size"
+      :concelTxt="'关闭'"
+      :is-cancel="isCancel"
+      @click="itemPayTypeClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
   </view>
 </template>
 
@@ -172,6 +196,7 @@ import { PAY_TYPE } from '@/constants/constants'
 import agreement from '../components/agreement'
 import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
 import { showTip, debounce } from '@/utils/util'
+import priceHint from '@/utils/mixins/priceHint.js'
 import { wxLogin } from '@/utils/service'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import { toAppPay, getAlipayWallet, queryBalanceApi } from '@/api/buySheet/buySheet'
@@ -183,6 +208,7 @@ export default {
     agreement,
     settlementModeConfirm
   },
+  mixins: [priceHint],
   data() {
     return {
       contractSubject: '',
@@ -233,9 +259,24 @@ export default {
       const { mulPayPriceSite } = this
       return JSON.parse(JSON.stringify(mulPayPriceSite))
     },
+
+    isAllSiteCanPay() {
+      const item = this.mulSheetCheckedAccountArr.find(el => el.isSiteCanPay === false)
+      if (item) {
+        this.$nextTick(() => {
+          this.payTyper = ''
+        })
+        return false
+      } else {
+        this.$nextTick(() => {
+          this.payTyper = 1
+        })
+      }
+      return true
+    },
     mulSheetCheckedAccountArr() {
       const { mulSheetCheckedAccount } = this
-      return JSON.parse(JSON.stringify(mulSheetCheckedAccount))
+      return JSON.parse(JSON.stringify(mulSheetCheckedAccount || []))
     }
   },
   onLoad(options) {
@@ -284,7 +325,10 @@ export default {
     checkNum(value) {
       this.numChecked = value
       this.numText = value
-      this.mulSheetCheckedAccountArr.forEach((item, index) => {
+
+      const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+      let tempItem = ''
+      mulSheetCheckedAccountArr.forEach((item, index) => {
         let errorTips = ''
         let numText = ''
         if (parseInt(value) < item.minBuyCount) {
@@ -296,12 +340,20 @@ export default {
         } else {
           numText = parseInt(value)
         }
-        Object.assign(item, {
-          ...item,
-          numText,
-          errorTips
-        })
+        item.numText = numText
+        item.errorTips = errorTips
+        this.getSiteAmountNotEnough(item)
+        if (item.isSiteCanPay === false) {
+          tempItem = item
+        }
       })
+      if (tempItem) {
+        const sheetItem = JSON.parse(JSON.stringify(tempItem))
+        sheetItem.statusCode = 10003
+        this.openDialog(10003, sheetItem, true)
+      }
+      const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
 
       this.getAmount()
     },
@@ -311,8 +363,13 @@ export default {
       // #endif
 
       if (index === 10) {
-        const flag = this.checkErrorTip()
-        if (!flag) {
+        const { isError, isErrorTwo, tempItem } = this.checkErrorTip()
+        if (isErrorTwo) {
+          const sheetItem = JSON.parse(JSON.stringify(tempItem))
+          sheetItem.statusCode = 10003
+          this.openDialog(10003, sheetItem, true)
+        }
+        if (!isError) {
           this.getAmount()
         }
       } else {
@@ -335,6 +392,13 @@ export default {
         }
         item.numText = numText
         item.errorTips = errorTips
+        this.getSiteAmountNotEnough(item)
+
+        if (item.isSiteCanPay === false) {
+          const sheetItem = JSON.parse(JSON.stringify(item))
+          sheetItem.statusCode = 10003
+          this.openDialog(10003, sheetItem, true)
+        }
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
         if (!errorTips) {
@@ -344,6 +408,8 @@ export default {
     },
     checkErrorTip() {
       let isError = false
+      let isErrorTwo = false
+      let tempItem = ''
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
       mulSheetCheckedAccountArr.forEach((item, idex) => {
         let errorTips = ''
@@ -365,10 +431,15 @@ export default {
         }
         item.numText = numText
         item.errorTips = errorTips
+        this.getSiteAmountNotEnough(item)
+        if (item.isSiteCanPay === false) {
+          isErrorTwo = true
+          tempItem = item
+        }
       })
       const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
-      return isError
+      return { isError, isErrorTwo, tempItem }
     },
     inputFocus() {
       // #ifdef  MP-ALIPAY
@@ -400,29 +471,56 @@ export default {
       if (index === 10) {
         this.numText = ''
         this.numChecked = null
-        this.mulSheetCheckedAccountArr.forEach((item, index) => {
+        const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+        mulSheetCheckedAccountArr.forEach((item, index) => {
+          item.numText = ''
+          this.getSiteAmountNotEnough(item)
           Object.assign(item, {
             ...item,
-            numText: ''
+            numText: '',
+            errorTips: ''
           })
         })
+        const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+        this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
         this.getAmount()
       } else {
+        const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
         this.mulSheetCheckedAccountArr.forEach((item, idex) => {
           if (idex === index) {
+            item.numText = ''
+            this.getSiteAmountNotEnough(item)
             Object.assign(item, {
               ...item,
-              numText: ''
+              numText: '',
+              errorTips: ''
             })
           }
         })
+        const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+        this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
 
         this.getAmount()
-        // const mulAccountArr = this.mulSheetCheckedAccountArr
-        // mulAccountArr[index].numText = ''
-        // const arr = JSON.parse(JSON.stringify(mulAccountArr))
-        // this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
-        // this.changeNum(index)
+      }
+    },
+
+    getSiteAmountNotEnough(el) {
+      if (!el.numText || Number.isNaN(el.numText)) {
+        el.isSiteAmountNotEnough = false
+      } else if (!el.siteAmount || Number.isNaN(el.siteAmount)) {
+        el.isSiteAmountNotEnough = true
+      } else {
+        el.isSiteAmountNotEnough = !!(Number(el.numText) > Number(el.siteAmount))
+      }
+      if (el.isSiteAmountNotEnough) {
+        if (el.settlementMode === PAY_TYPE.SPOT && el.isOverdraftSiteAmount && !this.isSettlementMode) {
+          el.isSiteCanPay = true
+        } else {
+          el.errorTips = '网点面单余额不足，无法充值'
+          el.isSiteCanPay = false
+        }
+      } else {
+        el.isSiteCanPay = true
       }
     },
     // 获取应付金额
@@ -513,12 +611,9 @@ export default {
       const payPrices = JSON.parse(JSON.stringify(mulPayPriceSiteArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
       this.SET_MUL_PAY_PRICE_SITE(payPrices)
-      // console.log('----lastPage00:', this.mulSheetCheckedAccountArr)
       this.getAmount()
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      // console.log('----lastPage0:', lastPage)
       if (lastPage) {
-        // console.log('----lastPage1:')
         lastPage.$vm && lastPage.$vm.regainSelectSheet(item)
       }
     },
@@ -542,8 +637,13 @@ export default {
         showTip('请先选择要充值的面单账号', '', 2000)
         return false
       }
+      if (this.payTyper <= 0 || this.payTyper === '') {
+        showTip('请选择支付方式后再提交', '', 2000)
+        return false
+      }
       // 核对全面面单是否符合最大最小值
-      if (this.checkErrorTip()) {
+      if (this.checkErrorTip().isError) {
+        showTip('请先选择要充值的面单账号', '', 2000)
         return false
       }
       for (let index = 0; index < this.mulSheetCheckedAccountArr.length; index++) {
@@ -587,22 +687,23 @@ export default {
         // }
       }
 
+      if (!flag) {
+        showTip(msg, '', 2000)
+        return false
+      }
       if (!this.agreementChecked) {
-        msg = '请同意购买协议'
+        showTip('请同意购买协议', '', 2000)
         flag = false
+        return false
       }
       if (
         !this.sheetAmount ||
-        (this.isSettlementMode === PAY_TYPE.OFFLINEMONTHLY &&
-          !this.sheetAmount.totalFee &&
-          this.sheetAmount.totalFee !== 0) ||
-        (this.isSettlementMode === PAY_TYPE.SPOT && !this.sheetAmount.totalFee)
+        (!this.isSettlementMode && !this.sheetAmount.totalFee && this.sheetAmount.totalFee !== 0) ||
+        (this.isSettlementMode && !this.sheetAmount.totalFee)
       ) {
-        msg = '正在获取费用明细...'
+        showTip('正在获取费用明细...', '', 2000)
         flag = false
-      }
-      if (!flag) {
-        showTip(msg, '', 2000)
+        return false
       }
       return flag
     },
@@ -938,6 +1039,39 @@ export default {
             resolve({})
           })
       })
+    },
+    showMsgAlert(tips) {
+      uni.showModal({
+        title: '温馨提示',
+        content: tips || '',
+        confirmText: '我知道了',
+        showCancel: false,
+        confirmColor: '#006aff',
+        success(res) {
+          if (res.confirm) {
+          } else if (res.cancel) {
+          }
+        }
+      })
+    },
+    onChangePayType() {
+      let tips = ''
+      let flag = true
+      if (this.isSettlementMode) {
+        if (!this.payTyper) {
+          tips = '网点面单余额不足时，无法充值，请调整充值数量或联系网点补充库存后再充值'
+          flag = false
+        }
+      } else {
+        if (!this.payTyper) {
+          tips = '网点面单余额不足时，无法充值，请调整充值数量或联系网点补充库存后再充值'
+          flag = false
+        }
+      }
+      if (!flag) {
+        this.showMsgAlert(tips)
+        return
+      }
     }
   }
 }
