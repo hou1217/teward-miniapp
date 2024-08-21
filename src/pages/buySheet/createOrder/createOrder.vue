@@ -431,18 +431,22 @@ export default {
       return !!payPriceSite.overdraftSiteAmount || false
     },
     showNumTipsOne() {
-      const { numChecked, payTyper, isSiteAmountNotEnough, payPriceSite, isOverdraftSiteAmount } = this
+      const { numChecked, isSiteAmountNotEnough, payPriceSite, isOverdraftSiteAmount } = this
       return !!(
         numChecked &&
-        payTyper &&
         isSiteAmountNotEnough &&
         payPriceSite.settlementMode === PAY_TYPE.SPOT &&
         isOverdraftSiteAmount
       )
     },
     showNumTipsError() {
-      const { numChecked, payTyper, isSiteAmountNotEnough } = this
-      return !!(numChecked && !payTyper && isSiteAmountNotEnough)
+      const { numChecked, payPriceSite, isSiteAmountNotEnough, isOverdraftSiteAmount } = this
+      return !!(
+        numChecked &&
+        isSiteAmountNotEnough &&
+        ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
+          payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
+      )
     }
   },
   onLoad(options) {
