@@ -397,9 +397,10 @@ export default {
         this.getSiteAmountNotEnough(item)
 
         if (item.isSiteCanPay === false) {
-          const sheetItem = JSON.parse(JSON.stringify(item))
-          sheetItem.statusCode = 10003
-          this.openDialog(10003, sheetItem, true)
+          // const sheetItem = JSON.parse(JSON.stringify(item))
+          // sheetItem.statusCode = 10003
+          // this.openDialog(10003, sheetItem, true)
+          this.showMsgAlert('网点面单余额不足时，无法充值，请调整充值数量或联系网点补充库存后再充值')
         }
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
