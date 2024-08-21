@@ -490,7 +490,8 @@ body {
       text-align: center;
       opacity: 1;
       &.sheet-submit-disabled {
-        opacity: 0.7 !important;
+        // opacity: 0.7 !important;
+        background: #ccc !important;
       }
     }
   }

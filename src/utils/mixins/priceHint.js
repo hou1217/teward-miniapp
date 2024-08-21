@@ -81,7 +81,8 @@ export default {
       isCancel: true,
       borderRadius: '20',
       isNewReminderSite: false,
-      openPayTypeStatus: ''
+      openPayTypeStatus: '',
+      concelTxt: '关闭'
     }
   },
   methods: {
@@ -89,6 +90,7 @@ export default {
     openDialog(statusCode, sheet, isNewReminderSite = false) {
       this.hintSheetItem = sheet
       this.isNewReminderSite = isNewReminderSite
+      this.concelTxt =  statusCode === 10003 ? '我知道了' : '关闭'
       switch (statusCode) {
         case 110:
         case 111:
