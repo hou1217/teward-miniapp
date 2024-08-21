@@ -96,7 +96,9 @@
             />
           </view>
           <view class="num-unit">单</view>
-          <view v-if="showNumTipsOne" class="num-tips">网点面单余额不足，只支持使用支付宝支付</view>
+          <view v-if="showNumTipsOne" class="num-tips"
+            >网点面单余额不足，只支持使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}</view
+          >
           <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
         </view>
         <view class="num-list">
@@ -160,9 +162,8 @@
               {{ subitem }}
             </span>
 
-            <span v-if="item.status === 'enable' && getPayTypeStatus(item)" class="tag-item">余额不足</span>
             <span
-              v-else-if="
+              v-if="
                 item.status === 'enable' &&
                   (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
                   isOverdraftSiteAmount &&
@@ -181,6 +182,7 @@
               class="tag-item"
               >无法充值</span
             >
+            <span v-else-if="item.status === 'enable' && getPayTypeStatus(item)" class="tag-item">余额不足</span>
           </view>
 
           <view
@@ -359,7 +361,7 @@ export default {
       notMore: false, // 没有更多数据
       paySwitch: true, // 支付防抖开关
       shopNotClick: false, // 店铺选项不可点击状态
-      payTyper: this.getDefaultPayType(), // 1-支付宝支付，2-汇付-微信支付，3-汇付-企业网银支付，4-汇付-个人网银支付，5-汇付-线下银行卡转账，6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付，10-钱包-pc支付，11-钱包-小程序支付，12-钱包-app支付，13-线下月结' 14-预付款钱包;
+      payTyper: this.getDefaultPayType(),
       walletObj: {},
       showWallet: false,
       from: '',
@@ -592,6 +594,10 @@ export default {
         }
         tips = item.tip
         flag = false
+        if (!flag) {
+          this.showMsgAlert(tips)
+          return
+        }
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && !!item.balanceIsNotEnough) {
         console.log('----onChangePayType1:')
         tips = '当前管家钱包余额不足，请充值后使用'
@@ -600,10 +606,7 @@ export default {
         tips = '当前预付款钱包余额不足，请充值后使用'
         flag = false
       }
-      if (!flag) {
-        this.showMsgAlert(tips)
-        return
-      }
+
       let flagTwo = true
       let tipsTwo = ''
       if (
@@ -636,8 +639,14 @@ export default {
         this.openDialog(10003, sheetItem, true)
         return
       }
+
       if (!flagTwo) {
         this.showMsgAlert(tipsTwo)
+        return
+      }
+
+      if (!flag) {
+        this.showMsgAlert(tips)
         return
       }
 
@@ -783,7 +792,7 @@ export default {
         this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
         this.isOverdraftSiteAmount
       ) {
-        this.showMsgAlert('网点面单余额不足，继续充值只能使用支付宝支付')
+        this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
       } else if (this.isSiteAmountNotEnough) {
         const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
         sheetItem.statusCode = 10003
@@ -1375,12 +1384,6 @@ export default {
       const that = this
       const sheetChecked = this.getSheetChecked()
       const params = {
-        // payType: 2, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
-        // shopName: sheetChecked.shopName, // 商户名称
-        // transFeePayerType: 1, // 服务费承担方
-        // totalFee: this.sheetAmount.totalFee, // 总费用
-        // serviceAmount: this.sheetAmount.serviceFee, // 服务费
-        // payFee: this.sheetAmount.payFee, // 面单费
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
@@ -1477,12 +1480,6 @@ export default {
       const that = this
       const sheetChecked = this.getSheetChecked()
       const params = {
-        // payType: 7, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
-        // shopName: sheetChecked.shopName, // 商户名称
-        // transFeePayerType: this.sheetAmount.transFeePayerType, // 服务费承担方
-        // totalFee: this.sheetAmount.totalFee, // 总费用
-        // serviceAmount: this.sheetAmount.serviceFee, // 服务费
-        // payFee: this.sheetAmount.payFee, // 面单费
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price.toString(), // 单价
