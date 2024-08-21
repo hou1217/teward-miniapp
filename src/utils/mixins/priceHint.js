@@ -168,7 +168,7 @@ export default {
             fontWeight: 600
           }
         ]
-        if (this.hintSheetItem.reminded) {
+        if ((statusCode !== 10003 && this.hintSheetItem.reminded) || (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded)) {
           itemList.unshift({
             text: '已提醒网点，预计24小时回复',
             color: '#C2C4C8',
