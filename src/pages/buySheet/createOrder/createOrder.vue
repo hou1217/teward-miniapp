@@ -175,7 +175,7 @@
               v-else-if="
                 item.status === 'enable' &&
                   isSiteAmountNotEnough &&
-                  ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !this.isOverdraftSiteAmount) ||
+                  ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
                     payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
               "
               class="tag-item"
@@ -286,7 +286,7 @@
       :mask-closable="maskClosable"
       :color="color"
       :size="size"
-      :concelTxt="'关闭'"
+      :concelTxt="concelTxt"
       :is-cancel="isCancel"
       @click="itemPayTypeClick"
       @cancel="closeActionSheet"

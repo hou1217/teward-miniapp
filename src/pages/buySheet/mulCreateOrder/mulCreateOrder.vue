@@ -121,7 +121,7 @@
         :class="!payTyper ? 'paytype-box-gray' : ''"
         @click="onChangePayType"
       >
-        <view class="paytype-icon" :class="'settlementMode' + !payTyper ? '-gray' : ''"></view>
+        <view class="paytype-icon" :class="!payTyper ? 'settlementMode-gray' : 'settlementMode'"></view>
         <view class="paytype-name">线下结算</view>
         <view class="paytype-icon select" :class="{ radio: payTyper, noselect: !payTyper }"></view>
       </view>
@@ -166,7 +166,7 @@
     <settlementModeConfirm
       ref="settlementModeConfirm"
       :pro="'mul'"
-      :btnList="btnList"
+      :btnList="btnsList"
       :numChecked="totalChargeCount"
       :totalSheetCount="totalSheetCount"
       @concel="concelSettlement"
@@ -230,7 +230,7 @@ export default {
       totalChargeCount: 0,
       totalSheetCount: 0,
       isInputFocus: false,
-      btnList: [
+      btnsList: [
         {
           name: '取消',
           event: 'concel'
@@ -348,9 +348,10 @@ export default {
         }
       })
       if (tempItem) {
-        const sheetItem = JSON.parse(JSON.stringify(tempItem))
-        sheetItem.statusCode = 10003
-        this.openDialog(10003, sheetItem, true)
+        // const sheetItem = JSON.parse(JSON.stringify(tempItem))
+        // sheetItem.statusCode = 10003
+        // this.openDialog(10003, sheetItem, true)
+        this.showMsgAlert('网点面单余额不足时，无法充值，请调整充值数量或联系网点补充库存后再充值')
       }
       const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
@@ -365,9 +366,10 @@ export default {
       if (index === 10) {
         const { isError, isErrorTwo, tempItem } = this.checkErrorTip()
         if (isErrorTwo) {
-          const sheetItem = JSON.parse(JSON.stringify(tempItem))
-          sheetItem.statusCode = 10003
-          this.openDialog(10003, sheetItem, true)
+          // const sheetItem = JSON.parse(JSON.stringify(tempItem))
+          // sheetItem.statusCode = 10003
+          // this.openDialog(10003, sheetItem, true)
+          this.showMsgAlert('网点面单余额不足时，无法充值，请调整充值数量或联系网点补充库存后再充值')
         }
         if (!isError) {
           this.getAmount()
@@ -698,8 +700,8 @@ export default {
       }
       if (
         !this.sheetAmount ||
-        (!this.isSettlementMode && !this.sheetAmount.totalFee && this.sheetAmount.totalFee !== 0) ||
-        (this.isSettlementMode && !this.sheetAmount.totalFee)
+        (this.isSettlementMode && !(this.sheetAmount.totalFee || this.sheetAmount.totalFee === 0)) ||
+        (!this.isSettlementMode && !this.sheetAmount.totalFee)
       ) {
         showTip('正在获取费用明细...', '', 2000)
         flag = false
