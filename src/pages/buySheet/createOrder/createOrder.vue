@@ -160,8 +160,9 @@
               {{ subitem }}
             </span>
 
+            <span v-if="item.status === 'enable' && getPayTypeStatus(item)" class="tag-item">余额不足</span>
             <span
-              v-if="
+              v-else-if="
                 item.status === 'enable' &&
                   (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
                   isOverdraftSiteAmount &&
@@ -180,7 +181,6 @@
               class="tag-item"
               >无法充值</span
             >
-            <span v-else-if="getPayTypeStatus(item)" class="tag-item">余额不足</span>
           </view>
 
           <view
@@ -600,7 +600,12 @@ export default {
         tips = '当前预付款钱包余额不足，请充值后使用'
         flag = false
       }
-
+      if (!flag) {
+        this.showMsgAlert(tips)
+        return
+      }
+      let flagTwo = true
+      let tipsTwo = ''
       if (
         item.status === 'enable' &&
         item.payType === PAY_TYPE_CHANNEL.PRWALLET &&
@@ -608,9 +613,8 @@ export default {
         this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
         this.isOverdraftSiteAmount
       ) {
-        tips = '网点面单余额不足时，不支持用预付款钱包支付'
-
-        flag = false
+        tipsTwo = '网点面单余额不足时，不支持用预付款钱包支付'
+        flagTwo = false
       } else if (
         item.status === 'enable' &&
         item.payType === PAY_TYPE_CHANNEL.WALLET &&
@@ -618,8 +622,8 @@ export default {
         this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
         this.isOverdraftSiteAmount
       ) {
-        tips = '网点面单余额不足时，不支持用管家钱包支付'
-        flag = false
+        tipsTwo = '网点面单余额不足时，不支持用管家钱包支付'
+        flagTwo = false
       }
       if (
         item.status === 'enable' &&
@@ -632,8 +636,8 @@ export default {
         this.openDialog(10003, sheetItem, true)
         return
       }
-      if (!flag) {
-        this.showMsgAlert(tips)
+      if (!flagTwo) {
+        this.showMsgAlert(tipsTwo)
         return
       }
 
