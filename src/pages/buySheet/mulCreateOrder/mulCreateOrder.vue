@@ -516,7 +516,7 @@ export default {
         el.isSiteAmountNotEnough = !!(Number(el.numText) > Number(el.siteAmount))
       }
       if (el.isSiteAmountNotEnough) {
-        if (el.settlementMode === PAY_TYPE.SPOT && el.isOverdraftSiteAmount && !this.isSettlementMode) {
+        if (el.settlementMode === PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
           el.isSiteCanPay = true
         } else {
           el.errorTips = '网点面单余额不足，无法充值'
