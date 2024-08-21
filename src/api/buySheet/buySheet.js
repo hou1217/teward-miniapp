@@ -139,9 +139,11 @@ export const queryWxRoomDailyQuantityApi = params => {
 export const pageSiteInfoApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/site/pageSiteInfo`, { data: params }, '1')
 }
-// 
+//
 export const queryBalanceApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/electronicAccount/queryBalance`, { data: params }, '1')
 }
-
-
+// 获取工单明细列表
+export const queryWxRoomWorkOrderStatisticsApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryWxRoomWorkOrderStatistics`, { data: params }, '1')
+}

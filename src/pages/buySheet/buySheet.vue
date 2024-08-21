@@ -564,6 +564,7 @@ export default {
         if (idex === index) {
           Object.assign(subitem, {
             ...subitem,
+            ...result,
             contractSubject: result.contractSubject || false,
             settlementMode: result.settlementMode,
             unitPrice: result.unitPrice,
