@@ -197,7 +197,7 @@ export default {
         } else if(statusCode === 10000) {
           tips = `面单${this.hintSheetItem.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
         } if(statusCode === 10003) {
-          tips = '网点面单余额不足时，无法充值，请调整充值数量或联系网点补充库存后再充值'
+          tips = '网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值'
         }
           
         const color = '#1F2835'
