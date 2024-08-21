@@ -1198,6 +1198,7 @@ export default {
       })
     },
     goProblemList(options) {
+      app.globalData.zcatTrack('售后-我的问题件-卡片跳转我的问题件')
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId,
         wxRoomName: options.wxRoomName
@@ -1225,23 +1226,28 @@ export default {
       })
     },
     goWorkOrderList(options) {
+      app.globalData.zcatTrack('工单列表-卡片跳转工单列表')
       uni.reLaunch({
         url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
       })
     },
     goAfterSale(options) {
+      app.globalData.zcatTrack('售后-售后列表-卡片跳转售后列表')
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId
       }).then(res => {
         if (res.status) {
           if (res.result && res.result.nickName) {
             uni.reLaunch({
-              url: `/my/afterSalesList/index?from=afterSales&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+              url: `/my/afterSalesList/index?from=afterSales&type=${options.type || ''}&action=${
+                options.action
+              }&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
             setTimeout(() => {
               uni.navigateTo({
-                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&type=${options.type ||
+                  ''}&wxRoomId=${options.wxRoomId}`
               })
             }, 500)
           }

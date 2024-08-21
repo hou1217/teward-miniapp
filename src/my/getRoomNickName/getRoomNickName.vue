@@ -51,13 +51,15 @@ export default {
           if (res.result && res.result.nickName) {
             const range = [date, date]
             uni.redirectTo({
-              url: `/my/afterSalesList/index?from=workList&range=${range}&groupId=${this.options.groupId || ''}`
+              url: `/my/afterSalesList/index?from=workList&type=${type || ''}&range=${range}&groupId=${this.options
+                .groupId || ''}`
             })
           } else {
             uni.redirectTo({
               url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${
                 this.options.wxRoomId
-              }&wxRoomName=${this.options.wxRoomName}&date=${date}&groupId=${this.options.groupId || ''}`
+              }&wxRoomName=${this.options.wxRoomName}&type=${type || ''}&date=${date}&groupId=${this.options.groupId ||
+                ''}`
             })
           }
         } else {

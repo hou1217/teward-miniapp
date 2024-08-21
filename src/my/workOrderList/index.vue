@@ -16,17 +16,25 @@
             <view class="work-order-num-number">{{ obj.total }}</view>
           </view>
         </view>
-        <view class="work-order-num-col">
+        <view class="work-order-num-col" @tap="goAfterSalesList('third_finish', options.wxRoomId)">
           <view class="work-order-num-title">已完结</view>
           <view class="work-order-num-wrap"
-            ><view class="work-order-num-number">{{ obj.finishNum }}</view> /></view
-          >
+            ><view class="work-order-num-number">{{ obj.finishNum }}</view>
+            <image
+              v-if="grayForWxRoomWorkOrderStatistics"
+              class="right-icon"
+              src="https://fscdn.zto.com/fs41/M04/57/BC/CgRRbWa98IGAUHKDAAABmUVyG_E585.png"
+          /></view>
         </view>
-        <view class="work-order-num-col">
+        <view class="work-order-num-col" @tap="goAfterSalesList('third_processing', options.wxRoomId)">
           <view class="work-order-num-title">处理中</view>
           <view class="work-order-num-wrap"
-            ><view class="work-order-num-number">{{ obj.processingNum }}</view> /></view
-          >
+            ><view class="work-order-num-number">{{ obj.processingNum }}</view>
+            <image
+              v-if="grayForWxRoomWorkOrderStatistics"
+              class="right-icon"
+              src="https://fscdn.zto.com/fs41/M04/57/BC/CgRRbWa98IGAUHKDAAABmUVyG_E585.png"
+          /></view>
         </view>
       </view>
       <view class="btn-list">
@@ -122,7 +130,10 @@ export default {
       groupId: '',
       options: '',
       list: [],
-      obj: null
+      obj: null,
+      grayForWxRoomWorkOrderStatistics:
+        getApp().globalData.store.getters.grayMap &&
+        getApp().globalData.store.getters.grayMap.grayForWxRoomWorkOrderStatistics
     }
   },
   onPullDownRefresh() {
@@ -184,6 +195,10 @@ export default {
       })
     },
     goAfterSalesList(type, groupId) {
+      const range = [this.date, this.date]
+      if (type === 'third_finish' || type === 'third_processing') {
+        if (!this.grayForWxRoomWorkOrderStatistics) return
+      }
       uni.showLoading()
       if (groupId) {
         if (type) {
@@ -195,6 +210,10 @@ export default {
             this.options.wxRoomId
           )
         }
+        uni.navigateTo({
+          url: `/my/afterSalesList/index?from=workList&type=${type || ''}&range=${range}&groupId=${groupId || ''}`
+        })
+        return
       } else {
         getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
       }
@@ -207,7 +226,6 @@ export default {
         })
         if (res.status) {
           if (res.result && res.result.nickName) {
-            const range = [this.date, this.date]
             uni.navigateTo({
               url: `/my/afterSalesList/index?from=workList&type=${type || ''}&range=${range}&groupId=${groupId || ''}`
             })
