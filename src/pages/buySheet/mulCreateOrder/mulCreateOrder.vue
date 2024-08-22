@@ -123,6 +123,7 @@
       >
         <view class="paytype-icon" :class="!payTyper ? 'settlementMode-gray' : 'settlementMode'"></view>
         <view class="paytype-name">线下结算</view>
+        <span v-if="!payTyper" class="tag-item">无法充值</span>
         <view class="paytype-icon select" :class="{ radio: payTyper, noselect: !payTyper }"></view>
       </view>
       <view
