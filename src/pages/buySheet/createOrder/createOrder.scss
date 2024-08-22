@@ -263,6 +263,9 @@ body {
             &.hot {
               background: rgba(245, 36, 45, 0.1);
               color: #F5242D;
+              &.hidden {
+                display: none !important;
+              }
             }
             &.paytype-hint {
               width: 108rpx;

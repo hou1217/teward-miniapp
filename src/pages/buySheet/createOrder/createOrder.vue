@@ -157,7 +157,14 @@
               v-for="(subitem, idex) in item.tags"
               :key="idex"
               class="tag-item"
-              :class="subitem === '推荐' || subitem === '0手续费' ? 'hot' : ''"
+              :class="{
+                hot: subitem === '推荐' || subitem === '0手续费',
+                hidden:
+                  item.status === 'enable' &&
+                  isSiteAmountNotEnough &&
+                  ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
+                    payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
+              }"
             >
               {{ subitem }}
             </span>
