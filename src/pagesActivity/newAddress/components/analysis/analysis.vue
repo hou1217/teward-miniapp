@@ -40,6 +40,9 @@
               />
               <text>图片识别</text>
             </view>
+            <view name="btnAnalysis" class="analysis-btn" @tap="pasteAndAnalysis">
+              <text>粘贴并识别</text>
+            </view>
           </view>
           <view v-if="analysisAddress" class="btn-right">
             <view class="inner-wrap" @tap.stop="clearInput">清空</view>
@@ -57,6 +60,7 @@
 </template>
 <script>
 import { getPlatform } from '@/utils/compatible'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 
 export default {
   name: 'analysis',
@@ -104,6 +108,19 @@ export default {
   mounted() {},
 
   methods: {
+    pasteAndAnalysis() {
+      uni.getClipboardData({
+        success: copyText => {
+          console.log('copyText', copyText)
+          this.analysisAddress = copyText.data
+          this.$emit('input', copyText.data)
+          this.handleAnalysis()
+        },
+        fail: err => {
+          console.log(err)
+        }
+      })
+    },
     // 清除 缓存中 图片识别解析出来的地址信息
     clearSimgAnsAddress() {
       this.clearInput()
@@ -230,7 +247,18 @@ export default {
         display: flex;
         align-items: center;
         justify-content: flex-start;
-
+        .analysis-btn {
+          height: 56rpx;
+          font-size: 28rpx;
+          box-sizing: border-box;
+          border: 2rpx solid $--color-border-light;
+          color: $--color-button-weak;
+          text-align: center;
+          line-height: 52rpx;
+          border-radius: 44rpx;
+          box-sizing: border-box;
+          padding: 0 20rpx;
+        }
         .btn-img {
           width: 160rpx;
           height: 50rpx;
