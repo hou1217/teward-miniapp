@@ -251,8 +251,8 @@ export default {
           height: 56rpx;
           font-size: 28rpx;
           box-sizing: border-box;
-          border: 2rpx solid $--color-border-light;
-          color: $--color-button-weak;
+          background-color: $--color-primary;
+          color: $--color-white;
           text-align: center;
           line-height: 52rpx;
           border-radius: 44rpx;

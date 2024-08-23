@@ -48,11 +48,7 @@
           <text class="add-receive-single-text">添加收件人</text>
         </view>
         <view class="add-receive-single" @tap="handleCopyShow">
-          <image
-            class="add-receive-single-image"
-            src="https://fscdn.zto.com/fs41/M02/0E/28/CgRRbWZrrKOAecsKAAADDiGQXvk000.png"
-          ></image>
-          <text class="add-receive-single-text">智能识别</text>
+          <text class="add-receive-mul-text" style="padding: 0">智能识别</text>
         </view>
         <view class="add-receive-mul" @tap="toAddressAnalysis">
           <image
@@ -877,7 +873,7 @@ export default {
         success: copyText => {
           console.log('copyText', copyText)
           if (
-            (copyText.data === uni.getStorageSync('copyData') && uni.getStorageSync('isUseCopyData')) ||
+            // (copyText.data === uni.getStorageSync('copyData') && uni.getStorageSync('isUseCopyData')) ||
             !copyText.data
           ) {
             uni.showToast({
@@ -976,6 +972,12 @@ export default {
                   }
                 })
               }
+            } else {
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                mask: true
+              })
             }
           })
         },
@@ -2748,6 +2750,12 @@ export default {
       font-size: 28rpx;
       font-weight: 500;
       color: #999999;
+    }
+    .add-receive-mul-text {
+      padding-left: 12rpx;
+      font-size: 28rpx;
+      font-weight: 500;
+      color: #0659ee;
     }
   }
   .add-receive-mul {
