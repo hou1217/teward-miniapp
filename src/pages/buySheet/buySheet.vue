@@ -170,7 +170,7 @@ export default {
         isFocus: false,
         keyword: '', // 输入的关键字
         currentIndex: 0, // tab 存在值
-        showMul: false,
+        showMul: true,
         siteChecked: {},
         coordinate: {}
       },
@@ -333,11 +333,11 @@ export default {
       }
 
       uni.showLoading()
-      this.$set(
-        this.objModel,
-        'showMul',
-        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchRecharge
-      )
+      // this.$set(
+      //   this.objModel,
+      //   'showMul',
+      //   app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchRecharge
+      // )
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
@@ -564,6 +564,7 @@ export default {
         if (idex === index) {
           Object.assign(subitem, {
             ...subitem,
+            ...result,
             contractSubject: result.contractSubject || false,
             settlementMode: result.settlementMode,
             unitPrice: result.unitPrice,

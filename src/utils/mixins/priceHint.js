@@ -81,7 +81,8 @@ export default {
       isCancel: true,
       borderRadius: '20',
       isNewReminderSite: false,
-      openPayTypeStatus: ''
+      openPayTypeStatus: '',
+      concelTxt: '关闭'
     }
   },
   methods: {
@@ -89,6 +90,7 @@ export default {
     openDialog(statusCode, sheet, isNewReminderSite = false) {
       this.hintSheetItem = sheet
       this.isNewReminderSite = isNewReminderSite
+      this.concelTxt =  statusCode === 10003 ? '我知道了' : '关闭'
       switch (statusCode) {
         case 110:
         case 111:
@@ -123,6 +125,9 @@ export default {
         case 214: // 业务员未维护收款账号
           this.showReminderSaleman(214)
           break
+          case 10003:
+            this.showReminderSite(statusCode)
+            break
         default:
           uni.showToast({
             title: '面单单价获取失败',
@@ -154,6 +159,8 @@ export default {
       if (this.isNewReminderSite) {
         const res = await this.newConnectSitePhone(this.hintSheetItem)
         this.hintSheetItem.reminded = res.reminded
+        this.hintSheetItem.siteFillAmountReminded = res.siteFillAmountReminded || false
+
         const itemList = [
           {
             text: '拨打网点电话',
@@ -161,18 +168,17 @@ export default {
             fontWeight: 600
           }
         ]
-        if(statusCode === 10000) {
-          this.hintSheetItem.reminded = false
+        if ((statusCode !== 10003 && this.hintSheetItem.reminded) || (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded)) {
           itemList.unshift({
-            text: '提醒网点配置',
-            color: '#006aff',
+            text: '已提醒网点，预计24小时回复',
+            color: '#C2C4C8',
             fontWeight: 600
           })
         } else {
-          if (this.hintSheetItem.reminded) {
+          if(statusCode === 10003) {
             itemList.unshift({
-              text: '已提醒网点，预计24小时回复',
-              color: '#C2C4C8',
+              text: '提醒网点补充库存',
+              color: '#006aff',
               fontWeight: 600
             })
           } else {
@@ -190,6 +196,8 @@ export default {
           tips = `面单“${this.hintSheetItem.eleNo}”网点未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
         } else if(statusCode === 10000) {
           tips = `面单${this.hintSheetItem.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
+        } if(statusCode === 10003) {
+          tips = '网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值'
         }
           
         const color = '#1F2835'
@@ -238,16 +246,7 @@ export default {
           }
         ]
         const res = await this.newConnectSitePhone(this.hintSheetItem)
-        if(errorCode === 10001) {
-          this.hintSheetItem.salesmanRemind = false
-          itemList.unshift({
-            text: '提醒业务员配置',
-            color: '#006aff',
-            fontWeight: 600,
-            isSaleman: true,
-            btnType: 'REMIN'
-          })
-        } else  if (errorCode === 210) {
+         if (errorCode === 210 || errorCode === 10001) {
           this.hintSheetItem.salesmanRemind = res.salesmanRemind
           if (this.hintSheetItem.salesmanRemind) {
             itemList.unshift({
@@ -523,24 +522,47 @@ export default {
       const index = e.index
       if(this.openPayTypeStatus === 'siteNoAccount') {
         if (index === 0) {
-          this.newReminderSite(1)
+          if (this.hintSheetItem.reminded) {
+            that.closeActionSheet()
+          } else {
+            that.newReminderSite(1)
+          }
         } else if (index === 1) {
           that.closeActionSheet()
           that.contactSite()
         }
       } else if(this.openPayTypeStatus === 'salesmanNoAccount') {
         if (index === 0) {
-          this.newReminderSite(2)
+          if (this.hintSheetItem.salesmanRemind) {
+            that.closeActionSheet()
+          } else {
+            that.newReminderSite(2)
+          }
         } else if (index === 1) {
           that.closeActionSheet()
           that.contactSaleman()
         }
+      } else  {
+        if(this.hintSheetItem.statusCode === 10003) {
+          if (index === 0) {
+            if (this.hintSheetItem.siteFillAmountReminded) {
+              that.closeActionSheet()
+            } else {
+              that.newReminderSite(3)
+            }
+          } else if (index === 1) {
+            that.closeActionSheet()
+            that.contactSite()
+          }
+        } 
       }
     },
     async openPayTypeDialog(item) {
       this.hintSheetItem = item
       this.isNewReminderSite = true
-      await this.newConnectSitePhone(this.hintSheetItem)
+      const res = await this.newConnectSitePhone(this.hintSheetItem)
+      this.hintSheetItem.reminded = res.reminded
+      this.hintSheetItem.salesmanRemind = res.salesmanRemind
       const status = item.status
       this.openPayTypeStatus = status
       const maskClosable = true
@@ -549,16 +571,24 @@ export default {
           {
             const itemList = [
               {
-                text: '提醒网点配置',
-                color: '#006aff',
-                fontWeight: 600
-              },
-              {
                 text: '拨打网点电话',
                 color: '#006aff',
                 fontWeight: 600
               }
             ]
+            if (this.hintSheetItem.reminded) {
+              itemList.unshift({
+                text: '已提醒网点，预计24小时回复',
+                color: '#C2C4C8',
+                fontWeight: 600
+              })
+            } else {
+              itemList.unshift({
+                text: '提醒网点配置',
+                color: '#006aff',
+                fontWeight: 600
+              })
+            }
             const color = '#1F2835'
             const size = 28
             const isCancel = true
@@ -577,16 +607,24 @@ export default {
           {
             const itemList = [
               {
-                text: '提醒业务员配置',
-                color: '#006aff',
-                fontWeight: 600
-              },
-              {
                 text: '拨打业务员电话',
                 color: '#006aff',
                 fontWeight: 600
               }
             ]
+            if (this.hintSheetItem.salesmanRemind) {
+              itemList.unshift({
+                text: '已提醒业务员，预计24小时回复',
+                color: '#C2C4C8',
+                fontWeight: 600
+              })
+            } else {
+              itemList.unshift({
+                text: '提醒业务员配置',
+                color: '#006aff',
+                fontWeight: 600,
+              })
+            }
             const color = '#1F2835'
             const size = 28
             const isCancel = true
