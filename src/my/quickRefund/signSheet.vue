@@ -24,7 +24,6 @@
   </view>
 </template>
 <script>
-import { copyInfo } from '@/utils/util'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 
 export default {
@@ -119,13 +118,9 @@ export default {
       // console.log(e.target.errMsg)
     },
     play(item) {
-      if (!item) return
-      copyInfo(item, '复制链接成功，请去浏览器打开视频').then(res => {
-        uni.setStorageSync('clipboardSuccess', true)
+      uni.navigateTo({
+        url: `${this.$urls.MEDIA_PLAY}?src=${encodeURIComponent(item)}`
       })
-      // uni.navigateTo({
-      //   url: `${this.$urls.MEDIA_PLAY}?src=${encodeURIComponent(item)}`
-      // })
     },
     prevImge(index) {
       const imgArr = this.imageList

@@ -119,7 +119,7 @@
 <script>
 import { mapState } from 'vuex'
 import footerSubmit from './components/footerSubmit/index'
-import { showTip, keepTwoDecimalFull, copyInfo } from '@/utils/util'
+import { showTip, keepTwoDecimalFull } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { createWorkOrderApi, workOrderAddCommentApi, robotRecognizeMessageApi } from '@/utils/afterSaleApi'
@@ -311,12 +311,9 @@ export default {
     },
     preVideo(item, idex) {
       if (item.path) {
-        copyInfo(item.path, '复制链接成功，请去浏览器打开视频').then(res => {
-          uni.setStorageSync('clipboardSuccess', true)
+        uni.navigateTo({
+          url: `${this.$urls.MEDIA_PLAY}?src=${encodeURIComponent(item.path)}`
         })
-        // uni.navigateTo({
-        //   url: `${this.$urls.MEDIA_PLAY}?src=${encodeURIComponent(item.path)}`
-        // })
       }
     },
     clearVideo(idex) {
