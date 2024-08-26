@@ -1166,7 +1166,7 @@ export default {
       } catch (error) {}
     },
     goAfterSaleDetail(options) {
-      app.globalData.zcatTrack('售后-订单详情-卡片跳转订单详情')
+      app.globalData.zcatTrack('售后-订单详情-卡片跳转订单详情', options.wxRoomId)
       console.log('goAfterSaleDetail options============', options)
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId
@@ -1198,7 +1198,7 @@ export default {
       })
     },
     goProblemList(options) {
-      app.globalData.zcatTrack('售后-我的问题件-卡片跳转我的问题件')
+      app.globalData.zcatTrack('售后-我的问题件-卡片跳转我的问题件', options.wxRoomId)
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId,
         wxRoomName: options.wxRoomName
@@ -1226,13 +1226,13 @@ export default {
       })
     },
     goWorkOrderList(options) {
-      app.globalData.zcatTrack('工单列表-卡片跳转工单列表')
+      app.globalData.zcatTrack('工单列表-卡片跳转工单列表', options.wxRoomId)
       uni.reLaunch({
         url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
       })
     },
     goAfterSale(options) {
-      app.globalData.zcatTrack('售后-售后列表-卡片跳转售后列表')
+      app.globalData.zcatTrack('售后-售后列表-卡片跳转售后列表', options.wxRoomId)
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId
       }).then(res => {
