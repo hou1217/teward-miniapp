@@ -47,12 +47,15 @@
           ></image>
           <text class="add-receive-single-text">添加收件人</text>
         </view>
+        <view class="add-receive-single" @tap="handleCopyShow">
+          <text class="add-receive-mul-text" style="padding: 0">智能识别</text>
+        </view>
         <view class="add-receive-mul" @tap="toAddressAnalysis">
           <image
             class="add-receive-mul-image"
             src="https://fscdn.zto.com/fs41/M07/7C/79/CgRReWZrrEKAcLKRAAACi9MeAtk413.png"
           ></image>
-          <text class="add-receive-mul-text">批量识别地址</text>
+          <text class="add-receive-mul-text">批量识别</text>
         </view>
       </view>
       <view class="space-empty"></view>
@@ -870,9 +873,14 @@ export default {
         success: copyText => {
           console.log('copyText', copyText)
           if (
-            (copyText.data === uni.getStorageSync('copyData') && uni.getStorageSync('isUseCopyData')) ||
+            // (copyText.data === uni.getStorageSync('copyData') && uni.getStorageSync('isUseCopyData')) ||
             !copyText.data
           ) {
+            uni.showToast({
+              title: '没有需要解析的内容，请前去复制内容',
+              icon: 'none',
+              mask: true
+            })
             return
           }
 
@@ -886,6 +894,11 @@ export default {
                 // const address = item.address ? item.address : {}
                 parseAddAddress(item)
                 if (!(item && item.province && item.city && item.district)) {
+                  uni.showToast({
+                    title: '解析失败，请确认复制内容符合要求',
+                    icon: 'none',
+                    mask: true
+                  })
                   return
                 }
 
@@ -959,6 +972,12 @@ export default {
                   }
                 })
               }
+            } else {
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                mask: true
+              })
             }
           })
         },
@@ -2709,13 +2728,14 @@ export default {
   }
 }
 .add-receive-list {
+  width: 100%;
   margin: 20rpx;
   background-color: #ffffff;
   border-radius: 16rpx;
   display: flex;
   align-items: center;
   .add-receive-single {
-    width: 353rpx;
+    width: 33.33%;
     margin: 30rpx 0;
     display: flex;
     align-items: center;
@@ -2731,9 +2751,15 @@ export default {
       font-weight: 500;
       color: #999999;
     }
+    .add-receive-mul-text {
+      padding-left: 12rpx;
+      font-size: 28rpx;
+      font-weight: 500;
+      color: #0659ee;
+    }
   }
   .add-receive-mul {
-    width: 355rpx;
+    width: 33.33%;
     margin: 30rpx 0;
     display: flex;
     align-items: center;
