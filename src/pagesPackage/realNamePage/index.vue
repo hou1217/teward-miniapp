@@ -182,7 +182,7 @@ export default {
     return {
       platfrom: getPlatform(),
       selectIndex: 0,
-      tabs: ['个人', '公司/个人'],
+      tabs: ['个人', '公司/个体'],
       uploadData: {
         frontUrl: '',
         reverseUrl: '',
