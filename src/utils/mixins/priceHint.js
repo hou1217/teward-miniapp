@@ -247,8 +247,8 @@ export default {
         ]
         const res = await this.newConnectSitePhone(this.hintSheetItem)
          if (errorCode === 210 || errorCode === 10001) {
-          this.hintSheetItem.salesmanRemind = res.salesmanRemind
-          if (this.hintSheetItem.salesmanRemind) {
+          this.hintSheetItem.salesmanReminded = res.salesmanReminded
+          if (this.hintSheetItem.salesmanReminded) {
             itemList.unshift({
               text: '已提醒业务员，预计24小时回复',
               color: '#C2C4C8',
@@ -533,7 +533,7 @@ export default {
         }
       } else if(this.openPayTypeStatus === 'salesmanNoAccount') {
         if (index === 0) {
-          if (this.hintSheetItem.salesmanRemind) {
+          if (this.hintSheetItem.salesmanReminded) {
             that.closeActionSheet()
           } else {
             that.newReminderSite(2)
@@ -562,7 +562,7 @@ export default {
       this.isNewReminderSite = true
       const res = await this.newConnectSitePhone(this.hintSheetItem)
       this.hintSheetItem.reminded = res.reminded
-      this.hintSheetItem.salesmanRemind = res.salesmanRemind
+      this.hintSheetItem.salesmanReminded = res.salesmanReminded
       const status = item.status
       this.openPayTypeStatus = status
       const maskClosable = true
@@ -612,7 +612,7 @@ export default {
                 fontWeight: 600
               }
             ]
-            if (this.hintSheetItem.salesmanRemind) {
+            if (this.hintSheetItem.salesmanReminded) {
               itemList.unshift({
                 text: '已提醒业务员，预计24小时回复',
                 color: '#C2C4C8',
