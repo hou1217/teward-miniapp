@@ -50,3 +50,7 @@ export const getWxRoomBoundUserInfoApi = params => {
 export const updateWxRoomUserNickNameApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/updateWxRoomUserNickName`, { data: params }, '1')
 }
+// 查询理赔举证详情接口
+export const queryClaimProofDetailApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryClaimProofDetail`, { data: params }, '1')
+}
