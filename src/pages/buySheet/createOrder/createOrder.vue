@@ -392,7 +392,8 @@ export default {
       loginMobile: '', // 登录的手机号
       isInputFocus: false,
       PAY_TYPE_CHANNEL,
-      PAY_TYPE_CHANNEL_OBJ
+      PAY_TYPE_CHANNEL_OBJ,
+      isHasAlertIng: false
     }
   },
   computed: {
@@ -668,6 +669,9 @@ export default {
       }
     },
     showMsgAlert(tips) {
+      const that = this
+      if (that.isHasAlertIng) return
+      that.isHasAlertIng = true
       uni.showModal({
         title: '温馨提示',
         content: tips || '',
@@ -675,6 +679,9 @@ export default {
         showCancel: false,
         confirmColor: '#006aff',
         success(res) {
+          that.$nextTick(() => {
+            that.isHasAlertIng = false
+          })
           if (res.confirm) {
           } else if (res.cancel) {
           }
@@ -809,20 +816,6 @@ export default {
         sheetItem.statusCode = 10003
         this.openDialog(10003, sheetItem, true)
       }
-    },
-    showMsgAlert(tips) {
-      uni.showModal({
-        title: '温馨提示',
-        content: tips || '',
-        confirmText: '我知道了',
-        showCancel: false,
-        confirmColor: '#006aff',
-        success(res) {
-          if (res.confirm) {
-          } else if (res.cancel) {
-          }
-        }
-      })
     },
     // 输入充值单位
     changeNum() {
