@@ -7,7 +7,7 @@
             <view class="check-label">理赔类型</view>
             <view class="check-input">
               <input
-                v-model="subForm.claimTypeName"
+                v-model="subForm.orderTypeName"
                 :disabled="true"
                 type="text"
                 placeholder="请输入理赔类型"
@@ -33,7 +33,7 @@
             <view class="check-label">平台</view>
             <view class="check-input">
               <input
-                v-model="subForm.billCode"
+                v-model="subForm.platFormName"
                 :disabled="true"
                 type="text"
                 placeholder="请输入平台"
@@ -45,7 +45,7 @@
         </view>
       </view>
     </view>
-    <view class="check-wrap">
+    <view v-if="subForm.isPlatFormOrder" class="check-wrap">
       <view class="type-wraps">
         <view class="check-form">
           <view class="check-item-text upload">
@@ -95,7 +95,10 @@
                 />
               </view>
             </view>
-            <view class="ai-info">
+            <view
+              v-if="orcObj.orderCode || orcObj.billCode || orcObj.productName || orcObj.productAmount"
+              class="ai-info"
+            >
               <view class="point"></view>
               <view class="ai-header">
                 <image
@@ -107,13 +110,18 @@
               </view>
               <view class="ai-detail">
                 <view class="ai-ocr-info">
-                  <view class="ai-ocr-info-text">内物品名：xxxxxxxxxx</view>
-                  <view class="ai-ocr-info-text">实收金额：￥89488</view>
+                  <view v-if="orcObj.orderCode" class="ai-ocr-info-text">订单号：{{ orcObj.orderCode }}</view>
+                  <view v-if="orcObj.billCode" class="ai-ocr-info-text">运单号：{{ orcObj.billCode }}</view>
+                  <view v-if="orcObj.productName" class="ai-ocr-info-text">内物品名：{{ orcObj.productName }}</view>
+                  <view v-if="orcObj.productAmount" class="ai-ocr-info-text"
+                    >实收金额：￥{{ orcObj.productAmount }}</view
+                  >
                 </view>
                 <view class="ai-ocr-icon">
                   <image
+                    v-if="orcObj.ocrProductImageBase64"
                     class="ai-ocr-img"
-                    src="https://fscdn.zto.com/fs41/M09/34/76/CgRReWbNNfiAYi9-AAADiapu8SE883.png"
+                    :src="orcObj.ocrProductImageBase64"
                     mode="aspectFit"
                   />
                 </view>
@@ -123,7 +131,7 @@
         </view>
       </view>
     </view>
-    <view class="check-wrap">
+    <view v-else class="check-wrap">
       <view class="type-wraps">
         <view class="check-form">
           <view class="check-item-text upload">
@@ -178,12 +186,12 @@
                 <!--                ></image>-->
                 <!--                <image class="img" :src="image.tempPath" mode="aspectFit" />-->
               </view>
-              <view v-if="subForm.proofValueFileList && subForm.proofValueFileList.length < 1" class="image-value">
+              <view v-else class="image-value">
                 <image
                   class="img"
                   src="https://fscdn.zto.com/fs8/M04/74/18/CgRUnWbNLueAFjDfAAAE9FmDTI0833.png"
                   mode="aspectFit"
-                  @tap.stop.prevent="handleChooseImageAndMedial('proofValueFileList')"
+                  @tap.stop.prevent="handleChooseImageAndMedial('proofFileName')"
                 />
               </view>
             </view>
@@ -220,11 +228,11 @@
                   <image
                     class="close-img"
                     src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
-                    @tap="onDeleteImage('interProofFileList', index)"
+                    @tap="onDeleteImage('productFileList', index)"
                   ></image>
                   <image class="img" :src="subForm.productFileListUrl[index]" mode="aspectFit" />
                 </template>
-                <template v-if="image.mediaType === 1 || image.mediaType === 3">
+                <template v-if="getMedialType(image) === 1 || getMedialType(image) === 3">
                   <video class="img" :src="subForm.productFileListUrl[index]">
                     <cover-view class="close" @tap="onDeleteImage('productFileList', index)">
                       <cover-image
@@ -235,12 +243,12 @@
                   </video>
                 </template>
               </view>
-              <view v-if="subForm.interProofFileList && subForm.interProofFileList.length < 2" class="image-value">
+              <view v-if="subForm.productFileListUrl && subForm.productFileListUrl.length < 2" class="image-value">
                 <image
                   class="img"
                   src="https://fscdn.zto.com/fs8/M04/74/18/CgRUnWbNLueAFjDfAAAE9FmDTI0833.png"
                   mode="aspectFit"
-                  @tap.stop.prevent="handleChooseImageAndMedial('interProofFileList')"
+                  @tap.stop.prevent="handleChooseImageAndMedial('productFileList')"
                 />
               </view>
             </view>
@@ -255,7 +263,7 @@
             <view class="check-label-qiwang">实际损失金额</view>
             <view class="check-input">
               <input
-                v-model="subForm.claimAmount"
+                v-model="subForm.lossAmount"
                 type="text"
                 placeholder="请输入金额"
                 maxlength="20"
@@ -269,11 +277,13 @@
             <view class="check-label">发起人电话</view>
             <view class="check-input">
               <input
-                v-model="subForm.linkManPhone"
+                v-model="subForm.phoneNumber"
                 type="text"
                 placeholder="请输入发起人电话"
                 maxlength="20"
                 placeholder-class="placeHolderclass"
+                @input="changeMobile"
+                @blur="changeMobile"
               />
             </view>
           </view>
@@ -292,14 +302,19 @@
         </view>
       </view>
     </view>
+    <view class="bottom">
+      <view class="bottom-btn">
+        <view class="reply-btn" @tap="submit">提交</view>
+      </view>
+    </view>
     <sample-pop v-if="showSampleVisible" @close="closeSamplePop"></sample-pop>
   </view>
 </template>
 <script>
-import { showTip } from '@/utils/util'
+import { encryptMobile, isMobile, showTip } from '@/utils/util'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import SamplePop from '@/my/uploadClaimCertificate/sample-pop.vue'
-import { queryClaimProofDetailApi } from '@/api/quickRefund/quickRefund'
+import { queryClaimProofDetailApi, claimsOcrApi, submitClaimProofApi } from '@/api/quickRefund/quickRefund'
 
 const app = getApp()
 export default {
@@ -312,14 +327,23 @@ export default {
       options: '',
       isPriceShow: false,
       isGoodsShow: false,
+      isChangeMobile: false,
+      orcObj: {},
       subForm: {
+        platFormName: '',
+        isPlatFormOrder: false,
+        lossAmount: '',
+        description: '',
         incidentId: '',
+        orderTypeName: '',
+        orderType: '',
         proofOcrFileName: '',
+        proofOcrFileNameUrl: '',
         productFileList: [],
         productFileListUrl: [],
         proofFileName: '',
         proofFileNameUrl: '',
-        linkManPhone: app.globalData.store.getters.mobile,
+        phoneNumber: encryptMobile(app.globalData.store.getters.mobile),
         billCode: ''
       }
     }
@@ -346,6 +370,53 @@ export default {
     }
   },
   methods: {
+    submit() {
+      app.globalData.zcatTrack('卡片跳转理赔上传-提交')
+      if (!this.subForm.proofFileName) {
+        showTip('请上传价值证明')
+        return
+      }
+      if (!this.subForm.lossAmount) {
+        showTip('请输入实际损失金额')
+        return
+      }
+      if (!this.subForm.phoneNumber) {
+        showTip('请输入手机号')
+        return
+      }
+      console.log('isMobile(this.subForm.phoneNumber)', isMobile(this.subForm.phoneNumber))
+      if (this.isChangeMobile && !isMobile(this.subForm.phoneNumber)) {
+        showTip('请输入正确格式的手机号')
+        return
+      }
+      uni.showLoading({
+        title: '提交中'
+      })
+      submitClaimProofApi({
+        ...this.subForm,
+        ...this.orcObj
+      })
+        .then(res => {
+          if (res.status) {
+            showTip('提交成功')
+            app.globalData.zcatTrack('卡片跳转理赔上传-提交-跳转售后列表')
+            uni.redirectTo({
+              url: '/my/afterSalesList/index'
+            })
+          } else {
+            showTip(res.message)
+          }
+        })
+        .finally(() => {
+          uni.hideLoading({
+            noConflict: true
+          })
+        })
+    },
+    changeMobile(e) {
+      this.isChangeMobile = true
+      console.log('this.isChangeMobile===', this.isChangeMobile)
+    },
     getDetail() {
       queryClaimProofDetailApi({
         workCode: this.options.workCode
@@ -354,12 +425,42 @@ export default {
           this.subForm.incidentId = res.result.incidentId
           this.subForm.workCode = res.result.workCode
           this.subForm.billCode = res.result.billCode
+          this.subForm.platFormName = res.result.platFormName
+          this.subForm.isPlatFormOrder = res.result.isPlatFormOrder
+          this.subForm.orderTypeName = res.result.orderTypeName
+          this.subForm.orderType = res.result.orderType
           if (res.result.claimProofRecordList && res.result.claimProofRecordList.length > 0) {
             this.subForm.proofFileName = res.result.claimProofRecordList[0].proofFileName
+            this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
+            this.subForm.description = res.result.claimProofRecordList[0].descriptions
+            this.orcObj.productAmount = res.result.claimProofRecordList[0].productAmount
+            this.orcObj.orderCode = encryptMobile(res.result.claimProofRecordList[0].orderCode)
+            this.orcObj.billCode = encryptMobile(res.result.claimProofRecordList[0].billCode)
+            this.orcObj.productName = encryptMobile(res.result.claimProofRecordList[0].productName)
+            this.orcObj.ocrProductImageBase64 = encryptMobile(res.result.claimProofRecordList[0].proofOcrFileName)
+            this.orcObj.ocrResultSign = encryptMobile(res.result.claimProofRecordList[0].ocrResultSign)
+            this.subForm.phoneNumber = encryptMobile(res.result.claimProofRecordList[0].phoneNumber)
             if (this.subForm.proofFileName) {
-              const proofRes = await this.getPrivateFile({ file_name: resp.fileName })
+              const proofRes = await this.getPrivateFile({ file_name: this.subForm.proofFileName })
               if (proofRes.status && proofRes.result) {
                 this.subForm.proofFileNameUrl = proofRes.result
+              }
+            }
+            this.subForm.proofOcrFileName = res.result.claimProofRecordList[0].proofOcrFileName
+            if (this.subForm.proofOcrFileName) {
+              const proofOcrRes = await this.getPrivateFile({ file_name: this.subForm.proofOcrFileName })
+              if (proofOcrRes.status && proofOcrRes.result) {
+                this.subForm.proofOcrFileNameUrl = proofOcrRes.result
+              }
+            }
+
+            this.subForm.productFileList = res.result.claimProofRecordList[0].productFileList
+            if (this.subForm.productFileList && this.subForm.productFileList.length > 0) {
+              for (const item of this.subForm.productFileList) {
+                const productRes = await this.getPrivateFile({ file_name: item })
+                if (productRes.status && productRes.result) {
+                  this.subForm.productFileListUrl.push(productRes.result)
+                }
               }
             }
           }
@@ -410,6 +511,23 @@ export default {
         if (resp.fileName) {
           that.subForm.proofFileName = resp.fileName
           that.subForm.proofFileNameUrl = mediaUrl
+          uni.showLoading({
+            title: 'AI识别中'
+          })
+          claimsOcrApi({ fileName: resp.fileName })
+            .then(res => {
+              if (res.status) {
+                this.orcObj = res.result
+              } else {
+                this.orcObj = {}
+                showTip(res.message)
+              }
+            })
+            .finally(() => {
+              uni.hideLoading({
+                noConflict: true
+              })
+            })
         } else {
           showTip('上传失败，请重新上传')
         }
@@ -422,12 +540,19 @@ export default {
       if (tokenRes && tokenRes.status) {
         const resp = await that.upLoadFileImageAndMedia(tokenRes.result, mediaUrl)
         if (resp.fileName) {
-          that.subForm[type].push({
-            name: resp.fileName,
-            tempPath: mediaUrl,
-            mediaType: that.getMedialType(mediaUrl),
-            mediaUrl: resp.fileName
-          })
+          if (type === 'proofFileName') {
+            that.subForm.proofFileName = resp.fileName
+            that.subForm.proofFileNameUrl = mediaUrl
+          } else if (type === 'productFileList') {
+            that.subForm.productFileList.push(resp.fileName)
+            that.subForm.productFileListUrl.push(mediaUrl)
+          }
+          // that.subForm[type].push({
+          //   name: resp.fileName,
+          //   tempPath: mediaUrl,
+          //   mediaType: that.getMedialType(mediaUrl),
+          //   mediaUrl: resp.fileName
+          // })
 
           // const desp = await that.getPrivateFile({ file_name: resp.fileName })
           // if (desp.status && desp.result) {
@@ -459,6 +584,10 @@ export default {
           if (res.tempFiles && res.tempFiles.length > 0) {
             const tempFilePath = res.tempFiles[0].tempFilePath
             const ext = tempFilePath.split('.')[1].toLowerCase()
+            if (!['bmp', 'jpg', 'jpeg', 'png', 'image', 'mp4', 'mp3'].includes(ext)) {
+              showTip('请上传bmp、jpg、jpeg、png、mp4、mp3格式的文件')
+              return
+            }
             that.upLoadImageAndMedia(tempFilePath, type)
           } else {
             showTip('选择失败，请稍后重试')
@@ -501,8 +630,9 @@ export default {
         this.subForm.proofFileName = ''
         this.subForm.proofFileNameUrl = ''
       } else if (type === 'productFileList') {
-        this.subForm[type].splice(index, 1)
-        this.subForm[`${type}Url`].splice(index, 1)
+        this.subForm.productFileList.splice(index, 1)
+        this.subForm.productFileListUrl.splice(index, 1)
+        console.log('this.subForm=============', this.subForm)
       }
     },
     claimAmountChange(e) {
@@ -538,6 +668,32 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.upload-claim-certificate {
+  padding-bottom: 180rpx;
+}
+.bottom {
+  width: 100%;
+  background-color: #ffffff;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  .bottom-btn {
+    padding: 20rpx 75rpx;
+    .reply-btn {
+      border-radius: 44rpx;
+      background: #006aff;
+      font-size: 32rpx;
+      font-weight: 500;
+      color: #ffffff;
+      text-align: center;
+      padding: 22rpx;
+      &.disabled {
+        opacity: 0.5;
+      }
+    }
+  }
+}
 .image-wrap {
   display: flex;
   justify-content: flex-start;
