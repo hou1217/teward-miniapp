@@ -6,11 +6,11 @@
         <view class="mobile-popup-description">为保障您的账号信息安全，请验证后继续充值</view>
         <view type="text" disabled="true" class="mobile-text">{{ item.mobilePhone }}</view>
         <view class="code-box mb">
-          <input v-model="imgCode" type="text" class="code-text" placeholder="请输入图形验证码" />
+          <input v-model="imgCode" :enableNative="false" type="text" class="code-text" placeholder="请输入图形验证码" />
           <image :src="imgData.image" class="code-img" @tap="getImgCode" />
         </view>
         <view class="code-box">
-          <input v-model="smsCode" type="text" class="code-text" placeholder="请输入短信验证码" />
+          <input v-model="smsCode" :enableNative="false" type="text" class="code-text" placeholder="请输入短信验证码" />
           <view v-if="smsSwtich" class="code-btn" @tap="getSmsCode">获取短信验证码</view>
           <view v-else class="code-btn gray">{{ smsNum }}秒</view>
         </view>

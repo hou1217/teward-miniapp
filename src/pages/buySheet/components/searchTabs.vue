@@ -32,6 +32,7 @@
         class="query-input"
         placeholder="请输入店铺名称/电子面单账号/手机号"
         :focus="isFocus"
+        :enableNative="false"
         placeholder-style="color:#999DA3;font-weight:400;font-size:28rpx;"
         @focus="focus"
         @blur="blur"
