@@ -113,6 +113,7 @@ body {
         line-height: 52rpx;
         font-size: 36rpx;
         color: #1F2835;
+        position: relative;
         input {
           margin: 0;
           padding: 0;
@@ -147,6 +148,17 @@ body {
           width:30rpx;
           font-weight: 400;
           color: #1F2835;
+        }
+        .num-tips {
+          position: absolute;
+          left: 0;
+          bottom: -20px;
+          width: 550rpx;
+          color: #FF9900;
+          font-size: 24rpx;
+          &-error {
+            color: #F5242D;
+          }
         }
       }
 
@@ -251,6 +263,9 @@ body {
             &.hot {
               background: rgba(245, 36, 45, 0.1);
               color: #F5242D;
+              &.hidden {
+                display: none !important;
+              }
             }
             &.paytype-hint {
               width: 108rpx;
@@ -325,6 +340,11 @@ body {
         &.settlementMode{
           background: url("https://fscdn.zto.com/fs8/M04/3C/4A/CgRUnWSj9vuAJgymAAAEUYfqVIk746.png") no-repeat;
           background-size: 40rpx;
+        }
+        &.settlementMode-gray{
+          background: url("https://fscdn.zto.com/fs8/M04/3C/4A/CgRUnWSj9vuAJgymAAAEUYfqVIk746.png") no-repeat;
+          background-size: 40rpx;
+          opacity: 0.3;
         }
         &.prewallet{
           background: url("https://fscdn.zto.com/fs41/M08/C0/63/CgRRbWaHUAKAV2oAAAAMBD92WFQ260.png") no-repeat;
@@ -478,7 +498,8 @@ body {
       text-align: center;
       opacity: 1;
       &.sheet-submit-disabled {
-        opacity: 0.7 !important;
+        // opacity: 0.7 !important;
+        background: #ccc !important;
       }
     }
   }
