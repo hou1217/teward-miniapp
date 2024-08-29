@@ -241,7 +241,8 @@ export default {
           event: 'confirm',
           active: true
         }
-      ]
+      ],
+      isHasAlertIng: false
     }
   },
   computed: {
@@ -397,11 +398,12 @@ export default {
         item.errorTips = errorTips
         this.getSiteAmountNotEnough(item)
 
-        if (item.isSiteCanPay === false) {
-          // const sheetItem = JSON.parse(JSON.stringify(item))
-          // sheetItem.statusCode = 10003
-          // this.openDialog(10003, sheetItem, true)
-          this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
+        if (item.isSiteCanPay === false && !this.isHasAlertIng) {
+          const sheetItem = JSON.parse(JSON.stringify(item))
+          sheetItem.statusCode = 10003
+          this.openDialog(10003, sheetItem, true)
+          this.isHasAlertIng = true
+          // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
         }
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
@@ -1045,6 +1047,9 @@ export default {
       })
     },
     showMsgAlert(tips) {
+      const that = this
+      if (that.isHasAlertIng) return
+      that.isHasAlertIng = true
       uni.showModal({
         title: '温馨提示',
         content: tips || '',
@@ -1052,6 +1057,9 @@ export default {
         showCancel: false,
         confirmColor: '#006aff',
         success(res) {
+          that.$nextTick(() => {
+            that.isHasAlertIng = false
+          })
           if (res.confirm) {
           } else if (res.cancel) {
           }

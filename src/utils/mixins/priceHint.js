@@ -314,6 +314,7 @@ export default {
       })
     },
     closeActionSheet() {
+      this.isHasAlertIng = false
       this.showActionSheet = false
     },
     itemClick(e) {
@@ -543,6 +544,7 @@ export default {
           that.contactSaleman()
         }
       } else  {
+        that.isHasAlertIng = false
         if(this.hintSheetItem.statusCode === 10003) {
           if (index === 0) {
             if (this.hintSheetItem.siteFillAmountReminded) {
