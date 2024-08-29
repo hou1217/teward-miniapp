@@ -293,6 +293,9 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin()
     if (!loginRes) return
+    if (this.options.from) {
+      getApp().globalData.zcatTrack('跳转物流详情', this.options.from)
+    }
     this.getTrace()
   },
   onShareAppMessage(ops) {
