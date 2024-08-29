@@ -262,6 +262,9 @@ export default {
   onLoad(options) {
     this.options = options
     console.log('------orderWay options------', options)
+    if (options.from) {
+      getApp().globalData.zcatTrack('跳转物流详情', options.from)
+    }
     // this.buildMakerAndLine({
     //  receiverAddress: {
     //      area: "昆山市",
