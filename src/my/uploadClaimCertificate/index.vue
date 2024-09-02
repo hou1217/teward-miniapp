@@ -402,7 +402,7 @@ export default {
         .then(res => {
           if (res.status) {
             showTip('提交成功')
-            app.globalData.zcatTrack('卡片跳转理赔上传-提交-跳转售后列表')
+            app.globalData.zcatTrack('卡片跳转理赔上传-提交成功-跳转售后列表')
             uni.redirectTo({
               url: '/my/afterSalesList/index'
             })
@@ -660,7 +660,7 @@ export default {
       }
       if (Number(claimAmount) > 500000 || Number(claimAmount) <= 0) {
         uni.showToast({
-          title: '期望理赔金额必须0~500000元范围内',
+          title: '物品价值必须0-500000元范围内',
           icon: 'none'
         })
         return
