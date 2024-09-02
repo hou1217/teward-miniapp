@@ -96,7 +96,7 @@
               </view>
             </view>
             <view
-              v-if="orcObj.orderCode || orcObj.billCode || orcObj.productName || orcObj.productAmount"
+              v-if="ocrObj.orderCode || ocrObj.ocrBillCode || ocrObj.productName || ocrObj.productAmount"
               class="ai-info"
             >
               <view class="point"></view>
@@ -110,18 +110,18 @@
               </view>
               <view class="ai-detail">
                 <view class="ai-ocr-info">
-                  <view v-if="orcObj.orderCode" class="ai-ocr-info-text">订单号：{{ orcObj.orderCode }}</view>
-                  <view v-if="orcObj.billCode" class="ai-ocr-info-text">运单号：{{ orcObj.billCode }}</view>
-                  <view v-if="orcObj.productName" class="ai-ocr-info-text">内物品名：{{ orcObj.productName }}</view>
-                  <view v-if="orcObj.productAmount" class="ai-ocr-info-text"
-                    >实收金额：￥{{ orcObj.productAmount }}</view
+                  <view v-if="ocrObj.orderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.orderCode }}</view>
+                  <view v-if="ocrObj.ocrBillCode" class="ai-ocr-info-text">运单号：{{ ocrObj.ocrBillCode }}</view>
+                  <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view>
+                  <view v-if="ocrObj.productAmount" class="ai-ocr-info-text"
+                    >实收金额：￥{{ ocrObj.productAmount }}</view
                   >
                 </view>
                 <view class="ai-ocr-icon">
                   <image
-                    v-if="orcObj.ocrProductImageBase64"
+                    v-if="ocrObj.ocrProductImageBase64"
                     class="ai-ocr-img"
-                    :src="orcObj.ocrProductImageBase64"
+                    :src="ocrObj.ocrProductImageBase64"
                     mode="aspectFit"
                   />
                 </view>
@@ -328,7 +328,7 @@ export default {
       isPriceShow: false,
       isGoodsShow: false,
       isChangeMobile: false,
-      orcObj: {},
+      ocrObj: {},
       subForm: {
         platFormName: '',
         isPlatFormOrder: false,
@@ -337,8 +337,6 @@ export default {
         incidentId: '',
         orderTypeName: '',
         orderType: '',
-        proofOcrFileName: '',
-        proofOcrFileNameUrl: '',
         productFileList: [],
         productFileListUrl: [],
         proofFileName: '',
@@ -397,7 +395,12 @@ export default {
       })
       submitClaimProofApi({
         ...this.subForm,
-        ...this.orcObj
+        orderCode: this.ocrObj.orderCode,
+        ocrBillCode: this.ocrObj.billCode,
+        ocrResultSign: this.ocrObj.ocrResultSign,
+        proofOcrFileName: this.ocrObj.proofOcrFileName,
+        productName: this.ocrObj.productName,
+        productAmount: this.ocrObj.productAmount
       })
         .then(res => {
           uni.hideLoading({
@@ -452,12 +455,12 @@ export default {
             this.subForm.proofFileName = res.result.claimProofRecordList[0].proofFileName
             this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
-            this.orcObj.productAmount = res.result.claimProofRecordList[0].productAmount
-            this.orcObj.orderCode = res.result.claimProofRecordList[0].orderCode
-            this.orcObj.billCode = res.result.claimProofRecordList[0].billCode
-            this.orcObj.productName = res.result.claimProofRecordList[0].productName
-            this.orcObj.ocrProductImageBase64 = res.result.claimProofRecordList[0].proofOcrFileName
-            this.orcObj.ocrResultSign = res.result.claimProofRecordList[0].ocrResultSign
+            this.ocrObj.productAmount = res.result.claimProofRecordList[0].productAmount
+            this.ocrObj.orderCode = res.result.claimProofRecordList[0].orderCode
+            this.ocrObj.billCode = res.result.claimProofRecordList[0].billCode
+            this.ocrObj.productName = res.result.claimProofRecordList[0].productName
+            // this.ocrObj.ocrProductImageBase64 = res.result.claimProofRecordList[0].proofOcrFileName
+            this.ocrObj.ocrResultSign = res.result.claimProofRecordList[0].ocrResultSign
             this.subForm.phoneNumber = res.result.claimProofRecordList[0].phoneNumber
             this.subForm.encryptMobile = encryptMobile(res.result.claimProofRecordList[0].phoneNumber)
             if (this.subForm.proofFileName) {
@@ -466,11 +469,11 @@ export default {
                 this.subForm.proofFileNameUrl = proofRes.result
               }
             }
-            this.subForm.proofOcrFileName = res.result.claimProofRecordList[0].proofOcrFileName
-            if (this.subForm.proofOcrFileName) {
-              const proofOcrRes = await this.getPrivateFile({ file_name: this.subForm.proofOcrFileName })
+            this.ocrObj.proofOcrFileName = res.result.claimProofRecordList[0].proofOcrFileName
+            if (this.ocrObj.proofOcrFileName) {
+              const proofOcrRes = await this.getPrivateFile({ file_name: this.ocrObj.proofOcrFileName })
               if (proofOcrRes.status && proofOcrRes.result) {
-                this.subForm.proofOcrFileNameUrl = proofOcrRes.result
+                this.ocrObj.ocrProductImageBase64 = proofOcrRes.result
               }
             }
 
@@ -522,6 +525,76 @@ export default {
       }
       return 9
     },
+    base64ToPath(base64) {
+      return new Promise((resolve, reject) => {
+        if (typeof window === 'object' && 'document' in window) {
+          base64 = base64.split(',')
+          const type = base64[0].match(/:(.*?);/)[1]
+          const str = atob(base64[1])
+          let n = str.length
+          const array = new Uint8Array(n)
+          while (n--) {
+            array[n] = str.charCodeAt(n)
+          }
+          return resolve(
+            (window.URL || window.webkitURL).createObjectURL(
+              new Blob([array], {
+                type
+              })
+            )
+          )
+        }
+        let extName = base64.match(/data\:\S+\/(\S+);/)
+        if (extName) {
+          extName = extName[1]
+        } else {
+          reject(new Error('base64 error'))
+        }
+        const fileName = `${Date.now()}.${extName}`
+        if (typeof plus === 'object') {
+          const bitmap = new plus.nativeObj.Bitmap(`bitmap${Date.now()}`)
+          bitmap.loadBase64Data(
+            base64,
+            () => {
+              const filePath = `_doc/uniapp_temp/${fileName}`
+              bitmap.save(
+                filePath,
+                {},
+                () => {
+                  bitmap.clear()
+                  resolve(filePath)
+                },
+                error => {
+                  bitmap.clear()
+                  reject(error)
+                }
+              )
+            },
+            error => {
+              bitmap.clear()
+              reject(error)
+            }
+          )
+          return
+        }
+        if (typeof wx === 'object' && wx.canIUse('getFileSystemManager')) {
+          const filePath = `${wx.env.USER_DATA_PATH}/${fileName}`
+          wx.getFileSystemManager().writeFile({
+            filePath,
+            data: base64.replace(/^data:\S+\/\S+;base64,/, ''),
+            encoding: 'base64',
+            success: () => {
+              resolve(filePath)
+            },
+            fail: error => {
+              reject(error)
+            }
+          })
+          return
+        }
+        reject(new Error('not support'))
+      })
+    },
     async upLoadImage(mediaUrl) {
       console.log('mediaUrl', mediaUrl)
       const that = this
@@ -531,15 +604,28 @@ export default {
         if (resp.fileName) {
           that.subForm.proofFileName = resp.fileName
           that.subForm.proofFileNameUrl = mediaUrl
+          console.log('resp.fileName=======', resp.fileName)
           uni.showLoading({
             title: 'AI识别中'
           })
           claimsOcrApi({ fileName: resp.fileName })
-            .then(res => {
+            .then(async res => {
               if (res.status) {
-                this.orcObj = res.result
+                this.ocrObj = res.result
+                this.ocrObj.ocrProductImageBase64 = `data:image/png;base64,${res.result.ocrProductImageBase64}`
+                await this.base64ToPath(this.ocrObj.ocrProductImageBase64)
+                  .then(data => {
+                    console.log(data)
+                    this.upLoadOcrImage(data)
+                  })
+                  .catch(e => {
+                    console.log(e)
+                  })
+                  .finally(() => {
+                    uni.hideLoading()
+                  })
               } else {
-                this.orcObj = {}
+                this.ocrObj = {}
                 uni.showModal({
                   title: '提示',
                   content: '请求超时，请重新上传',
@@ -560,6 +646,19 @@ export default {
                 noConflict: true
               })
             })
+        } else {
+          showTip('上传失败，请重新上传')
+        }
+      }
+    },
+    async upLoadOcrImage(mediaUrl) {
+      console.log('mediaUrl', mediaUrl)
+      const that = this
+      const tokenRes = await that.getUploadToken()
+      if (tokenRes && tokenRes.status) {
+        const resp = await that.upLoadFile(tokenRes.result, mediaUrl)
+        if (resp.fileName) {
+          that.ocrObj.proofOcrFileName = resp.fileName
         } else {
           showTip('上传失败，请重新上传')
         }
@@ -649,6 +748,7 @@ export default {
       if (type === 'proofFileName') {
         this.subForm.proofFileName = ''
         this.subForm.proofFileNameUrl = ''
+        this.ocrObj = {}
       } else if (type === 'productFileList') {
         this.subForm.productFileList.splice(index, 1)
         this.subForm.productFileListUrl.splice(index, 1)
@@ -874,11 +974,17 @@ export default {
               }
             }
             .ai-ocr-info {
-              flex: 1;
+              width: 500rpx;
               .ai-ocr-info-text {
                 font-size: 28rpx;
                 padding-bottom: 20rpx;
                 color: #5c626c;
+                //超出隐藏
+                overflow-x: hidden;
+                //溢出显示
+                text-overflow: ellipsis;
+                //文本一行不换行直到遇到换行符
+                white-space: nowrap;
               }
             }
           }
