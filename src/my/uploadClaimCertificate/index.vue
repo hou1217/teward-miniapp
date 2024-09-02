@@ -396,7 +396,7 @@ export default {
       submitClaimProofApi({
         ...this.subForm,
         orderCode: this.ocrObj.orderCode,
-        ocrBillCode: this.ocrObj.billCode,
+        ocrBillCode: this.ocrObj.ocrBillCode,
         ocrResultSign: this.ocrObj.ocrResultSign,
         proofOcrFileName: this.ocrObj.proofOcrFileName,
         productName: this.ocrObj.productName,
@@ -480,6 +480,7 @@ export default {
             this.subForm.productFileList = res.result.claimProofRecordList[0].productFileList
             if (this.subForm.productFileList && this.subForm.productFileList.length > 0) {
               for (const item of this.subForm.productFileList) {
+                // eslint-disable-next-line no-await-in-loop
                 const productRes = await this.getPrivateFile({ file_name: item })
                 if (productRes.status && productRes.result) {
                   this.subForm.productFileListUrl.push(productRes.result)
@@ -612,6 +613,7 @@ export default {
             .then(async res => {
               if (res.status) {
                 this.ocrObj = res.result
+                this.ocrObj.ocrBillCode = res.result.billCode
                 this.ocrObj.ocrProductImageBase64 = `data:image/png;base64,${res.result.ocrProductImageBase64}`
                 await this.base64ToPath(this.ocrObj.ocrProductImageBase64)
                   .then(data => {
