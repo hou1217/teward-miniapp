@@ -669,6 +669,10 @@ export default {
         uni.navigateTo({
           url: '/pages/authorization/authorization?action=openKeFu'
         })
+      } else if (options.action === 'openUploadClaim') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+        })
       } else if (options.action === 'openAfterSale') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
@@ -1176,12 +1180,15 @@ export default {
           if (res.result && res.result.nickName) {
             console.log('navigateTo goUploadClaim============', options)
             uni.reLaunch({
-              url: `/my/uploadClaimCertificate/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
+              url: `/my/uploadClaimCertificate/index?action=${options.action}&billCode=${options.billCode ||
+                ''}&workCode=${options.workCode}&wxRoomId=${options.wxRoomId}`
             })
           } else {
             setTimeout(() => {
               uni.navigateTo({
-                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${
+                  options.wxRoomId
+                }&billCode=${options.billCode || ''}&workCode=${options.workCode}`
               })
             }, 500)
           }

@@ -29,7 +29,7 @@
               />
             </view>
           </view>
-          <view class="check-item">
+          <view v-if="subForm.isPlatFormOrder" class="check-item">
             <view class="check-label">平台</view>
             <view class="check-input">
               <input
@@ -224,12 +224,13 @@
             </view>
             <view class="image-wrap">
               <view v-for="(image, index) in subForm.productFileList" :key="index" class="image-value">
+                <image
+                  v-if="getMedialType(image) !== 1 && getMedialType(image) !== 3"
+                  class="close-img"
+                  src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
+                  @tap="onDeleteImage('productFileList', index)"
+                ></image>
                 <template v-if="getMedialType(image) === 2">
-                  <image
-                    class="close-img"
-                    src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
-                    @tap="onDeleteImage('productFileList', index)"
-                  ></image>
                   <image class="img" :src="subForm.productFileListUrl[index]" mode="aspectFit" />
                 </template>
                 <template v-if="getMedialType(image) === 1 || getMedialType(image) === 3">
@@ -243,7 +244,7 @@
                   </video>
                 </template>
               </view>
-              <view v-if="subForm.productFileListUrl && subForm.productFileListUrl.length < 2" class="image-value">
+              <view v-if="subForm.productFileList && subForm.productFileList.length < 2" class="image-value">
                 <image
                   class="img"
                   src="https://fscdn.zto.com/fs8/M04/74/18/CgRUnWbNLueAFjDfAAAE9FmDTI0833.png"
@@ -277,13 +278,12 @@
             <view class="check-label">发起人电话</view>
             <view class="check-input">
               <input
-                v-model="subForm.phoneNumber"
+                v-model="subForm.encryptMobile"
                 type="text"
                 placeholder="请输入发起人电话"
                 maxlength="20"
                 placeholder-class="placeHolderclass"
                 @input="changeMobile"
-                @blur="changeMobile"
               />
             </view>
           </view>
@@ -343,13 +343,15 @@ export default {
         productFileListUrl: [],
         proofFileName: '',
         proofFileNameUrl: '',
-        phoneNumber: encryptMobile(app.globalData.store.getters.mobile),
+        phoneNumber: app.globalData.store.getters.mobile,
+        encryptMobile: encryptMobile(app.globalData.store.getters.mobile),
         billCode: ''
       }
     }
   },
   onLoad(options) {
     this.options = options
+    this.getDetail()
   },
   onShow() {
     // uni.showLoading({
@@ -358,7 +360,8 @@ export default {
   },
   onShareAppMessage() {
     const title = 'ai识别价值证明、理赔快速处理'
-    const path = '/my/uploadClaimCertificate/index'
+    const path = `/my/uploadClaimCertificate/index?action=${this.options.action || ''}&workCode=${this.options
+      .workCode || ''}&wxRoomId=${this.options.wxRoomId || ''}&billCode=${options.billCode || ''}`
     const imageUrl = 'https://fscdn.zto.com/fs8/M05/60/F4/CgRUnWbMHxaAI5WOAAGKlixpoPE577.png'
     // title = info.title
     // path = info.path
@@ -414,8 +417,16 @@ export default {
         })
     },
     changeMobile(e) {
+      console.log(e)
       this.isChangeMobile = true
-      console.log('this.isChangeMobile===', this.isChangeMobile)
+      if (e.detail.keyCode === 8) {
+        // 判断是否是删除键（Backspace）
+        this.subForm.encryptMobile = '' // 清空input的值
+        this.subForm.phoneNumber = '' // 清空input的值
+      } else {
+        this.subForm.phoneNumber = e.target.value
+        console.log('this.isChangeMobile===', this.isChangeMobile)
+      }
     },
     getDetail() {
       queryClaimProofDetailApi({
@@ -439,7 +450,8 @@ export default {
             this.orcObj.productName = encryptMobile(res.result.claimProofRecordList[0].productName)
             this.orcObj.ocrProductImageBase64 = encryptMobile(res.result.claimProofRecordList[0].proofOcrFileName)
             this.orcObj.ocrResultSign = encryptMobile(res.result.claimProofRecordList[0].ocrResultSign)
-            this.subForm.phoneNumber = encryptMobile(res.result.claimProofRecordList[0].phoneNumber)
+            this.subForm.phoneNumber = res.result.claimProofRecordList[0].phoneNumber
+            this.subForm.encryptMobile = encryptMobile(res.result.claimProofRecordList[0].phoneNumber)
             if (this.subForm.proofFileName) {
               const proofRes = await this.getPrivateFile({ file_name: this.subForm.proofFileName })
               if (proofRes.status && proofRes.result) {
@@ -520,7 +532,19 @@ export default {
                 this.orcObj = res.result
               } else {
                 this.orcObj = {}
-                showTip(res.message)
+                uni.showModal({
+                  title: '提示',
+                  content: '请求超时，请重新上传',
+                  cancelText: '取消',
+                  confirmText: '重新上传',
+                  confirmColor: '#0659EE',
+                  cancelColor: '#999',
+                  success: res => {
+                    if (res.confirm) {
+                      this.handleChooseImage()
+                    }
+                  }
+                })
               }
             })
             .finally(() => {
@@ -535,7 +559,9 @@ export default {
     },
     async upLoadImageAndMedia(mediaUrl, type) {
       console.log('mediaUrl', mediaUrl)
+
       const that = this
+      console.log('that.subForm.productFileList', that.subForm.productFileList)
       const tokenRes = await that.getUploadToken()
       if (tokenRes && tokenRes.status) {
         const resp = await that.upLoadFileImageAndMedia(tokenRes.result, mediaUrl)
@@ -547,21 +573,7 @@ export default {
             that.subForm.productFileList.push(resp.fileName)
             that.subForm.productFileListUrl.push(mediaUrl)
           }
-          // that.subForm[type].push({
-          //   name: resp.fileName,
-          //   tempPath: mediaUrl,
-          //   mediaType: that.getMedialType(mediaUrl),
-          //   mediaUrl: resp.fileName
-          // })
-
-          // const desp = await that.getPrivateFile({ file_name: resp.fileName })
-          // if (desp.status && desp.result) {
-          //   that.subForm.imageArray.push({
-          //     name: resp.fileName,
-          //     tempPath: imgUrl,
-          //     path: desp.result
-          //   })
-          // }
+          console.log('that.subForm=============', that.subForm)
         } else {
           showTip('上传失败，请重新上传')
         }
