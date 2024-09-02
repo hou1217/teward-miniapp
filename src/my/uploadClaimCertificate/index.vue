@@ -141,7 +141,7 @@
                 <zto-tooltip
                   ref="tooltip3"
                   class="wen-pop"
-                  content="支持图片、音频、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4、mp3"
+                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4"
                   placement="top"
                   :visible.sync="isPriceShow"
                 >
@@ -209,7 +209,7 @@
                 <zto-tooltip
                   ref="tooltip3"
                   class="wen-pop"
-                  content="支持图片、音频、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4、mp3"
+                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4"
                   placement="top"
                   :visible.sync="isGoodsShow"
                 >
@@ -225,7 +225,7 @@
             <view class="image-wrap">
               <view v-for="(image, index) in subForm.productFileList" :key="index" class="image-value">
                 <image
-                  v-if="getMedialType(image) !== 1 && getMedialType(image) !== 3"
+                  v-if="getMedialType(image) !== 3"
                   class="close-img"
                   src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
                   @tap="onDeleteImage('productFileList', index)"
@@ -233,7 +233,7 @@
                 <template v-if="getMedialType(image) === 2">
                   <image class="img" :src="subForm.productFileListUrl[index]" mode="aspectFit" />
                 </template>
-                <template v-if="getMedialType(image) === 1 || getMedialType(image) === 3">
+                <template v-if="getMedialType(image) === 3">
                   <video class="img" :src="subForm.productFileListUrl[index]">
                     <cover-view class="close" @tap="onDeleteImage('productFileList', index)">
                       <cover-image
@@ -359,7 +359,7 @@ export default {
   onShareAppMessage() {
     const title = 'ai识别价值证明、理赔快速处理'
     const path = `/my/uploadClaimCertificate/index?action=${this.options.action || ''}&workCode=${this.options
-      .workCode || ''}&wxRoomId=${this.options.wxRoomId || ''}&billCode=${options.billCode || ''}`
+      .workCode || ''}&wxRoomId=${this.options.wxRoomId || ''}&billCode=${this.options.billCode || ''}`
     const imageUrl = 'https://fscdn.zto.com/fs8/M05/60/F4/CgRUnWbMHxaAI5WOAAGKlixpoPE577.png'
     // title = info.title
     // path = info.path
@@ -456,8 +456,8 @@ export default {
             this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
             this.ocrObj.productAmount = res.result.claimProofRecordList[0].productAmount
-            this.ocrObj.orderCode = res.result.claimProofRecordList[0].orderCode
-            this.ocrObj.billCode = res.result.claimProofRecordList[0].billCode
+            this.ocrObj.orderCode = res.result.claimProofRecordList[0].partnerOrderCode
+            this.ocrObj.ocrBillCode = res.result.claimProofRecordList[0].billCode
             this.ocrObj.productName = res.result.claimProofRecordList[0].productName
             // this.ocrObj.ocrProductImageBase64 = res.result.claimProofRecordList[0].proofOcrFileName
             this.ocrObj.ocrResultSign = res.result.claimProofRecordList[0].ocrResultSign
@@ -490,6 +490,13 @@ export default {
           }
         } else {
           showTip(res.message)
+          if (res.status === -1) {
+            setTimeout(() => {
+              uni.redirectTo({
+                url: '/my/afterSalesList/index'
+              })
+            }, 1000)
+          }
         }
       })
     },
@@ -515,9 +522,6 @@ export default {
     },
     getMedialType(mediaName) {
       const ext = mediaName.split('.')[1].toLowerCase()
-      if (['mp3', 'audio'].includes(ext)) {
-        return 1
-      }
       if (['mp4', 'video'].includes(ext)) {
         return 3
       }
@@ -613,7 +617,12 @@ export default {
             .then(async res => {
               if (res.status) {
                 this.ocrObj = res.result
-                this.ocrObj.ocrBillCode = res.result.billCode
+                this.ocrObj.ocrBillCode = res.result.billCode || ''
+                if (!res.result.ocrProductImageBase64) {
+                  this.ocrObj.ocrProductImageBase64 = ''
+                  this.ocrObj.proofOcrFileName = ''
+                  return
+                }
                 this.ocrObj.ocrProductImageBase64 = `data:image/png;base64,${res.result.ocrProductImageBase64}`
                 await this.base64ToPath(this.ocrObj.ocrProductImageBase64)
                   .then(data => {
@@ -705,8 +714,8 @@ export default {
           if (res.tempFiles && res.tempFiles.length > 0) {
             const tempFilePath = res.tempFiles[0].tempFilePath
             const ext = tempFilePath.split('.')[1].toLowerCase()
-            if (!['bmp', 'jpg', 'jpeg', 'png', 'image', 'mp4', 'mp3'].includes(ext)) {
-              showTip('请上传bmp、jpg、jpeg、png、mp4、mp3格式的文件')
+            if (!['bmp', 'jpg', 'jpeg', 'png', 'image', 'mp4'].includes(ext)) {
+              showTip('请上传bmp、jpg、jpeg、png、mp4格式的文件')
               return
             }
             that.upLoadImageAndMedia(tempFilePath, type)
@@ -721,6 +730,7 @@ export default {
      */
     handleChooseImage() {
       const that = this
+      console.log('handleChooseImage==============')
       uni.chooseMedia({
         count: 1, // 默认9
         sizeType: ['original', 'compressed'],
