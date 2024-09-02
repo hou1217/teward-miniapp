@@ -400,12 +400,20 @@ export default {
         ...this.orcObj
       })
         .then(res => {
+          uni.hideLoading({
+            noConflict: true
+          })
           if (res.status) {
-            showTip('提交成功')
-            app.globalData.zcatTrack('卡片跳转理赔上传-提交成功-跳转售后列表')
-            uni.redirectTo({
-              url: '/my/afterSalesList/index'
+            uni.showToast({
+              title: '提交成功',
+              icon: 'none'
             })
+            app.globalData.zcatTrack('卡片跳转理赔上传-提交成功-跳转售后列表')
+            setTimeout(() => {
+              uni.redirectTo({
+                url: '/my/afterSalesList/index'
+              })
+            }, 1000)
           } else {
             showTip(res.message)
           }
@@ -445,11 +453,11 @@ export default {
             this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
             this.orcObj.productAmount = res.result.claimProofRecordList[0].productAmount
-            this.orcObj.orderCode = encryptMobile(res.result.claimProofRecordList[0].orderCode)
-            this.orcObj.billCode = encryptMobile(res.result.claimProofRecordList[0].billCode)
-            this.orcObj.productName = encryptMobile(res.result.claimProofRecordList[0].productName)
-            this.orcObj.ocrProductImageBase64 = encryptMobile(res.result.claimProofRecordList[0].proofOcrFileName)
-            this.orcObj.ocrResultSign = encryptMobile(res.result.claimProofRecordList[0].ocrResultSign)
+            this.orcObj.orderCode = res.result.claimProofRecordList[0].orderCode
+            this.orcObj.billCode = res.result.claimProofRecordList[0].billCode
+            this.orcObj.productName = res.result.claimProofRecordList[0].productName
+            this.orcObj.ocrProductImageBase64 = res.result.claimProofRecordList[0].proofOcrFileName
+            this.orcObj.ocrResultSign = res.result.claimProofRecordList[0].ocrResultSign
             this.subForm.phoneNumber = res.result.claimProofRecordList[0].phoneNumber
             this.subForm.encryptMobile = encryptMobile(res.result.claimProofRecordList[0].phoneNumber)
             if (this.subForm.proofFileName) {
@@ -690,6 +698,7 @@ export default {
   position: fixed;
   bottom: 0;
   left: 0;
+  z-index: 100;
   .bottom-btn {
     padding: 20rpx 75rpx;
     .reply-btn {
