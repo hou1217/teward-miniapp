@@ -696,6 +696,7 @@ page {
   width: 626rpx;
   margin: 0 auto;
   margin-top: 32rpx;
+  word-break: break-all;
 }
 .sendtext {
   width: 40rpx;
