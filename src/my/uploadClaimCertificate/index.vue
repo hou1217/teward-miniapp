@@ -400,7 +400,7 @@ export default {
         ocrResultSign: this.ocrObj.ocrResultSign,
         proofOcrFileName: this.ocrObj.proofOcrFileName,
         productName: this.ocrObj.productName,
-        productAmount: this.ocrObj.productAmount
+        productAmount: this.ocrObj.productAmount.toFixed(2)
       })
         .then(res => {
           uni.hideLoading({
