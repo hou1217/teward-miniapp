@@ -308,18 +308,20 @@
       </view>
     </view>
     <sample-pop v-if="showSampleVisible" @close="closeSamplePop"></sample-pop>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 <script>
 import { encryptMobile, isMobile, showTip } from '@/utils/util'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import SamplePop from '@/my/uploadClaimCertificate/sample-pop.vue'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { queryClaimProofDetailApi, claimsOcrApi, submitClaimProofApi } from '@/api/quickRefund/quickRefund'
 
 const app = getApp()
 export default {
   name: 'uploadClaimCertificate',
-  components: { SamplePop },
+  components: { SamplePop, PrivacyPop },
   mixins: [imageRecognitionMixin],
   data() {
     return {
@@ -400,7 +402,7 @@ export default {
         ocrResultSign: this.ocrObj.ocrResultSign,
         proofOcrFileName: this.ocrObj.proofOcrFileName,
         productName: this.ocrObj.productName,
-        productAmount: this.ocrObj.productAmount.toFixed(2)
+        productAmount: this.ocrObj.productAmount ? this.ocrObj.productAmount.toFixed(2) : this.ocrObj.productAmount
       })
         .then(res => {
           uni.hideLoading({
@@ -853,6 +855,7 @@ export default {
   position: absolute;
   top: 0;
   right: 0;
+  z-index: 100;
 }
 
 .img {
