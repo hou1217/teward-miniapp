@@ -446,6 +446,15 @@ export default {
         workCode: this.options.workCode
       }).then(async res => {
         if (res.status) {
+          if (res.result.orderStatusCode === 'third_finished') {
+            showTip('工单已完结')
+            setTimeout(() => {
+              uni.redirectTo({
+                url: '/my/afterSalesList/index'
+              })
+            }, 700)
+            return
+          }
           this.subForm.incidentId = res.result.incidentId
           this.subForm.workCode = res.result.workCode
           this.subForm.billCode = res.result.billCode
