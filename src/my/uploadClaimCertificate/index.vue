@@ -397,11 +397,11 @@ export default {
       })
       submitClaimProofApi({
         ...this.subForm,
-        orderCode: this.ocrObj.orderCode,
-        ocrBillCode: this.ocrObj.ocrBillCode,
-        ocrResultSign: this.ocrObj.ocrResultSign,
-        proofOcrFileName: this.ocrObj.proofOcrFileName,
-        productName: this.ocrObj.productName,
+        orderCode: this.ocrObj.orderCode || '',
+        ocrBillCode: this.ocrObj.ocrBillCode || '',
+        ocrResultSign: this.ocrObj.ocrResultSign || '',
+        proofOcrFileName: this.ocrObj.proofOcrFileName || '',
+        productName: this.ocrObj.productName || '',
         productAmount: this.ocrObj.productAmount ? this.ocrObj.productAmount.toFixed(2) : this.ocrObj.productAmount
       })
         .then(res => {
@@ -627,7 +627,7 @@ export default {
           claimsOcrApi({ fileName: resp.fileName })
             .then(async res => {
               if (res.status) {
-                this.ocrObj = res.result
+                this.ocrObj = res.result || {}
                 this.ocrObj.ocrBillCode = res.result.billCode || ''
                 if (!res.result.ocrProductImageBase64) {
                   this.ocrObj.ocrProductImageBase64 = ''
