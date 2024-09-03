@@ -205,7 +205,7 @@
           <view class="check-item-text upload">
             <view class="check-titler">
               <view class="check-titler-left">
-                <view>上传内物证明<text>(最多上传2张)</text></view>
+                <view>内物证明<text>(最多上传2张)</text></view>
                 <zto-tooltip
                   ref="tooltip3"
                   class="wen-pop"
@@ -459,6 +459,7 @@ export default {
           this.subForm.workCode = res.result.workCode
           this.subForm.billCode = res.result.billCode
           this.subForm.platFormName = res.result.platFormName
+          this.subForm.platFormOrderCode = res.result.platFormOrderCode
           this.subForm.isPlatFormOrder = res.result.isPlatFormOrder
           this.subForm.orderTypeName = res.result.orderTypeName
           this.subForm.orderType = res.result.orderType
@@ -627,18 +628,55 @@ export default {
           claimsOcrApi({ fileName: resp.fileName })
             .then(async res => {
               if (res.status) {
-                this.ocrObj = res.result || {}
-                this.ocrObj.ocrBillCode = res.result.billCode || ''
-                if (!res.result.ocrProductImageBase64) {
-                  this.ocrObj.ocrProductImageBase64 = ''
-                  this.ocrObj.proofOcrFileName = ''
+                let msg = ''
+                let hasError = false
+                if (!res.result || (!res.result.ocrBillCode && !res.result.orderCode)) {
+                  hasError = true
+                  msg = '图片中未识别到运单号及订单号，请重新上传'
+                } else if (res.result.ocrBillCode && res.result.ocrBillCode !== that.subForm.billCode) {
+                  hasError = true
+                  msg = '图片的运单号与您发起理赔的运单号不符，请重新上传'
+                } else if (res.result.orderCode && res.result.orderCode !== that.subForm.platFormOrderCode) {
+                  hasError = true
+                  msg = '图片的订单号与您发起理赔的订单号不符，请重新上传'
+                } else if (!res.result.productAmount) {
+                  hasError = true
+                  msg = '未识别到实收金额，请重新上传'
+                }
+                if (hasError) {
+                  that.ocrObj = {}
+                  that.subForm.proofFileName = ''
+                  that.subForm.proofFileNameUrl = ''
+                  uni.showModal({
+                    title: '提示',
+                    content: msg,
+                    cancelText: '取消',
+                    confirmText: '重新上传',
+                    confirmColor: '#0659EE',
+                    cancelColor: '#999',
+                    success: res => {
+                      if (res.confirm) {
+                        this.handleChooseImage()
+                      }
+                    }
+                  })
                   return
                 }
-                this.ocrObj.ocrProductImageBase64 = `data:image/png;base64,${res.result.ocrProductImageBase64}`
-                await this.base64ToPath(this.ocrObj.ocrProductImageBase64)
+                // this.ocrObj.orderCode = res.result.claimProofRecordList[0].partnerOrderCode
+                // this.ocrObj.ocrBillCode = res.result.claimProofRecordList[0].billCode
+                that.ocrObj = res.result || {}
+                that.ocrObj.ocrBillCode = res.result.billCode || ''
+                if (!res.result.ocrProductImageBase64) {
+                  that.ocrObj.ocrProductImageBase64 = ''
+                  that.ocrObj.proofOcrFileName = ''
+                  return
+                }
+                that.ocrObj.ocrProductImageBase64 = `data:image/png;base64,${res.result.ocrProductImageBase64}`
+                await that
+                  .base64ToPath(this.ocrObj.ocrProductImageBase64)
                   .then(data => {
                     console.log(data)
-                    this.upLoadOcrImage(data)
+                    that.upLoadOcrImage(data)
                   })
                   .catch(e => {
                     console.log(e)
@@ -647,7 +685,9 @@ export default {
                     uni.hideLoading()
                   })
               } else {
-                this.ocrObj = {}
+                that.ocrObj = {}
+                that.subForm.proofFileName = ''
+                that.subForm.proofFileNameUrl = ''
                 uni.showModal({
                   title: '提示',
                   content: '请求超时，请重新上传',
@@ -657,7 +697,7 @@ export default {
                   cancelColor: '#999',
                   success: res => {
                     if (res.confirm) {
-                      this.handleChooseImage()
+                      that.handleChooseImage()
                     }
                   }
                 })
