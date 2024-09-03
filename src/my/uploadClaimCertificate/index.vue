@@ -490,12 +490,12 @@ export default {
           }
         } else {
           showTip(res.message)
-          if (res.status === -1) {
+          if (res.statusCode === -1) {
             setTimeout(() => {
               uni.redirectTo({
                 url: '/my/afterSalesList/index'
               })
-            }, 1000)
+            }, 700)
           }
         }
       })
