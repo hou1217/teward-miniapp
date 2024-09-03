@@ -96,7 +96,7 @@
               </view>
             </view>
             <view
-              v-if="ocrObj.orderCode || ocrObj.ocrBillCode || ocrObj.productName || ocrObj.productAmount"
+              v-if="ocrObj.ocrOrderCode || ocrObj.ocrBillCode || ocrObj.productName || ocrObj.productAmount"
               class="ai-info"
             >
               <view class="point"></view>
@@ -110,7 +110,7 @@
               </view>
               <view class="ai-detail">
                 <view class="ai-ocr-info">
-                  <view v-if="ocrObj.orderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.orderCode }}</view>
+                  <view v-if="ocrObj.ocrOrderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.ocrOrderCode }}</view>
                   <view v-if="ocrObj.ocrBillCode" class="ai-ocr-info-text">运单号：{{ ocrObj.ocrBillCode }}</view>
                   <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view>
                   <view v-if="ocrObj.productAmount" class="ai-ocr-info-text"
@@ -397,7 +397,7 @@ export default {
       })
       submitClaimProofApi({
         ...this.subForm,
-        orderCode: this.ocrObj.orderCode || '',
+        ocrOrderCode: this.ocrObj.ocrOrderCode || '',
         ocrBillCode: this.ocrObj.ocrBillCode || '',
         ocrResultSign: this.ocrObj.ocrResultSign || '',
         proofOcrFileName: this.ocrObj.proofOcrFileName || '',
@@ -468,7 +468,7 @@ export default {
             this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
             this.ocrObj.productAmount = res.result.claimProofRecordList[0].productAmount
-            this.ocrObj.orderCode = res.result.claimProofRecordList[0].partnerOrderCode
+            this.ocrObj.ocrOrderCode = res.result.claimProofRecordList[0].partnerOrderCode
             this.ocrObj.ocrBillCode = res.result.claimProofRecordList[0].billCode
             this.ocrObj.productName = res.result.claimProofRecordList[0].productName
             // this.ocrObj.ocrProductImageBase64 = res.result.claimProofRecordList[0].proofOcrFileName
@@ -662,8 +662,6 @@ export default {
                   })
                   return
                 }
-                // this.ocrObj.orderCode = res.result.claimProofRecordList[0].partnerOrderCode
-                // this.ocrObj.ocrBillCode = res.result.claimProofRecordList[0].billCode
                 that.ocrObj = res.result || {}
                 that.ocrObj.ocrBillCode = res.result.billCode || ''
                 if (!res.result.ocrProductImageBase64) {
