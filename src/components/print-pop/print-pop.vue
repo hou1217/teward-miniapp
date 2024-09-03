@@ -674,6 +674,8 @@ export default {
       })
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
+        uni.setStorageSync('selectIncrement', this.selectIncrements)
+        this.$emit('refreshIncrement')
       })
     },
     open(e) {
