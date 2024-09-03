@@ -45,6 +45,7 @@
       :isSafeArea="false"
       @close="closePrintPop"
       @refresh="refreshEvent"
+      @refreshIncrement="refreshIncrement"
     ></print-pop>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
@@ -216,6 +217,9 @@ export default {
     }
   },
   methods: {
+    refreshIncrement() {
+      this.selectIncrement = uni.getStorageSync('selectIncrement') || []
+    },
     closePrintPop() {
       this.printPopVisible = false
     },
