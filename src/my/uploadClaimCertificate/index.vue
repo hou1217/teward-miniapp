@@ -849,6 +849,10 @@ export default {
   top: -10rpx;
   right: -10rpx;
 }
+.close {
+  z-index: 99;
+  height: 40rpx;
+}
 .close-media-img {
   width: 32rpx;
   height: 32rpx;
