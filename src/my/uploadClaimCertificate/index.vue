@@ -663,6 +663,7 @@ export default {
                   return
                 }
                 that.ocrObj = res.result || {}
+                that.ocrObj.ocrOrderCode = res.result.orderCode || ''
                 that.ocrObj.ocrBillCode = res.result.billCode || ''
                 if (!res.result.ocrProductImageBase64) {
                   that.ocrObj.ocrProductImageBase64 = ''
