@@ -141,7 +141,7 @@
                 <zto-tooltip
                   ref="tooltip3"
                   class="wen-pop"
-                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4"
+                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4"
                   placement="top"
                   :visible.sync="isPriceShow"
                 >
@@ -209,7 +209,7 @@
                 <zto-tooltip
                   ref="tooltip3"
                   class="wen-pop"
-                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4"
+                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4"
                   placement="top"
                   :visible.sync="isGoodsShow"
                 >
