@@ -419,6 +419,10 @@ export default {
           return
         }
       }
+      if (!this.subForm.productFileList || this.subForm.productFileList.length === 0) {
+        showTip('请上传内物证明')
+        return
+      }
       uni.showLoading({
         title: '提交中'
       })
