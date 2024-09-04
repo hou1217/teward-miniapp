@@ -96,7 +96,7 @@
               </view>
             </view>
             <view
-              v-if="ocrObj.orderCode || ocrObj.ocrBillCode || ocrObj.productName || ocrObj.productAmount"
+              v-if="ocrObj.ocrOrderCode || ocrObj.ocrBillCode || ocrObj.productName || ocrObj.productAmount"
               class="ai-info"
             >
               <view class="point"></view>
@@ -110,7 +110,7 @@
               </view>
               <view class="ai-detail">
                 <view class="ai-ocr-info">
-                  <view v-if="ocrObj.orderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.orderCode }}</view>
+                  <view v-if="ocrObj.ocrOrderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.ocrOrderCode }}</view>
                   <view v-if="ocrObj.ocrBillCode" class="ai-ocr-info-text">运单号：{{ ocrObj.ocrBillCode }}</view>
                   <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view>
                   <view v-if="ocrObj.productAmount" class="ai-ocr-info-text"
@@ -141,7 +141,7 @@
                 <zto-tooltip
                   ref="tooltip3"
                   class="wen-pop"
-                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4"
+                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4"
                   placement="top"
                   :visible.sync="isPriceShow"
                 >
@@ -205,11 +205,11 @@
           <view class="check-item-text upload">
             <view class="check-titler">
               <view class="check-titler-left">
-                <view>上传内物证明<text>(最多上传2张)</text></view>
+                <view>内物证明<text>(最多上传2张)</text></view>
                 <zto-tooltip
                   ref="tooltip3"
                   class="wen-pop"
-                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、gif、mp4"
+                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4"
                   placement="top"
                   :visible.sync="isGoodsShow"
                 >
@@ -308,18 +308,20 @@
       </view>
     </view>
     <sample-pop v-if="showSampleVisible" @close="closeSamplePop"></sample-pop>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 <script>
 import { encryptMobile, isMobile, showTip } from '@/utils/util'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import SamplePop from '@/my/uploadClaimCertificate/sample-pop.vue'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { queryClaimProofDetailApi, claimsOcrApi, submitClaimProofApi } from '@/api/quickRefund/quickRefund'
 
 const app = getApp()
 export default {
   name: 'uploadClaimCertificate',
-  components: { SamplePop },
+  components: { SamplePop, PrivacyPop },
   mixins: [imageRecognitionMixin],
   data() {
     return {
@@ -390,17 +392,44 @@ export default {
         showTip('请输入正确格式的手机号')
         return
       }
+      // 数字校验
+      const isNum = /^\d+(\.\d+)?$/
+      if (!isNum.test(this.subForm.lossAmount)) {
+        uni.showToast({
+          title: '请输入数字',
+          icon: 'none'
+        })
+        return
+      }
+      if (Number(this.subForm.lossAmount) > 500000 || Number(this.subForm.lossAmount) <= 0) {
+        uni.showToast({
+          title: '物品价值必须0-500000元范围内',
+          icon: 'none'
+        })
+        return
+      }
+      // 小数数值支持小数点后2位
+      const reg = /^\d+\.\d{0,2}$/
+      if (this.subForm.lossAmount.indexOf('.') !== -1) {
+        if (!reg.test(this.subForm.lossAmount)) {
+          uni.showToast({
+            title: '支持小数点后2位',
+            icon: 'none'
+          })
+          return
+        }
+      }
       uni.showLoading({
         title: '提交中'
       })
       submitClaimProofApi({
         ...this.subForm,
-        orderCode: this.ocrObj.orderCode,
-        ocrBillCode: this.ocrObj.ocrBillCode,
-        ocrResultSign: this.ocrObj.ocrResultSign,
-        proofOcrFileName: this.ocrObj.proofOcrFileName,
-        productName: this.ocrObj.productName,
-        productAmount: this.ocrObj.productAmount.toFixed(2)
+        ocrOrderCode: this.ocrObj.ocrOrderCode || '',
+        ocrBillCode: this.ocrObj.ocrBillCode || '',
+        ocrResultSign: this.ocrObj.ocrResultSign || '',
+        proofOcrFileName: this.ocrObj.proofOcrFileName || '',
+        productName: this.ocrObj.productName || '',
+        productAmount: this.ocrObj.productAmount ? this.ocrObj.productAmount.toFixed(2) : this.ocrObj.productAmount
       })
         .then(res => {
           uni.hideLoading({
@@ -444,10 +473,20 @@ export default {
         workCode: this.options.workCode
       }).then(async res => {
         if (res.status) {
+          if (res.result.orderStatusCode === 'third_finished') {
+            showTip('工单已完结')
+            setTimeout(() => {
+              uni.redirectTo({
+                url: '/my/afterSalesList/index'
+              })
+            }, 700)
+            return
+          }
           this.subForm.incidentId = res.result.incidentId
           this.subForm.workCode = res.result.workCode
           this.subForm.billCode = res.result.billCode
           this.subForm.platFormName = res.result.platFormName
+          this.subForm.platFormOrderCode = res.result.platFormOrderCode
           this.subForm.isPlatFormOrder = res.result.isPlatFormOrder
           this.subForm.orderTypeName = res.result.orderTypeName
           this.subForm.orderType = res.result.orderType
@@ -456,7 +495,7 @@ export default {
             this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
             this.ocrObj.productAmount = res.result.claimProofRecordList[0].productAmount
-            this.ocrObj.orderCode = res.result.claimProofRecordList[0].partnerOrderCode
+            this.ocrObj.ocrOrderCode = res.result.claimProofRecordList[0].partnerOrderCode
             this.ocrObj.ocrBillCode = res.result.claimProofRecordList[0].billCode
             this.ocrObj.productName = res.result.claimProofRecordList[0].productName
             // this.ocrObj.ocrProductImageBase64 = res.result.claimProofRecordList[0].proofOcrFileName
@@ -616,18 +655,54 @@ export default {
           claimsOcrApi({ fileName: resp.fileName })
             .then(async res => {
               if (res.status) {
-                this.ocrObj = res.result
-                this.ocrObj.ocrBillCode = res.result.billCode || ''
-                if (!res.result.ocrProductImageBase64) {
-                  this.ocrObj.ocrProductImageBase64 = ''
-                  this.ocrObj.proofOcrFileName = ''
+                let msg = ''
+                let hasError = false
+                if (!res.result || (!res.result.ocrBillCode && !res.result.orderCode)) {
+                  hasError = true
+                  msg = '图片中未识别到运单号及订单号，请重新上传'
+                } else if (res.result.ocrBillCode && res.result.ocrBillCode !== that.subForm.billCode) {
+                  hasError = true
+                  msg = '图片的运单号与您发起理赔的运单号不符，请重新上传'
+                } else if (res.result.orderCode && res.result.orderCode !== that.subForm.platFormOrderCode) {
+                  hasError = true
+                  msg = '图片的订单号与您发起理赔的订单号不符，请重新上传'
+                } else if (!res.result.productAmount) {
+                  hasError = true
+                  msg = '未识别到实收金额，请重新上传'
+                }
+                if (hasError) {
+                  that.ocrObj = {}
+                  that.subForm.proofFileName = ''
+                  that.subForm.proofFileNameUrl = ''
+                  uni.showModal({
+                    title: '提示',
+                    content: msg,
+                    cancelText: '取消',
+                    confirmText: '重新上传',
+                    confirmColor: '#0659EE',
+                    cancelColor: '#999',
+                    success: res => {
+                      if (res.confirm) {
+                        this.handleChooseImage()
+                      }
+                    }
+                  })
                   return
                 }
-                this.ocrObj.ocrProductImageBase64 = `data:image/png;base64,${res.result.ocrProductImageBase64}`
-                await this.base64ToPath(this.ocrObj.ocrProductImageBase64)
+                that.ocrObj = res.result || {}
+                that.ocrObj.ocrOrderCode = res.result.orderCode || ''
+                that.ocrObj.ocrBillCode = res.result.billCode || ''
+                if (!res.result.ocrProductImageBase64) {
+                  that.ocrObj.ocrProductImageBase64 = ''
+                  that.ocrObj.proofOcrFileName = ''
+                  return
+                }
+                that.ocrObj.ocrProductImageBase64 = `data:image/png;base64,${res.result.ocrProductImageBase64}`
+                await that
+                  .base64ToPath(this.ocrObj.ocrProductImageBase64)
                   .then(data => {
                     console.log(data)
-                    this.upLoadOcrImage(data)
+                    that.upLoadOcrImage(data)
                   })
                   .catch(e => {
                     console.log(e)
@@ -636,7 +711,9 @@ export default {
                     uni.hideLoading()
                   })
               } else {
-                this.ocrObj = {}
+                that.ocrObj = {}
+                that.subForm.proofFileName = ''
+                that.subForm.proofFileNameUrl = ''
                 uni.showModal({
                   title: '提示',
                   content: '请求超时，请重新上传',
@@ -646,7 +723,7 @@ export default {
                   cancelColor: '#999',
                   success: res => {
                     if (res.confirm) {
-                      this.handleChooseImage()
+                      that.handleChooseImage()
                     }
                   }
                 })
@@ -847,12 +924,17 @@ export default {
   top: -10rpx;
   right: -10rpx;
 }
+.close {
+  z-index: 99;
+  height: 40rpx;
+}
 .close-media-img {
   width: 32rpx;
   height: 32rpx;
   position: absolute;
   top: 0;
   right: 0;
+  z-index: 100;
 }
 
 .img {
