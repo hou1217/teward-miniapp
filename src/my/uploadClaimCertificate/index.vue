@@ -392,6 +392,33 @@ export default {
         showTip('请输入正确格式的手机号')
         return
       }
+      // 数字校验
+      const isNum = /^\d+(\.\d+)?$/
+      if (!isNum.test(this.subForm.lossAmount)) {
+        uni.showToast({
+          title: '请输入数字',
+          icon: 'none'
+        })
+        return
+      }
+      if (Number(this.subForm.lossAmount) > 500000 || Number(this.subForm.lossAmount) <= 0) {
+        uni.showToast({
+          title: '物品价值必须0-500000元范围内',
+          icon: 'none'
+        })
+        return
+      }
+      // 小数数值支持小数点后2位
+      const reg = /^\d+\.\d{0,2}$/
+      if (this.subForm.lossAmount.indexOf('.') !== -1) {
+        if (!reg.test(this.subForm.lossAmount)) {
+          uni.showToast({
+            title: '支持小数点后2位',
+            icon: 'none'
+          })
+          return
+        }
+      }
       uni.showLoading({
         title: '提交中'
       })
