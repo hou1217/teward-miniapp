@@ -495,6 +495,7 @@ export default {
           this.subForm.orderTypeName = res.result.orderTypeName
           this.subForm.orderType = res.result.orderType
           if (res.result.claimProofRecordList && res.result.claimProofRecordList.length > 0) {
+            showTip('已上传过一次理赔证明，可修改再次上传')
             this.subForm.proofFileName = res.result.claimProofRecordList[0].proofFileName
             this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
