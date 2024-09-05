@@ -126,7 +126,112 @@
         <span v-if="!payTyper" class="tag-item">无法充值</span>
         <view class="paytype-icon select" :class="{ radio: payTyper, noselect: !payTyper }"></view>
       </view>
-      <view
+      <block v-if="!isSettlementMode">
+        <view
+          v-for="(item, index) in payTypeList"
+          :key="index"
+          class="paytype-box"
+          :class="
+            item.status !== 'enable' ||
+            (item.status === 'enable' && (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item)))
+              ? 'paytype-box-gray'
+              : ''
+          "
+          @click="onChangePayType(item)"
+        >
+          <view
+            class="paytype-icon"
+            :class="
+              PAY_TYPE_CHANNEL_OBJ[item.payType].logo +
+                (item.status !== 'enable' ||
+                (item.status === 'enable' && (getSiteAmountNotEnoughPayTypeStatus(item) || !!item.balanceIsNotEnough))
+                  ? '-gray'
+                  : '')
+            "
+          ></view>
+          <view class="paytype-name">
+            <view class="paytype-name-top">
+              <span class="pay-name-left">{{ item.payTypeName }}&nbsp;{{ '' }}</span>
+              <span
+                v-if="
+                  item.payType !== PAY_TYPE_CHANNEL.WEIXIN &&
+                    item.payType !== PAY_TYPE_CHANNEL.ALIPAY &&
+                    item.payType !== PAY_TYPE_CHANNEL.SETTLEMENTMODE &&
+                    item.balance !== null &&
+                    item.balance !== undefined &&
+                    item.balance !== ''
+                "
+                class="name-yu-e"
+              >
+                (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
+              >
+              <span
+                v-for="(subitem, idex) in item.tags"
+                :key="idex"
+                class="tag-item"
+                :class="{
+                  hot: subitem === '推荐' || subitem === '0手续费',
+                  hidden:
+                    item.status === 'enable' &&
+                    isSiteAmountNotEnough &&
+                    ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
+                      payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
+                }"
+              >
+                {{ subitem }}
+              </span>
+
+              <span
+                v-if="
+                  item.status === 'enable' &&
+                    (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
+                    isOverdraftSiteAmount &&
+                    isSiteAmountNotEnough
+                "
+                class="tag-item"
+                >不支持</span
+              >
+              <span
+                v-else-if="
+                  item.status === 'enable' &&
+                    isSiteAmountNotEnough &&
+                    ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
+                      payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
+                "
+                class="tag-item"
+                >无法充值</span
+              >
+              <span v-else-if="item.status === 'enable' && getPayTypeStatus(item)" class="tag-item">余额不足</span>
+            </view>
+
+            <view
+              v-if="item.payType === PAY_TYPE_CHANNEL.PRWALLET && (item.accountName || item.siteName)"
+              class="paytype-bottom"
+            >
+              {{ item.accountName || '' }} | {{ item.siteName || '' }}
+            </view>
+          </view>
+          <view
+            v-if="item.payType === PAY_TYPE_CHANNEL.WALLET || item.payType === PAY_TYPE_CHANNEL.PRWALLET"
+            class="paytype-icon select"
+            :class="{
+              radio: item.status === 'enable' && payTyper === item.payType,
+              noselect:
+                item.status !== 'enable' ||
+                (payTyper !== item.payType && (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item)))
+            }"
+          ></view>
+          <view
+            v-else
+            class="paytype-icon select"
+            :class="{
+              radio: item.status === 'enable' && payTyper === item.payType,
+              noselect: item.status !== 'enable' || getSiteAmountNotEnoughPayTypeStatus(item)
+            }"
+          ></view>
+        </view>
+      </block>
+      <!-- <view
         v-if="!isSettlementMode"
         class="paytype-box"
         :class="!payTyper ? 'paytype-box-gray' : ''"
@@ -137,7 +242,7 @@
         <view class="paytype-hint">0手续费</view>
         <span v-if="!payTyper" class="tag-item">无法充值</span>
         <view class="paytype-icon select" :class="{ radio: payTyper, noselect: !payTyper }"></view>
-      </view>
+      </view> -->
     </view>
     <view class="space-empty"></view>
     <view v-if="!isInputFocus" class="pay-agreement" @tap="choiceAgreement">
@@ -193,7 +298,7 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
-import { PAY_TYPE } from '@/constants/constants'
+import { PAY_TYPE, PAY_TYPE_CHANNEL, PAY_TYPE_CHANNEL_OBJ } from '@/constants/constants'
 import agreement from '../components/agreement'
 import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
 import { showTip, debounce } from '@/utils/util'
@@ -256,6 +361,17 @@ export default {
       const flag =
         mulPayPriceSite && mulPayPriceSite.length && mulPayPriceSite[0].settlementMode === PAY_TYPE.OFFLINEMONTHLY
       return flag
+    },
+    payTypeList() {
+      const { mulPayPriceSite } = this
+      if (mulPayPriceSite && mulPayPriceSite.length > 0) {
+        let payTypeList = mulPayPriceSite[0].payTypeList || []
+        payTypeList = payTypeList.map(
+          el => el.payType === PAY_TYPE_CHANNEL.ALIPAY || el.payType === PAY_TYPE_CHANNEL.WALLET
+        )
+        return payTypeList
+      }
+      return []
     },
     mulPayPriceSiteArr() {
       const { mulPayPriceSite } = this
