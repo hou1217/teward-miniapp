@@ -661,18 +661,9 @@ export default {
               if (res.status) {
                 let msg = ''
                 let hasError = false
-                if (!res.result || (!res.result.ocrBillCode && !res.result.orderCode)) {
+                if (!res.result || (!res.result.billCode && !res.result.orderCode)) {
                   hasError = true
                   msg = '图片中未识别到运单号及订单号，请重新上传'
-                } else if (res.result.ocrBillCode && res.result.ocrBillCode !== that.subForm.billCode) {
-                  hasError = true
-                  msg = '图片的运单号与您发起理赔的运单号不符，请重新上传'
-                } else if (res.result.orderCode && res.result.orderCode !== that.subForm.platFormOrderCode) {
-                  hasError = true
-                  msg = '图片的订单号与您发起理赔的订单号不符，请重新上传'
-                } else if (!res.result.productAmount) {
-                  hasError = true
-                  msg = '未识别到实收金额，请重新上传'
                 }
                 if (hasError) {
                   that.ocrObj = {}
