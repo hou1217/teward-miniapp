@@ -83,7 +83,7 @@
               v-model="SAddress.address"
               :isFocusName="isFocusAddress"
               :title="'详细地址'"
-              :maxlength="50"
+              :maxlength="100"
               :placeholdStr="'请输入详细地址'"
               :errName="errMsgObj.errAddress"
               @tapInputName="tapInputAddress"
@@ -156,6 +156,7 @@ import { getPropertiesFromApollo } from '@/api/userInfo'
 
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import { isAllFullS } from '@/utils/validateInfo'
+import { REGEXP } from '@/utils/validation'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
@@ -171,8 +172,7 @@ export default {
   mixins: [commonMixin, locationCommon],
   data() {
     return {
-      mobileRules:
-        '^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$',
+      mobileRules: REGEXP.mobileOrPhone,
       pageName: 'editAddress',
       fromType: null, // 来源类型 // isEdit: 0, // 来源类型(edit) // receiverIndex: '', // edit: {}, // 表单数据
       isFocusName: false, // 是否聚焦 姓名
@@ -318,12 +318,9 @@ export default {
         apolloKey: 'xcxgateway.orderPhoneRegex'
       }).then(res => {
         if (res.status) {
-          this.mobileRules =
-            res.result ||
-            '^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$'
+          this.mobileRules = res.result || REGEXP.mobileOrPhone
         } else {
-          this.mobileRules =
-            '^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$'
+          this.mobileRules = REGEXP.mobileOrPhone
         }
       })
     },
@@ -459,7 +456,7 @@ export default {
               address.district = temp.district
             }
             if (temp.address) {
-              address.address = temp.address.slice(0, 50)
+              address.address = temp.address.slice(0, 100)
             }
             this.address = {
               ...this.address,
@@ -786,8 +783,8 @@ export default {
     },
     inputAddress(e) {
       let val = e
-      if (val && val.length > 50) {
-        val = val.slice(0, 50)
+      if (val && val.length > 100) {
+        val = val.slice(0, 100)
       }
       this.address = {
         ...this.address,
@@ -826,8 +823,8 @@ export default {
         errAddress = '请填写详细地址'
       } else if (!address || !address.match(/[\u2E80-\uFE4F]/g) || address.match(/[\u2E80-\uFE4F]/g).length < 4) {
         errAddress = '详细地址至少输入4个汉字'
-      } else if (address && address.match(/[\u2E80-\uFE4F]/g).length > 50) {
-        errAddress = '详细地址不能超过50位字符'
+      } else if (address && address.match(/[\u2E80-\uFE4F]/g).length > 100) {
+        errAddress = '详细地址不能超过100位字符'
       }
       this.errMsgObj = {
         ...this.errMsgObj,
