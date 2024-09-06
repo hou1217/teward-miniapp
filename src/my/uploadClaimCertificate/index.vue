@@ -986,7 +986,7 @@ export default {
         justify-content: flex-start;
         align-items: center;
         height: 112rpx;
-        border-bottom: 1rpx solid #ededed;
+        border-bottom: 1rpx solid #f5f5f6;
         &:last-child {
           border: none;
         }

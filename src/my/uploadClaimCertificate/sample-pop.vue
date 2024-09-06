@@ -15,7 +15,7 @@
           <image
             class="sample-image"
             mode="widthFix"
-            src="https://fscdn.zto.com/fs41/M09/CD/25/CgRRbWbNYPCAMS6TAAM36qTEjCU579.png"
+            src="https://fscdn.zto.com/fs8/M03/C8/96/CgRUnWba3luAQTSzAAhPIdStSy0020.png"
           ></image>
         </scroll-view>
       </view>
