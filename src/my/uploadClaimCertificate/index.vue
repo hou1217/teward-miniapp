@@ -497,7 +497,7 @@ export default {
           if (res.result.claimProofRecordList && res.result.claimProofRecordList.length > 0) {
             showTip('已上传过一次理赔证明，可修改再次上传')
             this.subForm.proofFileName = res.result.claimProofRecordList[0].proofFileName
-            this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
+            this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount.toString()
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
             this.ocrObj.productAmount = res.result.claimProofRecordList[0].productAmount
             this.ocrObj.ocrOrderCode = res.result.claimProofRecordList[0].partnerOrderCode
