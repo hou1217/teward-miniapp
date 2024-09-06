@@ -339,7 +339,7 @@ export default {
       if (norFormParam.imageArray && norFormParam.imageArray.length > 0) {
         mediaResourceList = norFormParam.imageArray.map(ele => ele.name)
       }
-      const description = `此件发现【丢失】，期望理赔${norFormParam.refundMoney}元，快件内物品${norFormParam.goodsInfo},麻烦尽快核实。${norFormParam.description}`
+      const description = `此件发现【丢失】，实际损失${norFormParam.refundMoney}元，快件内物品${norFormParam.goodsInfo},麻烦尽快核实。${norFormParam.description}`
       if (validBillCode && validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
