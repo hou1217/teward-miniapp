@@ -191,7 +191,7 @@ export default {
         expressNo: this.selectSheet.expressNo,
         siteCode: this.selectSheet.siteCode,
         electronicAccount: this.selectSheet.electronicAccount,
-        platformId: 'LocalStore'
+        platformId: 'LocalStoreApp'
       })
         .then(res => {
           if (res.status) {
