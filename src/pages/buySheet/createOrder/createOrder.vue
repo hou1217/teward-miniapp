@@ -936,7 +936,6 @@ export default {
         for (let index = 0; index < tempPayTypeData.length; index++) {
           const element = tempPayTypeData[index]
           // 网点余额不足
-          console.log('----getSiteAmountNotEnoughPayTypeStatus:', this.getSiteAmountNotEnoughPayTypeStatus(element))
           if (
             (element.status === 'enable' &&
               ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
@@ -946,7 +945,6 @@ export default {
               element.balanceIsNotEnough === false &&
               !this.getSiteAmountNotEnoughPayTypeStatus(element))
           ) {
-            console.log('----getSiteAmountNotEnoughPayTypeStatus1:', this.getSiteAmountNotEnoughPayTypeStatus(element))
             isHas = true
             this.payTyper = element.payType
             await this.getAmount()
