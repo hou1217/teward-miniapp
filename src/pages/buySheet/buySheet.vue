@@ -461,14 +461,19 @@ export default {
             (result.settlementMode === PAY_TYPE.SPOT && result.unitPrice)
           ) {
             let isSame = true
+            let isSameSite = true
             that.mulPayPrice.forEach(element => {
               if (element.settlementMode !== result.settlementMode) {
                 isSame = false
               }
+              if (element.siteCode !== item.siteCode) {
+                isSameSite = false
+              }
             })
-            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame) {
+            console.log('------isSameSite:', isSameSite)
+            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame && isSameSite) {
               that.handlerMulPayPriceAndSheet(result, index, item)
-            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame) {
+            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame && isSameSite) {
               // 批量选择面单时，需要校验下面单是否有支付宝进件信息
               if (this.isAlipay && result.payTypeList) {
                 let tips = ''
@@ -510,8 +515,8 @@ export default {
                     that.titleTips = '市场部账号与普通电子面单'
                     that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                   } else {
-                    that.titleTips = '与已选面单支付宝账号不同'
-                    that.contentTips = '该面单与已选面单支付宝付款账号不相同，无法同批次充值'
+                    that.titleTips = '温馨提示'
+                    that.contentTips = '与已选面单支付宝付款账号不同，无法同批次充值'
                   }
                   // 弹窗提示
                   that.$refs.dialogPayType.open()
@@ -527,12 +532,20 @@ export default {
                 }
                 that.handlerMulPayPriceAndSheet(result, index, item)
               }
-            } else {
-              that.titleTips = '与已选面单结算方式不同'
-              that.contentTips =
-                '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
+            }
+            if (!isSameSite) {
+              that.titleTips = '温馨提示'
+              that.contentTips = '与已选面单所属网点不同，无法同批次充值'
               // 弹窗提示
               this.$refs.dialogPayType.open()
+              return
+            }
+            if (!isSame) {
+              that.titleTips = '与已选面单结算方式不同'
+              that.contentTips = '与已选面单结算方式不同，无法同批次充值'
+              // 弹窗提示
+              this.$refs.dialogPayType.open()
+              return
             }
           }
         } else {
@@ -554,6 +567,7 @@ export default {
     handlerMulPayPriceAndSheet(result, index, item) {
       const that = this
       result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
+      result.siteCode = item.siteCode
       // 未选中的面单点击储存报价数据
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
       if (idex < 0) {
