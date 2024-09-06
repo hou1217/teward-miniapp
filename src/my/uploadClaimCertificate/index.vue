@@ -450,6 +450,23 @@ export default {
                 url: '/my/afterSalesList/index'
               })
             }, 1000)
+          } else if (res.statusCode === 502 || res.statusCode === '502') {
+            this.ocrObj = {}
+            this.subForm.proofFileName = ''
+            this.subForm.proofFileNameUrl = ''
+            uni.showModal({
+              title: '提示',
+              content: res.message,
+              cancelText: '取消',
+              confirmText: '重新上传',
+              confirmColor: '#0659EE',
+              cancelColor: '#999',
+              success: res => {
+                if (res.confirm) {
+                  this.handleChooseImage()
+                }
+              }
+            })
           } else {
             showTip(res.message)
           }
