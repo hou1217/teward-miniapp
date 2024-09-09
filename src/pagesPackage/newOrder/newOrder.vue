@@ -248,6 +248,7 @@
       :isCourier="isCourier"
       :isSafeArea="true"
       @close="closePrintPop"
+      @refreshIncrement="refreshIncrement"
     ></print-pop>
 
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
@@ -603,6 +604,9 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    refreshIncrement() {
+      this.selectIncrement = uni.getStorageSync('selectIncrement') || []
+    },
     // 获取新用户绑单引导
     async queryEaccountBindGuide() {
       try {
