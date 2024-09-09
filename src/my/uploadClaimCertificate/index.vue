@@ -105,7 +105,11 @@
                   <view v-if="ocrObj.ocrOrderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.ocrOrderCode }}</view>
                   <view v-if="ocrObj.ocrBillCode" class="ai-ocr-info-text">运单号：{{ ocrObj.ocrBillCode }}</view>
                   <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view>
-                  <view v-if="ocrObj.productAmount" class="ai-ocr-info-text"
+                  <view
+                    v-if="
+                      ocrObj.productAmount !== null && ocrObj.productAmount !== '' && ocrObj.productAmount !== undefined
+                    "
+                    class="ai-ocr-info-text"
                     >实收金额：￥{{ ocrObj.productAmount }}</view
                   >
                 </view>
@@ -403,7 +407,12 @@ export default {
         ocrResultSign: this.ocrObj.ocrResultSign || '',
         proofOcrFileName: this.ocrObj.proofOcrFileName || '',
         productName: this.ocrObj.productName || '',
-        productAmount: this.ocrObj.productAmount ? this.ocrObj.productAmount.toFixed(2) : this.ocrObj.productAmount
+        productAmount:
+          this.ocrObj.productAmount !== null &&
+          this.ocrObj.productAmount !== '' &&
+          this.ocrObj.productAmount !== undefined
+            ? Number(this.ocrObj.productAmount.toFixed(2))
+            : this.ocrObj.productAmount
       })
         .then(res => {
           uni.hideLoading({
