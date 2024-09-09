@@ -52,19 +52,11 @@
             <view class="check-titler">
               <view class="check-titler-left">
                 <view>价值证明</view>
-                <zto-tooltip
-                  ref="tooltip3"
-                  class="wen-pop"
-                  content="文件大小≤1M。支持格式：bmp、jpg、jpeg、png"
-                  placement="top"
-                  :visible.sync="isPriceShow"
-                >
-                  <image
-                    class="wen-img"
-                    src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
-                    @tap.stop="sharePriceTips"
-                  ></image>
-                </zto-tooltip>
+                <image
+                  class="wen-img"
+                  src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
+                  @tap.stop="shareGoodsTips('文件大小≤1M。支持格式：bmp、jpg、jpeg、png')"
+                ></image>
               </view>
               <view class="check-titler-right" @tap="showSamplePop">
                 <view>查看示例</view>
@@ -138,19 +130,11 @@
             <view class="check-titler">
               <view class="check-titler-left">
                 <view>价值证明</view>
-                <zto-tooltip
-                  ref="tooltip3"
-                  class="wen-pop"
-                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4"
-                  placement="top"
-                  :visible.sync="isPriceShow"
-                >
-                  <image
-                    class="wen-img"
-                    src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
-                    @tap.stop="sharePriceTips"
-                  ></image>
-                </zto-tooltip>
+                <image
+                  class="wen-img"
+                  src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
+                  @tap.stop="shareGoodsTips('支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4')"
+                ></image>
               </view>
               <view class="check-titler-right"> </view>
             </view>
@@ -179,12 +163,6 @@
                     </cover-view>
                   </video>
                 </template>
-                <!--                <image-->
-                <!--                  class="close-img"-->
-                <!--                  src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"-->
-                <!--                  @tap="onDeleteImage('proofValueFileList', index)"-->
-                <!--                ></image>-->
-                <!--                <image class="img" :src="image.tempPath" mode="aspectFit" />-->
               </view>
               <view v-else class="image-value">
                 <image
@@ -206,19 +184,11 @@
             <view class="check-titler">
               <view class="check-titler-left">
                 <view>内物证明<text>(最多上传2张)</text></view>
-                <zto-tooltip
-                  ref="tooltip3"
-                  class="wen-pop"
-                  content="支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4"
-                  placement="top"
-                  :visible.sync="isGoodsShow"
-                >
-                  <image
-                    class="wen-img"
-                    src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
-                    @tap.stop="shareGoodsTips"
-                  ></image>
-                </zto-tooltip>
+                <image
+                  class="wen-img"
+                  src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
+                  @tap.stop="shareGoodsTips('支持图片、视频格式。支持格式：bmp、jpg、jpeg、png、mp4')"
+                ></image>
               </view>
               <view class="check-titler-right"> </view>
             </view>
@@ -445,11 +415,35 @@ export default {
               icon: 'none'
             })
             app.globalData.zcatTrack('卡片跳转理赔上传-提交成功-跳转售后列表')
+            if (this.options.from === 'detail') {
+              uni.navigateBack({
+                delta: 1
+              })
+              return
+            }
             setTimeout(() => {
               uni.redirectTo({
-                url: '/my/afterSalesList/index'
+                url: `/my/afterSalesDetail/index?billCode=${this.subForm.billCode || ''}&workCode=${this.options
+                  .workCode || ''}`
               })
             }, 1000)
+          } else if (res.statusCode === 502 || res.statusCode === '502') {
+            this.ocrObj = {}
+            this.subForm.proofFileName = ''
+            this.subForm.proofFileNameUrl = ''
+            uni.showModal({
+              title: '提示',
+              content: res.message,
+              cancelText: '取消',
+              confirmText: '重新上传',
+              confirmColor: '#0659EE',
+              cancelColor: '#999',
+              success: res => {
+                if (res.confirm) {
+                  this.handleChooseImage()
+                }
+              }
+            })
           } else {
             showTip(res.message)
           }
@@ -495,8 +489,9 @@ export default {
           this.subForm.orderTypeName = res.result.orderTypeName
           this.subForm.orderType = res.result.orderType
           if (res.result.claimProofRecordList && res.result.claimProofRecordList.length > 0) {
+            showTip('已上传过一次理赔证明，可修改再次上传')
             this.subForm.proofFileName = res.result.claimProofRecordList[0].proofFileName
-            this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount
+            this.subForm.lossAmount = res.result.claimProofRecordList[0].lossAmount.toString()
             this.subForm.description = res.result.claimProofRecordList[0].descriptions
             this.ocrObj.productAmount = res.result.claimProofRecordList[0].productAmount
             this.ocrObj.ocrOrderCode = res.result.claimProofRecordList[0].partnerOrderCode
@@ -556,12 +551,15 @@ export default {
       }
       this.isPriceShow = true
     },
-    shareGoodsTips() {
-      if (this.isGoodsShow) {
-        this.isGoodsShow = false
-        return
-      }
-      this.isGoodsShow = true
+    shareGoodsTips(msg) {
+      uni.showModal({
+        title: '提示',
+        content: msg,
+        showCancel: false,
+        confirmText: '我知道了',
+        confirmColor: '#0659EE',
+        success: res => {}
+      })
     },
     getMedialType(mediaName) {
       const ext = mediaName.split('.')[1].toLowerCase()
@@ -988,7 +986,7 @@ export default {
         justify-content: flex-start;
         align-items: center;
         height: 112rpx;
-        border-bottom: 1rpx solid #e6e6e6;
+        border-bottom: 1rpx solid #f5f5f6;
         &:last-child {
           border: none;
         }

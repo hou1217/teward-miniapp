@@ -1172,33 +1172,41 @@ export default {
     goUploadClaim(options) {
       app.globalData.zcatTrack('售后-上传理赔证明-卡片跳转上传理赔证明', options.wxRoomId || '')
       console.log('goUploadClaim options============', options)
-      getWxRoomBoundUserInfoApi({
-        wxRoomId: options.wxRoomId
-      }).then(res => {
-        if (res.status) {
-          console.log('goUploadClaim res============', res)
-          if (res.result && res.result.nickName) {
-            console.log('navigateTo goUploadClaim============', options)
-            uni.reLaunch({
-              url: `/my/uploadClaimCertificate/index?action=${options.action}&billCode=${options.billCode ||
-                ''}&workCode=${options.workCode}&wxRoomId=${options.wxRoomId}`
-            })
-          } else {
-            setTimeout(() => {
-              uni.navigateTo({
-                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${
-                  options.wxRoomId
-                }&billCode=${options.billCode || ''}&workCode=${options.workCode}`
+      if (app.globalData.store.getters.grayMap.wxNickNameNoNeedBoundGray) {
+        uni.reLaunch({
+          url: `/my/uploadClaimCertificate/index?action=${options.action}&billCode=${options.billCode || ''}&workCode=${
+            options.workCode
+          }&wxRoomId=${options.wxRoomId}`
+        })
+      } else {
+        getWxRoomBoundUserInfoApi({
+          wxRoomId: options.wxRoomId
+        }).then(res => {
+          if (res.status) {
+            console.log('goUploadClaim res============', res)
+            if (res.result && res.result.nickName) {
+              console.log('navigateTo goUploadClaim============', options)
+              uni.reLaunch({
+                url: `/my/uploadClaimCertificate/index?action=${options.action}&billCode=${options.billCode ||
+                  ''}&workCode=${options.workCode}&wxRoomId=${options.wxRoomId}`
               })
-            }, 500)
+            } else {
+              setTimeout(() => {
+                uni.navigateTo({
+                  url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${
+                    options.wxRoomId
+                  }&billCode=${options.billCode || ''}&workCode=${options.workCode}`
+                })
+              }, 500)
+            }
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none'
+            })
           }
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none'
-          })
-        }
-      })
+        })
+      }
     },
     goAfterSaleDetail(options) {
       app.globalData.zcatTrack('售后-订单详情-卡片跳转订单详情', options.wxRoomId)
