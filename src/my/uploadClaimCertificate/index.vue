@@ -332,7 +332,7 @@ export default {
     const title = 'ai识别价值证明、理赔快速处理'
     const path = `/my/uploadClaimCertificate/index?action=${this.options.action || ''}&workCode=${this.options
       .workCode || ''}&wxRoomId=${this.options.wxRoomId || ''}&billCode=${this.options.billCode || ''}`
-    const imageUrl = 'https://fscdn.zto.com/fs8/M05/60/F4/CgRUnWbMHxaAI5WOAAGKlixpoPE577.png'
+    const imageUrl = 'https://fscdn.zto.com/fs8/M04/15/8D/CgRUnWbeZtmAVXoLAAIAlaR2RvE631.png'
     // title = info.title
     // path = info.path
     // imageUrl = info.imageUrl
