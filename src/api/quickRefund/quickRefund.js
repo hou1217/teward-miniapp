@@ -50,3 +50,15 @@ export const getWxRoomBoundUserInfoApi = params => {
 export const updateWxRoomUserNickNameApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/updateWxRoomUserNickName`, { data: params }, '1')
 }
+// 查询理赔举证详情接口
+export const queryClaimProofDetailApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryClaimProofDetail`, { data: params }, '1')
+}
+// 理赔上传理赔举证
+export const submitClaimProofApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/submitClaimProof`, { data: params }, '1')
+}
+// 价值证明orc识别接口
+export const claimsOcrApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/claimsOcr`, { data: params }, '1')
+}

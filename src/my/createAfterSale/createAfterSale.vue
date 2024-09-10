@@ -332,7 +332,7 @@ export default {
       }
       if (!claimAmount) {
         uni.showToast({
-          title: '请输入期望理赔金额',
+          title: '请输入金额',
           icon: 'none'
         })
         return
@@ -701,7 +701,7 @@ export default {
       }
       if (Number(claimAmount) > 500000 || Number(claimAmount) <= 0) {
         uni.showToast({
-          title: '期望理赔金额必须0~500000元范围内',
+          title: '物品价值必须0-500000元范围内',
           icon: 'none'
         })
         return false

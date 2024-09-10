@@ -10,8 +10,14 @@
         </view>
       </view>
       <view v-if="status === 2 && afterSalesDetail.isArbPseudoData !== '1'" class="submit-box">
-        <view class="middle-container" @click.stop="replySite">
+        <view v-if="!isClaim" class="middle-container" @click.stop="replySite">
           <text>回复网点</text>
+        </view>
+        <view v-if="isClaim" class="left-container half-width" @click.stop="concelBack">
+          <text>回复网点</text>
+        </view>
+        <view v-if="isClaim" class="right-container half-width" @click.stop="goUploadClaim">
+          <text>上传理赔证明</text>
         </view>
       </view>
       <view v-if="status === 3" class="submit-box">
@@ -49,6 +55,9 @@ export default {
     return {}
   },
   computed: {
+    isClaim() {
+      return ['claim_damaged', 'claim_shortage', 'claim_loss'].includes(this.afterSalesDetail.orderType)
+    },
     status() {
       const { afterSalesDetail, typeCodes } = this
       const isFlag = typeCodes.includes(afterSalesDetail.orderType)
@@ -70,6 +79,9 @@ export default {
 
   mounted() {},
   methods: {
+    goUploadClaim() {
+      this.$emit('goUploadClaim')
+    },
     concelBack() {
       this.$emit('concelBack')
     },
@@ -126,6 +138,9 @@ export default {
       display: flex;
       align-items: center;
       justify-content: center;
+      &.half-width {
+        width: 330rpx;
+      }
     }
     .right-container {
       width: 434rpx;
@@ -143,6 +158,9 @@ export default {
       justify-content: center;
       &.disabled {
         opacity: 0.5;
+      }
+      &.half-width {
+        width: 330rpx;
       }
     }
     .middle-container {
