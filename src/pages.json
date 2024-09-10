@@ -926,6 +926,15 @@
       "root": "my",
       "pages": [
         {
+          "path": "uploadClaimCertificate/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "上传理赔证明"
+          }
+        },
+        {
           "path": "inputNewAddress/index",
           "style": {
             "navigationBarTextStyle": "black",

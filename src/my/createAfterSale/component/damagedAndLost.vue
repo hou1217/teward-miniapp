@@ -34,7 +34,7 @@
             </view>
           </view>
           <view class="checkitem jusbetten">
-            <view class="checklabelqiwang">期望理赔金额</view>
+            <view class="checklabelqiwang">实际损失金额</view>
             <view class="checkinput">
               <input
                 v-model="subForm.claimAmount"
@@ -196,7 +196,7 @@ export default {
       }
       if (Number(claimAmount) > 500000 || Number(claimAmount) <= 0) {
         uni.showToast({
-          title: '期望理赔金额必须0~500000元范围内',
+          title: '物品价值必须0-500000元范围内',
           icon: 'none'
         })
         return
