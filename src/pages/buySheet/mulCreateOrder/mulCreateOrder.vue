@@ -139,7 +139,9 @@
           :class="
             item.status !== 'enable' ||
             (item.status === 'enable' &&
-              (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item) || isSalesmanNamePriceArr.length))
+              (getSiteAmountNotEnoughPayTypeStatus(item) ||
+                getPayTypeStatus(item) ||
+                (item.payType === PAY_TYPE_CHANNEL.WALLET && isSalesmanNamePriceArr.length)))
               ? 'paytype-box-gray'
               : ''
           "
@@ -153,7 +155,7 @@
                 (item.status === 'enable' &&
                   (getSiteAmountNotEnoughPayTypeStatus(item) ||
                     !!item.balanceIsNotEnough ||
-                    isSalesmanNamePriceArr.length))
+                    (item.payType === PAY_TYPE_CHANNEL.WALLET && isSalesmanNamePriceArr.length)))
                   ? '-gray'
                   : '')
             "
@@ -229,7 +231,7 @@
                 (payTyper !== item.payType &&
                   (getSiteAmountNotEnoughPayTypeStatus(item) ||
                     getPayTypeStatus(item) ||
-                    isSalesmanNamePriceArr.length))
+                    (item.payType === PAY_TYPE_CHANNEL.WALLET && isSalesmanNamePriceArr.length)))
             }"
           ></view>
           <view
@@ -543,7 +545,10 @@ export default {
     getDefaultPayType() {
       if (this.payTypeList && this.payTypeList.length > 0) {
         const item = this.payTypeList.filter(
-          el => el.status === 'enable' && !this.getSiteAmountNotEnoughPayTypeStatus(el)
+          el =>
+            el.status === 'enable' &&
+            !this.getSiteAmountNotEnoughPayTypeStatus(el) &&
+            !(el.payType === PAY_TYPE_CHANNEL.WALLET && this.isSalesmanNamePriceArr.length)
         )
         if (item && item.length > 0) {
           return item[0].payType
@@ -904,13 +909,14 @@ export default {
           const element = tempPayTypeData[index]
           // 网点余额不足
           if (
-            (element.status === 'enable' &&
+            ((element.status === 'enable' &&
               ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
               !this.getSiteAmountNotEnoughPayTypeStatus(element)) ||
-            (element.status === 'enable' &&
-              [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
-              element.balanceIsNotEnough === false &&
-              !this.getSiteAmountNotEnoughPayTypeStatus(element))
+              (element.status === 'enable' &&
+                [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+                element.balanceIsNotEnough === false &&
+                !this.getSiteAmountNotEnoughPayTypeStatus(element))) &&
+            !(element.payType === PAY_TYPE_CHANNEL.WALLET && this.isSalesmanNamePriceArr.length)
           ) {
             isHas = true
             this.payTyper = element.payType
@@ -931,13 +937,14 @@ export default {
             const element = tempPayTypeData[index]
             // 网点余额不足
             if (
-              (element.status === 'enable' &&
+              ((element.status === 'enable' &&
                 ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
                 !this.getSiteAmountNotEnoughPayTypeStatus(element)) ||
-              (element.status === 'enable' &&
-                [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
-                element.balanceIsNotEnough === false &&
-                !this.getSiteAmountNotEnoughPayTypeStatus(element))
+                (element.status === 'enable' &&
+                  [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+                  element.balanceIsNotEnough === false &&
+                  !this.getSiteAmountNotEnoughPayTypeStatus(element))) &&
+              !(element.payType === PAY_TYPE_CHANNEL.WALLET && this.isSalesmanNamePriceArr.length)
             ) {
               isHas = true
               this.payTyper = element.payType
@@ -1516,6 +1523,12 @@ export default {
           this.openPayTypeDialog(sheetItem)
           return
         }
+        if (item.payType === PAY_TYPE_CHANNEL.WALLET && this.isSalesmanNamePriceArr.length) {
+          const pinEleNo = this.isSalesmanNamePriceArr.map(el => el.eleNo).join('、') || ''
+          console.log('----002:', pinEleNo)
+          this.showMsgAlert(`面单【${pinEleNo}】不支持管家钱包支付`)
+          return
+        }
         tips = item.tip
         flag = false
         if (!flag) {
@@ -1566,13 +1579,14 @@ export default {
       }
       if (
         item.status === 'enable' &&
-        item.siteAmountsNotEnough &&
+        this.isSiteAmountNotEnough &&
         ((!this.isSettlementMode && !this.isOverdraftSiteAmount) || this.isSettlementMode)
       ) {
-        const mulSheetCheckedAccountArr = JSON.parse(JSON.stringify(this.mulSheetCheckedAccountArr))
-        const sheetItem = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
-        sheetItem.statusCode = 10003
-        this.openDialog(10003, sheetItem, true)
+        // const mulSheetCheckedAccountArr = JSON.parse(JSON.stringify(this.mulSheetCheckedAccountArr))
+        // const sheetItem = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
+        // sheetItem.statusCode = 10003
+        // this.openDialog(10003, sheetItem, true)
+        this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
         return
       }
 
