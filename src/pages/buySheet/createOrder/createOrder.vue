@@ -1216,7 +1216,6 @@ export default {
       if (
         this.contractSubject &&
         (this.payTyper === PAY_TYPE_CHANNEL.WEIXIN ||
-          this.payTyper === PAY_TYPE_CHANNEL.WALLET ||
           this.payTyper === PAY_TYPE_CHANNEL.PRWALLET ||
           this.payTyper === PAY_TYPE_CHANNEL.SETTLEMENTMODE)
       ) {
