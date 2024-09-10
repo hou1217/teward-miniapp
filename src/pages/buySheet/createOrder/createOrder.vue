@@ -810,7 +810,7 @@ export default {
         this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
         this.isOverdraftSiteAmount
       ) {
-        this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
+        // this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
       } else if (this.isSiteAmountNotEnough) {
         const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
         sheetItem.statusCode = 10003

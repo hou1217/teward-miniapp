@@ -89,7 +89,12 @@
           />
         </view>
         <view class="num-unit">单</view>
-        <view class="num-tips">{{ item.errorTips }}</view>
+
+        <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
+        <view v-else-if="showNumTipsOne" class="num-tips"
+          >网点面单余额不足，继续充值只能使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}
+        </view>
+        <view v-else-if="item.errorTips" class="num-tips-error">{{ item.errorTips }}</view>
       </view>
       <view class="item-price">
         <view class="current-mount flex-c" @tap="refreshSheetAmount(item, index)">
@@ -133,7 +138,8 @@
           class="paytype-box"
           :class="
             item.status !== 'enable' ||
-            (item.status === 'enable' && (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item)))
+            (item.status === 'enable' &&
+              (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item) || isSalesmanNamePriceArr.length))
               ? 'paytype-box-gray'
               : ''
           "
@@ -144,7 +150,10 @@
             :class="
               PAY_TYPE_CHANNEL_OBJ[item.payType].logo +
                 (item.status !== 'enable' ||
-                (item.status === 'enable' && (getSiteAmountNotEnoughPayTypeStatus(item) || !!item.balanceIsNotEnough))
+                (item.status === 'enable' &&
+                  (getSiteAmountNotEnoughPayTypeStatus(item) ||
+                    !!item.balanceIsNotEnough ||
+                    isSalesmanNamePriceArr.length))
                   ? '-gray'
                   : '')
             "
@@ -173,7 +182,7 @@
                   hot: subitem === '推荐' || subitem === '0手续费',
                   hidden:
                     item.status === 'enable' &&
-                    item.siteAmountsNotEnough &&
+                    !!item.siteAmountsNotEnough &&
                     ((!isSettlementMode && !isOverdraftSiteAmount) || isSettlementMode)
                 }"
               >
@@ -183,9 +192,10 @@
               <span
                 v-if="
                   item.status === 'enable' &&
-                    (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
-                    isOverdraftSiteAmount &&
-                    item.siteAmountsNotEnough
+                    (((item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
+                      isOverdraftSiteAmount &&
+                      !!item.siteAmountsNotEnough) ||
+                      (item.payType === PAY_TYPE_CHANNEL.WALLET && isSalesmanNamePriceArr.length))
                 "
                 class="tag-item"
                 >不支持</span
@@ -193,7 +203,7 @@
               <span
                 v-else-if="
                   item.status === 'enable' &&
-                    item.siteAmountsNotEnough &&
+                    !!item.siteAmountsNotEnough &&
                     ((!isOverdraftSiteAmount && !isOverdraftSiteAmount) || isOverdraftSiteAmount)
                 "
                 class="tag-item"
@@ -216,7 +226,10 @@
               radio: item.status === 'enable' && payTyper === item.payType,
               noselect:
                 item.status !== 'enable' ||
-                (payTyper !== item.payType && (getSiteAmountNotEnoughPayTypeStatus(item) || getPayTypeStatus(item)))
+                (payTyper !== item.payType &&
+                  (getSiteAmountNotEnoughPayTypeStatus(item) ||
+                    getPayTypeStatus(item) ||
+                    isSalesmanNamePriceArr.length))
             }"
           ></view>
           <view
@@ -360,19 +373,27 @@ export default {
       return flag
     },
     payTypeList() {
-      const { mulPayPriceSite } = this
+      const { mulPayPriceSite, isGrayForBatchSupportMerchantWallet } = this
       if (mulPayPriceSite && mulPayPriceSite.length > 0) {
         let payTypeList = mulPayPriceSite[0].payTypeList || []
-        payTypeList = payTypeList.map(
-          el => el.payType === PAY_TYPE_CHANNEL.ALIPAY || el.payType === PAY_TYPE_CHANNEL.WALLET
+        payTypeList = payTypeList.filter(
+          el =>
+            el.payType === PAY_TYPE_CHANNEL.ALIPAY ||
+            (el.payType === PAY_TYPE_CHANNEL.WALLET && isGrayForBatchSupportMerchantWallet)
         )
+        console.log('-----payTypeList1:', payTypeList)
         return payTypeList
       }
+      console.log('-----payTypeList2:')
       return []
     },
     mulPayPriceSiteArr() {
       const { mulPayPriceSite } = this
       return JSON.parse(JSON.stringify(mulPayPriceSite))
+    },
+    isSalesmanNamePriceArr() {
+      const { mulPayPriceSite } = this
+      return mulPayPriceSite.filter(el => el.salesmanName) || []
     },
     mulSheetCheckedAccountArr() {
       const { mulSheetCheckedAccount } = this
@@ -398,34 +419,64 @@ export default {
       const { mulSheetCheckedAccountArr } = this
       const objEle = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
       return !!objEle.overdraftSiteAmount || false
+    },
+    isGrayForBatchSupportMerchantWallet() {
+      return !!(
+        app?.globalData?.store?.getters?.grayMap &&
+        app.globalData.store.getters.grayMap.grayForBatchSupportMerchantWallet
+      )
+    },
+    showNumTipsOne() {
+      const { mulSheetCheckedAccountArr, isSettlementMode, isSalesmanNamePriceArr } = this
+      if (isSalesmanNamePriceArr && isSalesmanNamePriceArr.length) {
+        return false
+      }
+      const item = mulSheetCheckedAccountArr.find(
+        el => el.isSiteAmountNotEnough && el.overdraftSiteAmount && !isSettlementMode
+      )
+      return !!item
+    },
+    showNumTipsError() {
+      const { mulSheetCheckedAccountArr, isSettlementMode, isSalesmanNamePriceArr } = this
+      if (isSalesmanNamePriceArr && isSalesmanNamePriceArr.length) {
+        return false
+      }
+      const item = mulSheetCheckedAccountArr.find(
+        el => el.isSiteAmountNotEnough && !(el.overdraftSiteAmount && !isSettlementMode)
+      )
+      return !!item
     }
   },
   watch: {
     payTypeList: {
       handler(newValue, oldValue) {
-        const payList = JSON.parse(JSON.stringify(newValue))
-        this.validatePayType(payList)
+        let newObj = newValue || []
+        let oldObj = oldValue || []
+        if (JSON.stringify(newObj) !== JSON.stringify(oldObj)) {
+          console.log('-----payTypeList0:', newObj)
+          this.validatePayType(newObj)
+        }
+        // const payList = JSON.parse(JSON.stringify(newValue))
       },
       immediate: true,
       deep: true
     },
     sheetAmount: {
       handler(newValue, oldValue) {
-        this.validatePayType(this.payTypeList)
-      },
-      immediate: true,
-      deep: true
-    },
-    sheetAmount: {
-      handler(newValue, oldValue) {
-        this.validatePayType(this.payTypeList)
+        let newObj = newValue || {}
+        let oldObj = oldValue || {}
+        if (JSON.stringify(newObj) !== JSON.stringify(oldObj)) {
+          this.validatePayType(this.payTypeList)
+        }
       },
       immediate: true,
       deep: true
     },
     payTyper: {
       handler(newValue, oldValue) {
-        this.validatePayType(this.payTypeList)
+        if (newValue !== oldValue) {
+          this.validatePayType(this.payTypeList)
+        }
       },
       immediate: true,
       deep: true
@@ -677,9 +728,10 @@ export default {
       }
       if (el.isSiteAmountNotEnough) {
         if (el.settlementMode === PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
+          // el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
           el.isSiteCanPay = true
         } else {
-          el.errorTips = '网点面单余额不足，无法充值'
+          // el.errorTips = '网点面单余额不足，无法充值'
           el.isSiteCanPay = false
         }
       } else {
@@ -798,21 +850,21 @@ export default {
             }
           }
         }
-
+        let siteAmountsNotEnough = false
         if (ele && ele.status === 'enable') {
           if (this.getSiteAmountNotEnoughPayTypeStatus(ele)) {
-            ele.siteAmountsNotEnough = true
+            siteAmountsNotEnough = true
             if (this.payTyper === ele.payType) {
               isSiteAmountsNotEnough = true
             }
           } else {
-            ele.siteAmountsNotEnough = false
+            siteAmountsNotEnough = false
           }
         } else {
-          ele.siteAmountsNotEnough = false
+          siteAmountsNotEnough = false
         }
 
-        return { ...ele }
+        return { ...ele, siteAmountsNotEnough }
       })
       // console.log('----tempPayTypeData:', tempPayTypeData)
       console.log('----isSiteAmountsNotEnough:', isSiteAmountsNotEnough)
@@ -1421,11 +1473,23 @@ export default {
         }
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && !!item.balanceIsNotEnough) {
         console.log('----onChangePayType1:')
-        tips = '当前管家钱包余额不足'
+        tips = '管家钱包余额不足'
         flag = false
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && !!item.balanceIsNotEnough) {
         tips = '当前预付款钱包余额不足，请充值后使用'
         flag = false
+      }
+
+      let flagThree = true
+      let tipsThree = ''
+      if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && this.isSalesmanNamePriceArr.length) {
+        const pinEleNo = this.isSalesmanNamePriceArr.map(el => el.eleNo).join('、') || ''
+        tipsThree = `面单【${pinEleNo}】不支持管家钱包支付`
+        flagThree = false
+      }
+      if (!flagThree) {
+        this.showMsgAlert(tipsThree)
+        return
       }
 
       let flagTwo = true

@@ -487,21 +487,20 @@ export default {
                       tips = subitem.tip
                       tips = ''
                       tipsCode = 10001
+                    } else {
+                      tips = subitem.tip
+                      tipsCode = 10002
                     }
-                    // else {
-                    //   tips = subitem.tip
-                    //   tipsCode = 10002
-                    // }
                   }
                 })
                 if ([10000, 10001].includes(tipsCode)) {
                   that.openDialog(tipsCode, item, true)
                   return
                 }
-                // if ([10002].includes(tipsCode)) {
-                //   showTip(tips || '所选面单无法充值')
-                //   return
-                // }
+                if ([10002].includes(tipsCode)) {
+                  showTip(tips || '所选面单无法充值')
+                  return
+                }
               }
               // 如果充值类型相同 再判断是否是市场部合同经络面单
               if (result.contractSubject) {
@@ -569,6 +568,7 @@ export default {
       const that = this
       result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
       result.siteCode = item.siteCode
+      result.eleNo = item.eleNo
       // 未选中的面单点击储存报价数据
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
       if (idex < 0) {
