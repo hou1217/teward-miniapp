@@ -796,7 +796,6 @@ export default {
       }
     },
     setErrorTip(el) {
-      console.log('---mulSheetCheckedAccountArr:', el)
       if (this.isSiteAmountNotEnough) {
         if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
           el.errorTips = `网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
@@ -819,6 +818,9 @@ export default {
             el.errorTips = ''
             el.color = ''
           }
+        } else {
+          el.errorTips = ''
+          el.color = ''
         }
       }
     },
