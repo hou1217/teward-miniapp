@@ -94,7 +94,9 @@
         <view v-else-if="showNumTipsOne" class="num-tips"
           >网点面单余额不足，继续充值只能使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}
         </view> -->
-        <view v-if="item.errorTips" class="num-tips num-tips-error">{{ item.errorTips }}</view>
+        <view v-if="item.errorTips" :style="{ color: item.color }" class="num-tips num-tips-error">{{
+          item.errorTips
+        }}</view>
       </view>
       <view class="item-price">
         <view class="current-mount flex-c" @tap="refreshSheetAmount(item, index)">
@@ -405,9 +407,13 @@ export default {
         if (isSiteAmountNotEnough) {
           if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !isSettlementMode) {
             el.errorTips = `网点面单余额不足，继续充值只能使用${platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+            el.color = '#FF9900'
           } else {
             el.errorTips = '网点面单余额不足，无法充值'
+            el.color = '#F5242D'
           }
+        } else {
+          el.color = '#F5242D'
         }
         return { ...el }
       })
