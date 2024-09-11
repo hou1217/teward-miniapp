@@ -142,14 +142,9 @@ export default {
       })
     },
     open() {
-      this.$refs.popup.open()
-    },
-    confirm() {
-      console.log('选择的结果')
-      this.$refs.popup.close()
-    },
-    cancel() {
-      this.$refs.popup.close()
+      this.$nextTick(() =>{
+        this.$refs.popup.open()
+      })
     },
     /**
      * 打印机选择
