@@ -142,7 +142,7 @@ export default {
       })
     },
     open() {
-      this.$nextTick(() =>{
+      this.$nextTick(() => {
         this.$refs.popup.open()
       })
     },
