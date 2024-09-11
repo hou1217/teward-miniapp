@@ -569,6 +569,8 @@ export default {
       result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
       result.siteCode = item.siteCode
       result.eleNo = item.eleNo
+      result.shopName = item.shopName
+
       // 未选中的面单点击储存报价数据
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
       if (idex < 0) {

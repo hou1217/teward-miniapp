@@ -221,7 +221,7 @@ body {
       position: relative;
       padding: 0 30rpx;
       background: #fff;
-      border-radius: 24rpx;
+      // border-radius: 24rpx;
       &.paytype-box-gray {
         opacity: 0.6;
         .paytype-name {
@@ -373,6 +373,9 @@ body {
       &.line {
         border-top: 1rpx solid #f8f8f8;
       }
+    }
+    .paytype-box:nth-of-type(n+3) {
+      border-top: 1rpx solid #F5F5F6;
     }
     .paytype-more {
       border-top: 1rpx solid #ededed;
