@@ -402,22 +402,8 @@ export default {
       return mulPayPriceSite.filter(el => el.salesmanName) || []
     },
     mulSheetCheckedAccountArr() {
-      const { mulSheetCheckedAccount, isSiteAmountNotEnough, isSettlementMode, platfrom } = this
-      const arr = mulSheetCheckedAccount.map(el => {
-        if (isSiteAmountNotEnough) {
-          if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !isSettlementMode) {
-            el.errorTips = `网点面单余额不足，继续充值只能使用${platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-            el.color = '#FF9900'
-          } else {
-            el.errorTips = '网点面单余额不足，无法充值'
-            el.color = '#F5242D'
-          }
-        } else {
-          el.color = '#F5242D'
-        }
-        return { ...el }
-      })
-      return arr || []
+      const { mulSheetCheckedAccount } = this
+      return JSON.parse(JSON.stringify(mulSheetCheckedAccount || []))
     },
     isAllSiteCanPay() {
       const item = this.mulSheetCheckedAccountArr.find(el => el.isSiteCanPay === false)
@@ -510,9 +496,35 @@ export default {
     },
     isSiteAmountNotEnough: {
       handler(newValue, oldValue) {
+        const that = this
+        const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
         if (newValue !== oldValue && !this.isFirstLoad) {
           console.log('---isSiteAmountNotEnough')
+          mulSheetCheckedAccountArr.forEach(el => {
+            that.setErrorTip(el)
+          })
+          const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+          this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+
           this.validatePayType(this.payTypeList)
+        }
+      },
+      immediate: true,
+      deep: true
+    },
+    mulSheetCheckedAccountArr: {
+      handler(newValue, oldValue) {
+        let newObj = newValue || {}
+        let oldObj = oldValue || {}
+        const that = this
+        console.log('---mulSheetCheckedAccountArr0:')
+        // const { isSiteAmountNotEnough, isSettlementMode, platfrom } = this
+        if (JSON.stringify(newObj) !== JSON.stringify(oldObj) && !that.isFirstLoad) {
+          newObj.forEach(el => {
+            that.setErrorTip(el)
+          })
+          const arr = JSON.parse(JSON.stringify(newObj))
+          this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
         }
       },
       immediate: true,
@@ -596,18 +608,22 @@ export default {
       mulSheetCheckedAccountArr.forEach((item, index) => {
         let errorTips = ''
         let numText = ''
+        let color = ''
         if (parseInt(value) < item.minBuyCount) {
           errorTips = `购买数量不能低于${item.minBuyCount}单`
           numText = parseInt(value)
+          color = '#F5242D'
         } else if (parseInt(value) > item.maxBuyCount) {
           errorTips = `购买数量不能高于${item.maxBuyCount}单`
           numText = parseInt(value)
+          color = '#F5242D'
         } else {
           numText = parseInt(value)
         }
         item.numText = numText
         item.errorTips = errorTips
-        this.getSiteAmountNotEnough(item)
+        item.color = color
+        this.getSiteAmountNotEnough()
         if (item.isSiteCanPay === false) {
           tempItem = item
         }
@@ -616,7 +632,7 @@ export default {
         // const sheetItem = JSON.parse(JSON.stringify(tempItem))
         // sheetItem.statusCode = 10003
         // this.openDialog(10003, sheetItem, true)
-        this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
+        // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
       }
       const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
@@ -634,7 +650,7 @@ export default {
           // const sheetItem = JSON.parse(JSON.stringify(tempItem))
           // sheetItem.statusCode = 10003
           // this.openDialog(10003, sheetItem, true)
-          this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
+          // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
         }
         if (!isError) {
           this.getAmount()
@@ -642,16 +658,19 @@ export default {
       } else {
         let errorTips = ''
         let numText = ''
+        let color = ''
         const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
         const item = mulSheetCheckedAccountArr[index]
         if (item.numText) {
           if (parseInt(item.numText) < item.minBuyCount) {
             errorTips = `购买数量不能低于${item.minBuyCount}单`
             numText = parseInt(item.numText)
+            color = '#F5242D'
           }
           if (parseInt(item.numText) > item.maxBuyCount) {
             errorTips = `购买数量不能高于${item.maxBuyCount}单`
             numText = parseInt(item.numText)
+            color = '#F5242D'
           }
           numText = parseInt(item.numText)
         } else {
@@ -659,7 +678,8 @@ export default {
         }
         item.numText = numText
         item.errorTips = errorTips
-        this.getSiteAmountNotEnough(item)
+        item.color = color
+        this.getSiteAmountNotEnough()
 
         if (item.isSiteCanPay === false && !this.isHasAlertIng) {
           const sheetItem = JSON.parse(JSON.stringify(item))
@@ -683,16 +703,19 @@ export default {
       mulSheetCheckedAccountArr.forEach((item, idex) => {
         let errorTips = ''
         let numText = ''
+        let color = ''
         if (item.numText) {
           if (parseInt(item.numText) < item.minBuyCount) {
             errorTips = `购买数量不能低于${item.minBuyCount}单`
             numText = parseInt(item.numText)
             isError = true
+            color = '#F5242D'
           }
           if (parseInt(item.numText) > item.maxBuyCount) {
             errorTips = `购买数量不能高于${item.maxBuyCount}单`
             numText = parseInt(item.numText)
             isError = true
+            color = '#F5242D'
           }
           numText = parseInt(item.numText)
         } else {
@@ -700,7 +723,8 @@ export default {
         }
         item.numText = numText
         item.errorTips = errorTips
-        this.getSiteAmountNotEnough(item)
+        item.color = color
+        this.getSiteAmountNotEnough()
         if (item.isSiteCanPay === false) {
           isErrorTwo = true
           tempItem = item
@@ -743,7 +767,6 @@ export default {
         const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
         mulSheetCheckedAccountArr.forEach((item, index) => {
           item.numText = ''
-          this.getSiteAmountNotEnough(item)
           Object.assign(item, {
             ...item,
             numText: '',
@@ -752,13 +775,13 @@ export default {
         })
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+        this.getSiteAmountNotEnough()
         this.getAmount()
       } else {
         const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
-        this.mulSheetCheckedAccountArr.forEach((item, idex) => {
+        mulSheetCheckedAccountArr.forEach((item, idex) => {
           if (idex === index) {
             item.numText = ''
-            this.getSiteAmountNotEnough(item)
             Object.assign(item, {
               ...item,
               numText: '',
@@ -768,11 +791,37 @@ export default {
         })
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
-
+        this.getSiteAmountNotEnough()
         this.getAmount()
       }
     },
-
+    setErrorTip(el) {
+      console.log('---mulSheetCheckedAccountArr:', el)
+      if (this.isSiteAmountNotEnough) {
+        if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
+          el.errorTips = `网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          el.color = '#FF9900'
+        } else {
+          el.errorTips = '网点面单余额不足，无法充值'
+          el.color = '#F5242D'
+        }
+      } else {
+        if (el.numText) {
+          if (parseInt(el.numText) < el.minBuyCount) {
+            el.errorTips = `购买数量不能低于${el.minBuyCount}单`
+            el.color = '#F5242D'
+          }
+          if (parseInt(el.numText) > el.maxBuyCount) {
+            el.errorTips = `购买数量不能高于${el.maxBuyCount}单`
+            el.color = '#F5242D'
+          }
+          if (parseInt(el.numText) >= el.minBuyCount && parseInt(el.numText) <= el.maxBuyCount) {
+            el.errorTips = ''
+            el.color = ''
+          }
+        }
+      }
+    },
     getSiteAmountNotEnough() {
       const totalCount = this.accumulateEleInputCount(this.mulSheetCheckedAccountArr)
       if (!this.isSiteAmount || Number.isNaN(this.isSiteAmount)) {
