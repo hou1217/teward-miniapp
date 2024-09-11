@@ -353,7 +353,7 @@ export default {
                 that.refreshPrinter()
               },
               () => {
-                that.showModal('手机蓝牙未开启,请前往开启')
+                that.showModal('手机蓝牙未开启,请先开启蓝牙后重新搜索')
                 that.endSearch()
                 that.clearScanTimeout()
               }
@@ -363,7 +363,7 @@ export default {
               uni.showModal({
                 showCancel: false,
                 title: '连接失败',
-                content: '手机蓝牙未开启,请前往开启',
+                content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
                 confirmColor: '#0659EE'
               })
               return
@@ -500,7 +500,7 @@ export default {
               uni.showModal({
                 showCancel: false,
                 title: '连接失败',
-                content: '手机蓝牙未开启,请前往开启',
+                content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
                 confirmColor: '#0659EE'
               })
             } else {

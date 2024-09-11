@@ -157,8 +157,10 @@
         </view>
         <view class="bottom-list">
           <text class="myOrder" @click="onGoMyOrder">我的订单</text>
-          <!--        <button class="imediateOrder" @tap="addSendingCodeOrder">立即下单 （{{ receive.length }}）</button>-->
-          <button class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ receive.length }}）</button>
+          <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
+            立即下单 （{{ receive.length }}）
+          </button>
+          <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ receive.length }}）</button>
         </view>
       </view>
     </view>
@@ -227,10 +229,13 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
-import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
+import { addSendingCodeOrder, getSendingCodeInfo, getStaffInfoByCode, login } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import iIcon from '@/components/icon/index'
 import { BleUtil } from '@/service/blePrinter'
+import { bluetoothPrintApi, bluetoothRePrintApi, cloudPrintApi, cloudPrintRePrintApi } from '@/api/print/print'
+import utils from '@/utils/util'
+import { getCustomerUserInfo } from '@/api/userInfo'
 
 const app = getApp()
 const bleUtil = new BleUtil()
@@ -420,7 +425,7 @@ export default {
                 .createBLEConnection(that.printerInfo)
                 .then(resCon => {
                   console.log('createBLEConnection======', resCon)
-                  this.addSendingCodeOrder()
+                  this.addSendingCodeOrder(true)
                   uni.onBLEConnectionStateChange(resChange => {
                     console.log('蓝牙连接状态变化', resChange)
 
@@ -439,7 +444,7 @@ export default {
                     uni.showModal({
                       showCancel: false,
                       title: '连接失败',
-                      content: '手机蓝牙未开启,请前往开启',
+                      content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
                       confirmColor: '#0659EE'
                     })
                   } else {
@@ -460,7 +465,7 @@ export default {
                 uni.showModal({
                   showCancel: false,
                   title: '连接失败',
-                  content: '手机蓝牙未开启,请前往开启',
+                  content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
                   confirmColor: '#0659EE'
                 })
                 return
@@ -583,7 +588,7 @@ export default {
     /**
      * 寄件码寄件 下单
      */
-    async addSendingCodeOrder() {
+    async addSendingCodeOrder(toPrint) {
       if (this.isOrderFlag) return
       this.isOrderFlag = true
       setTimeout(() => {
@@ -593,7 +598,7 @@ export default {
       if (!loginRes) return
       console.log('loginRes====', loginRes)
       if (this.wxUser) {
-        this.sureOrder()
+        this.sureOrder(toPrint)
       } else {
         uni.setStorageSync('shareUserInfo', {
           avatarUrl:
@@ -605,10 +610,169 @@ export default {
             'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
           nickName: '微信用户'
         }
-        this.sureOrder()
+        this.sureOrder(toPrint)
       }
     },
-    sureOrder() {
+    async printOrder(orderIds) {
+      const param = {
+        orderIds,
+        printer: this.printerInfo.name || this.printerInfo.deviceLabel || null,
+        miniProgramPrintCO: {
+          deviceId: this.printerInfo.flag === 0 ? null : this.printerInfo.deviceId,
+          pFlag: this.printerInfo.flag,
+          qrcodeId: this.printerInfo.flag === 2 ? this.printerInfo.qrcodeId : '',
+          printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
+          printChannelType: 1
+        },
+        printChannel: this.printerInfo.flag === 0 ? 10 : 12
+      }
+      const res =
+        this.printerInfo.flag === 0
+          ? await bluetoothPrintApi({ choosePrintCO: param })
+          : await cloudPrintApi({ choosePrintCO: param })
+      console.log('打印返回:', res)
+      uni.hideLoading()
+      try {
+        if (res.status) {
+          const printResult = res.result // 云打印结果处理
+          if (
+            this.printerInfo.flag !== 0 &&
+            res.result &&
+            res.result.realNameList &&
+            Array.isArray(res.result.realNameList) &&
+            res.result.realNameList.length > 0
+          ) {
+            console.log('进入realNameList')
+            const realName = []
+            const list = res.result.realNameList || []
+            list.forEach((item, index) => {
+              realName.push(item)
+            })
+
+            // uni.showModal({
+            //   title: '打印异常提示',
+            //   content:
+            //     realName.length === 1
+            //       ? '您提交的订单中寄件人手机号未实名,无法使用云打印打单。'
+            //       : `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。`,
+            //   cancelText: '暂不打印',
+            //   confirmText: '立即实名',
+            //   cancelColor: '#333333',
+            //   confirmColor: '#0659EE',
+            //   success(res) {
+            //     uni.hideLoading()
+            //
+            //     if (res.confirm) {
+            //       // 跳转到“实名认证”页面
+            //       uni.navigateTo({
+            //         url: `/my/realName/realName?from=newOrder&realList=${JSON.stringify(encodeURIComponent(realName))}`
+            //       })
+            //     } else if (res.cancel) {
+            //     }
+            //   }
+            // })
+            uni.hideLoading()
+            return
+          } // 蓝牙打印
+
+          // let printSuccess = 0 // 获取用户当前操作系统
+
+          const userSystem = app.globalData.userSystem
+          let isIOS = false
+
+          if (userSystem.indexOf('IOS') >= 0) {
+            isIOS = true
+          } // 安卓打印列表数据
+
+          if (printResult !== undefined && printResult !== '' && printResult !== null) {
+            const printList =
+              printResult.miniProgramPrintDTO && Array.isArray(printResult.miniProgramPrintDTO)
+                ? printResult.miniProgramPrintDTO
+                : []
+
+            for (let i = 0; i < printList.length; i++) {
+              const thisPrintParam = printList[i] // 打印区域内容
+              const order = {
+                cpcl: thisPrintParam.printCPCL || null,
+                printCPCLToBase64: thisPrintParam.printCPCLToBase64 || null
+              }
+              console.log('发送给打印机的参数：', order)
+              if (isIOS) {
+                const ble = new BleUtil()
+
+                try {
+                  await ble.print(order, isIOS)
+                } catch (e) {
+                  console.warn(e)
+                }
+              } else {
+                try {
+                  const ble = new BleUtil()
+                  // andriodList.push(order);
+                  await ble.print([order], isIOS)
+                  // printSuccess++
+                } catch (e) {
+                  console.warn(e)
+                }
+              }
+            }
+          } // 打印安卓订单
+
+          let msg = '打印失败'
+          const errList = printResult.errorList && Array.isArray(printResult.errorList) ? printResult.errorList : []
+          const errorCount = errList && Array.isArray(errList) ? errList.length : []
+          let errMsg = '' // 判断是否连接云打印
+
+          if (printResult.printEntityList.length > 0 && this.printerInfo.flag === 0) {
+            msg =
+              `打印成功${printResult.printEntityList.length}条，失败${errorCount}条。` +
+              (errorCount > 0 ? '订单已下单未打印，请联系店家打单' : '')
+          } else {
+            if (errorCount > 0) {
+              // 云打印设备离线 提醒
+              errMsg = errList[0].message
+
+              if (errMsg.indexOf('离线') !== -1) {
+                errMsg = '云打印机处于离线状态，请检查云打印机电脑软件是否正常登录，打印机是否正常工作'
+              }
+            }
+
+            // printSuccess = Number(orderIds.length) - Number(errorCount)
+            if (errMsg) {
+              errMsg = `\n原因:${errMsg}。订单已下单未打印，请联系店家打单`
+            }
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条${errMsg}。`
+          }
+          uni.hideLoading()
+          uni.navigateTo({
+            url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+              this.receive.length
+            }&msg=${encodeURIComponent(msg) || ''}`
+          })
+          // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
+          setTimeout(() => {
+            console.log('断开打印机。。。。。。')
+            bleUtil.closeBL()
+          }, 6000 * printResult.printEntityList.length)
+
+          // 事件监听蓝牙打印
+
+          utils.event.on('changeRepeatTag', () => {
+            uni.hideLoading()
+          }) // 如果云打印不要监听时间,初始化repeatTag,隐藏loading
+
+          if (this.printerInfo.flag !== 0) {
+            uni.hideLoading()
+          }
+          return
+        } // 返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
+      } catch (e) {
+        console.warn('调用打印接口失败：', e)
+      }
+
+      uni.hideLoading()
+    },
+    sureOrder(toPrint) {
       const params = this.hasAddressMes()
       if (!params) {
       } else {
@@ -626,7 +790,15 @@ export default {
               noConflict: true
             })
             if (res.status) {
-              if (this.isSetPrint) {
+              if (toPrint) {
+                const ids = res.result?.inviteOrders?.map(item => item.tid)
+                this.printOrder(ids)
+                // const msg = `打印成功2条，失败2条。` + (2 > 0 ? '订单已下单未打印，请联系店家打单' : '')
+                // uni.navigateTo({
+                //   url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+                //     this.receive.length
+                //   }&msg=${encodeURIComponent(msg) || ''}`
+                // })
               }
               uni.navigateTo({
                 url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
@@ -788,7 +960,7 @@ export default {
             printer.deviceLabel = 'ZTO688_6491L'
             printer.flag = 0
             this.printerInfo = printer
-            this.isSetPrint = true
+            this.isSetPrint = false
           } else {
             this.isOnSendCode = false
           }
