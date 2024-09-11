@@ -405,20 +405,20 @@ export default {
       const { mulSheetCheckedAccount } = this
       return JSON.parse(JSON.stringify(mulSheetCheckedAccount || []))
     },
-    isAllSiteCanPay() {
-      const item = this.mulSheetCheckedAccountArr.find(el => el.isSiteCanPay === false)
-      if (item) {
-        this.$nextTick(() => {
-          this.offLinePayTyper = ''
-        })
-        return false
-      } else {
-        this.$nextTick(() => {
-          this.offLinePayTyper = 1
-        })
-      }
-      return true
-    },
+    // isAllSiteCanPay() {
+    //   const item = this.mulSheetCheckedAccountArr.find(el => el.isSiteCanPay === false)
+    //   if (item) {
+    //     this.$nextTick(() => {
+    //       this.offLinePayTyper = ''
+    //     })
+    //     return false
+    //   } else {
+    //     this.$nextTick(() => {
+    //       this.offLinePayTyper = 1
+    //     })
+    //   }
+    //   return true
+    // },
     isOverdraftSiteAmount() {
       const { mulPayPriceSiteArr } = this
       const items = mulPayPriceSiteArr.filter(el => !!el.overdraftSiteAmount) || []
@@ -682,10 +682,10 @@ export default {
         this.getSiteAmountNotEnough()
 
         if (item.isSiteCanPay === false && !this.isHasAlertIng) {
-          const sheetItem = JSON.parse(JSON.stringify(item))
-          sheetItem.statusCode = 10003
-          this.openDialog(10003, sheetItem, true)
-          this.isHasAlertIng = true
+          // const sheetItem = JSON.parse(JSON.stringify(item))
+          // sheetItem.statusCode = 10003
+          // this.openDialog(10003, sheetItem, true)
+          // this.isHasAlertIng = true
           // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
         }
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
@@ -797,6 +797,9 @@ export default {
     },
     setErrorTip(el) {
       if (this.isSiteAmountNotEnough) {
+        this.$nextTick(() => {
+          this.offLinePayTyper = ''
+        })
         if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
           el.errorTips = `网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
           el.color = '#FF9900'
@@ -805,6 +808,9 @@ export default {
           el.color = '#F5242D'
         }
       } else {
+        this.$nextTick(() => {
+          this.offLinePayTyper = 1
+        })
         if (el.numText) {
           if (parseInt(el.numText) < el.minBuyCount) {
             el.errorTips = `购买数量不能低于${el.minBuyCount}单`
