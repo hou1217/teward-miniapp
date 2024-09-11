@@ -137,7 +137,7 @@
         <view
           v-for="(item, index) in payTypeList"
           :key="index"
-          class="paytype-box"
+          class="paytype-box mulline"
           :class="
             item.status !== 'enable' ||
             (item.status === 'enable' &&
