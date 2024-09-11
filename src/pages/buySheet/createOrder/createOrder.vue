@@ -812,9 +812,9 @@ export default {
       ) {
         // this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
       } else if (this.isSiteAmountNotEnough) {
-        const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
-        sheetItem.statusCode = 10003
-        this.openDialog(10003, sheetItem, true)
+        // const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
+        // sheetItem.statusCode = 10003
+        // this.openDialog(10003, sheetItem, true)
       }
     },
     // 输入充值单位
@@ -836,7 +836,7 @@ export default {
           isError = true
         }
         if (isError) {
-          this.showMsgAlert(errorTips)
+          // this.showMsgAlert(errorTips)
           this.clearNumAndPrice()
           return
         } else {
