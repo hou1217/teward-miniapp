@@ -125,8 +125,41 @@
       </view>
 
       <view class="bottonView">
-        <text class="myOrder" @click="onGoMyOrder">我的订单</text>
-        <button class="imediateOrder" @tap="addSendingCodeOrder">立即下单 （{{ receive.length }}）</button>
+        <view class="print-info">
+          <view class="column" @tap="printSelect">
+            <view class="column-left">打印机</view>
+            <!--            <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">-->
+            <!--              {{-->
+            <!--                state.userLastPrinter-->
+            <!--                  ? (state.userLastPrinter.flag === 0 ? '蓝' : '云') + ' ' + state.userLastPrinter.deviceLabel-->
+            <!--                  : '未添加打印机'-->
+            <!--              }}-->
+            <!--            </view>-->
+            <view class="column-right has-content">
+              <view class="right-text">
+                <view
+                  v-if="printerInfo.deviceLabel"
+                  class="point"
+                  :class="{ 'dis-connect-point': !state.connectedPrinter }"
+                ></view>
+                <view v-if="printerInfo.deviceLabel">{{
+                  (state.connectedPrinter ? '已连接' : '去连接') + ' | ' + printerInfo.deviceLabel
+                }}</view>
+                <view v-else class="no-print">未添加打印机</view>
+              </view>
+              <image
+                class="right-icon"
+                mode="aspectFit"
+                src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+              ></image>
+            </view>
+          </view>
+        </view>
+        <view class="bottom-list">
+          <text class="myOrder" @click="onGoMyOrder">我的订单</text>
+          <!--        <button class="imediateOrder" @tap="addSendingCodeOrder">立即下单 （{{ receive.length }}）</button>-->
+          <button class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ receive.length }}）</button>
+        </view>
       </view>
     </view>
 
@@ -197,7 +230,10 @@ import iPopup from '@/components/popup/index'
 import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import iIcon from '@/components/icon/index'
+import { BleUtil } from '@/service/blePrinter'
 
+const app = getApp()
+const bleUtil = new BleUtil()
 export default {
   components: {
     PrivacyPop,
@@ -207,6 +243,8 @@ export default {
   },
   data() {
     return {
+      printerInfo: {},
+      isSetPrint: false,
       inviter: '',
       avatarUrl: '',
       sendCodeAddress: true,
@@ -242,6 +280,11 @@ export default {
         getObjectInfo: '1单1kg生活用品',
         goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
       } // 模板中的物品信息
+    }
+  },
+  computed: {
+    state() {
+      return app.globalData.store.getters || {}
     }
   },
   /**
@@ -302,8 +345,9 @@ export default {
     if (currPage.data.receive?.length >= 0) {
       this.receive = currPage.data.receive
     }
-
+    console.log('this.state', this.state)
     this.wxUser = uni.getStorageSync('shareUserInfo')
+    console.log('this.printerInfo', this.printerInfo)
     uni.hideLoading()
   },
   onShareAppMessage() {
@@ -314,6 +358,131 @@ export default {
     }
   },
   methods: {
+    /**
+     * 打印机选择
+     */
+    printSelect() {
+      // 进入打印机管理页面
+      uni.navigateTo({
+        url: `/pagesPackage/center/page/printerManagement/printerManagement?from=orderToBus`
+      })
+    },
+    checkBlooth() {
+      const that = this
+      uni.getSetting({
+        success(res) {
+          console.log(res.authSetting)
+          if (!res.authSetting['scope.bluetooth']) {
+            console.log(res.authSetting['scope.bluetooth'])
+            uni.authorize({
+              scope: 'scope.bluetooth',
+              success(res) {
+                console.log(res)
+                that.submitToPrint()
+              },
+              fail(res) {
+                console.log(res)
+                uni.showModal({
+                  title: '',
+                  content: '未授权小程序使用蓝牙，无法连接蓝牙设备，是否去设置打开？',
+                  cancelText: '取消',
+                  confirmText: '去设置',
+                  confirmColor: '#0659EE',
+                  success: res => {
+                    if (res.confirm) {
+                      uni.openSetting({
+                        success(data) {
+                          console.log(data)
+                          if (data.authSetting['scope.bluetooth']) {
+                            console.log('开启蓝牙逻辑')
+                          }
+                        }
+                      })
+                    }
+                  }
+                })
+              }
+            })
+          }
+        }
+      })
+    },
+    submitToPrint() {
+      const that = this
+      if (that.printerInfo.flag === 0) {
+        bleUtil
+          .checkBluetoothAdapterAvailable()
+          .then(async res => {
+            console.log('checkBluetoothAdapterAvailable===========', res)
+            if (res.available) {
+              await bleUtil.closeBL()
+              bleUtil
+                .createBLEConnection(that.printerInfo)
+                .then(resCon => {
+                  console.log('createBLEConnection======', resCon)
+                  this.addSendingCodeOrder()
+                  uni.onBLEConnectionStateChange(resChange => {
+                    console.log('蓝牙连接状态变化', resChange)
+
+                    if (!resChange.connected) {
+                      app.globalData.store.dispatch('setState', {
+                        connectedPrinter: null
+                      })
+                    }
+                  })
+                })
+                .catch(err => {
+                  const errMsg = (err && err.errMsg) || ''
+                  const errCode = (err && err.errCode) || ''
+                  uni.hideLoading()
+                  if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
+                    uni.showModal({
+                      showCancel: false,
+                      title: '连接失败',
+                      content: '手机蓝牙未开启,请前往开启',
+                      confirmColor: '#0659EE'
+                    })
+                  } else {
+                    uni.showModal({
+                      showCancel: false,
+                      title: '连接失败',
+                      content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE'
+                    })
+                  }
+
+                  console.warn('连接蓝牙失败', err)
+                })
+            } else {
+              uni.hideLoading()
+              if (res.errCode === 10001 || (res.errMsg && res.errMsg.indexOf('fail:not available') >= 0)) {
+                uni.showModal({
+                  showCancel: false,
+                  title: '连接失败',
+                  content: '手机蓝牙未开启,请前往开启',
+                  confirmColor: '#0659EE'
+                })
+                return
+              }
+              that.checkBlooth()
+            }
+          })
+          .catch(err => {
+            uni.hideLoading()
+            console.log(err)
+            that.checkBlooth()
+          })
+      }
+    },
+    showModal(errMsg, title) {
+      uni.showModal({
+        showCancel: false,
+        title: title || '提示',
+        content: errMsg,
+        confirmColor: '#0659EE'
+      })
+    },
     // 进入物品信息
     goObjectInfo(item, index) {
       const goodsInfo = { ...item, index }
@@ -457,6 +626,8 @@ export default {
               noConflict: true
             })
             if (res.status) {
+              if (this.isSetPrint) {
+              }
               uni.navigateTo({
                 url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
               })
@@ -605,6 +776,19 @@ export default {
                 avatarUrl: creatorHeadAddress
               })
             }
+            const printer = {}
+            printer.characteristic = {
+              indicate: null,
+              notify: null,
+              read: null,
+              write: null
+            }
+            printer.serviceId = null // 连接蓝牙
+            printer.deviceId = 'C0:14:68:73:64:91'
+            printer.deviceLabel = 'ZTO688_6491L'
+            printer.flag = 0
+            this.printerInfo = printer
+            this.isSetPrint = true
           } else {
             this.isOnSendCode = false
           }
@@ -949,17 +1133,67 @@ export default {
 }
 
 .bottonView {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
   background-color: #fff;
-  padding: 20rpx 30rpx 70rpx;
-  box-sizing: border-box;
   z-index: 99;
+  .print-info {
+    padding: 26rpx 30rpx;
+    .column {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .column-left {
+        font-size: 26rpx;
+        color: #434a6b;
+      }
+      .column-right {
+        min-width: 44rpx;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        &.has-content {
+          min-width: 150rpx;
+        }
+        .right-text {
+          font-size: 28rpx;
+          color: #00162e;
+          display: flex;
+          align-items: center;
+          font-weight: 500;
+          &.dis-connect {
+            color: #eb2a33;
+          }
+          .no-print {
+            color: #c2c4c8;
+          }
+          .point {
+            margin-right: 8rpx;
+            width: 16rpx;
+            height: 16rpx;
+            background: #37c21b;
+            border-radius: 50%;
+            &.dis-connect-point {
+              background: #eb2a33;
+            }
+          }
+        }
+        .right-icon {
+          width: 44rpx;
+          height: 44rpx;
+        }
+      }
+    }
+  }
+  .bottom-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 30rpx 70rpx;
+    box-sizing: border-box;
+  }
 }
 
 .imediateOrder {
@@ -969,6 +1203,7 @@ export default {
   color: #ffffff;
   background-color: #0659ee;
   border-radius: 44rpx;
+  font-size: 32rpx;
 }
 .myOrder {
   display: inline-block;
