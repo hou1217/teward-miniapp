@@ -1071,6 +1071,7 @@ export default {
       const payPrices = JSON.parse(JSON.stringify(mulPayPriceSiteArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
       this.SET_MUL_PAY_PRICE_SITE(payPrices)
+      this.getSiteAmountNotEnough()
       this.getAmount()
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       if (lastPage) {
