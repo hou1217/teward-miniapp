@@ -90,11 +90,11 @@
         </view>
         <view class="num-unit">单</view>
 
-        <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
+        <!-- <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
         <view v-else-if="showNumTipsOne" class="num-tips"
           >网点面单余额不足，继续充值只能使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}
-        </view>
-        <view v-else-if="item.errorTips" class="num-tips num-tips-error">{{ item.errorTips }}</view>
+        </view> -->
+        <view v-if="item.errorTips" class="num-tips num-tips-error">{{ item.errorTips }}</view>
       </view>
       <view class="item-price">
         <view class="current-mount flex-c" @tap="refreshSheetAmount(item, index)">
@@ -206,7 +206,7 @@
                 v-else-if="
                   item.status === 'enable' &&
                     !!item.siteAmountsNotEnough &&
-                    ((!isOverdraftSiteAmount && !isOverdraftSiteAmount) || isOverdraftSiteAmount)
+                    ((!isSettlementMode && !isOverdraftSiteAmount) || isSettlementMode)
                 "
                 class="tag-item"
                 >无法充值</span
@@ -400,8 +400,18 @@ export default {
       return mulPayPriceSite.filter(el => el.salesmanName) || []
     },
     mulSheetCheckedAccountArr() {
-      const { mulSheetCheckedAccount } = this
-      return JSON.parse(JSON.stringify(mulSheetCheckedAccount || []))
+      const { mulSheetCheckedAccount, isSiteAmountNotEnough, isSettlementMode, platfrom } = this
+      const arr = mulSheetCheckedAccount.map(el => {
+        if (isSiteAmountNotEnough) {
+          if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !isSettlementMode) {
+            el.errorTips = `网点面单余额不足，继续充值只能使用${platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          } else {
+            el.errorTips = '网点面单余额不足，无法充值'
+          }
+        }
+        return { ...el }
+      })
+      return arr || []
     },
     isAllSiteCanPay() {
       const item = this.mulSheetCheckedAccountArr.find(el => el.isSiteCanPay === false)
