@@ -171,6 +171,7 @@ export default {
         keyword: '', // 输入的关键字
         currentIndex: 0, // tab 存在值
         showMul: true,
+        showProxyCustomer: true,
         siteChecked: {},
         coordinate: {}
       },
@@ -247,7 +248,7 @@ export default {
     }),
     isShowFooterCount() {
       const { objModel } = this
-      return objModel.currentIndex === 1
+      return objModel.currentIndex === 1 || objModel.currentIndex === 2
     },
     isWeiXin() {
       return this.platfrom === 'weixin'
@@ -636,7 +637,7 @@ export default {
     changeModel(data) {
       this.updateModel(data)
       if (!this.loginStauts) return
-      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
+      if (this.objModel.currentIndex === 0 || (this.objModel.currentIndex === 1 && this.objModel.currentIndex === 2)) {
         this.handlerValue(this.objModel.keyword)
       }
     },
