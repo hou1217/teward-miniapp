@@ -233,9 +233,8 @@ import { addSendingCodeOrder, getSendingCodeInfo, getStaffInfoByCode, login } fr
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import iIcon from '@/components/icon/index'
 import { BleUtil } from '@/service/blePrinter'
-import { bluetoothPrintApi, bluetoothRePrintApi, cloudPrintApi, cloudPrintRePrintApi } from '@/api/print/print'
+import { printSendCodeOrdersApi, cloudPrintApi, cloudPrintRePrintApi } from '@/api/print/print'
 import utils from '@/utils/util'
-import { getCustomerUserInfo } from '@/api/userInfo'
 
 const app = getApp()
 const bleUtil = new BleUtil()
@@ -613,23 +612,18 @@ export default {
         this.sureOrder(toPrint)
       }
     },
-    async printOrder(orderIds) {
+    async printOrder(orderCodes) {
       const param = {
-        orderIds,
-        printer: this.printerInfo.name || this.printerInfo.deviceLabel || null,
-        miniProgramPrintCO: {
-          deviceId: this.printerInfo.flag === 0 ? null : this.printerInfo.deviceId,
-          pFlag: this.printerInfo.flag,
-          qrcodeId: this.printerInfo.flag === 2 ? this.printerInfo.qrcodeId : '',
-          printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
-          printChannelType: 1
-        },
-        printChannel: this.printerInfo.flag === 0 ? 10 : 12
+        printType: this.printerInfo.flag,
+        deviceId: this.printerInfo.deviceId,
+        printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
+        orderCodes,
+        encryptId: this.sendingCodeId
       }
-      const res =
-        this.printerInfo.flag === 0
-          ? await bluetoothPrintApi({ choosePrintCO: param })
-          : await cloudPrintApi({ choosePrintCO: param })
+      if (this.printerInfo.flag === 2) {
+        param.qrcodeId = this.printerInfo.qrcodeId
+      }
+      const res = await printSendCodeOrdersApi({ choosePrintCO: param })
       console.log('打印返回:', res)
       uni.hideLoading()
       try {
@@ -648,29 +642,12 @@ export default {
             list.forEach((item, index) => {
               realName.push(item)
             })
-
-            // uni.showModal({
-            //   title: '打印异常提示',
-            //   content:
-            //     realName.length === 1
-            //       ? '您提交的订单中寄件人手机号未实名,无法使用云打印打单。'
-            //       : `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。`,
-            //   cancelText: '暂不打印',
-            //   confirmText: '立即实名',
-            //   cancelColor: '#333333',
-            //   confirmColor: '#0659EE',
-            //   success(res) {
-            //     uni.hideLoading()
-            //
-            //     if (res.confirm) {
-            //       // 跳转到“实名认证”页面
-            //       uni.navigateTo({
-            //         url: `/my/realName/realName?from=newOrder&realList=${JSON.stringify(encodeURIComponent(realName))}`
-            //       })
-            //     } else if (res.cancel) {
-            //     }
-            //   }
-            // })
+            const msg = `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。订单已下单未打印，请联系店家打单`
+            uni.navigateTo({
+              url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+                this.receive.length
+              }&msg=${encodeURIComponent(msg) || ''}`
+            })
             uni.hideLoading()
             return
           } // 蓝牙打印
@@ -724,9 +701,9 @@ export default {
           let errMsg = '' // 判断是否连接云打印
 
           if (printResult.printEntityList.length > 0 && this.printerInfo.flag === 0) {
-            msg =
-              `打印成功${printResult.printEntityList.length}条，失败${errorCount}条。` +
-              (errorCount > 0 ? '订单已下单未打印，请联系店家打单' : '')
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条。${
+              errorCount > 0 ? '订单已下单未打印，请联系店家打单' : ''
+            }`
           } else {
             if (errorCount > 0) {
               // 云打印设备离线 提醒
@@ -956,11 +933,12 @@ export default {
               write: null
             }
             printer.serviceId = null // 连接蓝牙
-            printer.deviceId = 'C0:14:68:73:64:91'
-            printer.deviceLabel = 'ZTO688_6491L'
-            printer.flag = 0
+            printer.deviceId = res.result.deviceId
+            printer.qrcodeId = res.result.printType === 2 ? res.result.qrcodeId : null
+            printer.deviceLabel = res.result.printName
+            printer.flag = res.result.printType
             this.printerInfo = printer
-            this.isSetPrint = false
+            this.isSetPrint = res.result.autoPrintStatus
           } else {
             this.isOnSendCode = false
           }
