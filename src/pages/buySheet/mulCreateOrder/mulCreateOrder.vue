@@ -1018,7 +1018,6 @@ export default {
         }
         if (!isHas) {
           this.payTyper = ''
-          this.sheetAmount = {}
           // await this.getAmount()
         }
       }
@@ -1048,7 +1047,6 @@ export default {
         }
         if (!isHas) {
           this.payTyper = ''
-          this.sheetAmount = {}
         }
       }
       // console.log('-----payPriceSite:', this.mulPayPriceSiteArr)
