@@ -232,9 +232,14 @@
         <!-- @tap="checkPrice" -->
         <view class="sheet-amount">
           应付金额：
-          <view v-if="!isSettlementMode" class="amount-text">¥{{ sheetAmount.totalFee || '-' }}</view>
+          <view v-if="!isSettlementMode" class="amount-text"
+            >¥{{ sheetAmount && sheetAmount.totalFee ? sheetAmount.totalFee : '-' }}</view
+          >
           <view v-else class="amount-text"
-            >¥{{ sheetAmount.totalFee || sheetAmount.totalFee === 0 ? sheetAmount.totalFee : '-' }} (线下结算)</view
+            >¥{{
+              sheetAmount && (sheetAmount.totalFee || sheetAmount.totalFee === 0) ? sheetAmount.totalFee : '-'
+            }}
+            (线下结算)</view
           >
           <!-- <view v-if="!isSettlementMode" class="amount-icon" :class="{ open: pricePopupSwitch }"></view> -->
         </view>
@@ -854,6 +859,7 @@ export default {
     async getAmount() {
       if (this.numChecked) {
         if (!this.payTyper) {
+          this.sheetAmount = null
           return
         }
         const sheetChecked = this.getSheetChecked()
@@ -874,6 +880,7 @@ export default {
             this.validatePayType(payPrice.payTypeList)
           }
         } else {
+          this.sheetAmount = null
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -881,6 +888,7 @@ export default {
           })
         }
       } else {
+        this.sheetAmount = null
         // 没有选中的数量
         const payPrice = this.getPayPrice()
         if (payPrice && payPrice.payTypeList) {
@@ -953,6 +961,7 @@ export default {
         }
         if (!isHas) {
           this.payTyper = ''
+          this.sheetAmount = null
           // await this.getAmount()
         }
       }
@@ -1125,7 +1134,7 @@ export default {
         // 判断条件成立
         this.payTypePay()
       }
-    }, 100),
+    }, 400),
     judgingConditions() {
       const sheetChecked = this.getSheetChecked()
       const payPrice = this.getPayPrice()

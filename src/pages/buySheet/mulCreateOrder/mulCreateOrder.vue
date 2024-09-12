@@ -258,9 +258,14 @@
       <view class="sheet-left">
         <view class="sheet-amount">
           应付总金额
-          <view v-if="!isSettlementMode" class="amount-text">¥{{ sheetAmount.totalFee || '-' }}</view>
+          <view v-if="!isSettlementMode" class="amount-text"
+            >¥{{ sheetAmount && sheetAmount.totalFee ? sheetAmount.totalFee : '-' }}</view
+          >
           <view v-else class="amount-text"
-            >¥{{ sheetAmount.totalFee || sheetAmount.totalFee === 0 ? sheetAmount.totalFee : '-' }} (线下结算)</view
+            >¥{{
+              sheetAmount && (sheetAmount.totalFee || sheetAmount.totalFee === 0) ? sheetAmount.totalFee : '-'
+            }}
+            (线下结算)</view
           >
         </view>
         <view v-if="sheetAmount && sheetAmount.serviceFee" class="sheet-service">
@@ -861,7 +866,13 @@ export default {
           quantity: item.numText || Number(item.numText) === 0 ? item.numText.toString() : ''
         }
       })
-      if (!isHasQuantity || !this.mulSheetCheckedAccountArr || !this.mulSheetCheckedAccountArr.length) {
+      if (
+        (!this.payTyper && !this.isSettlementMode) ||
+        (!this.offLinePayTyper && this.isSettlementMode) ||
+        !isHasQuantity ||
+        !this.mulSheetCheckedAccountArr ||
+        !this.mulSheetCheckedAccountArr.length
+      ) {
         this.sheetAmount = {}
         return
       }
@@ -1007,6 +1018,7 @@ export default {
         }
         if (!isHas) {
           this.payTyper = ''
+          this.sheetAmount = {}
           // await this.getAmount()
         }
       }
@@ -1036,6 +1048,7 @@ export default {
         }
         if (!isHas) {
           this.payTyper = ''
+          this.sheetAmount = {}
         }
       }
       // console.log('-----payPriceSite:', this.mulPayPriceSiteArr)
