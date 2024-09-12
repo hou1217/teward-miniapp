@@ -230,8 +230,8 @@ export default {
       payTypeBtnList: [{ text: '我知道了', event: 'cancel' }],
       mulPayPrice: [],
       mulSheetArr: [],
-      titleTips: '与已选面单结算方式不同',
-      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
+      titleTips: '温馨提示',
+      contentTips: '与已选面单结算方式不同，无法同批次充值',
       topH: 220,
 
       siteListByMobile: [], // 面单列表 - 手机号查单
@@ -541,7 +541,7 @@ export default {
               return
             }
             if (!isSame) {
-              that.titleTips = '与已选面单结算方式不同'
+              that.titleTips = '温馨提示'
               that.contentTips = '与已选面单结算方式不同，无法同批次充值'
               // 弹窗提示
               this.$refs.dialogPayType.open()
