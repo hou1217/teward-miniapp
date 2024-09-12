@@ -66,11 +66,11 @@
                   <switch class="switchclass" :checked="printStatus" color="#0659EE" disabled></switch>
                 </view>
               </view>
-              <view v-if="printPrintOption" class="printSetInfo" @click="onEditPrintInfo"
+              <!-- <view v-if="printPrintOption" class="printSetInfo" @click="onEditPrintInfo"
                 >设置信息：{{ printPrintOption.expressName
                 }}<text v-if="printPrintOption.siteName">-{{ printPrintOption.siteName }}</text
                 >-{{ printPrintOption.electronicAccount }}<text class="ico"></text
-              ></view>
+              ></view> -->
             </view>
           </view>
         </view>
@@ -129,7 +129,12 @@ import { base64src } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import PrintCode from './page/printSendCode/printSendCode.vue'
 import PrintStatusDialog from './page/printStatusDialog.vue'
-import { querySendCodeListApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
+import {
+  querySendCodeListApi,
+  getSendingCodeInfoApi,
+  updateSendingCodeApi,
+  changeSendingCodePrintStatusApi
+} from '@/api/optimize/optimize'
 
 const app = getApp()
 const helpUrl =
@@ -283,6 +288,7 @@ export default {
               nickName: result.creatorNickName
             }
           }
+          this.printStatus = result?.autoPrintStatus === 1
         }
       } catch (error) {}
     },
@@ -353,12 +359,12 @@ export default {
       }
     },
     onChangePrintStatus() {
-      this.printStatus = !this.printStatus
-      if (this.printStatus) {
+      if (!this.printStatus) {
         console.log('this.printStatus', this.printStatus)
         this.showPrintSet = true
       } else {
-        this.printPrintOption = null
+        this.showPrintSet = false
+        this.hadndleClosedPrintSet()
       }
     },
     onEditPrintInfo() {
@@ -367,10 +373,59 @@ export default {
     closePrintSet() {
       this.showPrintSet = false
     },
-    printOption(data) {
+    async printOption(data) {
       console.log(data)
       this.printPrintOption = data
+      try {
+        const { status, message } = await changeSendingCodePrintStatusApi({
+          encryptId: this.sendCodeId,
+          autoPrintStatus: 1,
+          electronicAccount: data.selectSheet,
+          printType: data.userLastPrinter.flag,
+          sheetMode: data.printTemplate.sheetMode,
+          qrcodeId: data.userLastPrinter.qrcodeId,
+          deviceId: data.userLastPrinter.deviceId,
+          printer: data.userLastPrinter.name || data.userLastPrinter.deviceLabel
+        })
+        if (status) {
+          uni.showToast({
+            title: '保存成功',
+            icon: 'none',
+            mask: true
+          })
+          this.printStatus = true
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
+          this.printStatus = false
+        }
+      } catch (error) {}
       this.closePrintSet()
+    },
+    async hadndleClosedPrintSet() {
+      try {
+        const { status, message } = await changeSendingCodePrintStatusApi({
+          encryptId: this.sendCodeId,
+          autoPrintStatus: 0
+        })
+        if (status) {
+          uni.showToast({
+            title: '已经关闭',
+            icon: 'none',
+            mask: true
+          })
+          this.printStatus = false
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      } catch (error) {}
     },
     getShareUserInfo() {
       uni.getUserProfile({

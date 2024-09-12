@@ -129,7 +129,6 @@ export default {
         })
         return
       }
-
       this.$emit('printOption', {
         printTemplate: this.state.printTemplate,
         selectSheet: this.selectSheet,
