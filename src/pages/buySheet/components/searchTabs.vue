@@ -16,6 +16,17 @@
         <view v-if="currentIndex == 1" class="line-style"></view>
       </view>
       <!-- #endif -->
+      <!-- #ifdef MP-ALIPAY -->
+      <view
+        v-if="isShowProxyCustomer"
+        class="title-sel third"
+        :class="2 == currentIndex ? 'title-sel-selected' : ''"
+        @tap.stop="titleClick(2)"
+      >
+        <text>代客充值</text>
+        <view v-if="currentIndex == 2" class="line-style"></view>
+      </view>
+      <!-- #endif -->
       <view class="title-right" @tap="toBuySheetHistory">
         <image
           class="title-right-img"
@@ -25,7 +36,7 @@
         <text>充值记录</text>
       </view>
     </view>
-    <view class="query-box">
+    <view v-if="currentIndex == 0 || currentIndex == 1" class="query-box">
       <input
         v-model="nameValue"
         type="text"
@@ -47,7 +58,7 @@
         />
       </view>
     </view>
-    <view v-if="nameValue" class="site">
+    <view v-if="(currentIndex == 0 || currentIndex == 1) && nameValue" class="site">
       <view class="site-item" :class="nameValue ? '' : 'site-txt-gray'" @tap.stop="openSite">
         {{ siteChecked.siteName || '筛选网点' }}
         <image
@@ -81,6 +92,7 @@ export default {
   data() {
     return {
       isShowMul: false,
+      isShowProxyCustomer: false,
       nameValue: '',
       currentIndex: 0,
       isFocus: false,
@@ -99,6 +111,7 @@ export default {
           this.currentIndex = val.currentIndex
           this.isFocus = val.isFocus
           this.isShowMul = val.showMul
+          this.isShowProxyCustomer = val.showProxyCustomer
           this.siteChecked = JSON.parse(JSON.stringify(val.siteChecked || {}))
         })
       },
@@ -129,12 +142,10 @@ export default {
         uni.getLocation({
           type: 'gcj02',
           success: res => {
-            console.log('-------initGetLocation-succ:', res)
             resolve(res)
           },
           fail(error) {
             resolve(null)
-            console.log('-------initGetLocation-error:', error)
           }
         })
       })
@@ -144,7 +155,8 @@ export default {
       const objModel = {
         keyword: this.nameValue,
         currentIndex: index,
-        showMul: this.showMul,
+        showMul: this.isShowMul,
+        showProxyCustomer: this.isShowProxyCustomer,
         isFocus: this.isFocus,
         siteChecked: this.siteChecked
       }
@@ -159,6 +171,7 @@ export default {
       const objModel = {
         keyword: val,
         showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
         isFocus: this.isFocus,
         siteChecked: this.siteChecked,
         currentIndex: this.currentIndex
@@ -173,6 +186,7 @@ export default {
         currentIndex: this.currentIndex,
         isFocus: this.isFocus,
         showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked
       }
       this.$emit('focusInput', this.isFocus)
@@ -184,6 +198,7 @@ export default {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
         showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
@@ -194,6 +209,7 @@ export default {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
         showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
@@ -204,6 +220,7 @@ export default {
         keyword: '',
         currentIndex: this.currentIndex,
         showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
@@ -263,7 +280,10 @@ export default {
         overflow: hidden;
       }
       &.second {
-        margin-left: 82rpx;
+        margin-left: 48rpx;
+      }
+      &.third {
+        margin-left: 48rpx;
       }
     }
     .title-sel-selected {
