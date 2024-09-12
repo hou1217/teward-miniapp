@@ -387,10 +387,8 @@ export default {
             el.payType === PAY_TYPE_CHANNEL.ALIPAY ||
             (el.payType === PAY_TYPE_CHANNEL.WALLET && isGrayForBatchSupportMerchantWallet)
         )
-        console.log('-----payTypeList1:', payTypeList)
         return payTypeList
       }
-      console.log('-----payTypeList2:')
       return []
     },
     mulPayPriceSiteArr() {
@@ -465,7 +463,7 @@ export default {
         let newObj = newValue || []
         let oldObj = oldValue || []
         if (JSON.stringify(newObj) !== JSON.stringify(oldObj) && !this.isFirstLoad) {
-          console.log('-----payTypeList0:', newObj)
+          // console.log('-----payTypeList0:', newObj)
           this.validatePayType(newObj)
         }
         // const payList = JSON.parse(JSON.stringify(newValue))
@@ -478,7 +476,7 @@ export default {
         let newObj = newValue || {}
         let oldObj = oldValue || {}
         if (JSON.stringify(newObj) !== JSON.stringify(oldObj) && !this.isFirstLoad) {
-          console.log('---sheetAmount')
+          // console.log('---sheetAmount')
           this.validatePayType(this.payTypeList)
         }
       },
@@ -499,7 +497,7 @@ export default {
         const that = this
         const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
         if (newValue !== oldValue && !this.isFirstLoad) {
-          console.log('---isSiteAmountNotEnough')
+          // console.log('---isSiteAmountNotEnough')
           mulSheetCheckedAccountArr.forEach(el => {
             that.setErrorTip(el)
           })
@@ -517,12 +515,12 @@ export default {
         let newObj = newValue || {}
         let oldObj = oldValue || {}
         const that = this
-        console.log('---mulSheetCheckedAccountArr0:')
+        // console.log('---mulSheetCheckedAccountArr0:')
         // const { isSiteAmountNotEnough, isSettlementMode, platfrom } = this
         //
         if (JSON.stringify(newObj) !== JSON.stringify(oldObj) && !that.isFirstLoad) {
           const list = JSON.parse(JSON.stringify(newObj))
-          console.log('---mulSheetCheckedAccountArr1:')
+          // console.log('---mulSheetCheckedAccountArr1:')
           list.forEach(el => {
             that.setErrorTip(el)
           })
@@ -805,7 +803,7 @@ export default {
       }
     },
     setErrorTip(el) {
-      console.log('------setErrorTip0:', this.isSiteAmountNotEnough)
+      // console.log('------setErrorTip0:', this.isSiteAmountNotEnough)
       if (this.isSiteAmountNotEnough) {
         this.$nextTick(() => {
           this.offLinePayTyper = ''
@@ -979,8 +977,8 @@ export default {
         return { ...ele, siteAmountsNotEnough }
       })
       // console.log('----tempPayTypeData:', tempPayTypeData)
-      console.log('----isSiteAmountsNotEnough:', isSiteAmountsNotEnough)
-      console.log('----isBalanceSmallPayType:', isBalanceSmallPayType)
+      // console.log('----isSiteAmountsNotEnough:', isSiteAmountsNotEnough)
+      // console.log('----isBalanceSmallPayType:', isBalanceSmallPayType)
       payPriceSite.payTypeList = tempPayTypeData
       const payPrices = JSON.parse(JSON.stringify(mulPayPriceSiteArr))
       this.SET_MUL_PAY_PRICE_SITE(payPrices)
@@ -1040,7 +1038,7 @@ export default {
           this.payTyper = ''
         }
       }
-      console.log('-----payPriceSite:', this.mulPayPriceSiteArr)
+      // console.log('-----payPriceSite:', this.mulPayPriceSiteArr)
     },
 
     queryDevice() {
@@ -1609,7 +1607,7 @@ export default {
         }
         if (item.payType === PAY_TYPE_CHANNEL.WALLET && this.isSalesmanNamePriceArr.length) {
           const pinEleNo = this.isSalesmanNamePriceArr.map(el => el.eleNo).join('、') || ''
-          console.log('----002:', pinEleNo)
+          // console.log('----002:', pinEleNo)
           this.showMsgAlert(`面单【${pinEleNo}】不支持管家钱包支付`)
           return
         }
@@ -1620,7 +1618,7 @@ export default {
           return
         }
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && !!item.balanceIsNotEnough) {
-        console.log('----onChangePayType1:')
+        // console.log('----onChangePayType1:')
         tips = '管家钱包余额不足'
         flag = false
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && !!item.balanceIsNotEnough) {
@@ -1719,7 +1717,6 @@ export default {
          *2、支付失败：status为6：已取消
          *3、超时未完成支付：status为7：已关闭
          */
-        console.log('-----queryDetail:', result.status)
         if (status) {
           if ([2, 3, 4, 5].includes(result.status)) {
             // 支付成功后清空页面数据

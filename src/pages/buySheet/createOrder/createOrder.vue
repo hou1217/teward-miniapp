@@ -836,7 +836,7 @@ export default {
           isError = true
         }
         if (isError) {
-          // this.showMsgAlert(errorTips)
+          this.showMsgAlert(errorTips)
           this.clearNumAndPrice()
           return
         } else {
