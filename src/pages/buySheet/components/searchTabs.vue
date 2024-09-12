@@ -68,6 +68,28 @@
         />
       </view>
     </view>
+    <view v-if="currentIndex == 2" class="query-box">
+      <input
+        v-model="proxyNameValue"
+        type="text"
+        class="query-input"
+        placeholder="请输入店铺名称/电子面单账号/手机号"
+        :focus="isProxyFocus"
+        :enableNative="false"
+        placeholder-style="color:#999DA3;font-weight:400;font-size:28rpx;"
+        @focus="proxyFocus"
+        @blur="blur"
+        @input="seachProxySheetChange"
+        @confirm="handleSearch"
+      />
+      <view v-if="proxyNameValue" class="cancel-wrap" @tap="clearProxyWaybill">
+        <image
+          class="close-img"
+          src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
   </view>
 </template>
 
@@ -94,8 +116,10 @@ export default {
       isShowMul: false,
       isShowProxyCustomer: false,
       nameValue: '',
+      proxyNameValue: '',
       currentIndex: 0,
       isFocus: false,
+      isProxyFocus: false,
       siteChecked: {}
     }
   },
@@ -108,8 +132,11 @@ export default {
       handler(val) {
         this.$nextTick(() => {
           this.nameValue = val.keyword
+          this.proxyNameValue = val.proxyKeyword
           this.currentIndex = val.currentIndex
           this.isFocus = val.isFocus
+          this.isProxyFocus = val.isProxyFocus
+
           this.isShowMul = val.showMul
           this.isShowProxyCustomer = val.showProxyCustomer
           this.siteChecked = JSON.parse(JSON.stringify(val.siteChecked || {}))
@@ -154,10 +181,12 @@ export default {
       if (this.currentIndex === index) return
       const objModel = {
         keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
         currentIndex: index,
         showMul: this.isShowMul,
         showProxyCustomer: this.isShowProxyCustomer,
         isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
         siteChecked: this.siteChecked
       }
       this.$emit('input', objModel)
@@ -170,9 +199,32 @@ export default {
       // console.log('-----seachSheetChange:', val)
       const objModel = {
         keyword: val,
+        proxyKeyword: this.proxyNameValue,
+
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
+
         isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
+        siteChecked: this.siteChecked,
+        currentIndex: this.currentIndex
+      }
+      this.$emit('input', objModel)
+    },
+    seachProxySheetChange(e) {
+      const val = e.target.value
+      // console.log('-----seachSheetChange:', val)
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: val,
+
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
         siteChecked: this.siteChecked,
         currentIndex: this.currentIndex
       }
@@ -183,46 +235,94 @@ export default {
       this.isFocus = true
       const objModel = {
         keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
         currentIndex: this.currentIndex,
         isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked
       }
       this.$emit('focusInput', this.isFocus)
     },
-    blur() {
+    proxyFocus() {
       this.$nextTick(() => {})
-      this.isFocus = false
+      this.isProxyFocus = true
       const objModel = {
         keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
+        currentIndex: this.currentIndex,
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+        siteChecked: this.siteChecked
+      }
+      this.$emit('focusProxyInput', this.isProxyFocus)
+    },
+    blur() {
+      this.$nextTick(() => {
+        this.isFocus = false
+        this.isProxyFocus = false
+      })
+
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
         currentIndex: this.currentIndex,
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
-        isFocus: this.isFocus
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus
       }
       this.$emit('blurInput', objModel)
     },
     handleSearch() {
       const objModel = {
         keyword: this.nameValue,
-        currentIndex: this.currentIndex,
+        proxyKeyword: this.proxyNameValue,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
+
         siteChecked: this.siteChecked,
-        isFocus: this.isFocus
+        currentIndex: this.currentIndex
       }
       this.$emit('input', objModel)
     },
     clearWaybill() {
       const objModel = {
         keyword: '',
-        currentIndex: this.currentIndex,
+        proxyKeyword: this.proxyNameValue,
+
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
-        siteChecked: this.siteChecked,
-        isFocus: this.isFocus
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
+        currentIndex: this.currentIndex,
+        siteChecked: this.siteChecked
+      }
+      this.$emit('input', objModel)
+    },
+    clearProxyWaybill() {
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: '',
+
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
+        currentIndex: this.currentIndex,
+        siteChecked: this.siteChecked
       }
       this.$emit('input', objModel)
     }

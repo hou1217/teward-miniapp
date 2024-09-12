@@ -6,6 +6,7 @@
       @openSite="openSite"
       @toBuySheetHistory="toBuySheetHistory"
       @focusInput="focusInput"
+      @focusProxyInput="focusProxyInput"
       @blurInput="blurInput"
       @input="changeModel"
     ></search-tabs>
@@ -168,10 +169,16 @@ export default {
       dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
       objModel: {
         isFocus: false,
+        isProxyFocus: false,
+
         keyword: '', // 输入的关键字
+        proxyKeyword: '', // 输入的关键字
+
         currentIndex: 0, // tab 存在值
+
         showMul: true,
         showProxyCustomer: true,
+
         siteChecked: {},
         coordinate: {}
       },
@@ -621,6 +628,9 @@ export default {
     },
     focusInput(val) {
       this.$set(this.objModel, 'isFocus', val)
+    },
+    focusProxyInput(val) {
+      this.$set(this.objModel, 'isProxyFocus', val)
     },
     blurInput(data) {
       this.updateModel(data)
