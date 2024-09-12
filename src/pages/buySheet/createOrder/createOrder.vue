@@ -858,13 +858,25 @@ export default {
     // 获取应付金额
     async getAmount() {
       if (this.numChecked) {
+        let payTyper = this.payTyper
         if (!this.payTyper) {
+          // 没有选中的数量
+          const payPrice = this.getPayPrice()
+          if (payPrice && payPrice.payTypeList && payPrice.payTypeList.length > 0) {
+            const item = payPrice.payTypeList.filter(el => el.status === 'enable')
+            if (item && item.length > 0) {
+              payTyper = item[0].payType
+            } else {
+              payTyper = ''
+            }
+          }
+        }
+        if (!payTyper) {
           this.sheetAmount = null
-          return
         }
         const sheetChecked = this.getSheetChecked()
         const params = {
-          payType: this.payTyper,
+          payType: payTyper,
           electronicAccount: sheetChecked.eleNo,
           siteCode: sheetChecked.siteCode,
           quantity: this.numChecked
@@ -961,8 +973,33 @@ export default {
         }
         if (!isHas) {
           this.payTyper = ''
-          this.sheetAmount = null
-          // await this.getAmount()
+        }
+      }
+      if (!this.payTyper) {
+        // 是否有可支付的方式
+        let isHas = false
+        if (tempPayTypeData && tempPayTypeData.length > 0) {
+          for (let index = 0; index < tempPayTypeData.length; index++) {
+            const element = tempPayTypeData[index]
+            // 网点余额不足
+            if (
+              (element.status === 'enable' &&
+                ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+                !this.getSiteAmountNotEnoughPayTypeStatus(element)) ||
+              (element.status === 'enable' &&
+                [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+                element.balanceIsNotEnough === false &&
+                !this.getSiteAmountNotEnoughPayTypeStatus(element))
+            ) {
+              isHas = true
+              this.payTyper = element.payType
+              await this.getAmount()
+              break
+            }
+          }
+        }
+        if (!isHas) {
+          this.payTyper = ''
         }
       }
       console.log('-----payPriceSite:', this.payPriceSite)
