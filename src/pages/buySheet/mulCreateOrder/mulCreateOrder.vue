@@ -519,15 +519,18 @@ export default {
         const that = this
         console.log('---mulSheetCheckedAccountArr0:')
         // const { isSiteAmountNotEnough, isSettlementMode, platfrom } = this
+        //
         if (JSON.stringify(newObj) !== JSON.stringify(oldObj) && !that.isFirstLoad) {
-          newObj.forEach(el => {
+          const list = JSON.parse(JSON.stringify(newObj))
+          console.log('---mulSheetCheckedAccountArr1:')
+          list.forEach(el => {
             that.setErrorTip(el)
           })
-          const arr = JSON.parse(JSON.stringify(newObj))
+          const arr = JSON.parse(JSON.stringify(list))
           this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
         }
       },
-      immediate: true,
+      immediate: false,
       deep: true
     }
   },
@@ -623,10 +626,10 @@ export default {
         item.numText = numText
         item.errorTips = errorTips
         item.color = color
-        this.getSiteAmountNotEnough()
         if (item.isSiteCanPay === false) {
           tempItem = item
         }
+        this.setErrorTip(item)
       })
       if (tempItem) {
         // const sheetItem = JSON.parse(JSON.stringify(tempItem))
@@ -636,6 +639,8 @@ export default {
       }
       const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+
+      this.getSiteAmountNotEnough()
 
       this.getAmount()
     },
@@ -679,17 +684,17 @@ export default {
         item.numText = numText
         item.errorTips = errorTips
         item.color = color
-        this.getSiteAmountNotEnough()
-
-        if (item.isSiteCanPay === false && !this.isHasAlertIng) {
-          // const sheetItem = JSON.parse(JSON.stringify(item))
-          // sheetItem.statusCode = 10003
-          // this.openDialog(10003, sheetItem, true)
-          // this.isHasAlertIng = true
-          // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
-        }
+        this.setErrorTip(item)
+        // if (item.isSiteCanPay === false && !this.isHasAlertIng) {
+        // const sheetItem = JSON.parse(JSON.stringify(item))
+        // sheetItem.statusCode = 10003
+        // this.openDialog(10003, sheetItem, true)
+        // this.isHasAlertIng = true
+        // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
+        // }
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+        this.getSiteAmountNotEnough()
         if (!errorTips) {
           this.getAmount()
         }
@@ -724,14 +729,16 @@ export default {
         item.numText = numText
         item.errorTips = errorTips
         item.color = color
-        this.getSiteAmountNotEnough()
         if (item.isSiteCanPay === false) {
           isErrorTwo = true
           tempItem = item
         }
+        this.setErrorTip(item)
       })
       const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+
+      this.getSiteAmountNotEnough()
       return { isError, isErrorTwo, tempItem }
     },
     inputFocus() {
@@ -772,6 +779,7 @@ export default {
             numText: '',
             errorTips: ''
           })
+          this.setErrorTip(item)
         })
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
@@ -788,6 +796,7 @@ export default {
               errorTips: ''
             })
           }
+          this.setErrorTip(item)
         })
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
@@ -796,6 +805,7 @@ export default {
       }
     },
     setErrorTip(el) {
+      console.log('------setErrorTip0:', this.isSiteAmountNotEnough)
       if (this.isSiteAmountNotEnough) {
         this.$nextTick(() => {
           this.offLinePayTyper = ''
@@ -1113,7 +1123,7 @@ export default {
       }
       // 核对全面面单是否符合最大最小值
       if (this.checkErrorTip().isError) {
-        showTip('请先选择要充值的面单账号', '', 2000)
+        showTip('购买数量不能小于最小值，大于最大值', '', 2000)
         return false
       }
       for (let index = 0; index < this.mulSheetCheckedAccountArr.length; index++) {
@@ -1699,6 +1709,7 @@ export default {
     },
     // 查询支付是否成功
     queryDetail() {
+      const that = this
       electronicRechargeOrderDetailApi({
         orderNo: this.orderNo
       }).then(res => {
@@ -1708,20 +1719,22 @@ export default {
          *2、支付失败：status为6：已取消
          *3、超时未完成支付：status为7：已关闭
          */
+        console.log('-----queryDetail:', result.status)
         if (status) {
           if ([2, 3, 4, 5].includes(result.status)) {
             // 支付成功后清空页面数据
-            this.clearPageData()
             setTimeout(() => {
               showTip('支付成功', '', 2000)
             }, 1000)
+            that.clearSheetList()
             this.toBuySheetHistory()
           }
         } else {
           setTimeout(() => {
             showTip('支付失败，请重试', '', 2000)
           }, 1000)
-          this.toBuySheetHistory()
+          that.clearSheetList()
+          that.toBuySheetHistory()
         }
         this.orderNo = undefined
       })
