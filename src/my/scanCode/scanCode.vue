@@ -40,6 +40,8 @@ export default {
     }
   },
   onLoad(query) {
+    console.log('------scanCode0:', query)
+    console.log('------scanCode1:', app.globalData.qrCode)
     const qer = JSON.stringify(query)
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数', qer)
     let q = ''
@@ -145,6 +147,7 @@ export default {
           this.mobile = result.mobilePhone || ''
           this.customerName = result.customerName || ''
           const objEleNo = {
+            ...result,
             shopName: result.shopName,
             desc: result.desc,
             eleNo: result.electronicAccount,
