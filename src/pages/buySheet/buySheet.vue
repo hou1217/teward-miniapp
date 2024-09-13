@@ -199,9 +199,76 @@ export default {
 
         siteChecked: {},
         accountChecked: {
-          account: '0123444dffgfgffg'
+          name: '员工1',
+          account: '01234',
+          siteName: '网点1'
         },
-        channelArr: [],
+        channelArr: [
+          {
+            name: '员工1',
+            account: '01234',
+            siteName: '网点1',
+            desc: '员工1-01234-网点1',
+            channel: null,
+            selected: true
+          },
+          {
+            name: '我发起',
+            account: '012345',
+            siteName: '网点2',
+            desc: '员工1-01234-网点2',
+            channel: 3,
+            selected: false
+          },
+          {
+            name: '商家发起',
+            account: '0123456',
+            siteName: '网点3',
+            desc: '员工1-01234-网点3',
+            channel: 1,
+            selected: false
+          },
+          {
+            name: '商家发起',
+            account: '01234567',
+            siteName: '网点3',
+            desc: '员工1-01234-网点3',
+            channel: 1,
+            selected: false
+          },
+          {
+            name: '商家发起',
+            account: '012345678',
+            siteName: '网点3',
+            desc: '员工1-01234-网点3',
+            channel: 1,
+            selected: false
+          },
+          {
+            name: '商家发起',
+            account: '0123456789',
+            siteName: '网点3',
+            desc: '员工1-01234-网点3',
+            channel: 1,
+            selected: false
+          },
+          {
+            name: '商家发起',
+            account: '01234567890',
+            siteName: '网点3',
+            desc: '员工1-01234-网点3',
+            channel: 1,
+            selected: false
+          },
+          {
+            name: '商家发起',
+            account: '012345678901',
+            siteName: '网点3',
+            desc: '员工1-01234-网点3',
+            channel: 1,
+            selected: false
+          }
+        ],
         coordinate: {}
       },
       sheetList: [],
@@ -270,7 +337,8 @@ export default {
       sitePageSize: 20, // 每页数据量
       siteNotMore: false, // 没有更多数据
       isNoticeOpen: false,
-      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
+      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值',
+      customList: []
     }
   },
   computed: {
@@ -794,6 +862,122 @@ export default {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
       }
     },
+    // 获取用户绑定授权的的业务员工号所绑的客户列表
+    async getUserCustomList() {
+      const that = this
+
+      if (that.pageIndex === 1) {
+        // uni.showLoading()
+        that.firstLoad = true
+        that.notMore = false
+        if (that.objModel.currentIndex !== 1) {
+          that.selectMulList = []
+          that.mulPayPrice = []
+        }
+      }
+      const params = {
+        keyword: that.objModel.keyword || '',
+        siteCode: that.objModel?.siteChecked?.siteCode || '',
+        current: that.pageIndex,
+        pageSize: that.pageSize
+      }
+
+      const res = await queryRechargeElectronicAccountListApi(params)
+
+      if (res.status) {
+        let list = res.list && res.list.length ? res.list : []
+        let content = that.sheetList
+        if (that.pageIndex === 1) {
+          content = []
+        }
+        list = list.map((element, indeas) => {
+          const platformLogo = that.getPlatformLogo(element.eleSheetType)
+          element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
+          element.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
+          const idex = this.selectMulList.findIndex(
+            subitem => element.eleShopAndSiteName === subitem.eleShopAndSiteName
+          )
+          if (idex >= 0) {
+            element.isSelect = true
+          } else {
+            element.isSelect = false
+          }
+
+          const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
+
+          let shopOne = ''
+          let shopTwo = ''
+          let shopThree = ''
+          if (element.shopName && subShopIdex >= 0) {
+            shopOne = element.shopName.slice(0, subShopIdex) || ''
+            shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
+            shopThree =
+              element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
+          } else {
+            shopOne = ''
+            shopTwo = ''
+            shopThree = element.shopName || ''
+          }
+
+          const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
+          let eleOne = ''
+          let eleTwo = ''
+          let eleThree = ''
+          if (element.eleNo && subEleIdex >= 0) {
+            eleOne = element.eleNo.slice(0, subEleIdex) || ''
+            eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
+            eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
+          } else {
+            eleOne = ''
+            eleTwo = ''
+            eleThree = element.eleNo || ''
+          }
+          let isHightSite = false
+          if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
+            isHightSite = true
+          }
+          return {
+            ...element,
+            platformLogo,
+            shopOne,
+            shopTwo,
+            shopThree,
+            eleOne,
+            eleTwo,
+            eleThree,
+            isHightSite,
+            tabIndex: this.objModel.currentIndex
+          }
+        })
+        const totalPage = Math.ceil(res.total / that.pageSize)
+        setTimeout(() => {
+          uni.hideLoading()
+          that.firstLoad = false
+          if (totalPage <= that.pageIndex) {
+            that.notMore = true
+          }
+          that.sheetList = content.concat(list)
+          that.mescroll.endByPage(that.pageSize, totalPage)
+        }, 200)
+      } else {
+        uni.hideLoading()
+        that.firstLoad = false
+        that.mescroll.endByPage(0, 0)
+        if (res.statusCode === 116) {
+          that.sheetItem = {
+            mobilePhone: that.objModel.keyword
+          }
+          that.verifyType = 'mobile'
+          that.$set(that.objModel, 'isFocus', false)
+          uni.hideKeyboard()
+          that.$nextTick(() => {
+            that.$refs.mobilePopup.open()
+          })
+          return
+        }
+        showTip(res.message || '网络异常，请稍后重试', '', 2000)
+      }
+    },
     handlerValue(value) {
       const that = this
       let isEmpty = false
@@ -822,11 +1006,16 @@ export default {
       const that = this
       that.pageIndex = 1
       that.sheetList = []
-      if (that.objModel.keyword && that.objModel.keyword.length > 0) {
-        that.dataType = 'query'
+      that.customList = []
+      if (that.objModel.currentIndex === 0 || that.objModel.currentIndex === 1) {
+        if (that.objModel.keyword && that.objModel.keyword.length > 0) {
+          that.dataType = 'query'
+        } else {
+          that.dataType = 'user'
+        }
       } else {
-        that.dataType = 'user'
       }
+
       this.mescroll && this.mescroll.scrollTo(0)
       this.mescroll.resetUpScroll()
     },

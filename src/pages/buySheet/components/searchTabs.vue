@@ -71,7 +71,6 @@
     <view v-if="currentIndex == 2" class="query-box-other">
       <view class="acount">
         <view class="site-item" :class="accountChecked.account ? '' : 'site-txt-gray'" @tap.stop="openAccount">
-          <!-- {{ accountChecked.account || '选择账号' }} -->
           <view class="site-item-txt ellipsis">{{ accountChecked.account || '选择账号' }}</view>
           <image
             class="site-item-img"
@@ -105,7 +104,7 @@
     <view
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
-      :style="{ height: selectH + 'rpx' }"
+      :style="{ height: selectH + 'rpx', overflow: selectH < 520 ? 'hidden' : 'auto' }"
     >
       <block v-if="currentIndex === 2">
         <view
@@ -159,54 +158,7 @@ export default {
       accountChecked: {},
       selectH: 0,
       // 业务员姓名-业务员工号-网点名称
-      channelArr: [
-        {
-          name: '全部',
-          account: '01234',
-          siteName: '网点1',
-          channel: null,
-          selected: false
-        },
-        {
-          name: '我发起',
-          account: '01234',
-          siteName: '网点1',
-          channel: 3,
-          selected: true
-        },
-        {
-          name: '商家发起',
-          account: '01234',
-          siteName: '网点1',
-          channel: 1,
-          selected: false
-        }
-        // {
-        //   name: '网点发起',
-        //   channel: 2,
-        //   selected: false
-        // },
-        // {
-        //   name: '网点发起',
-        //   channel: 2,
-        //   selected: false
-        // },
-        // {
-        //   name: '网点发起',
-        //   channel: 2,
-        //   selected: false
-        // },
-        // {
-        //   name: '网点发起',
-        //   channel: 2,
-        //   selected: false
-        // },
-        // {
-        //   name: '网点发起',
-        //   channel: 2,
-        //   selected: false
-        // }
-      ]
+      channelArr: []
     }
   },
   options: {
@@ -448,16 +400,18 @@ export default {
       const index = e.currentTarget.dataset.index
 
       const arr = this.channelArr
-      let channel = null
+      let accountChecked = {}
       for (let i = 0; i < arr.length; i++) {
         if (i === index) {
           arr[i].selected = true
-          channel = arr[i].channel
+          accountChecked = arr[i]
         } else {
           arr[i].selected = false
         }
       }
       this.channelArr = arr
+      this.accountChecked = accountChecked
+      this.selectH = 0
       const objModel = {
         keyword: this.nameValue,
         proxyKeyword: '',
@@ -478,12 +432,16 @@ export default {
       this.openAccount()
     },
     openAccount() {
+      console.log('------isSelect0:', this.selectH)
       let isSelect = !this.selectH
+      console.log('------isSelect1:', isSelect)
       if (isSelect) {
+        console.log('------isSelect2:', Number(this.channelArr.length))
         isSelect = Number(this.channelArr.length) * 110
       } else {
         isSelect = 0
       }
+      console.log('------isSelect:', isSelect)
       this.$emit('openAccount', isSelect)
     }
   }
