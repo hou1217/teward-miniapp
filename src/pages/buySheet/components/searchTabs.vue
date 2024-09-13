@@ -68,6 +68,63 @@
         />
       </view>
     </view>
+    <view v-if="currentIndex == 2" class="query-box-other">
+      <view class="acount">
+        <view class="site-item" :class="accountChecked.account ? '' : 'site-txt-gray'" @tap.stop="openAccount">
+          <!-- {{ accountChecked.account || '选择账号' }} -->
+          <view class="site-item-txt ellipsis">{{ accountChecked.account || '选择账号' }}</view>
+          <image
+            class="site-item-img"
+            src="https://fscdn.zto.com/fs41/M00/5B/AB/CgRReWbi5IiACnP-AAACrMLKqvY974.png"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+      <input
+        v-model="proxyNameValue"
+        type="text"
+        class="query-input"
+        placeholder="请输入客户名称/面单名称/面单账号"
+        :focus="isProxyFocus"
+        :enableNative="false"
+        placeholder-style="color:#999DA3;font-weight:400;font-size:28rpx;"
+        @focus="proxyFocus"
+        @blur="blur"
+        @input="seachProxySheetChange"
+        @confirm="handleSearch"
+      />
+      <view v-if="proxyNameValue" class="cancel-wrap" @tap="clearProxyWaybill">
+        <image
+          class="close-img"
+          src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
+
+    <view
+      class="tui-dropdownlist"
+      :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
+      :style="{ height: selectH + 'rpx' }"
+    >
+      <block v-if="currentIndex === 2">
+        <view
+          v-for="(item, index) in channelArr"
+          :key="index"
+          class="tui-item"
+          :data-index="index"
+          @tap.stop="selectChannel"
+        >
+          <text class="tui-item-txt">{{ item.name }}</text>
+          <image
+            v-if="item.selected"
+            class="tui-item-img"
+            src="https://fscdn.zto.com/fs41/M00/F5/7E/CgRRbWbjpKmAUZqTAAAC4hfHVXc098.png"
+            mode="aspectFit"
+          />
+        </view>
+      </block>
+    </view>
   </view>
 </template>
 
@@ -94,9 +151,62 @@ export default {
       isShowMul: false,
       isShowProxyCustomer: false,
       nameValue: '',
+      proxyNameValue: '',
       currentIndex: 0,
       isFocus: false,
-      siteChecked: {}
+      isProxyFocus: false,
+      siteChecked: {},
+      accountChecked: {},
+      selectH: 0,
+      // 业务员姓名-业务员工号-网点名称
+      channelArr: [
+        {
+          name: '全部',
+          account: '01234',
+          siteName: '网点1',
+          channel: null,
+          selected: false
+        },
+        {
+          name: '我发起',
+          account: '01234',
+          siteName: '网点1',
+          channel: 3,
+          selected: true
+        },
+        {
+          name: '商家发起',
+          account: '01234',
+          siteName: '网点1',
+          channel: 1,
+          selected: false
+        }
+        // {
+        //   name: '网点发起',
+        //   channel: 2,
+        //   selected: false
+        // },
+        // {
+        //   name: '网点发起',
+        //   channel: 2,
+        //   selected: false
+        // },
+        // {
+        //   name: '网点发起',
+        //   channel: 2,
+        //   selected: false
+        // },
+        // {
+        //   name: '网点发起',
+        //   channel: 2,
+        //   selected: false
+        // },
+        // {
+        //   name: '网点发起',
+        //   channel: 2,
+        //   selected: false
+        // }
+      ]
     }
   },
   options: {
@@ -108,11 +218,19 @@ export default {
       handler(val) {
         this.$nextTick(() => {
           this.nameValue = val.keyword
+          this.proxyNameValue = val.proxyKeyword
           this.currentIndex = val.currentIndex
+          console.log('----value1:', val.selectH)
+          this.selectH = val.selectH
           this.isFocus = val.isFocus
+          this.isProxyFocus = val.isProxyFocus
+
           this.isShowMul = val.showMul
           this.isShowProxyCustomer = val.showProxyCustomer
           this.siteChecked = JSON.parse(JSON.stringify(val.siteChecked || {}))
+          this.accountChecked = JSON.parse(JSON.stringify(val.accountChecked || {}))
+          this.accountChecked = JSON.parse(JSON.stringify(val.accountChecked || {}))
+          this.channelArr = JSON.parse(JSON.stringify(val.channelArr || []))
         })
       },
       immediate: true,
@@ -154,11 +272,16 @@ export default {
       if (this.currentIndex === index) return
       const objModel = {
         keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
         currentIndex: index,
+        selectH: this.selectH,
         showMul: this.isShowMul,
         showProxyCustomer: this.isShowProxyCustomer,
         isFocus: this.isFocus,
-        siteChecked: this.siteChecked
+        isProxyFocus: this.isProxyFocus,
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
+        channelArr: this.channelArr
       }
       this.$emit('input', objModel)
     },
@@ -170,11 +293,40 @@ export default {
       // console.log('-----seachSheetChange:', val)
       const objModel = {
         keyword: val,
+        proxyKeyword: this.proxyNameValue,
+
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
+
         isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
         siteChecked: this.siteChecked,
-        currentIndex: this.currentIndex
+        accountChecked: this.accountChecked,
+        currentIndex: this.currentIndex,
+        selectH: this.selectH,
+        channelArr: this.channelArr
+      }
+      this.$emit('input', objModel)
+    },
+    seachProxySheetChange(e) {
+      const val = e.target.value
+      // console.log('-----seachSheetChange:', val)
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: val,
+
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
+        currentIndex: this.currentIndex,
+        selectH: this.selectH,
+        channelArr: this.channelArr
       }
       this.$emit('input', objModel)
     },
@@ -183,48 +335,156 @@ export default {
       this.isFocus = true
       const objModel = {
         keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
         currentIndex: this.currentIndex,
+        selectH: this.selectH,
         isFocus: this.isFocus,
-        showMul: this.showMul,
-        showProxyCustomer: this.isShowProxyCustomer,
-        siteChecked: this.siteChecked
-      }
-      this.$emit('focusInput', this.isFocus)
-    },
-    blur() {
-      this.$nextTick(() => {})
-      this.isFocus = false
-      const objModel = {
-        keyword: this.nameValue,
-        currentIndex: this.currentIndex,
+        isProxyFocus: this.isProxyFocus,
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
-        isFocus: this.isFocus
+        accountChecked: this.accountChecked,
+        channelArr: this.channelArr
+      }
+      this.$emit('focusInput', this.isFocus)
+    },
+    proxyFocus() {
+      this.$nextTick(() => {})
+      this.isProxyFocus = true
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
+        currentIndex: this.currentIndex,
+        selectH: this.selectH,
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
+        channelArr: this.channelArr
+      }
+      this.$emit('focusProxyInput', this.isProxyFocus)
+    },
+    blur() {
+      this.$nextTick(() => {
+        this.isFocus = false
+        this.isProxyFocus = false
+      })
+
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: this.proxyNameValue,
+        currentIndex: this.currentIndex,
+        selectH: this.selectH,
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+        channelArr: this.channelArr
       }
       this.$emit('blurInput', objModel)
     },
     handleSearch() {
       const objModel = {
         keyword: this.nameValue,
-        currentIndex: this.currentIndex,
+        proxyKeyword: this.proxyNameValue,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
+
         siteChecked: this.siteChecked,
-        isFocus: this.isFocus
+        accountChecked: this.accountChecked,
+        currentIndex: this.currentIndex,
+        selectH: this.selectH,
+        channelArr: this.channelArr
       }
       this.$emit('input', objModel)
     },
     clearWaybill() {
       const objModel = {
         keyword: '',
-        currentIndex: this.currentIndex,
+        proxyKeyword: this.proxyNameValue,
+
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
+        currentIndex: this.currentIndex,
         siteChecked: this.siteChecked,
-        isFocus: this.isFocus
+        accountChecked: this.accountChecked,
+        selectH: this.selectH,
+        channelArr: this.channelArr
       }
       this.$emit('input', objModel)
+    },
+    clearProxyWaybill() {
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: '',
+
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
+        currentIndex: this.currentIndex,
+        selectH: this.selectH,
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
+        channelArr: this.channelArr
+      }
+      this.$emit('input', objModel)
+    },
+    selectChannel(e) {
+      const index = e.currentTarget.dataset.index
+
+      const arr = this.channelArr
+      let channel = null
+      for (let i = 0; i < arr.length; i++) {
+        if (i === index) {
+          arr[i].selected = true
+          channel = arr[i].channel
+        } else {
+          arr[i].selected = false
+        }
+      }
+      this.channelArr = arr
+      const objModel = {
+        keyword: this.nameValue,
+        proxyKeyword: '',
+
+        showMul: this.showMul,
+        showProxyCustomer: this.isShowProxyCustomer,
+
+        isFocus: this.isFocus,
+        isProxyFocus: this.isProxyFocus,
+
+        currentIndex: this.currentIndex,
+        selectH: this.selectH,
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
+        channelArr: this.channelArr
+      }
+      this.$emit('input', objModel)
+      this.openAccount()
+    },
+    openAccount() {
+      let isSelect = !this.selectH
+      if (isSelect) {
+        isSelect = Number(this.channelArr.length) * 110
+      } else {
+        isSelect = 0
+      }
+      this.$emit('openAccount', isSelect)
     }
   }
 }
@@ -236,11 +496,13 @@ export default {
   font-size: 28rpx;
 }
 .query-header {
-  padding: 10rpx 32rpx;
+  width: 100%;
+  padding: 10rpx 20rpx;
+  box-sizing: border-box;
   background: #fff;
   border-top: 1rpx solid #eee;
   position: fixed;
-  z-index: 2;
+  z-index: 4;
 
   .title {
     width: 100%;
@@ -250,7 +512,7 @@ export default {
     display: flex;
     align-items: center;
     position: relative;
-    // border-bottom: 1rpx solid #eee;
+    border-bottom: 1rpx solid #eee;
     // &::before {
     //   content: '';
     //   position: absolute;
@@ -326,20 +588,20 @@ export default {
   .query-box {
     display: flex;
     align-items: center;
-    width: 686rpx;
-    height: 92rpx;
-    line-height: 92rpx;
+    width: 710rpx;
+    height: 68rpx;
+    line-height: 68rpx;
     background: #f3f3f3;
     padding: 0 0 0 28rpx;
     box-sizing: border-box;
     margin: 0 auto;
     margin-top: 19rpx;
     background: #f2f3f5;
-    border-radius: 8rpx;
+    border-radius: 34rpx;
     .query-input {
       flex: 1;
       font-size: 28rpx;
-      padding: 0;
+      padding: 0 0 0 24rpx;
       margin: 0;
       background: transparent;
       color: #1f2835;
@@ -348,7 +610,44 @@ export default {
     .cancel-wrap {
       position: relative;
       width: 80rpx;
-      height: 92rpx;
+      height: 68rpx;
+
+      .close-img {
+        position: absolute;
+        width: 32rpx;
+        height: 32rpx;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+  .query-box-other {
+    display: flex;
+    align-items: center;
+    width: 710rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    background: #f3f3f3;
+    padding: 0;
+    box-sizing: border-box;
+    margin: 0 auto;
+    margin-top: 19rpx;
+    background: #f2f3f5;
+    border-radius: 34rpx;
+    .query-input {
+      flex: 1;
+      font-size: 28rpx;
+      padding: 0 0 0 15rpx;
+      margin: 0;
+      background: transparent;
+      color: #1f2835;
+    }
+
+    .cancel-wrap {
+      position: relative;
+      width: 80rpx;
+      height: 68rpx;
 
       .close-img {
         position: absolute;
@@ -388,5 +687,95 @@ export default {
       margin-left: 10rpx;
     }
   }
+  .acount {
+    width: 192rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    box-sizing: border-box;
+    width: fit-content;
+    overflow: hidden;
+    border-radius: 34rpx;
+    position: relative;
+    &::after {
+      position: absolute;
+      content: '';
+      right: 0;
+      top: 12rpx;
+      bottom: 12rpx;
+      width: 1rpx;
+      border-right: 1rpx solid #d6d8da;
+    }
+    .site-item {
+      font-size: 26rpx;
+      color: #1f2835;
+      height: 68rpx;
+      line-height: 68rpx;
+      padding-left: 20rpx;
+      padding-right: 4rpx;
+      background: #f2f3f5;
+      display: flex;
+      align-items: center;
+      &.site-txt-gray {
+        color: #999da3;
+      }
+    }
+    .site-item-txt {
+      width: 130rpx;
+      height: 68rpx;
+      line-height: 68rpx;
+    }
+    .site-item-img {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 10rpx;
+    }
+  }
+}
+.tui-dropdownlist {
+  width: 100%;
+  position: absolute;
+  background: #fff;
+  overflow: hidden;
+  box-sizing: border-box;
+  // padding-top: 10rpx;
+  // padding-bottom: 26rpx;
+  left: 0;
+  top: 194rpx;
+  visibility: hidden;
+  transition: all 0.2s ease-in-out;
+  z-index: 998;
+  &.tui-dropdownlist-show {
+    visibility: visible;
+    overflow: auto;
+    max-height: 520rpx;
+  }
+
+  .tui-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 112rpx;
+    border-bottom: 1rpx solid #ededed;
+    padding: 0 40rpx;
+    font-size: 28rpx;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    line-height: 112px;
+    &:last-child {
+      border-bottom: none;
+    }
+    .tui-item-txt {
+    }
+    .tui-item-img {
+      width: 32rpx;
+      height: 32rpx;
+    }
+  }
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

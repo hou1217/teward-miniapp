@@ -113,6 +113,7 @@
       @concelBack="concelBack"
       @replySite="replySite"
       @regainActive="regainActive"
+      @goUploadClaim="goUploadClaim"
     ></footer-btns>
     <!-- 授权弹窗 -->
     <zto-wx-auth
@@ -198,6 +199,11 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SALES_DETAIL', 'SET_PROCESSING_ITEM']),
+    goUploadClaim() {
+      uni.navigateTo({
+        url: `/my/uploadClaimCertificate/index?workCode=${this.workCode}&billCode=${this.billCode}&from=detail`
+      })
+    },
     // 获取字典相关数据
     initDictData() {
       const that = this

@@ -6,9 +6,22 @@
       @openSite="openSite"
       @toBuySheetHistory="toBuySheetHistory"
       @focusInput="focusInput"
+      @focusProxyInput="focusProxyInput"
       @blurInput="blurInput"
       @input="changeModel"
+      @openAccount="openAccount"
     ></search-tabs>
+    <view v-if="objModel.currentIndex === 2 && isNoticeOpen" class="notice-open">
+      <zto-notice-bar
+        type="warning-other"
+        noticeIcon="icon-common-info-notice"
+        :notice-text="tipText"
+        :animate="true"
+        :closeBtn="true"
+        textColor="#FF9900"
+        @close="closeBtnClick"
+      ></zto-notice-bar>
+    </view>
     <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
@@ -122,6 +135,11 @@
     ></site-list-by-mobile>
     <!-- 登录提示 -->
     <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
+    <view
+      class="tui-dropdownlist-mask"
+      :class="[selectH > 0 ? 'tui-mask-show' : '']"
+      @tap.stop="hideDropdownList"
+    ></view>
   </view>
 </template>
 
@@ -168,11 +186,22 @@ export default {
       dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
       objModel: {
         isFocus: false,
+        isProxyFocus: false,
+
         keyword: '', // 输入的关键字
+        proxyKeyword: '', // 输入的关键字
+
         currentIndex: 0, // tab 存在值
+        selectH: 0,
+
         showMul: true,
         showProxyCustomer: true,
+
         siteChecked: {},
+        accountChecked: {
+          account: '0123444dffgfgffg'
+        },
+        channelArr: [],
         coordinate: {}
       },
       sheetList: [],
@@ -239,7 +268,9 @@ export default {
       sitePageTotal: 0, // 总页数
       sitePageIndex: 1, // 当前页码
       sitePageSize: 20, // 每页数据量
-      siteNotMore: false // 没有更多数据
+      siteNotMore: false, // 没有更多数据
+      isNoticeOpen: false,
+      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
     }
   },
   computed: {
@@ -344,6 +375,7 @@ export default {
         this.mescroll && this.mescroll.triggerDownScroll()
       }, 200)
       // this.searchSheetByMobile('start', '')
+      this.isNoticeOpen = uni.getStorageSync('noticeOpen') === false || true
       this.isFirstLoad = false
     }
     this.loginStauts = loginRes
@@ -621,6 +653,11 @@ export default {
     },
     focusInput(val) {
       this.$set(this.objModel, 'isFocus', val)
+      this.hideDropdownList()
+    },
+    focusProxyInput(val) {
+      this.$set(this.objModel, 'isProxyFocus', val)
+      this.hideDropdownList()
     },
     blurInput(data) {
       this.updateModel(data)
@@ -985,6 +1022,18 @@ export default {
           this.searchSheetByMobile('add', keyWord)
         }
       }
+    },
+    closeBtnClick() {
+      this.isNoticeOpen = false
+      uni.setStorageSync('noticeOpen', true)
+    },
+    // 点击阴影-下拉窗消失
+    hideDropdownList() {
+      this.$set(this.objModel, 'selectH', 0)
+    },
+    openAccount(e) {
+      console.log('------openAccount:', e)
+      this.$set(this.objModel, 'selectH', e)
     }
   }
 }
