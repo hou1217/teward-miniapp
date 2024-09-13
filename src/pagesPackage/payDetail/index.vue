@@ -29,7 +29,7 @@ import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/api/buySheet/buySheet'
+import { cancelTradeOrderApi, electronicRechargeOrderDetailApi, toAppPay } from '@/api/buySheet/buySheet'
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
@@ -286,7 +286,7 @@ export default {
       this.isPaying = true
       if (this.platform === 'weixin') {
         if ([10, 11, 12, 14].includes(payType)) {
-          this.queryToAppPay(payTypepayType)
+          this.queryToAppPay(payType)
           return
         }
 
@@ -301,7 +301,7 @@ export default {
       } else if (this.platform === 'alipay') {
         if (this.rechargeScene === 'batch') {
           if ([10, 11, 12].includes(payType)) {
-            this.queryToAppPay(payTypepayType)
+            this.queryToAppPay(payType)
             return
           }
           this.isPaying = false
@@ -319,7 +319,7 @@ export default {
         } else {
           // 钱包支付-跳转收银台
           if ([10, 11, 12, 14].includes(payType)) {
-            this.queryToAppPay(payTypepayType)
+            this.queryToAppPay(payType)
             return
           }
           this.alipayToPay()
