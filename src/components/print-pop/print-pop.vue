@@ -770,6 +770,8 @@ export default {
         return
       }
       // uni.hideLoading()
+      uni.setStorageSync('recordChecked', this.recordChecked)
+      uni.setStorageSync('selectIncrement', this.selectIncrements)
       if (this.isGetMail) {
         this.getMailInfo('getMail')
       } else if (this.isCourier) {
@@ -988,8 +990,6 @@ export default {
         })
     },
     async printAllOrder() {
-      uni.setStorageSync('recordChecked', this.recordChecked)
-      uni.setStorageSync('selectIncrement', this.selectIncrements)
       const isShowToast = await this.showCharge(this.selectSheet)
       if (isShowToast) {
         uni.showToast({
