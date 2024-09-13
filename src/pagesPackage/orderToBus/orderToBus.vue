@@ -125,8 +125,43 @@
       </view>
 
       <view class="bottonView">
-        <text class="myOrder" @click="onGoMyOrder">我的订单</text>
-        <button class="imediateOrder" @tap="addSendingCodeOrder">立即下单 （{{ receive.length }}）</button>
+        <view class="print-info">
+          <view class="column" @tap="printSelect">
+            <view class="column-left">打印机</view>
+            <!--            <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">-->
+            <!--              {{-->
+            <!--                state.userLastPrinter-->
+            <!--                  ? (state.userLastPrinter.flag === 0 ? '蓝' : '云') + ' ' + state.userLastPrinter.deviceLabel-->
+            <!--                  : '未添加打印机'-->
+            <!--              }}-->
+            <!--            </view>-->
+            <view class="column-right has-content">
+              <view class="right-text">
+                <view
+                  v-if="printerInfo.deviceLabel"
+                  class="point"
+                  :class="{ 'dis-connect-point': !state.connectedPrinter }"
+                ></view>
+                <view v-if="printerInfo.deviceLabel">{{
+                  (state.connectedPrinter ? '已连接' : '去连接') + ' | ' + printerInfo.deviceLabel
+                }}</view>
+                <view v-else class="no-print">未添加打印机</view>
+              </view>
+              <image
+                class="right-icon"
+                mode="aspectFit"
+                src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+              ></image>
+            </view>
+          </view>
+        </view>
+        <view class="bottom-list">
+          <text class="myOrder" @click="onGoMyOrder">我的订单</text>
+          <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
+            立即下单 （{{ receive.length }}）
+          </button>
+          <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ receive.length }}）</button>
+        </view>
       </view>
     </view>
 
@@ -194,10 +229,15 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
-import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
+import { addSendingCodeOrder, getSendingCodeInfo, getStaffInfoByCode, login } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import iIcon from '@/components/icon/index'
+import { BleUtil } from '@/service/blePrinter'
+import { printSendCodeOrdersApi, cloudPrintApi, cloudPrintRePrintApi } from '@/api/print/print'
+import utils from '@/utils/util'
 
+const app = getApp()
+const bleUtil = new BleUtil()
 export default {
   components: {
     PrivacyPop,
@@ -207,6 +247,8 @@ export default {
   },
   data() {
     return {
+      printerInfo: {},
+      isSetPrint: false,
       inviter: '',
       avatarUrl: '',
       sendCodeAddress: true,
@@ -242,6 +284,11 @@ export default {
         getObjectInfo: '1单1kg生活用品',
         goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
       } // 模板中的物品信息
+    }
+  },
+  computed: {
+    state() {
+      return app.globalData.store.getters || {}
     }
   },
   /**
@@ -302,8 +349,9 @@ export default {
     if (currPage.data.receive?.length >= 0) {
       this.receive = currPage.data.receive
     }
-
+    console.log('this.state', this.state)
     this.wxUser = uni.getStorageSync('shareUserInfo')
+    console.log('this.printerInfo', this.printerInfo)
     uni.hideLoading()
   },
   onShareAppMessage() {
@@ -314,6 +362,131 @@ export default {
     }
   },
   methods: {
+    /**
+     * 打印机选择
+     */
+    printSelect() {
+      // 进入打印机管理页面
+      uni.navigateTo({
+        url: `/pagesPackage/center/page/printerManagement/printerManagement?from=orderToBus`
+      })
+    },
+    checkBlooth() {
+      const that = this
+      uni.getSetting({
+        success(res) {
+          console.log(res.authSetting)
+          if (!res.authSetting['scope.bluetooth']) {
+            console.log(res.authSetting['scope.bluetooth'])
+            uni.authorize({
+              scope: 'scope.bluetooth',
+              success(res) {
+                console.log(res)
+                that.submitToPrint()
+              },
+              fail(res) {
+                console.log(res)
+                uni.showModal({
+                  title: '',
+                  content: '未授权小程序使用蓝牙，无法连接蓝牙设备，是否去设置打开？',
+                  cancelText: '取消',
+                  confirmText: '去设置',
+                  confirmColor: '#0659EE',
+                  success: res => {
+                    if (res.confirm) {
+                      uni.openSetting({
+                        success(data) {
+                          console.log(data)
+                          if (data.authSetting['scope.bluetooth']) {
+                            console.log('开启蓝牙逻辑')
+                          }
+                        }
+                      })
+                    }
+                  }
+                })
+              }
+            })
+          }
+        }
+      })
+    },
+    submitToPrint() {
+      const that = this
+      if (that.printerInfo.flag === 0) {
+        bleUtil
+          .checkBluetoothAdapterAvailable()
+          .then(async res => {
+            console.log('checkBluetoothAdapterAvailable===========', res)
+            if (res.available) {
+              await bleUtil.closeBL()
+              bleUtil
+                .createBLEConnection(that.printerInfo)
+                .then(resCon => {
+                  console.log('createBLEConnection======', resCon)
+                  this.addSendingCodeOrder(true)
+                  uni.onBLEConnectionStateChange(resChange => {
+                    console.log('蓝牙连接状态变化', resChange)
+
+                    if (!resChange.connected) {
+                      app.globalData.store.dispatch('setState', {
+                        connectedPrinter: null
+                      })
+                    }
+                  })
+                })
+                .catch(err => {
+                  const errMsg = (err && err.errMsg) || ''
+                  const errCode = (err && err.errCode) || ''
+                  uni.hideLoading()
+                  if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
+                    uni.showModal({
+                      showCancel: false,
+                      title: '连接失败',
+                      content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                      confirmColor: '#0659EE'
+                    })
+                  } else {
+                    uni.showModal({
+                      showCancel: false,
+                      title: '连接失败',
+                      content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE'
+                    })
+                  }
+
+                  console.warn('连接蓝牙失败', err)
+                })
+            } else {
+              uni.hideLoading()
+              if (res.errCode === 10001 || (res.errMsg && res.errMsg.indexOf('fail:not available') >= 0)) {
+                uni.showModal({
+                  showCancel: false,
+                  title: '连接失败',
+                  content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                  confirmColor: '#0659EE'
+                })
+                return
+              }
+              that.checkBlooth()
+            }
+          })
+          .catch(err => {
+            uni.hideLoading()
+            console.log(err)
+            that.checkBlooth()
+          })
+      }
+    },
+    showModal(errMsg, title) {
+      uni.showModal({
+        showCancel: false,
+        title: title || '提示',
+        content: errMsg,
+        confirmColor: '#0659EE'
+      })
+    },
     // 进入物品信息
     goObjectInfo(item, index) {
       const goodsInfo = { ...item, index }
@@ -414,7 +587,7 @@ export default {
     /**
      * 寄件码寄件 下单
      */
-    async addSendingCodeOrder() {
+    async addSendingCodeOrder(toPrint) {
       if (this.isOrderFlag) return
       this.isOrderFlag = true
       setTimeout(() => {
@@ -424,7 +597,7 @@ export default {
       if (!loginRes) return
       console.log('loginRes====', loginRes)
       if (this.wxUser) {
-        this.sureOrder()
+        this.sureOrder(toPrint)
       } else {
         uni.setStorageSync('shareUserInfo', {
           avatarUrl:
@@ -436,10 +609,147 @@ export default {
             'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
           nickName: '微信用户'
         }
-        this.sureOrder()
+        this.sureOrder(toPrint)
       }
     },
-    sureOrder() {
+    async printOrder(orderCodes) {
+      const param = {
+        printType: this.printerInfo.flag,
+        deviceId: this.printerInfo.deviceId,
+        printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
+        orderCodes,
+        encryptId: this.sendingCodeId
+      }
+      if (this.printerInfo.flag === 2) {
+        param.qrcodeId = this.printerInfo.qrcodeId
+      }
+      const res = await printSendCodeOrdersApi({ choosePrintCO: param })
+      console.log('打印返回:', res)
+      uni.hideLoading()
+      try {
+        if (res.status) {
+          const printResult = res.result // 云打印结果处理
+          if (
+            this.printerInfo.flag !== 0 &&
+            res.result &&
+            res.result.realNameList &&
+            Array.isArray(res.result.realNameList) &&
+            res.result.realNameList.length > 0
+          ) {
+            console.log('进入realNameList')
+            const realName = []
+            const list = res.result.realNameList || []
+            list.forEach((item, index) => {
+              realName.push(item)
+            })
+            const msg = `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。订单已下单未打印，请联系店家打单`
+            uni.navigateTo({
+              url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+                this.receive.length
+              }&msg=${encodeURIComponent(msg) || ''}`
+            })
+            uni.hideLoading()
+            return
+          } // 蓝牙打印
+
+          // let printSuccess = 0 // 获取用户当前操作系统
+
+          const userSystem = app.globalData.userSystem
+          let isIOS = false
+
+          if (userSystem.indexOf('IOS') >= 0) {
+            isIOS = true
+          } // 安卓打印列表数据
+
+          if (printResult !== undefined && printResult !== '' && printResult !== null) {
+            const printList =
+              printResult.miniProgramPrintDTO && Array.isArray(printResult.miniProgramPrintDTO)
+                ? printResult.miniProgramPrintDTO
+                : []
+
+            for (let i = 0; i < printList.length; i++) {
+              const thisPrintParam = printList[i] // 打印区域内容
+              const order = {
+                cpcl: thisPrintParam.printCPCL || null,
+                printCPCLToBase64: thisPrintParam.printCPCLToBase64 || null
+              }
+              console.log('发送给打印机的参数：', order)
+              if (isIOS) {
+                const ble = new BleUtil()
+
+                try {
+                  await ble.print(order, isIOS)
+                } catch (e) {
+                  console.warn(e)
+                }
+              } else {
+                try {
+                  const ble = new BleUtil()
+                  // andriodList.push(order);
+                  await ble.print([order], isIOS)
+                  // printSuccess++
+                } catch (e) {
+                  console.warn(e)
+                }
+              }
+            }
+          } // 打印安卓订单
+
+          let msg = '打印失败'
+          const errList = printResult.errorList && Array.isArray(printResult.errorList) ? printResult.errorList : []
+          const errorCount = errList && Array.isArray(errList) ? errList.length : []
+          let errMsg = '' // 判断是否连接云打印
+
+          if (printResult.printEntityList.length > 0 && this.printerInfo.flag === 0) {
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条。${
+              errorCount > 0 ? '订单已下单未打印，请联系店家打单' : ''
+            }`
+          } else {
+            if (errorCount > 0) {
+              // 云打印设备离线 提醒
+              errMsg = errList[0].message
+
+              if (errMsg.indexOf('离线') !== -1) {
+                errMsg = '云打印机处于离线状态，请检查云打印机电脑软件是否正常登录，打印机是否正常工作'
+              }
+            }
+
+            // printSuccess = Number(orderIds.length) - Number(errorCount)
+            if (errMsg) {
+              errMsg = `\n原因:${errMsg}。订单已下单未打印，请联系店家打单`
+            }
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条${errMsg}。`
+          }
+          uni.hideLoading()
+          uni.navigateTo({
+            url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+              this.receive.length
+            }&msg=${encodeURIComponent(msg) || ''}`
+          })
+          // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
+          setTimeout(() => {
+            console.log('断开打印机。。。。。。')
+            bleUtil.closeBL()
+          }, 6000 * printResult.printEntityList.length)
+
+          // 事件监听蓝牙打印
+
+          utils.event.on('changeRepeatTag', () => {
+            uni.hideLoading()
+          }) // 如果云打印不要监听时间,初始化repeatTag,隐藏loading
+
+          if (this.printerInfo.flag !== 0) {
+            uni.hideLoading()
+          }
+          return
+        } // 返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
+      } catch (e) {
+        console.warn('调用打印接口失败：', e)
+      }
+
+      uni.hideLoading()
+    },
+    sureOrder(toPrint) {
       const params = this.hasAddressMes()
       if (!params) {
       } else {
@@ -457,6 +767,16 @@ export default {
               noConflict: true
             })
             if (res.status) {
+              if (toPrint) {
+                const ids = res.result?.inviteOrders?.map(item => item.tid)
+                this.printOrder(ids)
+                // const msg = `打印成功2条，失败2条。` + (2 > 0 ? '订单已下单未打印，请联系店家打单' : '')
+                // uni.navigateTo({
+                //   url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+                //     this.receive.length
+                //   }&msg=${encodeURIComponent(msg) || ''}`
+                // })
+              }
               uni.navigateTo({
                 url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
               })
@@ -605,6 +925,20 @@ export default {
                 avatarUrl: creatorHeadAddress
               })
             }
+            const printer = {}
+            printer.characteristic = {
+              indicate: null,
+              notify: null,
+              read: null,
+              write: null
+            }
+            printer.serviceId = null // 连接蓝牙
+            printer.deviceId = res.result.deviceId
+            printer.qrcodeId = res.result.printType === 2 ? res.result.qrcodeId : null
+            printer.deviceLabel = res.result.printName
+            printer.flag = res.result.printType
+            this.printerInfo = printer
+            this.isSetPrint = res.result.autoPrintStatus
           } else {
             this.isOnSendCode = false
           }
@@ -949,17 +1283,67 @@ export default {
 }
 
 .bottonView {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
   background-color: #fff;
-  padding: 20rpx 30rpx 70rpx;
-  box-sizing: border-box;
   z-index: 99;
+  .print-info {
+    padding: 26rpx 30rpx;
+    .column {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .column-left {
+        font-size: 26rpx;
+        color: #434a6b;
+      }
+      .column-right {
+        min-width: 44rpx;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        &.has-content {
+          min-width: 150rpx;
+        }
+        .right-text {
+          font-size: 28rpx;
+          color: #00162e;
+          display: flex;
+          align-items: center;
+          font-weight: 500;
+          &.dis-connect {
+            color: #eb2a33;
+          }
+          .no-print {
+            color: #c2c4c8;
+          }
+          .point {
+            margin-right: 8rpx;
+            width: 16rpx;
+            height: 16rpx;
+            background: #37c21b;
+            border-radius: 50%;
+            &.dis-connect-point {
+              background: #eb2a33;
+            }
+          }
+        }
+        .right-icon {
+          width: 44rpx;
+          height: 44rpx;
+        }
+      }
+    }
+  }
+  .bottom-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 30rpx 70rpx;
+    box-sizing: border-box;
+  }
 }
 
 .imediateOrder {
@@ -969,6 +1353,7 @@ export default {
   color: #ffffff;
   background-color: #0659ee;
   border-radius: 44rpx;
+  font-size: 32rpx;
 }
 .myOrder {
   display: inline-block;
