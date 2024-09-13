@@ -796,6 +796,28 @@ export default {
         this.isPaying = false
       } else if (this.platform === 'alipay') {
         if (e.rechargeScene === 'batch') {
+          // 10-pc钱包,11-小程序钱包,12-app钱包
+          if ([10, 11, 12].includes(e.payType)) {
+            this.orderNo = e.orderNo
+            const payRes = await toAppPay({
+              orderNo: e.orderNo,
+              payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
+            })
+            if (payRes.status) {
+              this.loadUrl = payRes.result.nonceStr
+              uni.navigateTo({
+                url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+              })
+            } else {
+              uni.showToast({
+                title: payRes.message,
+                icon: 'none',
+                mask: true
+              })
+            }
+            this.isPaying = false
+            return
+          }
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail(e)
@@ -938,7 +960,7 @@ export default {
       uni.showLoading()
       const res = await getPayPrice(params)
       if (res.status && res.result) {
-        if (this.isWeiXin && (res.result.salesmanName || res.result.contractSubject)) {
+        if (this.isWeiXin && res.result.salesmanName) {
           this.showWeixinNotSupport()
           this.checkSheetSwitch = true
           return

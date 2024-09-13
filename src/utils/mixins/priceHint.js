@@ -272,7 +272,7 @@ export default {
         if (errorCode === 214) {
           tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置收款账户，请电话联系业务员配置`
         } else if(errorCode === 10001){
-          tips =  `面单“${this.hintSheetItem.eleNo || ''}”业务员没有维护支付宝收款信息，不可批量充值，请提醒业务员配置`
+          tips =  `面单${this.hintSheetItem.eleNo || ''}业务员没有维护支付宝收款信息，不可批量充值，请提醒业务员配置，或电话联系业务员配置`
         }
         const color = '#1F2835'
         const size = 28

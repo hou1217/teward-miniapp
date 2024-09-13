@@ -29,7 +29,7 @@ import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/api/buySheet/buySheet'
+import { cancelTradeOrderApi, electronicRechargeOrderDetailApi, toAppPay } from '@/api/buySheet/buySheet'
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
@@ -285,15 +285,11 @@ export default {
       if (this.isPaying) return
       this.isPaying = true
       if (this.platform === 'weixin') {
-        // 钱包支付-跳转收银台
         if ([10, 11, 12, 14].includes(payType)) {
-          uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}&payType=${payType}`
-          })
-          this.orderNoCall = this.orderNo
-          this.isPaying = false
+          this.queryToAppPay(payType)
           return
         }
+
         // 微信端
         const result = await this.onCharge(orderNo, 2)
         if (result.flag) {
@@ -304,6 +300,10 @@ export default {
         this.isPaying = false
       } else if (this.platform === 'alipay') {
         if (this.rechargeScene === 'batch') {
+          if ([10, 11, 12].includes(payType)) {
+            this.queryToAppPay(payType)
+            return
+          }
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail()
@@ -319,16 +319,27 @@ export default {
         } else {
           // 钱包支付-跳转收银台
           if ([10, 11, 12, 14].includes(payType)) {
-            uni.navigateTo({
-              url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}&payType=${payType}`
-            })
-            this.orderNoCall = this.orderNo
-            this.isPaying = false
+            this.queryToAppPay(payType)
             return
           }
           this.alipayToPay()
         }
       }
+    },
+    async queryToAppPay(payType) {
+      this.orderNoCall = this.orderNo
+      const payRes = await toAppPay({
+        orderNo: this.orderNo,
+        payType: payType === 10 || payType === 12 ? 11 : payType
+      })
+      if (payRes.status && payRes.result) {
+        uni.navigateTo({
+          url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+        })
+      } else {
+        showTip(payRes.message || '网络异常，请稍后重试', '', 2000)
+      }
+      this.isPaying = false
     },
     // 获取总费用
     listOrderDetail() {

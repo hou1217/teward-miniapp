@@ -27,7 +27,7 @@ export const qrcodeMixin = {
         if (status) {
           console.log('result', result)
           const resultObj = result ? result: {}
-          if (this.isWeiXin && (resultObj.salesmanName || resultObj.contractSubject)) {
+          if (this.isWeiXin && resultObj.salesmanName) {
             this.showWeixinNotSupport()
             return
           }

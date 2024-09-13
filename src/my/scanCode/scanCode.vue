@@ -40,6 +40,8 @@ export default {
     }
   },
   onLoad(query) {
+    console.log('------scanCode0:', query)
+    console.log('------scanCode1:', app.globalData.qrCode)
     const qer = JSON.stringify(query)
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数', qer)
     let q = ''
@@ -97,10 +99,10 @@ export default {
       this.loginStauts = loginRes
       if (loginRes) {
         // 有面单账号需要校验面单账号，没有直接跳转过去充值
-        if (this.platfrom === 'weixin' && (this.marketingSite === true || this.marketingSite === 'true')) {
-          showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
-          return
-        }
+        // if (this.platfrom === 'weixin' && (this.marketingSite === true || this.marketingSite === 'true')) {
+        //   showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
+        //   return
+        // }
         if (this.sheetCode) {
           try {
             await this.checkSheetCode()
@@ -145,6 +147,7 @@ export default {
           this.mobile = result.mobilePhone || ''
           this.customerName = result.customerName || ''
           const objEleNo = {
+            ...result,
             shopName: result.shopName,
             desc: result.desc,
             eleNo: result.electronicAccount,
