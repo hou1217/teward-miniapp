@@ -9,6 +9,7 @@
       @focusProxyInput="focusProxyInput"
       @blurInput="blurInput"
       @input="changeModel"
+      @openAccount="openAccount"
     ></search-tabs>
     <view v-if="objModel.currentIndex === 2 && isNoticeOpen" class="notice-open">
       <zto-notice-bar
@@ -134,6 +135,11 @@
     ></site-list-by-mobile>
     <!-- 登录提示 -->
     <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
+    <view
+      class="tui-dropdownlist-mask"
+      :class="[selectH > 0 ? 'tui-mask-show' : '']"
+      @tap.stop="hideDropdownList"
+    ></view>
   </view>
 </template>
 
@@ -186,6 +192,7 @@ export default {
         proxyKeyword: '', // 输入的关键字
 
         currentIndex: 0, // tab 存在值
+        selectH: 0,
 
         showMul: true,
         showProxyCustomer: true,
@@ -194,6 +201,7 @@ export default {
         accountChecked: {
           account: '0123444dffgfgffg'
         },
+        channelArr: [],
         coordinate: {}
       },
       sheetList: [],
@@ -645,9 +653,11 @@ export default {
     },
     focusInput(val) {
       this.$set(this.objModel, 'isFocus', val)
+      this.hideDropdownList()
     },
     focusProxyInput(val) {
       this.$set(this.objModel, 'isProxyFocus', val)
+      this.hideDropdownList()
     },
     blurInput(data) {
       this.updateModel(data)
@@ -1016,6 +1026,14 @@ export default {
     closeBtnClick() {
       this.isNoticeOpen = false
       uni.setStorageSync('noticeOpen', true)
+    },
+    // 点击阴影-下拉窗消失
+    hideDropdownList() {
+      this.$set(this.objModel, 'selectH', 0)
+    },
+    openAccount(e) {
+      console.log('------openAccount:', e)
+      this.$set(this.objModel, 'selectH', e)
     }
   }
 }
