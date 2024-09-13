@@ -45,6 +45,8 @@
         :status="status"
         :payName="payName"
         :payType="payType"
+        :chargeName="chargeName"
+        :chargeType="chargeType"
         :btnText="btnText"
         :type="dateType"
         :range="range"
@@ -52,6 +54,7 @@
         @switchTab="switchTab"
         @selectStatus="selectStatus"
         @selectPayType="selectPayType"
+        @selectChargeType="selectChargeType"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
@@ -208,6 +211,8 @@ export default {
       status: null, // 状态
       payName: '结算方式', // 支付方式
       payType: null, // 支付方式
+      chargeName: '充值模式',
+      chargeType: null,
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -383,6 +388,7 @@ export default {
       }
       const status = this.status
       const payType = this.payType
+      const rechargeScene = this.chargeType
       const params = {
         channel: this.platform,
         pageSize: this.pageSize,
@@ -391,7 +397,8 @@ export default {
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
         status,
-        settlementMode: payType
+        settlementMode: payType,
+        rechargeScene
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
@@ -566,6 +573,8 @@ export default {
         }
       } else if (e === 2) {
         this.selectH = 168 * 2
+      } else if (e === 3) {
+        this.selectH = 168 * 2
       }
     },
     // 点击阴影-下拉窗消失
@@ -586,6 +595,14 @@ export default {
       this.$nextTick(() => {
         this.payName = e.payName
         this.payType = e.payType
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
+    },
+    selectChargeType(e){
+      this.$nextTick(() => {
+        this.chargeName = e.chargeName
+        this.chargeType = e.chargeType
         this.selectH = e.selectH
         this.handleSearch()
       })
