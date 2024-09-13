@@ -599,7 +599,7 @@ export default {
         this.handleSearch()
       })
     },
-    selectChargeType(e){
+    selectChargeType(e) {
       this.$nextTick(() => {
         this.chargeName = e.chargeName
         this.chargeType = e.chargeType
