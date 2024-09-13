@@ -71,20 +71,27 @@
             </view>
             <view
               v-if="!isRepeat && !(!isBatchPrint && printData[0].billCode) && sheetAllIncrement.length > 0"
-              class="column"
+              class="column no-flex"
               @tap="goIncrement"
             >
-              <view class="column-left">增值服务</view>
-              <view class="column-text" :class="{ 'has-select': selectIncrements }">
-                {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}
+              <view class="column-header">
+                <view class="column-left"><view>增值服务</view></view>
+                <view class="column-text" :class="{ 'has-select': selectIncrements }">
+                  {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}
+                </view>
+                <view class="column-right">
+                  <image
+                    class="right-icon"
+                    mode="aspectFit"
+                    src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+                  ></image>
+                </view>
               </view>
-              <view class="column-right">
-                <image
-                  class="right-icon"
-                  mode="aspectFit"
-                  src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
-                ></image>
-              </view>
+              <view v-if="!isBatchPrint" class="record-check-box" @tap.prevent.stop="changeRecord">
+                <icon v-if="!recordChecked" type="circle" size="15" />
+                <icon v-if="recordChecked" type="success" size="15" color="#0659EE" />
+                <view class="record-text">后续打印，记住此次增值选项</view></view
+              >
             </view>
             <view v-if="!isGetMail && !isCourier" class="column" @tap="printSelect">
               <view class="column-left">打印机</view>
@@ -255,6 +262,7 @@ export default {
   },
   data() {
     return {
+      recordChecked: uni.getStorageSync('recordChecked') || false,
       isClick: false,
       selectAddressPopVisible: false,
       selectAddressIndex: 0,
@@ -348,6 +356,9 @@ export default {
     this.open()
   },
   methods: {
+    changeRecord() {
+      this.recordChecked = !this.recordChecked
+    },
     onCharge(item) {
       uni.navigateTo({
         url: `/pages/buySheet/buySheet?keyword=${item.electronicAccount}`
@@ -402,8 +413,8 @@ export default {
                       item.serviceType
                     ))
                 ) {
-                  item.inputMoney = i.inputMoney || ''
-                  item.isChecked = i.isChecked
+                  item.inputMoney = this.recordChecked ? i.inputMoney || '' : ''
+                  item.isChecked = this.recordChecked ? i.isChecked : false
                 }
               })
               sheetAllIncrement.push(item)
@@ -977,6 +988,7 @@ export default {
         })
     },
     async printAllOrder() {
+      uni.setStorageSync('recordChecked', this.recordChecked)
       const isShowToast = await this.showCharge(this.selectSheet)
       if (isShowToast) {
         uni.showToast({
@@ -1737,6 +1749,23 @@ export default {
       display: flex;
       align-items: center;
       border-bottom: 1rpx solid #ebeced;
+      &.no-flex {
+        display: block;
+        .column-header {
+          display: flex;
+          align-items: center;
+        }
+        .record-check-box {
+          padding-top: 6rpx;
+          color: #999da3;
+          font-size: 24rpx;
+          display: flex;
+          align-items: center;
+          .record-text {
+            padding-left: 6rpx;
+          }
+        }
+      }
       &.wrap {
         display: block;
         .column-select-list {
