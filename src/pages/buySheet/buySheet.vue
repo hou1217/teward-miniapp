@@ -10,6 +10,17 @@
       @blurInput="blurInput"
       @input="changeModel"
     ></search-tabs>
+    <view v-if="objModel.currentIndex === 2 && isNoticeOpen" class="notice-open">
+      <zto-notice-bar
+        type="warning-other"
+        noticeIcon="icon-common-info-notice"
+        :notice-text="tipText"
+        :animate="true"
+        :closeBtn="true"
+        textColor="#FF9900"
+        @close="closeBtnClick"
+      ></zto-notice-bar>
+    </view>
     <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
@@ -180,6 +191,9 @@ export default {
         showProxyCustomer: true,
 
         siteChecked: {},
+        accountChecked: {
+          account: '0123444dffgfgffg'
+        },
         coordinate: {}
       },
       sheetList: [],
@@ -246,7 +260,9 @@ export default {
       sitePageTotal: 0, // 总页数
       sitePageIndex: 1, // 当前页码
       sitePageSize: 20, // 每页数据量
-      siteNotMore: false // 没有更多数据
+      siteNotMore: false, // 没有更多数据
+      isNoticeOpen: false,
+      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
     }
   },
   computed: {
@@ -351,6 +367,7 @@ export default {
         this.mescroll && this.mescroll.triggerDownScroll()
       }, 200)
       // this.searchSheetByMobile('start', '')
+      this.isNoticeOpen = uni.getStorageSync('noticeOpen') === false || true
       this.isFirstLoad = false
     }
     this.loginStauts = loginRes
@@ -995,6 +1012,10 @@ export default {
           this.searchSheetByMobile('add', keyWord)
         }
       }
+    },
+    closeBtnClick() {
+      this.isNoticeOpen = false
+      uni.setStorageSync('noticeOpen', true)
     }
   }
 }

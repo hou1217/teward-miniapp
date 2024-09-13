@@ -68,12 +68,23 @@
         />
       </view>
     </view>
-    <view v-if="currentIndex == 2" class="query-box">
+    <view v-if="currentIndex == 2" class="query-box-other">
+      <view class="acount">
+        <view class="site-item" :class="accountChecked.account ? '' : 'site-txt-gray'" @tap.stop="openAccount">
+          <!-- {{ accountChecked.account || '选择账号' }} -->
+          <view class="site-item-txt ellipsis">{{ accountChecked.account || '选择账号' }}</view>
+          <image
+            class="site-item-img"
+            src="https://fscdn.zto.com/fs41/M00/5B/AB/CgRReWbi5IiACnP-AAACrMLKqvY974.png"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
       <input
         v-model="proxyNameValue"
         type="text"
         class="query-input"
-        placeholder="请输入店铺名称/电子面单账号/手机号"
+        placeholder="请输入客户名称/面单名称/面单账号"
         :focus="isProxyFocus"
         :enableNative="false"
         placeholder-style="color:#999DA3;font-weight:400;font-size:28rpx;"
@@ -120,7 +131,8 @@ export default {
       currentIndex: 0,
       isFocus: false,
       isProxyFocus: false,
-      siteChecked: {}
+      siteChecked: {},
+      accountChecked: {}
     }
   },
   options: {
@@ -140,6 +152,7 @@ export default {
           this.isShowMul = val.showMul
           this.isShowProxyCustomer = val.showProxyCustomer
           this.siteChecked = JSON.parse(JSON.stringify(val.siteChecked || {}))
+          this.accountChecked = JSON.parse(JSON.stringify(val.accountChecked || {}))
         })
       },
       immediate: true,
@@ -187,7 +200,8 @@ export default {
         showProxyCustomer: this.isShowProxyCustomer,
         isFocus: this.isFocus,
         isProxyFocus: this.isProxyFocus,
-        siteChecked: this.siteChecked
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked
       }
       this.$emit('input', objModel)
     },
@@ -208,6 +222,7 @@ export default {
         isProxyFocus: this.isProxyFocus,
 
         siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
         currentIndex: this.currentIndex
       }
       this.$emit('input', objModel)
@@ -226,6 +241,7 @@ export default {
         isProxyFocus: this.isProxyFocus,
 
         siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
         currentIndex: this.currentIndex
       }
       this.$emit('input', objModel)
@@ -241,7 +257,8 @@ export default {
         isProxyFocus: this.isProxyFocus,
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
-        siteChecked: this.siteChecked
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked
       }
       this.$emit('focusInput', this.isFocus)
     },
@@ -256,7 +273,8 @@ export default {
         isProxyFocus: this.isProxyFocus,
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
-        siteChecked: this.siteChecked
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked
       }
       this.$emit('focusProxyInput', this.isProxyFocus)
     },
@@ -273,6 +291,7 @@ export default {
         showMul: this.showMul,
         showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
         isFocus: this.isFocus,
         isProxyFocus: this.isProxyFocus
       }
@@ -290,6 +309,7 @@ export default {
         showProxyCustomer: this.isShowProxyCustomer,
 
         siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked,
         currentIndex: this.currentIndex
       }
       this.$emit('input', objModel)
@@ -306,7 +326,8 @@ export default {
         isProxyFocus: this.isProxyFocus,
 
         currentIndex: this.currentIndex,
-        siteChecked: this.siteChecked
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked
       }
       this.$emit('input', objModel)
     },
@@ -322,7 +343,8 @@ export default {
         isProxyFocus: this.isProxyFocus,
 
         currentIndex: this.currentIndex,
-        siteChecked: this.siteChecked
+        siteChecked: this.siteChecked,
+        accountChecked: this.accountChecked
       }
       this.$emit('input', objModel)
     }
@@ -336,7 +358,9 @@ export default {
   font-size: 28rpx;
 }
 .query-header {
-  padding: 10rpx 32rpx;
+  width: 100%;
+  padding: 10rpx 20rpx;
+  box-sizing: border-box;
   background: #fff;
   border-top: 1rpx solid #eee;
   position: fixed;
@@ -350,7 +374,7 @@ export default {
     display: flex;
     align-items: center;
     position: relative;
-    // border-bottom: 1rpx solid #eee;
+    border-bottom: 1rpx solid #eee;
     // &::before {
     //   content: '';
     //   position: absolute;
@@ -426,20 +450,20 @@ export default {
   .query-box {
     display: flex;
     align-items: center;
-    width: 686rpx;
-    height: 92rpx;
-    line-height: 92rpx;
+    width: 710rpx;
+    height: 68rpx;
+    line-height: 68rpx;
     background: #f3f3f3;
     padding: 0 0 0 28rpx;
     box-sizing: border-box;
     margin: 0 auto;
     margin-top: 19rpx;
     background: #f2f3f5;
-    border-radius: 8rpx;
+    border-radius: 34rpx;
     .query-input {
       flex: 1;
       font-size: 28rpx;
-      padding: 0;
+      padding: 0 0 0 24rpx;
       margin: 0;
       background: transparent;
       color: #1f2835;
@@ -448,7 +472,44 @@ export default {
     .cancel-wrap {
       position: relative;
       width: 80rpx;
-      height: 92rpx;
+      height: 68rpx;
+
+      .close-img {
+        position: absolute;
+        width: 32rpx;
+        height: 32rpx;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+  .query-box-other {
+    display: flex;
+    align-items: center;
+    width: 710rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    background: #f3f3f3;
+    padding: 0;
+    box-sizing: border-box;
+    margin: 0 auto;
+    margin-top: 19rpx;
+    background: #f2f3f5;
+    border-radius: 34rpx;
+    .query-input {
+      flex: 1;
+      font-size: 28rpx;
+      padding: 0 0 0 15rpx;
+      margin: 0;
+      background: transparent;
+      color: #1f2835;
+    }
+
+    .cancel-wrap {
+      position: relative;
+      width: 80rpx;
+      height: 68rpx;
 
       .close-img {
         position: absolute;
@@ -488,5 +549,53 @@ export default {
       margin-left: 10rpx;
     }
   }
+  .acount {
+    width: 192rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    box-sizing: border-box;
+    width: fit-content;
+    overflow: hidden;
+    border-radius: 34rpx;
+    position: relative;
+    &::after {
+      position: absolute;
+      content: '';
+      right: 0;
+      top: 12rpx;
+      bottom: 12rpx;
+      width: 1rpx;
+      border-right: 1rpx solid #d6d8da;
+    }
+    .site-item {
+      font-size: 26rpx;
+      color: #1f2835;
+      height: 68rpx;
+      line-height: 68rpx;
+      padding-left: 20rpx;
+      padding-right: 4rpx;
+      background: #f2f3f5;
+      display: flex;
+      align-items: center;
+      &.site-txt-gray {
+        color: #999da3;
+      }
+    }
+    .site-item-txt {
+      width: 130rpx;
+      height: 68rpx;
+      line-height: 68rpx;
+    }
+    .site-item-img {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 10rpx;
+    }
+  }
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>
