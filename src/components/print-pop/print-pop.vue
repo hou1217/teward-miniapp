@@ -685,7 +685,7 @@ export default {
       })
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
-        uni.setStorageSync('selectIncrement', this.selectIncrements)
+
         this.$emit('refreshIncrement')
       })
     },
@@ -989,6 +989,7 @@ export default {
     },
     async printAllOrder() {
       uni.setStorageSync('recordChecked', this.recordChecked)
+      uni.setStorageSync('selectIncrement', this.selectIncrements)
       const isShowToast = await this.showCharge(this.selectSheet)
       if (isShowToast) {
         uni.showToast({
