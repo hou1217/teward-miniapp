@@ -5,8 +5,8 @@
       :required="true"
       lableWidth="210rpx"
       :isFocusName="focusObj.isFocusRefundMoney"
-      title="期望理赔金额"
-      :placeholdStr="'请输入理赔金额'"
+      title="实际损失金额"
+      :placeholdStr="'请输入金额'"
       :errName="errMsgObj.errRefundMoney"
       @tapInputName="tapInputFoucs('isFocusRefundMoney')"
       @clearName="clearInput('refundMoney')"
@@ -137,7 +137,7 @@ export default {
     validaterefundMoney() {
       const { refundMoney } = this.refundObj
       if (!refundMoney) {
-        const errMsgObj = { ...this.errMsgObj, errRefundMoney: '请输入期望理赔金额' }
+        const errMsgObj = { ...this.errMsgObj, errRefundMoney: '请输入金额' }
         this.$emit('update:errMsgObj', errMsgObj)
         return false
       }
@@ -152,7 +152,7 @@ export default {
         return false
       }
       if (Number(refundMoney) > 500000 || Number(refundMoney) <= 0) {
-        const errMsgObj = { ...this.errMsgObj, errRefundMoney: '期望理赔金额必须0~500000元范围内' }
+        const errMsgObj = { ...this.errMsgObj, errRefundMoney: '物品价值必须0-500000元范围内' }
         this.$emit('update:errMsgObj', errMsgObj)
         return false
       }

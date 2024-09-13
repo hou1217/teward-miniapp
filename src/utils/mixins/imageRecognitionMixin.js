@@ -1,11 +1,7 @@
 import CryptoJS from 'crypto-js'
 import { ENV_CONFIG } from '@/config/system'
 import { getToken } from '@/utils/service.js'
-import {
-  parseQualification,
-  getUploadTokenApi,
-  getPrivateFileApi
-} from '@/utils/afterSaleApi'
+import { parseQualification, getUploadTokenApi, getPrivateFileApi } from '@/utils/afterSaleApi'
 import { showTip, UUID, picRandomName } from '@/utils/util.js'
 
 export const imageRecognitionMixin = {
@@ -168,6 +164,77 @@ export const imageRecognitionMixin = {
           showTip('只支持上传音视频')
           resolve(false)
           return
+        }
+        const filename = UUID() + picRandomName(32)
+        const upload_token = token
+        const nonce = CryptoJS.SHA1(new Date().getTime()).toString()
+        const timestamp = (new Date().getTime() / 1000).toFixed(0)
+        const signature = CryptoJS.SHA1([nonce, timestamp, upload_token].sort().join(''))
+          .toString()
+          .toUpperCase()
+        const params = {
+          ext,
+          filename,
+          upload_token,
+          timestamp,
+          nonce,
+          signature,
+          group: 'private',
+          // uploadfile: imgUrl,
+          appid
+        }
+        // console.log('----uploadFile2:', params)
+        const url = `${ENV_CONFIG.ZFSPARAMS.HostName}/UploadFile`
+        const xToken = await getToken()
+        const header = {
+          'X-Token': xToken
+        }
+        // // #ifdef MP-ALIPAY
+        // header['Content-Type'] = 'application/x-www-form-urlencoded'
+        // // #endif
+        // // #ifndef MP-ALIPAY
+        // header['Content-Type'] = 'multipart/form-data'
+        // // #endif
+        uni.uploadFile({
+          url,
+          filePath: imgUrl,
+          header,
+          name: 'uploadfile',
+          formData: {
+            ...params
+          },
+          success(res) {
+            // console.log('----uploadFile0:', res)
+            const { status, result } = JSON.parse(res.data)
+            if (status) {
+              resolve(result)
+              // eslint-disable-next-line
+              return
+            }
+            resolve(false)
+          },
+          fail(err) {
+            resolve(false)
+          },
+          complete() {
+            uni.hideLoading()
+          }
+        })
+      })
+    },
+    // 上传音视频
+    upLoadFileImageAndMedia(token, imgUrl) {
+      // const that = this
+      // eslint-disable-next-line
+      return new Promise(async resolve => {
+        uni.showLoading({
+          title: '上传中'
+        })
+        let ext = ''
+        const appid = ENV_CONFIG.ZFSPARAMS.SDAppid
+        const idx = imgUrl.lastIndexOf('.')
+        if (idx !== -1 && idx < imgUrl.length - 1) {
+          ext = imgUrl.substring(idx + 1, imgUrl.length)
         }
         const filename = UUID() + picRandomName(32)
         const upload_token = token
