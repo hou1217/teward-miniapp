@@ -88,8 +88,8 @@
                 </view>
               </view>
               <view v-if="!isBatchPrint" class="record-check-box" @tap.prevent.stop="changeRecord">
-                <icon v-if="!recordChecked" type="circle" size="15" />
-                <icon v-if="recordChecked" type="success" size="15" color="#0659EE" />
+                <icon v-if="!recordChecked" type="circle" size="14" />
+                <icon v-if="recordChecked" type="success" size="14" color="#0659EE" />
                 <view class="record-text">后续打印，记住此次增值选项</view></view
               >
             </view>
@@ -1757,7 +1757,7 @@ export default {
           align-items: center;
         }
         .record-check-box {
-          padding-top: 6rpx;
+          padding-top: 12rpx;
           color: #999da3;
           font-size: 24rpx;
           display: flex;
