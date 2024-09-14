@@ -166,3 +166,7 @@ export const selectOrderByMasterIdForMiniApp = params => {
 export const getJdSignForMiniApp = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getJdSignForMiniApp`, { data: params }, '1')
 }
+// 寄件码订单，批量打印
+export const printSendCodeOrdersApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/printSendCodeOrders`, { data: params }, '1')
+}

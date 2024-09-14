@@ -278,7 +278,44 @@ export default {
         authVisible: false
       })
     },
-
+    checkBlooth() {
+      uni.getSetting({
+        success(res) {
+          console.log(res.authSetting)
+          if (!res.authSetting['scope.bluetooth']) {
+            console.log(res.authSetting['scope.bluetooth'])
+            uni.authorize({
+              scope: 'scope.bluetooth',
+              success(res) {
+                console.log(res)
+              },
+              fail(res) {
+                console.log(res)
+                uni.showModal({
+                  title: '',
+                  content: '未授权小程序使用蓝牙，无法连接蓝牙设备，是否去设置打开？',
+                  cancelText: '取消',
+                  confirmText: '去设置',
+                  confirmColor: '#0659EE',
+                  success: res => {
+                    if (res.confirm) {
+                      uni.openSetting({
+                        success(data) {
+                          console.log(data)
+                          if (data.authSetting['scope.bluetooth']) {
+                            console.log('开启蓝牙逻辑')
+                          }
+                        }
+                      })
+                    }
+                  }
+                })
+              }
+            })
+          }
+        }
+      })
+    },
     doSearch() {
       console.log('doSearch=======')
       const that = this // 判断用户微信版本是否支持蓝牙
@@ -316,19 +353,29 @@ export default {
                 that.refreshPrinter()
               },
               () => {
-                that.showModal('手机蓝牙未开启,请前往开启')
+                that.showModal('手机蓝牙未开启,请先开启蓝牙后重新搜索')
                 that.endSearch()
                 that.clearScanTimeout()
               }
             )
           } else {
-            that.showModal('手机蓝牙未开启,请前往开启')
+            if (res.errCode === 10001 || (res.errMsg && res.errMsg.indexOf('fail:not available') >= 0)) {
+              uni.showModal({
+                showCancel: false,
+                title: '连接失败',
+                content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                confirmColor: '#0659EE'
+              })
+              return
+            }
+            that.checkBlooth()
             that.endSearch()
           }
         })
         .catch(err => {
           console.log(err)
-          that.showModal('手机蓝牙未开启,请前往开启')
+          that.checkBlooth()
+          // that.showModal('手机蓝牙未开启,请前往开启')
           that.endSearch()
         })
     },
@@ -432,7 +479,7 @@ export default {
           .createBLEConnection(printer)
           .then(res => {
             this.saveDeviceDeploy(printer)
-            this.refreshPrinter(this.isFromNewOrder) // 监听蓝牙连接状态
+            this.refreshPrinter(this.isFromNewOrder, printer) // 监听蓝牙连接状态
 
             uni.onBLEConnectionStateChange(res => {
               console.log('蓝牙连接状态变化', res)
@@ -453,7 +500,7 @@ export default {
               uni.showModal({
                 showCancel: false,
                 title: '连接失败',
-                content: '手机蓝牙未开启,请前往开启',
+                content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
                 confirmColor: '#0659EE'
               })
             } else {
@@ -483,16 +530,24 @@ export default {
           connectedPrinter: printer
         })
         uni.setStorageSync('userLastPrinter', printer)
-        this.refreshPrinter(this.isFromNewOrder)
+        this.refreshPrinter(this.isFromNewOrder, printer)
       }
     },
 
-    isFromNewOrder() {
+    isFromNewOrder(printer) {
       if (this.from === 'newOrder') {
         const lastPage = getCurrentPages()[getCurrentPages().length - 2]
         lastPage.setData({
           refreshFlag: true
         })
+        uni.navigateBack({
+          delta: 1
+        })
+        return false
+      }
+      if (this.from === 'orderToBus') {
+        const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+        lastPage.$vm.printerInfo = printer
         uni.navigateBack({
           delta: 1
         })
@@ -532,7 +587,7 @@ export default {
     /**
      * 刷新打印机列表
      */
-    refreshPrinter(callback) {
+    refreshPrinter(callback, printer) {
       const that = this
       let newPrinters = [] // 搜索到的设备列表
 
@@ -581,7 +636,7 @@ export default {
         },
         () => {
           if (callback) {
-            callback()
+            callback(printer)
           }
         }
       )
