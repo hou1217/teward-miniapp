@@ -889,6 +889,12 @@ export default {
       ) {
         console.log('--1')
         this.sheetAmount = {}
+        this.mulSheetCheckedAccountArr.forEach((item, index) => {
+          Object.assign(item, {
+            ...item,
+            totalFee: null
+          })
+        })
         return
       }
       console.log('--2')
@@ -916,6 +922,12 @@ export default {
         })
       } else {
         this.sheetAmount = {}
+        this.mulSheetCheckedAccountArr.forEach((item, index) => {
+          Object.assign(item, {
+            ...item,
+            totalFee: null
+          })
+        })
         showTip(res.message || '网络异常，请稍后重试')
       }
     },
@@ -1154,11 +1166,13 @@ export default {
         showTip('请选择支付方式后再提交', '', 2000)
         return false
       }
+      console.log('--000')
       // 核对全面面单是否符合最大最小值
       if (this.checkErrorTip().isError) {
         showTip('购买数量不能小于最小值，大于最大值', '', 2000)
         return false
       }
+      console.log('--001')
       for (let index = 0; index < this.mulSheetCheckedAccountArr.length; index++) {
         const element = this.mulSheetCheckedAccountArr[index]
         if (!element.siteCode) {
@@ -1176,7 +1190,11 @@ export default {
           flag = false
           break
         }
-        if (element.errorTips) {
+        if (
+          element.errorTips.indexOf('购买数量不能低于') !== -1 ||
+          element.errorTips.indexOf('购买数量不能高于') !== -1
+        ) {
+          msg = '购买数量不能小于最小值，大于最大值'
           flag = false
           break
         }
