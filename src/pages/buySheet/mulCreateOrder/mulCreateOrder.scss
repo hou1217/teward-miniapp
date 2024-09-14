@@ -170,6 +170,14 @@
           width: 480rpx;
         }
       }
+      .delete-item {
+        width: 60rpx;
+        height: 32rpx;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+      }
     }
 
     .item-price {
