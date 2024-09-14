@@ -55,12 +55,13 @@
         <view class="type-value">
           <view class="type-value-width facesheettext">{{ item.eleShopAndSiteName }}</view>
         </view>
-        <image
-          style="width:28rpx;height:28rpx;"
-          src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/e514a6046f2b4dd599503a5f0b61d8c9.png"
-          mode="aspectFit"
-          @click="deleteSheetItem(item, index)"
-        />
+        <view class="delete-item" @click="deleteSheetItem(item, index)">
+          <image
+            style="width:28rpx;height:28rpx;"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/e514a6046f2b4dd599503a5f0b61d8c9.png"
+            mode="aspectFit"
+          />
+        </view>
       </view>
       <view v-if="item.contractSubject" class="item-hang line">
         <view class="item-hang-title">合同主体</view>
