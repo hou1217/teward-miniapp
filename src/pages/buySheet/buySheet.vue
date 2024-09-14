@@ -23,6 +23,7 @@
       ></zto-notice-bar>
     </view>
     <zto-year-activity-banner
+      v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
       :pro="pageName"
       :isVisible="isActivityWitch"
       :mfaGray="mfaGray"
@@ -468,7 +469,11 @@ export default {
       // console.log('-----page-num:', page.num)
       this.pageIndex = page.num
       this.pageSize = page.size
-      this.getUserBindList()
+      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
+        this.getUserBindList()
+      } else {
+        this.getUserCustomList()
+      }
     },
     // 下拉刷新回调
     downCallback() {
@@ -742,8 +747,10 @@ export default {
     changeModel(data) {
       this.updateModel(data)
       if (!this.loginStauts) return
-      if (this.objModel.currentIndex === 0 || (this.objModel.currentIndex === 1 && this.objModel.currentIndex === 2)) {
+      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
         this.handlerValue(this.objModel.keyword)
+      } else if (this.objModel.currentIndex === 2) {
+        this.handlerValue(this.objModel.proxyKeyword)
       }
     },
     // 获取用户最近充值过的、已绑定电子面单
@@ -876,7 +883,7 @@ export default {
         }
       }
       const params = {
-        keyword: that.objModel.keyword || '',
+        keyword: that.objModel.proxyKeyword || '',
         siteCode: that.objModel?.siteChecked?.siteCode || '',
         current: that.pageIndex,
         pageSize: that.pageSize
@@ -891,61 +898,8 @@ export default {
           content = []
         }
         list = list.map((element, indeas) => {
-          const platformLogo = that.getPlatformLogo(element.eleSheetType)
-          element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
-          element.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
-          const idex = this.selectMulList.findIndex(
-            subitem => element.eleShopAndSiteName === subitem.eleShopAndSiteName
-          )
-          if (idex >= 0) {
-            element.isSelect = true
-          } else {
-            element.isSelect = false
-          }
-
-          const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
-
-          let shopOne = ''
-          let shopTwo = ''
-          let shopThree = ''
-          if (element.shopName && subShopIdex >= 0) {
-            shopOne = element.shopName.slice(0, subShopIdex) || ''
-            shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
-            shopThree =
-              element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
-          } else {
-            shopOne = ''
-            shopTwo = ''
-            shopThree = element.shopName || ''
-          }
-
-          const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
-          let eleOne = ''
-          let eleTwo = ''
-          let eleThree = ''
-          if (element.eleNo && subEleIdex >= 0) {
-            eleOne = element.eleNo.slice(0, subEleIdex) || ''
-            eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
-            eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
-          } else {
-            eleOne = ''
-            eleTwo = ''
-            eleThree = element.eleNo || ''
-          }
-          let isHightSite = false
-          if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
-            isHightSite = true
-          }
           return {
             ...element,
-            platformLogo,
-            shopOne,
-            shopTwo,
-            shopThree,
-            eleOne,
-            eleTwo,
-            eleThree,
-            isHightSite,
             tabIndex: this.objModel.currentIndex
           }
         })
@@ -956,25 +910,13 @@ export default {
           if (totalPage <= that.pageIndex) {
             that.notMore = true
           }
-          that.sheetList = content.concat(list)
+          that.customList = content.concat(list)
           that.mescroll.endByPage(that.pageSize, totalPage)
         }, 200)
       } else {
         uni.hideLoading()
         that.firstLoad = false
         that.mescroll.endByPage(0, 0)
-        if (res.statusCode === 116) {
-          that.sheetItem = {
-            mobilePhone: that.objModel.keyword
-          }
-          that.verifyType = 'mobile'
-          that.$set(that.objModel, 'isFocus', false)
-          uni.hideKeyboard()
-          that.$nextTick(() => {
-            that.$refs.mobilePopup.open()
-          })
-          return
-        }
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
       }
     },
@@ -990,7 +932,11 @@ export default {
         if (!wordValue) {
           this.objModel.siteChecked = {}
         }
-        this.objModel.keyword = wordValue
+        if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
+          this.objModel.keyword = wordValue
+        } else if (this.objModel.currentIndex === 2) {
+          this.objModel.proxyKeyword = wordValue
+        }
 
         if (isEmpty) {
           return
@@ -1013,7 +959,7 @@ export default {
         } else {
           that.dataType = 'user'
         }
-      } else {
+      } else if (that.objModel.currentIndex === 2) {
       }
 
       this.mescroll && this.mescroll.scrollTo(0)
