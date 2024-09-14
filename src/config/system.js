@@ -1,7 +1,7 @@
 import { CON_ENV, env } from '@/config/env'
 // 小程序版本号
-export const VERSION = 'V3.677.0'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv36660fat'
+export const VERSION = 'V3.707.0'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv37070dev'
 export const ENV_CONFIG = {
   [CON_ENV.PRO]: {
     baseUrl: 'https://yddapp.zto.com',
