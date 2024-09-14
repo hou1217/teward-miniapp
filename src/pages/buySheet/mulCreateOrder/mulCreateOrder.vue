@@ -661,9 +661,7 @@ export default {
           // this.openDialog(10003, sheetItem, true)
           // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
         }
-        if (!isError) {
-          this.getAmount()
-        }
+        this.getAmount()
       } else {
         let errorTips = ''
         let numText = ''
@@ -699,9 +697,7 @@ export default {
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
         this.getSiteAmountNotEnough()
-        if (!errorTips) {
-          this.getAmount()
-        }
+        this.getAmount()
       }
     },
     checkErrorTip() {
@@ -882,6 +878,8 @@ export default {
           quantity: item.numText || Number(item.numText) === 0 ? item.numText.toString() : ''
         }
       })
+      console.log('--0')
+
       if (
         (!this.payTyper && !this.isSettlementMode) ||
         (!this.offLinePayTyper && this.isSettlementMode) ||
@@ -889,9 +887,11 @@ export default {
         !this.mulSheetCheckedAccountArr ||
         !this.mulSheetCheckedAccountArr.length
       ) {
+        console.log('--1')
         this.sheetAmount = {}
         return
       }
+      console.log('--2')
       const params = {
         payType: this.isSettlementMode ? 13 : this.payTyper,
         rechargeFeeList
