@@ -858,7 +858,11 @@ export default {
     async getAmount() {
       let isHasQuantity = true
       const rechargeFeeList = this.mulSheetCheckedAccountArr.map(item => {
-        if (!item.numText || item.errorTips) {
+        if (
+          !item.numText ||
+          item.errorTips.indexOf('购买数量不能低于') !== -1 ||
+          item.errorTips.indexOf('购买数量不能高于') !== -1
+        ) {
           isHasQuantity = false
         }
         return {
@@ -878,7 +882,7 @@ export default {
         return
       }
       const params = {
-        payType: this.isSettlementMode ? 13 : 7,
+        payType: this.isSettlementMode ? 13 : this.payTyper,
         rechargeFeeList
       }
       const res = await listPayFeeApi(params)
@@ -1089,6 +1093,7 @@ export default {
       this.$refs.agreement.open()
     },
     deleteSheetItem(item, index) {
+      const that = this
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
       const mulPayPriceSiteArr = this.mulPayPriceSiteArr
       mulSheetCheckedAccountArr.splice(index, 1)
@@ -1098,7 +1103,14 @@ export default {
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
       this.SET_MUL_PAY_PRICE_SITE(payPrices)
       this.getSiteAmountNotEnough()
-      this.getAmount()
+      if ((!this.payTyper && !this.isSettlementMode) || (!this.offLinePayTyper && this.isSettlementMode)) {
+        setTimeout(() => {
+          that.validatePayType(that.payTypeList)
+        }, 400)
+      } else {
+        that.getAmount()
+      }
+
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       if (lastPage) {
         lastPage.$vm && lastPage.$vm.regainSelectSheet(item)
