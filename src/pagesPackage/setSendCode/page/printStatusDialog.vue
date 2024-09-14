@@ -66,7 +66,7 @@
           ></image>
         </view>
       </view>
-      <view class="openbtn" @click="onOpen">确认</view>
+      <view class="openbtn" @click="onOpen">开通</view>
       <select-sheet-pop
         v-if="selectSheetPopVisible"
         ref="selectSheetPop"
@@ -234,7 +234,7 @@ export default {
       }
     }
     .column-left {
-      width: 136rpx;
+      width: 185rpx;
       color: #5c626c;
       font-size: 28rpx;
       text-align: left;
@@ -249,6 +249,7 @@ export default {
       white-space: nowrap;
       color: #999da3;
       font-size: 28rpx;
+      text-align: left;
       &.has-select {
         color: #1f2835;
       }

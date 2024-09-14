@@ -117,6 +117,7 @@
     </view>
     <print-status-dialog
       v-if="showPrintSet"
+      ref="printStatusDialog"
       @closePrintSet="closePrintSet"
       @printOption="printOption"
     ></print-status-dialog>
@@ -377,7 +378,7 @@ export default {
       console.log(data)
       this.printPrintOption = data
       try {
-        const { status, message } = await changeSendingCodePrintStatusApi({
+        const { status, statusCode, message } = await changeSendingCodePrintStatusApi({
           encryptId: this.sendCodeId,
           autoPrintStatus: 1,
           electronicAccount: data.selectSheet,
@@ -394,7 +395,46 @@ export default {
             mask: true
           })
           this.printStatus = true
+          this.closePrintSet()
         } else {
+          if (statusCode === -70010010 || statusCode === '-70010010') {
+            uni.showModal({
+              title: '提示',
+              content: message,
+              showCancel: true,
+              cancelText: '去除增值',
+              cancelColor: '#666666',
+              confirmText: '重选面单',
+              confirmColor: '#0659ee',
+
+              success: async res => {
+                if (res.cancel) {
+                  const res = await updateSendingCodeApi({
+                    updateScene: 'edit',
+                    ...this.currentModel,
+                    collectionMoney: null,
+                    insureMoney: null,
+                    topayMoney: null,
+                    encryptId: this.sendCodeId
+                  })
+                  if (res.status) {
+                    await this.printOption(data)
+                  } else {
+                    uni.showToast({
+                      title: message,
+                      icon: 'none',
+                      mask: true
+                    })
+                  }
+                }
+
+                if (res.confirm) {
+                  this.$refs.printStatusDialog.goSelectSheet()
+                }
+              }
+            })
+            return
+          }
           uni.showToast({
             title: message,
             icon: 'none',
@@ -403,7 +443,7 @@ export default {
           this.printStatus = false
         }
       } catch (error) {}
-      this.closePrintSet()
+      // this.closePrintSet()
     },
     async hadndleClosedPrintSet() {
       try {
