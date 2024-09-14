@@ -821,6 +821,17 @@ export default {
           el.errorTips = '网点面单余额不足，无法充值'
           el.color = '#F5242D'
         }
+
+        if (el.numText) {
+          if (parseInt(el.numText) < el.minBuyCount) {
+            el.errorTips = `购买数量不能低于${el.minBuyCount}单`
+            el.color = '#F5242D'
+          }
+          if (parseInt(el.numText) > el.maxBuyCount) {
+            el.errorTips = `购买数量不能高于${el.maxBuyCount}单`
+            el.color = '#F5242D'
+          }
+        }
       } else {
         this.$nextTick(() => {
           this.offLinePayTyper = 1
