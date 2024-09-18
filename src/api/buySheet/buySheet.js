@@ -147,3 +147,20 @@ export const queryBalanceApi = params => {
 export const queryWxRoomWorkOrderStatisticsApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryWxRoomWorkOrderStatistics`, { data: params }, '1')
 }
+// 校验是否展示代客充值入口
+export const checkDisplayProxyApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/electronicRecharge/checkDisplayProxy`, { data: params }, '1')
+}
+// 充值绑定代理业务员
+export const bindProxyEmpApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/electronicRecharge/bindProxyEmp`, { data: params }, '1')
+}
+// 获取用户充值的代理业务员列表
+export const listProxyEmpApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/electronicRecharge/listProxyEmp`, { data: params }, '1')
+}
+// 分页查询代客充值的电子面单列表
+export const pageProxyElectronicAccountApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/pageProxyElectronicAccount`, { data: params }, '1')
+}
+

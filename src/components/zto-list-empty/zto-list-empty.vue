@@ -4,6 +4,9 @@
       <icon class="icon-empty"></icon>
       <view class="text" :style="{ color: titleColor }">{{ emptyText }}</view>
       <view v-if="detailEmptyText" class="text-de">{{ detailEmptyText }}</view>
+      <view v-if="isRefresh" class="refresh" @tap.stop="refresh">
+        刷新页面
+      </view>
     </view>
     <view v-if="netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx' }">
       <icon class="icon-net-error"></icon>
@@ -46,6 +49,10 @@ export default {
     bgColor: {
       type: String,
       default: ''
+    },
+    isRefresh: {
+      type: Boolean,
+      default: false
     }
   },
   methods: {
