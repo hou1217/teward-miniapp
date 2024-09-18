@@ -18,7 +18,7 @@
       </view>
     </view>
     <view v-if="tabIndex === 2 && Number(sheetList.length)" class="result-list">
-      <block v-for="(item, index) in sheetList" :key="index">
+      <block v-for="(item, index) in sheetList" :key="index" @tap="clickProxyItem(item)">
         <view class="itemsd">
           <view class="itemsd-head">张</view>
           <view class="itemsd-right">
@@ -106,6 +106,9 @@ export default {
     },
     refresh() {
       this.$emit('refresh')
+    },
+    clickProxyItem(item) {
+      this.$emit('clickProxyItem', item)
     }
   }
 }

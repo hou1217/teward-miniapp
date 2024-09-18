@@ -53,6 +53,7 @@
         :firstLoad="firstLoad"
         :notMore="notMore"
         @checkSheetOther="checkSheetOther"
+        @clickProxyItem="clickProxyItem"
         @refresh="refresh"
       ></sheet-list>
     </mescroll-uni>
@@ -1233,7 +1234,7 @@ export default {
         this.handlerValue(this.objModel.proxyKeyword)
       }
     },
-    jumpProxyCustom() {
+    clickProxyItem(item) {
       uni.navigateTo({
         url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}`
       })
