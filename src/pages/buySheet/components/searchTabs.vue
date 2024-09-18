@@ -83,7 +83,7 @@
         v-model="proxyNameValue"
         type="text"
         class="query-input"
-        placeholder="请输入客户名称/面单名称/面单账号"
+        placeholder="请输入客户名称搜索"
         :focus="isProxyFocus"
         :enableNative="false"
         placeholder-style="color:#999DA3;font-weight:400;font-size:28rpx;"
@@ -111,10 +111,11 @@
           v-for="(item, index) in channelArr"
           :key="index"
           class="tui-item"
+          :class="accountChecked.empCode === item.empCode ? 'tui-item-hightlingt' : ''"
           :data-index="index"
           @tap.stop="selectChannel"
         >
-          <text class="tui-item-txt">{{ item.name }}</text>
+          <text class="tui-item-txt">{{ item.desc }}</text>
           <image
             v-if="item.selected"
             class="tui-item-img"
@@ -180,7 +181,6 @@ export default {
           this.isShowMul = val.showMul
           this.isShowProxyCustomer = val.showProxyCustomer
           this.siteChecked = JSON.parse(JSON.stringify(val.siteChecked || {}))
-          this.accountChecked = JSON.parse(JSON.stringify(val.accountChecked || {}))
           this.accountChecked = JSON.parse(JSON.stringify(val.accountChecked || {}))
           this.channelArr = JSON.parse(JSON.stringify(val.channelArr || []))
         })
@@ -722,6 +722,9 @@ export default {
     line-height: 112px;
     &:last-child {
       border-bottom: none;
+    }
+    &.tui-item-hightlingt {
+      color: #006aff;
     }
     .tui-item-txt {
     }

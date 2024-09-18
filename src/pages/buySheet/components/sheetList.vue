@@ -5,7 +5,7 @@
 -->
 <template>
   <block>
-    <view v-if="Number(sheetList.length)" class="result-list">
+    <view v-if="(tabIndex === 0 || tabIndex === 1) && Number(sheetList.length)" class="result-list">
       <block v-for="(item, index) in sheetList" :key="index">
         <sheet-item ref="sheetItem" :item="item" @checkSheetOther="checkSheetOther($event, index)"></sheet-item>
       </block>
@@ -17,8 +17,38 @@
         <view>-暂无更多-</view>
       </view>
     </view>
+    <view v-if="tabIndex === 2 && Number(sheetList.length)" class="result-list">
+      <block v-for="(item, index) in sheetList" :key="index">
+        <view class="itemsd">
+          <view class="itemsd-head">张</view>
+          <view class="itemsd-right">
+            <view class="itemsd-name"
+              ><text v-if="item.nameOne" class="itemsd-name-light">{{ item.nameOne }}</text
+              ><text>{{ item.nameTwo }}</text></view
+            >
+            <view class="itemsd-code">{{ item.empCode }}</view>
+          </view>
+          <image
+            class="right-icon"
+            mode="aspectFit"
+            src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+          ></image>
+        </view>
+      </block>
+      <view v-if="dataType === 'user' && notMore" class="not-more">
+        <view>-暂无更多-</view>
+      </view>
+    </view>
     <!-- 搜索未匹配 -->
-    <view v-if="firstLoad === false && dataType === 'query' && Number(sheetList.length) === 0" class="result-list">
+    <view
+      v-if="
+        firstLoad === false &&
+          dataType === 'query' &&
+          Number(sheetList.length) === 0 &&
+          (tabIndex === 0 || tabIndex === 1)
+      "
+      class="result-list"
+    >
       <zto-list-empty
         :bgColor="'#f5f8fc'"
         :titleColor="'#1F2835'"
@@ -74,6 +104,43 @@ export default {
   // background: #fff;
   background: #f5f8fc;
   margin-bottom: calc(env(safe-area-inset-bottom));
+  .itemsd {
+    display: flex;
+    align-items: center;
+    padding-left: 32rpx;
+    padding-right: 32rpx;
+    .itemsd-head {
+      width: 60rpx;
+      height: 60rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32rpx;
+      font-weight: 500;
+      color: #006aff;
+      background: #e6f0ff;
+    }
+    .itemsd-right {
+      flex: 1;
+      padding-top: 24rpx;
+      padding-bottom: 24rpx;
+      font-size: 28px;
+      .itemsd-name {
+        color: #1f2835;
+        &.itemsd-name-light {
+          color: #006aff;
+        }
+      }
+      .itemsd-code {
+        color: #999da3;
+      }
+    }
+    .right-icon {
+      width: 44rpx;
+      height: 44rpx;
+    }
+  }
+
   .not-more {
     width: 616rpx;
     margin: 0 auto;

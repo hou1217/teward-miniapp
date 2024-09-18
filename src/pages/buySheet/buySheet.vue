@@ -56,7 +56,13 @@
       ></sheet-list>
     </mescroll-uni>
     <view
-      v-if="!loginStauts || (firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0)"
+      v-if="
+        !loginStauts ||
+          (firstLoad === false &&
+            dataType === 'user' &&
+            Number(sheetList.length) === 0 &&
+            (objModel.currentIndex == 0 || objModel.currentIndex == 1))
+      "
       class="result-empty"
     >
       <guide-con-other ref="guideConOther"></guide-con-other>
@@ -160,7 +166,7 @@ import confirmSelectElect from './components/confirmSelectElect'
 import siteListByMobile from './components/siteListByMobile'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
-import { getPayPrice, pageSiteInfoApi } from '@/api/buySheet/buySheet'
+import { getPayPrice, pageSiteInfoApi, checkDisplayProxyApi, listProxyEmpApi } from '@/api/buySheet/buySheet'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 import { getPlatform } from '@/utils/compatible'
@@ -206,66 +212,20 @@ export default {
         },
         channelArr: [
           {
-            name: '员工1',
-            account: '01234',
-            siteName: '网点1',
-            desc: '员工1-01234-网点1',
-            channel: null,
-            selected: true
-          },
-          {
-            name: '我发起',
-            account: '012345',
-            siteName: '网点2',
-            desc: '员工1-01234-网点2',
-            channel: 3,
-            selected: false
-          },
-          {
-            name: '商家发起',
-            account: '0123456',
-            siteName: '网点3',
             desc: '员工1-01234-网点3',
+            empName: '杨晓慧',
+            empCode: '02100.11043',
+            siteCode: '02100',
+            siteName: '上海',
             channel: 1,
             selected: false
           },
           {
-            name: '商家发起',
-            account: '01234567',
-            siteName: '网点3',
-            desc: '员工1-01234-网点3',
-            channel: 1,
-            selected: false
-          },
-          {
-            name: '商家发起',
-            account: '012345678',
-            siteName: '网点3',
-            desc: '员工1-01234-网点3',
-            channel: 1,
-            selected: false
-          },
-          {
-            name: '商家发起',
-            account: '0123456789',
-            siteName: '网点3',
-            desc: '员工1-01234-网点3',
-            channel: 1,
-            selected: false
-          },
-          {
-            name: '商家发起',
-            account: '01234567890',
-            siteName: '网点3',
-            desc: '员工1-01234-网点3',
-            channel: 1,
-            selected: false
-          },
-          {
-            name: '商家发起',
-            account: '012345678901',
-            siteName: '网点3',
-            desc: '员工1-01234-网点3',
+            desc: '员工1-01234-网点4',
+            empName: '程文钦',
+            empCode: '02100.14894',
+            siteCode: '02100',
+            siteName: '上海',
             channel: 1,
             selected: false
           }
@@ -338,8 +298,8 @@ export default {
       sitePageSize: 20, // 每页数据量
       siteNotMore: false, // 没有更多数据
       isNoticeOpen: false,
-      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值',
-      customList: []
+      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
+      // customList: []
     }
   },
   computed: {
@@ -348,7 +308,7 @@ export default {
     }),
     isShowFooterCount() {
       const { objModel } = this
-      return objModel.currentIndex === 1 || objModel.currentIndex === 2
+      return objModel.currentIndex === 1
     },
     isWeiXin() {
       return this.platfrom === 'weixin'
@@ -409,7 +369,9 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
+      await this.checkDisplayProxy()
       await this.getActivityBase()
+      await this.listProxyEmp()
       if (this.platfrom === 'alipay') {
         this.isActivityWitch = false
       }
@@ -793,51 +755,11 @@ export default {
           } else {
             element.isSelect = false
           }
-
-          const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
-
-          let shopOne = ''
-          let shopTwo = ''
-          let shopThree = ''
-          if (element.shopName && subShopIdex >= 0) {
-            shopOne = element.shopName.slice(0, subShopIdex) || ''
-            shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
-            shopThree =
-              element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
-          } else {
-            shopOne = ''
-            shopTwo = ''
-            shopThree = element.shopName || ''
-          }
-
-          const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
-          let eleOne = ''
-          let eleTwo = ''
-          let eleThree = ''
-          if (element.eleNo && subEleIdex >= 0) {
-            eleOne = element.eleNo.slice(0, subEleIdex) || ''
-            eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
-            eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
-          } else {
-            eleOne = ''
-            eleTwo = ''
-            eleThree = element.eleNo || ''
-          }
-          let isHightSite = false
-          if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
-            isHightSite = true
-          }
+          that.getHightLightWord(element)
           return {
             ...element,
             platformLogo,
-            shopOne,
-            shopTwo,
-            shopThree,
-            eleOne,
-            eleTwo,
-            eleThree,
-            isHightSite,
-            tabIndex: this.objModel.currentIndex
+            tabIndex: that.objModel.currentIndex
           }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
@@ -869,6 +791,68 @@ export default {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
       }
     },
+    // 设置高亮字部分
+    getHightLightWord(element) {
+      const that = this
+      const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
+
+      let shopOne = ''
+      let shopTwo = ''
+      let shopThree = ''
+      if (element.shopName && subShopIdex >= 0) {
+        shopOne = element.shopName.slice(0, subShopIdex) || ''
+        shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
+        shopThree = element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
+      } else {
+        shopOne = ''
+        shopTwo = ''
+        shopThree = element.shopName || ''
+      }
+
+      const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
+      let eleOne = ''
+      let eleTwo = ''
+      let eleThree = ''
+      if (element.eleNo && subEleIdex >= 0) {
+        eleOne = element.eleNo.slice(0, subEleIdex) || ''
+        eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
+        eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
+      } else {
+        eleOne = ''
+        eleTwo = ''
+        eleThree = element.eleNo || ''
+      }
+      let isHightSite = false
+      if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
+        isHightSite = true
+      }
+      element.shopOne = shopOne
+      element.shopTwo = shopTwo
+      element.shopThree = shopThree
+      element.eleOne = eleOne
+      element.eleTwo = eleTwo
+      element.eleThree = eleThree
+      element.isHightSite = isHightSite
+    },
+    getCustomHightLightWord(element) {
+      const that = this
+      console.log('---getCustomHightLightWord:', element)
+      const subCustomIdex = element.empName.indexOf(that.objModel.proxyKeyword)
+      console.log('---getCustomHightLightWord0:', subCustomIdex)
+      let nameOne = ''
+      let nameTwo = ''
+      if (element.empName && subCustomIdex >= 0) {
+        nameOne = element.empName.slice(0, subCustomIdex) || ''
+        nameTwo = element.empName.slice(subCustomIdex, subCustomIdex + that.objModel?.proxyKeyword?.length) || ''
+      } else {
+        nameOne = ''
+        nameTwo = element.empName || ''
+      }
+      console.log('---nameOne:', nameOne)
+      console.log('---nameTwo:', nameTwo)
+      element.nameOne = nameOne
+      element.nameTwo = nameTwo
+    },
     // 获取用户绑定授权的的业务员工号所绑的客户列表
     async getUserCustomList() {
       const that = this
@@ -893,14 +877,37 @@ export default {
 
       if (res.status) {
         let list = res.list && res.list.length ? res.list : []
+        list = [
+          {
+            empName: '章三',
+            empCode: 'B013344',
+            eleNoCount: 1000
+          },
+          {
+            empName: '章三1',
+            empCode: 'B013344',
+            eleNoCount: 1000
+          },
+          {
+            empName: '章三2',
+            empCode: 'B013344',
+            eleNoCount: 1000
+          },
+          {
+            empName: '章三3',
+            empCode: 'B013344',
+            eleNoCount: 1000
+          }
+        ]
         let content = that.sheetList
         if (that.pageIndex === 1) {
           content = []
         }
         list = list.map((element, indeas) => {
+          that.getCustomHightLightWord(element)
           return {
             ...element,
-            tabIndex: this.objModel.currentIndex
+            tabIndex: that.objModel.currentIndex
           }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
@@ -910,7 +917,8 @@ export default {
           if (totalPage <= that.pageIndex) {
             that.notMore = true
           }
-          that.customList = content.concat(list)
+          // that.customList = content.concat(list)
+          that.sheetList = content.concat(list)
           that.mescroll.endByPage(that.pageSize, totalPage)
         }, 200)
       } else {
@@ -952,7 +960,7 @@ export default {
       const that = this
       that.pageIndex = 1
       that.sheetList = []
-      that.customList = []
+      // that.customList = []
       if (that.objModel.currentIndex === 0 || that.objModel.currentIndex === 1) {
         if (that.objModel.keyword && that.objModel.keyword.length > 0) {
           that.dataType = 'query'
@@ -960,6 +968,11 @@ export default {
           that.dataType = 'user'
         }
       } else if (that.objModel.currentIndex === 2) {
+        if (that.objModel.proxyKeyword && that.objModel.proxyKeyword.length > 0) {
+          that.dataType = 'query'
+        } else {
+          that.dataType = 'user'
+        }
       }
 
       this.mescroll && this.mescroll.scrollTo(0)
@@ -975,8 +988,8 @@ export default {
       }
     },
     titleClick(index) {
-      if (this.currentIndex === index) return
-      this.currentIndex = index
+      if (this.objModel.currentIndex === index) return
+      this.$set(objModel, 'currentIndex', index)
     },
     openSite(val) {
       if (JSON.stringify(this.objModel.coordinate) !== JSON.stringify(val)) {
@@ -1169,6 +1182,64 @@ export default {
     openAccount(e) {
       console.log('------openAccount:', e)
       this.$set(this.objModel, 'selectH', e)
+    },
+    // 校验是否展示代客充值入口
+    checkDisplayProxy(sheet) {
+      const params = {
+        // electronicAccount: sheet.eleNo,
+        // siteCode: sheet.siteCode
+      }
+      return new Promise((resolve, reject) => {
+        checkDisplayProxyApi(params)
+          .then(res => {
+            console.log('----checkDisplayProxy:', res)
+            resolve(res)
+          })
+          .catch(err => {
+            console.log('----checkDisplayProxy-err:', err)
+            reject(err)
+          })
+      })
+    },
+    // 获取用户充值的代理业务员列表
+    listProxyEmp(sheet) {
+      const params = {
+        // electronicAccount: sheet.eleNo,
+        // siteCode: sheet.siteCode
+      }
+      return new Promise((resolve, reject) => {
+        listProxyEmpApi(params)
+          .then(res => {
+            console.log('----listProxyEmp:', res)
+            if (res.status && res.result && res.result.length > 0) {
+              let channelArr = this.objModel.channelArr
+              let accountChecked = this.objModel.accountChecked
+              let result = res.result || []
+              result = result.map(el => {
+                el.desc = `${el.empName}-${el.empCode}-${el.siteName}`
+                return { ...el }
+              })
+              channelArr = result
+              const items = result.filter(el => el.empCode === accountChecked.empCode)
+              if (!items || items.length <= 0) {
+                accountChecked = result[0]
+              }
+              this.$set(this.objModel, 'channelArr', channelArr)
+              this.$set(this.objModel, 'accountChecked', accountChecked)
+              resolve(res)
+            } else {
+              this.$set(this.objModel, 'channelArr', [])
+              this.$set(this.objModel, 'accountChecked', [])
+              resolve(false)
+            }
+          })
+          .catch(err => {
+            console.log('----listProxyEmp-err:', err)
+            this.$set(this.objModel, 'channelArr', [])
+            this.$set(this.objModel, 'accountChecked', [])
+            resolve(false)
+          })
+      })
     }
   }
 }
