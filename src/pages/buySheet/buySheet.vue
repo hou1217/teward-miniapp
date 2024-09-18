@@ -53,6 +53,7 @@
         :firstLoad="firstLoad"
         :notMore="notMore"
         @checkSheetOther="checkSheetOther"
+        @refresh="refresh"
       ></sheet-list>
     </mescroll-uni>
     <view
@@ -350,7 +351,6 @@ export default {
     'objModel.siteChecked': {
       immediate: true,
       handler(val) {
-        console.log('-----objModel.siteChecked.siteCode:', val)
         if (this.loginStauts && !this.isFirstLoad) {
           this.mescroll && this.mescroll.scrollTo(0)
           this.mescroll && this.mescroll.triggerDownScroll()
@@ -428,7 +428,6 @@ export default {
     },
     // 上拉加载回调
     upCallback(page) {
-      // console.log('-----page-num:', page.num)
       this.pageIndex = page.num
       this.pageSize = page.size
       if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
@@ -667,7 +666,6 @@ export default {
       const intersection = aliPayUserIdLists.reduce((acc, currentArray) => {
         return acc.filter(value => currentArray.includes(value))
       })
-      console.log('----intersection:', intersection)
       return intersection
     },
     // 获取报价
@@ -708,12 +706,7 @@ export default {
     },
     changeModel(data) {
       this.updateModel(data)
-      if (!this.loginStauts) return
-      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
-        this.handlerValue(this.objModel.keyword)
-      } else if (this.objModel.currentIndex === 2) {
-        this.handlerValue(this.objModel.proxyKeyword)
-      }
+      this.refresh()
     },
     // 获取用户最近充值过的、已绑定电子面单
     async getUserBindList() {
@@ -836,20 +829,16 @@ export default {
     },
     getCustomHightLightWord(element) {
       const that = this
-      console.log('---getCustomHightLightWord:', element)
       const subCustomIdex = element.empName.indexOf(that.objModel.proxyKeyword)
-      console.log('---getCustomHightLightWord0:', subCustomIdex)
       let nameOne = ''
       let nameTwo = ''
       if (element.empName && subCustomIdex >= 0) {
         nameOne = element.empName.slice(0, subCustomIdex) || ''
-        nameTwo = element.empName.slice(subCustomIdex, subCustomIdex + that.objModel?.proxyKeyword?.length) || ''
+        nameTwo = element.empName.slice(subCustomIdex, element.empName.length) || ''
       } else {
         nameOne = ''
         nameTwo = element.empName || ''
       }
-      console.log('---nameOne:', nameOne)
-      console.log('---nameTwo:', nameTwo)
       element.nameOne = nameOne
       element.nameTwo = nameTwo
     },
@@ -868,7 +857,7 @@ export default {
       }
       const params = {
         keyword: that.objModel.proxyKeyword || '',
-        siteCode: that.objModel?.siteChecked?.siteCode || '',
+        // siteCode: that.objModel?.siteChecked?.siteCode || '',
         current: that.pageIndex,
         pageSize: that.pageSize
       }
@@ -877,28 +866,28 @@ export default {
 
       if (res.status) {
         let list = res.list && res.list.length ? res.list : []
-        list = [
-          {
-            empName: '章三',
-            empCode: 'B013344',
-            eleNoCount: 1000
-          },
-          {
-            empName: '章三1',
-            empCode: 'B013344',
-            eleNoCount: 1000
-          },
-          {
-            empName: '章三2',
-            empCode: 'B013344',
-            eleNoCount: 1000
-          },
-          {
-            empName: '章三3',
-            empCode: 'B013344',
-            eleNoCount: 1000
-          }
-        ]
+        // list = [
+        //   {
+        //     empName: '章三',
+        //     empCode: 'B013344',
+        //     eleNoCount: 1000
+        //   },
+        //   {
+        //     empName: '章三1',
+        //     empCode: 'B013344',
+        //     eleNoCount: 1000
+        //   },
+        //   {
+        //     empName: '章三2',
+        //     empCode: 'B013344',
+        //     eleNoCount: 1000
+        //   },
+        //   {
+        //     empName: '章三3',
+        //     empCode: 'B013344',
+        //     eleNoCount: 1000
+        //   }
+        // ]
         let content = that.sheetList
         if (that.pageIndex === 1) {
           content = []
@@ -1180,7 +1169,6 @@ export default {
       this.$set(this.objModel, 'selectH', 0)
     },
     openAccount(e) {
-      console.log('------openAccount:', e)
       this.$set(this.objModel, 'selectH', e)
     },
     // 校验是否展示代客充值入口
@@ -1192,11 +1180,9 @@ export default {
       return new Promise((resolve, reject) => {
         checkDisplayProxyApi(params)
           .then(res => {
-            console.log('----checkDisplayProxy:', res)
             resolve(res)
           })
           .catch(err => {
-            console.log('----checkDisplayProxy-err:', err)
             reject(err)
           })
       })
@@ -1210,7 +1196,6 @@ export default {
       return new Promise((resolve, reject) => {
         listProxyEmpApi(params)
           .then(res => {
-            console.log('----listProxyEmp:', res)
             if (res.status && res.result && res.result.length > 0) {
               let channelArr = this.objModel.channelArr
               let accountChecked = this.objModel.accountChecked
@@ -1234,11 +1219,23 @@ export default {
             }
           })
           .catch(err => {
-            console.log('----listProxyEmp-err:', err)
             this.$set(this.objModel, 'channelArr', [])
             this.$set(this.objModel, 'accountChecked', [])
             resolve(false)
           })
+      })
+    },
+    refresh() {
+      if (!this.loginStauts) return
+      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
+        this.handlerValue(this.objModel.keyword)
+      } else if (this.objModel.currentIndex === 2) {
+        this.handlerValue(this.objModel.proxyKeyword)
+      }
+    },
+    jumpProxyCustom() {
+      uni.navigateTo({
+        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}`
       })
     }
   }

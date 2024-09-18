@@ -42,10 +42,12 @@
     <!-- 搜索未匹配 -->
     <view
       v-if="
-        firstLoad === false &&
+        (firstLoad === false &&
           dataType === 'query' &&
           Number(sheetList.length) === 0 &&
-          (tabIndex === 0 || tabIndex === 1)
+          (tabIndex === 0 || tabIndex === 1)) ||
+          Number(sheetList.length) === 0 ||
+          tabIndex === 2
       "
       class="result-list"
     >
@@ -53,7 +55,13 @@
         :bgColor="'#f5f8fc'"
         :titleColor="'#1F2835'"
         emptyText="未找到匹配结果"
-        detailEmptyText="请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息"
+        :detailEmptyText="
+          tabIndex === 2
+            ? '请检查客户名称是否正确'
+            : '请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息'
+        "
+        :isRefresh="tabIndex === 2 ? true : false"
+        @refresh="refresh"
       ></zto-list-empty>
     </view>
   </block>
@@ -95,6 +103,9 @@ export default {
   methods: {
     checkSheetOther(item, index) {
       this.$emit('checkSheetOther', item, index)
+    },
+    refresh() {
+      this.$emit('refresh')
     }
   }
 }
@@ -109,6 +120,17 @@ export default {
     align-items: center;
     padding-left: 32rpx;
     padding-right: 32rpx;
+    position: relative;
+    background: #fff;
+    &::after {
+      position: absolute;
+      left: 32rpx;
+      right: 0;
+      bottom: 0;
+      content: '';
+      height: 1rpx;
+      border-bottom: 1rpx solid #f5f5f6;
+    }
     .itemsd-head {
       width: 60rpx;
       height: 60rpx;
@@ -118,13 +140,16 @@ export default {
       font-size: 32rpx;
       font-weight: 500;
       color: #006aff;
+      border-radius: 30rpx;
       background: #e6f0ff;
     }
     .itemsd-right {
       flex: 1;
       padding-top: 24rpx;
       padding-bottom: 24rpx;
-      font-size: 28px;
+      font-size: 28rpx;
+      padding-left: 16rpx;
+
       .itemsd-name {
         color: #1f2835;
         &.itemsd-name-light {
