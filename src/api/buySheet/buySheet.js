@@ -163,4 +163,9 @@ export const listProxyEmpApi = params => {
 export const pageProxyElectronicAccountApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/pageProxyElectronicAccount`, { data: params }, '1')
 }
+// 分页查询分管客户信息列表
+export const pageBranchCustomerApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/customerCard/pageBranchCustomer`, { data: params }, '1')
+}
+
 

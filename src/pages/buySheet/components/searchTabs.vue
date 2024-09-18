@@ -1,6 +1,6 @@
 <template>
   <view class="query-header">
-    <view class="title">
+    <view v-if="pro === 'buySheet'" class="title">
       <view class="title-sel" :class="0 == currentIndex ? 'title-sel-selected' : ''" @tap.stop="titleClick(0)">
         <text>普通充值</text>
         <view v-if="currentIndex == 0" class="line-style"></view>
@@ -36,7 +36,7 @@
         <text>充值记录</text>
       </view>
     </view>
-    <view v-if="currentIndex == 0 || currentIndex == 1" class="query-box">
+    <view v-if="(currentIndex == 0 || currentIndex == 1) && pro === 'buySheet'" class="query-box">
       <input
         v-model="nameValue"
         type="text"
@@ -58,7 +58,7 @@
         />
       </view>
     </view>
-    <view v-if="(currentIndex == 0 || currentIndex == 1) && nameValue" class="site">
+    <view v-if="(currentIndex == 0 || currentIndex == 1) && nameValue && pro === 'buySheet'" class="site">
       <view class="site-item" :class="nameValue ? '' : 'site-txt-gray'" @tap.stop="openSite">
         {{ siteChecked.siteName || '筛选网点' }}
         <image
@@ -68,10 +68,10 @@
         />
       </view>
     </view>
-    <view v-if="currentIndex == 2" class="query-box-other">
+    <view v-if="currentIndex == 2 && pro === 'buySheet'" class="query-box-other">
       <view class="acount">
-        <view class="site-item" :class="accountChecked.account ? '' : 'site-txt-gray'" @tap.stop="openAccount">
-          <view class="site-item-txt ellipsis">{{ accountChecked.account || '选择账号' }}</view>
+        <view class="site-item" :class="accountChecked.empCode ? '' : 'site-txt-gray'" @tap.stop="openAccount">
+          <view class="site-item-txt ellipsis">{{ accountChecked.empCode || '选择账号' }}</view>
           <image
             class="site-item-img"
             src="https://fscdn.zto.com/fs41/M00/5B/AB/CgRReWbi5IiACnP-AAACrMLKqvY974.png"
@@ -102,6 +102,7 @@
     </view>
 
     <view
+      v-if="pro === 'buySheet'"
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
       :style="{ height: selectH + 'rpx', overflow: selectH < 520 ? 'hidden' : 'auto' }"
@@ -148,6 +149,7 @@ export default {
   },
   data() {
     return {
+      pro: '',
       isShowMul: false,
       isShowProxyCustomer: false,
       nameValue: '',
@@ -173,7 +175,7 @@ export default {
           this.nameValue = val.keyword
           this.proxyNameValue = val.proxyKeyword
           this.currentIndex = val.currentIndex
-          console.log('----value1:', val.selectH)
+          // console.log('----value1:', val.selectH)
           this.selectH = val.selectH
           this.isFocus = val.isFocus
           this.isProxyFocus = val.isProxyFocus
@@ -183,6 +185,7 @@ export default {
           this.siteChecked = JSON.parse(JSON.stringify(val.siteChecked || {}))
           this.accountChecked = JSON.parse(JSON.stringify(val.accountChecked || {}))
           this.channelArr = JSON.parse(JSON.stringify(val.channelArr || []))
+          this.pro = val.pro
         })
       },
       immediate: true,
@@ -233,7 +236,8 @@ export default {
         isProxyFocus: this.isProxyFocus,
         siteChecked: this.siteChecked,
         accountChecked: this.accountChecked,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('input', objModel)
     },
@@ -257,7 +261,8 @@ export default {
         accountChecked: this.accountChecked,
         currentIndex: this.currentIndex,
         selectH: this.selectH,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('input', objModel)
     },
@@ -278,7 +283,8 @@ export default {
         accountChecked: this.accountChecked,
         currentIndex: this.currentIndex,
         selectH: this.selectH,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('input', objModel)
     },
@@ -296,7 +302,8 @@ export default {
         showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
         accountChecked: this.accountChecked,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('focusInput', this.isFocus)
     },
@@ -314,7 +321,8 @@ export default {
         showProxyCustomer: this.isShowProxyCustomer,
         siteChecked: this.siteChecked,
         accountChecked: this.accountChecked,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('focusProxyInput', this.isProxyFocus)
     },
@@ -335,7 +343,8 @@ export default {
         accountChecked: this.accountChecked,
         isFocus: this.isFocus,
         isProxyFocus: this.isProxyFocus,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('blurInput', objModel)
     },
@@ -354,7 +363,8 @@ export default {
         accountChecked: this.accountChecked,
         currentIndex: this.currentIndex,
         selectH: this.selectH,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('input', objModel)
     },
@@ -373,7 +383,8 @@ export default {
         siteChecked: this.siteChecked,
         accountChecked: this.accountChecked,
         selectH: this.selectH,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('input', objModel)
     },
@@ -392,7 +403,8 @@ export default {
         selectH: this.selectH,
         siteChecked: this.siteChecked,
         accountChecked: this.accountChecked,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('input', objModel)
     },
@@ -426,22 +438,19 @@ export default {
         selectH: this.selectH,
         siteChecked: this.siteChecked,
         accountChecked: this.accountChecked,
-        channelArr: this.channelArr
+        channelArr: this.channelArr,
+        pro: this.pro
       }
       this.$emit('input', objModel)
       this.openAccount()
     },
     openAccount() {
-      console.log('------isSelect0:', this.selectH)
       let isSelect = !this.selectH
-      console.log('------isSelect1:', isSelect)
       if (isSelect) {
-        console.log('------isSelect2:', Number(this.channelArr.length))
         isSelect = Number(this.channelArr.length) * 110
       } else {
         isSelect = 0
       }
-      console.log('------isSelect:', isSelect)
       this.$emit('openAccount', isSelect)
     }
   }
@@ -591,6 +600,7 @@ export default {
     box-sizing: border-box;
     margin: 0 auto;
     margin-top: 19rpx;
+    margin-bottom: 10rpx;
     background: #f2f3f5;
     border-radius: 34rpx;
     .query-input {

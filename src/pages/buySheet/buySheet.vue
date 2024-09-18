@@ -11,7 +11,7 @@
       @input="changeModel"
       @openAccount="openAccount"
     ></search-tabs>
-    <view v-if="objModel.currentIndex === 2 && isNoticeOpen" class="notice-open">
+    <!-- <view v-if="objModel.currentIndex === 2 && isNoticeOpen" class="notice-open">
       <zto-notice-bar
         type="warning-other"
         noticeIcon="icon-common-info-notice"
@@ -21,7 +21,7 @@
         textColor="#FF9900"
         @close="closeBtnClick"
       ></zto-notice-bar>
-    </view>
+    </view> -->
     <zto-year-activity-banner
       v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
       :pro="pageName"
@@ -168,7 +168,13 @@ import confirmSelectElect from './components/confirmSelectElect'
 import siteListByMobile from './components/siteListByMobile'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
-import { getPayPrice, pageSiteInfoApi, checkDisplayProxyApi, listProxyEmpApi } from '@/api/buySheet/buySheet'
+import {
+  getPayPrice,
+  pageSiteInfoApi,
+  checkDisplayProxyApi,
+  listProxyEmpApi,
+  pageBranchCustomerApi
+} from '@/api/buySheet/buySheet'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 import { getPlatform } from '@/utils/compatible'
@@ -194,6 +200,7 @@ export default {
       platfrom: getPlatform(),
       dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
       objModel: {
+        pro: 'buySheet',
         isFocus: false,
         isProxyFocus: false,
 
@@ -207,31 +214,8 @@ export default {
         showProxyCustomer: true,
 
         siteChecked: {},
-        accountChecked: {
-          name: '员工1',
-          account: '01234',
-          siteName: '网点1'
-        },
-        channelArr: [
-          {
-            desc: '员工1-01234-网点3',
-            empName: '杨晓慧',
-            empCode: '02100.11043',
-            siteCode: '02100',
-            siteName: '上海',
-            channel: 1,
-            selected: false
-          },
-          {
-            desc: '员工1-01234-网点4',
-            empName: '程文钦',
-            empCode: '02100.14894',
-            siteCode: '02100',
-            siteName: '上海',
-            channel: 1,
-            selected: false
-          }
-        ],
+        accountChecked: {},
+        channelArr: [],
         coordinate: {}
       },
       sheetList: [],
@@ -830,18 +814,30 @@ export default {
     },
     getCustomHightLightWord(element) {
       const that = this
-      const subCustomIdex = element.empName.indexOf(that.objModel.proxyKeyword)
+      element.head =
+        element.crmCustomerName.slice(element.crmCustomerName.length - 1, element.crmCustomerName.length) || ''
+
+      const subCustomIdex = element.crmCustomerName.indexOf(that.objModel.proxyKeyword)
       let nameOne = ''
       let nameTwo = ''
-      if (element.empName && subCustomIdex >= 0) {
-        nameOne = element.empName.slice(0, subCustomIdex) || ''
-        nameTwo = element.empName.slice(subCustomIdex, element.empName.length) || ''
+      let nameThree = ''
+      if (element.crmCustomerName && subCustomIdex >= 0) {
+        nameOne = element.crmCustomerName.slice(0, subCustomIdex) || ''
+        nameTwo =
+          element.crmCustomerName.slice(subCustomIdex, subCustomIdex + that.objModel?.proxyKeyword?.length) || ''
+        nameThree =
+          element.crmCustomerName.slice(
+            subCustomIdex + that.objModel?.proxyKeyword?.length,
+            element.crmCustomerName.length
+          ) || ''
       } else {
         nameOne = ''
-        nameTwo = element.empName || ''
+        nameTwo = ''
+        nameThree = element.crmCustomerName || ''
       }
       element.nameOne = nameOne
       element.nameTwo = nameTwo
+      element.nameThree = nameThree
     },
     // 获取用户绑定授权的的业务员工号所绑的客户列表
     async getUserCustomList() {
@@ -858,37 +854,15 @@ export default {
       }
       const params = {
         keyword: that.objModel.proxyKeyword || '',
-        // siteCode: that.objModel?.siteChecked?.siteCode || '',
+        empCode: that.objModel?.accountChecked?.empCode || '',
         current: that.pageIndex,
         pageSize: that.pageSize
       }
 
-      const res = await queryRechargeElectronicAccountListApi(params)
+      const res = await pageBranchCustomerApi(params)
 
       if (res.status) {
         let list = res.list && res.list.length ? res.list : []
-        // list = [
-        //   {
-        //     empName: '章三',
-        //     empCode: 'B013344',
-        //     eleNoCount: 1000
-        //   },
-        //   {
-        //     empName: '章三1',
-        //     empCode: 'B013344',
-        //     eleNoCount: 1000
-        //   },
-        //   {
-        //     empName: '章三2',
-        //     empCode: 'B013344',
-        //     eleNoCount: 1000
-        //   },
-        //   {
-        //     empName: '章三3',
-        //     empCode: 'B013344',
-        //     eleNoCount: 1000
-        //   }
-        // ]
         let content = that.sheetList
         if (that.pageIndex === 1) {
           content = []
@@ -1203,11 +1177,13 @@ export default {
               let result = res.result || []
               result = result.map(el => {
                 el.desc = `${el.empName}-${el.empCode}-${el.siteName}`
+                el.selected = !!(el.empCode === accountChecked.empCode)
                 return { ...el }
               })
               channelArr = result
               const items = result.filter(el => el.empCode === accountChecked.empCode)
               if (!items || items.length <= 0) {
+                result[0].selected = true
                 accountChecked = result[0]
               }
               this.$set(this.objModel, 'channelArr', channelArr)
@@ -1236,7 +1212,8 @@ export default {
     },
     clickProxyItem(item) {
       uni.navigateTo({
-        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}`
+        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}&empCode=${this.accountChecked.empCode ||
+          ''}&crmCustomerCode=${item.crmCustomerCode}`
       })
     }
   }
