@@ -750,7 +750,7 @@ export default {
       this.isPaying = true
       // 钱包支付
       if (this.platform === 'weixin') {
-        if (this.rechargeScene !== 'batch') {
+        if (e.rechargeScene !== 'batch') {
           // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
           if ([10, 11, 12, 14].includes(e.payType)) {
             this.orderNo = e.orderNo
@@ -795,12 +795,6 @@ export default {
         this.isPaying = false
       } else if (this.platform === 'alipay') {
         if (e.rechargeScene === 'batch') {
-          // 10-pc钱包,11-小程序钱包,12-app钱包
-          // if ([10, 11, 12].includes(e.payType)) {
-          //   this.orderNo = e.orderNo
-          //   this.queryToAppPay(e)
-          //   return
-          // }
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail(e)
@@ -884,20 +878,22 @@ export default {
     },
     confirmMul() {
       if (this.mulAlertType === 1) {
-        if (this.platform === 'alipay') {
-          if (this.rechargeScene === 'batch') {
-            if ([10, 11, 12].includes(this.currentItem.payType)) {
-              this.queryToAppPay(this.currentItem)
-              return
-            }
-          }
-        } else if (this.platform === 'weixin') {
-          if (this.rechargeScene === 'batch') {
-            if ([10, 11, 12].includes(this.currentItem.payType)) {
-              this.queryToAppPay(this.currentItem)
-              return
-            }
-          }
+        if (
+          this.platform === 'alipay' &&
+          this.currentItem.rechargeScene === 'batch' &&
+          [10, 11, 12].includes(this.currentItem.payType)
+        ) {
+          this.queryToAppPay(this.currentItem)
+          return
+        }
+
+        if (
+          this.platform === 'weixin' &&
+          this.currentItem.rechargeScene === 'batch' &&
+          [10, 11, 12].includes(this.currentItem.payType)
+        ) {
+          this.queryToAppPay(this.currentItem)
+          return
         }
         this.alipayToPay(this.currentItem)
       } else {
