@@ -818,7 +818,7 @@ export default {
           el.color = '#F5242D'
         }
 
-        if (el.numText) {
+        if (!Number.isNaN(el.numText) && (el.numText || parseInt(el.numText) === 0)) {
           if (parseInt(el.numText) < el.minBuyCount) {
             el.errorTips = `购买数量不能低于${el.minBuyCount}单`
             el.color = '#F5242D'
@@ -832,7 +832,7 @@ export default {
         this.$nextTick(() => {
           this.offLinePayTyper = 1
         })
-        if (el.numText) {
+        if (!Number.isNaN(el.numText) && (el.numText || parseInt(el.numText) === 0)) {
           if (parseInt(el.numText) < el.minBuyCount) {
             el.errorTips = `购买数量不能低于${el.minBuyCount}单`
             el.color = '#F5242D'
