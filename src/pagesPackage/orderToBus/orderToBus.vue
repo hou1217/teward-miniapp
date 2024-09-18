@@ -661,7 +661,7 @@ export default {
             const msg = `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。订单已下单未打印，请联系店家打单`
             uni.navigateTo({
               url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-                this.receive.length
+                orderIds.length
               }&msg=${encodeURIComponent(msg) || ''}`
             })
             uni.hideLoading()
@@ -694,6 +694,7 @@ export default {
                 const ble = new BleUtil()
 
                 try {
+                  // eslint-disable-next-line no-await-in-loop
                   await ble.print(order, isIOS)
                 } catch (e) {
                   console.warn(e)
@@ -702,6 +703,7 @@ export default {
                 try {
                   const ble = new BleUtil()
                   // andriodList.push(order);
+                  // eslint-disable-next-line no-await-in-loop
                   await ble.print([order], isIOS)
                   // printSuccess++
                 } catch (e) {
@@ -739,7 +741,7 @@ export default {
           uni.hideLoading()
           uni.navigateTo({
             url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-              this.receive.length
+              orderIds.length
             }&msg=${encodeURIComponent(msg) || ''}`
           })
           // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
