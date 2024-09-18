@@ -124,8 +124,8 @@
         <span>地址识别说明和示例</span>
       </view>
 
-      <view v-if="isSetPrint" class="bottonView">
-        <view class="print-info">
+      <view class="bottonView">
+        <view v-if="isSetPrint" class="print-info">
           <view class="column" @tap="printSelect">
             <view class="column-left">打印机</view>
             <!--            <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">-->

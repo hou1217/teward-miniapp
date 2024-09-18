@@ -35,7 +35,7 @@ export default {
     this.submitNum = options.submitNum
     if (options.msg) {
       uni.showModal({
-        title: '打印失败',
+        title: '提示',
         content: decodeURIComponent(options.msg),
         confirmText: '我知道了',
         showCancel: false,
