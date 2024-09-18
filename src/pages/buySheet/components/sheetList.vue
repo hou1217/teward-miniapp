@@ -19,14 +19,17 @@
     </view>
     <view v-if="tabIndex === 2 && Number(sheetList.length)" class="result-list">
       <block v-for="(item, index) in sheetList" :key="index">
-        <view class="itemsd">
-          <view class="itemsd-head">张</view>
+        <view class="itemsd" @tap="clickProxyItem(item)">
+          <view class="itemsd-head">{{ item.head }}</view>
           <view class="itemsd-right">
-            <view class="itemsd-name"
-              ><text v-if="item.nameOne" class="itemsd-name-light">{{ item.nameOne }}</text
-              ><text>{{ item.nameTwo }}</text></view
+            <view class="itemsd-name">
+              <span>{{ item.nameOne }}</span
+              ><span v-if="item.nameTwo" class="itemsd-name-light">{{ item.nameTwo }}</span
+              ><span class="ellipsis">{{ item.nameThree }}</span>
+
+              <span>({{ item.sheetTotal }})</span></view
             >
-            <view class="itemsd-code">{{ item.empCode }}</view>
+            <view class="itemsd-code">{{ item.crmCustomerCode }}</view>
           </view>
           <image
             class="right-icon"
@@ -46,8 +49,7 @@
           dataType === 'query' &&
           Number(sheetList.length) === 0 &&
           (tabIndex === 0 || tabIndex === 1)) ||
-          Number(sheetList.length) === 0 ||
-          tabIndex === 2
+          (Number(sheetList.length) === 0 && tabIndex === 2 && firstLoad === false)
       "
       class="result-list"
     >
@@ -106,6 +108,9 @@ export default {
     },
     refresh() {
       this.$emit('refresh')
+    },
+    clickProxyItem(item) {
+      this.$emit('clickProxyItem', item)
     }
   }
 }
@@ -152,7 +157,9 @@ export default {
 
       .itemsd-name {
         color: #1f2835;
-        &.itemsd-name-light {
+        display: flex;
+        align-items: center;
+        .itemsd-name-light {
           color: #006aff;
         }
       }
@@ -177,5 +184,13 @@ export default {
     color: #999da3;
     background: #f5f8fc;
   }
+}
+.ellipsis {
+  /* 强制转换成一行显示 */
+  white-space: nowrap;
+  /* 去除超出盒子的文本 */
+  overflow: hidden;
+  /* 省略超出盒子的文本 */
+  text-overflow: ellipsis;
 }
 </style>
