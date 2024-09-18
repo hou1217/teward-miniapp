@@ -158,9 +158,9 @@
         <view class="bottom-list">
           <text class="myOrder" @click="onGoMyOrder">我的订单</text>
           <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
-            立即下单 （{{ receive.length }}）
+            立即下单 （{{ orderNum }}）
           </button>
-          <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ receive.length }}）</button>
+          <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ orderNum }}）</button>
         </view>
       </view>
     </view>
@@ -247,6 +247,7 @@ export default {
   },
   data() {
     return {
+      orderNum: 0,
       printerInfo: {},
       isSetPrint: false,
       inviter: '',
@@ -352,6 +353,7 @@ export default {
     console.log('this.state', this.state)
     this.wxUser = uni.getStorageSync('shareUserInfo')
     console.log('this.printerInfo', this.printerInfo)
+    this.getOrderNum()
     uni.hideLoading()
   },
   onShareAppMessage() {
@@ -362,6 +364,17 @@ export default {
     }
   },
   methods: {
+    getOrderNum() {
+      let num = 0
+      console.log('this.receive========', this.receive)
+      if (this.receive && this.receive.length > 0) {
+        this.receive.forEach(item => {
+          console.log('item.goodsInfo.packageCount===', item.goodsInfo.packageCount)
+          num += item.goodsInfo.packageCount
+        })
+      }
+      this.orderNum = num
+    },
     /**
      * 打印机选择
      */
@@ -477,6 +490,8 @@ export default {
             console.log(err)
             that.checkBlooth()
           })
+      } else {
+        this.addSendingCodeOrder(true)
       }
     },
     showModal(errMsg, title) {
@@ -525,6 +540,7 @@ export default {
       const receives = [...this.receive]
       receives.splice(index, 1)
       this.receive = receives
+      this.getOrderNum()
     },
     // 判断用户授权
     getUserInfo(e) {
@@ -612,18 +628,18 @@ export default {
         this.sureOrder(toPrint)
       }
     },
-    async printOrder(orderCodes) {
+    async printOrder(orderIds) {
       const param = {
-        printType: this.printerInfo.flag,
+        printType: this.printerInfo.flag === 0 ? 1 : this.printerInfo.flag,
         deviceId: this.printerInfo.deviceId,
         printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
-        orderCodes,
+        orderIds,
         encryptId: this.sendingCodeId
       }
       if (this.printerInfo.flag === 2) {
         param.qrcodeId = this.printerInfo.qrcodeId
       }
-      const res = await printSendCodeOrdersApi({ choosePrintCO: param })
+      const res = await printSendCodeOrdersApi(param)
       console.log('打印返回:', res)
       uni.hideLoading()
       try {
@@ -768,17 +784,12 @@ export default {
             })
             if (res.status) {
               if (toPrint) {
-                const ids = res.result?.inviteOrders?.map(item => item.tid)
+                const ids = res.result?.inviteOrders?.map(item => item.id)
                 this.printOrder(ids)
-                // const msg = `打印成功2条，失败2条。` + (2 > 0 ? '订单已下单未打印，请联系店家打单' : '')
-                // uni.navigateTo({
-                //   url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-                //     this.receive.length
-                //   }&msg=${encodeURIComponent(msg) || ''}`
-                // })
+                return
               }
               uni.navigateTo({
-                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
+                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}`
               })
             } else {
               uni.showToast({
