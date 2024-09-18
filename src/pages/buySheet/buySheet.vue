@@ -11,17 +11,6 @@
       @input="changeModel"
       @openAccount="openAccount"
     ></search-tabs>
-    <!-- <view v-if="objModel.currentIndex === 2 && isNoticeOpen" class="notice-open">
-      <zto-notice-bar
-        type="warning-other"
-        noticeIcon="icon-common-info-notice"
-        :notice-text="tipText"
-        :animate="true"
-        :closeBtn="true"
-        textColor="#FF9900"
-        @close="closeBtnClick"
-      ></zto-notice-bar>
-    </view> -->
     <zto-year-activity-banner
       v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
       :pro="pageName"
@@ -283,8 +272,9 @@ export default {
       sitePageIndex: 1, // 当前页码
       sitePageSize: 20, // 每页数据量
       siteNotMore: false, // 没有更多数据
-      isNoticeOpen: false,
-      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
+      options: {}
+      // isNoticeOpen: false,
+      // tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
       // customList: []
     }
   },
@@ -391,7 +381,7 @@ export default {
         this.mescroll && this.mescroll.triggerDownScroll()
       }, 200)
       // this.searchSheetByMobile('start', '')
-      this.isNoticeOpen = uni.getStorageSync('noticeOpen') === false || true
+      // this.isNoticeOpen = uni.getStorageSync('noticeOpen') === false || true
       this.isFirstLoad = false
     }
     this.loginStauts = loginRes
@@ -1135,10 +1125,10 @@ export default {
         }
       }
     },
-    closeBtnClick() {
-      this.isNoticeOpen = false
-      uni.setStorageSync('noticeOpen', true)
-    },
+    // closeBtnClick() {
+    //   this.isNoticeOpen = false
+    //   uni.setStorageSync('noticeOpen', true)
+    // },
     // 点击阴影-下拉窗消失
     hideDropdownList() {
       this.$set(this.objModel, 'selectH', 0)
@@ -1148,10 +1138,7 @@ export default {
     },
     // 校验是否展示代客充值入口
     checkDisplayProxy(sheet) {
-      const params = {
-        // electronicAccount: sheet.eleNo,
-        // siteCode: sheet.siteCode
-      }
+      const params = {}
       return new Promise((resolve, reject) => {
         checkDisplayProxyApi(params)
           .then(res => {
@@ -1164,10 +1151,7 @@ export default {
     },
     // 获取用户充值的代理业务员列表
     listProxyEmp(sheet) {
-      const params = {
-        // electronicAccount: sheet.eleNo,
-        // siteCode: sheet.siteCode
-      }
+      const params = {}
       return new Promise((resolve, reject) => {
         listProxyEmpApi(params)
           .then(res => {
@@ -1212,8 +1196,7 @@ export default {
     },
     clickProxyItem(item) {
       uni.navigateTo({
-        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}&empCode=${this.accountChecked.empCode ||
-          ''}&crmCustomerCode=${item.crmCustomerCode}`
+        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}&crmCustomerCode=${item.crmCustomerCode}`
       })
     }
   }

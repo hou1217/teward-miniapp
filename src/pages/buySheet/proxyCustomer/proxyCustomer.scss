@@ -1,0 +1,18 @@
+.query {
+  // background: #fff;
+  background: #f5f8fc;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  .result-empty {
+    background: #f5f8fc;
+    position: absolute;
+    left: 0;
+    top: 220rpx;
+    height: 1167rpx;
+    right: 0;
+    z-index: 1;
+  }
+}
+
+

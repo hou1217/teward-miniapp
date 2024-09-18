@@ -1,5 +1,5 @@
 <template>
-  <view class="query-header">
+  <view class="query-header" :class="[{ proxyCustomer: pro === 'proxyCustomer' }]">
     <view v-if="pro === 'buySheet'" class="title">
       <view class="title-sel" :class="0 == currentIndex ? 'title-sel-selected' : ''" @tap.stop="titleClick(0)">
         <text>普通充值</text>
@@ -36,12 +36,15 @@
         <text>充值记录</text>
       </view>
     </view>
-    <view v-if="(currentIndex == 0 || currentIndex == 1) && pro === 'buySheet'" class="query-box">
+    <view
+      v-if="((currentIndex == 0 || currentIndex == 1) && pro === 'buySheet') || pro === 'proxyCustomer'"
+      class="query-box"
+    >
       <input
         v-model="nameValue"
         type="text"
         class="query-input"
-        placeholder="请输入店铺名称/电子面单账号/手机号"
+        :placeholder="isPlaceholderStr"
         :focus="isFocus"
         :enableNative="false"
         placeholder-style="color:#999DA3;font-weight:400;font-size:28rpx;"
@@ -167,6 +170,15 @@ export default {
   options: {
     styleIsolation: 'shared',
     virtualHost: true
+  },
+  computed: {
+    isPlaceholderStr() {
+      const { pro } = this
+      if (pro === 'proxyCustomer') {
+        return '请输入面单名称/面单账号'
+      }
+      return '请输入店铺名称/电子面单账号/手机号'
+    }
   },
   watch: {
     value: {

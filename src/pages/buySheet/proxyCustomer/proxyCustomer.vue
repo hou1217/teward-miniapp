@@ -1,24 +1,786 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2024-09-18 14:03:11
+-->
 <template>
-  <view></view>
+  <view class="query">
+    <search-tabs
+      ref="searchTabs"
+      v-model="objModel"
+      @focusInput="focusInput"
+      @blurInput="blurInput"
+      @input="changeModel"
+    ></search-tabs>
+    <mescroll-uni
+      ref="mescrollRef"
+      :page="pageName"
+      :up="upOptions"
+      :down="downOptions"
+      :top="topH"
+      :safearea="false"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+      @emptyclick="emptyclick"
+    >
+      <sheet-list
+        ref="sheetList"
+        :dataType="dataType"
+        :sheetList="sheetList"
+        :tabIndex="objModel.currentIndex"
+        :firstLoad="firstLoad"
+        :notMore="notMore"
+        @checkSheetOther="checkSheetOther"
+        @clickProxyItem="clickProxyItem"
+        @refresh="refresh"
+      ></sheet-list>
+    </mescroll-uni>
+    <footer-count-steps
+      v-if="isShowFooterCount"
+      ref="footerCountSteps"
+      :selectMulList="selectMulList"
+      @confirmSteps="confirmSteps"
+      @steps="steps"
+    ></footer-count-steps>
+    <!-- 手机号验证 -->
+    <mobile-verification
+      ref="mobilePopup"
+      :type="verifyType"
+      :item="sheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
+    <!-- 提示类弹窗 -->
+    <hint-dialog
+      ref="hintDialog"
+      :title="title"
+      :contentType="contentType"
+      :content="content"
+      :telPhoneContent="telPhoneContent"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @contactSite="contactSite"
+      @cancel="cancel"
+    ></hint-dialog>
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :size="size"
+      :is-cancel="isCancel"
+      @click="itemClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
+    <confirm-select-elect
+      ref="confirmSelectElect"
+      :selectList="selectMulList"
+      :btnList="buttonList"
+      @regainSelectSheet="regainSelectSheet"
+      @concelSelectedElect="concelSelectedElect"
+      @confirmSelectedElect="confirmSelectedElect"
+    ></confirm-select-elect>
+    <zto-dialog
+      ref="dialogPayType"
+      :title="titleTips"
+      :content="contentTips"
+      :contPosition="'left'"
+      :maskClick="true"
+      :btnList="payTypeBtnList"
+      @cancel="payTypeBtnConcel"
+    >
+    </zto-dialog>
+    <!-- 手机查面单号 - 选择弹窗 -->
+    <site-list-by-mobile
+      ref="siteListPopup"
+      :siteList="siteListByMobile"
+      :siteChecked="objModel.siteChecked"
+      :pageIndex="sitePageIndex"
+      :pageSize="sitePageSize"
+      :pageTotal="sitePageTotal"
+      :notMore="siteNotMore"
+      @changeChoice="changeChoice"
+      @searchSiteNext="searchSiteNext"
+      @handleSearch="searchSheetByMobile"
+    ></site-list-by-mobile>
+    <!-- 登录提示 -->
+    <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
+    <view
+      class="tui-dropdownlist-mask"
+      :class="[selectH > 0 ? 'tui-mask-show' : '']"
+      @tap.stop="hideDropdownList"
+    ></view>
+  </view>
 </template>
 
 <script>
+import { mapState, mapMutations } from 'vuex'
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { PAY_TYPE } from '@/constants/constants'
+import { showTip } from '@/utils/util'
+import mobileVerification from '../components/mobileVerification'
+import hintDialog from '../components/hintDialog'
+import searchTabs from '../components/searchTabs'
+import sheetList from '../components/sheetList'
+import loginHint from '../components/loginHint'
+import footerCountSteps from '../components/footerCountSteps'
+import confirmSelectElect from '../components/confirmSelectElect'
+import siteListByMobile from '../components/siteListByMobile'
+import priceHint from '@/utils/mixins/priceHint.js'
+import { filterSpace } from '@/utils/regExps'
+import { getPayPrice } from '@/api/buySheet/buySheet'
+import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
+import { getPlatform } from '@/utils/compatible'
 // 配置信息
-const app = getApp()
 export default {
-  components: {},
-  mixins: [],
+  components: {
+    searchTabs,
+    MescrollUni,
+    mobileVerification,
+    hintDialog,
+    sheetList,
+    loginHint,
+    footerCountSteps,
+    confirmSelectElect,
+    siteListByMobile
+  },
+  mixins: [priceHint],
   data() {
     return {
-      pageName: 'proxyCustomer'
+      pageName: 'proxyCustomer',
+      platfrom: getPlatform(),
+      dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
+      objModel: {
+        pro: 'proxyCustomer',
+        isFocus: false,
+        isProxyFocus: false,
+
+        keyword: '', // 输入的关键字
+        proxyKeyword: '', // 输入的关键字
+
+        currentIndex: 1, // tab 存在值
+        selectH: 0,
+
+        showMul: true,
+        showProxyCustomer: true,
+
+        siteChecked: {},
+        accountChecked: {},
+        channelArr: [],
+        coordinate: {}
+      },
+      sheetList: [],
+      sheetItem: {}, // 需要验证的面单信息
+      oldScrollTop: 0,
+      scrollTop: 0, // 滚动条位置
+      pageTotal: 0, // 总页数
+      pageIndex: 1, // 当前页码
+      pageSize: 20, // 每页数据量
+      notMore: false, // 没有更多数据
+      firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
+      checkSheetSwitch: true, // 面单选择防抖开关
+      timeId: null,
+      verifyType: 'sheet',
+      loginStauts: true, // 是否登录
+      isFirstLoad: true,
+
+      //  上拉加载配置
+      mescroll: null,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: '', // 没有更多数据的提示文本
+        page: { num: 0, size: 20 }, // 默认值
+        noMoreSize: 8, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+        bgColor: '#f5f8fc',
+        textColor: '#333',
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 220, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      downOptions: {
+        auto: false,
+        bgColor: '#f5f8fc',
+        textColor: '#333'
+      },
+      isBottom: 0,
+      selectMulList: [],
+      buttonList: [
+        {
+          name: '继续选择面单',
+          event: 'concelSelectedElect'
+        },
+        {
+          name: '下一步',
+          event: 'confirmSelectedElect',
+          active: true
+        }
+      ],
+      payTypeBtnList: [{ text: '我知道了', event: 'cancel' }],
+      mulPayPrice: [],
+      mulSheetArr: [],
+      titleTips: '与已选面单结算方式不同',
+      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
+      topH: 120,
+      options: {}
     }
   },
-  computed: {},
-  onLoad(options) {},
-  async onShow() {},
+  computed: {
+    ...mapState({
+      sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount // 选中的合作网点
+    }),
+    isShowFooterCount() {
+      const { objModel } = this
+      return objModel.currentIndex === 1
+    },
+    isWeiXin() {
+      return this.platfrom === 'weixin'
+    },
+    isAlipay() {
+      return this.platfrom === 'alipay'
+    }
+  },
+  watch: {
+    isShowFooterCount(newVal) {
+      this.isBottom = newVal ? 112 : 0
+    },
+    'objModel.siteChecked': {
+      immediate: true,
+      handler(val) {
+        if (this.loginStauts && !this.isFirstLoad) {
+          this.mescroll && this.mescroll.scrollTo(0)
+          this.mescroll && this.mescroll.triggerDownScroll()
+        }
+      }
+    }
+  },
+  onLoad(options) {
+    console.log('options0:', options)
+    this.options = options
+    if (options.keyword) {
+      this.objModel.keyword = options.keyword
+      this.dataType = 'query'
+    }
+  },
+  async onShow() {
+    const loginRes = await this.$handleUserLogin(false)
+    if (loginRes && this.isFirstLoad) {
+      uni.showLoading()
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 200)
+      this.isFirstLoad = false
+    }
+    this.loginStauts = loginRes
+  },
+  beforeDestroy() {
+    clearTimeout(this.timeId)
+  },
   onUnload() {},
   onShareAppMessage() {},
-  methods: {}
+  methods: {
+    ...mapMutations([
+      'SET_SITE_CHECKED_ACCOUNT',
+      'SET_SHEET_CHECKED_ACCOUNT',
+      'SET_PAY_PRICE_SITE',
+      'SET_MUL_SHEET_CHECKED_ACCOUNT',
+      'SET_MUL_PAY_PRICE_SITE'
+    ]),
+    // 初始方法
+    initData(mescroll) {
+      this.mescroll = mescroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      this.pageIndex = page.num
+      this.pageSize = page.size
+      this.getUserBindList()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
+    async checkSheetOther(item, index) {
+      const that = this
+      if (!item.isSelect && this.selectMulList.length >= 10) {
+        showTip('最多支持10个面单账号批量充值')
+        return
+      }
+      if (!item.isSelect) {
+        // 未选中的面单点击请求报价
+        that.mulSheethandlePrice(item, index)
+      } else {
+        // 已选中的面单从报价数组中去除当前点击面单的报价信息
+        const idex = that.mulPayPrice.findIndex(el => el.eleShopAndSiteName === item.eleShopAndSiteName)
+        if (idex >= 0) {
+          that.mulPayPrice.splice(idex, 1)
+        }
+        // 已选中的面单从选中存储数组中去除
+        that.checkoutMulSheet(item, index)
+      }
+    },
+    // 未选中的面单点击核对报价 核对一致装进数组，不一致弹窗提示
+    async mulSheethandlePrice(item, index) {
+      try {
+        const that = this
+        // 校验报价
+        if (!that.checkSheetSwitch) {
+          return
+        }
+        that.checkSheetSwitch = false
+        uni.showLoading()
+        // 触发获取报价
+        const res = await that.getPrice(item)
+        that.checkSheetSwitch = true
+        uni.hideLoading()
+        if (res && res.status) {
+          const result = res.result ? res.result : {}
+          if (this.isWeiXin && (result.salesmanName || result.contractSubject)) {
+            this.showWeixinNotSupport()
+            return
+          }
+          if (
+            (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && (result.unitPrice || result.unitPrice === 0)) ||
+            (result.settlementMode === PAY_TYPE.SPOT && result.unitPrice)
+          ) {
+            let isSame = true
+            that.mulPayPrice.forEach(element => {
+              if (element.settlementMode !== result.settlementMode) {
+                isSame = false
+              }
+            })
+            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame) {
+              that.handlerMulPayPriceAndSheet(result, index, item)
+            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame) {
+              // 批量选择面单时，需要校验下面单是否有支付宝进件信息
+              if (this.isAlipay && result.payTypeList) {
+                let tips = ''
+                let tipsCode = ''
+                result.payTypeList.forEach(subitem => {
+                  if (subitem.payType === 7 && subitem.status !== 'enable') {
+                    if (subitem.status === 'siteNoAccount') {
+                      tips = subitem.tip
+                      tipsCode = 10000
+                    } else if (subitem.status === 'salesmanNoAccount') {
+                      tips = subitem.tip
+                      tips = ''
+                      tipsCode = 10001
+                    } else {
+                      tips = subitem.tip
+                      tipsCode = 10002
+                    }
+                  }
+                })
+                if ([10000, 10001].includes(tipsCode)) {
+                  that.openDialog(tipsCode, item, true)
+                  return
+                }
+                if ([10002].includes(tipsCode)) {
+                  showTip(tips || '所选面单无法充值')
+                  return
+                }
+              }
+              // 如果充值类型相同 再判断是否是市场部合同经络面单
+              if (result.contractSubject) {
+                const mulPayPrice = JSON.parse(JSON.stringify(that.mulPayPrice))
+                mulPayPrice.push(result)
+                const isCommonMark = that.markAccountJudgeCommon(mulPayPrice)
+                if ((isCommonMark && isCommonMark.length) || that.mulPayPrice.length === 0) {
+                  // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
+                  that.handlerMulPayPriceAndSheet(result, index, item)
+                } else {
+                  if (that.mulPayPrice.length && !that.mulPayPrice[0].contractSubject) {
+                    that.titleTips = '市场部账号与普通电子面单'
+                    that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                  } else {
+                    that.titleTips = '与已选面单支付宝账号不同'
+                    that.contentTips = '该面单与已选面单支付宝付款账号不相同，无法同批次充值'
+                  }
+                  // 弹窗提示
+                  that.$refs.dialogPayType.open()
+                }
+              } else {
+                // 要判断mulPayPrice中第一个或者没有选中时是非市场部面单
+                if (that.mulPayPrice.length && that.mulPayPrice[0].contractSubject) {
+                  that.titleTips = '市场部账号与普通电子面单'
+                  that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                  // 弹窗提示
+                  that.$refs.dialogPayType.open()
+                  return
+                }
+                that.handlerMulPayPriceAndSheet(result, index, item)
+              }
+            } else {
+              that.titleTips = '与已选面单结算方式不同'
+              that.contentTips =
+                '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
+              // 弹窗提示
+              this.$refs.dialogPayType.open()
+            }
+          }
+        } else {
+          if (res.statusCode === 116) {
+            that.verifyType = 'sheet'
+            that.sheetItem = item
+          } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
+            this.showWeixinNotSupport()
+            return
+          }
+          // 处理错误code弹窗（方法在mixins:priceHint）
+          that.openDialog(res.statusCode, item, true)
+        }
+      } catch (error) {
+        showTip('网络异常，请稍后重试')
+      }
+    },
+    // 处理eleShopAndSiteName、mulPayPrice、sheetList
+    handlerMulPayPriceAndSheet(result, index, item) {
+      const that = this
+      result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
+      // 未选中的面单点击储存报价数据
+      const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
+      if (idex < 0) {
+        that.mulPayPrice.push(result)
+      }
+
+      that.sheetList.forEach((subitem, idex) => {
+        if (idex === index) {
+          Object.assign(subitem, {
+            ...subitem,
+            ...result,
+            contractSubject: result.contractSubject || false,
+            settlementMode: result.settlementMode,
+            unitPrice: result.unitPrice,
+            numText: '',
+            maxBuyCount: result.maxBuyCount,
+            minBuyCount: result.minBuyCount,
+            errorTips: ''
+          })
+        }
+      })
+
+      // 未选中的面单点击储存到选中数组中
+      that.checkoutMulSheet(item, index)
+    },
+    checkoutMulSheet(item, index) {
+      this.$set(this.sheetList[index], 'isSelect', !item.isSelect)
+      this.sheetList.forEach(element => {
+        const idex = this.selectMulList.findIndex(subitem => element.eleShopAndSiteName === subitem.eleShopAndSiteName)
+        if (idex >= 0) {
+          if (!element.isSelect) {
+            this.selectMulList.splice(idex, 1)
+          }
+        } else if (idex < 0 && element.isSelect) {
+          this.selectMulList.push(element)
+        }
+      })
+      this.selectMulList = this.removeDuplicate(this.selectMulList)
+    },
+    // 判断是否是同一市场部支付宝账号
+    markAccountJudgeCommon(mulPayPrice) {
+      const aliPayUserIdLists = mulPayPrice.map(item => item.aliPayUserIdList || [])
+      const intersection = aliPayUserIdLists.reduce((acc, currentArray) => {
+        return acc.filter(value => currentArray.includes(value))
+      })
+      return intersection
+    },
+    // 获取报价
+    getPrice(sheet) {
+      const params = {
+        electronicAccount: sheet.eleNo,
+        siteCode: sheet.siteCode
+      }
+      return new Promise((resolve, reject) => {
+        getPayPrice(params)
+          .then(res => {
+            resolve(res)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
+    },
+    focusInput(val) {
+      this.$set(this.objModel, 'isFocus', val)
+    },
+    blurInput(data) {
+      this.updateModel(data)
+    },
+    updateModel(data) {
+      const objModel = {
+        ...this.objModel,
+        ...data
+      }
+      this.$nextTick(() => {
+        this.objModel = JSON.parse(JSON.stringify(objModel))
+      })
+    },
+    changeModel(data) {
+      this.updateModel(data)
+      this.refresh()
+    },
+    // 获取用户最近充值过的、已绑定电子面单
+    async getUserBindList() {
+      const that = this
+
+      if (that.pageIndex === 1) {
+        // uni.showLoading()
+        that.firstLoad = true
+        that.notMore = false
+        that.selectMulList = []
+        that.mulPayPrice = []
+      }
+      const params = {
+        keyword: that.objModel.keyword || '',
+        customerCode: this.options.crmCustomerCode || '',
+        current: that.pageIndex,
+        pageSize: that.pageSize
+      }
+
+      const res = await queryRechargeElectronicAccountListApi(params)
+
+      if (res.status) {
+        let list = res.list && res.list.length ? res.list : []
+        let content = that.sheetList
+        if (that.pageIndex === 1) {
+          content = []
+        }
+        list = list.map((element, indeas) => {
+          const platformLogo = that.getPlatformLogo(element.eleSheetType)
+          element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
+          element.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
+          const idex = this.selectMulList.findIndex(
+            subitem => element.eleShopAndSiteName === subitem.eleShopAndSiteName
+          )
+          if (idex >= 0) {
+            element.isSelect = true
+          } else {
+            element.isSelect = false
+          }
+          that.getHightLightWord(element)
+          return {
+            ...element,
+            platformLogo,
+            tabIndex: that.objModel.currentIndex
+          }
+        })
+        const totalPage = Math.ceil(res.total / that.pageSize)
+        setTimeout(() => {
+          uni.hideLoading()
+          that.firstLoad = false
+          if (totalPage <= that.pageIndex) {
+            that.notMore = true
+          }
+          that.sheetList = content.concat(list)
+          that.mescroll.endByPage(that.pageSize, totalPage)
+        }, 200)
+      } else {
+        uni.hideLoading()
+        that.firstLoad = false
+        that.mescroll.endByPage(0, 0)
+        if (res.statusCode === 116) {
+          that.sheetItem = {
+            mobilePhone: that.objModel.keyword
+          }
+          that.verifyType = 'mobile'
+          that.$set(that.objModel, 'isFocus', false)
+          uni.hideKeyboard()
+          that.$nextTick(() => {
+            that.$refs.mobilePopup.open()
+          })
+          return
+        }
+        showTip(res.message || '网络异常，请稍后重试', '', 2000)
+      }
+    },
+    // 设置高亮字部分
+    getHightLightWord(element) {
+      const that = this
+      const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
+
+      let shopOne = ''
+      let shopTwo = ''
+      let shopThree = ''
+      if (element.shopName && subShopIdex >= 0) {
+        shopOne = element.shopName.slice(0, subShopIdex) || ''
+        shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
+        shopThree = element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
+      } else {
+        shopOne = ''
+        shopTwo = ''
+        shopThree = element.shopName || ''
+      }
+
+      const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
+      let eleOne = ''
+      let eleTwo = ''
+      let eleThree = ''
+      if (element.eleNo && subEleIdex >= 0) {
+        eleOne = element.eleNo.slice(0, subEleIdex) || ''
+        eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
+        eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
+      } else {
+        eleOne = ''
+        eleTwo = ''
+        eleThree = element.eleNo || ''
+      }
+      let isHightSite = false
+      if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
+        isHightSite = true
+      }
+      element.shopOne = shopOne
+      element.shopTwo = shopTwo
+      element.shopThree = shopThree
+      element.eleOne = eleOne
+      element.eleTwo = eleTwo
+      element.eleThree = eleThree
+      element.isHightSite = isHightSite
+    },
+    handlerValue(value) {
+      const that = this
+      let isEmpty = false
+      if (value && (value[0] === ' ' || value[value.length - 1] === ' ')) {
+        isEmpty = true
+      }
+      this.$nextTick(() => {
+        // 表情空格过滤
+        const wordValue = filterSpace(value)
+        if (!wordValue) {
+          this.objModel.siteChecked = {}
+        }
+        this.objModel.keyword = wordValue
+
+        if (isEmpty) {
+          return
+        }
+
+        clearTimeout(that.timeId)
+        that.timeId = setTimeout(() => {
+          that.switchQuery()
+        }, 0)
+      })
+    },
+    switchQuery() {
+      const that = this
+      that.pageIndex = 1
+      that.sheetList = []
+      if (that.objModel.keyword && that.objModel.keyword.length > 0) {
+        that.dataType = 'query'
+      } else {
+        that.dataType = 'user'
+      }
+
+      this.mescroll && this.mescroll.scrollTo(0)
+      this.mescroll.resetUpScroll()
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      if (this.verifyType === 'sheet') {
+        this.checkSheetOther(this.sheetItem)
+      } else if (this.verifyType === 'mobile') {
+        this.switchQuery()
+      }
+    },
+    removeDuplicate(arr) {
+      const newArr = []
+      arr.forEach(item => {
+        const obj = newArr.find(subitem => item.eleShopAndSiteName === subitem.eleShopAndSiteName)
+        if (!obj || obj.length === 0) {
+          newArr.push(item)
+        }
+      })
+      return newArr
+    },
+    confirmSteps() {
+      this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
+      this.selectMulList = this.removeDuplicate(this.selectMulList)
+      this.$refs.confirmSelectElect.open()
+    },
+    steps() {
+      this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
+      this.selectMulList = this.removeDuplicate(this.selectMulList)
+      // 储存选中面单
+      const arr = JSON.parse(JSON.stringify(this.selectMulList))
+      const payPrices = JSON.parse(JSON.stringify(this.mulPayPrice))
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+      this.SET_MUL_PAY_PRICE_SITE(payPrices)
+      uni.navigateTo({
+        url: this.$urls.MULCREATEORDER
+      })
+    },
+    regainSelectSheet(item) {
+      // 已选中的面单从报价数组中去除当前点击面单的报价信息
+      const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === item.eleShopAndSiteName)
+      if (idex >= 0) {
+        this.mulPayPrice.splice(idex, 1)
+      }
+      const index = this.sheetList.findIndex(el => el.eleShopAndSiteName === item.eleShopAndSiteName)
+      if (index >= 0) {
+        this.$set(this.sheetList[index], 'isSelect', false)
+      }
+
+      const selectMulList = []
+      this.selectMulList.forEach(element => {
+        if (element.eleShopAndSiteName !== item.eleShopAndSiteName) {
+          selectMulList.push(element)
+        }
+      })
+      this.selectMulList = selectMulList
+      showTip('删除成功', '', 2000)
+      // if (selectMulList.length <= 0) {
+      //   this.$refs.confirmSelectElect.close()
+      // }
+    },
+    clearSelectSheet() {
+      this.mulPayPrice = []
+      this.selectMulList = []
+      this.sheetList.forEach((item, index) => {
+        Object.assign(item, {
+          ...item,
+          isSelect: false
+        })
+      })
+    },
+    concelSelectedElect() {
+      this.$refs.confirmSelectElect.close()
+    },
+    payTypeBtnConcel() {
+      this.$refs.dialogPayType.close()
+    },
+    confirmSelectedElect() {
+      this.$refs.confirmSelectElect.close()
+      // 储存选中面单
+      const arr = JSON.parse(JSON.stringify(this.selectMulList))
+      const payPrices = JSON.parse(JSON.stringify(this.mulPayPrice))
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+      this.SET_MUL_PAY_PRICE_SITE(payPrices)
+      uni.navigateTo({
+        url: this.$urls.MULCREATEORDER
+      })
+    },
+    showWeixinNotSupport() {
+      showTip('仅支持在快递管家PC、APP、支付宝充值')
+    },
+    refresh() {
+      if (!this.loginStauts) return
+      this.handlerValue(this.objModel.keyword)
+    }
+  }
 }
 </script>
 <style lang="scss" scoped>
