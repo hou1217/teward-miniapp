@@ -397,7 +397,7 @@ export default {
           this.printStatus = true
           this.closePrintSet()
         } else {
-          if (statusCode === -70010010 || statusCode === '-70010010') {
+          if (statusCode === 70010010 || statusCode === '70010010') {
             uni.showModal({
               title: '提示',
               content: message,

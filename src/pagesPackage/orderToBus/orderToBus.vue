@@ -124,7 +124,7 @@
         <span>地址识别说明和示例</span>
       </view>
 
-      <view class="bottonView">
+      <view v-if="isSetPrint" class="bottonView">
         <view class="print-info">
           <view class="column" @tap="printSelect">
             <view class="column-left">打印机</view>
@@ -629,6 +629,10 @@ export default {
       }
     },
     async printOrder(orderIds) {
+      uni.showLoading({
+        title: '打印中',
+        mask: true
+      })
       const param = {
         printType: this.printerInfo.flag === 0 ? 1 : this.printerInfo.flag,
         deviceId: this.printerInfo.deviceId,
