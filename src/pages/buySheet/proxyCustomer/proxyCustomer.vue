@@ -26,7 +26,7 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
-      <sheet-list
+      <proxy-sheet-list
         ref="sheetList"
         :dataType="dataType"
         :sheetList="sheetList"
@@ -36,10 +36,9 @@
         @checkSheetOther="checkSheetOther"
         @clickProxyItem="clickProxyItem"
         @refresh="refresh"
-      ></sheet-list>
+      ></proxy-sheet-list>
     </mescroll-uni>
     <footer-count-steps
-      v-if="isShowFooterCount"
       ref="footerCountSteps"
       :selectMulList="selectMulList"
       @confirmSteps="confirmSteps"
@@ -129,7 +128,7 @@ import { showTip } from '@/utils/util'
 import mobileVerification from '../components/mobileVerification'
 import hintDialog from '../components/hintDialog'
 import searchTabs from '../components/searchTabs'
-import sheetList from '../components/sheetList'
+import proxySheetList from '../components/proxySheetList'
 import loginHint from '../components/loginHint'
 import footerCountSteps from '../components/footerCountSteps'
 import confirmSelectElect from '../components/confirmSelectElect'
@@ -146,7 +145,7 @@ export default {
     MescrollUni,
     mobileVerification,
     hintDialog,
-    sheetList,
+    proxySheetList,
     loginHint,
     footerCountSteps,
     confirmSelectElect,
@@ -217,7 +216,7 @@ export default {
         bgColor: '#f5f8fc',
         textColor: '#333'
       },
-      isBottom: 0,
+      isBottom: 100,
       selectMulList: [],
       buttonList: [
         {
@@ -243,29 +242,11 @@ export default {
     ...mapState({
       sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount // 选中的合作网点
     }),
-    isShowFooterCount() {
-      const { objModel } = this
-      return objModel.currentIndex === 1
-    },
     isWeiXin() {
       return this.platfrom === 'weixin'
     },
     isAlipay() {
       return this.platfrom === 'alipay'
-    }
-  },
-  watch: {
-    isShowFooterCount(newVal) {
-      this.isBottom = newVal ? 112 : 0
-    },
-    'objModel.siteChecked': {
-      immediate: true,
-      handler(val) {
-        if (this.loginStauts && !this.isFirstLoad) {
-          this.mescroll && this.mescroll.scrollTo(0)
-          this.mescroll && this.mescroll.triggerDownScroll()
-        }
-      }
     }
   },
   onLoad(options) {
@@ -534,6 +515,17 @@ export default {
       this.updateModel(data)
       this.refresh()
     },
+    highlightKeyword(label, isDisabled) {
+      const that = this
+      if (!that.objModel.keyword) return label
+      const strHtml = label.replace(
+        new RegExp(that.objModel.keyword),
+        isDisabled
+          ? `<span>${that.objModel.keyword}</span>`
+          : `<span style="color: #006aff;">${that.objModel.keyword}</span>`
+      )
+      return strHtml
+    },
     // 获取用户最近充值过的、已绑定电子面单
     async getUserBindList() {
       const that = this
@@ -547,7 +539,7 @@ export default {
       }
       const params = {
         keyword: that.objModel.keyword || '',
-        customerCode: this.options.crmCustomerCode || '',
+        // customerCode: this.options.crmCustomerCode || '',
         current: that.pageIndex,
         pageSize: that.pageSize
       }
@@ -572,7 +564,9 @@ export default {
           } else {
             element.isSelect = false
           }
+          element.isDisabled = !(element.siteUnitPrice && element.settlementMode === PAY_TYPE.SPOT)
           that.getHightLightWord(element)
+
           return {
             ...element,
             platformLogo,
@@ -625,31 +619,10 @@ export default {
         shopTwo = ''
         shopThree = element.shopName || ''
       }
-
-      const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
-      let eleOne = ''
-      let eleTwo = ''
-      let eleThree = ''
-      if (element.eleNo && subEleIdex >= 0) {
-        eleOne = element.eleNo.slice(0, subEleIdex) || ''
-        eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
-        eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
-      } else {
-        eleOne = ''
-        eleTwo = ''
-        eleThree = element.eleNo || ''
-      }
-      let isHightSite = false
-      if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
-        isHightSite = true
-      }
       element.shopOne = shopOne
       element.shopTwo = shopTwo
       element.shopThree = shopThree
-      element.eleOne = eleOne
-      element.eleTwo = eleTwo
-      element.eleThree = eleThree
-      element.isHightSite = isHightSite
+      element.isHightSite = false
     },
     handlerValue(value) {
       const that = this
