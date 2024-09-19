@@ -374,7 +374,16 @@ export default {
         })
         .catch(err => {
           console.log(err)
-          that.checkBlooth()
+          if (err.errCode === 10001 || (err.errMsg && err.errMsg.indexOf('10001') >= 0)) {
+            uni.showModal({
+              showCancel: false,
+              title: '连接失败',
+              content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+              confirmColor: '#0659EE'
+            })
+          } else {
+            that.checkBlooth()
+          }
           // that.showModal('手机蓝牙未开启,请前往开启')
           that.endSearch()
         })
@@ -473,47 +482,79 @@ export default {
           write: null
         }
         printer.serviceId = null // 连接蓝牙
-
-        await bleUtil.closeBL()
         bleUtil
-          .createBLEConnection(printer)
-          .then(res => {
-            this.saveDeviceDeploy(printer)
-            this.refreshPrinter(this.isFromNewOrder, printer) // 监听蓝牙连接状态
+          .checkBluetoothAdapterAvailable()
+          .then(async res => {
+            console.log('checkBluetoothAdapterAvailable===========', res)
+            if (res.available) {
+              await bleUtil.closeBL()
+              bleUtil
+                .createBLEConnection(printer)
+                .then(resC => {
+                  this.saveDeviceDeploy(printer)
+                  this.refreshPrinter(this.isFromNewOrder, printer) // 监听蓝牙连接状态
 
-            uni.onBLEConnectionStateChange(res => {
-              console.log('蓝牙连接状态变化', res)
+                  uni.onBLEConnectionStateChange(resConC => {
+                    console.log('蓝牙连接状态变化', resConC)
 
-              if (!res.connected) {
-                app.globalData.store.dispatch('setState', {
-                  connectedPrinter: null
+                    if (!resConC.connected) {
+                      app.globalData.store.dispatch('setState', {
+                        connectedPrinter: null
+                      })
+                      this.refreshUserLasePrinter()
+                    }
+                  })
                 })
-                this.refreshUserLasePrinter()
+                .catch(err => {
+                  const errMsg = (err && err.errMsg) || ''
+                  const errCode = (err && err.errCode) || ''
+
+                  if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
+                    uni.showModal({
+                      showCancel: false,
+                      title: '连接失败',
+                      content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                      confirmColor: '#0659EE'
+                    })
+                  } else {
+                    uni.showModal({
+                      showCancel: false,
+                      title: '连接失败',
+                      content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE'
+                    })
+                  }
+
+                  console.warn('连接蓝牙失败')
+                })
+            } else {
+              uni.hideLoading()
+              if (res.errCode === 10001 || (res.errMsg && res.errMsg.indexOf('fail:not available') >= 0)) {
+                uni.showModal({
+                  showCancel: false,
+                  title: '连接失败',
+                  content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                  confirmColor: '#0659EE'
+                })
+                return
               }
-            })
+              this.checkBlooth()
+            }
           })
           .catch(err => {
-            const errMsg = (err && err.errMsg) || ''
-            const errCode = (err && err.errCode) || ''
-
-            if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
+            uni.hideLoading()
+            console.log(err)
+            if (err.errCode === 10001 || (err.errMsg && err.errMsg.indexOf('fail:not available') >= 0)) {
               uni.showModal({
                 showCancel: false,
                 title: '连接失败',
                 content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
                 confirmColor: '#0659EE'
               })
-            } else {
-              uni.showModal({
-                showCancel: false,
-                title: '连接失败',
-                content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
-                cancelColor: '#333333',
-                confirmColor: '#0659EE'
-              })
+              return
             }
-
-            console.warn('连接蓝牙失败')
+            this.checkBlooth()
           })
       } else {
         if (
