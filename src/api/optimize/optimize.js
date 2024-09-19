@@ -57,5 +57,5 @@ export const getSendingCodeInfoApi = params => {
  *
  */
 export const changeSendingCodePrintStatusApi = params => {
-  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/changeSendingCodePrintStatus`, { data: params }, '2')
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/changeSendingCodePrintStatus`, { data: params }, '1')
 }

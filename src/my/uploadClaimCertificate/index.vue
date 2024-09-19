@@ -325,6 +325,9 @@ export default {
   },
   onLoad(options) {
     this.options = options
+    if (options.action) {
+      app.globalData.zcatTrack('卡片跳转理赔上传-授权成功后进入理赔上传', options.action)
+    }
     this.getDetail()
   },
   onShow() {

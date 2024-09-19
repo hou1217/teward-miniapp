@@ -125,7 +125,7 @@
       </view>
 
       <view class="bottonView">
-        <view class="print-info">
+        <view v-if="isSetPrint" class="print-info">
           <view class="column" @tap="printSelect">
             <view class="column-left">打印机</view>
             <!--            <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">-->
@@ -158,9 +158,9 @@
         <view class="bottom-list">
           <text class="myOrder" @click="onGoMyOrder">我的订单</text>
           <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
-            立即下单 （{{ receive.length }}）
+            立即下单 （{{ orderNum }}）
           </button>
-          <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ receive.length }}）</button>
+          <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ orderNum }}）</button>
         </view>
       </view>
     </view>
@@ -247,6 +247,7 @@ export default {
   },
   data() {
     return {
+      orderNum: 0,
       printerInfo: {},
       isSetPrint: false,
       inviter: '',
@@ -352,6 +353,7 @@ export default {
     console.log('this.state', this.state)
     this.wxUser = uni.getStorageSync('shareUserInfo')
     console.log('this.printerInfo', this.printerInfo)
+    this.getOrderNum()
     uni.hideLoading()
   },
   onShareAppMessage() {
@@ -362,6 +364,17 @@ export default {
     }
   },
   methods: {
+    getOrderNum() {
+      let num = 0
+      console.log('this.receive========', this.receive)
+      if (this.receive && this.receive.length > 0) {
+        this.receive.forEach(item => {
+          console.log('item.goodsInfo.packageCount===', item.goodsInfo.packageCount)
+          num += item.goodsInfo.packageCount
+        })
+      }
+      this.orderNum = num
+    },
     /**
      * 打印机选择
      */
@@ -477,6 +490,8 @@ export default {
             console.log(err)
             that.checkBlooth()
           })
+      } else {
+        this.addSendingCodeOrder(true)
       }
     },
     showModal(errMsg, title) {
@@ -525,6 +540,7 @@ export default {
       const receives = [...this.receive]
       receives.splice(index, 1)
       this.receive = receives
+      this.getOrderNum()
     },
     // 判断用户授权
     getUserInfo(e) {
@@ -612,18 +628,22 @@ export default {
         this.sureOrder(toPrint)
       }
     },
-    async printOrder(orderCodes) {
+    async printOrder(orderIds) {
+      uni.showLoading({
+        title: '打印中',
+        mask: true
+      })
       const param = {
-        printType: this.printerInfo.flag,
+        printType: this.printerInfo.flag === 0 ? 1 : this.printerInfo.flag,
         deviceId: this.printerInfo.deviceId,
         printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
-        orderCodes,
+        orderIds,
         encryptId: this.sendingCodeId
       }
       if (this.printerInfo.flag === 2) {
         param.qrcodeId = this.printerInfo.qrcodeId
       }
-      const res = await printSendCodeOrdersApi({ choosePrintCO: param })
+      const res = await printSendCodeOrdersApi(param)
       console.log('打印返回:', res)
       uni.hideLoading()
       try {
@@ -645,7 +665,7 @@ export default {
             const msg = `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。订单已下单未打印，请联系店家打单`
             uni.navigateTo({
               url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-                this.receive.length
+                orderIds.length
               }&msg=${encodeURIComponent(msg) || ''}`
             })
             uni.hideLoading()
@@ -678,6 +698,7 @@ export default {
                 const ble = new BleUtil()
 
                 try {
+                  // eslint-disable-next-line no-await-in-loop
                   await ble.print(order, isIOS)
                 } catch (e) {
                   console.warn(e)
@@ -686,6 +707,7 @@ export default {
                 try {
                   const ble = new BleUtil()
                   // andriodList.push(order);
+                  // eslint-disable-next-line no-await-in-loop
                   await ble.print([order], isIOS)
                   // printSuccess++
                 } catch (e) {
@@ -723,7 +745,7 @@ export default {
           uni.hideLoading()
           uni.navigateTo({
             url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-              this.receive.length
+              orderIds.length
             }&msg=${encodeURIComponent(msg) || ''}`
           })
           // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
@@ -768,17 +790,12 @@ export default {
             })
             if (res.status) {
               if (toPrint) {
-                const ids = res.result?.inviteOrders?.map(item => item.tid)
+                const ids = res.result?.inviteOrders?.map(item => item.id)
                 this.printOrder(ids)
-                // const msg = `打印成功2条，失败2条。` + (2 > 0 ? '订单已下单未打印，请联系店家打单' : '')
-                // uni.navigateTo({
-                //   url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-                //     this.receive.length
-                //   }&msg=${encodeURIComponent(msg) || ''}`
-                // })
+                return
               }
               uni.navigateTo({
-                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
+                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}`
               })
             } else {
               uni.showToast({

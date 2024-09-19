@@ -1366,7 +1366,7 @@ export default {
       this.isPaying = false
       uni.hideLoading()
       if (res.status) {
-        if (this.isWeiXin && res.result && (res.result.salesmanName || res.result.contractSubject)) {
+        if (this.isWeiXin && res.result && res.result.salesmanName) {
           this.showWeixinNotSupport()
           return
         }
