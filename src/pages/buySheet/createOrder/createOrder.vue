@@ -232,9 +232,14 @@
         <!-- @tap="checkPrice" -->
         <view class="sheet-amount">
           应付金额：
-          <view v-if="!isSettlementMode" class="amount-text">¥{{ sheetAmount.totalFee || '-' }}</view>
+          <view v-if="!isSettlementMode" class="amount-text"
+            >¥{{ sheetAmount && sheetAmount.totalFee ? sheetAmount.totalFee : '-' }}</view
+          >
           <view v-else class="amount-text"
-            >¥{{ sheetAmount.totalFee || sheetAmount.totalFee === 0 ? sheetAmount.totalFee : '-' }} (线下结算)</view
+            >¥{{
+              sheetAmount && (sheetAmount.totalFee || sheetAmount.totalFee === 0) ? sheetAmount.totalFee : '-'
+            }}
+            (线下结算)</view
           >
           <!-- <view v-if="!isSettlementMode" class="amount-icon" :class="{ open: pricePopupSwitch }"></view> -->
         </view>
@@ -793,11 +798,10 @@ export default {
       if (isError) {
         this.showMsgAlert(errorTips)
         return
-      } else {
-        this.numText = item
-        this.numChecked = item
-        this.validateSiteAmountIsNotEnough()
       }
+      this.numText = item
+      this.numChecked = item
+      this.validateSiteAmountIsNotEnough()
 
       this.getAmount()
     },
@@ -810,11 +814,11 @@ export default {
         this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
         this.isOverdraftSiteAmount
       ) {
-        this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
+        // this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
       } else if (this.isSiteAmountNotEnough) {
-        const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
-        sheetItem.statusCode = 10003
-        this.openDialog(10003, sheetItem, true)
+        // const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
+        // sheetItem.statusCode = 10003
+        // this.openDialog(10003, sheetItem, true)
       }
     },
     // 输入充值单位
@@ -839,10 +843,9 @@ export default {
           this.showMsgAlert(errorTips)
           this.clearNumAndPrice()
           return
-        } else {
-          this.numChecked = parseInt(this.numText)
-          this.validateSiteAmountIsNotEnough()
         }
+        this.numChecked = parseInt(this.numText)
+        this.validateSiteAmountIsNotEnough()
       } else {
         this.numChecked = null
         // 清空应付金额
@@ -853,12 +856,25 @@ export default {
     // 获取应付金额
     async getAmount() {
       if (this.numChecked) {
+        let payTyper = this.payTyper
         if (!this.payTyper) {
-          return
+          // 没有选中的数量
+          const payPrice = this.getPayPrice()
+          if (payPrice && payPrice.payTypeList && payPrice.payTypeList.length > 0) {
+            const item = payPrice.payTypeList.filter(el => el.status === 'enable')
+            if (item && item.length > 0) {
+              payTyper = item[0].payType
+            } else {
+              payTyper = ''
+            }
+          }
+        }
+        if (!payTyper) {
+          this.sheetAmount = null
         }
         const sheetChecked = this.getSheetChecked()
         const params = {
-          payType: this.payTyper,
+          payType: payTyper,
           electronicAccount: sheetChecked.eleNo,
           siteCode: sheetChecked.siteCode,
           quantity: this.numChecked
@@ -874,6 +890,7 @@ export default {
             this.validatePayType(payPrice.payTypeList)
           }
         } else {
+          this.sheetAmount = null
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -881,6 +898,7 @@ export default {
           })
         }
       } else {
+        this.sheetAmount = null
         // 没有选中的数量
         const payPrice = this.getPayPrice()
         if (payPrice && payPrice.payTypeList) {
@@ -936,7 +954,6 @@ export default {
         for (let index = 0; index < tempPayTypeData.length; index++) {
           const element = tempPayTypeData[index]
           // 网点余额不足
-          console.log('----getSiteAmountNotEnoughPayTypeStatus:', this.getSiteAmountNotEnoughPayTypeStatus(element))
           if (
             (element.status === 'enable' &&
               ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
@@ -946,7 +963,6 @@ export default {
               element.balanceIsNotEnough === false &&
               !this.getSiteAmountNotEnoughPayTypeStatus(element))
           ) {
-            console.log('----getSiteAmountNotEnoughPayTypeStatus1:', this.getSiteAmountNotEnoughPayTypeStatus(element))
             isHas = true
             this.payTyper = element.payType
             await this.getAmount()
@@ -955,7 +971,33 @@ export default {
         }
         if (!isHas) {
           this.payTyper = ''
-          // await this.getAmount()
+        }
+      }
+      if (!this.payTyper) {
+        // 是否有可支付的方式
+        let isHas = false
+        if (tempPayTypeData && tempPayTypeData.length > 0) {
+          for (let index = 0; index < tempPayTypeData.length; index++) {
+            const element = tempPayTypeData[index]
+            // 网点余额不足
+            if (
+              (element.status === 'enable' &&
+                ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+                !this.getSiteAmountNotEnoughPayTypeStatus(element)) ||
+              (element.status === 'enable' &&
+                [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+                element.balanceIsNotEnough === false &&
+                !this.getSiteAmountNotEnoughPayTypeStatus(element))
+            ) {
+              isHas = true
+              this.payTyper = element.payType
+              await this.getAmount()
+              break
+            }
+          }
+        }
+        if (!isHas) {
+          this.payTyper = ''
         }
       }
       console.log('-----payPriceSite:', this.payPriceSite)
@@ -1127,7 +1169,7 @@ export default {
         // 判断条件成立
         this.payTypePay()
       }
-    }, 100),
+    }, 400),
     judgingConditions() {
       const sheetChecked = this.getSheetChecked()
       const payPrice = this.getPayPrice()
@@ -1218,7 +1260,6 @@ export default {
       if (
         this.contractSubject &&
         (this.payTyper === PAY_TYPE_CHANNEL.WEIXIN ||
-          this.payTyper === PAY_TYPE_CHANNEL.WALLET ||
           this.payTyper === PAY_TYPE_CHANNEL.PRWALLET ||
           this.payTyper === PAY_TYPE_CHANNEL.SETTLEMENTMODE)
       ) {
