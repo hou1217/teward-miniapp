@@ -13,6 +13,7 @@ export default {
     return {}
   },
   onLaunch(obj) {
+    console.log('onLaunch0:', obj)
     this.$zcat.trackEvent('冷启动')
     this.globalData.update()
     this.globalData.query = obj.query

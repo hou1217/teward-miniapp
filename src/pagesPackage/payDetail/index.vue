@@ -29,7 +29,7 @@ import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/api/buySheet/buySheet'
+import { cancelTradeOrderApi, electronicRechargeOrderDetailApi, toAppPay } from '@/api/buySheet/buySheet'
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
@@ -273,7 +273,24 @@ export default {
       this.$refs.dialogPayMulConfirm.close()
     },
     confirmMul() {
+      const { orderNo, payType } = this.orderDetail
       if (this.mulAlertType === 1) {
+        if (this.platform === 'alipay') {
+          if (this.rechargeScene === 'batch') {
+            if ([10, 11, 12].includes(payType)) {
+              this.queryToAppPay(payType)
+              return
+            }
+          }
+        } else if (this.platform === 'weixin') {
+          if (this.rechargeScene === 'batch') {
+            if ([10, 11, 12].includes(payType)) {
+              this.queryToAppPay(payType)
+              return
+            }
+          }
+        }
+
         this.alipayToPay()
       } else {
         this.concelDeOrder()
@@ -285,14 +302,27 @@ export default {
       if (this.isPaying) return
       this.isPaying = true
       if (this.platform === 'weixin') {
-        // 钱包支付-跳转收银台
-        if ([10, 11, 12, 14].includes(payType)) {
-          uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}&payType=${payType}`
-          })
-          this.orderNoCall = this.orderNo
-          this.isPaying = false
-          return
+        if (this.rechargeScene !== 'batch') {
+          if ([10, 11, 12, 14].includes(payType)) {
+            this.queryToAppPay(payType)
+            return
+          }
+        } else {
+          if ([10, 11, 12].includes(payType)) {
+            this.isPaying = false
+            try {
+              const { status, result = {} } = await this.listOrderDetail()
+              if (status) {
+                // 批量
+                this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
+                this.mulAlertType = 1
+                this.$refs.dialogPayMulConfirm.open()
+              }
+            } catch (error) {
+              showTip(error.message || '网络异常，请稍后重试', '', 2000)
+            }
+            return
+          }
         }
         // 微信端
         const result = await this.onCharge(orderNo, 2)
@@ -304,6 +334,10 @@ export default {
         this.isPaying = false
       } else if (this.platform === 'alipay') {
         if (this.rechargeScene === 'batch') {
+          // if ([10, 11, 12].includes(payType)) {
+          //   this.queryToAppPay(payType)
+          //   return
+          // }
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail()
@@ -319,16 +353,27 @@ export default {
         } else {
           // 钱包支付-跳转收银台
           if ([10, 11, 12, 14].includes(payType)) {
-            uni.navigateTo({
-              url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}&payType=${payType}`
-            })
-            this.orderNoCall = this.orderNo
-            this.isPaying = false
+            this.queryToAppPay(payType)
             return
           }
           this.alipayToPay()
         }
       }
+    },
+    async queryToAppPay(payType) {
+      this.orderNoCall = this.orderNo
+      const payRes = await toAppPay({
+        orderNo: this.orderNo,
+        payType: payType === 10 || payType === 12 ? 11 : payType
+      })
+      if (payRes.status && payRes.result) {
+        uni.navigateTo({
+          url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+        })
+      } else {
+        showTip(payRes.message || '网络异常，请稍后重试', '', 2000)
+      }
+      this.isPaying = false
     },
     // 获取总费用
     listOrderDetail() {
