@@ -965,6 +965,7 @@ export default {
             printer.flag = res.result.printType === 1 ? 0 : res.result.printType
             this.printerInfo = printer
             this.isSetPrint = res.result.autoPrintStatus
+            this.isOnSendCode = res.result.status === 1
           } else {
             this.isOnSendCode = false
           }
