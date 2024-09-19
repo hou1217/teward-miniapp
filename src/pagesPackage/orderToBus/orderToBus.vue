@@ -488,6 +488,15 @@ export default {
           .catch(err => {
             uni.hideLoading()
             console.log(err)
+            if (err.errCode === 10001 || (err.errMsg && err.errMsg.indexOf('fail:not available') >= 0)) {
+              uni.showModal({
+                showCancel: false,
+                title: '连接失败',
+                content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                confirmColor: '#0659EE'
+              })
+              return
+            }
             that.checkBlooth()
           })
       } else {
