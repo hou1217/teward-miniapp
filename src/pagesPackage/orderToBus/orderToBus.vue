@@ -953,7 +953,7 @@ export default {
             printer.deviceId = res.result.deviceId
             printer.qrcodeId = res.result.printType === 2 ? res.result.qrcodeId : null
             printer.deviceLabel = res.result.printName
-            printer.flag = res.result.printType
+            printer.flag = res.result.printType === 1 ? 0 : res.result.printType
             this.printerInfo = printer
             this.isSetPrint = res.result.autoPrintStatus
           } else {

@@ -382,7 +382,7 @@ export default {
           encryptId: this.sendCodeId,
           autoPrintStatus: 1,
           electronicAccount: data.selectSheet,
-          printType: data.userLastPrinter.flag,
+          printType: data.userLastPrinter.flag === 0 ? 1 : data.userLastPrinter.flag,
           sheetMode: data.printTemplate.sheetMode,
           qrcodeId: data.userLastPrinter.qrcodeId,
           deviceId: data.userLastPrinter.deviceId,
