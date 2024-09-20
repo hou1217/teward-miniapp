@@ -426,6 +426,8 @@ export default {
     },
     submitToPrint() {
       const that = this
+      const params = this.hasAddressMes()
+      if (!params) return
       if (that.printerInfo.flag === 0) {
         bleUtil
           .checkBluetoothAdapterAvailable()
