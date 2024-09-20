@@ -166,9 +166,11 @@ export const qrcodeMixin = {
             contractSubject: result.contractSubject || false,
             settlementMode: result.settlementMode,
             unitPrice: result.unitPrice,
+            siteUnitPrice: result.siteUnitPrice,
             numText: '',
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,
+            eleShopAndSiteName: result.eleShopAndSiteName,
             errorTips: ''
           })
         } catch (error) {
@@ -197,6 +199,8 @@ export const qrcodeMixin = {
       return new Promise((resolve, reject) => {
         getPayPriceApi(params)
           .then(res => {
+            console.log('-------getPriceTwo-eleNo:',sheet.eleNo)
+            console.log('-------getPriceTwo:',res)
             if (res && res.status && res.result) {
               resolve(res.result)
               return

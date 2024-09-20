@@ -44,7 +44,7 @@
         >
       </view>
       <view class="tags" v-else>
-        <span style="color: #EB2A33;fontSize: 24rpx;" v-if="item.settlementMode === 'spot'"
+        <span style="color: #EB2A33;fontSize: 24rpx;" v-if="item.settlementMode !== 'spot'"
           >线下结算的面单不可代客户充值</span
         >
         <span style="color: #EB2A33;fontSize: 24rpx;" v-else>未设置报价的面单不可代客户充值</span>

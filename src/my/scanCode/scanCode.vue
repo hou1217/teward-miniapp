@@ -48,9 +48,10 @@ export default {
     console.log('------scanCode2:', app.globalData.query)
     console.log('------scanCode4:', app.globalData.query.source === 'zzt')
     console.log('------scanCode5:', this.isAlipay)
-    if (app.globalData.query && app.globalData.query.source === 'zzt' && this.isAlipay) {
+    if (app.globalData.query && app.globalData.query.source === 'zzt') {
       console.log('------scanCode3:', app.globalData.query)
       this.query = JSON.parse(JSON.stringify(app.globalData.query))
+      this.query.sheetList = JSON.parse(app.globalData.query.sheetList || [])
       console.log('------00:', this.query)
       app.globalData.query = {}
       return
@@ -116,7 +117,7 @@ export default {
         //   showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
         //   return
         // }
-        if (this.query && this.query.source === 'zzt' && this.isAlipay) {
+        if (this.query && this.query.source === 'zzt') {
           console.log('------11:')
           if (this.query.sheetList && this.query.sheetList.length > 10) {
             showTip('最多支持10个面单账号批量充值')

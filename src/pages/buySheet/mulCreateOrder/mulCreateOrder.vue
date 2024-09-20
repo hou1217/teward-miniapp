@@ -387,7 +387,10 @@ export default {
     },
     isProxy() {
       const { options } = this
-      return !!(options.from === 'scanCode' && options.rechargeScene === 'proxy')
+      return !!(
+        (options.from === 'scanCode' || options.from === 'buySheetHistory') &&
+        options.rechargeScene === 'proxy'
+      )
     },
     payTypeList() {
       const { mulPayPriceSite, isGrayForBatchSupportMerchantWallet, isProxy } = this
@@ -1218,7 +1221,11 @@ export default {
         }
         if (
           (element.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !(element.unitPrice || element.unitPrice === 0)) ||
-          (element.settlementMode === PAY_TYPE.SPOT && !element.unitPrice)
+          (element.settlementMode === PAY_TYPE.SPOT &&
+            !(
+              (element.rechargeScene !== 'proxy' && element.unitPrice) ||
+              (element.rechargeScene === 'proxy' && element.siteUnitPrice)
+            ))
         ) {
           msg = '报价不能为空，请重新选择电子面单获取报价'
           flag = false

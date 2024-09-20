@@ -970,24 +970,24 @@ export default {
       uni.showLoading()
       const res = await getPayPrice(params)
       if (res.status && res.result) {
-        if (this.isWeiXin && res.result.salesmanName) {
+        const result = res.result || {}
+        if (this.isWeiXin && result.salesmanName) {
           this.showWeixinNotSupport()
           this.checkSheetSwitch = true
           return
         }
+        console.log('-----00')
         if (
-          res &&
-          res.result &&
-          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
-            (res.result.unitPrice || res.result.unitPrice === 0)) ||
-            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
+          result &&
+          ((result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && (result.unitPrice || result.unitPrice === 0)) ||
+            (result.settlementMode === PAY_TYPE.SPOT &&
+              ((sheet.rechargeScene !== 'proxy' && result.unitPrice) ||
+                (sheet.rechargeScene === 'proxy' && result.siteUnitPrice))))
         ) {
-          const result = res.result || {}
           const item = {
             ...sheet,
             eleNo: sheet.electronicAccount || ''
           }
-
           if (item.rechargeScene === 'proxy') {
             let priceArr = []
             result.shopAndSiteName = `${item.shopName || ''}-${item.siteName || ''}`
@@ -996,7 +996,7 @@ export default {
             result.shopName = item.shopName
             priceArr.push(result)
 
-            const platformLogo = that.getPlatformLogo(item.eleSheetType)
+            const platformLogo = this.getPlatformLogo(item.eorderType)
             Object.assign(item, {
               ...item,
               ...result,
@@ -1005,14 +1005,16 @@ export default {
               contractSubject: result.contractSubject || false,
               settlementMode: result.settlementMode,
               unitPrice: result.unitPrice,
+              siteUnitPrice: result.siteUnitPrice,
               numText: '',
               maxBuyCount: result.maxBuyCount,
               minBuyCount: result.minBuyCount,
+              eleShopAndSiteName: result.eleShopAndSiteName,
+              shopAndSiteName: result.shopAndSiteName,
               errorTips: ''
             })
-            const selectMulListCopy = this.removeDuplicate([sheet])
+            const selectMulListCopy = this.removeDuplicate([item])
             const priceArrCopy = this.removeDuplicate(priceArr)
-
             // 储存选中面单 报价
             this.SET_MUL_SHEET_CHECKED_ACCOUNT(selectMulListCopy)
             this.SET_MUL_PAY_PRICE_SITE(priceArrCopy)

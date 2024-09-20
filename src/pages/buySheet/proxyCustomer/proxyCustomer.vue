@@ -374,7 +374,9 @@ export default {
           }
           if (
             (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && (result.unitPrice || result.unitPrice === 0)) ||
-            (result.settlementMode === PAY_TYPE.SPOT && result.unitPrice)
+            (result.settlementMode === PAY_TYPE.SPOT &&
+              ((result.rechargeScene !== 'proxy' && result.unitPrice) ||
+                (result.rechargeScene === 'proxy' && result.siteUnitPrice)))
           ) {
             let isSame = true
             that.mulPayPrice.forEach(element => {
@@ -484,6 +486,7 @@ export default {
             contractSubject: result.contractSubject || false,
             settlementMode: result.settlementMode,
             unitPrice: result.unitPrice,
+            siteUnitPrice: result.siteUnitPrice,
             numText: '',
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,
@@ -723,8 +726,9 @@ export default {
       this.$refs.confirmSelectElect.open()
     },
     steps() {
-      const noticeAlertOpen = uni.getStorageSync('noticeAlertOpen') === false || true
-      if (!noticeAlertOpen) {
+      const noticeAlertOpen = uni.getStorageSync('noticeAlertOpen') === '1' || false
+      console.log('----noticeAlertOpen:', noticeAlertOpen)
+      if (noticeAlertOpen) {
         this.handleProxyConfirm()
         return
       }
@@ -733,13 +737,13 @@ export default {
     },
     handleProxyCancel() {
       if (this.isProxyChecked) {
-        uni.setStorageSync('noticeAlertOpen', false)
+        uni.setStorageSync('noticeAlertOpen', '1')
       }
       this.$refs.proxyRechange.close()
     },
     handleProxyConfirm() {
       if (this.isProxyChecked) {
-        uni.setStorageSync('noticeAlertOpen', false)
+        uni.setStorageSync('noticeAlertOpen', '1')
       }
       this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
       this.selectMulList = this.removeDuplicate(this.selectMulList)
