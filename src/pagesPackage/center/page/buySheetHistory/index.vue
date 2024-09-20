@@ -750,32 +750,33 @@ export default {
       this.isPaying = true
       // 钱包支付
       if (this.platform === 'weixin') {
-        if (e.rechargeScene !== 'batch') {
-          // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
-          if ([10, 11, 12, 14].includes(e.payType)) {
-            this.orderNo = e.orderNo
-            this.queryToAppPay(e)
-            return
+        // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
+        if ([10, 11, 12, 14].includes(e.payType)) {
+          this.orderNo = e.orderNo
+          const payRes = await toAppPay({
+            orderNo: e.orderNo,
+            payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
+          })
+          if (payRes.status) {
+            this.loadUrl = payRes.result.nonceStr
+            uni.navigateTo({
+              url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+            })
+          } else {
+            uni.showToast({
+              title: message,
+              icon: 'none',
+              mask: true
+            })
           }
-        } else {
-          if ([10, 11, 12].includes(e.payType)) {
-            this.isPaying = false
-            try {
-              const { status, result = {} } = await this.listOrderDetail(e)
-              if (status) {
-                // 批量
-                this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
-                this.mulAlertType = 1
-                this.currentItem = e
-                this.$refs.dialogPayMulConfirm.open()
-              }
-            } catch (error) {
-              showTip(error.message || '网络异常，请稍后重试', '', 2000)
-            }
-            return
-          }
+          // uni.navigateTo({
+          //   url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+          //     e.payType === 10 || e.payType === 12 ? 11 : e.payType
+          //   }`
+          // })
+          this.isPaying = false
+          return
         }
-
         // 微信端微信支付
         const result = await this.onCharge(e.orderNo, 2)
         if (result.flag) {
@@ -812,26 +813,33 @@ export default {
           // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
           if ([10, 11, 12, 14].includes(e.payType)) {
             this.orderNo = e.orderNo
-            this.queryToAppPay(e)
+            const payRes = await toAppPay({
+              orderNo: e.orderNo,
+              payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
+            })
+            if (payRes.status) {
+              this.loadUrl = payRes.result.nonceStr
+              uni.navigateTo({
+                url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+              })
+            } else {
+              uni.showToast({
+                title: payRes.message,
+                icon: 'none',
+                mask: true
+              })
+            }
+            // uni.navigateTo({
+            //   url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+            //     e.payType === 10 || e.payType === 12 ? 11 : e.payType
+            //   }`
+            // })
+            this.isPaying = false
             return
           }
           this.alipayToPay(e)
         }
       }
-    },
-    async queryToAppPay(e) {
-      const payRes = await toAppPay({
-        orderNo: e.orderNo,
-        payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
-      })
-      if (payRes.status && payRes.result) {
-        uni.navigateTo({
-          url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
-        })
-      } else {
-        showTip(payRes.message || '网络异常，请稍后重试', '', 2000)
-      }
-      this.isPaying = false
     },
     // 获取总费用
     listOrderDetail(e) {
@@ -878,23 +886,6 @@ export default {
     },
     confirmMul() {
       if (this.mulAlertType === 1) {
-        if (
-          this.platform === 'alipay' &&
-          this.currentItem.rechargeScene === 'batch' &&
-          [10, 11, 12].includes(this.currentItem.payType)
-        ) {
-          this.queryToAppPay(this.currentItem)
-          return
-        }
-
-        if (
-          this.platform === 'weixin' &&
-          this.currentItem.rechargeScene === 'batch' &&
-          [10, 11, 12].includes(this.currentItem.payType)
-        ) {
-          this.queryToAppPay(this.currentItem)
-          return
-        }
         this.alipayToPay(this.currentItem)
       } else {
         this.concelDeOrder()
@@ -947,7 +938,7 @@ export default {
       uni.showLoading()
       const res = await getPayPrice(params)
       if (res.status && res.result) {
-        if (this.isWeiXin && res.result.salesmanName) {
+        if (this.isWeiXin && (res.result.salesmanName || res.result.contractSubject)) {
           this.showWeixinNotSupport()
           this.checkSheetSwitch = true
           return

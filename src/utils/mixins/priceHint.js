@@ -3,9 +3,7 @@
  * @Author: huahongbo
  * @Date: 2023-10-24 10:55:25
  */
-import {
-  remindConfigurePrice
-} from '@/api/buySheet/buySheet'
+import { remindConfigurePrice } from '@/api/buySheet/buySheet'
 import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { showTip } from '@/utils/util'
 
@@ -35,7 +33,7 @@ export default {
           active: true
         }
       ],
-      reminderSiteBtnTwo:[
+      reminderSiteBtnTwo: [
         {
           name: '取消',
           event: 'cancel',
@@ -90,7 +88,7 @@ export default {
     openDialog(statusCode, sheet, isNewReminderSite = false) {
       this.hintSheetItem = sheet
       this.isNewReminderSite = isNewReminderSite
-      this.concelTxt =  statusCode === 10003 ? '我知道了' : '关闭'
+      this.concelTxt = statusCode === 10003 ? '我知道了' : '关闭'
       switch (statusCode) {
         case 110:
         case 111:
@@ -125,9 +123,9 @@ export default {
         case 214: // 业务员未维护收款账号
           this.showReminderSaleman(214)
           break
-          case 10003:
-            this.showReminderSite(statusCode)
-            break
+        case 10003:
+          this.showReminderSite(statusCode)
+          break
         default:
           uni.showToast({
             title: '面单单价获取失败',
@@ -151,7 +149,8 @@ export default {
       this.$refs.mobilePopup && this.$refs.mobilePopup.open()
     },
     showReminderSiteTwo() {
-      this.content = `面单“${this.hintSheetItem.eleNo || ''}”网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
+      this.content = `面单“${this.hintSheetItem.eleNo ||
+        ''}”网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
       this.btnList = this.reminderSiteBtnTwo
       this.$refs.hintDialog.open()
     },
@@ -168,38 +167,41 @@ export default {
             fontWeight: 600
           }
         ]
-        if ((statusCode !== 10003 && this.hintSheetItem.reminded) || (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded)) {
+        if (
+          (statusCode !== 10003 && this.hintSheetItem.reminded) ||
+          (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded)
+        ) {
           itemList.unshift({
             text: '已提醒网点，预计24小时回复',
             color: '#C2C4C8',
             fontWeight: 600
           })
+        } else if (statusCode === 10003) {
+          itemList.unshift({
+            text: '提醒网点补充库存',
+            color: '#006aff',
+            fontWeight: 600
+          })
         } else {
-          if(statusCode === 10003) {
-            itemList.unshift({
-              text: '提醒网点补充库存',
-              color: '#006aff',
-              fontWeight: 600
-            })
-          } else {
-            itemList.unshift({
-              text: '提醒网点配置',
-              color: '#006aff',
-              fontWeight: 600
-            })
-          }
+          itemList.unshift({
+            text: '提醒网点配置',
+            color: '#006aff',
+            fontWeight: 600
+          })
         }
-        
+
         const maskClosable = true
         let tips = `面单“${this.hintSheetItem.eleNo}”网点暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
         if (statusCode === 114) {
           tips = `面单“${this.hintSheetItem.eleNo}”网点未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
-        } else if(statusCode === 10000) {
-          tips = `面单${this.hintSheetItem.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
-        } if(statusCode === 10003) {
+        } else if (statusCode === 10000) {
+          tips = `面单${this.hintSheetItem.eleNo ||
+            ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
+        }
+        if (statusCode === 10003) {
           tips = '网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值'
         }
-          
+
         const color = '#1F2835'
         const size = 28
         const isCancel = true
@@ -229,8 +231,7 @@ export default {
         confirmText: '我知道了',
         confirmColor: '#006aff',
         showCancel: false,
-        success(res) {
-        }
+        success(res) {}
       })
     },
     // 提醒业务员
@@ -246,7 +247,7 @@ export default {
           }
         ]
         const res = await this.newConnectSitePhone(this.hintSheetItem)
-         if (errorCode === 210 || errorCode === 10001) {
+        if (errorCode === 210 || errorCode === 10001) {
           this.hintSheetItem.salesmanReminded = res.salesmanReminded
           if (this.hintSheetItem.salesmanReminded) {
             itemList.unshift({
@@ -271,8 +272,9 @@ export default {
         let tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置报价，请提醒业务员及时配置，或电话联系业务员配置`
         if (errorCode === 214) {
           tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置收款账户，请电话联系业务员配置`
-        } else if(errorCode === 10001){
-          tips =  `面单${this.hintSheetItem.eleNo || ''}业务员没有维护支付宝收款信息，不可批量充值，请提醒业务员配置，或电话联系业务员配置`
+        } else if (errorCode === 10001) {
+          tips = `面单${this.hintSheetItem.eleNo ||
+            ''}业务员没有维护支付宝收款信息，不可批量充值，请提醒业务员配置，或电话联系业务员配置`
         }
         const color = '#1F2835'
         const size = 28
@@ -521,7 +523,7 @@ export default {
     itemPayTypeClick(e) {
       const that = this
       const index = e.index
-      if(this.openPayTypeStatus === 'siteNoAccount') {
+      if (this.openPayTypeStatus === 'siteNoAccount') {
         if (index === 0) {
           if (this.hintSheetItem.reminded) {
             that.closeActionSheet()
@@ -532,7 +534,7 @@ export default {
           that.closeActionSheet()
           that.contactSite()
         }
-      } else if(this.openPayTypeStatus === 'salesmanNoAccount') {
+      } else if (this.openPayTypeStatus === 'salesmanNoAccount') {
         if (index === 0) {
           if (this.hintSheetItem.salesmanReminded) {
             that.closeActionSheet()
@@ -543,9 +545,9 @@ export default {
           that.closeActionSheet()
           that.contactSaleman()
         }
-      } else  {
+      } else {
         that.isHasAlertIng = false
-        if(this.hintSheetItem.statusCode === 10003) {
+        if (this.hintSheetItem.statusCode === 10003) {
           if (index === 0) {
             if (this.hintSheetItem.siteFillAmountReminded) {
               that.closeActionSheet()
@@ -556,7 +558,7 @@ export default {
             that.closeActionSheet()
             that.contactSite()
           }
-        } 
+        }
       }
     },
     async openPayTypeDialog(item) {
@@ -604,8 +606,8 @@ export default {
               this.isCancel = isCancel
             }, 0)
           }
-          break;
-          case 'salesmanNoAccount':
+          break
+        case 'salesmanNoAccount':
           {
             const itemList = [
               {
@@ -624,7 +626,7 @@ export default {
               itemList.unshift({
                 text: '提醒业务员配置',
                 color: '#006aff',
-                fontWeight: 600,
+                fontWeight: 600
               })
             }
             const color = '#1F2835'
@@ -640,10 +642,10 @@ export default {
               this.isCancel = isCancel
             }, 0)
           }
-          break;
-      
+          break
+
         default:
-          break;
+          break
       }
     }
   }

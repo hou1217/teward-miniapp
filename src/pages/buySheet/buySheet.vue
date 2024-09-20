@@ -273,16 +273,14 @@ export default {
               }
             })
           }
-        } else {
-          if (!this.isFirstLoad) {
-            this.$nextTick(() => {
-              if (this.mfaGray && this.isActivityWitch) {
-                this.topH = 428
-              } else {
-                this.topH = 220
-              }
-            })
-          }
+        } else if (!this.isFirstLoad) {
+          this.$nextTick(() => {
+            if (this.mfaGray && this.isActivityWitch) {
+              this.topH = 428
+            } else {
+              this.topH = 220
+            }
+          })
         }
       }
     },

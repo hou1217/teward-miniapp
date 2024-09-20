@@ -50,3 +50,12 @@ export const updateSendingCodeApi = params => {
 export const getSendingCodeInfoApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/getSendingCodeInfo`, { data: params }, '2')
 }
+
+/**
+ * 保存打印设置
+ * @returns {Promise<unknown>}
+ *
+ */
+export const changeSendingCodePrintStatusApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/changeSendingCodePrintStatus`, { data: params }, '1')
+}
