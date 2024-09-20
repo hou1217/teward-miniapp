@@ -815,7 +815,9 @@ export default {
                 return
               }
               uni.navigateTo({
-                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}`
+                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}&msg=${
+                  this.isSetPrint ? encodeURIComponent('订单已下单但未打印，请联系店家打单') : ''
+                }`
               })
             } else {
               uni.showToast({
