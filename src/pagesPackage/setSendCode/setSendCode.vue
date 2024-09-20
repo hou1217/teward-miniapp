@@ -867,12 +867,19 @@ page {
     color: #1f2835;
   }
   .sendadress {
-    display: inline-block;
     width: auto;
     max-width: 520rpx;
     font-size: 28rpx;
     line-height: 36rpx;
     color: #1f2835;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    /*! autoprefixer: off */
+    -webkit-box-orient: vertical;
+    /*! autoprefixer: on */
   }
 }
 .editicon {
