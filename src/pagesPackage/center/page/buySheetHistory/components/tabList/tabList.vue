@@ -12,6 +12,12 @@
       <text class="tab-one-txt">{{ payName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
+    <!-- #ifdef MP-ALIPAY -->
+    <view class="tab-one" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
+      <text class="tab-one-txt">{{ chargeName }}</text>
+      <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
+    </view>
+    <!-- #endif -->
     <view
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
@@ -74,6 +80,25 @@
           />
         </view>
       </block>
+      <!-- #ifdef MP-ALIPAY -->
+      <block v-if="activeIndex === 3">
+        <view
+          v-for="(item, index) in chargeTypeArr"
+          :key="index"
+          class="tui-item"
+          :data-index="index"
+          @tap.stop="selectChargeType"
+        >
+          <text class="tui-item-txt">{{ item.name }}</text>
+          <image
+            v-if="item.selected"
+            class="tui-item-img"
+            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            mode="aspectFit"
+          />
+        </view>
+      </block>
+      <!-- #endif -->
     </view>
   </view>
 </template>
@@ -95,6 +120,14 @@ export default {
     datetimePicker
   },
   props: {
+    chargeName: {
+      type: String,
+      default: '充值方式'
+    },
+    chargeType: {
+      type: Number,
+      default: null
+    },
     activeIndex: {
       type: Number,
       default: -1
@@ -220,6 +253,27 @@ export default {
           name: '自定义',
           selected: false
         }
+      ],
+
+      chargeTypeArr: [
+        {
+          name: '全部',
+          payType: null,
+          settlementMode: '',
+          selected: true
+        },
+        {
+          name: '代客充值',
+          payType: 'proxy',
+          settlementMode: 'proxy',
+          selected: false
+        },
+        {
+          name: '直接充值',
+          payType: 'notProxy',
+          settlementMode: 'notProxy',
+          selected: false
+        }
       ]
       // tempStatus: [],
       // tempStateName: ''
@@ -240,12 +294,16 @@ export default {
     status(newVal) {
       this.handleStatus(newVal)
     },
+    chargeType(newVal) {
+      this.handleChargeType(newVal)
+    },
     payType(newVal) {
       this.handlePayType(newVal)
     }
   },
   created() {
     this.handleStatus(this.status)
+    this.handleChargeType(this.chargeType)
     this.handlePayType(this.payType)
     this.setTimeTab(this.type)
   },
@@ -313,6 +371,17 @@ export default {
         }
       })
       this.statusArr = JSON.parse(JSON.stringify(arr))
+    },
+    handleChargeType(newVal) {
+      const arr = this.chargeTypeArr
+      arr.forEach(element => {
+        if (element.payType === newVal) {
+          element.selected = true
+        } else {
+          element.selected = false
+        }
+      })
+      this.chargeTypeArr = JSON.parse(JSON.stringify(arr))
     },
     handlePayType(newVal) {
       const arr = this.payTypeArr
@@ -399,6 +468,23 @@ export default {
     reset() {
       this.setTimeTab('last_week')
       this.$emit('reset')
+    },
+    selectChargeType(e) {
+      const index = e.currentTarget.dataset.index
+      const arr = this.chargeTypeArr
+      let chargeType = null
+      for (let i = 0; i < arr.length; i++) {
+        if (i === index) {
+          arr[i].selected = true
+          chargeType = arr[i].payType
+        } else {
+          arr[i].selected = false
+        }
+      }
+      this.chargeTypeArr = arr
+      const chargeName = arr[index].name
+      const selectH = 0
+      this.$emit('selectChargeType', { chargeName, selectH, chargeType })
     }
   }
 }

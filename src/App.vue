@@ -10,7 +10,7 @@ const { zcat } = require('./utils/zcat.uni.min.js')
 const query = {
   sheetList: ['ZTO2511720011482650', 'ZTO2511719980393447'],
   siteCode: '00007',
-  token: '1234',
+  token: 'h/BdHoFG4B/0KkUrJcxbCHr94u7u7I9q+KVGvxS7ZLY=',
   source: 'zzt'
 }
 export default {

@@ -45,6 +45,8 @@
         :status="status"
         :payName="payName"
         :payType="payType"
+        :chargeName="chargeName"
+        :chargeType="chargeType"
         :btnText="btnText"
         :type="dateType"
         :range="range"
@@ -52,6 +54,7 @@
         @switchTab="switchTab"
         @selectStatus="selectStatus"
         @selectPayType="selectPayType"
+        @selectChargeType="selectChargeType"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
@@ -206,6 +209,9 @@ export default {
       dateType: 'last_week',
       stateName: '充值状态', // 状态
       status: null, // 状态
+      chargeName: '充值模式',
+      chargeType: null,
+
       payName: '结算方式', // 支付方式
       payType: null, // 支付方式
       range: [
@@ -283,6 +289,11 @@ export default {
     // ]
     // this.range = temp
     this.platform = getPlatform()
+    if (app.globalData.query && app.globalData.query.source === 'zzt' && this.platform === 'alipay') {
+      this.options = JSON.parse(JSON.stringify(app.globalData.query))
+      console.log('------00:', this.options)
+      app.globalData.query = {}
+    }
   },
   async onShow() {
     this.pageNum = 1
@@ -383,6 +394,7 @@ export default {
       }
       const status = this.status
       const payType = this.payType
+      const rechargeScene = this.chargeType
       const params = {
         channel: this.platform,
         pageSize: this.pageSize,
@@ -391,7 +403,8 @@ export default {
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
         status,
-        settlementMode: payType
+        settlementMode: payType,
+        rechargeScene
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
@@ -566,6 +579,8 @@ export default {
         }
       } else if (e === 2) {
         this.selectH = 168 * 2
+      } else if (e === 3) {
+        this.selectH = 168 * 2
       }
     },
     // 点击阴影-下拉窗消失
@@ -703,7 +718,7 @@ export default {
     // 取消订单
     concelOrder(e) {
       if (!(e && e.orderNo)) return
-      if (e.rechargeScene === 'batch') {
+      if (e.rechargeScene === 'batch' || e.rechargeScene === 'proxy') {
         this.mulAlertStr = `当前订单为批量订单，确认取消订单后，同一批次订单将会一并取消`
         this.mulAlertType = 2
         this.deleteItem = e
@@ -750,14 +765,7 @@ export default {
       this.isPaying = true
       // 钱包支付
       if (this.platform === 'weixin') {
-        if (e.rechargeScene !== 'batch') {
-          // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
-          if ([10, 11, 12, 14].includes(e.payType)) {
-            this.orderNo = e.orderNo
-            this.queryToAppPay(e)
-            return
-          }
-        } else {
+        if (e.rechargeScene === 'batch') {
           if ([10, 11, 12].includes(e.payType)) {
             this.isPaying = false
             try {
@@ -772,6 +780,13 @@ export default {
             } catch (error) {
               showTip(error.message || '网络异常，请稍后重试', '', 2000)
             }
+            return
+          }
+        } else {
+          // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
+          if ([10, 11, 12, 14].includes(e.payType)) {
+            this.orderNo = e.orderNo
+            this.queryToAppPay(e)
             return
           }
         }
@@ -794,7 +809,7 @@ export default {
         }
         this.isPaying = false
       } else if (this.platform === 'alipay') {
-        if (e.rechargeScene === 'batch') {
+        if (e.rechargeScene === 'batch' || e.rechargeScene === 'proxy') {
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail(e)
@@ -993,6 +1008,14 @@ export default {
     // 面单手机号验证成功
     sheetCheckSuccess() {
       this.checkSheetOther(this.hintSheetItem)
+    },
+    selectChargeType(e) {
+      this.$nextTick(() => {
+        this.chargeName = e.chargeName
+        this.chargeType = e.chargeType
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
     }
   }
 }
