@@ -465,12 +465,15 @@ export default {
                     uni.showModal({
                       showCancel: true,
                       title: '',
-                      content: '您未连接打印机，无法继续打印。若继续将进为您下单不会打印面单',
-                      cancelText: '取消',
-                      confirmText: '直接下单',
+                      content: '您未连接打印机，是否先连接打印机',
+                      cancelText: '直接下单',
+                      confirmText: '去连接',
                       confirmColor: '#0659EE',
                       success: res => {
                         if (res.confirm) {
+                          this.printSelect()
+                        }
+                        if (res.cancel) {
                           this.addSendingCodeOrder(false)
                         }
                       }
