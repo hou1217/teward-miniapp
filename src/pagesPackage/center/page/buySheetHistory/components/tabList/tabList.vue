@@ -12,10 +12,6 @@
       <text class="tab-one-txt">{{ payName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
-    <view class="tab-one" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
-      <text class="tab-one-txt">{{ chargeName }}</text>
-      <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
-    </view>
     <view
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
@@ -78,23 +74,6 @@
           />
         </view>
       </block>
-      <block v-if="activeIndex === 3">
-        <view
-          v-for="(item, index) in chargeTypeArr"
-          :key="index"
-          class="tui-item"
-          :data-index="index"
-          @tap.stop="selectChargeType"
-        >
-          <text class="tui-item-txt">{{ item.name }}</text>
-          <image
-            v-if="item.selected"
-            class="tui-item-img"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-            mode="aspectFit"
-          />
-        </view>
-      </block>
     </view>
   </view>
 </template>
@@ -145,14 +124,6 @@ export default {
       default: '结算方式'
     },
     payType: {
-      type: Object,
-      default: null
-    },
-    chargeName: {
-      type: String,
-      default: '充值方式'
-    },
-    chargeType: {
       type: Object,
       default: null
     },
@@ -224,26 +195,6 @@ export default {
           name: '现结',
           payType: 'spot',
           settlementMode: 'spot',
-          selected: false
-        }
-      ],
-      chargeTypeArr: [
-        {
-          name: '全部',
-          payType: null,
-          settlementMode: '',
-          selected: true
-        },
-        {
-          name: '代客充值',
-          payType: 'proxy',
-          settlementMode: 'proxy',
-          selected: false
-        },
-        {
-          name: '直接充值',
-          payType: 'notProxy',
-          settlementMode: 'notProxy',
           selected: false
         }
       ],
@@ -335,23 +286,6 @@ export default {
       const payName = arr[index].name
       const selectH = 0
       this.$emit('selectPayType', { payName, selectH, payType })
-    },
-    selectChargeType(e) {
-      const index = e.currentTarget.dataset.index
-      const arr = this.chargeTypeArr
-      let chargeType = null
-      for (let i = 0; i < arr.length; i++) {
-        if (i === index) {
-          arr[i].selected = true
-          chargeType = arr[i].payType
-        } else {
-          arr[i].selected = false
-        }
-      }
-      this.chargeTypeArr = arr
-      const chargeName = arr[index].name
-      const selectH = 0
-      this.$emit('selectChargeType', { chargeName, selectH, chargeType })
     },
     switchTypeByUser(e) {
       switch (e) {
