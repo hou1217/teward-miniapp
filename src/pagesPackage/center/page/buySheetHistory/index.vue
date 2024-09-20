@@ -332,7 +332,12 @@ export default {
     this.orderNo = undefined
   },
   methods: {
-    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    ...mapMutations([
+      'SET_SHEET_CHECKED_ACCOUNT',
+      'SET_PAY_PRICE_SITE',
+      'SET_MUL_SHEET_CHECKED_ACCOUNT',
+      'SET_MUL_PAY_PRICE_SITE'
+    ]),
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -959,6 +964,9 @@ export default {
         electronicAccount: sheet.electronicAccount,
         siteCode: sheet.siteCode
       }
+      if (sheet.rechargeScene === 'proxy') {
+        params.rechargeScene = 'proxy'
+      }
       uni.showLoading()
       const res = await getPayPrice(params)
       if (res.status && res.result) {
@@ -974,20 +982,53 @@ export default {
             (res.result.unitPrice || res.result.unitPrice === 0)) ||
             (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
         ) {
+          const result = res.result || {}
           const item = {
             ...sheet,
             eleNo: sheet.electronicAccount || ''
           }
-          // 储存选中面单
-          this.SET_SHEET_CHECKED_ACCOUNT(item)
-          const priceItem = res.result
-          priceItem.quantity = sheet.quantity
-          // 储存报价数据
-          this.SET_PAY_PRICE_SITE(priceItem)
-          this.checkSheetSwitch = true
-          uni.navigateTo({
-            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
-          })
+
+          if (sheet.rechargeScene === 'proxy') {
+            let priceArr = []
+            result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
+            result.eleNo = item.eleNo
+            result.shopName = item.shopName
+            priceArr.push(result)
+
+            Object.assign(sheet, {
+              ...sheet,
+              ...result,
+              siteCode: result.siteCode,
+              contractSubject: result.contractSubject || false,
+              settlementMode: result.settlementMode,
+              unitPrice: result.unitPrice,
+              numText: '',
+              maxBuyCount: result.maxBuyCount,
+              minBuyCount: result.minBuyCount,
+              errorTips: ''
+            })
+            const selectMulListCopy = this.removeDuplicate([sheet])
+            const priceArrCopy = this.removeDuplicate(priceArr)
+
+            // 储存选中面单 报价
+            this.SET_MUL_SHEET_CHECKED_ACCOUNT(selectMulListCopy)
+            this.SET_MUL_PAY_PRICE_SITE(priceArrCopy)
+            uni.navigateTo({
+              url: `${this.$urls.MULCREATEORDER}?from=buySheetHistory&rechargeScene=proxy`
+            })
+          } else {
+            // 储存选中面单
+            this.SET_SHEET_CHECKED_ACCOUNT(item)
+
+            const priceItem = res.result
+            priceItem.quantity = sheet.quantity
+            // 储存报价数据
+            this.SET_PAY_PRICE_SITE(priceItem)
+            this.checkSheetSwitch = true
+            uni.navigateTo({
+              url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
+            })
+          }
         }
         this.checkSheetSwitch = true
         uni.hideLoading()
@@ -1001,6 +1042,16 @@ export default {
         uni.hideLoading()
         this.checkSheetSwitch = true
       }
+    },
+    removeDuplicate(arr) {
+      const newArr = []
+      arr.forEach(item => {
+        const obj = newArr.find(subitem => item.eleShopAndSiteName === subitem.eleShopAndSiteName)
+        if (!obj || obj.length === 0) {
+          newArr.push(item)
+        }
+      })
+      return newArr
     },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
@@ -1016,7 +1067,8 @@ export default {
         this.selectH = e.selectH
         this.handleSearch()
       })
-    }
+    },
+    clearSelectSheet() {}
   }
 }
 </script>
