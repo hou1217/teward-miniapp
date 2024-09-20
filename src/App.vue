@@ -7,7 +7,12 @@ import store from './store/store.js'
 import { formatName } from './utils/menu'
 
 const { zcat } = require('./utils/zcat.uni.min.js')
-
+const query = {
+  sheetList: ['ZTO2511720011482650', 'ZTO2511719980393447'],
+  siteCode: '00007',
+  token: '1234',
+  source: 'zzt'
+}
 export default {
   data() {
     return {}
@@ -16,7 +21,9 @@ export default {
     console.log('onLaunch0:', obj)
     this.$zcat.trackEvent('冷启动')
     this.globalData.update()
-    this.globalData.query = obj.query
+
+    // this.globalData.query = obj.query
+    this.globalData.query = query
     this.globalData.scene = obj.scene // 订单信息转指令所需要code
     loadRegionData() // 判断是否支持蓝牙
     loadSystemInfo(this)

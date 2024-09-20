@@ -484,7 +484,8 @@ export default {
     getPrice(sheet) {
       const params = {
         electronicAccount: sheet.eleNo,
-        siteCode: sheet.siteCode
+        siteCode: sheet.siteCode,
+        rechargeScene: 'proxy'
       }
       return new Promise((resolve, reject) => {
         getPayPrice(params)

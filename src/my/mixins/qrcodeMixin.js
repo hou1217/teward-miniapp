@@ -11,10 +11,17 @@ export const qrcodeMixin = {
     isWeiXin() {
       return this.platfrom === 'weixin'
     },
+    isAlipay() {
+      return this.platfrom === 'alipay'
+    }
   },
   onLoad() {},
   methods: {
-    ...mapMutations(['SET_PAY_PRICE_SITE']),
+    ...mapMutations([
+      'SET_PAY_PRICE_SITE',
+      'SET_MUL_SHEET_CHECKED_ACCOUNT',
+      'SET_MUL_PAY_PRICE_SITE'
+    ]),
     // 获取报价 返回110、111、112未配置报价；113：未实名，116未认证
     async getPrice() {
       const params = {
@@ -90,6 +97,95 @@ export const qrcodeMixin = {
     
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
+    },
+
+    // 查询批量报价
+    async queryMulPrice() {
+      console.log('-----332:')
+      const that = this
+      let tempSheetList = this.query.tempSheetList || []
+      let priceArr = []
+      let flag = true
+      for (let index = 0; index < tempSheetList.length; index++) {
+        let element = tempSheetList[index]
+        try {
+          const result = await that.getPriceTwo(element)
+          result.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
+          result.eleNo = element.eleNo
+          result.shopName = element.shopName
+          priceArr.push(result)
+
+          Object.assign(element, {
+            ...element,
+            ...result,
+            siteCode: result.siteCode,
+            contractSubject: result.contractSubject || false,
+            settlementMode: result.settlementMode,
+            unitPrice: result.unitPrice,
+            numText: '',
+            maxBuyCount: result.maxBuyCount,
+            minBuyCount: result.minBuyCount,
+            errorTips: ''
+          })
+        } catch (error) {
+          flag = false
+          showTip(
+            '所选面单中有线下结算、或未设置报价、或未开启自助充值、或未实名的面单，不可充值，请重新选择面单',
+            '',
+            1500
+          )
+          that.jumpSheetList()
+          break
+        }
+      }
+      if (flag) {
+        that.query.tempSheetList = tempSheetList
+        that.query.priceArr = priceArr
+      }
+    },
+    // 获取报价
+    getPriceTwo(sheet) {
+      const params = {
+        electronicAccount: sheet.eleNo,
+        siteCode: sheet.siteCode,
+        rechargeScene: this.rechargeScene
+      }
+      return new Promise((resolve, reject) => {
+        getPayPriceApi(params)
+          .then(res => {
+            if (res && res.status && res.result) {
+              resolve(res.result)
+              return
+            }
+            reject(res)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
+    },
+    removeDuplicate(arr) {
+      const newArr = []
+      arr.forEach(item => {
+        const obj = newArr.find(subitem => item.eleShopAndSiteName === subitem.eleShopAndSiteName)
+        if (!obj || obj.length === 0) {
+          newArr.push(item)
+        }
+      })
+      return newArr
+    },
+    steps() {
+      const priceArr = this.removeDuplicate(this.query.priceArr)
+      const selectMulList = this.removeDuplicate(this.query.tempSheetList)
+      // 储存选中面单 报价
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(selectMulList)
+      this.SET_MUL_PAY_PRICE_SITE(priceArr)
+      uni.navigateTo({
+        url: `${this.$urls.MULCREATEORDER}?from=scanCode&rechargeScene=proxy`
+      })
+    },
+    clearSelectSheet() {
+      this.query = {}
     }
   }
 }

@@ -1154,12 +1154,20 @@ export default {
       this.$set(this.objModel, 'selectH', e)
     },
     // 校验是否展示代客充值入口
-    checkDisplayProxy(sheet) {
+    checkDisplayProxy() {
       const params = {}
+      const that = this
       return new Promise((resolve, reject) => {
         checkDisplayProxyApi(params)
           .then(res => {
-            resolve(res)
+            if (res && res.status) {
+              if (Number(that.options.tabIndex) === 2) {
+                that.$set(that.objModel, 'currentIndex', Number(that.options.tabIndex))
+              }
+              resolve(res)
+              return
+            }
+            reject(res)
           })
           .catch(err => {
             reject(err)

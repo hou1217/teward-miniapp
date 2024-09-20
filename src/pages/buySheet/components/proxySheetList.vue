@@ -18,7 +18,7 @@
       </view>
     </view>
     <!-- 搜索未匹配 -->
-    <view v-if="firstLoad === false && Number(sheetList.length) === 0" class="result-list">
+    <view v-if="Number(sheetList.length) === 0" class="result-list">
       <zto-list-empty
         :bgColor="'#f5f8fc'"
         :titleColor="'#1F2835'"

@@ -110,9 +110,10 @@
             mode="aspectFit"
           />
         </view>
-        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit"
-          >{{ item.unitPrice ? item.unitPrice : '-' }}元/单</view
-        >
+        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit">
+          <span v-if="isProxy">网点报价{{ item.siteUnitPrice ? item.siteUnitPrice : '-' }}元/单</span>
+          <span v-else>{{ item.unitPrice ? item.unitPrice : '-' }}元/单</span>
+        </view>
         <view v-else class="unit">{{ item.unitPrice || item.unitPrice === 0 ? item.unitPrice : '-' }}元/单</view>
         <view class="total">合计</view>
         <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="money"
@@ -384,14 +385,18 @@ export default {
         mulPayPriceSite && mulPayPriceSite.length && mulPayPriceSite[0].settlementMode === PAY_TYPE.OFFLINEMONTHLY
       return flag
     },
+    isProxy() {
+      const { options } = this
+      return !!(options.from === 'scanCode' && options.rechargeScene === 'proxy')
+    },
     payTypeList() {
-      const { mulPayPriceSite, isGrayForBatchSupportMerchantWallet } = this
+      const { mulPayPriceSite, isGrayForBatchSupportMerchantWallet, isProxy } = this
       if (mulPayPriceSite && mulPayPriceSite.length > 0) {
         let payTypeList = mulPayPriceSite[0].payTypeList || []
         payTypeList = payTypeList.filter(
           el =>
             el.payType === PAY_TYPE_CHANNEL.ALIPAY ||
-            (el.payType === PAY_TYPE_CHANNEL.WALLET && isGrayForBatchSupportMerchantWallet)
+            (el.payType === PAY_TYPE_CHANNEL.WALLET && isGrayForBatchSupportMerchantWallet && !isProxy)
         )
         return payTypeList
       }
@@ -902,6 +907,10 @@ export default {
         payType: this.isSettlementMode ? 13 : this.payTyper,
         rechargeFeeList
       }
+
+      if (this.isProxy) {
+        params.rechargeScene = 'proxy'
+      }
       const res = await listPayFeeApi(params)
       if (res.status && res.result) {
         const result = res.result
@@ -1118,6 +1127,10 @@ export default {
     deleteSheetItem(item, index) {
       const that = this
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+      if (this.isProxy && mulSheetCheckedAccountArr && mulSheetCheckedAccountArr.length === 1) {
+        showTip('需至少保留一个面单', '', 2000)
+        return
+      }
       const mulPayPriceSiteArr = this.mulPayPriceSiteArr
       mulSheetCheckedAccountArr.splice(index, 1)
       mulPayPriceSiteArr.splice(index, 1)
@@ -1451,6 +1464,9 @@ export default {
       })
       const params = {
         rechargeElectronicAccountList
+      }
+      if (this.isProxy) {
+        params.rechargeScene = 'proxy'
       }
       const orderRes = await batchCreateRechargeOrderApi(params)
       if (orderRes.status && orderRes.result) {
