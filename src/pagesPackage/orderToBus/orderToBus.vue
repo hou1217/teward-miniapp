@@ -462,10 +462,16 @@ export default {
                   } else {
                     uni.showModal({
                       showCancel: false,
-                      title: '连接失败',
-                      content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE'
+                      title: '',
+                      content: '您未连接打印机，无法继续打印。若继续将进为您下单不会打印面单',
+                      cancelText: '取消',
+                      confirmText: '直接下单',
+                      confirmColor: '#0659EE',
+                      success: res => {
+                        if (res.confirm) {
+                          this.addSendingCodeOrder(false)
+                        }
+                      }
                     })
                   }
 
