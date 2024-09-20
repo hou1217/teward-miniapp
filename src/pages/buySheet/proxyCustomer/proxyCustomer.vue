@@ -540,7 +540,7 @@ export default {
       }
       const params = {
         keyword: that.objModel.keyword || '',
-        // customerCode: this.options.crmCustomerCode || '',
+        customerCode: this.options.crmCustomerCode || '',
         current: that.pageIndex,
         pageSize: that.pageSize
       }

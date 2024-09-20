@@ -988,16 +988,19 @@ export default {
             eleNo: sheet.electronicAccount || ''
           }
 
-          if (sheet.rechargeScene === 'proxy') {
+          if (item.rechargeScene === 'proxy') {
             let priceArr = []
+            result.shopAndSiteName = `${item.shopName || ''}-${item.siteName || ''}`
             result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
             result.eleNo = item.eleNo
             result.shopName = item.shopName
             priceArr.push(result)
 
-            Object.assign(sheet, {
-              ...sheet,
+            const platformLogo = that.getPlatformLogo(item.eleSheetType)
+            Object.assign(item, {
+              ...item,
               ...result,
+              platformLogo,
               siteCode: result.siteCode,
               contractSubject: result.contractSubject || false,
               settlementMode: result.settlementMode,

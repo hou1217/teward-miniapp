@@ -1160,6 +1160,7 @@ export default {
       return new Promise((resolve, reject) => {
         checkDisplayProxyApi(params)
           .then(res => {
+            console.log('-----checkDisplayProxy:', res)
             if (res && res.status) {
               if (Number(that.options.tabIndex) === 2) {
                 that.$set(that.objModel, 'currentIndex', Number(that.options.tabIndex))
@@ -1170,6 +1171,7 @@ export default {
             reject(res)
           })
           .catch(err => {
+            console.log('-----checkDisplayProxy-err:', err)
             reject(err)
           })
       })

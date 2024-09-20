@@ -46,10 +46,14 @@ export default {
     console.log('------scanCode0:', query)
     console.log('------scanCode1:', app.globalData.qrCode)
     console.log('------scanCode2:', app.globalData.query)
+    console.log('------scanCode4:', app.globalData.query.source === 'zzt')
+    console.log('------scanCode5:', this.isAlipay)
     if (app.globalData.query && app.globalData.query.source === 'zzt' && this.isAlipay) {
+      console.log('------scanCode3:', app.globalData.query)
       this.query = JSON.parse(JSON.stringify(app.globalData.query))
       console.log('------00:', this.query)
       app.globalData.query = {}
+      return
     }
     const qer = JSON.stringify(query)
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数', qer)

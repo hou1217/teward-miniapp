@@ -98,7 +98,48 @@ export const qrcodeMixin = {
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
     },
-
+    getPlatformLogo(e) {
+      let platformLogo = ''
+      switch (Number(e)) {
+        case 1:
+          // 中通线下
+          platformLogo = 'https://fscdn.zto.com/fs41/M06/16/86/CgRReWU4fbeAUcK0AABI63AxZUM552.png'
+          break
+        case 2:
+          // 淘宝
+          platformLogo = 'https://fscdn.zto.com/fs41/M0A/A7/E8/CgRRbWU4fbeAZ0tGAAB8Iehfw9A552.png'
+          break
+        case 3:
+          // 京东
+          platformLogo = 'https://fscdn.zto.com/fs41/M09/A7/E8/CgRRbWU4fYuACHQ9AABbQTmHNRU776.png'
+          break
+        case 4:
+          // 协议快递员
+          platformLogo = 'https://fscdn.zto.com/fs41/M08/16/85/CgRReWU4fYuAIjXNAABdX6cNw4Y462.png'
+          break
+        case 5:
+          // 拼多多
+          platformLogo = 'https://fscdn.zto.com/fs41/M07/16/85/CgRReWU4fYuAAaDnAAC5QGNcj_g062.png'
+          break
+        case 6:
+          // 抖音
+          platformLogo = 'https://fscdn.zto.com/fs41/M05/16/85/CgRReWU4fYqAOe2OAABoyxFppgQ144.png'
+          break
+        case 7:
+          // 快手
+          platformLogo = 'https://fscdn.zto.com/fs41/M06/16/85/CgRReWU4fYuAT7QuAAB3jYaSO8o082.png'
+          break
+        case 8:
+          // 视频号
+          platformLogo = 'https://fscdn.zto.com/fs41/M0B/A7/E8/CgRRbWU4fYuANAVHAAB4ILHAvpo647.png'
+          break
+        case 74:
+          // 星联
+          platformLogo = 'https://fscdn.zto.com/fs41/M00/A7/E8/CgRRbWU4fYuAY5bMAADrLipIlS4016.png'
+          break
+      }
+      return platformLogo
+    },
     // 查询批量报价
     async queryMulPrice() {
       console.log('-----332:')
@@ -114,10 +155,13 @@ export const qrcodeMixin = {
           result.eleNo = element.eleNo
           result.shopName = element.shopName
           priceArr.push(result)
+          const platformLogo = that.getPlatformLogo(element.eleSheetType)
+          element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
 
           Object.assign(element, {
             ...element,
             ...result,
+            platformLogo,
             siteCode: result.siteCode,
             contractSubject: result.contractSubject || false,
             settlementMode: result.settlementMode,
