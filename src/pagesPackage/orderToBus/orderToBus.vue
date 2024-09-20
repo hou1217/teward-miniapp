@@ -462,10 +462,16 @@ export default {
                   } else {
                     uni.showModal({
                       showCancel: false,
-                      title: '连接失败',
-                      content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE'
+                      title: '',
+                      content: '您未连接打印机，无法继续打印。若继续将进为您下单不会打印面单',
+                      cancelText: '取消',
+                      confirmText: '直接下单',
+                      confirmColor: '#0659EE',
+                      success: res => {
+                        if (res.confirm) {
+                          this.addSendingCodeOrder(false)
+                        }
+                      }
                     })
                   }
 
@@ -488,6 +494,15 @@ export default {
           .catch(err => {
             uni.hideLoading()
             console.log(err)
+            if (err.errCode === 10001 || (err.errMsg && err.errMsg.indexOf('fail:not available') >= 0)) {
+              uni.showModal({
+                showCancel: false,
+                title: '连接失败',
+                content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                confirmColor: '#0659EE'
+              })
+              return
+            }
             that.checkBlooth()
           })
       } else {
@@ -953,9 +968,10 @@ export default {
             printer.deviceId = res.result.deviceId
             printer.qrcodeId = res.result.printType === 2 ? res.result.qrcodeId : null
             printer.deviceLabel = res.result.printName
-            printer.flag = res.result.printType
+            printer.flag = res.result.printType === 1 ? 0 : res.result.printType
             this.printerInfo = printer
             this.isSetPrint = res.result.autoPrintStatus
+            this.isOnSendCode = res.result.status === 1
           } else {
             this.isOnSendCode = false
           }

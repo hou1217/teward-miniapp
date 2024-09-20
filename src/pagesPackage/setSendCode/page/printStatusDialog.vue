@@ -32,6 +32,23 @@
           </template>
         </view>
       </view>
+      <view v-if="isOnline" class="column" @tap="goSelectAddress">
+        <view class="column-left">发件地址</view>
+        <view class="column-text" :class="{ 'has-select': selectAddress }">
+          {{
+            selectAddress
+              ? `${selectAddress.senderProvince}${selectAddress.senderCity}${selectAddress.senderCountry}${selectAddress.senderAddr}`
+              : '请选择发件地址'
+          }}
+        </view>
+        <view v-if="sendList.length > 1" class="column-right">
+          <image
+            class="right-icon"
+            mode="aspectFit"
+            src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+          ></image>
+        </view>
+      </view>
       <view class="column" @tap="printSelect">
         <view class="column-left">打印机</view>
         <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">
@@ -55,7 +72,7 @@
       </view>
       <view class="column" @tap="goTemplate">
         <view class="column-left">打印模板</view>
-        <view class="column-text" :class="{ 'has-select': state.printTemplate }">
+        <view class="column-text has-select">
           {{ state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单' }}
         </view>
         <view class="column-right">
@@ -67,6 +84,14 @@
         </view>
       </view>
       <view class="openbtn" @click="onOpen">开通</view>
+      <select-address-pop
+        v-if="selectAddressPopVisible"
+        ref="selectAddressPop"
+        :send-list="sendList"
+        :select-index="selectAddressIndex"
+        @change="changeAddress"
+        @close="closeAddressPop"
+      ></select-address-pop>
       <select-sheet-pop
         v-if="selectSheetPopVisible"
         ref="selectSheetPop"
@@ -82,20 +107,32 @@
 <script>
 import { BleUtil } from '@/service/blePrinter'
 import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
+import selectAddressPop from '@/components/print-pop/select-address-pop.vue'
+import { E_ORDER_TYPE } from '@/constants/constants'
+import { queryShopElectronicAccountSendAddressApi } from '@/api/print/print'
 
 const bleUtil = new BleUtil()
 const app = getApp()
 
 export default {
   name: 'PrintStatusDialog',
-  components: { selectSheetPop },
+  components: { selectAddressPop, selectSheetPop },
   data() {
     return {
+      sendList: [],
+      selectAddress: null,
+      selectAddressPopVisible: false,
+      selectAddressIndex: 0,
       selectSheet: null,
       selectSheetPopVisible: false
     }
   },
   computed: {
+    isOnline() {
+      if (!this.selectSheet) return false
+      if (!this.selectSheet.platformType) return false
+      return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+    },
     state() {
       return app.globalData.store.getters || {}
     }
@@ -104,6 +141,18 @@ export default {
     this.open()
   },
   methods: {
+    goSelectAddress() {
+      if (this.sendList.length > 1) this.selectAddressPopVisible = true
+    },
+    closeAddressPop() {
+      this.selectAddressPopVisible = false
+    },
+    changeAddress(index) {
+      this.selectAddressIndex = index
+      this.selectAddress = this.sendList[index]
+      app.globalData.store.dispatch('setState', { selectAddress: this.selectAddress })
+      uni.setStorageSync('selectAddress', this.selectAddress)
+    },
     onOpen() {
       if (!this.selectSheet) {
         uni.showToast({
@@ -121,15 +170,16 @@ export default {
         })
         return false
       }
-      if (!this.state.printTemplate) {
-        uni.showToast({
-          title: '请选择打印模版',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (!this.state.printTemplate) {
+      //   uni.showToast({
+      //     title: '请选择打印模版',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
       this.$emit('printOption', {
+        senderId: this.selectAddress?.id || '',
         printTemplate: this.state.printTemplate,
         selectSheet: this.selectSheet,
         userLastPrinter: this.state.userLastPrinter
@@ -166,6 +216,64 @@ export default {
     },
     changeSheet(sheet) {
       this.selectSheet = sheet
+      if (this.isOnline) {
+        this.loadSenders()
+      }
+    },
+    async loadSenders() {
+      if (!this.selectSheet) return
+      if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
+        const params = {
+          electronicAccount: this.selectSheet.electronicAccount,
+          vendorCode: this.selectSheet.vendorCode,
+          expressNo: this.selectSheet.expressNo,
+          shopId: this.selectSheet.shopId,
+          siteCode: this.selectSheet.siteCode,
+          userId: this.selectSheet.userId
+        }
+        try {
+          const res = await queryShopElectronicAccountSendAddressApi(params)
+          if (!res.status) {
+            uni.showModal({
+              title: '提示',
+              content: res.message,
+              showCancel: false,
+              cancelColor: '#333333',
+              confirmColor: '#0659EE'
+            })
+            this.sendList = []
+            this.selectAddressIndex = 0
+            this.selectAddress = null
+            app.globalData.store.dispatch('setState', { selectAddress: null })
+            uni.setStorageSync('selectAddress', null)
+            return
+          }
+          const list = res.result ? res.result.senderAddressList || [] : []
+          this.sendList = list.map(item => {
+            return {
+              id: item.addressId,
+              // isDefault: 0,
+              // senderName: item.name,
+              // senderMobilePhone: item.phone,
+              senderProvince: item.provinceName,
+              senderCity: item.cityName,
+              senderCountry: item.districtName,
+              senderAddr: item.detailAddress
+            }
+          })
+          this.selectAddressIndex = 0
+          this.selectAddress = this.sendList[0]
+          // this.sendList = res.list || []
+        } catch (e) {
+          console.log('queryShopElectronicAccountSendAddressApi catch====', e)
+        }
+      } else {
+        this.sendList = []
+        this.selectAddressIndex = 0
+        this.selectAddress = null
+        app.globalData.store.dispatch('setState', { selectAddress: null })
+        uni.setStorageSync('selectAddress', null)
+      }
     },
     closeSheetPop() {
       this.selectSheetPopVisible = false
