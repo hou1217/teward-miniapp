@@ -97,6 +97,32 @@
       @cancel="payTypeBtnConcel"
     >
     </zto-dialog>
+    <zto-dialog
+      ref="proxyRechange"
+      :maskClick="false"
+      :title="'温馨提示'"
+      :showClose="true"
+      :btnList="proxyRechangeBtnList"
+      @closeBtn="handleProxyCancel"
+      @cancel="handleProxyCancel"
+      @confirm="handleProxyConfirm"
+    >
+      <view slot="content" class="info">
+        <view class="proxy-title-one" style="textAlign:center;color:#1f2835;fontSize:28rpx;">
+          [代客充值]是以网点报价帮客户买面单，客户的费用需线下收取
+        </view>
+        <view
+          class="proxy-title-two"
+          style="textAlign:center;color:#006aff;fontSize:26rpx;display:flex;alignItems:center;justifyContent: center;"
+          @tap="onProxyChangeBox"
+        >
+          <label class="allradio">
+            <checkbox :checked="isProxyChecked" style="transform:scale(0.7)" />
+            <text>不再显示此提示</text>
+          </label>
+        </view>
+      </view>
+    </zto-dialog>
     <!-- 手机查面单号 - 选择弹窗 -->
     <site-list-by-mobile
       ref="siteListPopup"
@@ -230,12 +256,23 @@ export default {
         }
       ],
       payTypeBtnList: [{ text: '我知道了', event: 'cancel' }],
+      proxyRechangeBtnList: [
+        {
+          text: '取消',
+          event: 'cancel'
+        },
+        {
+          text: '继续充值',
+          event: 'confirm'
+        }
+      ],
       mulPayPrice: [],
       mulSheetArr: [],
       titleTips: '与已选面单结算方式不同',
       contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
       topH: 120,
-      options: {}
+      options: {},
+      isProxyChecked: false
     }
   },
   computed: {
@@ -686,6 +723,24 @@ export default {
       this.$refs.confirmSelectElect.open()
     },
     steps() {
+      const noticeAlertOpen = uni.getStorageSync('noticeAlertOpen') === false || true
+      if (!noticeAlertOpen) {
+        this.handleProxyConfirm()
+        return
+      }
+      // 弹窗提示
+      this.$refs.proxyRechange.open()
+    },
+    handleProxyCancel() {
+      if (this.isProxyChecked) {
+        uni.setStorageSync('noticeAlertOpen', false)
+      }
+      this.$refs.proxyRechange.close()
+    },
+    handleProxyConfirm() {
+      if (this.isProxyChecked) {
+        uni.setStorageSync('noticeAlertOpen', false)
+      }
       this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
       this.selectMulList = this.removeDuplicate(this.selectMulList)
       // 储存选中面单
@@ -749,6 +804,10 @@ export default {
     },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
+    },
+    onProxyChangeBox() {
+      this.isProxyChecked = !this.isProxyChecked
+      console.log('----onProxyChangeBox:', this.isProxyChecked)
     },
     refresh() {
       if (!this.loginStauts) return
