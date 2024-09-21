@@ -23,7 +23,7 @@
         :bgColor="'#f5f8fc'"
         :titleColor="'#1F2835'"
         :emptyText="dataType === 'query' ? '未找到匹配结果' : '当前客户没有面单'"
-        :detailEmptyText="dataType === 'query' ? '请检查客户信息是否正确' : ''"
+        :detailEmptyText="dataType === 'query' ? '请检查电子面单名称/电子面单账号是否正确' : ''"
       ></zto-list-empty>
     </view>
   </block>

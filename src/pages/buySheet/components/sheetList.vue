@@ -22,14 +22,11 @@
         <view class="itemsd" @tap="clickProxyItem(item)">
           <view class="itemsd-head">{{ item.head }}</view>
           <view class="itemsd-right">
-            <view class="itemsd-name">
-              <span>{{ item.nameOne }}</span
-              ><span v-if="item.nameTwo" class="itemsd-name-light">{{ item.nameTwo }}</span
-              ><span class="ellipsis">{{ item.nameThree }}</span>
-
-              <span>({{ item.sheetTotal }})</span></view
-            >
-            <view class="itemsd-code">{{ item.crmCustomerCode }}</view>
+            <view class="itemsd-name ellipsis-multiline">
+              {{ item.nameOne || '' }}<span class="itemsd-name-light">{{ item.nameTwo || '' }}</span
+              >{{ item.nameThree || '' }}({{ item.sheetTotal || 0 }})
+            </view>
+            <view v-if="item.crmCustomerCode" class="itemsd-code">{{ item.crmCustomerCode }}</view>
           </view>
           <image
             class="right-icon"
@@ -59,7 +56,7 @@
         emptyText="未找到匹配结果"
         :detailEmptyText="
           tabIndex === 2
-            ? '请检查客户名称是否正确'
+            ? '请检查客户名称/编码是否正确'
             : '请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息'
         "
         :isRefresh="tabIndex === 2 ? true : false"
@@ -156,11 +153,27 @@ export default {
       padding-left: 16rpx;
 
       .itemsd-name {
+        width: 550rpx;
+        // line-height: 30rpx;
+        // max-height: 70rpx;
+        // line-height: 35rpx;
+        text-align: left;
         color: #1f2835;
-        display: flex;
-        align-items: center;
+        // display: flex;
+        // align-items: center;
+        // justify-content: flex-start;
+        overflow: hidden;
         .itemsd-name-light {
           color: #006aff;
+        }
+        &.ellipsis-multiline {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          // max-height: 70rpx; /* 设置为行高的两倍 */
+          // line-height: 35rpx; /* 这里的行高应与下面p标签中的行高一致 */
         }
       }
       .itemsd-code {

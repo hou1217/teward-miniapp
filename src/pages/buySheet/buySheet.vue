@@ -200,7 +200,7 @@ export default {
         selectH: 0,
 
         showMul: true,
-        showProxyCustomer: true,
+        showProxyCustomer: false,
 
         siteChecked: {},
         accountChecked: {},
@@ -272,7 +272,8 @@ export default {
       sitePageIndex: 1, // 当前页码
       sitePageSize: 20, // 每页数据量
       siteNotMore: false, // 没有更多数据
-      options: {}
+      options: {},
+      isCheckDisplayProxy: false
       // isNoticeOpen: false,
       // tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
       // customList: []
@@ -819,8 +820,9 @@ export default {
     },
     getCustomHightLightWord(element) {
       const that = this
-      element.head =
-        element.crmCustomerName.slice(element.crmCustomerName.length - 1, element.crmCustomerName.length) || ''
+      if (element.crmCustomerName) {
+        element.head = element.crmCustomerName.slice(0, 1) || ''
+      }
 
       const subCustomIdex = element.crmCustomerName.indexOf(that.objModel.proxyKeyword)
       let nameOne = ''
@@ -873,6 +875,13 @@ export default {
           content = []
         }
         list = list.map((element, indeas) => {
+          // if (indeas === 0) {
+          //   element.crmCustomerName =
+          //     '杨晓慧说的是否对对方的方法地方风风光光风复古风格发广告发广告风风光光法国过分过分过分过分'
+          // } else {
+          //   element.crmCustomerName = '杨晓慧说的是否对对方的'
+          // }
+
           that.getCustomHightLightWord(element)
           return {
             ...element,
@@ -1160,17 +1169,20 @@ export default {
           .then(res => {
             console.log('-----checkDisplayProxy:', res)
             if (res && res.status) {
+              this.isCheckDisplayProxy = true
               if (Number(that.options.tabIndex) === 2) {
                 that.$set(that.objModel, 'currentIndex', Number(that.options.tabIndex))
               }
               resolve(res)
               return
             }
-            reject(res)
+            this.isCheckDisplayProxy = false
+            resolve(res)
           })
           .catch(err => {
+            this.isCheckDisplayProxy = false
             console.log('-----checkDisplayProxy-err:', err)
-            reject(err)
+            resolve(err)
           })
       })
     },
@@ -1197,16 +1209,24 @@ export default {
               }
               this.$set(this.objModel, 'channelArr', channelArr)
               this.$set(this.objModel, 'accountChecked', accountChecked)
+
+              if (!this.isCheckDisplayProxy || result.length <= 0) {
+                this.$set(this.objModel, 'showProxyCustomer', false)
+              } else {
+                this.$set(this.objModel, 'showProxyCustomer', true)
+              }
               resolve(res)
             } else {
               this.$set(this.objModel, 'channelArr', [])
               this.$set(this.objModel, 'accountChecked', {})
+              this.$set(this.objModel, 'showProxyCustomer', false)
               resolve(false)
             }
           })
           .catch(err => {
             this.$set(this.objModel, 'channelArr', [])
             this.$set(this.objModel, 'accountChecked', {})
+            this.$set(this.objModel, 'showProxyCustomer', false)
             resolve(false)
           })
       })
