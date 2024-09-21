@@ -798,11 +798,10 @@ export default {
       if (isError) {
         this.showMsgAlert(errorTips)
         return
-      } else {
-        this.numText = item
-        this.numChecked = item
-        this.validateSiteAmountIsNotEnough()
       }
+      this.numText = item
+      this.numChecked = item
+      this.validateSiteAmountIsNotEnough()
 
       this.getAmount()
     },
@@ -844,10 +843,9 @@ export default {
           this.showMsgAlert(errorTips)
           this.clearNumAndPrice()
           return
-        } else {
-          this.numChecked = parseInt(this.numText)
-          this.validateSiteAmountIsNotEnough()
         }
+        this.numChecked = parseInt(this.numText)
+        this.validateSiteAmountIsNotEnough()
       } else {
         this.numChecked = null
         // 清空应付金额

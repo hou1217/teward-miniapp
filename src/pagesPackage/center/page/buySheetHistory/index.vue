@@ -795,7 +795,6 @@ export default {
             return
           }
         }
-
         // 微信端微信支付
         const result = await this.onCharge(e.orderNo, 2)
         if (result.flag) {
@@ -832,26 +831,28 @@ export default {
           // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
           if ([10, 11, 12, 14].includes(e.payType)) {
             this.orderNo = e.orderNo
-            this.queryToAppPay(e)
+            const payRes = await toAppPay({
+              orderNo: e.orderNo,
+              payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
+            })
+            if (payRes.status) {
+              this.loadUrl = payRes.result.nonceStr
+              uni.navigateTo({
+                url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+              })
+            } else {
+              uni.showToast({
+                title: payRes.message,
+                icon: 'none',
+                mask: true
+              })
+            }
+            this.isPaying = false
             return
           }
           this.alipayToPay(e)
         }
       }
-    },
-    async queryToAppPay(e) {
-      const payRes = await toAppPay({
-        orderNo: e.orderNo,
-        payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
-      })
-      if (payRes.status && payRes.result) {
-        uni.navigateTo({
-          url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
-        })
-      } else {
-        showTip(payRes.message || '网络异常，请稍后重试', '', 2000)
-      }
-      this.isPaying = false
     },
     // 获取总费用
     listOrderDetail(e) {
@@ -898,23 +899,6 @@ export default {
     },
     confirmMul() {
       if (this.mulAlertType === 1) {
-        if (
-          this.platform === 'alipay' &&
-          this.currentItem.rechargeScene === 'batch' &&
-          [10, 11, 12].includes(this.currentItem.payType)
-        ) {
-          this.queryToAppPay(this.currentItem)
-          return
-        }
-
-        if (
-          this.platform === 'weixin' &&
-          this.currentItem.rechargeScene === 'batch' &&
-          [10, 11, 12].includes(this.currentItem.payType)
-        ) {
-          this.queryToAppPay(this.currentItem)
-          return
-        }
         this.alipayToPay(this.currentItem)
       } else {
         this.concelDeOrder()

@@ -1,11 +1,11 @@
 import { mapMutations } from 'vuex'
 import { getPayPriceApi } from '@/api/scanCodeApi/scanCodeApi'
 import { showTip } from '@/utils/util'
+
 const app = getApp()
 export const qrcodeMixin = {
   data() {
-    return {
-    }
+    return {}
   },
   computed: {
     isWeiXin() {
@@ -33,7 +33,7 @@ export const qrcodeMixin = {
         const { status, result, message, statusCode } = await getPayPriceApi(params)
         if (status) {
           console.log('result', result)
-          const resultObj = result ? result: {}
+          const resultObj = result || {}
           if (this.isWeiXin && resultObj.salesmanName) {
             this.showWeixinNotSupport()
             return
@@ -94,7 +94,7 @@ export const qrcodeMixin = {
         }
       } catch (error) {}
     },
-    
+
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
     },

@@ -474,8 +474,8 @@ export default {
   watch: {
     payTypeList: {
       handler(newValue, oldValue) {
-        let newObj = newValue || []
-        let oldObj = oldValue || []
+        const newObj = newValue || []
+        const oldObj = oldValue || []
         if (JSON.stringify(newObj) !== JSON.stringify(oldObj) && !this.isFirstLoad) {
           // console.log('-----payTypeList0:', newObj)
           this.validatePayType(newObj)
@@ -487,8 +487,8 @@ export default {
     },
     sheetAmount: {
       handler(newValue, oldValue) {
-        let newObj = newValue || {}
-        let oldObj = oldValue || {}
+        const newObj = newValue || {}
+        const oldObj = oldValue || {}
         if (JSON.stringify(newObj) !== JSON.stringify(oldObj) && !this.isFirstLoad) {
           // console.log('---sheetAmount')
           this.validatePayType(this.payTypeList)
@@ -526,8 +526,8 @@ export default {
     },
     mulSheetCheckedAccountArr: {
       handler(newValue, oldValue) {
-        let newObj = newValue || {}
-        let oldObj = oldValue || {}
+        const newObj = newValue || {}
+        const oldObj = oldValue || {}
         const that = this
         // console.log('---mulSheetCheckedAccountArr0:')
         // const { isSiteAmountNotEnough, isSettlementMode, platfrom } = this
@@ -980,7 +980,7 @@ export default {
     },
     // 累计面单数量
     accumulateEleInputCount(arr) {
-      let totalCount = arr.reduce((prev, next) => {
+      const totalCount = arr.reduce((prev, next) => {
         let numText = 0
         if ((next && !next.numText) || Number.isNaN(next.numText)) {
           numText = 0
@@ -1770,15 +1770,12 @@ export default {
           tips = '网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值'
           flag = false
         }
-      } else {
-        if (!this.payTyper) {
-          tips = '网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值'
-          flag = false
-        }
+      } else if (!this.payTyper) {
+        tips = '网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值'
+        flag = false
       }
       if (!flag) {
         this.showMsgAlert(tips)
-        return
       }
     },
     // 查询支付是否成功

@@ -337,10 +337,6 @@ export default {
         this.isPaying = false
       } else if (this.platform === 'alipay') {
         if (this.rechargeScene === 'batch' || this.rechargeScene === 'proxy') {
-          // if ([10, 11, 12].includes(payType)) {
-          //   this.queryToAppPay(payType)
-          //   return
-          // }
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail()

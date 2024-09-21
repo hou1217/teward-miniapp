@@ -760,15 +760,15 @@ export default {
               allServiceType.includes(SERVICE_TYPE.T3_COLLECTION))
           )
       )
-      if (failedIncrement.length > 0) {
-        uni.hideLoading()
-        uni.showToast({
-          title: `该面单不支持${failedIncrement.map(i => i.serviceName).join(',')}增值服务,请重新选择面单打印。`,
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (failedIncrement.length > 0) {
+      //   uni.hideLoading()
+      //   uni.showToast({
+      //     title: `该面单不支持${failedIncrement.map(i => i.serviceName).join(',')}增值服务,请重新选择面单打印。`,
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
       // uni.hideLoading()
       uni.setStorageSync('recordChecked', this.recordChecked)
       uni.setStorageSync('selectIncrement', this.selectIncrements)
