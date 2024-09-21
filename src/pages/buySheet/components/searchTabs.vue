@@ -668,7 +668,9 @@ export default {
     }
   }
   .acount {
-    width: 192rpx;
+    width: auto;
+    min-width: 192rpx;
+    max-width: 250rpx;
     height: 68rpx;
     line-height: 68rpx;
     box-sizing: border-box;
@@ -700,7 +702,7 @@ export default {
       }
     }
     .site-item-txt {
-      width: 130rpx;
+      // width: 130rpx;
       height: 68rpx;
       line-height: 68rpx;
     }

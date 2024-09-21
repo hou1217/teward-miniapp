@@ -359,7 +359,6 @@ export default {
         })
           .then(res => {
             console.log('-----22:', res)
-            res.status = true
             if (res && res.status) {
               resolve(res)
             } else {

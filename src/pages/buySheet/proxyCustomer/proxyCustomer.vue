@@ -368,7 +368,7 @@ export default {
         uni.hideLoading()
         if (res && res.status) {
           const result = res.result ? res.result : {}
-          if (this.isWeiXin && (result.salesmanName || result.contractSubject)) {
+          if (this.isWeiXin && result.salesmanName) {
             this.showWeixinNotSupport()
             return
           }

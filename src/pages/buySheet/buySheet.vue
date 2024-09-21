@@ -135,7 +135,7 @@
     <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
     <view
       class="tui-dropdownlist-mask"
-      :class="[selectH > 0 ? 'tui-mask-show' : '']"
+      :class="[objModel.selectH > 0 ? 'tui-mask-show' : '']"
       @tap.stop="hideDropdownList"
     ></view>
   </view>
@@ -1202,13 +1202,13 @@ export default {
               resolve(res)
             } else {
               this.$set(this.objModel, 'channelArr', [])
-              this.$set(this.objModel, 'accountChecked', [])
+              this.$set(this.objModel, 'accountChecked', {})
               resolve(false)
             }
           })
           .catch(err => {
             this.$set(this.objModel, 'channelArr', [])
-            this.$set(this.objModel, 'accountChecked', [])
+            this.$set(this.objModel, 'accountChecked', {})
             resolve(false)
           })
       })
