@@ -272,20 +272,14 @@ export default {
                   // 批量选择面单时，需要校验下面单是否有支付宝进件信息
                   if (itemsd.payTypeList && itemsd.payTypeList.length > 0) {
                     console.log('-----3382:')
-                    let tipsCode = ''
+                    let isFlag = false
                     itemsd.payTypeList.forEach(subitem => {
-                      if (subitem.payType === 7 && subitem.status !== 'enable') {
-                        if (subitem.status === 'siteNoAccount') {
-                          tipsCode = 10000
-                        } else if (subitem.status === 'salesmanNoAccount') {
-                          tipsCode = 10001
-                        } else {
-                          tipsCode = 10002
-                        }
+                      if (subitem.payType === 7 && subitem.status === 'enable') {
+                        isFlag = true
                       }
                     })
-                    console.log('-----3382:', tipsCode)
-                    if ([10000, 10001, 10002].includes(tipsCode)) {
+                    console.log('-----3382:', isFlag)
+                    if (!isFlag) {
                       isEnable = false
                       that.showFailTip()
                       break

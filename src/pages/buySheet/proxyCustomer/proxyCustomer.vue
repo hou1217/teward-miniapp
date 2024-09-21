@@ -624,6 +624,7 @@ export default {
             element.isSelect = false
           }
           element.isDisabled = !(element.siteUnitPrice && element.settlementMode === PAY_TYPE.SPOT)
+          element.eleThree = element.eleNo || ''
           that.getHightLightWord(element)
 
           return {
@@ -745,7 +746,6 @@ export default {
     },
     steps() {
       const noticeAlertOpen = uni.getStorageSync('noticeAlertOpen') === '1' || false
-      console.log('----noticeAlertOpen:', noticeAlertOpen)
       if (noticeAlertOpen) {
         this.handleProxyConfirm()
         return
@@ -763,6 +763,7 @@ export default {
       if (this.isProxyChecked) {
         uni.setStorageSync('noticeAlertOpen', '1')
       }
+      this.$refs.confirmSelectElect.close()
       this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
       this.selectMulList = this.removeDuplicate(this.selectMulList)
       // 储存选中面单
@@ -785,6 +786,10 @@ export default {
       })
     },
     regainSelectSheet(item) {
+      if (this.selectMulList && this.selectMulList.length <= 1) {
+        showTip('需至少保留一个面单', '', 2000)
+        return
+      }
       // 已选中的面单从报价数组中去除当前点击面单的报价信息
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === item.eleShopAndSiteName)
       if (idex >= 0) {
@@ -824,15 +829,7 @@ export default {
       this.$refs.dialogPayType.close()
     },
     confirmSelectedElect() {
-      this.$refs.confirmSelectElect.close()
-      // 储存选中面单
-      const arr = JSON.parse(JSON.stringify(this.selectMulList))
-      const payPrices = JSON.parse(JSON.stringify(this.mulPayPrice))
-      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
-      this.SET_MUL_PAY_PRICE_SITE(payPrices)
-      uni.navigateTo({
-        url: this.$urls.MULCREATEORDER
-      })
+      this.steps()
     },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
