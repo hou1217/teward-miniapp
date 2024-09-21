@@ -56,6 +56,21 @@
                   <switch class="switchclass" :checked="codeSendState" color="#0659EE" disabled></switch>
                 </view>
               </view>
+              <view class="codeSendState printwrap">
+                <text class="ststetext">客户自助打印</text>
+                <view class="switchstate">
+                  <view class="blank" @tap="onChangePrintStatus"></view>
+                  <text class="statetext" :class="{ stateactive: printStatus }">{{
+                    printStatus ? '启用中' : '未启用'
+                  }}</text>
+                  <switch class="switchclass" :checked="printStatus" color="#0659EE" disabled></switch>
+                </view>
+              </view>
+              <!-- <view v-if="printPrintOption" class="printSetInfo" @click="onEditPrintInfo"
+                >设置信息：{{ printPrintOption.expressName
+                }}<text v-if="printPrintOption.siteName">-{{ printPrintOption.siteName }}</text
+                >-{{ printPrintOption.electronicAccount }}<text class="ico"></text
+              ></view> -->
             </view>
           </view>
         </view>
@@ -100,6 +115,12 @@
         </view>
       </view>
     </view>
+    <print-status-dialog
+      v-if="showPrintSet"
+      ref="printStatusDialog"
+      @closePrintSet="closePrintSet"
+      @printOption="printOption"
+    ></print-status-dialog>
   </block>
 </template>
 
@@ -108,7 +129,13 @@ import canvasdrawer from '../components/canvasdrawer/canvasdrawer'
 import { base64src } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import PrintCode from './page/printSendCode/printSendCode.vue'
-import { querySendCodeListApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
+import PrintStatusDialog from './page/printStatusDialog.vue'
+import {
+  querySendCodeListApi,
+  getSendingCodeInfoApi,
+  updateSendingCodeApi,
+  changeSendingCodePrintStatusApi
+} from '@/api/optimize/optimize'
 
 const app = getApp()
 const helpUrl =
@@ -118,7 +145,8 @@ export default {
   components: {
     PrivacyPop,
     canvasdrawer,
-    PrintCode
+    PrintCode,
+    PrintStatusDialog
   },
   data() {
     return {
@@ -142,13 +170,16 @@ export default {
       },
       wxUer: null,
       codeSendState: true,
+      printStatus: false,
       isHightScreen: false,
       shareCode: '',
       isNeedCheckAdress: true,
       isBackCheck: false,
       info: '',
       modelList: [],
-      currentModel: {}
+      currentModel: {},
+      showPrintSet: false,
+      printPrintOption: null
     }
   },
   /**
@@ -258,13 +289,13 @@ export default {
               nickName: result.creatorNickName
             }
           }
+          this.printStatus = result?.autoPrintStatus === 1
         }
       } catch (error) {}
     },
     printClose() {
       this.printPopVisible = false
     },
-    printSendCode() {},
     showPrint() {
       this.printPopVisible = true
     },
@@ -327,6 +358,115 @@ export default {
           mask: true
         })
       }
+    },
+    onChangePrintStatus() {
+      if (!this.printStatus) {
+        console.log('this.printStatus', this.printStatus)
+        this.showPrintSet = true
+      } else {
+        this.showPrintSet = false
+        this.hadndleClosedPrintSet()
+      }
+    },
+    onEditPrintInfo() {
+      this.showPrintSet = true
+    },
+    closePrintSet() {
+      this.showPrintSet = false
+    },
+    async printOption(data) {
+      console.log(data)
+      this.printPrintOption = data
+      try {
+        const { status, statusCode, message } = await changeSendingCodePrintStatusApi({
+          encryptId: this.sendCodeId,
+          autoPrintStatus: 1,
+          electronicAccount: data.selectSheet,
+          senderId: data.senderId,
+          printType: data.userLastPrinter.flag === 0 ? 1 : data.userLastPrinter.flag,
+          sheetMode: data.printTemplate && data.printTemplate.sheetMode ? data.printTemplate.sheetMode : 'PRINT_SHEET',
+          qrcodeId: data.userLastPrinter.qrcodeId,
+          deviceId: data.userLastPrinter.deviceId,
+          printer: data.userLastPrinter.name || data.userLastPrinter.deviceLabel
+        })
+        if (status) {
+          uni.showToast({
+            title: '保存成功',
+            icon: 'none',
+            mask: true
+          })
+          this.printStatus = true
+          this.closePrintSet()
+        } else {
+          if (statusCode === 70010010 || statusCode === '70010010') {
+            uni.showModal({
+              title: '提示',
+              content: message,
+              showCancel: true,
+              cancelText: '去除增值',
+              cancelColor: '#666666',
+              confirmText: '重选面单',
+              confirmColor: '#0659ee',
+
+              success: async res => {
+                if (res.cancel) {
+                  const res = await updateSendingCodeApi({
+                    updateScene: 'edit',
+                    ...this.currentModel,
+                    collectionMoney: null,
+                    insureMoney: null,
+                    topayMoney: null,
+                    encryptId: this.sendCodeId
+                  })
+                  if (res.status) {
+                    await this.printOption(data)
+                  } else {
+                    uni.showToast({
+                      title: message,
+                      icon: 'none',
+                      mask: true
+                    })
+                  }
+                }
+
+                if (res.confirm) {
+                  this.$refs.printStatusDialog.goSelectSheet()
+                }
+              }
+            })
+            return
+          }
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
+          this.printStatus = false
+        }
+      } catch (error) {}
+      // this.closePrintSet()
+    },
+    async hadndleClosedPrintSet() {
+      try {
+        const { status, message } = await changeSendingCodePrintStatusApi({
+          encryptId: this.sendCodeId,
+          autoPrintStatus: 0
+        })
+        if (status) {
+          uni.showToast({
+            title: '已经关闭',
+            icon: 'none',
+            mask: true
+          })
+          this.printStatus = false
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      } catch (error) {}
     },
     getShareUserInfo() {
       uni.getUserProfile({
@@ -727,12 +867,19 @@ page {
     color: #1f2835;
   }
   .sendadress {
-    display: inline-block;
     width: auto;
     max-width: 520rpx;
     font-size: 28rpx;
     line-height: 36rpx;
     color: #1f2835;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    /*! autoprefixer: off */
+    -webkit-box-orient: vertical;
+    /*! autoprefixer: on */
   }
 }
 .editicon {
@@ -759,7 +906,7 @@ page {
   width: 100%;
   background-color: #ffffff;
   border-radius: 0 0 20rpx 20rpx;
-  padding-top: 32rpx;
+  padding: 32rpx 0 40rpx 0;
   border-top: 1rpx solid #ebeced;
 }
 .codeSendState {
@@ -769,6 +916,36 @@ page {
   align-items: center;
   padding-bottom: 36rpx;
   margin: 0 auto;
+  &.printwrap {
+    padding-bottom: 16rpx;
+  }
+}
+.printSetInfo {
+  position: relative;
+  width: 626rpx;
+  height: 52rpx;
+  margin: 0 auto;
+  line-height: 52rpx;
+  border-radius: 26rpx;
+  padding: 0 60rpx 0 24rpx;
+  box-sizing: border-box;
+  font-size: 24rpx;
+  color: #999da3;
+  background: #f5f8fc;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  .ico {
+    position: absolute;
+    right: 24rpx;
+    top: 50%;
+    margin-top: -18rpx;
+    display: inline-block;
+    width: 36rpx;
+    height: 36rpx;
+    background: url('https://fscdn.zto.com/fs41/M05/07/72/CgRRbWaNAdaAVW7AAAADAoTndFM996.png') 50% 50% no-repeat;
+    background-size: 100% 100%;
+  }
 }
 .ststetext {
   font-size: 28rpx;

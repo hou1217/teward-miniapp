@@ -45,6 +45,8 @@
         :status="status"
         :payName="payName"
         :payType="payType"
+        :chargeName="chargeName"
+        :chargeType="chargeType"
         :btnText="btnText"
         :type="dateType"
         :range="range"
@@ -52,6 +54,7 @@
         @switchTab="switchTab"
         @selectStatus="selectStatus"
         @selectPayType="selectPayType"
+        @selectChargeType="selectChargeType"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
@@ -206,6 +209,9 @@ export default {
       dateType: 'last_week',
       stateName: '充值状态', // 状态
       status: null, // 状态
+      chargeName: '充值模式',
+      chargeType: null,
+
       payName: '结算方式', // 支付方式
       payType: null, // 支付方式
       range: [
@@ -283,6 +289,11 @@ export default {
     // ]
     // this.range = temp
     this.platform = getPlatform()
+    if (app.globalData.query && app.globalData.query.source === 'zzt' && this.platform === 'alipay') {
+      this.options = JSON.parse(JSON.stringify(app.globalData.query))
+      console.log('------00:', this.options)
+      app.globalData.query = {}
+    }
   },
   async onShow() {
     this.pageNum = 1
@@ -321,7 +332,12 @@ export default {
     this.orderNo = undefined
   },
   methods: {
-    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    ...mapMutations([
+      'SET_SHEET_CHECKED_ACCOUNT',
+      'SET_PAY_PRICE_SITE',
+      'SET_MUL_SHEET_CHECKED_ACCOUNT',
+      'SET_MUL_PAY_PRICE_SITE'
+    ]),
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -383,6 +399,7 @@ export default {
       }
       const status = this.status
       const payType = this.payType
+      const rechargeScene = this.chargeType
       const params = {
         channel: this.platform,
         pageSize: this.pageSize,
@@ -391,7 +408,8 @@ export default {
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
         status,
-        settlementMode: payType
+        settlementMode: payType,
+        rechargeScene
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
@@ -566,6 +584,8 @@ export default {
         }
       } else if (e === 2) {
         this.selectH = 168 * 2
+      } else if (e === 3) {
+        this.selectH = 168 * 2
       }
     },
     // 点击阴影-下拉窗消失
@@ -703,7 +723,7 @@ export default {
     // 取消订单
     concelOrder(e) {
       if (!(e && e.orderNo)) return
-      if (e.rechargeScene === 'batch') {
+      if (e.rechargeScene === 'batch' || e.rechargeScene === 'proxy') {
         this.mulAlertStr = `当前订单为批量订单，确认取消订单后，同一批次订单将会一并取消`
         this.mulAlertType = 2
         this.deleteItem = e
@@ -750,32 +770,30 @@ export default {
       this.isPaying = true
       // 钱包支付
       if (this.platform === 'weixin') {
-        // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
-        if ([10, 11, 12, 14].includes(e.payType)) {
-          this.orderNo = e.orderNo
-          const payRes = await toAppPay({
-            orderNo: e.orderNo,
-            payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
-          })
-          if (payRes.status) {
-            this.loadUrl = payRes.result.nonceStr
-            uni.navigateTo({
-              url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
-            })
-          } else {
-            uni.showToast({
-              title: message,
-              icon: 'none',
-              mask: true
-            })
+        if (e.rechargeScene === 'batch') {
+          if ([10, 11, 12].includes(e.payType)) {
+            this.isPaying = false
+            try {
+              const { status, result = {} } = await this.listOrderDetail(e)
+              if (status) {
+                // 批量
+                this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
+                this.mulAlertType = 1
+                this.currentItem = e
+                this.$refs.dialogPayMulConfirm.open()
+              }
+            } catch (error) {
+              showTip(error.message || '网络异常，请稍后重试', '', 2000)
+            }
+            return
           }
-          // uni.navigateTo({
-          //   url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
-          //     e.payType === 10 || e.payType === 12 ? 11 : e.payType
-          //   }`
-          // })
-          this.isPaying = false
-          return
+        } else {
+          // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
+          if ([10, 11, 12, 14].includes(e.payType)) {
+            this.orderNo = e.orderNo
+            this.queryToAppPay(e)
+            return
+          }
         }
         // 微信端微信支付
         const result = await this.onCharge(e.orderNo, 2)
@@ -795,7 +813,7 @@ export default {
         }
         this.isPaying = false
       } else if (this.platform === 'alipay') {
-        if (e.rechargeScene === 'batch') {
+        if (e.rechargeScene === 'batch' || e.rechargeScene === 'proxy') {
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail(e)
@@ -829,11 +847,6 @@ export default {
                 mask: true
               })
             }
-            // uni.navigateTo({
-            //   url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
-            //     e.payType === 10 || e.payType === 12 ? 11 : e.payType
-            //   }`
-            // })
             this.isPaying = false
             return
           }
@@ -935,35 +948,76 @@ export default {
         electronicAccount: sheet.electronicAccount,
         siteCode: sheet.siteCode
       }
+      if (sheet.rechargeScene === 'proxy') {
+        params.rechargeScene = 'proxy'
+      }
       uni.showLoading()
       const res = await getPayPrice(params)
       if (res.status && res.result) {
-        if (this.isWeiXin && (res.result.salesmanName || res.result.contractSubject)) {
+        const result = res.result || {}
+        if (this.isWeiXin && result.salesmanName) {
           this.showWeixinNotSupport()
           this.checkSheetSwitch = true
           return
         }
+        console.log('-----00')
         if (
-          res &&
-          res.result &&
-          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
-            (res.result.unitPrice || res.result.unitPrice === 0)) ||
-            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
+          result &&
+          ((result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && (result.unitPrice || result.unitPrice === 0)) ||
+            (result.settlementMode === PAY_TYPE.SPOT &&
+              ((sheet.rechargeScene !== 'proxy' && result.unitPrice) ||
+                (sheet.rechargeScene === 'proxy' && result.siteUnitPrice))))
         ) {
           const item = {
             ...sheet,
             eleNo: sheet.electronicAccount || ''
           }
-          // 储存选中面单
-          this.SET_SHEET_CHECKED_ACCOUNT(item)
-          const priceItem = res.result
-          priceItem.quantity = sheet.quantity
-          // 储存报价数据
-          this.SET_PAY_PRICE_SITE(priceItem)
-          this.checkSheetSwitch = true
-          uni.navigateTo({
-            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
-          })
+          if (item.rechargeScene === 'proxy') {
+            let priceArr = []
+            result.shopAndSiteName = `${item.shopName || ''}-${item.siteName || ''}`
+            result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
+            result.eleNo = item.eleNo
+            result.shopName = item.shopName
+            priceArr.push(result)
+
+            const platformLogo = this.getPlatformLogo(item.eorderType)
+            Object.assign(item, {
+              ...item,
+              ...result,
+              platformLogo,
+              siteCode: result.siteCode,
+              contractSubject: result.contractSubject || false,
+              settlementMode: result.settlementMode,
+              unitPrice: result.unitPrice,
+              siteUnitPrice: result.siteUnitPrice,
+              numText: '',
+              maxBuyCount: result.maxBuyCount,
+              minBuyCount: result.minBuyCount,
+              eleShopAndSiteName: result.eleShopAndSiteName,
+              shopAndSiteName: result.shopAndSiteName,
+              errorTips: ''
+            })
+            const selectMulListCopy = this.removeDuplicate([item])
+            const priceArrCopy = this.removeDuplicate(priceArr)
+            // 储存选中面单 报价
+            this.SET_MUL_SHEET_CHECKED_ACCOUNT(selectMulListCopy)
+            this.SET_MUL_PAY_PRICE_SITE(priceArrCopy)
+            uni.navigateTo({
+              url: `${this.$urls.MULCREATEORDER}?from=buySheetHistory&rechargeScene=proxy`
+            })
+          } else {
+            // 储存选中面单
+            this.SET_SHEET_CHECKED_ACCOUNT(item)
+
+            const priceItem = res.result
+            priceItem.quantity = sheet.quantity
+            // 储存报价数据
+            this.SET_PAY_PRICE_SITE(priceItem)
+            this.checkSheetSwitch = true
+            uni.navigateTo({
+              url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
+            })
+          }
         }
         this.checkSheetSwitch = true
         uni.hideLoading()
@@ -978,13 +1032,32 @@ export default {
         this.checkSheetSwitch = true
       }
     },
+    removeDuplicate(arr) {
+      const newArr = []
+      arr.forEach(item => {
+        const obj = newArr.find(subitem => item.eleShopAndSiteName === subitem.eleShopAndSiteName)
+        if (!obj || obj.length === 0) {
+          newArr.push(item)
+        }
+      })
+      return newArr
+    },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
     },
     // 面单手机号验证成功
     sheetCheckSuccess() {
       this.checkSheetOther(this.hintSheetItem)
-    }
+    },
+    selectChargeType(e) {
+      this.$nextTick(() => {
+        this.chargeName = e.chargeName
+        this.chargeType = e.chargeType
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
+    },
+    clearSelectSheet() {}
   }
 }
 </script>

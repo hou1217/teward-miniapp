@@ -11,17 +11,6 @@
       @input="changeModel"
       @openAccount="openAccount"
     ></search-tabs>
-    <!-- <view v-if="objModel.currentIndex === 2 && isNoticeOpen" class="notice-open">
-      <zto-notice-bar
-        type="warning-other"
-        noticeIcon="icon-common-info-notice"
-        :notice-text="tipText"
-        :animate="true"
-        :closeBtn="true"
-        textColor="#FF9900"
-        @close="closeBtnClick"
-      ></zto-notice-bar>
-    </view> -->
     <zto-year-activity-banner
       v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
       :pro="pageName"
@@ -146,7 +135,7 @@
     <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
     <view
       class="tui-dropdownlist-mask"
-      :class="[selectH > 0 ? 'tui-mask-show' : '']"
+      :class="[objModel.selectH > 0 ? 'tui-mask-show' : '']"
       @tap.stop="hideDropdownList"
     ></view>
   </view>
@@ -274,8 +263,8 @@ export default {
       payTypeBtnList: [{ text: '我知道了', event: 'cancel' }],
       mulPayPrice: [],
       mulSheetArr: [],
-      titleTips: '与已选面单结算方式不同',
-      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
+      titleTips: '温馨提示',
+      contentTips: '与已选面单结算方式不同，无法同批次充值',
       topH: 220,
 
       siteListByMobile: [], // 面单列表 - 手机号查单
@@ -283,8 +272,9 @@ export default {
       sitePageIndex: 1, // 当前页码
       sitePageSize: 20, // 每页数据量
       siteNotMore: false, // 没有更多数据
-      isNoticeOpen: false,
-      tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
+      options: {}
+      // isNoticeOpen: false,
+      // tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
       // customList: []
     }
   },
@@ -320,16 +310,14 @@ export default {
               }
             })
           }
-        } else {
-          if (!this.isFirstLoad) {
-            this.$nextTick(() => {
-              if (this.mfaGray && this.isActivityWitch) {
-                this.topH = 428
-              } else {
-                this.topH = 220
-              }
-            })
-          }
+        } else if (!this.isFirstLoad) {
+          this.$nextTick(() => {
+            if (this.mfaGray && this.isActivityWitch) {
+              this.topH = 428
+            } else {
+              this.topH = 220
+            }
+          })
         }
       }
     },
@@ -391,7 +379,7 @@ export default {
         this.mescroll && this.mescroll.triggerDownScroll()
       }, 200)
       // this.searchSheetByMobile('start', '')
-      this.isNoticeOpen = uni.getStorageSync('noticeOpen') === false || true
+      // this.isNoticeOpen = uni.getStorageSync('noticeOpen') === false || true
       this.isFirstLoad = false
     }
     this.loginStauts = loginRes
@@ -440,7 +428,7 @@ export default {
           uni.hideLoading()
           if (res && res.status) {
             const result = res.result ? res.result : {}
-            if (this.isWeiXin && (result.salesmanName || result.contractSubject)) {
+            if (this.isWeiXin && result.salesmanName) {
               this.showWeixinNotSupport()
               return
             }
@@ -504,7 +492,7 @@ export default {
         uni.hideLoading()
         if (res && res.status) {
           const result = res.result ? res.result : {}
-          if (this.isWeiXin && (result.salesmanName || result.contractSubject)) {
+          if (this.isWeiXin && result.salesmanName) {
             this.showWeixinNotSupport()
             return
           }
@@ -513,14 +501,19 @@ export default {
             (result.settlementMode === PAY_TYPE.SPOT && result.unitPrice)
           ) {
             let isSame = true
+            let isSameSite = true
             that.mulPayPrice.forEach(element => {
               if (element.settlementMode !== result.settlementMode) {
                 isSame = false
               }
+              if (element.siteCode !== item.siteCode) {
+                isSameSite = false
+              }
             })
-            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame) {
+            console.log('------isSameSite:', isSameSite)
+            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame && isSameSite) {
               that.handlerMulPayPriceAndSheet(result, index, item)
-            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame) {
+            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame && isSameSite) {
               // 批量选择面单时，需要校验下面单是否有支付宝进件信息
               if (this.isAlipay && result.payTypeList) {
                 let tips = ''
@@ -562,8 +555,8 @@ export default {
                     that.titleTips = '市场部账号与普通电子面单'
                     that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                   } else {
-                    that.titleTips = '与已选面单支付宝账号不同'
-                    that.contentTips = '该面单与已选面单支付宝付款账号不相同，无法同批次充值'
+                    that.titleTips = '温馨提示'
+                    that.contentTips = '与已选面单支付宝付款账号不同，无法同批次充值'
                   }
                   // 弹窗提示
                   that.$refs.dialogPayType.open()
@@ -579,12 +572,20 @@ export default {
                 }
                 that.handlerMulPayPriceAndSheet(result, index, item)
               }
-            } else {
-              that.titleTips = '与已选面单结算方式不同'
-              that.contentTips =
-                '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
+            }
+            if (!isSameSite) {
+              that.titleTips = '温馨提示'
+              that.contentTips = '与已选面单所属网点不同，无法同批次充值'
               // 弹窗提示
               this.$refs.dialogPayType.open()
+              return
+            }
+            if (!isSame) {
+              that.titleTips = '温馨提示'
+              that.contentTips = '与已选面单结算方式不同，无法同批次充值'
+              // 弹窗提示
+              this.$refs.dialogPayType.open()
+              return
             }
           }
         } else {
@@ -606,6 +607,10 @@ export default {
     handlerMulPayPriceAndSheet(result, index, item) {
       const that = this
       result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
+      result.siteCode = item.siteCode
+      result.eleNo = item.eleNo
+      result.shopName = item.shopName
+
       // 未选中的面单点击储存报价数据
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
       if (idex < 0) {
@@ -1135,10 +1140,10 @@ export default {
         }
       }
     },
-    closeBtnClick() {
-      this.isNoticeOpen = false
-      uni.setStorageSync('noticeOpen', true)
-    },
+    // closeBtnClick() {
+    //   this.isNoticeOpen = false
+    //   uni.setStorageSync('noticeOpen', true)
+    // },
     // 点击阴影-下拉窗消失
     hideDropdownList() {
       this.$set(this.objModel, 'selectH', 0)
@@ -1147,27 +1152,31 @@ export default {
       this.$set(this.objModel, 'selectH', e)
     },
     // 校验是否展示代客充值入口
-    checkDisplayProxy(sheet) {
-      const params = {
-        // electronicAccount: sheet.eleNo,
-        // siteCode: sheet.siteCode
-      }
+    checkDisplayProxy() {
+      const params = {}
+      const that = this
       return new Promise((resolve, reject) => {
         checkDisplayProxyApi(params)
           .then(res => {
-            resolve(res)
+            console.log('-----checkDisplayProxy:', res)
+            if (res && res.status) {
+              if (Number(that.options.tabIndex) === 2) {
+                that.$set(that.objModel, 'currentIndex', Number(that.options.tabIndex))
+              }
+              resolve(res)
+              return
+            }
+            reject(res)
           })
           .catch(err => {
+            console.log('-----checkDisplayProxy-err:', err)
             reject(err)
           })
       })
     },
     // 获取用户充值的代理业务员列表
     listProxyEmp(sheet) {
-      const params = {
-        // electronicAccount: sheet.eleNo,
-        // siteCode: sheet.siteCode
-      }
+      const params = {}
       return new Promise((resolve, reject) => {
         listProxyEmpApi(params)
           .then(res => {
@@ -1191,13 +1200,13 @@ export default {
               resolve(res)
             } else {
               this.$set(this.objModel, 'channelArr', [])
-              this.$set(this.objModel, 'accountChecked', [])
+              this.$set(this.objModel, 'accountChecked', {})
               resolve(false)
             }
           })
           .catch(err => {
             this.$set(this.objModel, 'channelArr', [])
-            this.$set(this.objModel, 'accountChecked', [])
+            this.$set(this.objModel, 'accountChecked', {})
             resolve(false)
           })
       })
@@ -1212,8 +1221,7 @@ export default {
     },
     clickProxyItem(item) {
       uni.navigateTo({
-        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}&empCode=${this.accountChecked.empCode ||
-          ''}&crmCustomerCode=${item.crmCustomerCode}`
+        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}&crmCustomerCode=${item.crmCustomerCode}`
       })
     }
   }

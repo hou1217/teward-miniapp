@@ -3,7 +3,7 @@ import { CON_ENV, env } from '@/config/env'
 export const VERSION = 'V3.681.0'
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv36810dev'
 export const ENV_CONFIG = {
-  [CON_ENV.PRO]: {
+  [CON_ENV.PRO]: { 
     baseUrl: 'https://yddapp.zto.com',
     userCenterCaptchaImageUrl: 'https://mapi.zto.com',
     userCenterUrl: 'https://hdgateway.zto.com',
@@ -176,4 +176,3 @@ client = 'alipay'
 // #endif
 export const clientType = client
 export const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-
