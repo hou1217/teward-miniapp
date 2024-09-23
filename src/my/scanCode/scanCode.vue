@@ -48,7 +48,9 @@ export default {
     console.log('------scanCode2:', app.globalData.query)
     console.log('------scanCode4:', app.globalData.query.source === 'zzt')
     console.log('------scanCode5:', this.isAlipay)
-    if (app.globalData.query && app.globalData.query.source === 'zzt') {
+    if (app.globalData.query && app.globalData.query.source === 'zzt' && app.globalData.query.token) {
+      const token = decodeURIComponent(app.globalData.query.token || '')
+      app.globalData.query.token = token
       console.log('------scanCode3:', app.globalData.query)
       this.query = JSON.parse(JSON.stringify(app.globalData.query))
       this.query.sheetList = JSON.parse(app.globalData.query.sheetList || [])
