@@ -109,7 +109,7 @@
     >
       <view slot="content" class="info">
         <view class="proxy-title-one" style="textAlign:center;color:#1f2835;fontSize:28rpx;">
-          [代客充值]是以网点报价帮客户买面单，客户的费用需线下收取
+          【代客充值】是以网点报价帮客户买面单，客户的费用需线下收取
         </view>
         <view
           class="proxy-title-two"
