@@ -437,6 +437,7 @@ export default {
      */
     stopBluetoothDevicesDiscovery() {
       this.clearScanTimeout()
+      uni.hideLoading()
       uni.stopBluetoothDevicesDiscovery()
     },
     submitToPrint() {
@@ -444,6 +445,10 @@ export default {
       const params = this.hasAddressMes()
       if (!params) return
       if (that.printerInfo.flag === 0) {
+        uni.showLoading({
+          title: '检查打印机...',
+          mask: true
+        })
         bleUtil
           .checkBluetoothAdapterAvailable()
           .then(async res => {
@@ -463,6 +468,7 @@ export default {
                     if (devices && devices.length > 0) {
                       devices.forEach(async item => {
                         if (item.name === that.printerInfo.deviceLabel) {
+                          this.clearScanTimeout()
                           that.printerInfo.deviceId = item.deviceId
                           await bleUtil.closeBL()
                           bleUtil
@@ -517,6 +523,7 @@ export default {
                     }
                   },
                   () => {
+                    uni.hideLoading()
                     that.showModal('手机蓝牙未开启,请先开启蓝牙后重新搜索')
                     that.clearScanTimeout()
                   }
