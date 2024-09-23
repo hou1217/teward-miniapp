@@ -20,10 +20,20 @@
           >{{ item.shopThree || '' }}-{{ item.siteName || '' }}</view
         >
       </view>
+
       <view class="proxy-ele" :class="item.isDisabled ? 'disabled' : ''">{{ item.eleNo }}</view>
       <view class="proxy-middle" :class="item.isDisabled ? 'disabled' : ''"
-        >网点报价：{{ item.siteUnitPrice ? `¥${item.siteUnitPrice}` : '未设置' }} | 我的报价：{{
-          item.unitPrice ? `¥${item.unitPrice}` : '未设置'
+        >网点报价：{{
+          (item.siteUnitPrice && item.settlementMode === 'spot') ||
+          ((item.siteUnitPrice || item.siteUnitPrice === 0) && item.settlementMode === 'offlineMonthly')
+            ? `¥${item.siteUnitPrice}`
+            : '未设置'
+        }}
+        | 我的报价：{{
+          (item.unitPrice && item.settlementMode === 'spot') ||
+          ((item.unitPrice || item.unitPrice === 0) && item.settlementMode === 'offlineMonthly')
+            ? `¥${item.unitPrice}`
+            : '未设置'
         }}</view
       >
       <view class="tags" v-if="!item.isDisabled">
