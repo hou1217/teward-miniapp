@@ -464,7 +464,7 @@ export default {
       this.openAccount()
     },
     openAccount() {
-      if (this.channelArr && this.channelArr.length <= 1) return
+      // if (this.channelArr && this.channelArr.length <= 1) return
       let isSelect = !this.selectH
       if (isSelect) {
         isSelect = Number(this.channelArr.length) * 110
