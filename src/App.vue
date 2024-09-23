@@ -32,12 +32,7 @@ export default {
     this.loadSkinData()
     // #endif
   },
-  onShow(options) {
-    if (options) {
-      console.log('------onShow:', options)
-      this.globalData.query = options.query
-    }
-
+  onShow() {
     // #ifdef  MP-WEIXIN
     this.loadSkinData()
     // #endif
