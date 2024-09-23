@@ -136,7 +136,9 @@ import {
   updateSendingCodeApi,
   changeSendingCodePrintStatusApi
 } from '@/api/optimize/optimize'
+import { BleUtil } from '@/service/blePrinter'
 
+const bleUtil = new BleUtil()
 const app = getApp()
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=2&sn=1b170ca2b9e7298ea0a9dcaf7b88398b&chksm=ebe5da24dc9253325ab774f0fd26f240c33ea030da107b928da5e3b4536f72a9fe7c2f8bc0f4&token=274227264&lang=zh_CN#rd'
@@ -397,6 +399,7 @@ export default {
           })
           this.printStatus = true
           this.closePrintSet()
+          bleUtil.closeBL()
         } else {
           if (statusCode === 70010010 || statusCode === '70010010') {
             uni.showModal({
