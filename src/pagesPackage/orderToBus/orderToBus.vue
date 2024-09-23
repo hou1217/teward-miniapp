@@ -437,7 +437,6 @@ export default {
      */
     stopBluetoothDevicesDiscovery() {
       this.clearScanTimeout()
-      uni.hideLoading()
       uni.stopBluetoothDevicesDiscovery()
     },
     submitToPrint() {
@@ -457,6 +456,7 @@ export default {
               if (!this.state.connectedPrinter) {
                 this.scanTimeout = setTimeout(function() {
                   console.log('scanTimeout =============')
+                  uni.hideLoading()
                   that.stopBluetoothDevicesDiscovery()
                   that.showModal('附近没有搜索到打印机，请尝试重启打印机')
                 }, 30000)
@@ -469,6 +469,7 @@ export default {
                       devices.forEach(async item => {
                         if (item.name === that.printerInfo.deviceLabel) {
                           this.clearScanTimeout()
+                          that.stopBluetoothDevicesDiscovery()
                           that.printerInfo.deviceId = item.deviceId
                           await bleUtil.closeBL()
                           bleUtil
