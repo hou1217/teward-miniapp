@@ -471,6 +471,8 @@ export default {
                           this.clearScanTimeout()
                           that.stopBluetoothDevicesDiscovery()
                           that.printerInfo.deviceId = item.deviceId
+                          console.log('item.deviceId====', item.deviceId)
+                          console.log('that.printerInfo.deviceLabel====', that.printerInfo.deviceLabel)
                           await bleUtil.closeBL()
                           bleUtil
                             .createBLEConnection(that.printerInfo)
@@ -527,6 +529,7 @@ export default {
                     uni.hideLoading()
                     that.showModal('手机蓝牙未开启,请先开启蓝牙后重新搜索')
                     that.clearScanTimeout()
+                    that.stopBluetoothDevicesDiscovery()
                   }
                 )
               } else {
