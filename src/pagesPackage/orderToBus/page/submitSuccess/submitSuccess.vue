@@ -1,19 +1,15 @@
 <template>
   <view class="container">
     <view class="orderStatus">
-      <image class="trendsImg"
-             :src="successimage"></image>
+      <image class="trendsImg" :src="successimage"></image>
       <view class="orderStatusText">
-        <view class="successSubmit">提交成功 {{submitNum}} 条</view>
+        <view class="successSubmit">提交成功 {{ submitNum }} 条</view>
         <view class="waitsend">等待邀请人确认发货</view>
       </view>
       <view class="btnwraps">
-        <view class="btnd"
-              @click="onAddAgain">再下一单</view>
-        <view class="btndagain"
-              @click="onViewOrder">查看订单</view>
+        <view class="btnd" @click="onAddAgain">再下一单</view>
+        <view class="btndagain" @click="onViewOrder">查看订单</view>
       </view>
-
     </view>
     <view class="panel">
       <zto-scan-code></zto-scan-code>
@@ -22,7 +18,7 @@
 </template>
 
 <script>
-import ztoScanCode from '../../../../components/zto-scan-code/zto-scan-code';
+import ztoScanCode from '../../../../components/zto-scan-code/zto-scan-code'
 export default {
   components: {
     ztoScanCode
@@ -32,21 +28,30 @@ export default {
       successimage: 'https://fscdn.zto.com/fs8/M00/AE/4E/CgRfYWONpFuAN1hYAAEzpw0p7hk313.png',
       submitNum: 0
     }
-  }
-    /**
-     * 生命周期函数--监听页面加载
-     */,
-  onLoad: function (options) {
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */ onLoad: function(options) {
     this.submitNum = options.submitNum
+    if (options.msg) {
+      uni.showModal({
+        title: '提示',
+        content: decodeURIComponent(options.msg),
+        confirmText: '我知道了',
+        showCancel: false,
+        confirmColor: '#0659EE',
+        success: res => {}
+      })
+    }
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () { },
+  onReady: function() {},
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () { },
+  onShow: function() {},
   methods: {
     onAddAgain() {
       let lastPage = getCurrentPages()[getCurrentPages().length - 2]
@@ -55,7 +60,7 @@ export default {
       })
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
     onViewOrder() {
       uni.navigateTo({
@@ -63,7 +68,7 @@ export default {
       })
     }
   }
-};
+}
 </script>
 <style lang="scss">
 .container {

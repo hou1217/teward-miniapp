@@ -307,22 +307,20 @@ export default {
             this.queryToAppPay(payType)
             return
           }
-        } else {
-          if ([10, 11, 12].includes(payType)) {
-            this.isPaying = false
-            try {
-              const { status, result = {} } = await this.listOrderDetail()
-              if (status) {
-                // 批量
-                this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
-                this.mulAlertType = 1
-                this.$refs.dialogPayMulConfirm.open()
-              }
-            } catch (error) {
-              showTip(error.message || '网络异常，请稍后重试', '', 2000)
+        } else if ([10, 11, 12].includes(payType)) {
+          this.isPaying = false
+          try {
+            const { status, result = {} } = await this.listOrderDetail()
+            if (status) {
+              // 批量
+              this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
+              this.mulAlertType = 1
+              this.$refs.dialogPayMulConfirm.open()
             }
-            return
+          } catch (error) {
+            showTip(error.message || '网络异常，请稍后重试', '', 2000)
           }
+          return
         }
         // 微信端
         const result = await this.onCharge(orderNo, 2)
