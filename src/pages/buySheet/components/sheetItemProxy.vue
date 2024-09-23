@@ -16,16 +16,14 @@
     <view class="proxy-right">
       <view class="proxy-top">
         <view class="head-left ellipsis" :class="item.isDisabled ? 'disabled' : ''"
-          ><span>{{ item.shopOne }}</span
-          ><span v-if="item.shopTwo" class=" content-title-active">{{ item.shopTwo }}</span
-          ><span>{{ item.shopThree }}</span
-          ><span>-</span><span> {{ item.siteName || '' }}</span></view
+          >{{ item.shopOne || '' }}<span v-if="item.shopTwo" class=" content-title-active">{{ item.shopTwo }}</span
+          >{{ item.shopThree || '' }}-{{ item.siteName || '' }}</view
         >
       </view>
       <view class="proxy-ele" :class="item.isDisabled ? 'disabled' : ''">{{ item.eleNo }}</view>
       <view class="proxy-middle" :class="item.isDisabled ? 'disabled' : ''"
-        >网点报价：{{ siteUnitPrice ? `¥${siteUnitPrice}` : '未设置' }} | 我的报价：{{
-          unitPrice ? `¥${unitPrice}` : '未设置'
+        >网点报价：{{ item.siteUnitPrice ? `¥${item.siteUnitPrice}` : '未设置' }} | 我的报价：{{
+          item.unitPrice ? `¥${item.unitPrice}` : '未设置'
         }}</view
       >
       <view class="tags" v-if="!item.isDisabled">
@@ -44,7 +42,7 @@
         >
       </view>
       <view class="tags" v-else>
-        <span style="color: #EB2A33;fontSize: 24rpx;" v-if="item.settlementMode !== 'spot'"
+        <span v-if="item.settlementMode === 'offlineMonthly'" style="color: #EB2A33;fontSize: 24rpx;"
           >线下结算的面单不可代客户充值</span
         >
         <span style="color: #EB2A33;fontSize: 24rpx;" v-else>未设置报价的面单不可代客户充值</span>
@@ -107,11 +105,7 @@ export default {
 .proxy-bottom-btn {
   border: 2rpx solid #e0e1e3 !important;
 }
-.ellipsis {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+
 .proxy-item {
   width: 690rpx;
 
@@ -154,6 +148,11 @@ export default {
         color: #1f2835;
         .content-title-active {
           color: #006aff;
+        }
+        &.ellipsis {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
       }
     }

@@ -154,6 +154,7 @@ export const qrcodeMixin = {
           result.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
           result.eleNo = element.eleNo
           result.shopName = element.shopName
+          result.rechargeScene = this.rechargeScene
           priceArr.push(result)
           const platformLogo = that.getPlatformLogo(element.eleSheetType)
           element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
@@ -167,6 +168,7 @@ export const qrcodeMixin = {
             settlementMode: result.settlementMode,
             unitPrice: result.unitPrice,
             siteUnitPrice: result.siteUnitPrice,
+            rechargeScene: this.rechargeScene,
             numText: '',
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,

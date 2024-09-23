@@ -272,7 +272,8 @@ export default {
       contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
       topH: 120,
       options: {},
-      isProxyChecked: false
+      isProxyChecked: false,
+      rechargeScene: 'proxy' //本页面是代客充值 标示
     }
   },
   computed: {
@@ -375,18 +376,22 @@ export default {
           if (
             (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && (result.unitPrice || result.unitPrice === 0)) ||
             (result.settlementMode === PAY_TYPE.SPOT &&
-              ((result.rechargeScene !== 'proxy' && result.unitPrice) ||
-                (result.rechargeScene === 'proxy' && result.siteUnitPrice)))
+              ((that.rechargeScene !== 'proxy' && result.unitPrice) ||
+                (that.rechargeScene === 'proxy' && result.siteUnitPrice)))
           ) {
             let isSame = true
+            let isSameSite = true
             that.mulPayPrice.forEach(element => {
               if (element.settlementMode !== result.settlementMode) {
                 isSame = false
               }
+              if (element.siteCode !== item.siteCode) {
+                isSameSite = false
+              }
             })
-            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame) {
+            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame && isSameSite) {
               that.handlerMulPayPriceAndSheet(result, index, item)
-            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame) {
+            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame && isSameSite) {
               // 批量选择面单时，需要校验下面单是否有支付宝进件信息
               if (this.isAlipay && result.payTypeList) {
                 let tips = ''
@@ -428,8 +433,8 @@ export default {
                     that.titleTips = '市场部账号与普通电子面单'
                     that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                   } else {
-                    that.titleTips = '与已选面单支付宝账号不同'
-                    that.contentTips = '该面单与已选面单支付宝付款账号不相同，无法同批次充值'
+                    that.titleTips = '温馨提示'
+                    that.contentTips = '与已选面单支付宝付款账号不同，无法同批次充值'
                   }
                   // 弹窗提示
                   that.$refs.dialogPayType.open()
@@ -445,12 +450,20 @@ export default {
                 }
                 that.handlerMulPayPriceAndSheet(result, index, item)
               }
-            } else {
-              that.titleTips = '与已选面单结算方式不同'
-              that.contentTips =
-                '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
+            }
+            if (!isSameSite) {
+              that.titleTips = '温馨提示'
+              that.contentTips = '与已选面单所属网点不同，无法同批次充值'
               // 弹窗提示
               this.$refs.dialogPayType.open()
+              return
+            }
+            if (!isSame) {
+              that.titleTips = '温馨提示'
+              that.contentTips = '与已选面单结算方式不同，无法同批次充值'
+              // 弹窗提示
+              this.$refs.dialogPayType.open()
+              return
             }
           }
         } else {
@@ -472,6 +485,10 @@ export default {
     handlerMulPayPriceAndSheet(result, index, item) {
       const that = this
       result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
+      result.siteCode = item.siteCode
+      result.eleNo = item.eleNo
+      result.shopName = item.shopName
+      result.rechargeScene = this.rechargeScene
       // 未选中的面单点击储存报价数据
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
       if (idex < 0) {
@@ -487,6 +504,7 @@ export default {
             settlementMode: result.settlementMode,
             unitPrice: result.unitPrice,
             siteUnitPrice: result.siteUnitPrice,
+            rechargeScene: this.rechargeScene,
             numText: '',
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,
@@ -525,7 +543,7 @@ export default {
       const params = {
         electronicAccount: sheet.eleNo,
         siteCode: sheet.siteCode,
-        rechargeScene: 'proxy'
+        rechargeScene: this.rechargeScene
       }
       return new Promise((resolve, reject) => {
         getPayPrice(params)
@@ -606,6 +624,7 @@ export default {
             element.isSelect = false
           }
           element.isDisabled = !(element.siteUnitPrice && element.settlementMode === PAY_TYPE.SPOT)
+          element.eleThree = element.eleNo || ''
           that.getHightLightWord(element)
 
           return {
@@ -727,7 +746,6 @@ export default {
     },
     steps() {
       const noticeAlertOpen = uni.getStorageSync('noticeAlertOpen') === '1' || false
-      console.log('----noticeAlertOpen:', noticeAlertOpen)
       if (noticeAlertOpen) {
         this.handleProxyConfirm()
         return
@@ -745,6 +763,7 @@ export default {
       if (this.isProxyChecked) {
         uni.setStorageSync('noticeAlertOpen', '1')
       }
+      this.$refs.confirmSelectElect.close()
       this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
       this.selectMulList = this.removeDuplicate(this.selectMulList)
       // 储存选中面单
@@ -753,10 +772,24 @@ export default {
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
       this.SET_MUL_PAY_PRICE_SITE(payPrices)
       uni.navigateTo({
-        url: this.$urls.MULCREATEORDER
+        url: `${this.$urls.MULCREATEORDER}?from=proxyCustomer&rechargeScene=proxy`
+      })
+    },
+    clearSelectSheet() {
+      this.mulPayPrice = []
+      this.selectMulList = []
+      this.sheetList.forEach((item, index) => {
+        Object.assign(item, {
+          ...item,
+          isSelect: false
+        })
       })
     },
     regainSelectSheet(item) {
+      if (this.selectMulList && this.selectMulList.length <= 1) {
+        showTip('需至少保留一个面单', '', 2000)
+        return
+      }
       // 已选中的面单从报价数组中去除当前点击面单的报价信息
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === item.eleShopAndSiteName)
       if (idex >= 0) {
@@ -796,15 +829,7 @@ export default {
       this.$refs.dialogPayType.close()
     },
     confirmSelectedElect() {
-      this.$refs.confirmSelectElect.close()
-      // 储存选中面单
-      const arr = JSON.parse(JSON.stringify(this.selectMulList))
-      const payPrices = JSON.parse(JSON.stringify(this.mulPayPrice))
-      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
-      this.SET_MUL_PAY_PRICE_SITE(payPrices)
-      uni.navigateTo({
-        url: this.$urls.MULCREATEORDER
-      })
+      this.steps()
     },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')

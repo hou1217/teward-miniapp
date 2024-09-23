@@ -40,6 +40,13 @@
       v-if="((currentIndex == 0 || currentIndex == 1) && pro === 'buySheet') || pro === 'proxyCustomer'"
       class="query-box"
     >
+      <view class="search" v-if="pro === 'proxyCustomer'">
+        <image
+          class="search-img"
+          src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
+          mode="aspectFit"
+        />
+      </view>
       <input
         v-model="nameValue"
         type="text"
@@ -86,7 +93,7 @@
         v-model="proxyNameValue"
         type="text"
         class="query-input"
-        placeholder="请输入客户名称搜索"
+        placeholder="请输入客户名称/客户编码"
         :focus="isProxyFocus"
         :enableNative="false"
         placeholder-style="color:#999DA3;font-weight:400;font-size:28rpx;"
@@ -457,6 +464,7 @@ export default {
       this.openAccount()
     },
     openAccount() {
+      if (this.channelArr && this.channelArr.length <= 1) return
       let isSelect = !this.selectH
       if (isSelect) {
         isSelect = Number(this.channelArr.length) * 110
@@ -577,6 +585,21 @@ export default {
     margin-top: 19rpx;
     background: #f2f3f5;
     border-radius: 34rpx;
+
+    .search {
+      width: 32rpx;
+      height: 32rpx;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .search-img {
+        width: 100%;
+        height: 100%;
+      }
+    }
     .query-input {
       flex: 1;
       font-size: 28rpx;
