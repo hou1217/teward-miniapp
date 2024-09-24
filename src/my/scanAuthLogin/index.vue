@@ -5,6 +5,7 @@
 <script>
 import { wxGetUserInfo, wxLogin, miniappLogin } from '../../utils/service'
 import { loginApi } from '@/api/authMiniCodeLogin/authMiniCodeLogin'
+import { parseScene } from '../../utils/util'
 
 const app = getApp()
 export default {
@@ -15,11 +16,13 @@ export default {
     }
   },
   onLoad(options) {
+    console.log(options)
     const scene = decodeURIComponent(options.scene)
+    const query = parseScene(scene)
     uni.showLoading({
       mask: true
     })
-    if (scene) {
+    if (!query.f || !query.t) {
       return uni.reLaunch({
         url: '/pages/index/index?scanLogin=二维码参数错误'
       })
