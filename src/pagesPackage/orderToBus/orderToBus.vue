@@ -247,6 +247,7 @@ export default {
   },
   data() {
     return {
+      scanTimeout: null,
       orderNum: 0,
       printerInfo: {},
       isSetPrint: false,
@@ -303,6 +304,13 @@ export default {
     if (sendingCodeId) {
       this.getSendingCodeInfo(sendingCodeId)
     }
+  },
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+    this.clearScanTimeout()
+    this.stopBluetoothDevicesDiscovery()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -424,64 +432,109 @@ export default {
         }
       })
     },
+    /**
+     * 停止搜索&更新状态
+     */
+    stopBluetoothDevicesDiscovery() {
+      this.clearScanTimeout()
+      uni.stopBluetoothDevicesDiscovery()
+    },
     submitToPrint() {
       const that = this
       const params = this.hasAddressMes()
       if (!params) return
       if (that.printerInfo.flag === 0) {
+        uni.showLoading({
+          title: '检查打印机...',
+          mask: true
+        })
         bleUtil
           .checkBluetoothAdapterAvailable()
           .then(async res => {
             console.log('checkBluetoothAdapterAvailable===========', res)
             if (res.available) {
-              await bleUtil.closeBL()
-              bleUtil
-                .createBLEConnection(that.printerInfo)
-                .then(resCon => {
-                  console.log('createBLEConnection======', resCon)
-                  this.addSendingCodeOrder(true)
-                  uni.onBLEConnectionStateChange(resChange => {
-                    console.log('蓝牙连接状态变化', resChange)
+              if (!this.state.connectedPrinter) {
+                this.scanTimeout = setTimeout(function() {
+                  console.log('scanTimeout =============')
+                  uni.hideLoading()
+                  that.stopBluetoothDevicesDiscovery()
+                  that.showModal('附近没有搜索到打印机，请尝试重启打印机')
+                }, 30000)
+                bleUtil.startDiscovery(
+                  false,
+                  devices => {
+                    console.log('bleUtil.startDiscovery==========', devices)
+                    // 停止搜索变量赋值
+                    if (devices && devices.length > 0) {
+                      devices.forEach(async item => {
+                        if (item.name === that.printerInfo.deviceLabel) {
+                          this.clearScanTimeout()
+                          that.stopBluetoothDevicesDiscovery()
+                          that.printerInfo.deviceId = item.deviceId
+                          console.log('item.deviceId====', item.deviceId)
+                          console.log('that.printerInfo.deviceLabel====', that.printerInfo.deviceLabel)
+                          await bleUtil.closeBL()
+                          bleUtil
+                            .createBLEConnection(that.printerInfo)
+                            .then(resCon => {
+                              console.log('createBLEConnection======', resCon)
+                              this.addSendingCodeOrder(true)
+                              uni.onBLEConnectionStateChange(resChange => {
+                                console.log('蓝牙连接状态变化', resChange)
 
-                    if (!resChange.connected) {
-                      app.globalData.store.dispatch('setState', {
-                        connectedPrinter: null
+                                if (!resChange.connected) {
+                                  app.globalData.store.dispatch('setState', {
+                                    connectedPrinter: null
+                                  })
+                                }
+                              })
+                            })
+                            .catch(err => {
+                              const errMsg = (err && err.errMsg) || ''
+                              const errCode = (err && err.errCode) || ''
+                              uni.hideLoading()
+                              if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
+                                uni.showModal({
+                                  showCancel: false,
+                                  title: '连接失败',
+                                  content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                                  confirmColor: '#0659EE'
+                                })
+                              } else {
+                                uni.showModal({
+                                  showCancel: true,
+                                  title: '',
+                                  content: '您未连接打印机，是否先连接打印机',
+                                  cancelText: '直接下单',
+                                  confirmText: '去连接',
+                                  confirmColor: '#0659EE',
+                                  success: res => {
+                                    if (res.confirm) {
+                                      this.printSelect()
+                                    }
+                                    if (res.cancel) {
+                                      this.addSendingCodeOrder(false)
+                                    }
+                                  }
+                                })
+                              }
+
+                              console.warn('连接蓝牙失败', err)
+                            })
+                        }
                       })
                     }
-                  })
-                })
-                .catch(err => {
-                  const errMsg = (err && err.errMsg) || ''
-                  const errCode = (err && err.errCode) || ''
-                  uni.hideLoading()
-                  if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
-                    uni.showModal({
-                      showCancel: false,
-                      title: '连接失败',
-                      content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
-                      confirmColor: '#0659EE'
-                    })
-                  } else {
-                    uni.showModal({
-                      showCancel: true,
-                      title: '',
-                      content: '您未连接打印机，是否先连接打印机',
-                      cancelText: '直接下单',
-                      confirmText: '去连接',
-                      confirmColor: '#0659EE',
-                      success: res => {
-                        if (res.confirm) {
-                          this.printSelect()
-                        }
-                        if (res.cancel) {
-                          this.addSendingCodeOrder(false)
-                        }
-                      }
-                    })
+                  },
+                  () => {
+                    uni.hideLoading()
+                    that.showModal('手机蓝牙未开启,请先开启蓝牙后重新搜索')
+                    that.clearScanTimeout()
+                    that.stopBluetoothDevicesDiscovery()
                   }
-
-                  console.warn('连接蓝牙失败', err)
-                })
+                )
+              } else {
+                await this.addSendingCodeOrder(true)
+              }
             } else {
               uni.hideLoading()
               if (res.errCode === 10001 || (res.errMsg && res.errMsg.indexOf('fail:not available') >= 0)) {
@@ -512,6 +565,15 @@ export default {
           })
       } else {
         this.addSendingCodeOrder(true)
+      }
+    },
+    /**
+     * 清除搜索定时器
+     */
+    clearScanTimeout() {
+      if (this.scanTimeout != null) {
+        clearTimeout(this.scanTimeout)
+        this.scanTimeout = null
       }
     },
     showModal(errMsg, title) {
