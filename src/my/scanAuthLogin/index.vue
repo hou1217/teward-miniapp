@@ -12,7 +12,8 @@ export default {
   data() {
     return {
       mobile: '',
-      status: 0
+      status: 0,
+      key: ''
     }
   },
   onLoad(options) {
@@ -29,6 +30,7 @@ export default {
         url: '/pages/index/index?scanLogin=二维码参数错误'
       })
     }
+    this.key = query.t
     const mobile = app.globalData.store.getters.mobile
 
     if (!mobile) {
@@ -39,7 +41,7 @@ export default {
           if (res) {
             console.log(res)
             this.mobile = getApp().globalData.store.getters.mobile
-            this.authMiniCode(scene)
+            this.authMiniCode()
           } else {
             this.status = 1
             uni.navigateTo({
@@ -56,16 +58,16 @@ export default {
         })
     } else {
       this.mobile = mobile
-      this.authMiniCode(scene)
+      this.authMiniCode()
     }
   },
   onShow() {},
   methods: {
-    async authMiniCode(scene) {
+    async authMiniCode() {
       const { status, message } = await loginApi({
         loginType: '22',
         landingQrLoginReq: {
-          key: scene
+          key: this.key
         }
       }).catch(e => {
         console.log('authQrcode', e)
