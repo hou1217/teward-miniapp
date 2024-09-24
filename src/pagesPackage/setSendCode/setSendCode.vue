@@ -34,7 +34,8 @@
                   </view> -->
                   <view class="setPersionMes" @tap="setSendPersonMes">
                     <text class="sendadress">{{
-                      sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
+                      `${sendAddressMes.name} ${sendAddressMes.phone} ${sendAddressMes.province ||
+                        ''}${sendAddressMes.city || ''}${sendAddressMes.district || ''}${sendAddressMes.address || ''}`
                     }}</text
                     ><text class="editicon"></text>
                   </view>
@@ -206,7 +207,7 @@ export default {
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
     const { sendAddressMes, setStatus } = currPage.data
-
+    console.log('------sendAddressMes:', JSON.parse(JSON.stringify(sendAddressMes)))
     if (sendAddressMes?.province && setStatus) {
       this.sendAddressMes = sendAddressMes
       this.setStatus = setStatus
