@@ -9,6 +9,7 @@
       @focusProxyInput="focusProxyInput"
       @blurInput="blurInput"
       @input="changeModel"
+      @selectChannel="selectChannel"
       @openAccount="openAccount"
     ></search-tabs>
     <zto-year-activity-banner
@@ -323,6 +324,15 @@ export default {
       }
     },
     'objModel.siteChecked': {
+      immediate: true,
+      handler(val) {
+        if (this.loginStauts && !this.isFirstLoad) {
+          this.mescroll && this.mescroll.scrollTo(0)
+          this.mescroll && this.mescroll.triggerDownScroll()
+        }
+      }
+    },
+    'objModel.accountChecked': {
       immediate: true,
       handler(val) {
         if (this.loginStauts && !this.isFirstLoad) {
@@ -1159,6 +1169,10 @@ export default {
     },
     openAccount(e) {
       this.$set(this.objModel, 'selectH', e)
+    },
+    selectChannel(e) {
+      this.$set(this.objModel, 'accountChecked', e)
+      this.hideDropdownList()
     },
     // 校验是否展示代客充值入口
     checkDisplayProxy() {

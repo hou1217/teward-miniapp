@@ -128,7 +128,7 @@
         >
           <text class="tui-item-txt">{{ item.desc }}</text>
           <image
-            v-if="item.selected"
+            v-if="accountChecked.empCode === item.empCode"
             class="tui-item-img"
             src="https://fscdn.zto.com/fs41/M00/F5/7E/CgRRbWbjpKmAUZqTAAAC4hfHVXc098.png"
             mode="aspectFit"
@@ -442,26 +442,27 @@ export default {
       }
       this.channelArr = arr
       this.accountChecked = accountChecked
-      this.selectH = 0
-      const objModel = {
-        keyword: this.nameValue,
-        proxyKeyword: '',
+      // this.selectH = 0
+      // const objModel = {
+      //   keyword: this.nameValue,
+      //   proxyKeyword: '',
 
-        showMul: this.showMul,
-        showProxyCustomer: this.isShowProxyCustomer,
+      //   showMul: this.showMul,
+      //   showProxyCustomer: this.isShowProxyCustomer,
 
-        isFocus: this.isFocus,
-        isProxyFocus: this.isProxyFocus,
+      //   isFocus: this.isFocus,
+      //   isProxyFocus: this.isProxyFocus,
 
-        currentIndex: this.currentIndex,
-        selectH: this.selectH,
-        siteChecked: this.siteChecked,
-        accountChecked: this.accountChecked,
-        channelArr: this.channelArr,
-        pro: this.pro
-      }
-      this.$emit('input', objModel)
-      this.openAccount()
+      //   currentIndex: this.currentIndex,
+      //   selectH: this.selectH,
+      //   siteChecked: this.siteChecked,
+      //   accountChecked: accountChecked,
+      //   channelArr: arr,
+      //   pro: this.pro
+      // }
+      // this.$emit('selectChannel', objModel)
+      this.$emit('selectChannel', accountChecked)
+      // this.openAccount()
     },
     openAccount() {
       // if (this.channelArr && this.channelArr.length <= 1) return
@@ -767,6 +768,7 @@ export default {
     font-weight: 400;
     color: #333333;
     line-height: 112px;
+    box-sizing: border-box;
     &:last-child {
       border-bottom: none;
     }
@@ -774,6 +776,9 @@ export default {
       color: #006aff;
     }
     .tui-item-txt {
+      flex: 1;
+      height: 112rpx;
+      line-height: 112rpx;
     }
     .tui-item-img {
       width: 32rpx;
