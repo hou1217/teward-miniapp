@@ -21,8 +21,10 @@ export default {
     console.log('onLaunch0:', obj)
     this.$zcat.trackEvent('冷启动')
     this.globalData.update()
-
-    this.globalData.query = obj.query
+    if (obj && obj.query) {
+      console.log('----onLaunch:', obj.query)
+      this.globalData.query = obj.query
+    }
     // this.globalData.query = query
     this.globalData.scene = obj.scene // 订单信息转指令所需要code
     loadRegionData() // 判断是否支持蓝牙
@@ -39,7 +41,11 @@ export default {
     this.loadSkinData()
     // #endif
   },
-  onShow() {
+  onShow(options) {
+    if (options && options.query) {
+      console.log('----onShow:', options)
+      this.globalData.query = options.query
+    }
     // #ifdef  MP-WEIXIN
     this.loadSkinData()
     // #endif

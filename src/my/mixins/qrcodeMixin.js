@@ -230,7 +230,7 @@ export const qrcodeMixin = {
       // 储存选中面单 报价
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(selectMulList)
       this.SET_MUL_PAY_PRICE_SITE(priceArr)
-      uni.navigateTo({
+      uni.redirectTo({
         url: `${this.$urls.MULCREATEORDER}?from=scanCode&rechargeScene=proxy`
       })
     },

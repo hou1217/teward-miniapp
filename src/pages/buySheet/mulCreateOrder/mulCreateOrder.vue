@@ -101,7 +101,7 @@
       </view>
       <view class="item-price">
         <view class="current-mount flex-c" @tap="refreshSheetAmount(item, index)">
-          <span>面单余额：</span>
+          <span>余额:</span>
           <span>{{ item.sheetAmount || item.sheetAmount === 0 ? item.sheetAmount : '--' }}</span>
           <image
             class="refresh2"
@@ -111,7 +111,7 @@
           />
         </view>
         <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit">
-          <span v-if="isProxy">网点报价{{ item.siteUnitPrice ? item.siteUnitPrice : '-' }}元/单</span>
+          <span v-if="isProxy">网点报价:¥{{ item.siteUnitPrice ? item.siteUnitPrice : '-' }}</span>
           <span v-else>{{ item.unitPrice ? item.unitPrice : '-' }}元/单</span>
         </view>
         <view v-else class="unit">{{ item.unitPrice || item.unitPrice === 0 ? item.unitPrice : '-' }}元/单</view>
@@ -1792,6 +1792,13 @@ export default {
             // 支付成功后清空页面数据
             setTimeout(() => {
               showTip('支付成功', '', 2000)
+            }, 1000)
+            that.clearSheetList()
+            this.toBuySheetHistory()
+          } else if (result.status === 1) {
+            // 支付成功后清空页面数据
+            setTimeout(() => {
+              showTip('支付失败，请重试', '', 2000)
             }, 1000)
             that.clearSheetList()
             this.toBuySheetHistory()
