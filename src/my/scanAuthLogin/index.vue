@@ -16,9 +16,11 @@ export default {
     }
   },
   onLoad(options) {
-    console.log(options)
-    const scene = decodeURIComponent(options.scene)
+    console.log(options.scene)
+    const scene = decodeURIComponent(decodeURIComponent(options.scene))
+    console.log(scene)
     const query = parseScene(scene)
+    console.log(query)
     uni.showLoading({
       mask: true
     })
@@ -61,8 +63,8 @@ export default {
   methods: {
     async authMiniCode(scene) {
       const { status, message } = await loginApi({
-        loginType: '02',
-        qrLoginReq: {
+        loginType: '22',
+        landingQrLoginReq: {
           key: scene
         }
       }).catch(e => {
