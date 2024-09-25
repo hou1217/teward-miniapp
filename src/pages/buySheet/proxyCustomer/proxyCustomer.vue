@@ -786,10 +786,10 @@ export default {
       })
     },
     regainSelectSheet(item) {
-      if (this.selectMulList && this.selectMulList.length <= 1) {
-        showTip('需至少保留一个面单', '', 2000)
-        return
-      }
+      // if (this.selectMulList && this.selectMulList.length <= 1) {
+      //   showTip('需至少保留一个面单', '', 2000)
+      //   return
+      // }
       // 已选中的面单从报价数组中去除当前点击面单的报价信息
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === item.eleShopAndSiteName)
       if (idex >= 0) {
