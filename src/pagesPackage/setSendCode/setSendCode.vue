@@ -34,7 +34,8 @@
                   </view> -->
                   <view class="setPersionMes" @tap="setSendPersonMes">
                     <text class="sendadress">{{
-                      sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
+                      `${sendAddressMes.name} ${sendAddressMes.phone} ${sendAddressMes.province ||
+                        ''}${sendAddressMes.city || ''}${sendAddressMes.district || ''}${sendAddressMes.address || ''}`
                     }}</text
                     ><text class="editicon"></text>
                   </view>
@@ -203,18 +204,18 @@ export default {
    */
   async onShow() {
     this.wxUer = uni.getStorageSync('shareUserInfo')
-    const pages = getCurrentPages()
-    const currPage = pages[pages.length - 1]
-    const { sendAddressMes, setStatus } = currPage.data
-
-    if (sendAddressMes?.province && setStatus) {
-      this.sendAddressMes = sendAddressMes
-      this.setStatus = setStatus
-      this.isNeedCheckAdress = false
-      await this.updateCodeAdress()
-      this.quertModelDetail(this.currentModel.encryptId)
-      return
-    }
+    // const pages = getCurrentPages()
+    // const currPage = pages[pages.length - 1]
+    // const { sendAddressMes, setStatus } = currPage.data
+    // console.log('------sendAddressMes:', JSON.parse(JSON.stringify(sendAddressMes)))
+    // if (sendAddressMes?.province && setStatus) {
+    //   this.sendAddressMes = sendAddressMes
+    //   this.setStatus = setStatus
+    //   this.isNeedCheckAdress = false
+    //   await this.updateCodeAdress()
+    //   this.quertModelDetail(this.currentModel.encryptId)
+    //   return
+    // }
     this.isBackCheck = true
     this.queryModelList()
     this.showGuide = !uni.getStorageSync('showGuide')
@@ -654,10 +655,14 @@ export default {
      * 跳转到 寄件码地址薄页面
      */
     setSendMes() {
+      // uni.navigateTo({
+      //   url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=5&address=${encodeURIComponent(
+      //     JSON.stringify(this.sendAddressMes)
+      //   )}`
+      // })
+      const that = this
       uni.navigateTo({
-        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=5&address=${encodeURIComponent(
-          JSON.stringify(this.sendAddressMes)
-        )}`
+        url: `/pagesActivity/modifySendCodeModel/modifySendCodeModel?mode=edit&encryptId=${that.currentModel.encryptId}`
       })
     },
 
