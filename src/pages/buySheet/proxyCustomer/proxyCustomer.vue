@@ -829,6 +829,10 @@ export default {
       this.$refs.dialogPayType.close()
     },
     confirmSelectedElect() {
+      if (this.selectMulList.length <= 0) {
+        showTip('请选择充值的面单', '', 2000)
+        return
+      }
       this.steps()
     },
     showWeixinNotSupport() {
