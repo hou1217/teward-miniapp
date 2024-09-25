@@ -172,7 +172,8 @@ export default {
       isLogin: false,
       isFirstSure: true,
       wxUser: {},
-      encryptId: null
+      encryptId: null,
+      setStatus: false
     }
   },
   computed: {
@@ -275,8 +276,10 @@ export default {
       const currPage = pages[pages.length - 1]
       if (currPage && currPage.data) {
         console.log(currPage.data)
-        if (currPage.data.sendAddressMes?.province) {
+        if (currPage.data.sendAddressMes?.province && currPage.data.setStatus) {
           const { name, phone, address, province, city, district } = currPage.data.sendAddressMes
+          this.setStatus = currPage.data.setStatus
+          this.setStatus = false
           this.$set(this.modifyForm, 'name', name)
           this.$set(this.modifyForm, 'phone', phone)
           this.$set(this.modifyForm, 'province', province)
