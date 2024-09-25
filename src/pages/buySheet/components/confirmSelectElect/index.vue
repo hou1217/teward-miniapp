@@ -18,7 +18,12 @@
             v-for="(item, index) in btnList"
             :key="index"
             class="btn"
-            :class="btnList.length === 1 ? 'btn-single' : ''"
+            :class="[
+              {
+                btnSingle: btnList.length === 1,
+                disabled: selectList.length <= 0 && item.event === 'confirmSelectedElect'
+              }
+            ]"
             @tap="triggerEvent(item)"
           >
             <text class="btn-txt">{{ item.name }}</text>
@@ -146,13 +151,17 @@ export default {
       background: #ffffff;
       border-radius: 44rpx;
       border: 1px solid #006aff;
-      &.btn-single {
+      &.btnSingle {
         width: 686rpx;
         height: 88rpx;
         background: #006aff;
         .btn-txt {
           color: #fff;
         }
+      }
+      &.disabled {
+        opacity: 0.5;
+        // pointer-events: none !important;
       }
       .btn-txt {
         color: #006aff;
