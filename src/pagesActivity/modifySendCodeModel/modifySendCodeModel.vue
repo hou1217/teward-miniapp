@@ -21,7 +21,49 @@
             ></zto-name-input>
           </view>
           <view class="itemWrap">
-            <view class="itemTitle">寄件信息</view>
+            <view class="itemTitle">
+              <view class="itemTitle-left">寄件信息</view>
+              <view class="info-book" @tap="getWxAddress">
+                <image
+                  class="info-book-img"
+                  src="https://fscdn.zto.com/fs41/M06/67/D6/CgRReWTcfZGAJpIAAAAIj_q8Byg794.png"
+                  mode=""
+                />
+                <view class="book-txt">地址簿</view>
+              </view>
+            </view>
+            <view class="tips">寄件姓名、手机号、地址可根据需要来填写某一项或全部信息</view>
+            <view>
+              <zto-name-input
+                ref="ztoNameInput"
+                v-model="modifyForm.name"
+                :isFocusName="fouceObj.isFocusName"
+                :title="'姓名'"
+                :maxlength="16"
+                :placeholdStr="'请输入姓名'"
+                :errName="errMsgObj.errName"
+                @tapInputName="tapInputName('isFocusName')"
+                @clearName="clearName('name')"
+                @input="inputName"
+                @blur="blurName1"
+              ></zto-name-input>
+            </view>
+            <view>
+              <zto-name-input
+                ref="ztoNameInput"
+                v-model="modifyForm.phone"
+                :isFocusName="fouceObj.isFocusTel"
+                :title="'手机号'"
+                :maxlength="16"
+                :inputType="'text'"
+                :placeholdStr="'请输入手机号或固话'"
+                :errName="errMsgObj.errTel"
+                @tapInputName="tapInputTel('isFocusTel')"
+                @clearName="clearPhone('phone')"
+                @input="inputTel"
+                @blur="blurTel"
+              ></zto-name-input>
+            </view>
             <view class="address-wrap">
               <view class="address-left">
                 <view class="form-item">
@@ -85,9 +127,10 @@
 import region from '@/components/region/region'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { locationCommon } from '@/pagesPackage/common/mixins/locationCommon'
-import { debounce, validateAddress, parseAddAddress, isHasInfo, showTip } from '@/utils/util'
+import { debounce, validateAddress, parseAddAddress, isHasInfo, showTip, isVirtualTelS } from '@/utils/util'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import iIcon from '@/components/icon/index'
+import { REGEXP } from '@/utils/validation'
 
 import { filterSpace, filterEmoji } from '@/utils/regExps'
 import { createSendingCodeTemplateApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
@@ -98,9 +141,11 @@ export default {
   mixins: [commonMixin, locationCommon],
   data() {
     return {
-      isFocusName: false, // 是否聚焦 模版名
       isFocusAddress: false, // 是否聚焦 地址
+      mobileRules: REGEXP.mobileOrPhone,
       modifyForm: {
+        name: null,
+        phone: null,
         templateName: null,
         address: null,
         province: null,
@@ -110,10 +155,14 @@ export default {
       goodsInfo: {},
       fouceObj: {
         templateName: false,
-        address: false
+        address: false,
+        isFocusName: false, // 是否聚焦 姓名
+        isFocusTel: false
       },
       errMsgObj: {
+        templateName: '',
         errName: '',
+        errTel: '',
         errRegion: '',
         errAddress: ''
       },
@@ -226,6 +275,16 @@ export default {
       const currPage = pages[pages.length - 1]
       if (currPage && currPage.data) {
         console.log(currPage.data)
+        if (currPage.data.sendAddressMes?.province) {
+          const { name, phone, address, province, city, district } = currPage.data.sendAddressMes
+          this.$set(this.modifyForm, 'name', name)
+          this.$set(this.modifyForm, 'phone', phone)
+          this.$set(this.modifyForm, 'province', province)
+          this.$set(this.modifyForm, 'city', city)
+          this.$set(this.modifyForm, 'district', district)
+
+          this.$set(this.modifyForm, 'address', address)
+        }
       }
     },
     confirmRegion() {
@@ -250,6 +309,12 @@ export default {
     taptemplateName(key) {
       this.$set(this.fouceObj, key, true)
     },
+    tapInputName(key) {
+      this.$set(this.fouceObj, key, true)
+    },
+    tapInputTel(key) {
+      this.$set(this.fouceObj, key, true)
+    },
     blurName() {
       console.log('this.modifyForm', this.modifyForm)
       this.validateName()
@@ -257,8 +322,21 @@ export default {
         this.$set(this.fouceObj, 'templateName', false)
       }, 300)
     },
+    blurName1() {
+      console.log('this.modifyForm', this.modifyForm)
+      this.validateName1()
+      setTimeout(() => {
+        this.$set(this.fouceObj, 'name', false)
+      }, 100)
+    },
     // 清空模版名
     cleartemplateName(key) {
+      this.$set(this.modifyForm, key, null)
+    },
+    clearName(key) {
+      this.$set(this.modifyForm, key, null)
+    },
+    clearPhone(key) {
       this.$set(this.modifyForm, key, null)
     },
     inputtemplateName(e) {
@@ -266,6 +344,14 @@ export default {
       let val = e
       val = filterSpace(filterEmoji(val))
       this.$set(this.modifyForm, 'templateName', val)
+    },
+    inputName(e) {
+      let val = e.trim()
+      val = filterSpace(filterEmoji(val))
+      if (val && val.length > 15) {
+        val = val.slice(0, 15)
+      }
+      this.$set(this.modifyForm, 'name', val)
     },
     validateName() {
       const { templateName } = this.modifyForm
@@ -280,6 +366,52 @@ export default {
       }
       this.$set(this.errMsgObj, 'templateName', null)
       return true
+    },
+    // 校验表单-姓名
+    validateName1() {
+      const { name } = this.modifyForm
+      let errName
+      if (!name) {
+        errName = '请填写姓名'
+      } else if (name && name.length > 16) {
+        errName = '姓名不能超过16个字'
+      }
+      this.$set(this.errMsgObj, 'errName', errName)
+    },
+    inputTel: debounce(function(e) {
+      const tel = e
+      const phoneStr = filterSpaceAll(tel).replace(/[^0-9-]/g, '')
+      this.$set(this.modifyForm, 'phone', phoneStr)
+      this.validateTel()
+    }, 100),
+    blurTel() {
+      const tel = this.modifyForm.phone
+      this.$nextTick(() => {
+        this.$set(this.modifyForm, 'phone', filterSpaceAll(tel).replace(/[^0-9-]/g, ''))
+        this.validateTel()
+      })
+      setTimeout(() => {
+        this.$set(this.errMsgObj, 'isFocusTel', false)
+      }, 100)
+    },
+    // 校验表单-电话
+    validateTel() {
+      const { phone } = this.modifyForm
+      let errTel
+      const zes = `(${this.mobileRules})`
+      const reg = new RegExp(zes, 'gi')
+      const credFlag = reg.exec(phone)
+      // const reg = new RegExp(String.raw`${this.mobileRules}`, 'g')
+      console.log('RegExp =====', reg)
+      if (!phone) {
+        errTel = '请填写手机号'
+        this.$set(this.errMsgObj, 'errTel', errTel)
+      } else if (!isVirtualTelS(phone) && !credFlag) {
+        errTel = '手机号格式有误'
+        this.$set(this.errMsgObj, 'errTel', errTel)
+      } else {
+        this.$set(this.errMsgObj, 'errTel', null)
+      }
     },
     // 校验表单-省市区
     validateRegion() {
@@ -348,48 +480,59 @@ export default {
       }
       return false
     },
-    async submitBtn() {
-      if (await this.validateForm()) {
-        const { templateName, address, province, city, district } = this.modifyForm
-        const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
-        const params = {
-          templateName,
-          sendProv: province,
-          sendCity: city,
-          sendCountry: district,
-          sendAddress: address,
-          topayMoney: daofuMoney || null,
-          insureMoney: baojiaMoney || null,
-          collectionMoney: daishouMoney || null,
-          weight,
-          quantity: packageCount,
-          goodsTitle: goodsType,
-          creatorHeadAddress: this.wxUser.avatarUrl,
-          creatorNickName: this.wxUser.nickName
-        }
-        let api = createSendingCodeTemplateApi
-        if (this.mode === 'edit') {
-          api = updateSendingCodeApi
-          params.encryptId = this.encryptId
-          params.updateScene = 'edit'
-        }
-        console.log('params', params)
-        try {
-          const { status, message } = await api(params)
-          if (status) {
-            uni.showToast({
-              title: '操作成功',
-              icon: 'none'
-            })
-            uni.navigateBack()
-          } else {
-            uni.showToast({
-              title: message,
-              icon: 'none'
-            })
-          }
-        } catch (error) {}
+    getWxAddress() {
+      uni.navigateTo({
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=11&address=${encodeURIComponent(
+          JSON.stringify(this.modifyForm)
+        )}`
+      })
+    },
+    submitBtn: debounce(async function(e) {
+      const flag = await this.validateForm()
+      if (flag) {
+        this.submit()
       }
+    }, 300),
+    async submit() {
+      const { templateName, address, province, city, district } = this.modifyForm
+      const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
+      const params = {
+        templateName,
+        sendProv: province,
+        sendCity: city,
+        sendCountry: district,
+        sendAddress: address,
+        topayMoney: daofuMoney || null,
+        insureMoney: baojiaMoney || null,
+        collectionMoney: daishouMoney || null,
+        weight,
+        quantity: packageCount,
+        goodsTitle: goodsType,
+        creatorHeadAddress: this.wxUser.avatarUrl,
+        creatorNickName: this.wxUser.nickName
+      }
+      let api = createSendingCodeTemplateApi
+      if (this.mode === 'edit') {
+        api = updateSendingCodeApi
+        params.encryptId = this.encryptId
+        params.updateScene = 'edit'
+      }
+      console.log('params', params)
+      try {
+        const { status, message } = await api(params)
+        if (status) {
+          uni.showToast({
+            title: '操作成功',
+            icon: 'none'
+          })
+          uni.navigateBack()
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+      } catch (error) {}
     }
   }
 }
