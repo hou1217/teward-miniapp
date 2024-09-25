@@ -480,7 +480,7 @@ export default {
           'address.sendAddress': item.address
         })
         console.log(lastPage.data.address)
-      } else if (this.mode === 5 || this.mode === 11) {
+      } else if (this.mode === 5) {
         lastPage.setData({
           setStatus: true,
           sendAddressMes: {
