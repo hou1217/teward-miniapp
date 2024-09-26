@@ -552,6 +552,13 @@ export default {
     app.globalData.zcatTrack('批量充值下单页', '面单充值')
     this.options = options
   },
+  onReady() {
+    if (this.isProxy) {
+      uni.setNavigationBarTitle({
+        title: '代客户充值'
+      })
+    }
+  },
   async onShow() {
     app.globalData.zcatTrack('批量充值下单页', '下单页')
     // 判断是否登录

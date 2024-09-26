@@ -50,6 +50,7 @@
       "
       class="result-list"
     >
+      <!-- :isRefresh="tabIndex === 2 ? true : false" -->
       <zto-list-empty
         :bgColor="'#f5f8fc'"
         :titleColor="'#1F2835'"
@@ -59,7 +60,6 @@
             ? '请检查客户名称/编码是否正确'
             : '请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息'
         "
-        :isRefresh="tabIndex === 2 ? true : false"
         @refresh="refresh"
       ></zto-list-empty>
     </view>

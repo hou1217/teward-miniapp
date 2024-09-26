@@ -4,7 +4,7 @@
       <text class="tab-one-txt">{{ stateName }}</text>
       <view class="arrow" :class="activeIndex === 0 ? 'arrow-up' : ''"></view>
     </view>
-    <view class="tab-two" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
+    <view class="tab-two ellipsis" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
       {{ timeName }}
       <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
     </view>
@@ -523,6 +523,7 @@ export default {
 
   .tab-two {
     flex: 1;
+    width: calc(100% / 4);
     height: 68rpx;
     display: flex;
     align-items: center;
@@ -533,6 +534,18 @@ export default {
     line-height: 68rpx;
     text-align: center;
     justify-content: center;
+
+    &.ellipsis {
+      /* 强制转换成一行显示 */
+      white-space: nowrap;
+      /* 去除超出盒子的文本 */
+      overflow: hidden;
+      /* 省略超出盒子的文本 */
+      text-overflow: ellipsis;
+    }
+    .arrow {
+      margin-left: 1px !important;
+    }
   }
   .active-color {
     color: #006aff;
