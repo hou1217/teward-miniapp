@@ -131,9 +131,9 @@ import { debounce, validateAddress, parseAddAddress, isHasInfo, showTip, isVirtu
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import iIcon from '@/components/icon/index'
 import { REGEXP } from '@/utils/validation'
-
-import { filterSpace, filterEmoji } from '@/utils/regExps'
+import { filterSpace, filterEmoji, filterSpaceAll } from '@/utils/regExps'
 import { createSendingCodeTemplateApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
 export default {
   name: 'AddModel',
@@ -191,6 +191,7 @@ export default {
   },
   watch: {},
   onLoad(options) {
+    this.geOptions()
     if (options && options.encryptId) {
       this.mode = options.mode
       this.encryptId = options.encryptId
@@ -215,6 +216,18 @@ export default {
   },
   onUnload() {},
   methods: {
+    // 获取极速理赔是否可支持
+    geOptions() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.orderPhoneRegex'
+      }).then(res => {
+        if (res.status) {
+          this.mobileRules = res.result || REGEXP.mobileOrPhone
+        } else {
+          this.mobileRules = REGEXP.mobileOrPhone
+        }
+      })
+    },
     // 进入物品信息
     goObjectInfo() {
       uni.navigateTo({
@@ -234,6 +247,8 @@ export default {
           this.modifyForm.city = result?.sendCity
           this.modifyForm.district = result?.sendCountry
           this.modifyForm.address = result?.sendAddress
+          this.modifyForm.name = result?.sendName
+          this.modifyForm.phone = result?.sendMobile
 
           this.$set(this.goodsInfo, 'weight', result.weight)
           this.$set(this.goodsInfo, 'goodsType', result.goodsTitle)
@@ -400,21 +415,27 @@ export default {
     // 校验表单-电话
     validateTel() {
       const { phone } = this.modifyForm
+      console.log('RegExp =====0', phone)
       let errTel
       const zes = `(${this.mobileRules})`
+      console.log('RegExp =====1', zes)
       const reg = new RegExp(zes, 'gi')
       const credFlag = reg.exec(phone)
       // const reg = new RegExp(String.raw`${this.mobileRules}`, 'g')
-      console.log('RegExp =====', reg)
+      console.log('RegExp =====2', reg)
+      console.log('RegExp =====3', credFlag)
       if (!phone) {
         errTel = '请填写手机号'
         this.$set(this.errMsgObj, 'errTel', errTel)
+        return false
       } else if (!isVirtualTelS(phone) && !credFlag) {
         errTel = '手机号格式有误'
         this.$set(this.errMsgObj, 'errTel', errTel)
+        return false
       } else {
         this.$set(this.errMsgObj, 'errTel', null)
       }
+      return true
     },
     // 校验表单-省市区
     validateRegion() {
@@ -492,11 +513,16 @@ export default {
     },
     submitBtn: debounce(async function(e) {
       const flag = await this.validateForm()
+
       if (flag) {
         this.submit()
       }
     }, 300),
     async submit() {
+      const flagPhone = await this.validateTel()
+      if (this.modifyForm.phone && !flagPhone) {
+        return
+      }
       const { templateName, address, province, city, district, name, phone } = this.modifyForm
       const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
       const params = {
