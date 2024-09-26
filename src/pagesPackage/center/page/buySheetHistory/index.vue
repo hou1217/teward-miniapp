@@ -1009,7 +1009,8 @@ export default {
               minBuyCount: result.minBuyCount,
               eleShopAndSiteName: result.eleShopAndSiteName,
               shopAndSiteName: result.shopAndSiteName,
-              errorTips: ''
+              errorTips: '',
+              totalFee: ''
             })
             const selectMulListCopy = this.removeDuplicate([item])
             const priceArrCopy = this.removeDuplicate(priceArr)
