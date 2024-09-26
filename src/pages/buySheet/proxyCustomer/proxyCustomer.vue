@@ -270,7 +270,7 @@ export default {
       mulSheetArr: [],
       titleTips: '与已选面单结算方式不同',
       contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
-      topH: 120,
+      topH: 108,
       options: {},
       isProxyChecked: false,
       rechargeScene: 'proxy' //本页面是代客充值 标示

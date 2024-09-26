@@ -161,7 +161,7 @@ export default {
       }
       &.disabled {
         opacity: 0.5;
-        // pointer-events: none !important;
+        pointer-events: none !important;
       }
       .btn-txt {
         color: #006aff;

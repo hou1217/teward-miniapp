@@ -37,18 +37,14 @@
         }}</view
       >
       <view class="tags" v-if="!item.isDisabled">
-        <span style="color: #006aff;fontSize: 22rpx;padding: 4rpx 8rpx;background: #E6F0FF;borderRadius: 4rpx;"
-          >现结</span
-        >
-        <span
+        <view style="color: #006aff;fontSize: 22rpx;background: #E6F0FF;borderRadius: 4rpx;">现结</view>
+        <view
           v-if="item.salesmanName"
-          style="color: #006aff;fontSize: 22rpx;padding: 4rpx 8rpx;background: #E6F0FF;borderRadius: 4rpx;marginLeft:16rpx;"
-          >分润</span
+          style="color: #006aff;fontSize: 22rpx;background: #E6F0FF;borderRadius: 4rpx;marginLeft:16rpx;"
+          >分润</view
         >
-        <span
-          v-else
-          style="color: #1F2835;fontSize: 22rpx;padding: 4rpx 8rpx;background: #F2F3F5;borderRadius: 4rpx;marginLeft:16rpx;"
-          >不分润</span
+        <view v-else style="color: #1F2835;fontSize: 22rpx;background: #F2F3F5;borderRadius: 4rpx;marginLeft:16rpx;"
+          >不分润</view
         >
       </view>
       <view class="tags" v-else>
@@ -127,7 +123,7 @@ export default {
   background: #fff;
   border-radius: 20rpx;
   padding-top: 20rpx;
-  padding-bottom: 20rpx;
+  padding-bottom: 24rpx;
   box-sizing: border-box;
   .head {
     width: 84rpx;
@@ -172,7 +168,7 @@ export default {
       font-weight: normal;
       line-height: 32rpx;
       height: 32rpx;
-      margin-top: 16rpx;
+      margin-top: 8rpx;
       color: #999da3;
     }
     .proxy-middle {
@@ -181,15 +177,21 @@ export default {
       font-weight: normal;
       line-height: 32rpx;
       height: 32rpx;
-      margin-top: 16rpx;
+      margin-top: 8rpx;
       color: #999da3;
     }
     .tags {
-      line-height: 32rpx;
       height: 32rpx;
       margin-top: 16rpx;
       display: flex;
       align-items: center;
+      & > view {
+        box-sizing: border-box;
+        padding-top: 3.5rpx;
+        padding-bottom: 3.5rpx;
+        padding-left: 8rpx;
+        padding-right: 8rpx;
+      }
     }
     // .proxy-bottom {
     //   padding: 30rpx 20rpx;

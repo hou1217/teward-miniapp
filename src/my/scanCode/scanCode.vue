@@ -429,7 +429,7 @@ export default {
         uni.redirectTo({
           url: `/pages/buySheet/buySheet?from=scanCode&tabIndex=2`
         })
-      }, 600)
+      }, 2000)
     }
   }
 }

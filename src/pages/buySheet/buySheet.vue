@@ -13,6 +13,7 @@
       @openAccount="openAccount"
     ></search-tabs>
     <zto-year-activity-banner
+      ref="ztoAcBanner"
       v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
       :pro="pageName"
       :isVisible="isActivityWitch"
@@ -266,7 +267,7 @@ export default {
       mulSheetArr: [],
       titleTips: '温馨提示',
       contentTips: '与已选面单结算方式不同，无法同批次充值',
-      topH: 220,
+      topH: 206,
 
       siteListByMobile: [], // 面单列表 - 手机号查单
       sitePageTotal: 0, // 总页数
@@ -317,7 +318,7 @@ export default {
             if (this.mfaGray && this.isActivityWitch) {
               this.topH = 428
             } else {
-              this.topH = 220
+              this.topH = 206
             }
           })
         }
@@ -371,9 +372,9 @@ export default {
         } else {
           this.$nextTick(() => {
             if (this.mfaGray && this.isActivityWitch) {
-              this.topH = 428
+              this.topH = 414
             } else {
-              this.topH = 220
+              this.topH = 206
             }
           })
         }
@@ -1001,7 +1002,7 @@ export default {
         if (this.objModel.keyword) {
           this.topH = 313
         } else {
-          this.topH = 220
+          this.topH = 206
         }
         this.isActivityWitch = !this.isActivityWitch
       })
@@ -1269,14 +1270,14 @@ export default {
 .yearActivityBanner {
   ::v-deep {
     .banner {
-      top: 220rpx !important;
+      top: 206rpx !important;
     }
   }
 }
 .yearActivityBanner-key {
   ::v-deep {
     .banner {
-      top: 283rpx !important;
+      top: 491rpx !important;
     }
   }
 }

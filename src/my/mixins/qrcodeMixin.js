@@ -180,7 +180,7 @@ export const qrcodeMixin = {
           showTip(
             '所选面单中有线下结算、或未设置报价、或未开启自助充值、或未实名的面单，不可充值，请重新选择面单',
             '',
-            1500
+            2000
           )
           that.jumpSheetList()
           break

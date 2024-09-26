@@ -555,7 +555,7 @@ export default {
   onReady() {
     if (this.isProxy) {
       uni.setNavigationBarTitle({
-        title: '代客户充值'
+        title: '代客充值'
       })
     }
   },
@@ -826,8 +826,11 @@ export default {
           this.offLinePayTyper = ''
         })
         if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
-          el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-          el.color = '#FF9900'
+          // el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          el.errorTips = this.isProxy
+            ? ''
+            : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          el.color = this.isProxy ? '' : '#FF9900'
         } else {
           el.errorTips = '网点面单余额不足，无法充值'
           el.color = '#F5242D'
@@ -1137,7 +1140,7 @@ export default {
     deleteSheetItem(item, index) {
       const that = this
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
-      if (this.isProxy && mulSheetCheckedAccountArr && mulSheetCheckedAccountArr.length === 1) {
+      if (mulSheetCheckedAccountArr && mulSheetCheckedAccountArr.length === 1) {
         showTip('需至少保留一个面单', '', 2000)
         return
       }
@@ -1452,6 +1455,7 @@ export default {
           if (!checked) {
             that.paySwitch = true
             uni.hideLoading()
+            return
           }
           // 支付
           that.alipayApi()

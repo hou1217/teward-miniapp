@@ -52,15 +52,18 @@
     >
       <!-- :isRefresh="tabIndex === 2 ? true : false" -->
       <zto-list-empty
+        v-if="tabIndex === 0 || tabIndex === 1"
         :bgColor="'#f5f8fc'"
         :titleColor="'#1F2835'"
         emptyText="未找到匹配结果"
-        :detailEmptyText="
-          tabIndex === 2
-            ? '请检查客户名称/编码是否正确'
-            : '请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息'
-        "
-        @refresh="refresh"
+        :detailEmptyText="'请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息'"
+      ></zto-list-empty>
+      <zto-list-empty
+        v-if="tabIndex === 2"
+        :bgColor="'#f5f8fc'"
+        :titleColor="'#1F2835'"
+        :emptyText="dataType === 'query' ? '未找到匹配结果' : '暂无分管的客户'"
+        :detailEmptyText="dataType === 'query' ? '请检查客户名称/编码是否正确' : ''"
       ></zto-list-empty>
     </view>
   </block>
@@ -178,6 +181,7 @@ export default {
       }
       .itemsd-code {
         color: #999da3;
+        margin-top: 12rpx;
       }
     }
     .right-icon {

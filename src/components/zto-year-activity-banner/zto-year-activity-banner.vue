@@ -83,6 +83,10 @@ export default {
   data() {
     return {}
   },
+  // options: {
+  //   styleIsolation: 'shared',
+  //   virtualHost: true
+  // },
   computed: {
     isHasBottom() {
       const { pro } = this
