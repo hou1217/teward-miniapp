@@ -827,8 +827,10 @@ export default {
         })
         if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
           // el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-          el.errorTips = ''
-          el.color = ''
+          el.errorTips = isProxy
+            ? ''
+            : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          el.color = isProxy ? '' : '#FF9900'
         } else {
           el.errorTips = '网点面单余额不足，无法充值'
           el.color = '#F5242D'
