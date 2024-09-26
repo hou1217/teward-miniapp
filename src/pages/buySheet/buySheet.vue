@@ -266,7 +266,7 @@ export default {
       mulSheetArr: [],
       titleTips: '温馨提示',
       contentTips: '与已选面单结算方式不同，无法同批次充值',
-      topH: 220,
+      topH: 206,
 
       siteListByMobile: [], // 面单列表 - 手机号查单
       sitePageTotal: 0, // 总页数
@@ -317,7 +317,7 @@ export default {
             if (this.mfaGray && this.isActivityWitch) {
               this.topH = 428
             } else {
-              this.topH = 220
+              this.topH = 206
             }
           })
         }
