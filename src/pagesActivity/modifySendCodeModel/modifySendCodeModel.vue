@@ -497,7 +497,7 @@ export default {
       }
     }, 300),
     async submit() {
-      const { templateName, address, province, city, district } = this.modifyForm
+      const { templateName, address, province, city, district, name, phone } = this.modifyForm
       const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
       const params = {
         templateName,
@@ -512,7 +512,9 @@ export default {
         quantity: packageCount,
         goodsTitle: goodsType,
         creatorHeadAddress: this.wxUser.avatarUrl,
-        creatorNickName: this.wxUser.nickName
+        creatorNickName: this.wxUser.nickName,
+        sendName: name,
+        sendMobile: phone
       }
       let api = createSendingCodeTemplateApi
       if (this.mode === 'edit') {
