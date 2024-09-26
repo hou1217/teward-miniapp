@@ -1137,7 +1137,7 @@ export default {
     deleteSheetItem(item, index) {
       const that = this
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
-      if (this.isProxy && mulSheetCheckedAccountArr && mulSheetCheckedAccountArr.length === 1) {
+      if (mulSheetCheckedAccountArr && mulSheetCheckedAccountArr.length === 1) {
         showTip('需至少保留一个面单', '', 2000)
         return
       }
