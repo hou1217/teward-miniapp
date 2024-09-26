@@ -854,6 +854,20 @@ export default {
         }
       }
     },
+    async queryToAppPay(e) {
+      const payRes = await toAppPay({
+        orderNo: e.orderNo,
+        payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
+      })
+      if (payRes.status && payRes.result) {
+        uni.navigateTo({
+          url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+        })
+      } else {
+        showTip(payRes.message || '网络异常，请稍后重试', '', 2000)
+      }
+      this.isPaying = false
+    },
     // 获取总费用
     listOrderDetail(e) {
       const params = {
