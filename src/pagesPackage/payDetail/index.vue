@@ -155,6 +155,9 @@ export default {
               case 'batch':
                 rechargeSceneStr = '批量充值'
                 break
+              case 'proxy':
+                rechargeSceneStr = '代客充值'
+                break
             }
 
             const status = res.result.status
@@ -235,7 +238,7 @@ export default {
         })
     },
     concelOrders() {
-      if (this.rechargeScene === 'batch') {
+      if (this.rechargeScene === 'batch' || this.rechargeScene === 'proxy') {
         this.mulAlertStr = `当前订单为批量订单，确认取消订单后，同一批次订单将会一并取消`
         this.mulAlertType = 2
         this.$refs.dialogPayMulConfirm.open()
@@ -302,25 +305,27 @@ export default {
       if (this.isPaying) return
       this.isPaying = true
       if (this.platform === 'weixin') {
-        if (this.rechargeScene !== 'batch') {
+        if (this.rechargeScene === 'batch') {
+          if ([10, 11, 12].includes(payType)) {
+            this.isPaying = false
+            try {
+              const { status, result = {} } = await this.listOrderDetail()
+              if (status) {
+                // 批量
+                this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
+                this.mulAlertType = 1
+                this.$refs.dialogPayMulConfirm.open()
+              }
+            } catch (error) {
+              showTip(error.message || '网络异常，请稍后重试', '', 2000)
+            }
+            return
+          }
+        } else {
           if ([10, 11, 12, 14].includes(payType)) {
             this.queryToAppPay(payType)
             return
           }
-        } else if ([10, 11, 12].includes(payType)) {
-          this.isPaying = false
-          try {
-            const { status, result = {} } = await this.listOrderDetail()
-            if (status) {
-              // 批量
-              this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
-              this.mulAlertType = 1
-              this.$refs.dialogPayMulConfirm.open()
-            }
-          } catch (error) {
-            showTip(error.message || '网络异常，请稍后重试', '', 2000)
-          }
-          return
         }
         // 微信端
         const result = await this.onCharge(orderNo, 2)
@@ -331,11 +336,7 @@ export default {
         }
         this.isPaying = false
       } else if (this.platform === 'alipay') {
-        if (this.rechargeScene === 'batch') {
-          // if ([10, 11, 12].includes(payType)) {
-          //   this.queryToAppPay(payType)
-          //   return
-          // }
+        if (this.rechargeScene === 'batch' || this.rechargeScene === 'proxy') {
           this.isPaying = false
           try {
             const { status, result = {} } = await this.listOrderDetail()

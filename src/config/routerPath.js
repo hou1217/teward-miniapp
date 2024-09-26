@@ -14,6 +14,8 @@ export const OPEN_H5_VIEW = `${BASE_URL}/openH5View/index` // h5分享页
 export const BUYSHEET = `${BASE_URL}/buySheet/buySheet` // 面单充值
 export const CREATEORDER = `${BASE_URL}/buySheet/createOrder/createOrder` // 面单充值
 export const MULCREATEORDER = `${BASE_URL}/buySheet/mulCreateOrder/mulCreateOrder` // 批量充值
+export const PROXYCUSTOMER = `${BASE_URL}/buySheet/proxyCustomer/proxyCustomer` // 代客充值
+
 
 // ==============> pagesPackage 模块 <==============//
 export const MY_ORDER_LIST = `${PAGE_PACK}/myOrderList/index` // 我的订单列表
