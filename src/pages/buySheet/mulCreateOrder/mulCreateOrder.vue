@@ -1455,6 +1455,7 @@ export default {
           if (!checked) {
             that.paySwitch = true
             uni.hideLoading()
+            return
           }
           // 支付
           that.alipayApi()
