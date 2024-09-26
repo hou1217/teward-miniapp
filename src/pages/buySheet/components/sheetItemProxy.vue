@@ -172,7 +172,7 @@ export default {
       font-weight: normal;
       line-height: 32rpx;
       height: 32rpx;
-      margin-top: 16rpx;
+      margin-top: 8rpx;
       color: #999da3;
     }
     .proxy-middle {
@@ -181,13 +181,13 @@ export default {
       font-weight: normal;
       line-height: 32rpx;
       height: 32rpx;
-      margin-top: 16rpx;
+      margin-top: 8rpx;
       color: #999da3;
     }
     .tags {
       line-height: 32rpx;
       height: 32rpx;
-      margin-top: 16rpx;
+      margin-top: 18rpx;
       display: flex;
       align-items: center;
     }

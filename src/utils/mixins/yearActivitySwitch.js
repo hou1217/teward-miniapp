@@ -29,7 +29,6 @@ export const yearActivitySwitch = {
                 app.globalData.store &&
                 app.globalData.store.getters.grayMap &&
                 app.globalData.store.getters.grayMap.mfaGray
-              // this.mfaGray = true
               resolve(true)
               return
             }
