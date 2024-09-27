@@ -101,7 +101,7 @@
       </view>
       <view class="item-price">
         <view class="current-mount flex-c" @tap="refreshSheetAmount(item, index)">
-          <span>面单余额：</span>
+          <span>余额:</span>
           <span>{{ item.sheetAmount || item.sheetAmount === 0 ? item.sheetAmount : '--' }}</span>
           <image
             class="refresh2"
@@ -110,9 +110,10 @@
             mode="aspectFit"
           />
         </view>
-        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit"
-          >{{ item.unitPrice ? item.unitPrice : '-' }}元/单</view
-        >
+        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit">
+          <span v-if="isProxy">网点报价:¥{{ item.siteUnitPrice ? item.siteUnitPrice : '-' }}</span>
+          <span v-else>{{ item.unitPrice ? item.unitPrice : '-' }}元/单</span>
+        </view>
         <view v-else class="unit">{{ item.unitPrice || item.unitPrice === 0 ? item.unitPrice : '-' }}元/单</view>
         <view class="total">合计</view>
         <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="money"
@@ -384,14 +385,21 @@ export default {
         mulPayPriceSite && mulPayPriceSite.length && mulPayPriceSite[0].settlementMode === PAY_TYPE.OFFLINEMONTHLY
       return flag
     },
+    isProxy() {
+      const { options } = this
+      return !!(
+        (options.from === 'scanCode' || options.from === 'buySheetHistory' || options.from === 'proxyCustomer') &&
+        options.rechargeScene === 'proxy'
+      )
+    },
     payTypeList() {
-      const { mulPayPriceSite, isGrayForBatchSupportMerchantWallet } = this
+      const { mulPayPriceSite, isGrayForBatchSupportMerchantWallet, isProxy } = this
       if (mulPayPriceSite && mulPayPriceSite.length > 0) {
         let payTypeList = mulPayPriceSite[0].payTypeList || []
         payTypeList = payTypeList.filter(
           el =>
             el.payType === PAY_TYPE_CHANNEL.ALIPAY ||
-            (el.payType === PAY_TYPE_CHANNEL.WALLET && isGrayForBatchSupportMerchantWallet)
+            (el.payType === PAY_TYPE_CHANNEL.WALLET && isGrayForBatchSupportMerchantWallet && !isProxy)
         )
         return payTypeList
       }
@@ -543,6 +551,13 @@ export default {
     this.from = options.from || 'center'
     app.globalData.zcatTrack('批量充值下单页', '面单充值')
     this.options = options
+  },
+  onReady() {
+    if (this.isProxy) {
+      uni.setNavigationBarTitle({
+        title: '代客充值'
+      })
+    }
   },
   async onShow() {
     app.globalData.zcatTrack('批量充值下单页', '下单页')
@@ -811,8 +826,11 @@ export default {
           this.offLinePayTyper = ''
         })
         if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
-          el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-          el.color = '#FF9900'
+          // el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          el.errorTips = this.isProxy
+            ? ''
+            : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          el.color = this.isProxy ? '' : '#FF9900'
         } else {
           el.errorTips = '网点面单余额不足，无法充值'
           el.color = '#F5242D'
@@ -901,6 +919,10 @@ export default {
       const params = {
         payType: this.isSettlementMode ? 13 : this.payTyper,
         rechargeFeeList
+      }
+
+      if (this.isProxy) {
+        params.rechargeScene = 'proxy'
       }
       const res = await listPayFeeApi(params)
       if (res.status && res.result) {
@@ -1118,6 +1140,10 @@ export default {
     deleteSheetItem(item, index) {
       const that = this
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+      if (mulSheetCheckedAccountArr && mulSheetCheckedAccountArr.length === 1) {
+        showTip('需至少保留一个面单', '', 2000)
+        return
+      }
       const mulPayPriceSiteArr = this.mulPayPriceSiteArr
       mulSheetCheckedAccountArr.splice(index, 1)
       mulPayPriceSiteArr.splice(index, 1)
@@ -1205,7 +1231,8 @@ export default {
         }
         if (
           (element.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !(element.unitPrice || element.unitPrice === 0)) ||
-          (element.settlementMode === PAY_TYPE.SPOT && !element.unitPrice)
+          (element.settlementMode === PAY_TYPE.SPOT &&
+            !((this.isProxy !== 'proxy' && element.unitPrice) || (this.isProxy === 'proxy' && element.siteUnitPrice)))
         ) {
           msg = '报价不能为空，请重新选择电子面单获取报价'
           flag = false
@@ -1428,6 +1455,7 @@ export default {
           if (!checked) {
             that.paySwitch = true
             uni.hideLoading()
+            return
           }
           // 支付
           that.alipayApi()
@@ -1451,6 +1479,9 @@ export default {
       })
       const params = {
         rechargeElectronicAccountList
+      }
+      if (this.isProxy) {
+        params.rechargeScene = 'proxy'
       }
       const orderRes = await batchCreateRechargeOrderApi(params)
       if (orderRes.status && orderRes.result) {
@@ -1772,6 +1803,13 @@ export default {
             // 支付成功后清空页面数据
             setTimeout(() => {
               showTip('支付成功', '', 2000)
+            }, 1000)
+            that.clearSheetList()
+            this.toBuySheetHistory()
+          } else if (result.status === 1) {
+            // 支付成功后清空页面数据
+            setTimeout(() => {
+              showTip('支付失败，请重试', '', 2000)
             }, 1000)
             that.clearSheetList()
             this.toBuySheetHistory()
