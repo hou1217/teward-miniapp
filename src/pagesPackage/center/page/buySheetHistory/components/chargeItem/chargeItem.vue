@@ -13,7 +13,9 @@
         </view>
         <view class="time">
           {{ item.orderDate }}
-          <span v-if="item.rechargeScene === 'batch'"><span class="time-mul-line">|</span>批量</span>
+          <span v-if="item.rechargeScene === 'batch' || item.rechargeScene === 'proxy'"
+            ><span class="time-mul-line">|</span>批量</span
+          >
         </view>
       </view>
       <view class="topView-right">

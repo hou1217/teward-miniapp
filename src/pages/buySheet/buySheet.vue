@@ -6,10 +6,15 @@
       @openSite="openSite"
       @toBuySheetHistory="toBuySheetHistory"
       @focusInput="focusInput"
+      @focusProxyInput="focusProxyInput"
       @blurInput="blurInput"
       @input="changeModel"
+      @selectChannel="selectChannel"
+      @openAccount="openAccount"
     ></search-tabs>
     <zto-year-activity-banner
+      ref="ztoAcBanner"
+      v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
       :pro="pageName"
       :isVisible="isActivityWitch"
       :mfaGray="mfaGray"
@@ -39,10 +44,18 @@
         :firstLoad="firstLoad"
         :notMore="notMore"
         @checkSheetOther="checkSheetOther"
+        @clickProxyItem="clickProxyItem"
+        @refresh="refresh"
       ></sheet-list>
     </mescroll-uni>
     <view
-      v-if="!loginStauts || (firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0)"
+      v-if="
+        !loginStauts ||
+          (firstLoad === false &&
+            dataType === 'user' &&
+            Number(sheetList.length) === 0 &&
+            (objModel.currentIndex == 0 || objModel.currentIndex == 1))
+      "
       class="result-empty"
     >
       <guide-con-other ref="guideConOther"></guide-con-other>
@@ -122,6 +135,11 @@
     ></site-list-by-mobile>
     <!-- 登录提示 -->
     <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
+    <view
+      class="tui-dropdownlist-mask"
+      :class="[objModel.selectH > 0 ? 'tui-mask-show' : '']"
+      @tap.stop="hideDropdownList"
+    ></view>
   </view>
 </template>
 
@@ -141,7 +159,13 @@ import confirmSelectElect from './components/confirmSelectElect'
 import siteListByMobile from './components/siteListByMobile'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
-import { getPayPrice, pageSiteInfoApi } from '@/api/buySheet/buySheet'
+import {
+  getPayPrice,
+  pageSiteInfoApi,
+  checkDisplayProxyApi,
+  listProxyEmpApi,
+  pageBranchCustomerApi
+} from '@/api/buySheet/buySheet'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 import { getPlatform } from '@/utils/compatible'
@@ -167,11 +191,22 @@ export default {
       platfrom: getPlatform(),
       dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
       objModel: {
+        pro: 'buySheet',
         isFocus: false,
+        isProxyFocus: false,
+
         keyword: '', // 输入的关键字
+        proxyKeyword: '', // 输入的关键字
+
         currentIndex: 0, // tab 存在值
+        selectH: 0,
+
         showMul: true,
+        showProxyCustomer: false,
+
         siteChecked: {},
+        accountChecked: {},
+        channelArr: [],
         coordinate: {}
       },
       sheetList: [],
@@ -232,13 +267,18 @@ export default {
       mulSheetArr: [],
       titleTips: '温馨提示',
       contentTips: '与已选面单结算方式不同，无法同批次充值',
-      topH: 220,
+      topH: 206,
 
       siteListByMobile: [], // 面单列表 - 手机号查单
       sitePageTotal: 0, // 总页数
       sitePageIndex: 1, // 当前页码
       sitePageSize: 20, // 每页数据量
-      siteNotMore: false // 没有更多数据
+      siteNotMore: false, // 没有更多数据
+      options: {},
+      isCheckDisplayProxy: false
+      // isNoticeOpen: false,
+      // tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
+      // customList: []
     }
   },
   computed: {
@@ -278,7 +318,7 @@ export default {
             if (this.mfaGray && this.isActivityWitch) {
               this.topH = 428
             } else {
-              this.topH = 220
+              this.topH = 206
             }
           })
         }
@@ -287,7 +327,15 @@ export default {
     'objModel.siteChecked': {
       immediate: true,
       handler(val) {
-        console.log('-----objModel.siteChecked.siteCode:', val)
+        if (this.loginStauts && !this.isFirstLoad) {
+          this.mescroll && this.mescroll.scrollTo(0)
+          this.mescroll && this.mescroll.triggerDownScroll()
+        }
+      }
+    },
+    'objModel.accountChecked': {
+      immediate: true,
+      handler(val) {
         if (this.loginStauts && !this.isFirstLoad) {
           this.mescroll && this.mescroll.scrollTo(0)
           this.mescroll && this.mescroll.triggerDownScroll()
@@ -306,7 +354,9 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
+      await this.checkDisplayProxy()
       await this.getActivityBase()
+      await this.listProxyEmp()
       if (this.platfrom === 'alipay') {
         this.isActivityWitch = false
       }
@@ -322,9 +372,9 @@ export default {
         } else {
           this.$nextTick(() => {
             if (this.mfaGray && this.isActivityWitch) {
-              this.topH = 428
+              this.topH = 414
             } else {
-              this.topH = 220
+              this.topH = 206
             }
           })
         }
@@ -341,6 +391,7 @@ export default {
         this.mescroll && this.mescroll.triggerDownScroll()
       }, 200)
       // this.searchSheetByMobile('start', '')
+      // this.isNoticeOpen = uni.getStorageSync('noticeOpen') === false || true
       this.isFirstLoad = false
     }
     this.loginStauts = loginRes
@@ -362,10 +413,13 @@ export default {
     },
     // 上拉加载回调
     upCallback(page) {
-      // console.log('-----page-num:', page.num)
       this.pageIndex = page.num
       this.pageSize = page.size
-      this.getUserBindList()
+      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
+        this.getUserBindList()
+      } else {
+        this.getUserCustomList()
+      }
     },
     // 下拉刷新回调
     downCallback() {
@@ -614,7 +668,6 @@ export default {
       const intersection = aliPayUserIdLists.reduce((acc, currentArray) => {
         return acc.filter(value => currentArray.includes(value))
       })
-      console.log('----intersection:', intersection)
       return intersection
     },
     // 获取报价
@@ -635,6 +688,11 @@ export default {
     },
     focusInput(val) {
       this.$set(this.objModel, 'isFocus', val)
+      this.hideDropdownList()
+    },
+    focusProxyInput(val) {
+      this.$set(this.objModel, 'isProxyFocus', val)
+      this.hideDropdownList()
     },
     blurInput(data) {
       this.updateModel(data)
@@ -650,10 +708,7 @@ export default {
     },
     changeModel(data) {
       this.updateModel(data)
-      if (!this.loginStauts) return
-      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
-        this.handlerValue(this.objModel.keyword)
-      }
+      this.refresh()
     },
     // 获取用户最近充值过的、已绑定电子面单
     async getUserBindList() {
@@ -695,51 +750,11 @@ export default {
           } else {
             element.isSelect = false
           }
-
-          const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
-
-          let shopOne = ''
-          let shopTwo = ''
-          let shopThree = ''
-          if (element.shopName && subShopIdex >= 0) {
-            shopOne = element.shopName.slice(0, subShopIdex) || ''
-            shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
-            shopThree =
-              element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
-          } else {
-            shopOne = ''
-            shopTwo = ''
-            shopThree = element.shopName || ''
-          }
-
-          const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
-          let eleOne = ''
-          let eleTwo = ''
-          let eleThree = ''
-          if (element.eleNo && subEleIdex >= 0) {
-            eleOne = element.eleNo.slice(0, subEleIdex) || ''
-            eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
-            eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
-          } else {
-            eleOne = ''
-            eleTwo = ''
-            eleThree = element.eleNo || ''
-          }
-          let isHightSite = false
-          if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
-            isHightSite = true
-          }
+          that.getHightLightWord(element)
           return {
             ...element,
             platformLogo,
-            shopOne,
-            shopTwo,
-            shopThree,
-            eleOne,
-            eleTwo,
-            eleThree,
-            isHightSite,
-            tabIndex: this.objModel.currentIndex
+            tabIndex: that.objModel.currentIndex
           }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
@@ -771,6 +786,137 @@ export default {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
       }
     },
+    // 设置高亮字部分
+    getHightLightWord(element) {
+      const that = this
+      const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
+
+      let shopOne = ''
+      let shopTwo = ''
+      let shopThree = ''
+      if (element.shopName && subShopIdex >= 0) {
+        shopOne = element.shopName.slice(0, subShopIdex) || ''
+        shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
+        shopThree = element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
+      } else {
+        shopOne = ''
+        shopTwo = ''
+        shopThree = element.shopName || ''
+      }
+
+      const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
+      let eleOne = ''
+      let eleTwo = ''
+      let eleThree = ''
+      if (element.eleNo && subEleIdex >= 0) {
+        eleOne = element.eleNo.slice(0, subEleIdex) || ''
+        eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
+        eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
+      } else {
+        eleOne = ''
+        eleTwo = ''
+        eleThree = element.eleNo || ''
+      }
+      let isHightSite = false
+      if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
+        isHightSite = true
+      }
+      element.shopOne = shopOne
+      element.shopTwo = shopTwo
+      element.shopThree = shopThree
+      element.eleOne = eleOne
+      element.eleTwo = eleTwo
+      element.eleThree = eleThree
+      element.isHightSite = isHightSite
+    },
+    getCustomHightLightWord(element) {
+      const that = this
+      if (element.crmCustomerName) {
+        element.head = element.crmCustomerName.slice(0, 1) || ''
+      }
+
+      const subCustomIdex = element.crmCustomerName.indexOf(that.objModel.proxyKeyword)
+      let nameOne = ''
+      let nameTwo = ''
+      let nameThree = ''
+      if (element.crmCustomerName && subCustomIdex >= 0) {
+        nameOne = element.crmCustomerName.slice(0, subCustomIdex) || ''
+        nameTwo =
+          element.crmCustomerName.slice(subCustomIdex, subCustomIdex + that.objModel?.proxyKeyword?.length) || ''
+        nameThree =
+          element.crmCustomerName.slice(
+            subCustomIdex + that.objModel?.proxyKeyword?.length,
+            element.crmCustomerName.length
+          ) || ''
+      } else {
+        nameOne = ''
+        nameTwo = ''
+        nameThree = element.crmCustomerName || ''
+      }
+      element.nameOne = nameOne
+      element.nameTwo = nameTwo
+      element.nameThree = nameThree
+    },
+    // 获取用户绑定授权的的业务员工号所绑的客户列表
+    async getUserCustomList() {
+      const that = this
+
+      if (that.pageIndex === 1) {
+        // uni.showLoading()
+        that.firstLoad = true
+        that.notMore = false
+        if (that.objModel.currentIndex !== 1) {
+          that.selectMulList = []
+          that.mulPayPrice = []
+        }
+      }
+      const params = {
+        keyword: that.objModel.proxyKeyword || '',
+        empCode: that.objModel?.accountChecked?.empCode || '',
+        current: that.pageIndex,
+        pageSize: that.pageSize
+      }
+
+      const res = await pageBranchCustomerApi(params)
+
+      if (res.status) {
+        let list = res.list && res.list.length ? res.list : []
+        let content = that.sheetList
+        if (that.pageIndex === 1) {
+          content = []
+        }
+        list = list.map((element, indeas) => {
+          // if (indeas === 0) {
+          //   element.crmCustomerName =
+          //     '杨晓慧说的是否对对方的方法地方风风光光风复古风格发广告发广告风风光光法国过分过分过分过分'
+          // } else {
+          //   element.crmCustomerName = '杨晓慧说的是否对对方的'
+          // }
+
+          that.getCustomHightLightWord(element)
+          return {
+            ...element,
+            tabIndex: that.objModel.currentIndex
+          }
+        })
+        const totalPage = Math.ceil(res.total / that.pageSize)
+        setTimeout(() => {
+          uni.hideLoading()
+          that.firstLoad = false
+          if (totalPage <= that.pageIndex) {
+            that.notMore = true
+          }
+          // that.customList = content.concat(list)
+          that.sheetList = content.concat(list)
+          that.mescroll.endByPage(that.pageSize, totalPage)
+        }, 200)
+      } else {
+        uni.hideLoading()
+        that.firstLoad = false
+        that.mescroll.endByPage(0, 0)
+        showTip(res.message || '网络异常，请稍后重试', '', 2000)
+      }
+    },
     handlerValue(value) {
       const that = this
       let isEmpty = false
@@ -783,7 +929,11 @@ export default {
         if (!wordValue) {
           this.objModel.siteChecked = {}
         }
-        this.objModel.keyword = wordValue
+        if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
+          this.objModel.keyword = wordValue
+        } else if (this.objModel.currentIndex === 2) {
+          this.objModel.proxyKeyword = wordValue
+        }
 
         if (isEmpty) {
           return
@@ -799,11 +949,21 @@ export default {
       const that = this
       that.pageIndex = 1
       that.sheetList = []
-      if (that.objModel.keyword && that.objModel.keyword.length > 0) {
-        that.dataType = 'query'
-      } else {
-        that.dataType = 'user'
+      // that.customList = []
+      if (that.objModel.currentIndex === 0 || that.objModel.currentIndex === 1) {
+        if (that.objModel.keyword && that.objModel.keyword.length > 0) {
+          that.dataType = 'query'
+        } else {
+          that.dataType = 'user'
+        }
+      } else if (that.objModel.currentIndex === 2) {
+        if (that.objModel.proxyKeyword && that.objModel.proxyKeyword.length > 0) {
+          that.dataType = 'query'
+        } else {
+          that.dataType = 'user'
+        }
       }
+
       this.mescroll && this.mescroll.scrollTo(0)
       this.mescroll.resetUpScroll()
     },
@@ -817,8 +977,8 @@ export default {
       }
     },
     titleClick(index) {
-      if (this.currentIndex === index) return
-      this.currentIndex = index
+      if (this.objModel.currentIndex === index) return
+      this.$set(objModel, 'currentIndex', index)
     },
     openSite(val) {
       if (JSON.stringify(this.objModel.coordinate) !== JSON.stringify(val)) {
@@ -842,7 +1002,7 @@ export default {
         if (this.objModel.keyword) {
           this.topH = 313
         } else {
-          this.topH = 220
+          this.topH = 206
         }
         this.isActivityWitch = !this.isActivityWitch
       })
@@ -931,6 +1091,10 @@ export default {
       this.$refs.dialogPayType.close()
     },
     confirmSelectedElect() {
+      if (this.selectMulList.length <= 0) {
+        showTip('请选择充值的面单', '', 2000)
+        return
+      }
       this.$refs.confirmSelectElect.close()
       // 储存选中面单
       const arr = JSON.parse(JSON.stringify(this.selectMulList))
@@ -999,6 +1163,105 @@ export default {
           this.searchSheetByMobile('add', keyWord)
         }
       }
+    },
+    // closeBtnClick() {
+    //   this.isNoticeOpen = false
+    //   uni.setStorageSync('noticeOpen', true)
+    // },
+    // 点击阴影-下拉窗消失
+    hideDropdownList() {
+      this.$set(this.objModel, 'selectH', 0)
+    },
+    openAccount(e) {
+      this.$set(this.objModel, 'selectH', e)
+    },
+    selectChannel(e) {
+      this.$set(this.objModel, 'accountChecked', e)
+      this.hideDropdownList()
+    },
+    // 校验是否展示代客充值入口
+    checkDisplayProxy() {
+      const params = {}
+      const that = this
+      return new Promise((resolve, reject) => {
+        checkDisplayProxyApi(params)
+          .then(res => {
+            console.log('-----checkDisplayProxy:', res)
+            if (res && res.status) {
+              this.isCheckDisplayProxy = true
+              if (Number(that.options.tabIndex) === 2) {
+                that.$set(that.objModel, 'currentIndex', Number(that.options.tabIndex))
+              }
+              resolve(res)
+              return
+            }
+            this.isCheckDisplayProxy = false
+            resolve(res)
+          })
+          .catch(err => {
+            this.isCheckDisplayProxy = false
+            console.log('-----checkDisplayProxy-err:', err)
+            resolve(err)
+          })
+      })
+    },
+    // 获取用户充值的代理业务员列表
+    listProxyEmp(sheet) {
+      const params = {}
+      return new Promise((resolve, reject) => {
+        listProxyEmpApi(params)
+          .then(res => {
+            if (res.status && res.result && res.result.length > 0) {
+              let channelArr = this.objModel.channelArr
+              let accountChecked = this.objModel.accountChecked
+              let result = res.result || []
+              result = result.map(el => {
+                el.desc = `${el.empName}-${el.empCode}-${el.siteName}`
+                el.selected = !!(el.empCode === accountChecked.empCode)
+                return { ...el }
+              })
+              channelArr = result
+              const items = result.filter(el => el.empCode === accountChecked.empCode)
+              if (!items || items.length <= 0) {
+                result[0].selected = true
+                accountChecked = result[0]
+              }
+              this.$set(this.objModel, 'channelArr', channelArr)
+              this.$set(this.objModel, 'accountChecked', accountChecked)
+
+              if (!this.isCheckDisplayProxy || result.length <= 0) {
+                this.$set(this.objModel, 'showProxyCustomer', false)
+              } else {
+                this.$set(this.objModel, 'showProxyCustomer', true)
+              }
+              resolve(res)
+            } else {
+              this.$set(this.objModel, 'channelArr', [])
+              this.$set(this.objModel, 'accountChecked', {})
+              this.$set(this.objModel, 'showProxyCustomer', false)
+              resolve(false)
+            }
+          })
+          .catch(err => {
+            this.$set(this.objModel, 'channelArr', [])
+            this.$set(this.objModel, 'accountChecked', {})
+            this.$set(this.objModel, 'showProxyCustomer', false)
+            resolve(false)
+          })
+      })
+    },
+    refresh() {
+      if (!this.loginStauts) return
+      if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
+        this.handlerValue(this.objModel.keyword)
+      } else if (this.objModel.currentIndex === 2) {
+        this.handlerValue(this.objModel.proxyKeyword)
+      }
+    },
+    clickProxyItem(item) {
+      uni.navigateTo({
+        url: `${this.$urls.PROXYCUSTOMER}?from=${this.pageName}&crmCustomerCode=${item.crmCustomerCode}`
+      })
     }
   }
 }
@@ -1007,14 +1270,14 @@ export default {
 .yearActivityBanner {
   ::v-deep {
     .banner {
-      top: 220rpx !important;
+      top: 206rpx !important;
     }
   }
 }
 .yearActivityBanner-key {
   ::v-deep {
     .banner {
-      top: 283rpx !important;
+      top: 491rpx !important;
     }
   }
 }
