@@ -82,7 +82,7 @@
           @tap.stop="copyCode(orderDetail.orderCode)"
         ></image
       ></view>
-      <view v-if="orderDetail.orderStatus !== 1 && orderDetail.billCode" class="order-detail-col"
+      <view v-if="orderDetail.printStatus !== 1 && orderDetail.billCode" class="order-detail-col"
         ><view>运单号：{{ orderDetail.billCode }}</view>
         <image
           class="copy-info"
