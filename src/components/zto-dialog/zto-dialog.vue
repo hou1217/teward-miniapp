@@ -15,6 +15,13 @@
       <!-- 有标题没有icon -->
       <view v-else-if="!isShowIcon && isShowTitle" class="title">
         <view class="text">{{ title || '' }}</view>
+        <view class="close-btn" v-if="showClose" @click="closeBtn">
+          <image
+            class="close-gray"
+            src="https://fscdn.zto.com/fs21/M03/F8/BE/CgRRhWIFx82AJcFgAAABOkAbJiE260.png"
+            mode="widthFix"
+          />
+        </view>
       </view>
       <!-- 内容 可自定义插槽内容 -->
       <view class="content" :class="{ 'content-other': !isShowTitle && !isShowIcon }">
@@ -73,6 +80,10 @@ export default {
     isShowIcon: {
       type: Boolean,
       default: false
+    },
+    showClose: {
+      type: Boolean,
+      default: false
     }
   },
   methods: {
@@ -81,6 +92,10 @@ export default {
     },
     close() {
       this.$refs.dialog.close()
+    },
+    closeBtn() {
+      this.close()
+      this.$emit('closeBtn')
     },
     handleChange(isVisible) {
       if (!isVisible) {
@@ -105,7 +120,7 @@ export default {
   border-radius: $--border-radius-md;
   width: 630rpx;
   padding-top: 10rpx;
-
+  position: relative;
   .title {
     color: $--color-text-primarys;
     height: 44rpx;
@@ -115,6 +130,7 @@ export default {
     align-items: center;
     justify-content: center;
     margin-top: 30rpx;
+
     .icon {
       width: 46rpx;
       height: 46rpx;
@@ -133,6 +149,22 @@ export default {
       font-weight: 500;
       text-align: center;
       line-height: 44rpx;
+    }
+    .close-btn {
+      width: 60rpx;
+      height: 60rpx;
+      position: absolute;
+      right: 0rpx;
+      top: 0rpx;
+      z-index: 1;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .close-gray {
+        width: 30rpx;
+        height: 30rpx;
+      }
     }
   }
 

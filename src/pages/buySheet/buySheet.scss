@@ -13,6 +13,30 @@
     right: 0;
     z-index: 1;
   }
+  .notice-open {
+    position: fixed;
+    left: 0;
+    top: 198rpx;
+    right: 0;
+    height: 60rpx;
+    z-index: 3;
+  }
+}
+.tui-dropdownlist-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 3;
+  transition: all 0.2s ease-in-out;
+  opacity: 0;
+  visibility: hidden;
 }
 
+.tui-mask-show {
+  opacity: 1;
+  visibility: visible;
+}
 
