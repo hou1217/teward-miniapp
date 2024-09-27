@@ -589,47 +589,44 @@ export default {
      * 设置寄件信息
      */
     setSendPersonMes() {
-      const current = Date.now()
-      const self = this
-
-      if (current - timeCompute < 60000) {
-        uni.showToast({
-          title: '请一分钟后再修改寄件信息',
-          icon: 'none',
-          duration: 1500
-        })
-      } else {
-        uni.showActionSheet({
-          itemList: ['更改寄件信息', '清空寄件信息'],
-          itemColor: '#333',
-
-          success(res) {
-            timeCompute = Date.now()
-
-            if (res.tapIndex === 0) {
-              self.setSendMes()
-            }
-
-            if (res.tapIndex === 1) {
-              self.setData({
-                detailAddress: '',
-                sendAddressMes: {
-                  province: null,
-                  city: null,
-                  district: null,
-                  address: null,
-                  name: null,
-                  phone: null
-                }
-              })
-              const { avatarUrl, nickName } = { ...self.wxUer }
-              uni.showLoading()
-              self.updateCodeStatus({ province: '', city: '', district: '', address: '', name: '', phone: '' })
-              uni.hideLoading()
-            }
-          }
-        })
-      }
+      // const current = Date.now()
+      // const self = this
+      // if (current - timeCompute < 60000) {
+      //   uni.showToast({
+      //     title: '请一分钟后再修改寄件信息',
+      //     icon: 'none',
+      //     duration: 1500
+      //   })
+      // } else {
+      //   uni.showActionSheet({
+      //     itemList: ['更改寄件信息', '清空寄件信息'],
+      //     itemColor: '#333',
+      //     success(res) {
+      //       timeCompute = Date.now()
+      //       if (res.tapIndex === 0) {
+      //         self.setSendMes()
+      //       }
+      //       if (res.tapIndex === 1) {
+      //         self.setData({
+      //           detailAddress: '',
+      //           sendAddressMes: {
+      //             province: null,
+      //             city: null,
+      //             district: null,
+      //             address: null,
+      //             name: null,
+      //             phone: null
+      //           }
+      //         })
+      //         const { avatarUrl, nickName } = { ...self.wxUer }
+      //         uni.showLoading()
+      //         self.updateCodeStatus({ province: '', city: '', district: '', address: '', name: '', phone: '' })
+      //         uni.hideLoading()
+      //       }
+      //     }
+      //   })
+      // }
+      this.setSendMes()
     },
 
     /**
