@@ -1,8 +1,7 @@
 <template>
   <view class="record-item" @tap="goDetail">
     <view v-if="index !== 1 && item.billCode" class="bill-code">
-      <view class="code">运单号：{{ item.billCode }}</view
-      >{{ index }}
+      <view class="code">运单号：{{ item.billCode }}</view>
       <view class="copy" @tap.stop="copyCode(item.billCode)">
         <image class="copy-info" src="https://fscdn.zto.com/fs8/M00/70/00/CgRUnWZw5LKAVchIAAAEAASKPqY169.png"></image>
       </view>
