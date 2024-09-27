@@ -512,6 +512,10 @@ export default {
           // 视频号
           platformLogo = 'https://fscdn.zto.com/fs41/M0B/A7/E8/CgRRbWU4fYuANAVHAAB4ILHAvpo647.png'
           break
+        case 9:
+          // 小红书
+          platformLogo = 'https://fscdn.zto.com/fs41/M01/DE/E2/CgRReWb1g7iAErDaAAAfjBEGYvg684.png'
+          break
         case 74:
           // 星联
           platformLogo = 'https://fscdn.zto.com/fs41/M00/A7/E8/CgRRbWU4fYuAY5bMAADrLipIlS4016.png'
