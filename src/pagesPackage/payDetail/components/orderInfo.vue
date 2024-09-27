@@ -10,7 +10,7 @@
       <!-- totalFee -->
       <view class="topsf">
         <view class="payable">
-          <text class="payable-left">购买数量</text>
+          <text class="payable-left">充值数量</text>
         </view>
         <view class="payStatus">
           <view class="count">{{ obj.quantity ? obj.quantity : '-' }}</view
@@ -61,6 +61,11 @@
         <view class="item-txt">{{ obj.shopName ? obj.shopName : '-' }}</view>
       </view>
       <view class="item itemTop">
+        <view class="item-name">所属客户:</view>
+        <view class="item-txt">{{ obj.customerName }}</view>
+      </view>
+
+      <view class="item itemTop">
         <view class="item-name">平台:</view>
         <view class="item-txt">{{ obj.platformName ? obj.platformName : '-' }}</view>
       </view>
@@ -103,9 +108,19 @@
         <view class="item-name">下单时间:</view>
         <view class="item-txt">{{ obj.orderDate ? obj.orderDate : '-' }}</view>
       </view>
-      <view v-if="obj.rechargeSceneStr" class="item">
+      <view class="item">
         <view class="item-name">充值方式:</view>
-        <view class="item-txt">{{ obj.rechargeSceneStr ? obj.rechargeSceneStr : '-' }}</view>
+        <view class="item-txt">{{
+          obj.rechargeScene === 'batch' || obj.rechargeScene === 'proxy'
+            ? '批量充值'
+            : obj.rechargeScene
+            ? '单个充值'
+            : '-'
+        }}</view>
+      </view>
+      <view class="item">
+        <view class="item-name">充值模式:</view>
+        <view class="item-txt">{{ obj.rechargeScene === 'proxy' ? '代客充值' : '直接充值' }}</view>
       </view>
     </view>
   </view>

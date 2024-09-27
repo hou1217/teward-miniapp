@@ -18,6 +18,8 @@ import { mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { qrcodeMixin } from '../mixins/qrcodeMixin'
+import { bindProxyEmpApi } from '@/api/buySheet/buySheet'
+
 import { showTip } from '@/utils/util'
 
 const app = getApp()
@@ -36,12 +38,26 @@ export default {
       customerName: '',
       rechargeScene: 'qrCode', // qrCode 二维码充值，sms 短信充值
       loginStauts: true, // 是否登录
-      marketingSite: false // 市场部扫码进来的如果true只允许支付宝扫码去充值页，其他留在当前页
+      marketingSite: false, // 市场部扫码进来的如果true只允许支付宝扫码去充值页，其他留在当前页
+      query: null
     }
   },
   onLoad(query) {
     console.log('------scanCode0:', query)
     console.log('------scanCode1:', app.globalData.qrCode)
+    console.log('------scanCode2:', app.globalData.query)
+    console.log('------scanCode4:', app.globalData.query.source === 'zzt')
+    console.log('------scanCode5:', this.isAlipay)
+    if (app.globalData.query && app.globalData.query.source === 'zzt' && app.globalData.query.token) {
+      const token = decodeURIComponent(app.globalData.query.token || '')
+      app.globalData.query.token = token
+      console.log('------scanCode3:', app.globalData.query)
+      this.query = JSON.parse(JSON.stringify(app.globalData.query))
+      this.query.sheetList = JSON.parse(app.globalData.query.sheetList || [])
+      console.log('------00:', this.query)
+      app.globalData.query = {}
+      return
+    }
     const qer = JSON.stringify(query)
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数', qer)
     let q = ''
@@ -103,16 +119,29 @@ export default {
         //   showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
         //   return
         // }
-        if (this.sheetCode) {
-          try {
-            await this.checkSheetCode()
-            await this.getPrice()
-          } catch (error) {}
+        if (this.query && this.query.source === 'zzt') {
+          console.log('------11:')
+          if (this.query.sheetList && this.query.sheetList.length > 10) {
+            showTip('最多支持10个面单账号批量充值')
+            return
+          }
+          if (this.query.sheetList && this.query.sheetList.length <= 0) {
+            showTip('最少支持1个面单账号批量充值')
+            return
+          }
+          this.handleZZKJump()
         } else {
-          app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
-          uni.redirectTo({
-            url: `/pages/buySheet/buySheet?from=scanCode&customer=2&rechargeScene=${this.rechargeScene}`
-          })
+          if (this.sheetCode) {
+            try {
+              await this.checkSheetCode()
+              await this.getPrice()
+            } catch (error) {}
+          } else {
+            app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
+            uni.redirectTo({
+              url: `/pages/buySheet/buySheet?from=scanCode&customer=2&rechargeScene=${this.rechargeScene}`
+            })
+          }
         }
       } else {
         uni.showModal({
@@ -184,6 +213,223 @@ export default {
       uni.navigateTo({
         url: '/pages/authorization/authorization'
       })
+    },
+    async handleZZKJump() {
+      const that = this
+      app.globalData.zcatTrack('面单充值分享二维码-掌中通', '落地页')
+      try {
+        console.log('------111:')
+        await that.bindProxyEmp()
+        app.globalData.zcatTrack('面单充值分享二维码-掌中通', '绑定账号')
+        try {
+          await that.querySheetDetail()
+          console.log('-----33:', that.query.tempSheetList)
+          console.log('-----330:', that.query.sheetList)
+          if (
+            that.query.tempSheetList &&
+            that.query.sheetList &&
+            that.query.tempSheetList.length === that.query.sheetList.length
+          ) {
+            console.log('-----331:')
+            that.rechargeScene = 'proxy'
+            try {
+              await that.queryMulPrice()
+              console.log('-----334:', that.query.priceArr)
+              console.log('-----3345:', that.query.tempSheetList)
+              let isEnable = true
+              if (
+                that.query.tempSheetList &&
+                that.query.priceArr &&
+                that.query.tempSheetList.length === that.query.priceArr.length
+              ) {
+                console.log('-----335:')
+                const itemsCode = that.query.tempSheetList.filter(el => el.siteCode !== that.query.siteCode)
+                console.log('-----336:', itemsCode)
+                if (itemsCode && itemsCode.length > 0) {
+                  isEnable = false
+                  that.showFailTip()
+                  return
+                }
+                console.log('-----3378:')
+                const items = that.query.priceArr.filter(el => el.settlementMode !== 'spot')
+                console.log('-----337:', items)
+                if (items && items.length > 0) {
+                  isEnable = false
+                  that.showFailTip()
+                  return
+                }
+                console.log('-----338:')
+
+                let mulPayPrice = []
+                for (let index = 0; index < that.query.priceArr.length; index++) {
+                  const itemsd = that.query.priceArr[index]
+
+                  if (!itemsd.payTypeList || itemsd.payTypeList.length <= 0) {
+                    console.log('-----3381:')
+                    isEnable = false
+                    that.showFailTip()
+                    break
+                    return
+                  }
+                  // 批量选择面单时，需要校验下面单是否有支付宝进件信息
+                  if (itemsd.payTypeList && itemsd.payTypeList.length > 0) {
+                    console.log('-----3382:')
+                    let isFlag = false
+                    itemsd.payTypeList.forEach(subitem => {
+                      if (subitem.payType === 7 && subitem.status === 'enable') {
+                        isFlag = true
+                      }
+                    })
+                    console.log('-----3382:', isFlag)
+                    if (!isFlag) {
+                      isEnable = false
+                      that.showFailTip()
+                      break
+                      return
+                    }
+                  }
+
+                  if (itemsd.contractSubject) {
+                    console.log('-----339:')
+                    const tempMulPayPrice = JSON.parse(JSON.stringify(mulPayPrice))
+                    tempMulPayPrice.push(itemsd)
+                    const isCommonMark = that.markAccountJudgeCommon(tempMulPayPrice)
+                    if ((isCommonMark && isCommonMark.length) || mulPayPrice.length === 0) {
+                      mulPayPrice.push(itemsd)
+                    } else {
+                      isEnable = false
+                      if (mulPayPrice.length && !mulPayPrice[0].contractSubject) {
+                        that.showFailTip()
+                        break
+                      } else {
+                        that.showFailTip()
+                        break
+                      }
+                      return
+                    }
+                  } else {
+                    console.log('-----3391:')
+                    // 要判断mulPayPrice中第一个或者没有选中时是非市场部面单
+                    if (mulPayPrice.length && mulPayPrice[0].contractSubject) {
+                      isEnable = false
+                      that.showFailTip()
+                      return
+                    }
+                    mulPayPrice.push(itemsd)
+                  }
+                }
+                if (isEnable) {
+                  that.steps()
+                }
+              } else {
+                that.jumpSheetList()
+              }
+            } catch (error) {
+              that.jumpSheetList()
+            }
+          } else {
+            that.jumpSheetList()
+          }
+        } catch (error) {
+          that.jumpSheetList()
+        }
+      } catch (error) {
+        showTip(error.message || '网络异常，请稍后重试', '', 1500)
+        app.globalData.zcatTrack('面单充值分享二维码-掌中通', '选择面单页')
+        that.jumpSheetList()
+      }
+    },
+    // 判断是否是同一市场部支付宝账号
+    markAccountJudgeCommon(mulPayPrice) {
+      const aliPayUserIdLists = mulPayPrice.map(item => item.aliPayUserIdList || [])
+      const intersection = aliPayUserIdLists.reduce((acc, currentArray) => {
+        return acc.filter(value => currentArray.includes(value))
+      })
+      return intersection
+    },
+    // 查询面单信息并存储下来
+    bindProxyEmp() {
+      return new Promise((resolve, reject) => {
+        bindProxyEmpApi({
+          token: this.query.token || null
+        })
+          .then(res => {
+            console.log('-----22:', res)
+            if (res && res.status) {
+              resolve(res)
+            } else {
+              reject(res)
+            }
+          })
+          .catch(err => {
+            console.log('-----22err:', err)
+            reject(err)
+          })
+      })
+    },
+    // 查询批量面单详情
+    async querySheetDetail() {
+      const that = this
+      let sheetList = this.query.sheetList || []
+      sheetList = sheetList.map(el => {
+        return { sheetCode: el, siteCode: this.query.siteCode }
+      })
+      let flag = true
+      for (let index = 0; index < sheetList.length; index++) {
+        let element = sheetList[index]
+        try {
+          const result = await that.getElectronicAccountDetail(element)
+          Object.assign(element, {
+            ...element,
+            ...result,
+            eleNo: result.electronicAccount
+          })
+        } catch (error) {
+          flag = false
+          that.showFailTip()
+          break
+        }
+      }
+      if (flag) {
+        this.query.tempSheetList = sheetList
+      }
+    },
+    getElectronicAccountDetail(row) {
+      const postData = {
+        sheetAccount: row.sheetCode,
+        siteCode: row.siteCode,
+        expressNo: 'ZTO'
+        // rechargeScene: 'proxy'
+      }
+      return new Promise((resolve, reject) => {
+        getElectronicAccountDetailApi(postData)
+          .then(res => {
+            if (res.status && res.result) {
+              resolve(res.result)
+              return
+            }
+            reject({ status: false, message: res.message })
+          })
+          .catch(err => {
+            reject({ status: false, message: err.message })
+          })
+      })
+    },
+    showFailTip() {
+      const that = this
+      showTip(
+        '所选面单中有线下结算、或未设置报价、或未开启自助充值、或未实名的面单，或不是同一个付款账号， 不可充值，请重新选择面单',
+        '',
+        2000
+      )
+      that.jumpSheetList()
+    },
+    jumpSheetList() {
+      setTimeout(() => {
+        uni.redirectTo({
+          url: `/pages/buySheet/buySheet?from=scanCode&tabIndex=2`
+        })
+      }, 2000)
     }
   }
 }

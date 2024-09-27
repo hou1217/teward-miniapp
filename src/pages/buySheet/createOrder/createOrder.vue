@@ -1772,6 +1772,12 @@ export default {
               showTip('支付成功', '', 2000)
             }, 1000)
             this.toBuySheetHistory()
+          } else if (result.status === 1) {
+            // 支付成功后清空页面数据
+            setTimeout(() => {
+              showTip('支付失败，请重试', '', 2000)
+            }, 1000)
+            this.toBuySheetHistory()
           }
         } else {
           setTimeout(() => {
