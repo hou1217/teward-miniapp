@@ -182,7 +182,7 @@ export default {
     },
     goDetail() {
       uni.navigateTo({
-        url: `/my/goShopSendDetail/index?orderCode=${this.item.orderCode}`
+        url: `/my/goShopSendDetail/index?orderCode=${this.item.orderCode}&from=goShopSendList`
       })
       console.log('goDetail')
     },
