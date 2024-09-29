@@ -418,14 +418,14 @@ export default {
       return JSON.parse(JSON.stringify(mulSheetCheckedAccount || []))
     },
 
-    // 判断是否都为空或者没填写
-    isEleLoopEmptyCount() {
-      const { mulSheetCheckedAccountArr } = this
-      const flag = mulSheetCheckedAccountArr.every(
-        el => el && (el.numText === '' || el.numText === undefined || el.numText === null)
-      )
-      return !!flag
-    },
+    // // 判断是否都为空或者没填写
+    // isEleLoopEmptyCount() {
+    //   const { mulSheetCheckedAccountArr } = this
+    //   const flag = mulSheetCheckedAccountArr.every(
+    //     el => el && (el.numText === '' || el.numText === undefined || el.numText === null)
+    //   )
+    //   return !!flag
+    // },
     // isAllSiteCanPay() {
     //   const item = this.mulSheetCheckedAccountArr.find(el => el.isSiteCanPay === false)
     //   if (item) {
@@ -837,14 +837,20 @@ export default {
         })
         if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !isSettlementMode) {
           // el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-          el.errorTips =
-            isProxy || isEleLoopEmptyCount
-              ? ''
-              : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-          el.color = isProxy || isEleLoopEmptyCount ? '' : '#FF9900'
+          // el.errorTips =
+          //   isProxy || isEleLoopEmptyCount
+          //     ? ''
+          //     : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          // el.color = isProxy || isEleLoopEmptyCount ? '' : '#FF9900'
+          el.errorTips = isProxy
+            ? ''
+            : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          el.color = isProxy ? '' : '#FF9900'
         } else {
-          el.errorTips = isEleLoopEmptyCount ? '' : '网点面单余额不足，无法充值'
-          el.color = isEleLoopEmptyCount ? '' : '#F5242D'
+          // el.errorTips = isEleLoopEmptyCount ? '' : '网点面单余额不足，无法充值'
+          // el.color = isEleLoopEmptyCount ? '' : '#F5242D'
+          el.errorTips = '网点面单余额不足，无法充值'
+          el.color = '#F5242D'
         }
 
         if (!Number.isNaN(el.numText) && (el.numText || parseInt(el.numText) === 0)) {
