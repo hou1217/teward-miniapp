@@ -417,6 +417,15 @@ export default {
       const { mulSheetCheckedAccount } = this
       return JSON.parse(JSON.stringify(mulSheetCheckedAccount || []))
     },
+
+    // // 判断是否都为空或者没填写
+    // isEleLoopEmptyCount() {
+    //   const { mulSheetCheckedAccountArr } = this
+    //   const flag = mulSheetCheckedAccountArr.every(
+    //     el => el && (el.numText === '' || el.numText === undefined || el.numText === null)
+    //   )
+    //   return !!flag
+    // },
     // isAllSiteCanPay() {
     //   const item = this.mulSheetCheckedAccountArr.find(el => el.isSiteCanPay === false)
     //   if (item) {
@@ -821,17 +830,25 @@ export default {
     },
     setErrorTip(el) {
       // console.log('------setErrorTip0:', this.isSiteAmountNotEnough)
-      if (this.isSiteAmountNotEnough) {
+      const { isSiteAmountNotEnough, isProxy, isSettlementMode, isEleLoopEmptyCount } = this
+      if (isSiteAmountNotEnough) {
         this.$nextTick(() => {
           this.offLinePayTyper = ''
         })
-        if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !this.isSettlementMode) {
+        if (PAY_TYPE.SPOT && el.overdraftSiteAmount && !isSettlementMode) {
           // el.errorTips = `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-          el.errorTips = this.isProxy
+          // el.errorTips =
+          //   isProxy || isEleLoopEmptyCount
+          //     ? ''
+          //     : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+          // el.color = isProxy || isEleLoopEmptyCount ? '' : '#FF9900'
+          el.errorTips = isProxy
             ? ''
             : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
-          el.color = this.isProxy ? '' : '#FF9900'
+          el.color = isProxy ? '' : '#FF9900'
         } else {
+          // el.errorTips = isEleLoopEmptyCount ? '' : '网点面单余额不足，无法充值'
+          // el.color = isEleLoopEmptyCount ? '' : '#F5242D'
           el.errorTips = '网点面单余额不足，无法充值'
           el.color = '#F5242D'
         }
@@ -1062,6 +1079,7 @@ export default {
           ) {
             isHas = true
             this.payTyper = element.payType
+            // eslint-disable-next-line no-await-in-loop
             await this.getAmount()
             break
           }
@@ -1090,6 +1108,7 @@ export default {
             ) {
               isHas = true
               this.payTyper = element.payType
+              // eslint-disable-next-line no-await-in-loop
               await this.getAmount()
               break
             }
@@ -1605,6 +1624,7 @@ export default {
       for (let index = 0; index < mulSheetCheckedAccountArr.length; index++) {
         const element = mulSheetCheckedAccountArr[index]
         if (element.sheetAmount === '--' || (!element.sheetAmount && element.sheetAmount !== 0)) {
+          // eslint-disable-next-line no-await-in-loop
           const result = await that.getQueryBalance(element)
           element.sheetAmount = result.sheetAmount || result.sheetAmount === 0 ? result.sheetAmount : '--'
         }
@@ -1646,7 +1666,7 @@ export default {
       return new Promise((resolve, reject) => {
         queryBalanceApi(postData)
           .then(res => {
-            if (res.status) {
+            if (res.status && res.result) {
               resolve(res.result)
               return
             }
