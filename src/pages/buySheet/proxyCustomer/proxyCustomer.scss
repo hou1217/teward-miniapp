@@ -14,5 +14,14 @@
     z-index: 1;
   }
 }
+.allradio {
+  display: flex;
+  align-items: center;
+}
+.allradio-txt {
+  display: inline-block;
+  height: 50rpx;
+  line-height: 50rpx;
+}
 
 

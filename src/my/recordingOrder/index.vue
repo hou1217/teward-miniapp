@@ -70,7 +70,7 @@
             </view>
           </view>
         </view>
-        <view v-if="!orderDetail.billCode" class="column" @tap="goSelectSheet">
+        <view v-if="isShowSheet" class="column" @tap="goSelectSheet">
           <view class="column-left">电子面单</view>
           <view class="column-text" :class="{ 'has-select': selectSheet }">
             {{
@@ -109,7 +109,7 @@ import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
 import { queryLatestEleNoForPrintApi } from '@/api/print/print'
 import { queryOrderDetailApi, weightOrderApi } from '@/api/storeShopOrder'
 import { kdgjUploadMixin } from '@/utils/mixins/kdgjUploadMixin'
-
+const app = getApp()
 export default {
   name: 'recordingOrder',
   components: { selectSheetPop },
@@ -147,6 +147,17 @@ export default {
         return this.selectSheet.dayAvailableCount ? `余${this.selectSheet.dayAvailableCount}` : 0
       }
       return ''
+    },
+    isShowSheet() {
+      const { orderDetail } = this
+      const isFlag = !!(
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendDirectSalesToStore
+      )
+      if (isFlag) {
+        return false
+      }
+      if (orderDetail && orderDetail.billCode && !isFlag) return false
+      return true
     }
   },
   onLoad(options) {
@@ -226,7 +237,7 @@ export default {
           success(res) {
             if (res.confirm) {
               uni.navigateTo({
-                url: `/my/realName/storeShopOrderRealName?mobileNumber=${that.orderDetail.sendMobile}&name=${this.orderDetail.sendName}`
+                url: `/my/realName/storeShopOrderRealName?mobileNumber=${that.orderDetail.sendMobile}&name=${that.orderDetail.sendName}`
               })
             }
           }
@@ -237,9 +248,12 @@ export default {
         title: '录单中...',
         mask: true
       })
+      const isFlag = !!(
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendDirectSalesToStore
+      )
       weightOrderApi({
         weight: this.currentWeight,
-        electronicAccount: this.orderDetail.billCode ? null : this.selectSheet,
+        electronicAccount: this.orderDetail.billCode || isFlag ? null : this.selectSheet,
         platformId: 'SendToStoreApp',
         orderCode: this.orderCode,
         proof: this.imageUrl

@@ -82,7 +82,12 @@
           @tap.stop="copyCode(orderDetail.orderCode)"
         ></image
       ></view>
-      <view v-if="orderDetail.billCode" class="order-detail-col"
+      <view
+        v-if="
+          (options.from !== 'goShopSendList' || (options.from === 'goShopSendList' && orderDetail.printStatus !== 1)) &&
+            orderDetail.billCode
+        "
+        class="order-detail-col"
         ><view>运单号：{{ orderDetail.billCode }}</view>
         <image
           class="copy-info"
@@ -185,11 +190,13 @@ export default {
           name: '已支付',
           channel: 4
         }
-      ]
+      ],
+      options: {}
     }
   },
   computed: {},
   onLoad(options) {
+    this.options = options || {}
     this.orderCode = options.orderCode
     // this.$nextTick(() => {
     //   console.log(this.$refs)

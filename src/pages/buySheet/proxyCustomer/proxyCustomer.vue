@@ -113,12 +113,12 @@
         </view>
         <view
           class="proxy-title-two"
-          style="textAlign:center;color:#006aff;fontSize:26rpx;display:flex;alignItems:center;justifyContent: center;"
+          style="textAlign:center;color:#006aff;fontSize:26rpx;display:flex;alignItems:center;justifyContent: center;height:50rpx;marginTop:10rpx;"
           @tap="onProxyChangeBox"
         >
           <label class="allradio">
             <checkbox :checked="isProxyChecked" style="transform:scale(0.7)" />
-            <text>不再显示此提示</text>
+            <span class="allradio-txt">不再显示此提示</span>
           </label>
         </view>
       </view>
