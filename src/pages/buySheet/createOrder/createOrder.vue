@@ -871,6 +871,7 @@ export default {
         }
         if (!payTyper) {
           this.sheetAmount = null
+          return
         }
         const sheetChecked = this.getSheetChecked()
         const params = {

@@ -939,6 +939,15 @@
       "root": "my",
       "pages": [
         {
+          "path": "scanAuthLogin/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "授权登录"
+          }
+        },
+        {
           "path": "uploadClaimCertificate/index",
           "style": {
             "navigationBarTextStyle": "black",
