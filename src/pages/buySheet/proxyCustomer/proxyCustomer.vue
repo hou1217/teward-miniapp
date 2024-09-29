@@ -114,10 +114,23 @@
         <view
           class="proxy-title-two"
           style="textAlign:center;color:#006aff;fontSize:26rpx;display:flex;alignItems:center;justifyContent: center;height:50rpx;marginTop:10rpx;"
-          @tap="onProxyChangeBox"
+          @tap.stop="onProxyChangeBox"
         >
           <label class="allradio">
-            <checkbox :checked="isProxyChecked" style="transform:scale(0.7)" />
+            <image
+              v-if="isProxyChecked"
+              class="select-tips"
+              style="width:32rpx;"
+              src="https://fscdn.zto.com/fs8/M04/1F/17/CgRRcWKGYbeACKBOAAAB-QUpYfw628.png"
+              mode="widthFix"
+            />
+            <image
+              v-if="!isProxyChecked"
+              class="no-select-tips"
+              style="width:32rpx;"
+              src="https://fscdn.zto.com/fs21/M02/68/A2/CgRRhGKGYc6AbVd0AAABTHE_poQ459.png"
+              mode="widthFix"
+            />
             <span class="allradio-txt">不再显示此提示</span>
           </label>
         </view>
@@ -273,7 +286,7 @@ export default {
       topH: 108,
       options: {},
       isProxyChecked: false,
-      rechargeScene: 'proxy' //本页面是代客充值 标示
+      rechargeScene: 'proxy' // 本页面是代客充值 标示
     }
   },
   computed: {
@@ -334,7 +347,7 @@ export default {
     downCallback() {
       this.mescroll.resetUpScroll()
     },
-    async checkSheetOther(item, index) {
+    checkSheetOther(item, index) {
       const that = this
       if (!item.isSelect && this.selectMulList.length >= 10) {
         showTip('最多支持10个面单账号批量充值')
@@ -811,16 +824,6 @@ export default {
       // if (selectMulList.length <= 0) {
       //   this.$refs.confirmSelectElect.close()
       // }
-    },
-    clearSelectSheet() {
-      this.mulPayPrice = []
-      this.selectMulList = []
-      this.sheetList.forEach((item, index) => {
-        Object.assign(item, {
-          ...item,
-          isSelect: false
-        })
-      })
     },
     concelSelectedElect() {
       this.$refs.confirmSelectElect.close()

@@ -208,12 +208,36 @@
     .itemTitle{
       width: 100%;
       line-height: 36rpx;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .itemTitle-left {
       font-size: 32rpx;
       font-weight: bold;
       color: #1F2835;
+      }
+      .info-book {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        .info-book-img {
+          width: 28rpx;
+          height: 28rpx;
+        }
+        .book-txt {
+          font-size: 28rpx;
+          color: #5C626C;
+          margin-left: 4rpx;
+        }
+      }
       .requred {
         color: #EB2A33;
       }
+    }
+    .tips {
+      color: #FF9900;
+      font-size: 22rpx;
+      margin-top: 10rpx;
     }
   }
 }
