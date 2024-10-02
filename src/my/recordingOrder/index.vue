@@ -219,7 +219,7 @@ export default {
     },
     submitOrder() {
       const that = this
-      if (!this.selectSheet) {
+      if (this.isShowSheet && !this.selectSheet) {
         uni.showToast({
           title: '请选择电子面单',
           icon: 'none',
