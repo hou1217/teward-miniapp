@@ -109,6 +109,7 @@ import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
 import { queryLatestEleNoForPrintApi } from '@/api/print/print'
 import { queryOrderDetailApi, weightOrderApi } from '@/api/storeShopOrder'
 import { kdgjUploadMixin } from '@/utils/mixins/kdgjUploadMixin'
+
 const app = getApp()
 export default {
   name: 'recordingOrder',
@@ -219,7 +220,10 @@ export default {
     },
     submitOrder() {
       const that = this
-      if (!this.selectSheet) {
+      const isFlag = !!(
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendDirectSalesToStore
+      )
+      if (!this.selectSheet && !(this.orderDetail.billCode || isFlag)) {
         uni.showToast({
           title: '请选择电子面单',
           icon: 'none',
@@ -248,9 +252,6 @@ export default {
         title: '录单中...',
         mask: true
       })
-      const isFlag = !!(
-        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendDirectSalesToStore
-      )
       weightOrderApi({
         weight: this.currentWeight,
         electronicAccount: this.orderDetail.billCode || isFlag ? null : this.selectSheet,
