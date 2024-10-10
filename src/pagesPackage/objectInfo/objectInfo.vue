@@ -37,6 +37,7 @@
             ref="weight"
             v-model="currentWeight"
             :max="100"
+            :min="0"
             @input="handleInput($event, 'weight')"
           ></zto-weight-input>
           <view class="dan">kg</view>
