@@ -18,7 +18,8 @@
                 <view class="courier-column" @tap="radioChange(index)">
                   <view class="courier-column-left">
                     <p class="address-info">
-                      {{ item.senderProvince }}{{ item.senderCity }}{{ item.senderCountry }}{{ item.senderAddr }}
+                      {{ item.senderProvince || '' }}{{ item.senderCity || '' }}{{ item.senderCountry || ''
+                      }}{{ item.senderAddr || '' }}
                     </p>
                   </view>
                   <view class="courier-column-right">
