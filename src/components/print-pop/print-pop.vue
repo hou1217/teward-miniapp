@@ -1684,6 +1684,7 @@ export default {
         electronicAccount,
         orderIds,
         senderId: this.selectAddress && this.selectAddress.id ? this.selectAddress.id : null,
+        senderType: this.selectAddress && this.selectAddress.id ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
         orderPlatformId: this.platformId,
