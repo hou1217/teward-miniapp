@@ -10,6 +10,10 @@ import { invokeAuthenticate, invokeAuthenticateMore } from '@/utils/service'
 export const queryShopElectronicAccountSendAddressApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryShopElectronicAccountSendAddress`, { data: params }, '1')
 }
+// 获取线上面单地址
+export const getSenderAddressApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/sgAddress/getSenderAddress`, { data: params }, '1')
+}
 // 保存打印偏好
 export const queryUserPrintPreferenceApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryUserPrintPreference`, { data: params }, '1')
