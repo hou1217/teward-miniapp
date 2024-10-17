@@ -422,7 +422,7 @@ export default {
               goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
             packageCount
           }
-          lastPage.$vm.chooseGoodsInfo(address)
+          lastPage && lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'newOrder') {
           const address = {
             index: this.index,
@@ -437,7 +437,7 @@ export default {
                 goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
             }
           }
-          lastPage.$vm.chooseGoodsInfo(address)
+          lastPage && lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'modifyModel') {
           const address = {
             weight,
@@ -448,7 +448,7 @@ export default {
               goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
             packageCount
           }
-          lastPage.$vm.chooseGoodsInfo(address)
+          lastPage && lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'orderToBus' || this.from === 'viewShare') {
           const goodsInfo = {
             weight,
