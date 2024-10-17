@@ -460,9 +460,8 @@ export default {
                   that.stopBluetoothDevicesDiscovery()
                   that.showModal('附近没有搜索到打印机，请尝试重启打印机')
                 }, 30000)
-                bleUtil.startDiscovery(
-                  false,
-                  devices => {
+                bleUtil
+                  .startDiscovery(false, devices => {
                     console.log('bleUtil.startDiscovery==========', devices)
                     // 停止搜索变量赋值
                     if (devices && devices.length > 0) {
@@ -524,14 +523,38 @@ export default {
                         }
                       })
                     }
-                  },
-                  () => {
+                  })
+                  .catch(err => {
+                    console.log('createBLEConnection======', err)
+                    const errMsg = (err && err.errMsg) || ''
+                    const errCode = (err && err.errCode) || ''
                     uni.hideLoading()
-                    that.showModal('手机蓝牙未开启,请先开启蓝牙后重新搜索')
-                    that.clearScanTimeout()
-                    that.stopBluetoothDevicesDiscovery()
-                  }
-                )
+                    if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
+                      uni.showModal({
+                        showCancel: false,
+                        title: '连接失败',
+                        content: '手机蓝牙未开启,请先开启蓝牙后重新搜索',
+                        confirmColor: '#0659EE'
+                      })
+                    } else {
+                      uni.showModal({
+                        showCancel: true,
+                        title: '',
+                        content: '您未连接打印机，是否先连接打印机',
+                        cancelText: '直接下单',
+                        confirmText: '去连接',
+                        confirmColor: '#0659EE',
+                        success: res => {
+                          if (res.confirm) {
+                            this.printSelect()
+                          }
+                          if (res.cancel) {
+                            this.addSendingCodeOrder(false)
+                          }
+                        }
+                      })
+                    }
+                  })
               } else {
                 await this.addSendingCodeOrder(true)
               }

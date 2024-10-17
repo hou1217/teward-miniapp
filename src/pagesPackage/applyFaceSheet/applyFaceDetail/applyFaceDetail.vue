@@ -195,6 +195,10 @@ export default {
   },
   onShow() {},
   methods: {
+    /**
+     * 拦截页面滑动
+     */
+    touchmove() {},
     goFocus() {
       this.qrcodeVisible = true
     },

@@ -627,32 +627,32 @@ export default {
           reject(new Error('base64 error'))
         }
         const fileName = `${Date.now()}.${extName}`
-        if (typeof plus === 'object') {
-          const bitmap = new plus.nativeObj.Bitmap(`bitmap${Date.now()}`)
-          bitmap.loadBase64Data(
-            base64,
-            () => {
-              const filePath = `_doc/uniapp_temp/${fileName}`
-              bitmap.save(
-                filePath,
-                {},
-                () => {
-                  bitmap.clear()
-                  resolve(filePath)
-                },
-                error => {
-                  bitmap.clear()
-                  reject(error)
-                }
-              )
-            },
-            error => {
-              bitmap.clear()
-              reject(error)
-            }
-          )
-          return
-        }
+        // if (typeof plus === 'object') {
+        //   const bitmap = new plus.nativeObj.Bitmap(`bitmap${Date.now()}`)
+        //   bitmap.loadBase64Data(
+        //     base64,
+        //     () => {
+        //       const filePath = `_doc/uniapp_temp/${fileName}`
+        //       bitmap.save(
+        //         filePath,
+        //         {},
+        //         () => {
+        //           bitmap.clear()
+        //           resolve(filePath)
+        //         },
+        //         error => {
+        //           bitmap.clear()
+        //           reject(error)
+        //         }
+        //       )
+        //     },
+        //     error => {
+        //       bitmap.clear()
+        //       reject(error)
+        //     }
+        //   )
+        //   return
+        // }
         if (typeof wx === 'object' && wx.canIUse('getFileSystemManager')) {
           const filePath = `${wx.env.USER_DATA_PATH}/${fileName}`
           wx.getFileSystemManager().writeFile({

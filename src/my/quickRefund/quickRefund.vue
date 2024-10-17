@@ -375,6 +375,7 @@ export default {
       if (Object.keys(this.billInfos).length <= 0) return false
       const { claimMode, fastClaimMessage } = this.billInfos
       const { messageCode, messageDesc, workCode } = fastClaimMessage
+      if (!messageCode) return false
       const that = this
       if (messageCode === 'online_shop_authorization' || messageCode === 'has_reply_problem_can_see') {
         wx.showModal({
