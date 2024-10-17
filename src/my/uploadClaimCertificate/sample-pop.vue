@@ -11,7 +11,7 @@
     <template slot="content">
       <view class="content">
         <scroll-view scroll-y="true" class="scroll-class">
-          <view class="tips">请截取至少包含运单号、实付金额、品名等信息的图片；如下图所示，以抖店为例：</view>
+          <view class="tips">如下图所示，以抖店为例：</view>
           <image
             class="sample-image"
             mode="widthFix"

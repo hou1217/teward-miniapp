@@ -59,16 +59,16 @@
                 ></image>
               </view>
               <view class="check-titler-right" @tap="showSamplePop">
-                <view>查看示例</view>
+                <view class="vieweg">查看示例</view>
                 <image
                   class="arrow-img"
-                  src="https://fscdn.zto.com/fs8/M05/9E/48/CgRUnWZdiOOADhx-AAABQ4NgRAw596.png"
+                  src="https://fscdn.zto.com/fs41/M04/F3/C6/CgRReWcPi3iAR6G7AAABA7uFT7k981.png"
                   mode="aspectFit"
                   @tap.stop="sharePriceTips"
                 ></image>
               </view>
             </view>
-            <view class="check-sub-titler">截取电商后台包括实收金额等信息的详情页面</view>
+            <view class="check-sub-titler alertocr">截取须至少包括<span>“运单号”、“订单号”、“实收”或“实付”关键词、“实收或实付金额”</span>，请截全关键信息，否则会影响理赔金额！</view>
             <view class="image-wrap">
               <view v-if="subForm.proofFileName" class="image-value">
                 <image
@@ -453,6 +453,22 @@ export default {
               success: res => {
                 if (res.confirm) {
                   this.handleChooseImage()
+                }
+              }
+            })
+          } else if(res.statusCode === 503) {
+             uni.showModal({
+              title: '提示',
+              content: res.message,
+              cancelText: '取消',
+              confirmText: '确定',
+              confirmColor: '#0659EE',
+              cancelColor: '#999',
+              success: res => {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: `/my/getRoomNickName/getRoomNickName`
+                  })
                 }
               }
             })
@@ -1114,6 +1130,11 @@ export default {
           font-size: 24rpx;
           color: #999da3;
           padding-bottom: 14rpx;
+          &.alertocr{
+            span {
+              color: #006aff;
+            }
+          }
         }
         .check-titler {
           width: 100%;
@@ -1130,8 +1151,11 @@ export default {
             font-size: 24rpx;
             color: #999da3;
             .arrow-img {
-              width: 36rpx;
-              height: 36rpx;
+              width: 24rpx;
+              height: 24rpx;
+            }
+            .vieweg{
+              color: #006aff;
             }
           }
           .check-titler-left {
