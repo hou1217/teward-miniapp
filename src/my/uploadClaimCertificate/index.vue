@@ -68,7 +68,9 @@
                 ></image>
               </view>
             </view>
-            <view class="check-sub-titler alertocr">截取须至少包括<span>“运单号”、“订单号”、“实收”或“实付”关键词、“实收或实付金额”</span>，请截全关键信息，否则会影响理赔金额！</view>
+            <view class="check-sub-titler alertocr"
+              >截取须至少包括<span>“运单号”、“订单号”、“实收”或“实付”关键词、“实收或实付金额”</span>，请截全关键信息，否则会影响理赔金额！</view
+            >
             <view class="image-wrap">
               <view v-if="subForm.proofFileName" class="image-value">
                 <image
@@ -456,8 +458,8 @@ export default {
                 }
               }
             })
-          } else if(res.statusCode === 503) {
-             uni.showModal({
+          } else if (res.statusCode === 503) {
+            uni.showModal({
               title: '提示',
               content: res.message,
               cancelText: '取消',
@@ -1130,7 +1132,7 @@ export default {
           font-size: 24rpx;
           color: #999da3;
           padding-bottom: 14rpx;
-          &.alertocr{
+          &.alertocr {
             span {
               color: #006aff;
             }
@@ -1154,7 +1156,7 @@ export default {
               width: 24rpx;
               height: 24rpx;
             }
-            .vieweg{
+            .vieweg {
               color: #006aff;
             }
           }
