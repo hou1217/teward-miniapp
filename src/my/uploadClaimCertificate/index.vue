@@ -251,7 +251,9 @@
                 <text>元</text>
               </view>
             </view>
-            <view v-if="calLossmount" class="alerttext">填写的实际损失金额与ocr识别的金额不符，请核实后确认是否重新上传</view>
+            <view v-if="calLossmount" class="alerttext"
+              >填写的实际损失金额与ocr识别的金额不符，请核实后确认是否重新上传</view
+            >
           </view>
           <view class="check-item">
             <view class="check-label">发起人电话</view>
@@ -310,7 +312,7 @@ export default {
       isGoodsShow: false,
       isChangeMobile: false,
       ocrObj: {},
-      groupId:'023',
+      groupId: '023',
       subForm: {
         platFormName: '',
         isPlatFormOrder: false,
@@ -329,11 +331,11 @@ export default {
       }
     }
   },
-  computed:{
-    calLossmount(){
+  computed: {
+    calLossmount() {
       const lossAmount = Number(this.subForm.lossAmount)
       const productAmount = Number(this.ocrObj.productAmount)
-      if(this.subForm.lossAmount && lossAmount !== productAmount) return true
+      if (this.subForm.lossAmount && lossAmount !== productAmount) return true
       return false
     }
   },
@@ -1027,16 +1029,16 @@ export default {
     }
     .check-form {
       width: 100%;
-       .check-itemwraowe {
-          border-bottom: 1rpx solid #f5f5f6;
-          margin-left: 28rpx;
-          padding-right: 28rpx;
-          .check-item {
-            border-bottom: 0;
-            width: 100%;
-            margin: 0;
-          }
+      .check-itemwraowe {
+        border-bottom: 1rpx solid #f5f5f6;
+        margin-left: 28rpx;
+        padding-right: 28rpx;
+        .check-item {
+          border-bottom: 0;
+          width: 100%;
+          margin: 0;
         }
+      }
       .check-item {
         margin-left: 28rpx;
         padding-right: 28rpx;
