@@ -1383,6 +1383,7 @@ export default {
 
                 try {
                   if (time) {
+                    // eslint-disable-next-line no-await-in-loop
                     await ble.print(order, isIOS)
                     // printSuccess++
                   } else {
@@ -1399,6 +1400,7 @@ export default {
                   if (time) {
                     const ble = new BleUtil()
                     // andriodList.push(order);
+                    // eslint-disable-next-line no-await-in-loop
                     await ble.print([order], isIOS)
                     // printSuccess++
                   } else {
@@ -1417,12 +1419,12 @@ export default {
           } // 打印安卓订单
 
           let msg = '打印失败'
-          const errList = printResult.errorList && Array.isArray(printResult.errorList) ? printResult.errorList : []
+          const errList = printResult?.errorList && Array.isArray(printResult?.errorList) ? printResult.errorList : []
           const errorCount = errList && Array.isArray(errList) ? errList.length : []
           let errMsg = '' // 判断是否连接云打印
 
-          if (printResult.printEntityList.length > 0 && app.globalData.store.getters.userLastPrinter.flag === 0) {
-            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条`
+          if (printResult?.printEntityList.length > 0 && app.globalData.store.getters.userLastPrinter.flag === 0) {
+            msg = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条`
           } else {
             if (errorCount > 0) {
               // 云打印设备离线 提醒
@@ -1459,11 +1461,11 @@ export default {
             if (errMsg) {
               errMsg = `\n原因:${errMsg}`
             }
-            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条${errMsg}`
+            msg = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条${errMsg}`
           }
 
           if (errorCount > 0) {
-            if (printResult.printEntityList.length === 0) {
+            if (printResult?.printEntityList.length === 0) {
               const params = {
                 title: '提示',
                 content: msg,
