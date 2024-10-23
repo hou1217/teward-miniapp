@@ -107,6 +107,9 @@ export default {
                   delta: 1
                 })
                 this.canTap = false
+                if (this.options.fromPage === 'uploadCerity') {
+                  return
+                }
                 const lastPage = getCurrentPages()[getCurrentPages().length - 2]
                 if (lastPage) {
                   lastPage.onLoad({ ...this.options })

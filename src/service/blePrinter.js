@@ -88,13 +88,14 @@ class BleWrapper {
     })
   } // 获取蓝牙设备所有 service（服务）
 
-  async getBLEDeviceServices(deviceId) {
-    return await this.invokeAsync(uni.getBLEDeviceServices, {
-      deviceId
-    })
-  } // 获取蓝牙设备所有 service（服务）
+  // async getBLEDeviceServices(deviceId) {
+  //   return await this.invokeAsync(uni.getBLEDeviceServices, {
+  //     deviceId
+  //   })
+  // } // 获取蓝牙设备所有 service（服务）
 
   async getBLEDeviceServices(deviceId, serviceId) {
+    // eslint-disable-next-line no-return-await
     return await this.invokeAsync(uni.getBLEDeviceServices, {
       deviceId,
       serviceId
@@ -102,6 +103,7 @@ class BleWrapper {
   } // 获取蓝牙设备某个服务中的所有 characteristic（特征值）
 
   async getBLEDeviceCharacteristics(deviceId, serviceId) {
+    // eslint-disable-next-line no-return-await
     return await this.invokeAsync(uni.getBLEDeviceCharacteristics, {
       deviceId,
       serviceId
@@ -109,6 +111,7 @@ class BleWrapper {
   } // 读取低功耗蓝牙设备的特征值的二进制数据值。注意：必须设备的特征值支持read才可以成功调用，具体参照 characteristic 的 properties 属性
 
   async readBLECharacteristicValue(deviceId, serviceId, characteristicId) {
+    // eslint-disable-next-line no-return-await
     return await this.invokeAsync(uni.readBLECharacteristicValue, {
       deviceId,
       serviceId,
@@ -117,6 +120,7 @@ class BleWrapper {
   } // 向低功耗蓝牙设备特征值中写入二进制数据。注意：必须设备的特征值支持write才可以成功调用，具体参照 characteristic 的 properties 属性
 
   async writeBLECharacteristicValue(deviceId, serviceId, characteristicId, value) {
+    // eslint-disable-next-line no-return-await
     return await this.invokeAsync(uni.writeBLECharacteristicValue, {
       deviceId,
       serviceId,
@@ -127,6 +131,7 @@ class BleWrapper {
   } // 启用低功耗蓝牙设备特征值变化时的 notify 功能，订阅特征值。注意：必须设备的特征值支持notify或者indicate才可以成功调用，具体参照 characteristic 的 properties 属性
 
   async notifyBLECharacteristicValueChange(deviceId, serviceId, characteristicId, state) {
+    // eslint-disable-next-line no-return-await
     return await this.invokeAsync(uni.notifyBLECharacteristicValueChange, {
       deviceId,
       serviceId,
@@ -475,27 +480,29 @@ class BleUtil {
     if (isIOS) {
       console.log('调用了打印 IOS 系统订单')
       const cpclList = await me.createCPCLList(order)
-      cpclList.forEach(async function(instructSet) {
+      for (const instructSet of cpclList) {
         const buffer = uni.base64ToArrayBuffer(instructSet)
+        // eslint-disable-next-line no-await-in-loop
         await me.bleWrapper.writeBLECharacteristicValue(
           target.deviceId,
           target.serviceId,
           target.characteristic ? target.characteristic.write : null,
           buffer
         )
-      })
+      }
     } else {
       console.log('调用了打印Andriod系统订单')
       const cpclList = await me.buildCPCLListForAndroid(order)
-      cpclList.forEach(async item => {
+      for (const item of cpclList) {
         const buffer = uni.base64ToArrayBuffer(item)
+        // eslint-disable-next-line no-await-in-loop
         await this.bleWrapper.writeBLECharacteristicValue(
           target.deviceId,
           target.serviceId,
           target.characteristic ? target.characteristic.write : null,
           buffer
         )
-      })
+      }
     }
   }
 

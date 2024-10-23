@@ -334,33 +334,87 @@ export default {
         pollingExportStatus({
           request: JSON.stringify(params)
         })
-          .then(res => {
+          .then(async res => {
             if (res.status) {
-              if (res.result != '') {
+              if (res.result) {
+                console.log('pollingExportStatus=====', res.result)
+                console.log('pollingExportStatus=====', decodeURIComponent(res.result))
+                const url = decodeURIComponent(res.result).split('?')[1]
+                const query = url.split('&')[0]
+                const data = query.split('data=')[1]
+                const remoteFileId = JSON.parse(data).remoteFileId
+                const file = remoteFileId.split(',')
+                let fileEx = ''
+                if (file && file.length > 1) {
+                  fileEx = file[1].split('.').pop()
+                } else {
+                  fileEx = file[0].split('.').pop()
+                }
+                const fileName = `账单管理-${new Date().getTime()}.${fileEx}`
+                console.log('pollingExportStatus remoteFileId=====', remoteFileId)
+                console.log('pollingExportStatus fileName=====', fileName)
+                console.log('pollingExportStatus filePath=====', uni.env.USER_DATA_PATH + '/' + fileName)
                 uni.hideLoading()
-                uni.setClipboardData({
-                  data: res.result + '&token=' + dto.getUserDto.xToken,
-
-                  success(res) {}
+                // const { tempFilePath } = await uni.downloadFile({
+                //   filePath: uni.env.USER_DATA_PATH + '/' + fileName,
+                //   url: res.result // 下载url
+                // })
+                // console.log('downloadFile tempFilePath=====', tempFilePath)
+                // await wx.shareFileMessage({
+                //   filePath: tempFilePath,
+                //   fileName: fileName
+                // })
+                uni.downloadFile({
+                  filePath: uni.env.USER_DATA_PATH + '/' + fileName,
+                  url: res.result, // 下载url
+                  success(downloadRes) {
+                    console.log('downloadFile downloadRes', downloadRes)
+                    // 下载完成后转发
+                    uni.showModal({
+                      title: '文件分享',
+                      content: '下载完成后分享',
+                      confirmText: '分享',
+                      showCancel: true,
+                      confirmColor: '#0659EE',
+                      success(res) {
+                        if (res.confirm) {
+                          uni.shareFileMessage({
+                            filePath: downloadRes.filePath,
+                            fileName: fileName,
+                            success() {},
+                            fail: console.error
+                          })
+                        } else if (res.cancel) {
+                        }
+                      }
+                    })
+                  },
+                  fail: console.error
                 })
-                uni.showModal({
-                  title: '对账单地址已复制',
-                  content: '请打开浏览器在地址栏粘贴，\r\n 即可查看或下载对账单',
-                  confirmText: '知道了',
-                  showCancel: false,
-                  confirmColor: '#0659EE',
-
-                  success(res) {
-                    if (res.confirm) {
-                    } else if (res.cancel) {
-                    }
-                  }
-                })
+                // uni.setClipboardData({
+                //   data: res.result + '&token=' + dto.getUserDto.xToken,
+                //
+                //   success(res) {}
+                // })
+                // uni.showModal({
+                //   title: '对账单地址已复制',
+                //   content: '请打开浏览器在地址栏粘贴，\r\n 即可查看或下载对账单',
+                //   confirmText: '知道了',
+                //   showCancel: false,
+                //   confirmColor: '#0659EE',
+                //
+                //   success(res) {
+                //     if (res.confirm) {
+                //     } else if (res.cancel) {
+                //     }
+                //   }
+                // })
                 this.timeOutHandler = ''
               } else {
                 this.checkBillStatus(exportTaskId)
               }
             } else {
+              uni.hideLoading({ noConflict: true })
               clearInterval(this.oneceTimeHandler)
               uni.showToast({
                 title: res.message,
@@ -370,6 +424,7 @@ export default {
             }
           })
           .catch(err => {
+            uni.hideLoading({ noConflict: true })
             clearInterval(this.oneceTimeHandler)
             uni.showToast({
               title: err.message,

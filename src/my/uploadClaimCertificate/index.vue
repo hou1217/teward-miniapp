@@ -104,9 +104,9 @@
               </view>
               <view class="ai-detail">
                 <view class="ai-ocr-info">
-                  <view v-if="ocrObj.ocrOrderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.ocrOrderCode }}</view>
+                  <!-- <view v-if="ocrObj.ocrOrderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.ocrOrderCode }}</view>
                   <view v-if="ocrObj.ocrBillCode" class="ai-ocr-info-text">运单号：{{ ocrObj.ocrBillCode }}</view>
-                  <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view>
+                  <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view> -->
                   <view
                     v-if="
                       ocrObj.productAmount !== null && ocrObj.productAmount !== '' && ocrObj.productAmount !== undefined
@@ -236,19 +236,24 @@
     <view class="check-wrap">
       <view class="type-wraps">
         <view class="check-form">
-          <view class="check-item jus-between">
-            <view class="check-label-qiwang">实际损失金额</view>
-            <view class="check-input">
-              <input
-                v-model="subForm.lossAmount"
-                type="text"
-                placeholder="请输入金额"
-                maxlength="20"
-                placeholder-class="placeHolderclass"
-                @input="claimAmountChange"
-              />
-              <text>元</text>
+          <view class="check-itemwraowe">
+            <view class="check-item jus-between">
+              <view class="check-label-qiwang">实际损失金额</view>
+              <view class="check-input">
+                <input
+                  v-model="subForm.lossAmount"
+                  type="text"
+                  placeholder="请输入金额"
+                  maxlength="20"
+                  placeholder-class="placeHolderclass"
+                  @input="claimAmountChange"
+                />
+                <text>元</text>
+              </view>
             </view>
+            <view v-if="calLossmount" class="alerttext"
+              >填写的实际损失金额与ocr识别的金额不符，请核实后确认是否重新上传</view
+            >
           </view>
           <view class="check-item">
             <view class="check-label">发起人电话</view>
@@ -307,6 +312,7 @@ export default {
       isGoodsShow: false,
       isChangeMobile: false,
       ocrObj: {},
+      groupId: '023',
       subForm: {
         platFormName: '',
         isPlatFormOrder: false,
@@ -323,6 +329,14 @@ export default {
         encryptMobile: encryptMobile(app.globalData.store.getters.mobile),
         billCode: ''
       }
+    }
+  },
+  computed: {
+    calLossmount() {
+      const lossAmount = Number(this.subForm.lossAmount)
+      const productAmount = Number(this.ocrObj.productAmount)
+      if (this.subForm.lossAmount && lossAmount !== productAmount) return true
+      return false
     }
   },
   onLoad(options) {
@@ -469,7 +483,7 @@ export default {
               success: res => {
                 if (res.confirm) {
                   uni.navigateTo({
-                    url: `/my/getRoomNickName/getRoomNickName`
+                    url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.groupId}&fromPage=uploadCerity`
                   })
                 }
               }
@@ -555,6 +569,7 @@ export default {
                 }
               }
             }
+            this.groupId = res.result.groupId
           }
         } else {
           showTip(res.message)
@@ -627,32 +642,32 @@ export default {
           reject(new Error('base64 error'))
         }
         const fileName = `${Date.now()}.${extName}`
-        if (typeof plus === 'object') {
-          const bitmap = new plus.nativeObj.Bitmap(`bitmap${Date.now()}`)
-          bitmap.loadBase64Data(
-            base64,
-            () => {
-              const filePath = `_doc/uniapp_temp/${fileName}`
-              bitmap.save(
-                filePath,
-                {},
-                () => {
-                  bitmap.clear()
-                  resolve(filePath)
-                },
-                error => {
-                  bitmap.clear()
-                  reject(error)
-                }
-              )
-            },
-            error => {
-              bitmap.clear()
-              reject(error)
-            }
-          )
-          return
-        }
+        // if (typeof plus === 'object') {
+        //   const bitmap = new plus.nativeObj.Bitmap(`bitmap${Date.now()}`)
+        //   bitmap.loadBase64Data(
+        //     base64,
+        //     () => {
+        //       const filePath = `_doc/uniapp_temp/${fileName}`
+        //       bitmap.save(
+        //         filePath,
+        //         {},
+        //         () => {
+        //           bitmap.clear()
+        //           resolve(filePath)
+        //         },
+        //         error => {
+        //           bitmap.clear()
+        //           reject(error)
+        //         }
+        //       )
+        //     },
+        //     error => {
+        //       bitmap.clear()
+        //       reject(error)
+        //     }
+        //   )
+        //   return
+        // }
         if (typeof wx === 'object' && wx.canIUse('getFileSystemManager')) {
           const filePath = `${wx.env.USER_DATA_PATH}/${fileName}`
           wx.getFileSystemManager().writeFile({
@@ -903,6 +918,11 @@ export default {
 .upload-claim-certificate {
   padding-bottom: 180rpx;
 }
+.alerttext {
+  width: 100%;
+  color: #ff9900;
+  font-size: 24rpx;
+}
 .bottom {
   width: 100%;
   background-color: #ffffff;
@@ -1009,6 +1029,16 @@ export default {
     }
     .check-form {
       width: 100%;
+      .check-itemwraowe {
+        border-bottom: 1rpx solid #f5f5f6;
+        margin-left: 28rpx;
+        padding-right: 28rpx;
+        .check-item {
+          border-bottom: 0;
+          width: 100%;
+          margin: 0;
+        }
+      }
       .check-item {
         margin-left: 28rpx;
         padding-right: 28rpx;
