@@ -1,5 +1,6 @@
 <template>
   <view class="ticket-container">
+    <Header />
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -73,10 +74,12 @@ import dayjs from 'dayjs'
 import { walletDetailQueryApi } from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
+import Header from './header.vue'
 
 export default {
   components: {
-    MescrollUni
+    MescrollUni,
+    Header
   },
   data() {
     return {

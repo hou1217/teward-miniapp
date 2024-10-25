@@ -45,10 +45,9 @@
 
 .ticket-container {
   position: relative;
-
   .tab_list {
-    padding: 20rpx;
-
+    padding: 500rpx 20rpx 20rpx; 
+    box-sizing: border-box;
     scroll-view {
       height: 100%;
     }
