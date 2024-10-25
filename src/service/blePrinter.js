@@ -480,29 +480,27 @@ class BleUtil {
     if (isIOS) {
       console.log('调用了打印 IOS 系统订单')
       const cpclList = await me.createCPCLList(order)
-      for (const instructSet of cpclList) {
+      cpclList.forEach(async function(instructSet) {
         const buffer = uni.base64ToArrayBuffer(instructSet)
-        // eslint-disable-next-line no-await-in-loop
         await me.bleWrapper.writeBLECharacteristicValue(
           target.deviceId,
           target.serviceId,
           target.characteristic ? target.characteristic.write : null,
           buffer
         )
-      }
+      })
     } else {
       console.log('调用了打印Andriod系统订单')
       const cpclList = await me.buildCPCLListForAndroid(order)
-      for (const item of cpclList) {
+      cpclList.forEach(async item => {
         const buffer = uni.base64ToArrayBuffer(item)
-        // eslint-disable-next-line no-await-in-loop
         await this.bleWrapper.writeBLECharacteristicValue(
           target.deviceId,
           target.serviceId,
           target.characteristic ? target.characteristic.write : null,
           buffer
         )
-      }
+      })
     }
   }
 
