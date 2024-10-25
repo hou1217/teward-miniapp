@@ -27,8 +27,8 @@
                     <image
                       v-if="item.flowType === 6"
                       class="more-detail-icon"
-                      @tap="lookDetail(item)"
                       src="https://fscdn.zto.com/fs41/M05/45/18/CgRReWZpBpmAByNyAAABQ4NgRAw900.png"
+                      @tap="lookDetail(item)"
                     ></image
                   ></view>
                   <view

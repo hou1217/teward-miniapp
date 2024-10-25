@@ -31,20 +31,18 @@
     </view>
     <view class="tabwraplist">
       <zto-tab :tabList="tabList" :defaultTab="avtiveTab"></zto-tab>
-      <view class="slectwrap">
-        
-      </view>
+      <view class="slectwrap"> </view>
     </view>
   </view>
 </template>
 
 <script>
 export default {
-  data(){
+  data() {
     return {
-      tabList:[
-        {label: 'totalMoney', value: '总金额明细'},
-        {label: 'dongjieMoney', value: '冻结余额明细'}
+      tabList: [
+        { label: 'totalMoney', value: '总金额明细' },
+        { label: 'dongjieMoney', value: '冻结余额明细' }
       ],
       avtiveTab: 'totalMoney'
     }
