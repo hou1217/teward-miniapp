@@ -30,24 +30,68 @@
       </view>
     </view>
     <view class="tabwraplist">
-      <zto-tab :tabList="tabList" :defaultTab="avtiveTab"></zto-tab>
-      <view class="slectwrap"> </view>
+      <view class="tabwraplistinner">
+        <zto-tab :tabList="tabList" :defaultTab="avtiveTab" @tabChange="tabChange"></zto-tab>
+        <view class="slectwrap">
+          <tab-list @hanldeSearch="handleSearch"> </tab-list>
+        </view>
+      </view>
     </view>
   </view>
 </template>
 
 <script>
+import dayjs from 'dayjs'
+import TabList from './tabList'
+
 export default {
+  components: { TabList },
   data() {
     return {
+      btnText: '近7天',
+      dateType: 'last_week',
+      range: [
+        dayjs(new Date())
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ],
       tabList: [
         { label: 'totalMoney', value: '总金额明细' },
         { label: 'dongjieMoney', value: '冻结余额明细' }
       ],
-      avtiveTab: 'totalMoney'
+      avtiveTab: 'totalMoney',
+      params: {
+        rangeValue: [
+          dayjs(new Date())
+            .add(-6, 'day')
+            .format('YYYY-MM-DD'),
+          dayjs(new Date())
+            .add(-1)
+            .format('YYYY-MM-DD')
+        ],
+        buyType: '',
+        saleType: ''
+      }
+    }
+  },
+  computed: {
+    getParams() {
+      return { ...this.params, avtiveTab: this.avtiveTab }
     }
   },
   methods: {
+    tabChange(data) {
+      this.avtiveTab = data
+      this.$emit('handleSearch')
+    },
+    handleSearch(data) {
+      console.log(data)
+      this.params = data
+      this.$emit('handleSearch')
+    },
     onShowTips() {
       uni.showModal({
         title: `说明`,
@@ -70,11 +114,13 @@ export default {
   z-index: 99;
   width: 100%;
   .headerinner {
+    position: relative;
     width: 100%;
     height: 280rpx;
     padding: 24rpx;
     background: linear-gradient(254deg, #f8ecec 0%, #e9f8ff 71%);
     box-sizing: border-box;
+    z-index: 9;
   }
   .wallet {
     width: 100%;
@@ -181,7 +227,7 @@ export default {
       border-radius: 16rpx;
       padding: 32rpx;
       background: #f7f9fb;
-      margin-top: 40rpx;
+      margin-top: 30rpx;
       box-sizing: border-box;
       .mountone {
         width: 36%;
@@ -206,8 +252,12 @@ export default {
     }
   }
   .tabwraplist {
-    width: 100%;
-    padding-top: 150rpx;
+    padding-top: 125rpx;
+    background: #f5f8fc;
+    .tabwraplistinner {
+      width: 100%;
+      background: #ffffff;
+    }
   }
 }
 </style>

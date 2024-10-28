@@ -1,6 +1,6 @@
 <template>
   <view class="ticket-container">
-    <Header />
+    <Header ref="header" @handleSearch="onSearch" />
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -31,33 +31,21 @@
                       @tap="lookDetail(item)"
                     ></image
                   ></view>
-                  <view
-                    ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view
-                  >
+                  <view class="moneywraper">
+                    <text>{{ item.inexTypeFlag }} </text>{{ item.money }}
+                  </view>
                 </view>
 
                 <view v-if="item.note" class="note">{{ item.note }}</view>
                 <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
-                  <text>{{ item.latestRefundTime }}</text>
-                  <view v-if="item.statusDesc">{{ item.statusDesc }}</view>
-                  <!--                  <button-->
-                  <!--                    v-if="item.flowType === 6"-->
-                  <!--                    class="detail-btn"-->
-                  <!--                    type="primary"-->
-                  <!--                    size="mini"-->
-                  <!--                    @tap.native.prevent="lookDetail(item)"-->
-                  <!--                  >-->
-                  <!--                    查看详情-->
-                  <!--                  </button>-->
+                  <view class="recordwraoer">
+                    <text>总金额：￥88</text>
+                    <text>{{ item.latestRefundTime }}</text>
+                  </view>
+                  <view>{{ item.statusDesc || '' }}</view>
                 </view>
               </view>
-              <!--              <view class="record-item-money">-->
-              <!--                <view-->
-              <!--                  ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view-->
-              <!--                >-->
-              <!--                <view v-if="item.statusDesc">{{ item.statusDesc }}</view>-->
-              <!--              </view>-->
             </view>
           </view>
         </view>
@@ -74,7 +62,7 @@ import dayjs from 'dayjs'
 import { walletDetailQueryApi } from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
-import Header from './header.vue'
+import Header from './component/header.vue'
 
 export default {
   components: {
@@ -83,6 +71,14 @@ export default {
   },
   data() {
     return {
+      range: [
+        dayjs(new Date())
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ],
       name: 'walletDetail',
       pageName: 'walletDetail',
       //  上拉加载配置
@@ -155,9 +151,15 @@ export default {
       this.mescroll.scrollTo(0)
       this.mescroll.triggerDownScroll()
     },
-    //
+    onSearch() {
+      this.pageNum = 1
+      this.pageSize = 10
+      this.listMyReceiveOrder()
+    },
     listMyReceiveOrder() {
+      const getParams = this.$refs.header.getParams
       const params = {
+        ...getParams,
         pageNum: this.pageNum,
         pageSize: this.pageSize
       }
