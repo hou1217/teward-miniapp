@@ -29,7 +29,6 @@
   </send-popup>
 </template>
 <script>
-
 export default {
   name: 'reply-select',
   props: {
