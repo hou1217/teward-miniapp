@@ -17,6 +17,10 @@
               <view v-for="(item, index) in sendList" :key="index">
                 <view class="courier-column" @tap="radioChange(index)">
                   <view class="courier-column-left">
+                    <div class="courier-column-left-name">
+                      <div class="name">{{ item.senderName }}</div>
+                      <div class="phone">{{ item.senderMobilePhone }}</div>
+                    </div>
                     <p class="address-info">
                       {{ item.senderProvince || '' }}{{ item.senderCity || '' }}{{ item.senderCountry || ''
                       }}{{ item.senderAddr || '' }}
@@ -122,8 +126,22 @@ export default {
     background-color: #ffffff;
     border-bottom: 1rpx solid #ebeced;
     .courier-column-left {
-      display: flex;
-      align-items: center;
+      flex: 1;
+      .courier-column-left-name {
+        width: 100%;
+        height: 30rpx;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        color: #1f2835;
+        font-size: 28rpx;
+        .name {
+        }
+        .phone {
+          margin-left: 20rpx;
+        }
+      }
       .address-info {
         font-size: 28rpx;
         color: #333333;
