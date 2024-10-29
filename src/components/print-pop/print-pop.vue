@@ -323,7 +323,8 @@ export default {
     isOnline() {
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
-      return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+      // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+      return true
     },
     electronicCount() {
       if (!this.selectSheet) return
@@ -578,93 +579,93 @@ export default {
     async loadSenders() {
       if (!this.selectSheet) return
       console.log('------selectAddress0:', this.selectAddress)
-      if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
-        const params = {
-          // electronicAccount: this.selectSheet.electronicAccount,
-          // vendorCode: this.selectSheet.vendorCode,
-          // expressNo: this.selectSheet.expressNo,
-          // shopId: this.selectSheet.shopId,
-          // siteCode: this.selectSheet.siteCode,
-          // userId: this.selectSheet.userId
-          current: 1,
-          pageSize: 500,
-          isDefault: 1,
-          cpCode: this.selectSheet.expressNo
-        }
-        try {
-          const res = await getSenderAddressApi(params)
-          if (!res.status) {
-            uni.showModal({
-              title: '提示',
-              content: res.message,
-              showCancel: false,
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
-            })
-            this.sendList = [
-              {
-                id: null,
-                senderName: null,
-                senderMobilePhone: null,
-                senderProvince: null,
-                senderCity: null,
-                senderCountry: null,
-                senderAddr: '使用订单原发货地址'
-              }
-            ]
-            this.selectAddressIndex = 0
-            this.selectAddress = this.sendList[0]
-            return
-          }
-          // const list = res.result ? res.result || [] : []
-          const list = res.result && res.result.length > 0 ? res.result : []
-          list.unshift({
-            id: null,
-            senderProvince: null,
-            senderCity: null,
-            senderCountry: null,
-            senderAddr: '使用订单原发货地址'
-          })
-          this.sendList = list.map(item => {
-            return {
-              id: item.id,
-              // isDefault: 0,
-              senderName: item.senderName,
-              senderMobilePhone: item.senderMobilePhone || item.senderPhone,
-              senderProvince: item.senderProvince,
-              senderCity: item.senderCity,
-              senderCountry: item.senderCountry,
-              senderAddr: item.senderAddr
-            }
-          })
-
-          let defalutItem = this.sendList.find(el => el.id === this.selectAddress?.id)
-          let defalutIndex = this.sendList.findIndex(el => el.id === this.selectAddress?.id)
-
-          if (!defalutItem) {
-            console.log('-----this.sendList:', this.sendList)
-            defalutItem = this.sendList.find(el => el.id === this.userPrintPreferenceObj.sendId)
-            defalutIndex = this.sendList.findIndex(el => el.id === this.userPrintPreferenceObj.sendId)
-          }
-          if (!defalutItem) {
-            defalutItem = this.sendList[0]
-            defalutIndex = 0
-          }
-          console.log('-----this.userPrintPreferenceObj1:', this.userPrintPreferenceObj)
-          console.log('-----this.defalutItem:', this.defalutItem)
-          console.log('-----this.sendList1:', this.sendList)
-          this.selectAddressIndex = defalutIndex || 0
-          this.selectAddress = defalutItem
-        } catch (e) {
-          console.log('queryShopElectronicAccountSendAddressApi catch====', e)
-        }
-      } else {
-        this.sendList = []
-        this.selectAddressIndex = 0
-        this.selectAddress = null
-        app.globalData.store.dispatch('setState', { selectAddress: null })
-        uni.setStorageSync('selectAddress', null)
+      const params = {
+        // electronicAccount: this.selectSheet.electronicAccount,
+        // vendorCode: this.selectSheet.vendorCode,
+        // expressNo: this.selectSheet.expressNo,
+        // shopId: this.selectSheet.shopId,
+        // siteCode: this.selectSheet.siteCode,
+        // userId: this.selectSheet.userId
+        current: 1,
+        pageSize: 500,
+        isDefault: 1,
+        cpCode: this.selectSheet.expressNo
       }
+      try {
+        const res = await getSenderAddressApi(params)
+        if (!res.status) {
+          uni.showModal({
+            title: '提示',
+            content: res.message,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
+          })
+          this.sendList = [
+            {
+              id: null,
+              senderName: null,
+              senderMobilePhone: null,
+              senderProvince: null,
+              senderCity: null,
+              senderCountry: null,
+              senderAddr: '使用订单原发货地址'
+            }
+          ]
+          this.selectAddressIndex = 0
+          this.selectAddress = this.sendList[0]
+          return
+        }
+        // const list = res.result ? res.result || [] : []
+        const list = res.result && res.result.length > 0 ? res.result : []
+        list.unshift({
+          id: null,
+          senderProvince: null,
+          senderCity: null,
+          senderCountry: null,
+          senderAddr: '使用订单原发货地址'
+        })
+        this.sendList = list.map(item => {
+          return {
+            id: item.id,
+            // isDefault: 0,
+            senderName: item.senderName,
+            senderMobilePhone: item.senderMobilePhone || item.senderPhone,
+            senderProvince: item.senderProvince,
+            senderCity: item.senderCity,
+            senderCountry: item.senderCountry,
+            senderAddr: item.senderAddr
+          }
+        })
+
+        let defalutItem = this.sendList.find(el => el.id === this.selectAddress?.id)
+        let defalutIndex = this.sendList.findIndex(el => el.id === this.selectAddress?.id)
+
+        if (!defalutItem) {
+          console.log('-----this.sendList:', this.sendList)
+          defalutItem = this.sendList.find(el => el.id === this.userPrintPreferenceObj.sendId)
+          defalutIndex = this.sendList.findIndex(el => el.id === this.userPrintPreferenceObj.sendId)
+        }
+        if (!defalutItem) {
+          defalutItem = this.sendList[0]
+          defalutIndex = 0
+        }
+        console.log('-----this.userPrintPreferenceObj1:', this.userPrintPreferenceObj)
+        console.log('-----this.defalutItem:', this.defalutItem)
+        console.log('-----this.sendList1:', this.sendList)
+        this.selectAddressIndex = defalutIndex || 0
+        this.selectAddress = defalutItem
+      } catch (e) {
+        console.log('queryShopElectronicAccountSendAddressApi catch====', e)
+      }
+      // if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
+      // } else {
+      //   this.sendList = []
+      //   this.selectAddressIndex = 0
+      //   this.selectAddress = null
+      //   app.globalData.store.dispatch('setState', { selectAddress: null })
+      //   uni.setStorageSync('selectAddress', null)
+      // }
     },
     goSelectAddress() {
       if (this.sendList.length > 0) this.selectAddressPopVisible = true
