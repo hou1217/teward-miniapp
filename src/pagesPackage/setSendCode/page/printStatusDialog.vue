@@ -139,7 +139,7 @@ export default {
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
       // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
-      return true
+      return false
     },
     state() {
       return app.globalData.store.getters || {}
@@ -187,12 +187,12 @@ export default {
       //   return
       // }
       this.$emit('printOption', {
-        senderType: this.selectAddress && this.selectAddress.id ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
-        senderId: this.selectAddress && this.selectAddress.id ? this.selectAddress.id : null,
+        // senderType: this.selectAddress && this.selectAddress.id ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
+        // senderId: this.selectAddress && this.selectAddress.id ? this.selectAddress.id : null,
         printTemplate: this.state.printTemplate,
         selectSheet: this.selectSheet,
-        userLastPrinter: this.state.userLastPrinter,
-        platformId: this.platformId
+        userLastPrinter: this.state.userLastPrinter
+        // platformId: this.platformId
       })
     },
     close() {
