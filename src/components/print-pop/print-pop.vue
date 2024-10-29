@@ -574,6 +574,7 @@ export default {
     },
     async loadSenders() {
       if (!this.selectSheet) return
+      console.log('------selectAddress0:', this.selectAddress)
       if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
         const params = {
           // electronicAccount: this.selectSheet.electronicAccount,
@@ -600,6 +601,8 @@ export default {
             this.sendList = [
               {
                 id: null,
+                senderName: null,
+                senderMobilePhone: null,
                 senderProvince: null,
                 senderCity: null,
                 senderCountry: null,
@@ -623,8 +626,8 @@ export default {
             return {
               id: item.id,
               // isDefault: 0,
-              // senderName: item.senderName,
-              // senderMobilePhone: item.senderMobilePhone,
+              senderName: item.senderName,
+              senderMobilePhone: item.senderMobilePhone || item.senderPhone,
               senderProvince: item.senderProvince,
               senderCity: item.senderCity,
               senderCountry: item.senderCountry,
@@ -636,7 +639,6 @@ export default {
           let defalutIndex = this.sendList.findIndex(el => el.id === this.selectAddress?.id)
 
           if (!defalutItem) {
-            console.log('-----this.userPrintPreferenceObj:', this.userPrintPreferenceObj)
             console.log('-----this.sendList:', this.sendList)
             defalutItem = this.sendList.find(el => el.id === this.userPrintPreferenceObj.sendId)
             defalutIndex = this.sendList.findIndex(el => el.id === this.userPrintPreferenceObj.sendId)
@@ -645,6 +647,9 @@ export default {
             defalutItem = this.sendList[0]
             defalutIndex = 0
           }
+          console.log('-----this.userPrintPreferenceObj1:', this.userPrintPreferenceObj)
+          console.log('-----this.defalutItem:', this.defalutItem)
+          console.log('-----this.sendList1:', this.sendList)
           this.selectAddressIndex = defalutIndex || 0
           this.selectAddress = defalutItem
         } catch (e) {
