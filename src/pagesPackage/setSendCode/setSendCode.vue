@@ -386,7 +386,7 @@ export default {
           autoPrintStatus: 1,
           electronicAccount: data.selectSheet,
           senderId: data.senderId ? data.senderId : null,
-          // senderType: data.senderId ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
+          senderType: data.senderId ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
           printType: data.userLastPrinter.flag === 0 ? 1 : data.userLastPrinter.flag,
           sheetMode: data.printTemplate && data.printTemplate.sheetMode ? data.printTemplate.sheetMode : 'PRINT_SHEET',
           qrcodeId: data.userLastPrinter.qrcodeId,
