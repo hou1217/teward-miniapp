@@ -14,12 +14,12 @@
         <scroll-view scroll-y="true" class="scroll-class">
           <view class="courier-list">
             <radio-group>
-              <view v-for="(item, index) in sendList" :key="index">
+              <view v-for="(item, index) in sendList" :key="index" class="item">
                 <view class="courier-column" @tap="radioChange(index)">
                   <view class="courier-column-left">
-                    <div class="courier-column-left-name">
-                      <div class="name">{{ item.senderName }}</div>
-                      <div class="phone">{{ item.senderMobilePhone }}</div>
+                    <div v-if="item.senderName || item.senderMobilePhone" class="courier-column-left-name">
+                      <div class="name">{{ item.senderName || '' }}</div>
+                      <div class="phone">{{ item.senderMobilePhone || '' }}</div>
                     </div>
                     <p class="address-info">
                       {{ item.senderProvince || '' }}{{ item.senderCity || '' }}{{ item.senderCountry || ''
@@ -118,6 +118,12 @@ export default {
   height: 50vh;
 }
 .courier-list {
+  .item:nth-child(1) {
+    .address-info {
+      color: #1f2835 !important;
+      margin-top: 0rpx;
+    }
+  }
   .courier-column {
     display: flex;
     align-items: center;
@@ -144,7 +150,8 @@ export default {
       }
       .address-info {
         font-size: 28rpx;
-        color: #333333;
+        color: #999;
+        margin-top: 5rpx;
       }
     }
   }
