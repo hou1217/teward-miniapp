@@ -485,9 +485,9 @@ export default {
                     this.selectSheet.sheetType = 'NORMAL'
                   }
                   this.queryServiceForPrint()
+                  // 查询打印偏好
+                  await this.queryUserPrintPreference()
                   if (this.isOnline) {
-                    // 查询打印偏好
-                    await this.queryUserPrintPreference()
                     this.loadSenders()
                   }
                 }
@@ -610,7 +610,8 @@ export default {
             this.selectAddress = this.sendList[0]
             return
           }
-          const list = res.result ? res.result || [] : []
+          // const list = res.result ? res.result || [] : []
+          const list = res.result && res.result.length > 0 ? res.result : []
           list.unshift({
             id: null,
             senderProvince: null,
@@ -676,8 +677,10 @@ export default {
       this.selectSheetPopVisible = false
       this.close()
     },
-    changeSheet(sheet) {
+    async changeSheet(sheet) {
       this.selectSheet = sheet
+      // 查询打印偏好
+      await this.queryUserPrintPreference()
       if (this.isOnline) {
         this.loadSenders()
       }
