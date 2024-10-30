@@ -562,7 +562,6 @@ export default {
         })
           .then(res => {
             if (res.status && res.result) {
-              // res.result = res.result.sendId || null
               this.userPrintPreferenceObj = res.result
               resolve(res.result)
               return
@@ -650,9 +649,6 @@ export default {
           defalutItem = this.sendList[0]
           defalutIndex = 0
         }
-        console.log('-----this.userPrintPreferenceObj1:', this.userPrintPreferenceObj)
-        console.log('-----this.defalutItem:', this.defalutItem)
-        console.log('-----this.sendList1:', this.sendList)
         this.selectAddressIndex = defalutIndex || 0
         this.selectAddress = defalutItem
       } catch (e) {
