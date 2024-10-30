@@ -13,17 +13,17 @@
         </view>
         <view class="wallet-mount">
           <view class="mount-left">
-            <text>{{ walletObj.totalAndFreezeMoney}}</text>
+            <text>{{ walletObj.totalAndFreezeMoney }}</text>
             <view class="chargebtn" @click="onRecharge">去充值</view>
           </view>
         </view>
         <view class="walletmountwrap">
           <view class="mountone">
-            <view class="mountnum">{{walletObj.totalMoney}}</view>
+            <view class="mountnum">{{ walletObj.totalMoney }}</view>
             <view class="mounttext">可用金额</view>
           </view>
           <view class="mountone">
-            <view class="mountnum">{{walletObj.freezeMoney}}</view>
+            <view class="mountnum">{{ walletObj.freezeMoney }}</view>
             <view class="mounttext">冻结金额</view>
           </view>
         </view>
@@ -33,7 +33,7 @@
       <view class="tabwraplistinner">
         <zto-tab :tabList="tabList" :defaultTab="avtiveTab" @tabChange="tabChange"></zto-tab>
         <view class="slectwrap">
-          <tab-list ref="tabList" @hanldeSearch="handleSearch" :avtiveTab="avtiveTab"> </tab-list>
+          <tab-list ref="tabList" :avtiveTab="avtiveTab" @hanldeSearch="handleSearch"> </tab-list>
         </view>
       </view>
     </view>
@@ -46,10 +46,10 @@ import TabList from './tabList'
 
 export default {
   components: { TabList },
-  props:{
-    walletObj:{
+  props: {
+    walletObj: {
       type: Object,
-      default: () =>{
+      default: () => {
         return {}
       }
     }
@@ -92,14 +92,14 @@ export default {
         flowType: saleType,
         detailType: this.avtiveTab,
         startTime: `${rangeValue[0]} 00:00:00`,
-        endTime: `${rangeValue[1]} 23:59:59`,
+        endTime: `${rangeValue[1]} 23:59:59`
       }
-      if(this.avtiveTab === 'totalAndFreeze') param.inexType = buyType
+      if (this.avtiveTab === 'totalAndFreeze') param.inexType = buyType
       return param
     }
   },
   methods: {
-    onRecharge(){
+    onRecharge() {
       uni.navigateTo({
         url: `/pages/buySheet/buySheet`
       })

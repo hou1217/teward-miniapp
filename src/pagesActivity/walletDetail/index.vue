@@ -40,7 +40,7 @@
                 <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
                   <view class="recordwraoer">
-                    <text>总金额：￥{{item.afterTotalAndFreezeMoney || '-'}}</text>
+                    <text>总金额：￥{{ item.afterTotalAndFreezeMoney || '-' }}</text>
                     <text>{{ item.latestRefundTime }}</text>
                   </view>
                   <view>{{ item.statusDesc || '' }}</view>
@@ -201,7 +201,7 @@ export default {
         delta: 1
       })
     },
-     // 钱包余额查询
+    // 钱包余额查询
     walletRegisterQuery() {
       walletRegisterQueryApi({})
         .then(res => {

@@ -4,7 +4,12 @@
       {{ btnText }}
       <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
     </view>
-    <view v-if="avtiveTab === 'totalAndFreeze'" class="tab-one" :class="activeIndex === 2 ? 'active-color' : ''" @tap="switchTab(2)">
+    <view
+      v-if="avtiveTab === 'totalAndFreeze'"
+      class="tab-one"
+      :class="activeIndex === 2 ? 'active-color' : ''"
+      @tap="switchTab(2)"
+    >
       <text class="tab-one-txt">{{ buyTypeName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
@@ -91,10 +96,10 @@ export default {
       type: Array,
       default: () => []
     },
-    avtiveTab:{
+    avtiveTab: {
       type: String,
       default: 'totalAndFreeze'
-    },
+    }
   },
   data() {
     return {
@@ -103,11 +108,11 @@ export default {
       activeIndex: -1,
       rangeValue: [
         dayjs(new Date())
-            .add(-6, 'day')
-            .format('YYYY-MM-DD'),
-          dayjs(new Date())
-            .add(-1)
-            .format('YYYY-MM-DD')
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
       ],
       DATA_TYPE,
       buyTypeName: '收支类型',
@@ -117,12 +122,12 @@ export default {
       saleTypeIndex: 0,
       saleType: '',
       buyTypeList: [
-          { name: '全部', label: '全部' },
-          { name: '收入', label: '0' },
-          { name: '支出', label: '1' }
+        { name: '全部', label: '全部' },
+        { name: '收入', label: '0' },
+        { name: '支出', label: '1' }
       ],
       saleTypeList: [
-        { name: '全部', label: ''},
+        { name: '全部', label: '' },
         { name: '订购返款', label: '1' },
         { name: '大客户补贴', label: '6' },
         { name: '大客户快递费', label: '7' },
@@ -284,10 +289,10 @@ export default {
     maskClick(e) {
       // console.log('----maskClick事件:', e)
     },
-    resetOption(){
+    resetOption() {
       this.buyTypeName = '收支类型'
-      this.buyTypeIndex =  0
-      this.buyType =  ''
+      this.buyTypeIndex = 0
+      this.buyType = ''
       this.saleTypeName = '交易类型'
       this.saleTypeIndex = 0
       this.saleType = ''
