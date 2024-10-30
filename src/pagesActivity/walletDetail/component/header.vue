@@ -1,7 +1,7 @@
 <template>
   <view class="headerwrap">
     <view class="headerinner">
-      <view class="wallet" @tap.stop="onGoPrevPayment">
+      <view class="wallet">
         <view class="yue"
           ><text>总资产（元）</text
           ><image
@@ -13,17 +13,17 @@
         </view>
         <view class="wallet-mount">
           <view class="mount-left">
-            <text>{{ 9999.0 }}</text>
-            <view class="chargebtn">去充值</view>
+            <text>{{ walletObj.totalAndFreezeMoney}}</text>
+            <view class="chargebtn" @click="onRecharge">去充值</view>
           </view>
         </view>
         <view class="walletmountwrap">
           <view class="mountone">
-            <view class="mountnum">6666.98</view>
+            <view class="mountnum">{{walletObj.totalMoney}}</view>
             <view class="mounttext">可用金额</view>
           </view>
           <view class="mountone">
-            <view class="mountnum">6666.98</view>
+            <view class="mountnum">{{walletObj.freezeMoney}}</view>
             <view class="mounttext">冻结金额</view>
           </view>
         </view>
@@ -33,7 +33,7 @@
       <view class="tabwraplistinner">
         <zto-tab :tabList="tabList" :defaultTab="avtiveTab" @tabChange="tabChange"></zto-tab>
         <view class="slectwrap">
-          <tab-list @hanldeSearch="handleSearch"> </tab-list>
+          <tab-list ref="tabList" @hanldeSearch="handleSearch" :avtiveTab="avtiveTab"> </tab-list>
         </view>
       </view>
     </view>
@@ -46,10 +46,18 @@ import TabList from './tabList'
 
 export default {
   components: { TabList },
+  props:{
+    walletObj:{
+      type: Object,
+      default: () =>{
+        return {}
+      }
+    }
+  },
   data() {
     return {
-      btnText: '近7天',
-      dateType: 'last_week',
+      btnText: '近31天',
+      dateType: 'last_month',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -59,10 +67,10 @@ export default {
           .format('YYYY-MM-DD')
       ],
       tabList: [
-        { label: 'totalMoney', value: '总金额明细' },
-        { label: 'dongjieMoney', value: '冻结余额明细' }
+        { label: 'totalAndFreeze', value: '总金额明细' },
+        { label: 'freeze', value: '冻结余额明细' }
       ],
-      avtiveTab: 'totalMoney',
+      avtiveTab: 'totalAndFreeze',
       params: {
         rangeValue: [
           dayjs(new Date())
@@ -79,13 +87,26 @@ export default {
   },
   computed: {
     getParams() {
-      return { ...this.params, avtiveTab: this.avtiveTab }
+      const { buyType, saleType, rangeValue } = this.params
+      const param = {
+        flowType: saleType,
+        detailType: this.avtiveTab,
+        startTime: `${rangeValue[0]} 00:00:00`,
+        endTime: `${rangeValue[1]} 23:59:59`,
+      }
+      if(this.avtiveTab === 'totalAndFreeze') param.inexType = buyType
+      return param
     }
   },
   methods: {
+    onRecharge(){
+      uni.navigateTo({
+        url: `/pages/buySheet/buySheet`
+      })
+    },
     tabChange(data) {
       this.avtiveTab = data
-      this.$emit('handleSearch')
+      this.$refs.tabList.resetOption()
     },
     handleSearch(data) {
       console.log(data)
@@ -202,7 +223,7 @@ export default {
         align-items: center;
         width: 100%;
         height: 80rpx;
-        font-size: 80rpx;
+        font-size: 50rpx;
         .chargebtn {
           width: 177rpx;
           height: 52rpx;

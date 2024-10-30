@@ -4,7 +4,7 @@
       {{ btnText }}
       <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
     </view>
-    <view class="tab-one" :class="activeIndex === 2 ? 'active-color' : ''" @tap="switchTab(2)">
+    <view v-if="avtiveTab === 'totalAndFreeze'" class="tab-one" :class="activeIndex === 2 ? 'active-color' : ''" @tap="switchTab(2)">
       <text class="tab-one-txt">{{ buyTypeName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
@@ -85,53 +85,53 @@ export default {
   props: {
     type: {
       type: String,
-      default: ''
+      default: 'last_month'
     },
     range: {
       type: Array,
       default: () => []
-    }
+    },
+    avtiveTab:{
+      type: String,
+      default: 'totalAndFreeze'
+    },
   },
   data() {
     return {
-      btnText: '近7天',
-      dateType: 'last_week',
+      btnText: '近31天',
+      dateType: 'last_month',
       activeIndex: -1,
-      rangeValue: [],
+      rangeValue: [
+        dayjs(new Date())
+            .add(-6, 'day')
+            .format('YYYY-MM-DD'),
+          dayjs(new Date())
+            .add(-1)
+            .format('YYYY-MM-DD')
+      ],
       DATA_TYPE,
       buyTypeName: '收支类型',
       buyTypeIndex: 0,
-      buyType: 'all',
+      buyType: '',
       saleTypeName: '交易类型',
       saleTypeIndex: 0,
-      saleType: 'all',
+      saleType: '',
       buyTypeList: [
-        {
-          label: 'all',
-          name: '全部'
-        },
-        {
-          label: 'buy1',
-          name: '收支1'
-        },
-        {
-          label: 'buy2',
-          name: '收支2'
-        }
+          { name: '全部', label: '全部' },
+          { name: '收入', label: '0' },
+          { name: '支出', label: '1' }
       ],
       saleTypeList: [
-        {
-          label: 'all',
-          name: '全部'
-        },
-        {
-          label: 'buy1',
-          name: '交易1'
-        },
-        {
-          label: 'buy2',
-          name: '交易2'
-        }
+        { name: '全部', label: ''},
+        { name: '订购返款', label: '1' },
+        { name: '大客户补贴', label: '6' },
+        { name: '大客户快递费', label: '7' },
+        { name: '标快返款', label: '3' },
+        { name: '商家节奖品', label: '4' },
+        { name: '提现', label: '5' },
+        { name: '购买面单', label: '2' },
+        { name: '返款解冻', label: '8' },
+        { name: '终止返款红冲', label: '9' }
       ],
       dateTypeList: [
         {
@@ -252,6 +252,7 @@ export default {
       return { text, date }
     },
     setTimeTab(type) {
+      console.log('type', type)
       const arr = this.dateTypeList
       for (let i = 0; i < arr.length; i++) {
         const obj = arr[i]
@@ -267,10 +268,10 @@ export default {
         this.dateType = type
         this.rangeValue = JSON.parse(JSON.stringify(obj.date))
         this.btnText = JSON.parse(JSON.stringify(obj.text))
+        if (type !== this.DATA_TYPE.CUSTOMER) {
+          this.handleEmitSearch()
+        }
       })
-      if (type !== this.DATA_TYPE.CUSTOMER) {
-        this.handleEmitSearch()
-      }
     },
     handleEmitSearch() {
       this.activeIndex = -1
@@ -283,8 +284,17 @@ export default {
     maskClick(e) {
       // console.log('----maskClick事件:', e)
     },
+    resetOption(){
+      this.buyTypeName = '收支类型'
+      this.buyTypeIndex =  0
+      this.buyType =  ''
+      this.saleTypeName = '交易类型'
+      this.saleTypeIndex = 0
+      this.saleType = ''
+      this.setTimeTab(this.type)
+    },
     reset() {
-      this.setTimeTab('last_week')
+      this.setTimeTab(this.type)
     }
   }
 }
@@ -295,11 +305,10 @@ export default {
   width: 750rpx;
   padding: 0 28rpx 20rpx;
   display: flex;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
   box-sizing: border-box;
   .tab-one {
-    flex: 1;
     height: 58rpx;
     display: flex;
     align-items: center;
@@ -313,6 +322,9 @@ export default {
     text-align: center;
     justify-content: center;
     margin-left: 32rpx;
+    padding: 0 10rpx;
+    width: 25%;
+    box-sizing: border-box;
     .tab-one-txt {
       max-width: 300rpx;
       //超出隐藏
@@ -325,7 +337,6 @@ export default {
   }
 
   .tab-two {
-    flex: 1;
     width: 40%;
     height: 58rpx;
     display: flex;
@@ -339,7 +350,8 @@ export default {
     border-radius: 29rpx;
     text-align: center;
     justify-content: center;
-
+    padding: 0 10rpx;
+    box-sizing: border-box;
     &.ellipsis {
       /* 强制转换成一行显示 */
       white-space: nowrap;
@@ -349,7 +361,7 @@ export default {
       text-overflow: ellipsis;
     }
     .arrow {
-      margin-left: 1px !important;
+      margin-right: 20rpx;
     }
   }
   .active-color {
