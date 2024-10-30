@@ -2,7 +2,7 @@
   <send-popup
     ref="selectAddress"
     class="select-address-pop"
-    title="选择发件地址"
+    title="选择发货地址"
     :showClose="true"
     :isMh="true"
     :zIndex="1120"
