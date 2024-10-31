@@ -78,7 +78,7 @@
                   src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
                   @tap="onDeleteImage('proofFileName')"
                 ></image>
-                <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" />
+                <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" @tap="prevImages(0, [subForm.proofFileNameUrl])"/>
               </view>
               <view v-else class="image-value">
                 <image
@@ -155,7 +155,7 @@
                     src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
                     @tap="onDeleteImage('proofFileName')"
                   ></image>
-                  <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" />
+                  <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" @tap="prevImages(0, [subForm.proofFileNameUrl])"/>
                 </template>
                 <template
                   v-if="getMedialType(subForm.proofFileName) === 1 || getMedialType(subForm.proofFileName) === 3"
@@ -207,7 +207,7 @@
                   @tap="onDeleteImage('productFileList', index)"
                 ></image>
                 <template v-if="getMedialType(image) === 2">
-                  <image class="img" :src="subForm.productFileListUrl[index]" mode="aspectFit" />
+                  <image class="img" :src="subForm.productFileListUrl[index]" mode="aspectFit" @tap="prevImages(index, subForm.productFileListUrl)"/>
                 </template>
                 <template v-if="getMedialType(image) === 3">
                   <video class="img" :src="subForm.productFileListUrl[index]">
@@ -312,7 +312,7 @@ export default {
       isGoodsShow: false,
       isChangeMobile: false,
       ocrObj: {},
-      groupId: '023',
+      groupId: '',
       subForm: {
         platFormName: '',
         isPlatFormOrder: false,
@@ -483,7 +483,7 @@ export default {
               success: res => {
                 if (res.confirm) {
                   uni.navigateTo({
-                    url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.groupId}&fromPage=uploadCerity`
+                    url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.groupId}&workCode=${this.options.workCode}&fromPage=uploadCerity`
                   })
                 }
               }
@@ -910,6 +910,13 @@ export default {
           })
         }
       }
+    },
+    prevImages(index, imgArr){
+      uni.previewImage({
+        current: index,
+        urls: imgArr,
+        loop: false
+      })
     }
   }
 }

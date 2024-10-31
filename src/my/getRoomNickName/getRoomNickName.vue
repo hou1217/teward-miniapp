@@ -93,10 +93,14 @@ export default {
         success: res => {
           if (res.confirm) {
             uni.showLoading()
-            updateWxRoomUserNickNameApi({
+            const params = {
               nickName: this.nickName,
               wxRoomId: this.options.wxRoomId
-            }).then(res => {
+            }
+            if(this.options.workCode){
+              params.workCode = this.options.workCode
+            }
+            updateWxRoomUserNickNameApi(params).then(res => {
               uni.hideLoading()
               if (res.status) {
                 if (this.options.action === 'openWorkOrderList') {
