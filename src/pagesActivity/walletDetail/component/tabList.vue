@@ -134,9 +134,9 @@ export default {
         { name: '标快返款', label: '3' },
         { name: '商家节奖品', label: '4' },
         { name: '提现', label: '5' },
-        { name: '购买面单', label: '2' },
-        { name: '返款解冻', label: '8' },
-        { name: '终止返款红冲', label: '9' }
+        { name: '购买面单', label: '2' }
+        // { name: '返款解冻', label: '8' },
+        // { name: '终止返款红冲', label: '9' }
       ],
       dateTypeList: [
         {
