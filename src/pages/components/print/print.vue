@@ -637,7 +637,7 @@ export default {
     },
     getIncrement(item) {
       const incrementType = Number(item.incrementType)
-      if (item.incrementValue) {
+      if (item.incrementValue && incrementType !== 15) {
         return item.incrementName + '¥' + item.incrementValue
       } else {
         return item.incrementName
