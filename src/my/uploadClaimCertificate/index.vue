@@ -55,7 +55,7 @@
                 <image
                   class="wen-img"
                   src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
-                  @tap.stop="shareGoodsTips('文件大小≤1M。支持格式：bmp、jpg、jpeg、png')"
+                  @tap.stop="shareGoodsTips('文件大小≤30M。支持格式：bmp、jpg、jpeg、png')"
                 ></image>
               </view>
               <view class="check-titler-right" @tap="showSamplePop">
