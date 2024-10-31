@@ -97,7 +97,7 @@ export default {
               nickName: this.nickName,
               wxRoomId: this.options.wxRoomId
             }
-            if(this.options.workCode){
+            if (this.options.workCode) {
               params.workCode = this.options.workCode
             }
             updateWxRoomUserNickNameApi(params).then(res => {
