@@ -754,7 +754,7 @@ export default {
                 that.subForm.proofFileNameUrl = ''
                 uni.showModal({
                   title: '提示',
-                  content: '请求超时，请重新上传',
+                  content: res.message,
                   cancelText: '取消',
                   confirmText: '重新上传',
                   confirmColor: '#0659EE',
