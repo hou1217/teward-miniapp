@@ -55,7 +55,7 @@
                 <image
                   class="wen-img"
                   src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
-                  @tap.stop="shareGoodsTips('文件大小≤1M。支持格式：bmp、jpg、jpeg、png')"
+                  @tap.stop="shareGoodsTips('文件大小≤30M。支持格式：bmp、jpg、jpeg、png')"
                 ></image>
               </view>
               <view class="check-titler-right" @tap="showSamplePop">
@@ -78,7 +78,12 @@
                   src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
                   @tap="onDeleteImage('proofFileName')"
                 ></image>
-                <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" />
+                <image
+                  class="img"
+                  :src="subForm.proofFileNameUrl"
+                  mode="aspectFit"
+                  @tap="prevImages(0, [subForm.proofFileNameUrl])"
+                />
               </view>
               <view v-else class="image-value">
                 <image
@@ -155,7 +160,12 @@
                     src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
                     @tap="onDeleteImage('proofFileName')"
                   ></image>
-                  <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" />
+                  <image
+                    class="img"
+                    :src="subForm.proofFileNameUrl"
+                    mode="aspectFit"
+                    @tap="prevImages(0, [subForm.proofFileNameUrl])"
+                  />
                 </template>
                 <template
                   v-if="getMedialType(subForm.proofFileName) === 1 || getMedialType(subForm.proofFileName) === 3"
@@ -207,7 +217,12 @@
                   @tap="onDeleteImage('productFileList', index)"
                 ></image>
                 <template v-if="getMedialType(image) === 2">
-                  <image class="img" :src="subForm.productFileListUrl[index]" mode="aspectFit" />
+                  <image
+                    class="img"
+                    :src="subForm.productFileListUrl[index]"
+                    mode="aspectFit"
+                    @tap="prevImages(index, subForm.productFileListUrl)"
+                  />
                 </template>
                 <template v-if="getMedialType(image) === 3">
                   <video class="img" :src="subForm.productFileListUrl[index]">
@@ -312,7 +327,7 @@ export default {
       isGoodsShow: false,
       isChangeMobile: false,
       ocrObj: {},
-      groupId: '023',
+      groupId: '',
       subForm: {
         platFormName: '',
         isPlatFormOrder: false,
@@ -483,7 +498,7 @@ export default {
               success: res => {
                 if (res.confirm) {
                   uni.navigateTo({
-                    url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.groupId}&fromPage=uploadCerity`
+                    url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.groupId}&workCode=${this.options.workCode}&fromPage=uploadCerity`
                   })
                 }
               }
@@ -754,7 +769,7 @@ export default {
                 that.subForm.proofFileNameUrl = ''
                 uni.showModal({
                   title: '提示',
-                  content: '请求超时，请重新上传',
+                  content: res.message,
                   cancelText: '取消',
                   confirmText: '重新上传',
                   confirmColor: '#0659EE',
@@ -910,6 +925,13 @@ export default {
           })
         }
       }
+    },
+    prevImages(index, imgArr) {
+      uni.previewImage({
+        current: index,
+        urls: imgArr,
+        loop: false
+      })
     }
   }
 }
