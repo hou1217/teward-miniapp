@@ -574,7 +574,6 @@ export default {
     },
     async loadSenders() {
       if (!this.selectSheet) return
-      console.log('------selectAddress0:', this.selectAddress)
       const params = {
         // electronicAccount: this.selectSheet.electronicAccount,
         // vendorCode: this.selectSheet.vendorCode,
@@ -616,6 +615,8 @@ export default {
         const list = res.result && res.result.length > 0 ? res.result : []
         list.unshift({
           id: null,
+          senderName: null,
+          senderMobilePhone: null,
           senderProvince: null,
           senderCity: null,
           senderCountry: null,
@@ -638,7 +639,6 @@ export default {
         let defalutIndex = this.sendList.findIndex(el => el.id === this.selectAddress?.id)
 
         if (!defalutItem) {
-          console.log('-----this.sendList:', this.sendList)
           defalutItem = this.sendList.find(el => el.id === this.userPrintPreferenceObj.sendId)
           defalutIndex = this.sendList.findIndex(el => el.id === this.userPrintPreferenceObj.sendId)
         }
