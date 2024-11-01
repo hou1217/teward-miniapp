@@ -13,7 +13,7 @@
         <view v-if="!isClaim" class="middle-container" @click.stop="replySite">
           <text>回复网点</text>
         </view>
-        <view v-if="isClaim" class="left-container half-width" @click.stop="concelBack">
+        <view v-if="isClaim" class="left-container half-width" @click.stop="replySite">
           <text>回复网点</text>
         </view>
         <view v-if="isClaim" class="right-container half-width" @click.stop="goUploadClaim">
