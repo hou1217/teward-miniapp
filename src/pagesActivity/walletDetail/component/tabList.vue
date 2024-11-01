@@ -13,7 +13,7 @@
       <text class="tab-one-txt">{{ buyTypeName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
-     <view
+    <view
       v-if="avtiveTab === 'freeze'"
       class="tab-one"
       :class="activeIndex === 4 ? 'active-color' : ''"
