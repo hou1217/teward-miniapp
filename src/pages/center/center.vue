@@ -71,7 +71,7 @@
           </view>
           <view class="wallet-mount">
             <view class="mount-left"
-              ><text>{{ walletObj.totalMoney }}</text></view
+              ><text>{{ walletObj.totalAndFreezeMoney }}</text></view
             >
             <view class="mount-right"></view>
           </view>
@@ -112,7 +112,7 @@
         <!-- <text v-if="walletObj.totalMoney" class="renmin">¥</text> -->
         <view class="wallet-mount">
           <view class="mount-left"
-            ><text>{{ walletObj.totalMoney }}</text></view
+            ><text>{{ walletObj.totalAndFreezeMoney }}</text></view
           >
           <view class="mount-right"
             >查看明细<image
@@ -197,17 +197,9 @@ import { mapState, mapActions, mapMutations } from 'vuex'
 import vanPopup from '@/components/popup/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
-import {
-  wxGetUserInfo,
-  login
-} from '@/utils/service'
-import {
-  getPropertiesFromApollo,
-  getCustomerUserInfo
-} from '@/api/userInfo'
-import {
-  walletRegisterQueryApi
-} from '@/api/buySheet/buySheet'
+import { wxGetUserInfo, login } from '@/utils/service'
+import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
+import { walletRegisterQueryApi } from '@/api/buySheet/buySheet'
 
 import { menuList, menu } from './data/data.js'
 import { env } from '@/config/env'
@@ -459,13 +451,13 @@ export default {
             const result = res.result && Array.isArray(res.result) ? res.result : []
             if (result.length === 0) {
               result.push({
-                totalMoney: 0,
+                totalAndFreezeMoney: 0,
                 walletNo: null
               })
             }
             const walletObj = result[0]
-            if (!walletObj.totalMoney) {
-              walletObj.totalMoney = 0
+            if (!walletObj.totalAndFreezeMoney) {
+              walletObj.totalAndFreezeMoney = 0
             }
             this.walletObj = walletObj
             this.showWallet = true
