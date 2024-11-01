@@ -445,7 +445,7 @@ export default {
     },
     getIncrement2(item) {
       if (item.increValue) {
-        return `${item.increName}(金额：${item.increValue}）`
+        return `${item.increName}(${item.increType === 15 ? '运单号：' : '金额：'}${item.increValue}）`
       }
       return item.increName
     },
