@@ -13,11 +13,7 @@
       <text class="tab-one-txt">{{ buyTypeName }}</text>
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
-    <view class="tab-one" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
-      <text class="tab-one-txt">{{ saleTypeName }}</text>
-      <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
-    </view>
-    <view
+     <view
       v-if="avtiveTab === 'freeze'"
       class="tab-one"
       :class="activeIndex === 4 ? 'active-color' : ''"
@@ -25,6 +21,10 @@
     >
       <text class="tab-one-txt">{{ handleName }}</text>
       <view class="arrow" :class="activeIndex === 4 ? 'arrow-up' : ''"></view>
+    </view>
+    <view class="tab-one" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
+      <text class="tab-one-txt">{{ saleTypeName }}</text>
+      <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
     </view>
     <view
       v-if="activeIndex === 1"
@@ -200,21 +200,21 @@ export default {
     },
     buyTypeChange(index) {
       const selectObj = this.buyTypeList[index]
-      this.buyTypeName = selectObj.name
+      this.buyTypeName = selectObj.name === '全部' ? '收支类型' : selectObj.name
       this.buyTypeIndex = index
       this.buyType = selectObj.label
       this.handleEmitSearch()
     },
     saleTypeChange(index) {
       const selectObj = this.saleTypeList[index]
-      this.saleTypeName = selectObj.name
+      this.saleTypeName = selectObj.name === '全部' ? '交易类型' : selectObj.name
       this.saleTypeIndex = index
       this.saleType = selectObj.label
       this.handleEmitSearch()
     },
     handleTypeChange(index) {
       const selectObj = this.handleTypeList[index]
-      this.handleTypeName = selectObj.name
+      this.handleTypeName = selectObj.name === '全部' ? '操作类型' : selectObj.name
       this.handleTypeIndex = index
       this.handleType = selectObj.label
       this.handleEmitSearch()
