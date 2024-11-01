@@ -167,3 +167,8 @@ export const pageProxyElectronicAccountApi = params => {
 export const pageBranchCustomerApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/customerCard/pageBranchCustomer`, { data: params }, '1')
 }
+
+// 查询正在返款的详情
+export const queryTotalMoneyByUserApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/refundDetails/queryTotalMoneyByUser`, { data: params }, '1')
+}

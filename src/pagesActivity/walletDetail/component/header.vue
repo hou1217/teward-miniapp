@@ -17,6 +17,9 @@
             <view class="chargebtn" @click="onRecharge">去充值</view>
           </view>
         </view>
+        <view v-if="redunfunding > 0" class="alerttext"
+          >有{{ redunfunding }}笔订购正在返款中，详情请至快递管家网页端查看</view
+        >
         <view class="walletmountwrap">
           <view class="mountone">
             <view class="mountnum">{{ walletObj.totalMoney }}</view>
@@ -29,7 +32,7 @@
         </view>
       </view>
     </view>
-    <view class="tabwraplist">
+    <view class="tabwraplist" :class="{ tabwrapHightPadding: redunfunding > 0 }">
       <view class="tabwraplistinner">
         <zto-tab :tabList="tabList" :defaultTab="avtiveTab" @tabChange="tabChange"></zto-tab>
         <view class="slectwrap">
@@ -52,6 +55,10 @@ export default {
       default: () => {
         return {}
       }
+    },
+    redunfunding: {
+      type: Number,
+      default: 0
     }
   },
   data() {
@@ -81,20 +88,25 @@ export default {
             .format('YYYY-MM-DD')
         ],
         buyType: '',
-        saleType: ''
+        saleType: '',
+        handleType: ''
       }
     }
   },
   computed: {
     getParams() {
-      const { buyType, saleType, rangeValue } = this.params
+      const { buyType, saleType, handleType, rangeValue } = this.params
       const param = {
         flowType: saleType,
         detailType: this.avtiveTab,
         startTime: `${rangeValue[0]} 00:00:00`,
         endTime: `${rangeValue[1]} 23:59:59`
       }
-      if (this.avtiveTab === 'totalAndFreeze') param.inexType = buyType
+      if (this.avtiveTab === 'totalAndFreeze') {
+        param.inexType = buyType
+      } else {
+        param.inexType = handleType
+      }
       return param
     }
   },
@@ -240,6 +252,12 @@ export default {
         }
       }
     }
+    .alerttext {
+      width: 100%;
+      font-size: 24rpx;
+      color: #ff9900;
+      margin-top: 10rpx;
+    }
     .walletmountwrap {
       display: flex;
       justify-content: space-around;
@@ -275,6 +293,9 @@ export default {
   .tabwraplist {
     padding-top: 125rpx;
     background: #f5f8fc;
+    &.tabwrapHightPadding {
+      padding-top: 165rpx;
+    }
     .tabwraplistinner {
       width: 100%;
       background: #ffffff;

@@ -1,6 +1,6 @@
 <template>
   <view class="ticket-container">
-    <Header ref="header" :walletObj="walletObj" @handleSearch="onSearch" />
+    <Header ref="header" :walletObj="walletObj" :redunfunding="redunfunding" @handleSearch="onSearch" />
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -15,7 +15,7 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
-      <view v-if="Number(listData.length)" class="tab_list">
+      <view v-if="Number(listData.length)" class="tab_list" :class="{ tabhightPadding: redunfunding > 0 }">
         <!-- 内容布局 -->
         <view class="items_card">
           <view v-for="(item, index) in listData" :key="index" class="record-item">
@@ -50,7 +50,7 @@
           </view>
         </view>
       </view>
-      <view v-else class="tab_list">
+      <view v-else class="tab_list" :class="{ tabhightPadding: redunfunding > 0 }">
         <zto-list-empty emptyText="暂无明细"></zto-list-empty>
       </view>
     </mescroll-uni>
@@ -59,7 +59,7 @@
 
 <script>
 import dayjs from 'dayjs'
-import { walletDetailQueryApi, walletRegisterQueryApi } from '@/api/buySheet/buySheet'
+import { walletDetailQueryApi, walletRegisterQueryApi, queryTotalMoneyByUserApi } from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
 import Header from './component/header.vue'
@@ -110,10 +110,13 @@ export default {
       isBottom: 0,
       isLogin: false,
       isFistLoading: true,
-      walletObj: {}
+      walletObj: {},
+      redunfunding: 0 // 当前正在返款的数量
     }
   },
-  onLoad(options) {},
+  onLoad(options) {
+    this.queryTotalMoneyByUser()
+  },
   async onShow() {
     // 查询登陆情况
     const res = await this.$handleUserLogin()
@@ -226,6 +229,16 @@ export default {
         .catch(err => {
           this.walletObj = {}
         })
+    },
+    // 当前返款的数量查询
+    queryTotalMoneyByUser() {
+      queryTotalMoneyByUserApi({}).then(res => {
+        if (res.status && res.result) {
+          this.redunfunding = res.result?.refundingOrderCount
+        } else {
+          this.redunfunding = 0
+        }
+      })
     }
   }
 }

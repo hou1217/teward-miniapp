@@ -18,6 +18,15 @@
       <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
     </view>
     <view
+      v-if="avtiveTab === 'freeze'"
+      class="tab-one"
+      :class="activeIndex === 4 ? 'active-color' : ''"
+      @tap="switchTab(4)"
+    >
+      <text class="tab-one-txt">{{ handleName }}</text>
+      <view class="arrow" :class="activeIndex === 4 ? 'arrow-up' : ''"></view>
+    </view>
+    <view
       v-if="activeIndex === 1"
       class="tui-dropdownlist tui-dropdownlist-show"
       :class="{ showCander: dateType === DATA_TYPE.CUSTOMER }"
@@ -54,6 +63,16 @@
       :curIndex="buyTypeIndex"
       @close="buyTypeClosed"
       @change="buyTypeChange"
+    >
+    </select-pop>
+    <select-pop
+      v-if="activeIndex === 4"
+      ref="saleType"
+      title="操作类型"
+      :list="handleTypeList"
+      :curIndex="handleTypeIndex"
+      @close="buyTypeClosed"
+      @change="handleTypeChange"
     >
     </select-pop>
     <select-pop
@@ -121,10 +140,18 @@ export default {
       saleTypeName: '交易类型',
       saleTypeIndex: 0,
       saleType: '',
+      handleName: '操作类型',
+      handleType: '',
+      handleTypeIndex: 0,
       buyTypeList: [
-        { name: '全部', label: '全部' },
+        { name: '全部', label: '' },
         { name: '收入', label: '0' },
         { name: '支出', label: '1' }
+      ],
+      handleTypeList: [
+        { name: '全部', label: '' },
+        { name: '冻结', label: '0' },
+        { name: '解冻', label: '1' }
       ],
       saleTypeList: [
         { name: '全部', label: '' },
@@ -183,6 +210,13 @@ export default {
       this.saleTypeName = selectObj.name
       this.saleTypeIndex = index
       this.saleType = selectObj.label
+      this.handleEmitSearch()
+    },
+    handleTypeChange(index) {
+      const selectObj = this.handleTypeList[index]
+      this.handleTypeName = selectObj.name
+      this.handleTypeIndex = index
+      this.handleType = selectObj.label
       this.handleEmitSearch()
     },
     buyTypeClosed() {
@@ -283,7 +317,8 @@ export default {
       this.$emit('hanldeSearch', {
         rangeValue: this.rangeValue,
         buyType: this.buyType,
-        saleType: this.saleType
+        saleType: this.saleType,
+        handleType: this.handleType
       })
     },
     maskClick(e) {
@@ -296,6 +331,9 @@ export default {
       this.saleTypeName = '交易类型'
       this.saleTypeIndex = 0
       this.saleType = ''
+      this.handleName = '操作类型'
+      this.handleType = ''
+      this.handleTypeIndex = 0
       this.setTimeTab(this.type)
     },
     reset() {

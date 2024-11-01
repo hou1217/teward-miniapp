@@ -218,6 +218,17 @@
           }"
         ></view>
       </view>
+      <view v-if="platfrom === 'weixin'" class="paytype-box paytype-box-gray" @tap="onClickApliy">
+        <view class="paytype-icon alipay-gray"></view>
+        <view class="paytype-name">
+          <view class="paytype-name-top">
+            <span class="pay-name-left _span">支付宝</span>
+            <span class="tag-item _span hot">0手续费</span>
+            <span class="tag-item _span">无法使用</span>
+          </view>
+        </view>
+        <view class="paytype-icon noselect"></view>
+      </view>
     </view>
     <!-- <view class="pay-history" @tap="toBuySheetHistory">充值记录</view> -->
     <view class="space-empty"></view>
@@ -597,6 +608,9 @@ export default {
         this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
         this.SET_PAY_PRICE_SITE(priceObj)
       }
+    },
+    onClickApliy() {
+      this.showMsgAlert('受平台限制，无法使用。如需使用请下载“中通快递”APP或至支付宝搜“中通快递管家”小程序进行充值')
     },
     onChangePayType(item) {
       let flag = true

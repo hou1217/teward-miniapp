@@ -48,6 +48,9 @@
   .tab_list {
     padding: 600rpx 20rpx 20rpx; 
     box-sizing: border-box;
+    &.tabhightPadding {
+      padding-top: 640rpx;
+    }
     scroll-view {
       height: 100%;
     }
