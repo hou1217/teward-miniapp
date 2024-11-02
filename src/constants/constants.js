@@ -207,7 +207,20 @@ export const storeShopOrderPlatform = {
 }
 
 export const fullLinkTipsEnum = [
-  { status: 0, tipsLabel: '', tipsDisable: true, btnDisable: false, buySheetTips: '', rechangeTips: '' },
+  { status: null, 
+    tipsLabel: '未开通', 
+    tipsDisable: false, 
+    btnDisable: true, 
+    buySheetTips: '钱包未开通', 
+    rechangeTips: '钱包未开通' 
+  },
+  { status: 0, 
+    tipsLabel: '', 
+    tipsDisable: true, 
+    btnDisable: false, 
+    buySheetTips: '', 
+    rechangeTips: '' 
+  },
   {
     status: 1,
     tipsLabel: '禁用',

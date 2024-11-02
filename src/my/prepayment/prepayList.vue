@@ -4,53 +4,60 @@
       <view v-for="(item, index) in walletList" :key="index" class="preone" @click="goUseDeatil(item)">
         <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
         <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
-        <view class="premount">
-          <text>￥{{ item.balanceMoney }}</text>
-          <text class="jiantou"></text>
+        <view class="customerCode">{{ item.customerCode }}</view>
+        <view v-if="item.walletStatus || item.walletStatus == 0">
+          <view class="premount">
+            <text>￥{{ item.balanceMoney }}</text>
+            <text class="jiantou"></text>
+          </view>
+          <view class="preStatus">
+            <view class="status"
+              ><text>扫描状态</text>
+              <text v-if="item.status === 1">禁用</text>
+              <text v-else>启用</text>
+              <zto-tooltip class="tips" :visible="false">
+                <image
+                  class="account-count-img"
+                  src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                  mode="aspectFit"
+                  @tap.stop="onShowTips(item)"
+                ></image>
+              </zto-tooltip>
+            </view>
+            <view class="status"
+              ><text>警戒金额</text>{{ item.guardMoney }}
+              <zto-tooltip class="tips" :visible="false">
+                <image
+                  class="account-count-img"
+                  src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                  mode="aspectFit"
+                  @tap.stop="onShowAlert"
+                ></image>
+              </zto-tooltip>
+            </view>
+            <view v-if="item.showPayForElectronicAccount" class="btns">
+              <button
+                class="account-btn"
+                :class="item.status !== 0 ? 'account-btn-disabled' : ''"
+                type="default"
+                plain="true"
+                @tap.stop.prevent="toBuySheet(item)"
+              >
+                购买面单
+              </button>
+            </view>
+          </view>
         </view>
-        <view class="preStatus">
-          <view class="status"
-            ><text>扫描状态</text>
-            <text v-if="item.status === 1">禁用</text>
-            <text v-else>启用</text>
-            <zto-tooltip class="tips" :visible="false">
-              <image
-                class="account-count-img"
-                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                mode="aspectFit"
-                @tap.stop="onShowTips(item)"
-              ></image>
-            </zto-tooltip>
-          </view>
-          <view class="status"
-            ><text>警戒金额</text>{{ item.guardMoney }}
-            <zto-tooltip class="tips" :visible="false">
-              <image
-                class="account-count-img"
-                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                mode="aspectFit"
-                @tap.stop="onShowAlert"
-              ></image>
-            </zto-tooltip>
-          </view>
-          <view v-if="item.showPayForElectronicAccount" class="btns">
-            <button
-              class="account-btn"
-              :class="item.status !== 0 ? 'account-btn-disabled' : ''"
-              type="default"
-              plain="true"
-              @tap.stop.prevent="toBuySheet(item)"
-            >
-              购买面单
-            </button>
-          </view>
+        <view v-else class="noRemovewrap">
+          <view class="removetext">当前客户未开通预付款钱包，如需使用请联系网点开通</view>
+          <view class="concatSite">联系网点</view>
         </view>
       </view>
     </view>
     <list-empty v-else>
       <view slot="content" class="emptytext">
-        <view class="title">网点暂未帮您开通预付款钱包</view>
-        <view class="desc">您可联系合作的网点开通</view>
+        <view class="title">暂未绑定预付款钱包</view>
+        <view class="desc">如需使用请先绑定客户编码</view>
       </view>
     </list-empty>
     <bottom-submit
@@ -69,6 +76,7 @@ import { fullLinkTipsEnum } from '@/constants/constants'
 import listEmpty from './listEmpty'
 import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
 import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
+import { siteSiteInfoApi } from '@/api/quickRefund/quickRefund'
 
 export default {
   components: {
@@ -89,10 +97,10 @@ export default {
   methods: {
     onShowTips(item) {
       let title = '启用'
-      let content = '可正常使用扫描揽收'
+      let content = '钱包余额高于或等于警戒金额时，扫描启用，此时可进行揽件扫描'
       if (item.status === 1) {
         title = '禁用'
-        content = '已欠费，余额低于警戒金额，可充值后启用'
+        content = '钱包余额低于警戒金额时，扫描禁用，此时不可进行揽件扫描'
       }
       uni.showModal({
         title: `扫描状态-${title}`,
@@ -105,7 +113,7 @@ export default {
     onShowAlert() {
       uni.showModal({
         title: `警戒金额`,
-        content: '预付款金额低于警戒金额欠费时，网点将限制客户端的收件扫描',
+        content: '钱包余额低于警戒金额，账户将禁用，仅可进行充值，不可进行扫描',
         showCancel: false,
         confirmText: '我知道了',
         confirmColor: '#0659EE'
@@ -126,7 +134,7 @@ export default {
     },
     fullLinkTips(item) {
       const obj = fullLinkTipsEnum.find(element => {
-        return element.status === item.status
+        return element.status === item.walletStatus
       })
       return obj || {}
     },
@@ -136,10 +144,30 @@ export default {
       })
     },
     goUseDeatil(item) {
-      const walletList = JSON.stringify(this.walletList)
-      uni.navigateTo({
-        url: `/my/prepayment/useHistory/index?customerCode=${item.customerCode}&walletList=${walletList}`
-      })
+      if(item.walletStatus || item.walletStatus == 0){
+        const walletList = JSON.stringify(this.walletList)
+        uni.navigateTo({
+          url: `/my/prepayment/useHistory/index?customerCode=${item.customerCode}&walletList=${walletList}`
+        })
+      } else {
+        this.onConcat(item)
+      }
+    },
+    async onConcat(item){
+      try {
+        const { siteCode } = item
+        const { status, result } = await siteSiteInfoApi({ siteCode })
+        if (status && result) {
+          if (result?.contactNumber) {
+            uni.makePhoneCall({ phoneNumber: result.contactNumber })
+          } else {
+            uni.showToast({
+              title: '暂无网点联系电话',
+              icon: 'none'
+            })
+          }
+        }
+      } catch (error) {}
     },
     toBuySheet(item) {
       if (item.status !== 0) {
@@ -212,6 +240,34 @@ export default {
         width: 100%;
         font-size: 24rpx;
         color: #1f2835;
+      }
+      .customerCode {
+        width: 100%;
+        font-size: 28rpx;
+        color: #999da3;
+      }
+      .noRemovewrap {
+        width: 100%;
+        padding: 30rpx 60rpx;
+        box-sizing: border-box;
+        border-top: 1rpx solid #e7e7e7;
+        .removetext {
+          width: 100%;
+          padding: 10rpx 0;
+          font-size: 28rpx;
+          color: #1f2835;
+        }
+        .concatSite {
+          width: 160rpx;
+          height: 58rpx;
+          line-height: 58rpx;
+          background: #006aff;
+          border-radius: 29rpx;
+          font-size: 28rpx;
+          text-align: center;
+          color: #ffffff;
+          margin: 0 auto;
+        }
       }
       .premount {
         display: flex;
