@@ -144,7 +144,7 @@ export default {
       })
     },
     goUseDeatil(item) {
-      if(item.walletStatus || item.walletStatus == 0){
+      if (item.walletStatus || item.walletStatus == 0) {
         const walletList = JSON.stringify(this.walletList)
         uni.navigateTo({
           url: `/my/prepayment/useHistory/index?customerCode=${item.customerCode}&walletList=${walletList}`
@@ -153,7 +153,7 @@ export default {
         this.onConcat(item)
       }
     },
-    async onConcat(item){
+    async onConcat(item) {
       try {
         const { siteCode } = item
         const { status, result } = await siteSiteInfoApi({ siteCode })
