@@ -251,6 +251,7 @@ export default {
         padding: 30rpx 60rpx;
         box-sizing: border-box;
         border-top: 1rpx solid #e7e7e7;
+        margin-top: 6rpx;
         .removetext {
           width: 100%;
           padding: 10rpx 0;
