@@ -374,6 +374,7 @@ export default {
       this.isFastRefund = true
       if (Object.keys(this.billInfos).length <= 0) return false
       const { claimMode, fastClaimMessage } = this.billInfos
+      if(!fastClaimMessage) return false
       const { messageCode, messageDesc, workCode } = fastClaimMessage
       if (!messageCode) return false
       const that = this
