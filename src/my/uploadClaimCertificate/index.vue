@@ -69,7 +69,7 @@
               </view>
             </view>
             <view class="check-sub-titler alertocr"
-              >截取须至少包括<span>“运单号”、“订单号”、“实收”或“实付”关键词、“实收或实付金额”</span>，请截全关键信息，否则会影响理赔金额！</view
+              >截取须至少包括<span>“运单号”、“订单号”、“商品交易金额”等商品信息</span>，请截全关键信息，否则会影响理赔金额！</view
             >
             <view class="image-wrap">
               <view v-if="subForm.proofFileName" class="image-value">
@@ -261,7 +261,7 @@
                   placeholder="请输入金额"
                   maxlength="20"
                   placeholder-class="placeHolderclass"
-                  @input="claimAmountChange"
+                  @blur="claimAmountChange"
                 />
                 <text>元</text>
               </view>
@@ -714,7 +714,7 @@ export default {
           uni.showLoading({
             title: 'AI识别中'
           })
-          claimsOcrApi({ fileName: resp.fileName })
+          claimsOcrApi({ fileName: resp.fileName, workCode: this.options.workCode })
             .then(async res => {
               if (res.status) {
                 let msg = ''
