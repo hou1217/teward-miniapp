@@ -138,8 +138,8 @@ export default {
     isOnline() {
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
-      return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
-      // return false
+      // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+      return false
     },
     state() {
       return app.globalData.store.getters || {}

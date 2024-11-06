@@ -54,13 +54,22 @@
             </view>
             <view v-if="isOnline" class="column" @tap="goSelectAddress">
               <view class="column-left">发件地址</view>
-              <view class="column-text" :class="{ 'has-select': selectAddress }">
-                {{
-                  selectAddress
-                    ? `${selectAddress.senderProvince || ''}${selectAddress.senderCity ||
-                        ''}${selectAddress.senderCountry || ''}${selectAddress.senderAddr || ''}`
-                    : '请选择发件地址'
-                }}
+              <view class="column-text addressFlex" :class="{ 'has-select': selectAddress }">
+                <view
+                  v-if="selectAddress.senderName || selectAddress.senderMobilePhone"
+                  class="courier-column-left-name"
+                >
+                  <div class="name">{{ selectAddress.senderName || '' }}</div>
+                  <div class="phone">{{ selectAddress.senderMobilePhone || '' }}</div></view
+                >
+                <view class="address-info">
+                  {{
+                    selectAddress
+                      ? `${selectAddress.senderProvince || ''}${selectAddress.senderCity ||
+                          ''}${selectAddress.senderCountry || ''}${selectAddress.senderAddr || ''}`
+                      : '请选择发件地址'
+                  }}
+                </view>
               </view>
               <view v-if="sendList.length > 0" class="column-right">
                 <image
@@ -1895,6 +1904,44 @@ export default {
         font-size: 28rpx;
         &.has-select {
           color: #1f2835;
+        }
+
+        &.addressFlex {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+
+        .courier-column-left-name {
+          width: 100%;
+          height: 30rpx;
+          line-height: 30rpx;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+          color: #1f2835;
+          font-size: 28rpx;
+          .name {
+          }
+          .phone {
+            margin-left: 20rpx;
+          }
+        }
+        .address-info {
+          width: 100%;
+          height: 30rpx;
+          line-height: 30rpx;
+          font-size: 28rpx;
+          color: #1f2835;
+          margin-top: 5rpx;
+          //超出隐藏
+          overflow-x: hidden;
+          //溢出显示
+          text-overflow: ellipsis;
+          //文本一行不换行直到遇到换行符
+          white-space: nowrap;
         }
       }
       .column-right {
