@@ -431,6 +431,10 @@ export default {
           }
           return false
         }
+        if (this.current * this.pageSize < this.total && this.efaceList.length <= 5) {
+          this.current++
+          await this.getEfaceList()
+        }
       } else {
         if (this.current !== 1) {
           this.current--
