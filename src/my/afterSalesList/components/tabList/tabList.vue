@@ -524,7 +524,6 @@ export default {
     font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
     color: #333333;
-    line-height: 68rpx;
     text-align: center;
     justify-content: center;
   }
