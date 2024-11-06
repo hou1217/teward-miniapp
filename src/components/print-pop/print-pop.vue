@@ -726,6 +726,8 @@ export default {
     },
     close() {
       this.$nextTick(() => {
+        uni.setStorageSync('recordChecked', this.recordChecked)
+        uni.setStorageSync('selectIncrement', this.recordChecked ? this.selectIncrements : null)
         this.$emit('close')
       })
     },
