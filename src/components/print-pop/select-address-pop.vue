@@ -17,10 +17,10 @@
               <view v-for="(item, index) in sendList" :key="index" class="item">
                 <view class="courier-column" @tap="radioChange(index)">
                   <view class="courier-column-left">
-                    <div v-if="item.senderName || item.senderMobilePhone" class="courier-column-left-name">
-                      <div class="name">{{ item.senderName || '' }}</div>
-                      <div class="phone">{{ item.senderMobilePhone || '' }}</div>
-                    </div>
+                    <view v-if="item.senderName || item.senderMobilePhone" class="courier-column-left-name">
+                      <view class="name">{{ item.senderName || '' }}</view>
+                      <view class="phone">{{ item.senderMobilePhone || '' }}</view>
+                    </view>
                     <p class="address-info">
                       {{ item.senderProvince || '' }}{{ item.senderCity || '' }}{{ item.senderCountry || ''
                       }}{{ item.senderAddr || '' }}
