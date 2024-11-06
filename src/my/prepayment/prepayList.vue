@@ -1,6 +1,6 @@
 <template>
   <view class="prepayment">
-    <view v-if="walletList.length > 0 || notOpenList.length>0" class="preList">
+    <view v-if="walletList.length > 0 || notOpenList.length > 0" class="preList">
       <view>
         <view v-for="(item, index) in walletList" :key="index" class="preone">
           <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
@@ -52,7 +52,10 @@
         </view>
       </view>
       <view>
-        <view class="noOpennum">以下<text>{{calNotOpenNum}}</text>个客户未开通预付款钱包，如需使用请联系网点开通</view>
+        <view class="noOpennum"
+          >以下<text>{{ calNotOpenNum }}</text
+          >个客户未开通预付款钱包，如需使用请联系网点开通</view
+        >
         <view v-for="(item, index) in notOpenList" :key="index" class="preone">
           <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
           <view class="customerCodewrapps">
@@ -98,11 +101,11 @@ export default {
   data() {
     return {
       walletList: [],
-      notOpenList:[]
+      notOpenList: []
     }
   },
-  computed:{
-    calNotOpenNum(){
+  computed: {
+    calNotOpenNum() {
       return this.notOpenList.length
     }
   },
@@ -230,12 +233,12 @@ export default {
   .preList {
     width: 100%;
     padding-bottom: 200rpx;
-    .noOpennum{
+    .noOpennum {
       width: 100%;
       font-size: 24rpx;
-      color: #1F2835;
+      color: #1f2835;
       padding-bottom: 20rpx;
-      text{
+      text {
         color: #006aff;
       }
     }
@@ -256,8 +259,8 @@ export default {
         right: 20rpx;
         top: 30rpx;
         border-radius: 8rpx;
-        border: 1rpx solid #F25C5C;
-        color: #F25C5C;
+        border: 1rpx solid #f25c5c;
+        color: #f25c5c;
       }
       .pretitle {
         width: 100%;
@@ -267,7 +270,7 @@ export default {
       .customerCode {
         width: 100%;
         font-size: 28rpx;
-        color: #5C626C;
+        color: #5c626c;
       }
       .customerCodewrapps {
         width: 100%;
@@ -275,7 +278,7 @@ export default {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        color: #5C626C;
+        color: #5c626c;
       }
       .concatsitewrap {
         display: flex;
