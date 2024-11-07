@@ -3,7 +3,7 @@
     <view class="check-wrap">
       <view class="type-wraps">
         <view class="check-form">
-          <view class="check-item">
+          <!-- <view class="check-item">
             <view class="check-label">理赔类型</view>
             <view class="check-input">
               <input
@@ -15,7 +15,7 @@
                 maxlength="25"
               />
             </view>
-          </view>
+          </view> -->
           <view class="check-item">
             <view class="check-label">运单号</view>
             <view class="check-input">
