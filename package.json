@@ -1,6 +1,6 @@
 {
   "name": "my-project",
-  "version": "3.693.4",
+  "version": "3.749.0",
   "private": true,
   "scripts": {
     "violation-api-check": "node ./build/violation-api-check/index.js",
