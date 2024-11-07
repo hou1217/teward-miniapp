@@ -714,7 +714,7 @@ export default {
           uni.showLoading({
             title: 'AI识别中'
           })
-          claimsOcrApi({ fileName: resp.fileName, workCode: this.options.workCode })
+          claimsOcrApi({ fileName: resp.fileName, workCode: that.options.workCode })
             .then(async res => {
               if (res.status) {
                 let msg = ''
