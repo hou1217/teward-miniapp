@@ -330,6 +330,7 @@ export default {
       return app.globalData.store.getters || {}
     },
     isOnline() {
+      if (this.isCourier) return false
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
       // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
