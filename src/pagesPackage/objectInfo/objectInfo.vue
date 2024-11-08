@@ -115,6 +115,27 @@
         </block>
       </view>
     </view>
+    <view v-if="isShowAddValue" class="packageCarton">
+      <view class="packageCarton-title">包装纸箱服务</view>
+      <view class="packageCarton-tabs">
+        <view class="tab-one">包装名称</view>
+        <view class="tab-one">尺寸</view>
+        <view class="tab-one">价格</view>
+      </view>
+      <view class="packageCarton-scroll">
+        <view
+          v-for="(item, index) in beefAndMuttons"
+          :key="index"
+          class="packageCarton-item"
+          @tap.stop="choiceBeef(item, index)"
+        >
+          <span>{{ item.name }}</span>
+          <span>{{ item.shortName }}</span>
+          <span>{{ item.size }}</span>
+          <span>{{ item.price }}</span>
+        </view>
+      </view>
+    </view>
     <zto-submit-btn ref="submitSf" :disabled="!isSubmit" @submitBtn="submitBtn"></zto-submit-btn>
   </view>
 </template>
@@ -124,6 +145,7 @@ import { getFavoriteGood } from '@/utils/service'
 import goodsTypeInfo from '../components/goodsTypeInfo/index.vue'
 import { showTip } from '@/utils/util'
 import { isEmpty } from '@/utils/lang'
+import { queryPackageApi } from '@/api/address'
 
 export default {
   components: {
@@ -155,7 +177,8 @@ export default {
       baojiaMoney: '',
       errorDaiTips: '',
       errorDaoTips: '',
-      errorBaoTips: ''
+      errorBaoTips: '',
+      beefAndMuttons: []
     }
   },
   computed: {
@@ -203,6 +226,7 @@ export default {
   onLoad(options) {
     this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
+    this.queryPackage()
     if (this.from === 'editExpress') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
       address.goodsType = address.title
@@ -255,6 +279,23 @@ export default {
   },
   onShow() {},
   methods: {
+    choiceBeef(item, index) {},
+    // 牛羊肉
+    queryPackage() {
+      queryPackageApi({})
+        .then(res => {
+          if (res.status && res.result) {
+            const result = res.result || {}
+            const queryPackageCO = result.queryPackageCO || []
+            this.beefAndMuttons = queryPackageCO
+            return
+          }
+          this.beefAndMuttons = []
+        })
+        .catch(err => {
+          this.beefAndMuttons = []
+        })
+    },
     getGoods() {
       getFavoriteGood({}).then(res => {
         if (res.status) {
@@ -500,6 +541,7 @@ export default {
   box-sizing: border-box;
   overflow: hidden;
   background: $--bg-blue;
+  padding-bottom: 120rpx;
 }
 .topLines {
   position: fixed;
@@ -557,7 +599,7 @@ export default {
 
 .valueAdd {
   width: 100%;
-  height: 900rpx;
+  height: auto;
   overflow: hidden;
   background: $--color-white;
   padding-top: 24rpx;
@@ -607,6 +649,65 @@ export default {
     text-align: right;
     letter-spacing: 0px;
     color: $--color-text-disabled;
+  }
+}
+.packageCarton {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  padding-top: 24rpx;
+  margin-top: 20rpx;
+  .packageCarton-title {
+    height: 40rpx;
+    padding-left: 32rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 40rpx;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0px;
+    color: $--color-text-primarys;
+  }
+  .packageCarton-tabs {
+    width: 100%;
+    height: 70rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 32rpx 0;
+    .tab-one {
+      height: 100%;
+      font-size: 28rpx;
+      color: #1f2835;
+      font-weight: 600;
+    }
+  }
+  .packageCarton-scroll {
+    width: 100%;
+    height: auto;
+    font-size: 26rpx;
+    font-weight: 400;
+    .packageCarton-item {
+      padding: 20rpx 32rpx;
+      display: flex;
+      align-items: center;
+      position: relative;
+      &::after {
+        position: absolute;
+        content: '';
+        left: 32rpx;
+        right: 32rpx;
+        bottom: 0;
+        height: 1rpx;
+        border-bottom: 1rpx solid #ededed;
+      }
+    }
+    .packageCarton-item:last-child {
+      &::after {
+        display: none;
+      }
+    }
   }
 }
 </style>
