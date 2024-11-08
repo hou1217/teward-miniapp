@@ -953,7 +953,7 @@
             "navigationBarTextStyle": "black",
             "navigationBarBackgroundColor": "#FFF",
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "上传理赔证明"
+            "navigationBarTitleText": "上传证明"
           }
         },
         {
