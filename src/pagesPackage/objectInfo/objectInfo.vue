@@ -122,6 +122,19 @@
         <view class="tab-one">尺寸</view>
         <view class="tab-one">价格</view>
       </view>
+      <view class="packageCarton-scroll">
+        <view
+          v-for="(item, index) in beefAndMuttons"
+          :key="index"
+          class="packageCarton-item"
+          @tap.stop="choiceBeef(item, index)"
+        >
+          <span>{{ item.name }}</span>
+          <span>{{ item.shortName }}</span>
+          <span>{{ item.size }}</span>
+          <span>{{ item.price }}</span>
+        </view>
+      </view>
     </view>
     <zto-submit-btn ref="submitSf" :disabled="!isSubmit" @submitBtn="submitBtn"></zto-submit-btn>
   </view>
@@ -165,7 +178,7 @@ export default {
       errorDaiTips: '',
       errorDaoTips: '',
       errorBaoTips: '',
-      beefAndMutton: []
+      beefAndMuttons: []
     }
   },
   computed: {
@@ -266,6 +279,7 @@ export default {
   },
   onShow() {},
   methods: {
+    choiceBeef(item, index) {},
     // 牛羊肉
     queryPackage() {
       queryPackageApi({})
@@ -273,13 +287,13 @@ export default {
           if (res.status && res.result) {
             const result = res.result || {}
             const queryPackageCO = result.queryPackageCO || []
-            this.beefAndMutton = queryPackageCO
+            this.beefAndMuttons = queryPackageCO
             return
           }
-          this.beefAndMutton = []
+          this.beefAndMuttons = []
         })
         .catch(err => {
-          this.beefAndMutton = []
+          this.beefAndMuttons = []
         })
     },
     getGoods() {
@@ -656,7 +670,7 @@ export default {
   }
   .packageCarton-tabs {
     width: 100%;
-    height: 70px;
+    height: 70rpx;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -667,6 +681,32 @@ export default {
       font-size: 28rpx;
       color: #1f2835;
       font-weight: 600;
+    }
+  }
+  .packageCarton-scroll {
+    width: 100%;
+    height: auto;
+    font-size: 26rpx;
+    font-weight: 400;
+    .packageCarton-item {
+      padding: 20rpx 32rpx;
+      display: flex;
+      align-items: center;
+      position: relative;
+      &::after {
+        position: absolute;
+        content: '';
+        left: 32rpx;
+        right: 32rpx;
+        bottom: 0;
+        height: 1rpx;
+        border-bottom: 1rpx solid #ededed;
+      }
+    }
+    .packageCarton-item:last-child {
+      &::after {
+        display: none;
+      }
     }
   }
 }
