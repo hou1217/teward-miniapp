@@ -348,7 +348,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    console.log('options.list', options.list)
+    // console.log('options.list', options.list)
     const address = JSON.parse(options.list) // 获取 region 组件
     this.listItem = address
     // this.region = this.$mp.page.selectComponent('#region');
@@ -855,11 +855,30 @@ export default {
       address.collectionMoney = e.daishouMoney
       address.freightMoney = e.baojiaMoney
       address.topayMoney = e.daofuMoney
+      address.packageCartonId = e.packageCartonId
+      address.packageCartonTxt = e.packageCartonTxt
+      let remark = address.sellerMessage || ''
+      const pinStr = '(纸箱+泡沫箱)'
+      if (remark.indexOf(pinStr) !== -1) {
+        const jieStr = this.removeBeforeSubstring(remark, pinStr)
+        if (e.packageCartonId) {
+          remark = `${e.packageCartonTxt} ${jieStr}`
+        } else {
+          remark = jieStr
+        }
+      } else if (e.packageCartonId) {
+        remark = `${e.packageCartonTxt} ${remark}`
+      }
+      address.sellerMessage = remark
+
       this.$nextTick(() => {
         this.setData({
           address
         })
       })
+    },
+    removeBeforeSubstring(str, substr) {
+      return str.includes(substr) ? str.slice(str.indexOf(substr) + substr.length) : str
     },
     // 物品信息提交
     onConfirm() {

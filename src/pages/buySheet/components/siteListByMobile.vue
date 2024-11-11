@@ -7,7 +7,7 @@
         >
         <view class="sheet-popup-close" @tap="close"></view>
         <view class="sheet-popup-header">筛选网点</view>
-        <div class="site-seach">
+        <view class="site-seach">
           <zto-search-input
             ref="siteSeach"
             v-model="search"
@@ -20,7 +20,7 @@
             @clearWaybill="clearWaybill"
             @confirm="handleSearch"
           ></zto-search-input>
-        </div>
+        </view>
         <scroll-view
           :scroll-y="true"
           :scroll-top="scrollTop"
