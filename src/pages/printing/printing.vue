@@ -49,6 +49,7 @@
       :isSafeArea="false"
       @close="closePrintPop"
       @refresh="refreshEvent"
+      @show-empty-dialog="showEmptyDialog"
       @refreshIncrement="refreshIncrement"
     ></print-pop>
     <!-- 数据为空时 -->
@@ -242,6 +243,10 @@ export default {
     }
   },
   methods: {
+    showEmptyDialog() {
+      this.printPopVisible = false
+      this.$refs.handlerDialog.open()
+    },
     refreshIncrement() {
       this.selectIncrement = uni.getStorageSync('selectIncrement') || []
     },

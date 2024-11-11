@@ -509,25 +509,26 @@ export default {
             } else {
               this.close()
               if (!this.isCourier) {
-                uni.showModal({
-                  title: '提示',
-                  content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-                  confirmText: '新增网点',
-                  cancelText: '添快递员',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                      })
-                    } else if (res.cancel) {
-                      uni.navigateTo({
-                        url: `/pagesPackage/staffList/staffList`
-                      })
-                    }
-                  }
-                })
+                this.$emit('showEmptyDialog')
+                // uni.showModal({
+                //   title: '提示',
+                //   content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+                //   confirmText: '新增网点',
+                //   cancelText: '添快递员',
+                //   cancelColor: '#333333',
+                //   confirmColor: '#0659EE',
+                //   success(res) {
+                //     if (res.confirm) {
+                //       uni.navigateTo({
+                //         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+                //       })
+                //     } else if (res.cancel) {
+                //       uni.navigateTo({
+                //         url: `/pagesPackage/staffList/staffList`
+                //       })
+                //     }
+                //   }
+                // })
               } else {
                 uni.showModal({
                   title: '提示',
