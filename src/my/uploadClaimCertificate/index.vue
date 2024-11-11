@@ -3,7 +3,7 @@
     <view class="check-wrap">
       <view class="type-wraps">
         <view class="check-form">
-          <view class="check-item">
+          <!-- <view class="check-item">
             <view class="check-label">理赔类型</view>
             <view class="check-input">
               <input
@@ -15,7 +15,7 @@
                 maxlength="25"
               />
             </view>
-          </view>
+          </view> -->
           <view class="check-item">
             <view class="check-label">运单号</view>
             <view class="check-input">
@@ -55,20 +55,22 @@
                 <image
                   class="wen-img"
                   src="https://fscdn.zto.com/fs8/M04/74/70/CgRUnWbNMVGACGDAAAAEdCpQlsw332.png"
-                  @tap.stop="shareGoodsTips('文件大小≤1M。支持格式：bmp、jpg、jpeg、png')"
+                  @tap.stop="shareGoodsTips('文件大小≤30M。支持格式：bmp、jpg、jpeg、png')"
                 ></image>
               </view>
               <view class="check-titler-right" @tap="showSamplePop">
-                <view>查看示例</view>
+                <view class="vieweg">查看示例</view>
                 <image
                   class="arrow-img"
-                  src="https://fscdn.zto.com/fs8/M05/9E/48/CgRUnWZdiOOADhx-AAABQ4NgRAw596.png"
+                  src="https://fscdn.zto.com/fs41/M04/F3/C6/CgRReWcPi3iAR6G7AAABA7uFT7k981.png"
                   mode="aspectFit"
                   @tap.stop="sharePriceTips"
                 ></image>
               </view>
             </view>
-            <view class="check-sub-titler">截取电商后台包括实收金额等信息的详情页面</view>
+            <view class="check-sub-titler alertocr"
+              >截取须至少包括<span>“运单号”、“订单号”、“商品交易金额”等商品信息</span>，请截全关键信息，否则会影响理赔金额！</view
+            >
             <view class="image-wrap">
               <view v-if="subForm.proofFileName" class="image-value">
                 <image
@@ -76,7 +78,12 @@
                   src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
                   @tap="onDeleteImage('proofFileName')"
                 ></image>
-                <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" />
+                <image
+                  class="img"
+                  :src="subForm.proofFileNameUrl"
+                  mode="aspectFit"
+                  @tap="prevImages(0, [subForm.proofFileNameUrl])"
+                />
               </view>
               <view v-else class="image-value">
                 <image
@@ -102,9 +109,9 @@
               </view>
               <view class="ai-detail">
                 <view class="ai-ocr-info">
-                  <view v-if="ocrObj.ocrOrderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.ocrOrderCode }}</view>
+                  <!-- <view v-if="ocrObj.ocrOrderCode" class="ai-ocr-info-text">订单号：{{ ocrObj.ocrOrderCode }}</view>
                   <view v-if="ocrObj.ocrBillCode" class="ai-ocr-info-text">运单号：{{ ocrObj.ocrBillCode }}</view>
-                  <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view>
+                  <view v-if="ocrObj.productName" class="ai-ocr-info-text">内物品名：{{ ocrObj.productName }}</view> -->
                   <view
                     v-if="
                       ocrObj.productAmount !== null && ocrObj.productAmount !== '' && ocrObj.productAmount !== undefined
@@ -153,7 +160,12 @@
                     src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
                     @tap="onDeleteImage('proofFileName')"
                   ></image>
-                  <image class="img" :src="subForm.proofFileNameUrl" mode="aspectFit" />
+                  <image
+                    class="img"
+                    :src="subForm.proofFileNameUrl"
+                    mode="aspectFit"
+                    @tap="prevImages(0, [subForm.proofFileNameUrl])"
+                  />
                 </template>
                 <template
                   v-if="getMedialType(subForm.proofFileName) === 1 || getMedialType(subForm.proofFileName) === 3"
@@ -205,7 +217,12 @@
                   @tap="onDeleteImage('productFileList', index)"
                 ></image>
                 <template v-if="getMedialType(image) === 2">
-                  <image class="img" :src="subForm.productFileListUrl[index]" mode="aspectFit" />
+                  <image
+                    class="img"
+                    :src="subForm.productFileListUrl[index]"
+                    mode="aspectFit"
+                    @tap="prevImages(index, subForm.productFileListUrl)"
+                  />
                 </template>
                 <template v-if="getMedialType(image) === 3">
                   <video class="img" :src="subForm.productFileListUrl[index]">
@@ -234,19 +251,24 @@
     <view class="check-wrap">
       <view class="type-wraps">
         <view class="check-form">
-          <view class="check-item jus-between">
-            <view class="check-label-qiwang">实际损失金额</view>
-            <view class="check-input">
-              <input
-                v-model="subForm.lossAmount"
-                type="text"
-                placeholder="请输入金额"
-                maxlength="20"
-                placeholder-class="placeHolderclass"
-                @input="claimAmountChange"
-              />
-              <text>元</text>
+          <view class="check-itemwraowe">
+            <view class="check-item jus-between">
+              <view class="check-label-qiwang">实际损失金额</view>
+              <view class="check-input">
+                <input
+                  v-model="subForm.lossAmount"
+                  type="text"
+                  placeholder="请输入金额"
+                  maxlength="20"
+                  placeholder-class="placeHolderclass"
+                  @blur="claimAmountChange"
+                />
+                <text>元</text>
+              </view>
             </view>
+            <view v-if="calLossmount" class="alerttext"
+              >填写的实际损失金额与ocr识别的金额不符，请核实后确认是否重新上传</view
+            >
           </view>
           <view class="check-item">
             <view class="check-label">发起人电话</view>
@@ -305,6 +327,7 @@ export default {
       isGoodsShow: false,
       isChangeMobile: false,
       ocrObj: {},
+      groupId: '',
       subForm: {
         platFormName: '',
         isPlatFormOrder: false,
@@ -321,6 +344,14 @@ export default {
         encryptMobile: encryptMobile(app.globalData.store.getters.mobile),
         billCode: ''
       }
+    }
+  },
+  computed: {
+    calLossmount() {
+      const lossAmount = Number(this.subForm.lossAmount)
+      const productAmount = Number(this.ocrObj.productAmount)
+      if (this.subForm.lossAmount && lossAmount !== productAmount) return true
+      return false
     }
   },
   onLoad(options) {
@@ -456,6 +487,22 @@ export default {
                 }
               }
             })
+          } else if (res.statusCode === 503) {
+            uni.showModal({
+              title: '提示',
+              content: res.message,
+              cancelText: '取消',
+              confirmText: '确定',
+              confirmColor: '#0659EE',
+              cancelColor: '#999',
+              success: res => {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.groupId}&workCode=${this.options.workCode}&fromPage=uploadCerity`
+                  })
+                }
+              }
+            })
           } else {
             showTip(res.message)
           }
@@ -537,6 +584,7 @@ export default {
                 }
               }
             }
+            this.groupId = res.result.groupId
           }
         } else {
           showTip(res.message)
@@ -666,7 +714,7 @@ export default {
           uni.showLoading({
             title: 'AI识别中'
           })
-          claimsOcrApi({ fileName: resp.fileName })
+          claimsOcrApi({ fileName: resp.fileName, workCode: that.options.workCode })
             .then(async res => {
               if (res.status) {
                 let msg = ''
@@ -721,7 +769,7 @@ export default {
                 that.subForm.proofFileNameUrl = ''
                 uni.showModal({
                   title: '提示',
-                  content: '请求超时，请重新上传',
+                  content: res.message,
                   cancelText: '取消',
                   confirmText: '重新上传',
                   confirmColor: '#0659EE',
@@ -877,6 +925,13 @@ export default {
           })
         }
       }
+    },
+    prevImages(index, imgArr) {
+      uni.previewImage({
+        current: index,
+        urls: imgArr,
+        loop: false
+      })
     }
   }
 }
@@ -884,6 +939,11 @@ export default {
 <style scoped lang="scss">
 .upload-claim-certificate {
   padding-bottom: 180rpx;
+}
+.alerttext {
+  width: 100%;
+  color: #ff9900;
+  font-size: 24rpx;
 }
 .bottom {
   width: 100%;
@@ -991,6 +1051,16 @@ export default {
     }
     .check-form {
       width: 100%;
+      .check-itemwraowe {
+        border-bottom: 1rpx solid #f5f5f6;
+        margin-left: 28rpx;
+        padding-right: 28rpx;
+        .check-item {
+          border-bottom: 0;
+          width: 100%;
+          margin: 0;
+        }
+      }
       .check-item {
         margin-left: 28rpx;
         padding-right: 28rpx;
@@ -1114,6 +1184,11 @@ export default {
           font-size: 24rpx;
           color: #999da3;
           padding-bottom: 14rpx;
+          &.alertocr {
+            span {
+              color: #006aff;
+            }
+          }
         }
         .check-titler {
           width: 100%;
@@ -1130,8 +1205,11 @@ export default {
             font-size: 24rpx;
             color: #999da3;
             .arrow-img {
-              width: 36rpx;
-              height: 36rpx;
+              width: 24rpx;
+              height: 24rpx;
+            }
+            .vieweg {
+              color: #006aff;
             }
           }
           .check-titler-left {

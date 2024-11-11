@@ -227,10 +227,12 @@ export default {
     },
     // 自定义-确定
     refreshFilterTime(val) {
+      console.log('this.dateType', this.dateType)
       const obj = this.typeFilter2(this.dateType, val)
+      console.log('obj', obj)
       this.$nextTick(() => {
         this.btnText = obj.text
-        this.dateType = val.type
+        this.dateType = obj.type
         this.rangeValue = JSON.parse(JSON.stringify(obj.date))
         this.handleEmitSearch()
       })
@@ -288,7 +290,7 @@ export default {
           }
           break
       }
-      return { text, date }
+      return { text, date, type }
     },
     setTimeTab(type) {
       console.log('type', type)
