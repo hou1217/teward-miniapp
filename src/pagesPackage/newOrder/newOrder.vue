@@ -1090,6 +1090,21 @@ export default {
         rec[index].daishouMoney = e.detail.daishouMoney
         rec[index].baojiaMoney = e.detail.baojiaMoney
         rec[index].daofuMoney = e.detail.daofuMoney
+        rec[index].packageCartonId = e.detail.packageCartonId
+        rec[index].packageCartonTxt = e.detail.packageCartonTxt
+        let remark = rec[index].remark || ''
+        const pinStr = '(纸箱+泡沫箱)'
+        if (remark.indexOf(pinStr) !== -1) {
+          const jieStr = this.removeBeforeSubstring(remark, pinStr)
+          if (e.detail.packageCartonId) {
+            remark = `${e.detail.packageCartonTxt} ${jieStr}`
+          } else {
+            remark = jieStr
+          }
+        } else if (e.detail.packageCartonId) {
+          remark = `${e.detail.packageCartonTxt} ${remark}`
+        }
+        rec[index].remark = remark
         this.$nextTick(() => {
           this.setData({
             receive: rec
@@ -1097,6 +1112,9 @@ export default {
         })
       }
       // console.log(this.receive)
+    },
+    removeBeforeSubstring(str, substr) {
+      return str.includes(substr) ? str.slice(str.indexOf(substr) + substr.length) : str
     },
 
     /**

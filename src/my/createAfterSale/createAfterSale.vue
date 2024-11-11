@@ -686,7 +686,7 @@ export default {
           }
         })
       } else {
-        showTip(error.message || '网络异常，请稍后重试')
+        showTip(error?.message || '网络异常，请稍后重试')
       }
     },
     claimAmountChange(claimAmount) {
