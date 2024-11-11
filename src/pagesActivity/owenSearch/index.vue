@@ -245,7 +245,7 @@ export default {
     billCodeBlur() {
       this.firstPageOrderList()
     },
-    firstPageOrderList(){
+    firstPageOrderList() {
       this.current = 1
       this.orderList = []
       this.loadOver = false
