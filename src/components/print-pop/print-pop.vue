@@ -485,16 +485,19 @@ export default {
               queryLatestEleNoForPrintApi({ platformId: this.platformId }).then(async lastRes => {
                 if (lastRes.status) {
                   if (lastRes.result) {
-                    this.selectSheet = lastRes.result
-                    this.selectSheet.electronicAccountType = lastRes.result.platformType
-                    this.selectSheet.electronicAccountId = lastRes.result.electronicAccount
-                    this.selectSheet.sheetType = 'NORMAL'
-                  } else {
-                    this.selectSheet = res.list[0]
-                    this.selectSheet.electronicAccountType = res.list[0].platformType
-                    this.selectSheet.electronicAccountId = res.list[0].electronicAccount
-                    this.selectSheet.sheetType = 'NORMAL'
+                    if (![2, 3, 4, 5, 6].includes(lastRes.result.markStatus)) {
+                      this.selectSheet = lastRes.result
+                      this.selectSheet.electronicAccountType = lastRes.result.platformType
+                      this.selectSheet.electronicAccountId = lastRes.result.electronicAccount
+                      this.selectSheet.sheetType = 'NORMAL'
+                    }
                   }
+                  // else {
+                  //   this.selectSheet = res.list[0]
+                  //   this.selectSheet.electronicAccountType = res.list[0].platformType
+                  //   this.selectSheet.electronicAccountId = res.list[0].electronicAccount
+                  //   this.selectSheet.sheetType = 'NORMAL'
+                  // }
                   this.queryServiceForPrint()
                   // 查询打印偏好
                   await this.queryUserPrintPreference()
@@ -795,6 +798,8 @@ export default {
     },
     close() {
       this.$nextTick(() => {
+        uni.setStorageSync('recordChecked', this.recordChecked)
+        uni.setStorageSync('selectIncrement', this.recordChecked ? this.selectIncrements : null)
         this.$emit('close')
       })
     },
@@ -843,7 +848,7 @@ export default {
       // }
       // uni.hideLoading()
       uni.setStorageSync('recordChecked', this.recordChecked)
-      uni.setStorageSync('selectIncrement', this.selectIncrements)
+      uni.setStorageSync('selectIncrement', this.recordChecked ? this.selectIncrements : null)
       if (this.isGetMail) {
         this.getMailInfo('getMail')
       } else if (this.isCourier) {
