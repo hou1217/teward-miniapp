@@ -45,10 +45,12 @@
 
 .ticket-container {
   position: relative;
-
   .tab_list {
-    padding: 20rpx;
-
+    padding: 600rpx 20rpx 20rpx; 
+    box-sizing: border-box;
+    &.tabhightPadding {
+      padding-top: 640rpx;
+    }
     scroll-view {
       height: 100%;
     }
@@ -103,6 +105,11 @@
           width: 36rpx;
           height: 36rpx;
         }
+        .moneywraper {
+          color: #006AFF;
+          font-size: 28rpx;
+          font-weight: bold;
+        }
       }
       .record-item-code {
         display: flex;
@@ -118,6 +125,12 @@
         line-height: 38rpx;
         .detail-btn {
           margin: 0;
+        }
+        .recordwraoer {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
         }
       }
       .failMsg {
