@@ -754,6 +754,7 @@ export default {
   background: #fff;
   padding-top: 24rpx;
   margin-top: 20rpx;
+  padding-bottom: 100rpx;
   .packageCarton-title {
     height: 40rpx;
     padding-left: 32rpx;
