@@ -1944,7 +1944,7 @@ export default {
           color: #1f2835;
           margin-top: 5rpx;
           //超出隐藏
-          overflow-x: hidden;
+          overflow: hidden;
           //溢出显示
           text-overflow: ellipsis;
           //文本一行不换行直到遇到换行符
