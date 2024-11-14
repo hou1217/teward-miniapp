@@ -38,20 +38,14 @@
               </view>
             </view>
             <view v-if="item.showPayForElectronicAccount" class="btns">
-              <text
-                class="account-btn"
-                :class="item.status !== 0 ? 'account-btn-disabled' : ''"
-                type="default"
-                plain="true"
-                @tap.stop.prevent="toBuySheet(item)"
-              >
+              <text class="account-btn" type="default" plain="true" @tap.stop.prevent="toBuySheet(item)">
                 购买面单
               </text>
             </view>
           </view>
         </view>
       </view>
-      <view>
+      <view v-if="calNotOpenNum > 0">
         <view class="noOpennum"
           >以下<text>{{ calNotOpenNum }}</text
           >个客户未开通预付款钱包，如需使用请联系网点开通</view
@@ -193,21 +187,6 @@ export default {
       } catch (error) {}
     },
     toBuySheet(item) {
-      if (item.status !== 0) {
-        uni.showModal({
-          title: '提示',
-          content: item.buySheetTips || '',
-          confirmText: '我知道了',
-          showCancel: false,
-          confirmColor: '#006aff',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
-          }
-        })
-        return
-      }
       uni.navigateTo({
         url: `/pages/buySheet/buySheet?from=prepayList`
       })

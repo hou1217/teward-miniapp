@@ -18,7 +18,7 @@
           </view>
         </view>
         <view v-if="redunfunding > 0" class="alerttext"
-          >有{{ redunfunding }}笔订购正在返款中，详情请至快递管家网页端查看</view
+          >有{{ redunfunding }}笔订购正在返款中，详情请至快递管家网页端查看。</view
         >
         <view class="walletmountwrap">
           <view class="mountone">
@@ -107,6 +107,8 @@ export default {
       } else {
         param.inexType = handleType
       }
+      if (param.flowType) param.flowType = Number(param.flowType)
+      if (param.inexType) param.inexType = Number(param.inexType)
       return param
     }
   },
@@ -119,6 +121,7 @@ export default {
     tabChange(data) {
       this.avtiveTab = data
       this.$refs.tabList.resetOption()
+      this.$emit('hanldeTab', data)
     },
     handleSearch(data) {
       console.log(data)

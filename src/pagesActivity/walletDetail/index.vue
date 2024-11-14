@@ -1,6 +1,12 @@
 <template>
   <view class="ticket-container">
-    <Header ref="header" :walletObj="walletObj" :redunfunding="redunfunding" @handleSearch="onSearch" />
+    <Header
+      ref="header"
+      :walletObj="walletObj"
+      :redunfunding="redunfunding"
+      @handleSearch="onSearch"
+      @hanldeTab="hanldeTab"
+    />
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -22,8 +28,8 @@
             <view class="record-item-top">
               <view class="record-item-name">
                 <view class="record-item-name-header">
-                  <view class="flex-c"
-                    >{{ item.flowTypeDescAndNote }}
+                  <view class="flex-c titles"
+                    ><text>{{ item.flowTypeDesc }} （{{ item.note }}）</text>
                     <image
                       v-if="item.flowType === 6"
                       class="more-detail-icon"
@@ -32,15 +38,19 @@
                     ></image
                   ></view>
                   <view class="moneywraper">
-                    <text>{{ item.inexTypeFlag }} </text>{{ item.money }}
+                    <text>{{ item.inexTypeFlag }} </text>
+                    <text v-if="curTab === 'freeze'">{{ item.freezeMoney }}</text>
+                    <text v-else>{{ item.money }}</text>
                   </view>
                 </view>
 
-                <view v-if="item.note" class="note">{{ item.note }}</view>
+                <!-- <view v-if="item.note" class="note">{{ item.note }}</view> -->
                 <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
                   <view class="recordwraoer">
-                    <text>总金额：￥{{ item.afterTotalAndFreezeMoney || '-' }}</text>
+                    <text v-if="curTab === 'freeze'">冻结余额：￥{{ item.afterFreezeMoney || '-' }}</text>
+                    <text v-else>总余额：￥{{ item.afterTotalAndFreezeMoney || '-' }}</text>
+
                     <text>{{ item.latestRefundTime }}</text>
                   </view>
                   <view>{{ item.statusDesc || '' }}</view>
@@ -111,6 +121,7 @@ export default {
       isLogin: false,
       isFistLoading: true,
       walletObj: {},
+      curTab: 'totalAndFreeze',
       redunfunding: 0 // 当前正在返款的数量
     }
   },
@@ -159,7 +170,11 @@ export default {
     onSearch() {
       this.pageNum = 1
       this.pageSize = 10
+      this.listData = []
       this.listMyReceiveOrder()
+    },
+    hanldeTab(data) {
+      this.curTab = data
     },
     listMyReceiveOrder() {
       const getParams = this.$refs.header.getParams

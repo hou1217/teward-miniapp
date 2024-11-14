@@ -97,6 +97,10 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        .titles{
+          width: 86%;
+          word-break: break-all;
+        }
         .flex-c {
           display: flex;
           align-items: center;
