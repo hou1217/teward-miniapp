@@ -1574,6 +1574,7 @@ export default {
           })
         }
       }
+      debugger
       if (newScene.length === 1) {
         this.jumpByShevlesCode(scene)
         return
