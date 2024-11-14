@@ -1075,7 +1075,7 @@ export default {
             this.printerInfo = printer
             this.isSetPrint = res.result.autoPrintStatus
             this.isOnSendCode = res.result.status === 1
-            this.businessUserId = res.result.crreator || ''
+            this.businessUserId = res.result.creator || ''
           } else {
             this.isOnSendCode = false
           }
