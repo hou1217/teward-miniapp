@@ -301,7 +301,6 @@ export default {
   onLoad(options) {
     const { sendingCodeId, sendCodeType } = { ...options }
     console.log(options)
-    this.businessUserId = options.businessUserId || ''
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
     if (sendingCodeId) {
@@ -1076,6 +1075,7 @@ export default {
             this.printerInfo = printer
             this.isSetPrint = res.result.autoPrintStatus
             this.isOnSendCode = res.result.status === 1
+            this.businessUserId = res.result.crreator || ''
           } else {
             this.isOnSendCode = false
           }
