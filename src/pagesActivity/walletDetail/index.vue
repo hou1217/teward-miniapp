@@ -23,7 +23,7 @@
               <view class="record-item-name">
                 <view class="record-item-name-header">
                   <view class="flex-c"
-                    >{{ item.title }}
+                    >{{ item.flowTypeDescAndNote }}
                     <image
                       v-if="item.flowType === 6"
                       class="more-detail-icon"
@@ -185,7 +185,7 @@ export default {
             if (item.latestRefundTime) {
               item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
             }
-            item.title = this.setTitle(item)
+            // item.title = this.setTitle(item)
             return { ...item }
           })
 
@@ -198,13 +198,13 @@ export default {
           this.mescroll.endByPage(0, 0)
         })
     },
-    setTitle(item){
+    setTitle(item) {
       let billCodeEntry = ''
-      if(item.billCode && item.billCode.includes("_")){
-        const billArray = item.billCode.split("_")
-        billCodeEntry = billArray[0]+'_'+billArray[1].slice(0, 3)+ '***' + billArray[1].slice(-5, -1)
+      if (item.billCode && item.billCode.includes('_')) {
+        const billArray = item.billCode.split('_')
+        billCodeEntry = `${billArray[0]}_${billArray[1].slice(0, 3)}***${billArray[1].slice(-5, -1)}`
       } else {
-        billCodeEntry = item.billCode.slice(0, 3)+ '***' + item.billCode.slice(-5, -1)
+        billCodeEntry = `${item.billCode.slice(0, 3)}***${item.billCode.slice(-5, -1)}`
       }
       return `${item.flowTypeDesc}(交易单号${billCodeEntry})`
     },

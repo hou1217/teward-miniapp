@@ -4,7 +4,7 @@
       <view>
         <view v-for="(item, index) in walletList" :key="index" class="preone">
           <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
-          <view class="pretitle">{{ item.customerName | customerNameFilter}}（{{ item.siteName }}）</view>
+          <view class="pretitle">{{ item.customerName | customerNameFilter }}（{{ item.siteName }}）</view>
           <view class="customerCode">{{ item.customerCode }}</view>
           <view>
             <view class="premount" @click="goUseDeatil(item)">
@@ -97,17 +97,17 @@ export default {
     bottomSubmit,
     listEmpty
   },
+  filters: {
+    customerNameFilter(val) {
+      if (val && val.length > 16) return `${val.slice(0, 16)}...`
+      return val
+    }
+  },
   mixins: [],
   data() {
     return {
       walletList: [],
       notOpenList: []
-    }
-  },
-  filters:{
-    customerNameFilter(val){
-      if(val && val.length>16) return val.slice(0, 16) + '...'
-      return val
     }
   },
   computed: {
@@ -156,7 +156,6 @@ export default {
           })
           that.walletList = list.filter(ele => ele.walletStatus !== null)
           that.notOpenList = list.filter(ele => ele.walletStatus === null)
-
         }
       } catch (error) {}
     },
