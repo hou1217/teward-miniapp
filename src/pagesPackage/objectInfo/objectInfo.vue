@@ -115,7 +115,10 @@
         </block>
       </view>
     </view>
-    <view v-if="isPrintPackageShow" class="packageCarton">
+    <view
+      v-if="beefAndMuttons.length && (isPrintPackageShow || (isPrintPackageOtherShow && businessGrayBeef))"
+      class="packageCarton"
+    >
       <view class="packageCarton-title">包装纸箱服务</view>
       <view class="packageCarton-tabs">
         <view class="tab-one">包装名称</view>
@@ -150,7 +153,7 @@ import { getFavoriteGood } from '@/utils/service'
 import goodsTypeInfo from '../components/goodsTypeInfo/index.vue'
 import { showTip } from '@/utils/util'
 import { isEmpty } from '@/utils/lang'
-import { queryPackageApi } from '@/api/address'
+import { queryPackageApi, grayOtherApi } from '@/api/address'
 
 const app = getApp()
 export default {
@@ -187,7 +190,10 @@ export default {
       beefAndMuttons: [],
       selectIndex: '',
       packageCartonId: '',
-      packageCartonTxt: ''
+      packageCartonTxt: '',
+      isLogin: false,
+      businessUserId: '',
+      businessGrayBeef: false
     }
   },
   computed: {
@@ -232,17 +238,27 @@ export default {
       return true
     },
     isPrintPackageShow() {
-      const { from } = this
+      const { from, businessUserId } = this
       return (
+        !businessUserId &&
         app.globalData.store.getters.grayMap &&
         app.globalData.store.getters.grayMap.printPackage &&
-        (from === 'editExpress' || from === 'newOrder' || from === 'orderToBus' || from === 'viewShare')
+        (from === 'editExpress' || from === 'newOrder')
       )
+    },
+    isPrintPackageOtherShow() {
+      const { from, businessUserId } = this
+      return businessUserId && (from === 'orderToBus' || from === 'viewShare')
     }
   },
-  onLoad(options) {
+  async onLoad(options) {
+    // 查询登陆情况
+    const res = await this.$handleUserLogin(false)
+    this.isLogin = !!res
     this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
+    this.businessUserId = options.businessUserId || ''
+
     if (this.from === 'editExpress') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
       address.goodsType = address.title
@@ -296,12 +312,29 @@ export default {
     console.log('----packageCartonId:', this.packageCartonId)
 
     this.getGoods()
-    if (this.isPrintPackageShow) {
-      this.queryPackage()
+    if (this.isPrintPackageOtherShow) {
+      this.grayOther()
     }
+    this.queryPackage()
   },
   onShow() {},
   methods: {
+    grayOther() {
+      // const app = getApp()
+      // const userId = app.globalData.store.getters.userId
+      // console.log('-------grayOther:', userId)
+      const id = this.businessUserId.toString()
+      grayOtherApi({ userIdList: [id], key: 'printPackage' })
+        .then(res => {
+          console.log('-------grayOtherApi:', res)
+          if (res.status && res.result) {
+            const result = res.result
+            const resultMap = result.resultMap || {}
+            this.businessGrayBeef = resultMap[id] || false
+          }
+        })
+        .catch(err => {})
+    },
     choiceBeef(index) {
       if (this.selectIndex === index) {
         this.selectIndex = ''

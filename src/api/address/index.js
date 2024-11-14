@@ -57,6 +57,11 @@ export const exportMiniStopArea = params => {
 export const queryPackageApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryPackage`, { data: params }, '1')
 }
+
+// 获取apollo配置
+export const grayOtherApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/gray`, { data: params }, '1')
+}
 // 获取系统信息，判断是否支持蓝牙
 
 export const loadSystemInfo = app => {

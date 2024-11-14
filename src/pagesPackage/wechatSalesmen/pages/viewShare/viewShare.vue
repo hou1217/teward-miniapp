@@ -135,7 +135,8 @@ export default {
       modelGoodsInfo: {
         getObjectInfo: '1单1kg',
         goodsInfo: { weight: 1, goodsType: '', packageCount: 1 }
-      } // 默认物品信息
+      }, // 默认物品信息
+      businessUserId: ''
     }
   },
   computed: {
@@ -151,6 +152,7 @@ export default {
     uni.setNavigationBarTitle({
       title: '邀请下单'
     })
+    this.businessUserId = options.businessUserId || ''
     this.setData({
       shevlesCode: options.shevlesCode
     })
@@ -216,7 +218,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=viewShare&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(item.goodsInfo)
-        )}`
+        )}&businessUserId=${this.businessUserId}`
       })
     },
     // 预览图片
