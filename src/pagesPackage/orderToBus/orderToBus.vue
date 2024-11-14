@@ -286,7 +286,8 @@ export default {
         getObjectInfo: '1单1kg生活用品',
         goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
       }, // 模板中的物品信息
-      isLogin: false
+      isLogin: false,
+      businessUserId: ''
     }
   },
   computed: {
@@ -300,6 +301,7 @@ export default {
   onLoad(options) {
     const { sendingCodeId, sendCodeType } = { ...options }
     console.log(options)
+    this.businessUserId = options.businessUserId || ''
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
     if (sendingCodeId) {
@@ -623,7 +625,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(goodsInfo)
-        )}`
+        )}&businessUserId=${this.businessUserId}`
       })
     },
     getObjectInfo(goodsInfo) {

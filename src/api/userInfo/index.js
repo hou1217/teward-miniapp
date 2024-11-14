@@ -34,8 +34,8 @@ export const updateCustomerUserInfo = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/UpdateCustomerUserInfo`, { data: params })
 }
 
- // 更新店铺名称
- export const updateCustomerShopInfo = params => {
+// 更新店铺名称
+export const updateCustomerShopInfo = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/UpdateCustomerShopInfo`, { data: params })
 }
 
