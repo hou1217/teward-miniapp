@@ -143,7 +143,7 @@ const bleUtil = new BleUtil()
 const app = getApp()
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=2&sn=1b170ca2b9e7298ea0a9dcaf7b88398b&chksm=ebe5da24dc9253325ab774f0fd26f240c33ea030da107b928da5e3b4536f72a9fe7c2f8bc0f4&token=274227264&lang=zh_CN#rd'
-let timeCompute = 0
+const timeCompute = 0
 export default {
   components: {
     PrivacyPop,
@@ -385,7 +385,8 @@ export default {
           encryptId: this.sendCodeId,
           autoPrintStatus: 1,
           electronicAccount: data.selectSheet,
-          senderId: data.senderId,
+          senderId: data.senderId ? data.senderId : null,
+          // senderType: data.senderId ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
           printType: data.userLastPrinter.flag === 0 ? 1 : data.userLastPrinter.flag,
           sheetMode: data.printTemplate && data.printTemplate.sheetMode ? data.printTemplate.sheetMode : 'PRINT_SHEET',
           qrcodeId: data.userLastPrinter.qrcodeId,
