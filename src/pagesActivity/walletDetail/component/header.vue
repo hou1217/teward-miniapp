@@ -14,7 +14,7 @@
         <view class="wallet-mount">
           <view class="mount-left">
             <text>{{ walletObj.totalAndFreezeMoney }}</text>
-            <view class="chargebtn" @click="onRecharge">去充值</view>
+            <view class="chargebtn" @click="onRecharge">购买面单</view>
           </view>
         </view>
         <view v-if="redunfunding > 0" class="alerttext"
