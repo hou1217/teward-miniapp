@@ -92,6 +92,7 @@
 import dayjs from 'dayjs'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker'
 import SelectPop from './selectPop.vue'
+
 const app = getApp()
 const DATA_TYPE = {
   TODAY: 'today',
@@ -190,12 +191,14 @@ export default {
       ]
     }
   },
-  watch: {},
-  computed:{
-    isShowIndexType(){
-      return app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.showTotalAndFreezeMoneyFlowInexType
+  computed: {
+    isShowIndexType() {
+      return (
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.showTotalAndFreezeMoneyFlowInexType
+      )
     }
   },
+  watch: {},
   created() {
     this.setTimeTab(this.type)
   },
