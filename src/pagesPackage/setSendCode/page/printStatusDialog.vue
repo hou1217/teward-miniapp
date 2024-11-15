@@ -37,7 +37,8 @@
         <view class="column-text" :class="{ 'has-select': selectAddress }">
           {{
             selectAddress
-              ? `${selectAddress.senderProvince}${selectAddress.senderCity}${selectAddress.senderCountry}${selectAddress.senderAddr}`
+              ? `${selectAddress.senderProvince || ''}${selectAddress.senderCity || ''}${selectAddress.senderCountry ||
+                  ''}${selectAddress.senderAddr || ''}`
               : '请选择发件地址'
           }}
         </view>
@@ -95,7 +96,7 @@
       <select-sheet-pop
         v-if="selectSheetPopVisible"
         ref="selectSheetPop"
-        :platform-id="'LocalStoreApp'"
+        :platform-id="platformId"
         :isCourier="false"
         @change="changeSheet"
         @close="closeSheetPop"
@@ -109,7 +110,11 @@ import { BleUtil } from '@/service/blePrinter'
 import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
 import selectAddressPop from '@/components/print-pop/select-address-pop.vue'
 import { E_ORDER_TYPE } from '@/constants/constants'
-import { queryShopElectronicAccountSendAddressApi } from '@/api/print/print'
+import {
+  queryShopElectronicAccountSendAddressApi,
+  getSenderAddressApi,
+  queryUserPrintPreferenceApi
+} from '@/api/print/print'
 
 const bleUtil = new BleUtil()
 const app = getApp()
@@ -124,14 +129,17 @@ export default {
       selectAddressPopVisible: false,
       selectAddressIndex: 0,
       selectSheet: null,
-      selectSheetPopVisible: false
+      selectSheetPopVisible: false,
+      platformId: 'LocalStoreApp',
+      userPrintPreferenceObj: {} // 打印偏好
     }
   },
   computed: {
     isOnline() {
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
-      return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+      // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+      return false
     },
     state() {
       return app.globalData.store.getters || {}
@@ -179,10 +187,12 @@ export default {
       //   return
       // }
       this.$emit('printOption', {
-        senderId: this.selectAddress?.id || '',
+        // senderType: this.selectAddress && this.selectAddress.id ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
+        senderId: this.selectAddress && this.selectAddress.id ? this.selectAddress.id : null,
         printTemplate: this.state.printTemplate,
         selectSheet: this.selectSheet,
         userLastPrinter: this.state.userLastPrinter
+        // platformId: this.platformId
       })
     },
     close() {
@@ -194,7 +204,30 @@ export default {
       this.$nextTick(() => {
         this.$refs.popup.open()
       })
+      // 查询打印偏好
+      // await this.queryUserPrintPreference()
     },
+    // queryUserPrintPreference() {
+    //   return new Promise(resolve => {
+    //     queryUserPrintPreferenceApi({
+    //       orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId
+    //     })
+    //       .then(res => {
+    //         if (res.status && res.result) {
+    //           // res.result = res.result.sendId || null
+    //           this.userPrintPreferenceObj = res.result
+    //           resolve(res.result)
+    //           return
+    //         }
+    //         this.userPrintPreferenceObj = {}
+    //         resolve(false)
+    //       })
+    //       .catch(err => {
+    //         this.userPrintPreferenceObj = {}
+    //         resolve(false)
+    //       })
+    //   })
+    // },
     /**
      * 打印机选择
      */
@@ -216,6 +249,8 @@ export default {
     },
     changeSheet(sheet) {
       this.selectSheet = sheet
+      // 查询打印偏好
+      // await this.queryUserPrintPreference()
       if (this.isOnline) {
         this.loadSenders()
       }
@@ -224,15 +259,19 @@ export default {
       if (!this.selectSheet) return
       if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
         const params = {
-          electronicAccount: this.selectSheet.electronicAccount,
-          vendorCode: this.selectSheet.vendorCode,
-          expressNo: this.selectSheet.expressNo,
-          shopId: this.selectSheet.shopId,
-          siteCode: this.selectSheet.siteCode,
-          userId: this.selectSheet.userId
+          // electronicAccount: this.selectSheet.electronicAccount,
+          // vendorCode: this.selectSheet.vendorCode,
+          // expressNo: this.selectSheet.expressNo,
+          // shopId: this.selectSheet.shopId,
+          // siteCode: this.selectSheet.siteCode,
+          // userId: this.selectSheet.userId
+          current: 1,
+          pageSize: 500,
+          isDefault: 1,
+          cpCode: this.selectSheet.expressNo
         }
         try {
-          const res = await queryShopElectronicAccountSendAddressApi(params)
+          const res = await getSenderAddressApi(params)
           if (!res.status) {
             uni.showModal({
               title: '提示',
@@ -241,29 +280,57 @@ export default {
               cancelColor: '#333333',
               confirmColor: '#0659EE'
             })
-            this.sendList = []
+            this.sendList = [
+              {
+                id: null,
+                senderName: null,
+                senderMobilePhone: null,
+                senderProvince: null,
+                senderCity: null,
+                senderCountry: null,
+                senderAddr: '使用订单原发货地址'
+              }
+            ]
             this.selectAddressIndex = 0
-            this.selectAddress = null
-            app.globalData.store.dispatch('setState', { selectAddress: null })
-            uni.setStorageSync('selectAddress', null)
+            this.selectAddress = this.sendList[0]
             return
           }
-          const list = res.result ? res.result.senderAddressList || [] : []
+          const list = res.result && res.result.length > 0 ? res.result : []
+          list.unshift({
+            id: null,
+            senderName: null,
+            senderMobilePhone: null,
+            senderProvince: null,
+            senderCity: null,
+            senderCountry: null,
+            senderAddr: '使用订单原发货地址'
+          })
           this.sendList = list.map(item => {
             return {
-              id: item.addressId,
+              id: item.id,
               // isDefault: 0,
-              // senderName: item.name,
-              // senderMobilePhone: item.phone,
-              senderProvince: item.provinceName,
-              senderCity: item.cityName,
-              senderCountry: item.districtName,
-              senderAddr: item.detailAddress
+              senderName: item.senderName,
+              senderMobilePhone: item.senderMobilePhone || item.senderPhone,
+              senderProvince: item.senderProvince,
+              senderCity: item.senderCity,
+              senderCountry: item.senderCountry,
+              senderAddr: item.senderAddr
             }
           })
-          this.selectAddressIndex = 0
-          this.selectAddress = this.sendList[0]
-          // this.sendList = res.list || []
+
+          let defalutItem = this.sendList.find(el => el.id === this.selectAddress?.id)
+          let defalutIndex = this.sendList.findIndex(el => el.id === this.selectAddress?.id)
+
+          if (!defalutItem) {
+            defalutItem = this.sendList.find(el => el.id === this.userPrintPreferenceObj.sendId)
+            defalutIndex = this.sendList.findIndex(el => el.id === this.userPrintPreferenceObj.sendId)
+          }
+          if (!defalutItem) {
+            defalutItem = this.sendList[0]
+            defalutIndex = 0
+          }
+          this.selectAddressIndex = defalutIndex || 0
+          this.selectAddress = defalutItem
         } catch (e) {
           console.log('queryShopElectronicAccountSendAddressApi catch====', e)
         }
