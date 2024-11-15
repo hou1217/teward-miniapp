@@ -12,6 +12,7 @@
           placeholder="请入网点名称"
           @confirm="onSearchKeyword"
         />
+        <view v-if="searchKeyword" class="search-text" @tap="onSearchKeyword">搜索</view>
       </view>
     </view>
 
@@ -76,10 +77,11 @@ export default {
       if (status) {
         const resultTemp = result || {}
         if (this.currentPage === 1) {
-          this.searchList = resultTemp.list
+          this.searchList = resultTemp.list || []
         } else {
           this.searchList = [...this.searchList, ...resultTemp.list]
         }
+        console.log('this.searchList', this.searchList)
         this.total = resultTemp.total
       } else {
         uni.showToast(message)
@@ -116,6 +118,11 @@ page {
     .search-inner {
       position: relative;
       width: 100%;
+      display: flex;
+      align-items: center;
+      .search-text {
+        padding-left: 28rpx;
+      }
       &.hasInput {
         width: 87%;
       }
@@ -132,6 +139,7 @@ page {
         padding-left: 70rpx;
         font-size: 28rpx;
         background-color: #f6f6f6;
+        flex: 1;
       }
       .scanImage {
         position: absolute;
