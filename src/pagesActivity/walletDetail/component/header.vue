@@ -58,7 +58,6 @@
         <view class="title-one">
           冻结余额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。
         </view>
-        
       </view>
     </zto-dialog>
   </view>
@@ -323,25 +322,25 @@ export default {
     }
   }
   .info {
-  color: #1f2835;
-  .info-title {
-    font-size: 36rpx;
-    font-weight: bold;
-    text-align: center;
-  }
-  .title-one {
-    font-size: 30rpx;
-    font-weight: 400;
-    margin-top: 30rpx;
-    text {
+    color: #1f2835;
+    .info-title {
+      font-size: 36rpx;
       font-weight: bold;
+      text-align: center;
+    }
+    .title-one {
+      font-size: 30rpx;
+      font-weight: 400;
+      margin-top: 30rpx;
+      text {
+        font-weight: bold;
+      }
+    }
+    .title-two {
+      font-size: 30rpx;
+      font-weight: 400;
+      color: #006aff;
     }
   }
-  .title-two {
-    font-size: 30rpx;
-    font-weight: 400;
-    color: #006aff;
-  }
-}
 }
 </style>
