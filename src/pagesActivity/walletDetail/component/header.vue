@@ -40,6 +40,27 @@
         </view>
       </view>
     </view>
+    <zto-dialog
+      ref="totalwalte"
+      :isShowTitle="false"
+      :maskClick="true"
+      :btnList="btnList"
+      @confirms="valideTypeBtnConcels"
+    >
+      <view slot="content" class="info">
+        <view class="info-title">说明</view>
+        <view class="title-one">
+          总余额：账户总金额，总余额=可用余额+冻结余额。
+        </view>
+        <view class="title-one">
+          可用余额：可用于购买面单或提现的金额。
+        </view>
+        <view class="title-one">
+          冻结余额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。
+        </view>
+        
+      </view>
+    </zto-dialog>
   </view>
 </template>
 
@@ -63,6 +84,7 @@ export default {
   },
   data() {
     return {
+      btnList: [{ text: '我知道了', event: 'confirms' }],
       btnText: '近31天',
       dateType: 'last_month',
       range: [
@@ -129,14 +151,10 @@ export default {
       this.$emit('handleSearch')
     },
     onShowTips() {
-      uni.showModal({
-        title: `说明`,
-        content:
-          '总余额：账户总金额，总余额=可用余额+冻结余额 可用余额：可用于购买面单或提现的金额 冻结余额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻',
-        showCancel: false,
-        confirmText: '我知道了',
-        confirmColor: '#0659EE'
-      })
+      this.$refs.totalwalte.open()
+    },
+    valideTypeBtnConcels() {
+      this.$refs.totalwalte.close()
     }
   }
 }
@@ -304,5 +322,26 @@ export default {
       background: #ffffff;
     }
   }
+  .info {
+  color: #1f2835;
+  .info-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    text-align: center;
+  }
+  .title-one {
+    font-size: 30rpx;
+    font-weight: 400;
+    margin-top: 30rpx;
+    text {
+      font-weight: bold;
+    }
+  }
+  .title-two {
+    font-size: 30rpx;
+    font-weight: 400;
+    color: #006aff;
+  }
+}
 }
 </style>
