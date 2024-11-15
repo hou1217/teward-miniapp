@@ -187,6 +187,7 @@ import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
 import selectAddressPop from '@/components/print-pop/select-address-pop.vue'
 import {
   queryShopElectronicAccountSendAddressApi,
+  getSenderAddressApi,
   queryUserPrintPreferenceApi,
   queryEleNoForPrintApi,
   getBillCodeAheadApi,
@@ -560,7 +561,7 @@ export default {
         })
           .then(res => {
             if (res.status && res.result) {
-              res.result = res.result.sendId || null
+              // res.result = res.result.sendId || null
               this.userPrintPreferenceObj = res.result
               resolve(res.result)
               return
@@ -578,15 +579,19 @@ export default {
       if (!this.selectSheet) return
       if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
         const params = {
-          electronicAccount: this.selectSheet.electronicAccount,
-          vendorCode: this.selectSheet.vendorCode,
-          expressNo: this.selectSheet.expressNo,
-          shopId: this.selectSheet.shopId,
-          siteCode: this.selectSheet.siteCode,
-          userId: this.selectSheet.userId
+          // electronicAccount: this.selectSheet.electronicAccount,
+          // vendorCode: this.selectSheet.vendorCode,
+          // expressNo: this.selectSheet.expressNo,
+          // shopId: this.selectSheet.shopId,
+          // siteCode: this.selectSheet.siteCode,
+          // userId: this.selectSheet.userId
+          current: 1,
+          pageSize: 500,
+          isDefault: 1,
+          cpCode: this.selectSheet.expressNo
         }
         try {
-          const res = await queryShopElectronicAccountSendAddressApi(params)
+          const res = await getSenderAddressApi(params)
           if (!res.status) {
             uni.showModal({
               title: '提示',
@@ -597,35 +602,35 @@ export default {
             })
             this.sendList = [
               {
-                addressId: null,
-                provinceName: null,
-                cityName: null,
-                districtName: null,
-                detailAddress: '使用订单原发货地址'
+                id: null,
+                senderProvince: null,
+                senderCity: null,
+                senderCountry: null,
+                senderAddr: '使用订单原发货地址'
               }
             ]
             this.selectAddressIndex = 0
             this.selectAddress = this.sendList[0]
             return
           }
-          const list = res.result ? res.result.senderAddressList || [] : []
+          const list = res.result ? res.result || [] : []
           list.unshift({
-            addressId: null,
-            provinceName: null,
-            cityName: null,
-            districtName: null,
-            detailAddress: '使用订单原发货地址'
+            id: null,
+            senderProvince: null,
+            senderCity: null,
+            senderCountry: null,
+            senderAddr: '使用订单原发货地址'
           })
           this.sendList = list.map(item => {
             return {
-              id: item.addressId,
+              id: item.id,
               // isDefault: 0,
-              // senderName: item.name,
-              // senderMobilePhone: item.phone,
-              senderProvince: item.provinceName,
-              senderCity: item.cityName,
-              senderCountry: item.districtName,
-              senderAddr: item.detailAddress
+              // senderName: item.senderName,
+              // senderMobilePhone: item.senderMobilePhone,
+              senderProvince: item.senderProvince,
+              senderCity: item.senderCity,
+              senderCountry: item.senderCountry,
+              senderAddr: item.senderAddr
             }
           })
 
@@ -656,7 +661,7 @@ export default {
       }
     },
     goSelectAddress() {
-      if (this.sendList.length > 1) this.selectAddressPopVisible = true
+      if (this.sendList.length > 0) this.selectAddressPopVisible = true
     },
     closeAddressPop() {
       this.selectAddressPopVisible = false
