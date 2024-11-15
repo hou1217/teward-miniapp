@@ -5,7 +5,7 @@
       <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
     </view>
     <view
-      v-if="avtiveTab === 'totalAndFreeze'"
+      v-if="avtiveTab === 'totalAndFreeze' && isShowIndexType"
       class="tab-one"
       :class="activeIndex === 2 ? 'active-color' : ''"
       @tap="switchTab(2)"
@@ -92,7 +92,7 @@
 import dayjs from 'dayjs'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker'
 import SelectPop from './selectPop.vue'
-
+const app = getApp()
 const DATA_TYPE = {
   TODAY: 'today',
   LAST_WEEK: 'last_week',
@@ -191,6 +191,11 @@ export default {
     }
   },
   watch: {},
+  computed:{
+    isShowIndexType(){
+      return app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.showTotalAndFreezeMoneyFlowInexType
+    }
+  },
   created() {
     this.setTimeTab(this.type)
   },
