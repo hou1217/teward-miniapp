@@ -189,6 +189,24 @@
       <view class="tagValue-btn" @click="changeTagValue">修改多动态环境tag</view>
     </view>
     <privacy-pop></privacy-pop>
+    <zto-dialog
+      ref="prewalte"
+      :isShowTitle="false"
+      :maskClick="true"
+      :btnList="btnList"
+      @confirms="valideTypeBtnConcels"
+    >
+      <view slot="content" class="info">
+        <view class="info-title">什么是预付款钱包</view>
+        <view class="title-one">
+          <text>什么是预付款钱包：</text
+          >预付款钱包是网点为了方便与客户结算、而为客户开通的虚拟账户，在网点授权后，客户可以充值预付款，并用预付款购买面单、结算运费和杂费等。
+        </view>
+        <view class="title-one">
+          <text>预付款钱包如何绑定到快递管家：</text>预付款钱包通过客户编码与快递管家账号实现绑定。
+        </view>
+      </view>
+    </zto-dialog>
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -265,7 +283,8 @@ export default {
       shareCode: '',
       openServiceFlag: false,
       tagValue: '',
-      walletList: []
+      walletList: [],
+      btnList: [{ text: '我知道了', event: 'confirms' }]
     }
   },
   computed: {
@@ -660,14 +679,10 @@ export default {
       } catch (error) {}
     },
     onShowTips() {
-      uni.showModal({
-        title: `什么是预付款钱包`,
-        content:
-          '什么是预付款钱包：预付款钱包是网点为了方便与客户结算、而为客户开通的虚拟账户，在网点授权后，客户可以充值预付款，并用预付款购买面单、结算运费和杂费等。预付款钱包如何绑定到快递管家：预付款钱包通过客户编码与快递管家账号实现绑定',
-        showCancel: false,
-        confirmText: '我知道了',
-        confirmColor: '#0659EE'
-      })
+      this.$refs.prewalte.open()
+    },
+    valideTypeBtnConcels() {
+      this.$refs.prewalte.close()
     }
   }
 }
@@ -1236,6 +1251,26 @@ export default {
     font-size: 28rpx;
     color: #fff;
     background: #006aff;
+  }
+}
+.info {
+  color: #1f2835;
+  .info-title {
+    font-size: 36rpx;
+    font-weight: 500;
+  }
+  .title-one {
+    font-size: 30rpx;
+    font-weight: 400;
+    margin-top: 30rpx;
+    text {
+      font-weight: bold;
+    }
+  }
+  .title-two {
+    font-size: 30rpx;
+    font-weight: 400;
+    color: #006aff;
   }
 }
 </style>

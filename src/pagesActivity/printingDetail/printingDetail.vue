@@ -52,6 +52,7 @@
       :isSafeArea="true"
       :is-courier="isCourier"
       @close="closePrintPop"
+      @show-empty-dialog="showEmptyDialog"
     ></print-pop>
     <privacy-pop></privacy-pop>
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
@@ -237,6 +238,10 @@ export default {
     this.get_page_data()
   },
   methods: {
+    showEmptyDialog() {
+      this.printPopVisible = false
+      this.$refs.handlerDialog.open()
+    },
     // 获取新用户绑单引导
     async queryEaccountBindGuide() {
       try {

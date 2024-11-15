@@ -4,7 +4,7 @@
       <view>
         <view v-for="(item, index) in walletList" :key="index" class="preone">
           <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
-          <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
+          <view class="pretitle">{{ item.customerName | customerNameFilter }}（{{ item.siteName }}）</view>
           <view class="customerCode">{{ item.customerCode }}</view>
           <view>
             <view class="premount" @click="goUseDeatil(item)">
@@ -38,26 +38,20 @@
               </view>
             </view>
             <view v-if="item.showPayForElectronicAccount" class="btns">
-              <text
-                class="account-btn"
-                :class="item.status !== 0 ? 'account-btn-disabled' : ''"
-                type="default"
-                plain="true"
-                @tap.stop.prevent="toBuySheet(item)"
-              >
+              <text class="account-btn" type="default" plain="true" @tap.stop.prevent="toBuySheet(item)">
                 购买面单
               </text>
             </view>
           </view>
         </view>
       </view>
-      <view>
+      <view v-if="calNotOpenNum > 0">
         <view class="noOpennum"
           >以下<text>{{ calNotOpenNum }}</text
           >个客户未开通预付款钱包，如需使用请联系网点开通</view
         >
         <view v-for="(item, index) in notOpenList" :key="index" class="preone">
-          <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
+          <view class="pretitle">{{ item.customerName | customerNameFilter }}（{{ item.siteName }}）</view>
           <view class="customerCodewrapps">
             <text>{{ item.customerCode }}</text>
             <view class="concatsitewrap" @click="onConcat(item)">
@@ -96,6 +90,12 @@ export default {
   components: {
     bottomSubmit,
     listEmpty
+  },
+  filters: {
+    customerNameFilter(val) {
+      if (val && val.length > 16) return `${val.slice(0, 16)}...`
+      return val
+    }
   },
   mixins: [],
   data() {
@@ -187,21 +187,6 @@ export default {
       } catch (error) {}
     },
     toBuySheet(item) {
-      if (item.status !== 0) {
-        uni.showModal({
-          title: '提示',
-          content: item.buySheetTips || '',
-          confirmText: '我知道了',
-          showCancel: false,
-          confirmColor: '#006aff',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
-          }
-        })
-        return
-      }
       uni.navigateTo({
         url: `/pages/buySheet/buySheet?from=prepayList`
       })

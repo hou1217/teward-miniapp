@@ -2,7 +2,7 @@
   <send-popup
     ref="selectAddress"
     class="select-address-pop"
-    title="选择发件地址"
+    title="选择发货地址"
     :showClose="true"
     :isMh="true"
     :zIndex="1120"
@@ -14,11 +14,16 @@
         <scroll-view scroll-y="true" class="scroll-class">
           <view class="courier-list">
             <radio-group>
-              <view v-for="(item, index) in sendList" :key="index">
+              <view v-for="(item, index) in sendList" :key="index" class="item">
                 <view class="courier-column" @tap="radioChange(index)">
                   <view class="courier-column-left">
+                    <view v-if="item.senderName || item.senderMobilePhone" class="courier-column-left-name">
+                      <view class="name">{{ item.senderName || '' }}</view>
+                      <view class="phone">{{ item.senderMobilePhone || '' }}</view>
+                    </view>
                     <p class="address-info">
-                      {{ item.senderProvince }}{{ item.senderCity }}{{ item.senderCountry }}{{ item.senderAddr }}
+                      {{ item.senderProvince || '' }}{{ item.senderCity || '' }}{{ item.senderCountry || ''
+                      }}{{ item.senderAddr || '' }}
                     </p>
                   </view>
                   <view class="courier-column-right">
@@ -113,6 +118,12 @@ export default {
   height: 50vh;
 }
 .courier-list {
+  .item:nth-child(1) {
+    .address-info {
+      color: #1f2835 !important;
+      margin-top: 0rpx;
+    }
+  }
   .courier-column {
     display: flex;
     align-items: center;
@@ -121,11 +132,26 @@ export default {
     background-color: #ffffff;
     border-bottom: 1rpx solid #ebeced;
     .courier-column-left {
-      display: flex;
-      align-items: center;
+      flex: 1;
+      .courier-column-left-name {
+        width: 100%;
+        height: 30rpx;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        color: #1f2835;
+        font-size: 28rpx;
+        .name {
+        }
+        .phone {
+          margin-left: 20rpx;
+        }
+      }
       .address-info {
         font-size: 28rpx;
-        color: #333333;
+        color: #999;
+        margin-top: 5rpx;
       }
     }
   }

@@ -54,14 +54,24 @@
             </view>
             <view v-if="isOnline" class="column" @tap="goSelectAddress">
               <view class="column-left">发件地址</view>
-              <view class="column-text" :class="{ 'has-select': selectAddress }">
-                {{
-                  selectAddress
-                    ? `${selectAddress.senderProvince}${selectAddress.senderCity}${selectAddress.senderCountry}${selectAddress.senderAddr}`
-                    : '请选择发件地址'
-                }}
+              <view class="column-text addressFlex" :class="{ 'has-select': selectAddress }">
+                <view
+                  v-if="selectAddress.senderName || selectAddress.senderMobilePhone"
+                  class="courier-column-left-name"
+                >
+                  <div class="name">{{ selectAddress.senderName || '' }}</div>
+                  <div class="phone">{{ selectAddress.senderMobilePhone || '' }}</div></view
+                >
+                <view class="address-info">
+                  {{
+                    selectAddress
+                      ? `${selectAddress.senderProvince || ''}${selectAddress.senderCity ||
+                          ''}${selectAddress.senderCountry || ''}${selectAddress.senderAddr || ''}`
+                      : '请选择发件地址'
+                  }}
+                </view>
               </view>
-              <view v-if="sendList.length > 1" class="column-right">
+              <view v-if="sendList.length > 0" class="column-right">
                 <image
                   class="right-icon"
                   mode="aspectFit"
@@ -186,6 +196,8 @@ import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
 import selectAddressPop from '@/components/print-pop/select-address-pop.vue'
 import {
   queryShopElectronicAccountSendAddressApi,
+  getSenderAddressApi,
+  queryUserPrintPreferenceApi,
   queryEleNoForPrintApi,
   getBillCodeAheadApi,
   queryServiceForPrintApi,
@@ -295,7 +307,8 @@ export default {
           value: 4,
           checked: false
         }
-      ]
+      ],
+      userPrintPreferenceObj: {} // 打印偏好
     }
   },
   computed: {
@@ -317,9 +330,11 @@ export default {
       return app.globalData.store.getters || {}
     },
     isOnline() {
+      if (this.isCourier) return false
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
-      return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+      // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
+      return true
     },
     electronicCount() {
       if (!this.selectSheet) return
@@ -467,7 +482,7 @@ export default {
         .then(res => {
           if (res.status) {
             if (res.list && res.list.length > 0) {
-              queryLatestEleNoForPrintApi({ platformId: this.platformId }).then(lastRes => {
+              queryLatestEleNoForPrintApi({ platformId: this.platformId }).then(async lastRes => {
                 if (lastRes.status) {
                   if (lastRes.result) {
                     if (![2, 3, 4, 5, 6].includes(lastRes.result.markStatus)) {
@@ -484,6 +499,8 @@ export default {
                   //   this.selectSheet.sheetType = 'NORMAL'
                   // }
                   this.queryServiceForPrint()
+                  // 查询打印偏好
+                  await this.queryUserPrintPreference()
                   if (this.isOnline) {
                     this.loadSenders()
                   }
@@ -492,25 +509,26 @@ export default {
             } else {
               this.close()
               if (!this.isCourier) {
-                uni.showModal({
-                  title: '提示',
-                  content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-                  confirmText: '新增网点',
-                  cancelText: '添快递员',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                      })
-                    } else if (res.cancel) {
-                      uni.navigateTo({
-                        url: `/pagesPackage/staffList/staffList`
-                      })
-                    }
-                  }
-                })
+                this.$emit('showEmptyDialog')
+                // uni.showModal({
+                //   title: '提示',
+                //   content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+                //   confirmText: '新增网点',
+                //   cancelText: '添快递员',
+                //   cancelColor: '#333333',
+                //   confirmColor: '#0659EE',
+                //   success(res) {
+                //     if (res.confirm) {
+                //       uni.navigateTo({
+                //         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+                //       })
+                //     } else if (res.cancel) {
+                //       uni.navigateTo({
+                //         url: `/pagesPackage/staffList/staffList`
+                //       })
+                //     }
+                //   }
+                // })
               } else {
                 uni.showModal({
                   title: '提示',
@@ -548,63 +566,116 @@ export default {
         )}&increment=${increment}&selectSheet=${selectSheet}`
       })
     },
+    queryUserPrintPreference() {
+      return new Promise(resolve => {
+        queryUserPrintPreferenceApi({
+          orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId
+        })
+          .then(res => {
+            if (res.status && res.result) {
+              this.userPrintPreferenceObj = res.result
+              resolve(res.result)
+              return
+            }
+            this.userPrintPreferenceObj = {}
+            resolve(false)
+          })
+          .catch(err => {
+            this.userPrintPreferenceObj = {}
+            resolve(false)
+          })
+      })
+    },
     async loadSenders() {
       if (!this.selectSheet) return
-      if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
-        const params = {
-          electronicAccount: this.selectSheet.electronicAccount,
-          vendorCode: this.selectSheet.vendorCode,
-          expressNo: this.selectSheet.expressNo,
-          shopId: this.selectSheet.shopId,
-          siteCode: this.selectSheet.siteCode,
-          userId: this.selectSheet.userId
-        }
-        try {
-          const res = await queryShopElectronicAccountSendAddressApi(params)
-          if (!res.status) {
-            uni.showModal({
-              title: '提示',
-              content: res.message,
-              showCancel: false,
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
-            })
-            this.sendList = []
-            this.selectAddressIndex = 0
-            this.selectAddress = null
-            app.globalData.store.dispatch('setState', { selectAddress: null })
-            uni.setStorageSync('selectAddress', null)
-            return
-          }
-          const list = res.result ? res.result.senderAddressList || [] : []
-          this.sendList = list.map(item => {
-            return {
-              id: item.addressId,
-              // isDefault: 0,
-              // senderName: item.name,
-              // senderMobilePhone: item.phone,
-              senderProvince: item.provinceName,
-              senderCity: item.cityName,
-              senderCountry: item.districtName,
-              senderAddr: item.detailAddress
-            }
+      const params = {
+        // electronicAccount: this.selectSheet.electronicAccount,
+        // vendorCode: this.selectSheet.vendorCode,
+        // expressNo: this.selectSheet.expressNo,
+        // shopId: this.selectSheet.shopId,
+        // siteCode: this.selectSheet.siteCode,
+        // userId: this.selectSheet.userId
+        current: 1,
+        pageSize: 500,
+        isDefault: 1,
+        cpCode: this.selectSheet.expressNo
+      }
+      try {
+        const res = await getSenderAddressApi(params)
+        if (!res.status) {
+          uni.showModal({
+            title: '提示',
+            content: res.message,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
           })
+          this.sendList = [
+            {
+              id: null,
+              senderName: null,
+              senderMobilePhone: null,
+              senderProvince: null,
+              senderCity: null,
+              senderCountry: null,
+              senderAddr: '使用订单原发货地址'
+            }
+          ]
           this.selectAddressIndex = 0
           this.selectAddress = this.sendList[0]
-          // this.sendList = res.list || []
-        } catch (e) {
-          console.log('queryShopElectronicAccountSendAddressApi catch====', e)
+          return
         }
-      } else {
-        this.sendList = []
-        this.selectAddressIndex = 0
-        this.selectAddress = null
-        app.globalData.store.dispatch('setState', { selectAddress: null })
-        uni.setStorageSync('selectAddress', null)
+        // const list = res.result ? res.result || [] : []
+        const list = res.result && res.result.length > 0 ? res.result : []
+        list.unshift({
+          id: null,
+          senderName: null,
+          senderMobilePhone: null,
+          senderProvince: null,
+          senderCity: null,
+          senderCountry: null,
+          senderAddr: '使用订单原发货地址'
+        })
+        this.sendList = list.map(item => {
+          return {
+            id: item.id,
+            // isDefault: 0,
+            senderName: item.senderName,
+            senderMobilePhone: item.senderMobilePhone || item.senderPhone,
+            senderProvince: item.senderProvince,
+            senderCity: item.senderCity,
+            senderCountry: item.senderCountry,
+            senderAddr: item.senderAddr
+          }
+        })
+
+        let defalutItem = this.sendList.find(el => el.id === this.selectAddress?.id)
+        let defalutIndex = this.sendList.findIndex(el => el.id === this.selectAddress?.id)
+
+        if (!defalutItem) {
+          defalutItem = this.sendList.find(el => el.id === this.userPrintPreferenceObj.sendId)
+          defalutIndex = this.sendList.findIndex(el => el.id === this.userPrintPreferenceObj.sendId)
+        }
+        if (!defalutItem) {
+          defalutItem = this.sendList[0]
+          defalutIndex = 0
+        }
+        this.selectAddressIndex = defalutIndex || 0
+        this.selectAddress = defalutItem
+      } catch (e) {
+        console.log('queryShopElectronicAccountSendAddressApi catch====', e)
       }
+      // if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
+      // } else {
+      //   this.sendList = []
+      //   this.selectAddressIndex = 0
+      //   this.selectAddress = null
+      //   app.globalData.store.dispatch('setState', { selectAddress: null })
+      //   uni.setStorageSync('selectAddress', null)
+      // }
     },
     goSelectAddress() {
-      if (this.sendList.length > 1) this.selectAddressPopVisible = true
+      if (this.sendList.length > 0) this.selectAddressPopVisible = true
     },
     closeAddressPop() {
       this.selectAddressPopVisible = false
@@ -622,8 +693,10 @@ export default {
       this.selectSheetPopVisible = false
       this.close()
     },
-    changeSheet(sheet) {
+    async changeSheet(sheet) {
       this.selectSheet = sheet
+      // 查询打印偏好
+      await this.queryUserPrintPreference()
       if (this.isOnline) {
         this.loadSenders()
       }
@@ -1021,7 +1094,8 @@ export default {
         !this.isRepeat &&
         !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
       ) {
-        if (!this.selectAddress || (this.selectAddress && !this.selectAddress.id)) {
+        // || (this.selectAddress && !this.selectAddress.id)
+        if (!this.selectAddress) {
           uni.hideLoading()
           uni.showModal({
             title: '提示',
@@ -1229,7 +1303,8 @@ export default {
               : 'PRINT_SHEET',
             payType
           },
-          senderId: this.selectAddress ? this.selectAddress.id : '',
+          senderId: this.selectAddress && this.selectAddress.id ? this.selectAddress.id : null,
+          senderType: this.selectAddress && this.selectAddress.id ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
       }
@@ -1631,7 +1706,8 @@ export default {
       const param = {
         electronicAccount,
         orderIds,
-        senderId: this.selectAddress ? this.selectAddress.id : '',
+        senderId: this.selectAddress && this.selectAddress.id ? this.selectAddress.id : null,
+        senderType: this.selectAddress && this.selectAddress.id ? 'SENDER_ADDRESS_BOOK' : 'ORDER_SENDER',
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
         orderPlatformId: this.platformId,
@@ -1835,6 +1911,44 @@ export default {
         font-size: 28rpx;
         &.has-select {
           color: #1f2835;
+        }
+
+        &.addressFlex {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+
+        .courier-column-left-name {
+          width: 100%;
+          height: 30rpx;
+          line-height: 30rpx;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+          color: #1f2835;
+          font-size: 28rpx;
+          .name {
+          }
+          .phone {
+            margin-left: 20rpx;
+          }
+        }
+        .address-info {
+          width: 100%;
+          height: 30rpx;
+          line-height: 30rpx;
+          font-size: 28rpx;
+          color: #1f2835;
+          margin-top: 5rpx;
+          //超出隐藏
+          overflow: hidden;
+          //溢出显示
+          text-overflow: ellipsis;
+          //文本一行不换行直到遇到换行符
+          white-space: nowrap;
         }
       }
       .column-right {
