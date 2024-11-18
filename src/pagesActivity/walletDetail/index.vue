@@ -201,14 +201,14 @@ export default {
             if (item.latestRefundTime) {
               item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
             }
-            if(this.curTab === 'freeze'){
+            if (this.curTab === 'freeze') {
               item.totalMoney = `冻结余额：￥${item.afterFreezeMoney}`
               item.changeMoney = item.freezeMoney
             } else {
               item.totalMoney = `总余额：￥${item.afterTotalAndFreezeMoney}`
               item.changeMoney = item.money
             }
-            
+
             return { ...item }
           })
 
