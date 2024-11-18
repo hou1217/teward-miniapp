@@ -3,7 +3,7 @@
     <view class="headerinner">
       <view class="wallet">
         <view class="yue"
-          ><text>总资产（元）</text
+          ><text>总余额（元）</text
           ><image
             class="account-count-img"
             src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
