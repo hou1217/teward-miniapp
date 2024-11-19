@@ -175,8 +175,8 @@ export default {
         const { siteCode } = item
         const { status, result } = await siteSiteInfoApi({ siteCode })
         if (status && result) {
-          if (result?.contactNumber) {
-            uni.makePhoneCall({ phoneNumber: result.contactNumber })
+          if (result?.rechargeSitePhone) {
+            uni.makePhoneCall({ phoneNumber: result.rechargeSitePhone })
           } else {
             uni.showToast({
               title: '暂无网点联系电话',
