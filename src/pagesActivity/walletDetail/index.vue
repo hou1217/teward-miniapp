@@ -39,8 +39,7 @@
                   ></view>
                   <view class="moneywraper">
                     <text>{{ item.inexTypeFlag }} </text>
-                    <text v-if="curTab === 'freeze'">{{ item.freezeMoney }}</text>
-                    <text v-else>{{ item.money }}</text>
+                    <text>{{ item.changeMoney }}</text>
                   </view>
                 </view>
 
@@ -48,9 +47,7 @@
                 <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
                   <view class="recordwraoer">
-                    <text v-if="curTab === 'freeze'">冻结余额：￥{{ item.afterFreezeMoney || '-' }}</text>
-                    <text v-else>总余额：￥{{ item.afterTotalAndFreezeMoney || '-' }}</text>
-
+                    <text>{{ item.totalMoney || '-' }}</text>
                     <text>{{ item.latestRefundTime }}</text>
                   </view>
                   <view>{{ item.statusDesc || '' }}</view>
@@ -170,13 +167,16 @@ export default {
     onSearch() {
       this.pageNum = 1
       this.pageSize = 10
-      this.listData = []
       this.listMyReceiveOrder()
     },
     hanldeTab(data) {
       this.curTab = data
     },
     listMyReceiveOrder() {
+      uni.showLoading({
+        title: '加载中',
+        mask: true
+      })
       const getParams = this.$refs.header.getParams
       const params = {
         ...getParams,
@@ -187,6 +187,7 @@ export default {
         .then(res => {
           if (!res.status) {
             showTip(res.message || '网络错误，请刷新重试', '', 2000)
+            uni.hideLoading()
             return
           }
           let content = this.listData
@@ -200,17 +201,26 @@ export default {
             if (item.latestRefundTime) {
               item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
             }
-            // item.title = this.setTitle(item)
+            if (this.curTab === 'freeze') {
+              item.totalMoney = `冻结余额：￥${item.afterFreezeMoney}`
+              item.changeMoney = item.freezeMoney
+            } else {
+              item.totalMoney = `总余额：￥${item.afterTotalAndFreezeMoney}`
+              item.changeMoney = item.money
+            }
+
             return { ...item }
           })
 
           setTimeout(() => {
+            uni.hideLoading()
             this.listData = content.concat(list)
             this.mescroll.endByPage(res && res.list && Array.isArray(res.list) ? res.list.length : 0, res.total)
           }, 500)
         })
         .catch(err => {
           this.mescroll.endByPage(0, 0)
+          uni.hideLoading()
         })
     },
     setTitle(item) {

@@ -19,7 +19,7 @@
       :class="activeIndex === 4 ? 'active-color' : ''"
       @tap="switchTab(4)"
     >
-      <text class="tab-one-txt">{{ handleName }}</text>
+      <text class="tab-one-txt">{{ handleTypeName }}</text>
       <view class="arrow" :class="activeIndex === 4 ? 'arrow-up' : ''"></view>
     </view>
     <view class="tab-one" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
@@ -141,7 +141,7 @@ export default {
       saleTypeName: '交易类型',
       saleTypeIndex: 0,
       saleType: '',
-      handleName: '操作类型',
+      handleTypeName: '操作类型',
       handleType: '',
       handleTypeIndex: 0,
       buyTypeList: [
