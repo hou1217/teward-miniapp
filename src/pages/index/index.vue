@@ -1477,7 +1477,7 @@ export default {
         sendcode: () => {
           // 跳转到下单页面 扫描到的url中的id对应的值作为参数
           uni.reLaunch({
-            url: `/pagesPackage/orderToBus/orderToBus?sendingCodeId=${obj.id}`
+            url: `/pagesPackage/orderToBus/orderToBus?sendingCodeId=${obj.id}&businessUserId=${obj.creator}`
           })
         },
         // 扫共享面单账号处理
@@ -1606,10 +1606,11 @@ export default {
           })
           return
         }
+        const result = res.result || {}
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}
         uni.navigateTo({
-          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}`
+          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}&businessUserId=${result.createUserId}`
         })
       })
     },
