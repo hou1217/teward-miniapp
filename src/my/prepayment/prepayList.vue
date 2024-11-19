@@ -155,7 +155,7 @@ export default {
     },
     fullLinkTips(item) {
       const obj = fullLinkTipsEnum.find(element => {
-        return element.status === item.walletStatus
+        return element.walletStatus === item.walletStatus
       })
       return obj || {}
     },
