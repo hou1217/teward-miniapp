@@ -95,8 +95,8 @@ export default {
           .format('YYYY-MM-DD')
       ],
       tabList: [
-        { label: 'totalAndFreeze', value: '总金额明细' },
-        { label: 'freeze', value: '冻结余额明细' }
+        { label: 'totalAndFreeze', value: '总余额明细' },
+        { label: 'freeze', value: '冻结金额明细' }
       ],
       avtiveTab: 'totalAndFreeze',
       params: {
