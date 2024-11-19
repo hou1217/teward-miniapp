@@ -115,6 +115,35 @@
         </block>
       </view>
     </view>
+    <view
+      v-if="beefAndMuttons.length && (isPrintPackageShow || (isPrintPackageOtherShow && businessGrayBeef))"
+      class="packageCarton"
+    >
+      <view class="packageCarton-title">包装纸箱服务</view>
+      <view class="packageCarton-tabs">
+        <view class="tab-one">包装名称</view>
+        <view class="tab-one">尺寸</view>
+        <view class="tab-one">价格</view>
+      </view>
+      <view class="packageCarton-scroll">
+        <view
+          v-for="(item, index) in beefAndMuttons"
+          :key="index"
+          class="packageCarton-item"
+          @tap.stop="choiceBeef(index)"
+        >
+          <view class="courier-column-left"
+            ><span>{{ item.name }}</span>
+            <span>{{ item.shortName }}</span>
+            <span>{{ item.size }}</span>
+            <span>{{ item.price }}</span></view
+          >
+          <view class="courier-column-right">
+            <radio style="transform:scale(0.7)" color="#0659EE" :value="index" :checked="index === selectIndex" />
+          </view>
+        </view>
+      </view>
+    </view>
     <zto-submit-btn ref="submitSf" :disabled="!isSubmit" @submitBtn="submitBtn"></zto-submit-btn>
   </view>
 </template>
@@ -124,7 +153,9 @@ import { getFavoriteGood } from '@/utils/service'
 import goodsTypeInfo from '../components/goodsTypeInfo/index.vue'
 import { showTip } from '@/utils/util'
 import { isEmpty } from '@/utils/lang'
+import { queryPackageApi, grayOtherApi } from '@/api/address'
 
+const app = getApp()
 export default {
   components: {
     goodsTypeInfo
@@ -155,7 +186,14 @@ export default {
       baojiaMoney: '',
       errorDaiTips: '',
       errorDaoTips: '',
-      errorBaoTips: ''
+      errorBaoTips: '',
+      beefAndMuttons: [],
+      selectIndex: '',
+      packageCartonId: '',
+      packageCartonTxt: '',
+      isLogin: false,
+      businessUserId: '',
+      businessGrayBeef: false
     }
   },
   computed: {
@@ -198,11 +236,29 @@ export default {
         return !!this.address.freightMoney
       }
       return true
+    },
+    isPrintPackageShow() {
+      const { from, businessUserId } = this
+      return (
+        !businessUserId &&
+        app.globalData.store.getters.grayMap &&
+        app.globalData.store.getters.grayMap.printPackage &&
+        (from === 'editExpress' || from === 'newOrder')
+      )
+    },
+    isPrintPackageOtherShow() {
+      const { from, businessUserId } = this
+      return businessUserId && (from === 'orderToBus' || from === 'viewShare')
     }
   },
-  onLoad(options) {
+  async onLoad(options) {
+    // 查询登陆情况
+    const res = await this.$handleUserLogin(false)
+    this.isLogin = !!res
     this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
+    this.businessUserId = options.businessUserId || ''
+
     if (this.from === 'editExpress') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
       address.goodsType = address.title
@@ -213,6 +269,7 @@ export default {
       this.daishouMoney = this.address.collectionMoney || ''
       this.daofuMoney = this.address.topayMoney || ''
       this.baojiaMoney = this.address.freightMoney || ''
+      this.packageCartonId = this.address.packageCartonId || ''
     } else if (this.from === 'newOrder') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
       this.address = address
@@ -221,6 +278,7 @@ export default {
       this.daishouMoney = this.address.daishouMoney || ''
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
+      this.packageCartonId = this.address.packageCartonId || ''
     } else if (this.from === 'modifyModel' || this.from === 'orderToBus' || this.from === 'viewShare') {
       // 寄件码模版新增编辑页OR寄件码下单页进来
       const address = options.goodsInfo ? JSON.parse(decodeURIComponent(options.goodsInfo)) : {}
@@ -230,6 +288,7 @@ export default {
       this.daishouMoney = this.address.daishouMoney || ''
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
+      this.packageCartonId = this.address.packageCartonId || ''
     }
 
     if (this.daofuMoney) {
@@ -250,11 +309,91 @@ export default {
       this.isBaojia = true
       this.daofuMoney = ''
     }
+    console.log('----packageCartonId:', this.packageCartonId)
 
     this.getGoods()
+    if (this.isPrintPackageOtherShow) {
+      this.grayOther()
+    }
+    this.queryPackage()
   },
   onShow() {},
   methods: {
+    grayOther() {
+      // const app = getApp()
+      // const userId = app.globalData.store.getters.userId
+      // console.log('-------grayOther:', userId)
+      const id = this.businessUserId.toString()
+      grayOtherApi({ userIdList: [id], key: 'printPackage' })
+        .then(res => {
+          console.log('-------grayOtherApi:', res)
+          if (res.status && res.result) {
+            const result = res.result
+            const resultMap = result.resultMap || {}
+            this.businessGrayBeef = resultMap[id] || false
+          }
+        })
+        .catch(err => {})
+    },
+    choiceBeef(index) {
+      if (this.selectIndex === index) {
+        this.selectIndex = ''
+      } else {
+        this.selectIndex = index
+      }
+    },
+    // 牛羊肉
+    queryPackage() {
+      const that = this
+      const { from } = that
+      queryPackageApi({})
+        .then(res => {
+          if (res.status && res.result) {
+            const result = res.result || {}
+            let queryPackageCO = result.queryPackageCO || []
+            queryPackageCO = queryPackageCO.map((el, index) => {
+              return { ...el, id: index + 1 }
+            })
+            let remark = ''
+            if (from === 'newOrder') {
+              remark = that.address.remark
+            } else if (from === 'editExpress') {
+              remark = that.address.sellerMessage
+            } else if (from === 'modifyModel' || from === 'orderToBus' || from === 'viewShare') {
+              remark = that.address.remark
+            }
+            const index = queryPackageCO.findIndex(i => {
+              const packageCartonTxt = `${i.name}${i.shortName}`
+              if (i.id === that.packageCartonId && remark && remark.indexOf(packageCartonTxt) !== -1) {
+                return true
+              }
+              return false
+            })
+            if (index !== -1) {
+              that.selectIndex = index
+            } else {
+              const ins = queryPackageCO.findIndex(i => {
+                const packageCartonTxt = `${i.name}${i.shortName}`
+                if (remark && remark.indexOf(packageCartonTxt) !== -1) {
+                  return true
+                }
+                return false
+              })
+              if (ins !== -1) {
+                that.selectIndex = ins
+              } else {
+                that.selectIndex = ''
+              }
+            }
+            that.beefAndMuttons = queryPackageCO
+            return
+          }
+          that.beefAndMuttons = []
+        })
+        .catch(err => {
+          that.beefAndMuttons = []
+        })
+    },
     getGoods() {
       getFavoriteGood({}).then(res => {
         if (res.status) {
@@ -410,6 +549,14 @@ export default {
         showTip('编辑订单不能消除增值服务', '', 2000)
         return
       }
+      const item = this.beefAndMuttons.find((i, index) => index === this.selectIndex)
+      let packageCartonId = ''
+      let packageCartonTxt = ''
+
+      if (item) {
+        packageCartonId = item.id
+        packageCartonTxt = `${item.name}${item.shortName}`
+      }
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       if (lastPage) {
         if (this.from === 'editExpress') {
@@ -420,7 +567,9 @@ export default {
             daofuMoney: this.daofuMoney,
             goodsType:
               goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
-            packageCount
+            packageCount,
+            packageCartonId,
+            packageCartonTxt
           }
           lastPage && lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'newOrder') {
@@ -434,7 +583,9 @@ export default {
               weight,
               cod,
               goodsType:
-                goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
+                goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
+              packageCartonId,
+              packageCartonTxt
             }
           }
           lastPage && lastPage.$vm.chooseGoodsInfo(address)
@@ -446,7 +597,9 @@ export default {
             daofuMoney: this.daofuMoney,
             goodsType:
               goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
-            packageCount
+            packageCount,
+            packageCartonId,
+            packageCartonTxt
           }
           lastPage && lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'orderToBus' || this.from === 'viewShare') {
@@ -457,12 +610,27 @@ export default {
             daofuMoney: this.daofuMoney,
             goodsType:
               goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
-            packageCount
+            packageCount,
+            packageCartonId,
+            packageCartonTxt
           }
           const getObjectInfo = this.getObjectInfo(goodsInfo, this.from)
           const receives = lastPage.data.receive || []
           receives[this.index].getObjectInfo = getObjectInfo
           receives[this.index].goodsInfo = goodsInfo
+          let remark = this.address.remark || ''
+          const pinStr = '(纸箱+泡沫箱)'
+          if (remark.indexOf(pinStr) !== -1) {
+            const jieStr = this.removeBeforeSubstring(remark, pinStr)
+            if (packageCartonId) {
+              remark = `${packageCartonTxt} ${jieStr}`
+            } else {
+              remark = jieStr
+            }
+          } else if (packageCartonId) {
+            remark = `${packageCartonTxt} ${remark}`
+          }
+          receives[this.index].remark = remark
           lastPage.setData({
             receive: receives
           })
@@ -474,6 +642,9 @@ export default {
           delta: 1
         })
       }, 600)
+    },
+    removeBeforeSubstring(str, substr) {
+      return str.includes(substr) ? str.slice(str.indexOf(substr) + substr.length) : str
     },
     getObjectInfo(goodsInfo, from) {
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = goodsInfo
@@ -500,6 +671,7 @@ export default {
   box-sizing: border-box;
   overflow: hidden;
   background: $--bg-blue;
+  padding-bottom: 120rpx;
 }
 .topLines {
   position: fixed;
@@ -557,7 +729,7 @@ export default {
 
 .valueAdd {
   width: 100%;
-  height: 900rpx;
+  height: auto;
   overflow: hidden;
   background: $--color-white;
   padding-top: 24rpx;
@@ -607,6 +779,69 @@ export default {
     text-align: right;
     letter-spacing: 0px;
     color: $--color-text-disabled;
+  }
+}
+.packageCarton {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  padding-top: 24rpx;
+  margin-top: 20rpx;
+  padding-bottom: 100rpx;
+  .packageCarton-title {
+    height: 40rpx;
+    padding-left: 32rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 40rpx;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0px;
+    color: $--color-text-primarys;
+  }
+  .packageCarton-tabs {
+    width: 100%;
+    height: 70rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 32rpx 0;
+    .tab-one {
+      height: 100%;
+      font-size: 28rpx;
+      color: #1f2835;
+      font-weight: 600;
+    }
+  }
+  .packageCarton-scroll {
+    width: 100%;
+    height: auto;
+    font-size: 26rpx;
+    font-weight: 400;
+    .packageCarton-item {
+      padding: 20rpx 32rpx;
+      display: flex;
+      align-items: center;
+      position: relative;
+      .courier-column-left {
+        flex: 1;
+      }
+      &::after {
+        position: absolute;
+        content: '';
+        left: 32rpx;
+        right: 32rpx;
+        bottom: 0;
+        height: 1rpx;
+        border-bottom: 1rpx solid #ededed;
+      }
+    }
+    .packageCarton-item:last-child {
+      &::after {
+        display: none;
+      }
+    }
   }
 }
 </style>

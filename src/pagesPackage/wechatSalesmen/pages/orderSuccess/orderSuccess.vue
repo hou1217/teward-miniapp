@@ -3,20 +3,21 @@
     <view class="send-main-container">
       <view class="panel">
         <view class="order_submit">
-          <image class="success-img"
-                 src="https://fscdn.zto.com/fs21/M02/36/6A/CgRRhWONWDmAc6G8AADuZ4Z59mU003.png"
-                 mode="">
+          <image
+            class="success-img"
+            src="https://fscdn.zto.com/fs21/M02/36/6A/CgRRhWONWDmAc6G8AADuZ4Z59mU003.png"
+            mode=""
+          >
           </image>
-          <view class="submitSuccessText">提交成功&nbsp;{{''}}<span v-if="orderLines.length">{{orderLines.length}}&nbsp;{{''}}条</span>
+          <view class="submitSuccessText"
+            >提交成功&nbsp;{{ '' }}<span v-if="orderLines.length">{{ orderLines.length }}&nbsp;{{ '' }}条</span>
           </view>
           <view class="submitSuccessPrompt">请等待邀请人确认发货</view>
           <view class="btn-list">
-            <view class="again"
-                  @click="again">
+            <view class="again" @click="again">
               <text>再下一单</text>
             </view>
-            <view class="myOrder"
-                  @click="myOrder">
+            <view class="myOrder" @click="myOrder">
               <text>查看订单</text>
             </view>
           </view>
@@ -30,12 +31,10 @@
 </template>
 
 <script>
-import ztoScanCode from '../../../../components/zto-scan-code/zto-scan-code';
-import { formatDate } from '../../../../utils/util.js';
-import {
-  searchShevles,
-  searchShevlesNew
-} from '@/utils/service'
+import ztoScanCode from '../../../../components/zto-scan-code/zto-scan-code'
+import { formatDate } from '../../../../utils/util.js'
+import { searchShevles, searchShevlesNew } from '@/utils/service'
+
 const app = getApp()
 export default {
   components: {
@@ -52,12 +51,11 @@ export default {
       // createDate: '',
       // orderState: '',
       options: null
-    };
-  }
-    /**
-     * 生命周期函数--监听页面加载
-     */,
-  onLoad(options) {
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */ onLoad(options) {
     this.options = options
     const title = options.from === 'invite' ? '邀请下单' : '下单成功'
     uni.setNavigationBarTitle({
@@ -90,13 +88,16 @@ export default {
     again() {
       searchShevlesNew({
         shevlesCode: this.shevles
-      }).then((res) => {
-        app.globalData.putPreloadData('share', Promise.resolve(res));
-        app.globalData.query = {};
+      }).then(res => {
+        app.globalData.putPreloadData('share', Promise.resolve(res))
+        app.globalData.query = {}
+        const result = res.result || {}
         setTimeout(() => {
           uni.redirectTo({
-            url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${this.shevles}`
-          });
+            url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${
+              this.shevles
+            }&businessUserId=${result.createUserId || ''}`
+          })
         }, 500)
       })
     },
@@ -108,8 +109,8 @@ export default {
       })
     }
   }
-};
+}
 </script>
 <style scoped lang="scss">
-@import "./orderSuccess.scss";
+@import './orderSuccess.scss';
 </style>
