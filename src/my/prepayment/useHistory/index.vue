@@ -75,7 +75,7 @@
         <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
           <view class="title"
             ><text class="epliness">{{ item.dealType === 1 ? '加款-' : '扣款-' }}{{ item.dealDesc }}</text>
-            <text>￥{{ item.dealType === 1 ? '+' : '-'}}{{ item.dealMoney }}</text>
+            <text>￥{{ item.dealType === 1 ? '+' : '-' }}{{ item.dealMoney }}</text>
           </view>
           <view class="billcode epliness">
             <text>余额 ¥{{ item.afterMoney || '-' }} | 账单编号 {{ item.billCode || '-' }}</text>
@@ -511,9 +511,9 @@ export default {
   }
 }
 .epliness {
-    width: 90%;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-  }
+  width: 90%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
 </style>
