@@ -7,7 +7,7 @@
   <block>
     <view class="send-footer-submit" catchtouchmove="true">
       <view class="submit-box">
-        <div class="total-count" :class="totalCount ? 'total-count-active' : ''" @click.stop="addAfterSales">
+        <view class="total-count" :class="totalCount ? 'total-count-active' : ''" @click.stop="addAfterSales">
           已选{{ totalCount }}
           <image
             v-if="totalCount > 0"
@@ -15,9 +15,9 @@
             src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/6dbdec752fb44a86a4255a892128b8a7.png"
             mode="aspectFit"
           />
-        </div>
+        </view>
         <view class="right-container" :class="totalCount === 0 ? 'disabled' : ''" @click.stop="steps">
-          <text class="txt">下一步</text>
+          <span class="txt">下一步</span>
         </view>
       </view>
     </view>
