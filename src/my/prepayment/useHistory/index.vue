@@ -74,14 +74,11 @@
       <view v-if="Number(listData.length)" class="tab_list">
         <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
           <view class="title"
-            ><tetx
-              >{{ item.dealType === 1 ? '加款-' : '扣款-' }}{{ item.dealDesc }} ￥{{ item.dealType === 1 ? '+' : '-'
-              }}{{ item.dealMoney }}</tetx
-            >
-            <text>余额 ¥{{ item.afterMoney || '-' }} </text>
+            ><text class="epliness">{{ item.dealType === 1 ? '加款-' : '扣款-' }}{{ item.dealDesc }}</text>
+            <text>￥{{ item.dealType === 1 ? '+' : '-'}}{{ item.dealMoney }}</text>
           </view>
-          <view class="billcode">
-            <tetx>运单号 {{ item.billCode || '-' }}</tetx>
+          <view class="billcode epliness">
+            <text>余额 ¥{{ item.afterMoney || '-' }} | 账单编号 {{ item.billCode || '-' }}</text>
           </view>
           <view class="billcode">
             <tetx
@@ -486,6 +483,9 @@ export default {
     background: #e5e5e5;
   }
   .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
     font-size: 32rpx;
     font-weight: bold;
@@ -510,4 +510,10 @@ export default {
     border-right: 2rpx solid #c2c4c8;
   }
 }
+.epliness {
+    width: 90%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
 </style>
