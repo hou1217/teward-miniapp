@@ -68,9 +68,9 @@
         {{ tempRange.before }} ~ {{ tempRange.after }}
       </view>
       <view class="uni-date-changed uni-date-btn--ok">
-        <div class="regainPay" @click="reset">
+        <view class="regainPay" @click="reset">
           <text>重置</text>
-        </div>
+        </view>
         <view class="uni-datetime-picker--btn" @click="confirm">
           <text>{{ confirmText }}</text>
         </view>

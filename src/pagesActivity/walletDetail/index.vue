@@ -29,7 +29,9 @@
               <view class="record-item-name">
                 <view class="record-item-name-header">
                   <view class="flex-c titles"
-                    ><text>{{ item.flowTypeDesc }} （{{ item.note }}）</text>
+                    ><text
+                      >{{ item.flowTypeDesc }} <text v-if="item.note">（{{ item.note || '' }}）</text></text
+                    >
                     <image
                       v-if="item.flowType === 6"
                       class="more-detail-icon"
