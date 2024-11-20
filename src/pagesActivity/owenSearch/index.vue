@@ -27,7 +27,7 @@
         <scroll-view class="scroll-view" :scroll-y="true">
           <view v-for="(item, index) in orderList" :key="index" class="orderItem">
             <view class="orderTitle flexBetween">
-              <view>打印时间：{{ item.orderDate }}</view>
+              <view>打印时间：{{ item.printDate }}</view>
             </view>
 
             <view class="orderCon">
@@ -45,11 +45,12 @@
                   <view class="state">{{ item.statusName }}</view>
                 </view>
                 <view class="userInfo ellipsis">
-                  <text class="name">{{ item.address.linkman }}</text>
-                  <text class="phone">{{ item.address.telnumber }}</text>
+                  <text class="name">{{ item.sendAddress.name }}</text>
+                  <text class="phone">{{ item.sendAddress.mobile }}</text>
                 </view>
                 <view class="address">
-                  {{ item.address.prov }}{{ item.address.city }}{{ item.address.area }}{{ item.address.address }}
+                  {{ item.sendAddress.prov }}{{ item.sendAddress.city }}{{ item.sendAddress.area
+                  }}{{ item.sendAddress.address }}
                 </view>
               </view>
               <view class="orderState">
@@ -86,9 +87,7 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import timePicker from '../../components/time-picker/index'
-import { login, wxGetUserInfo } from '../../utils/service'
-import { getBills } from '@/api/print/print'
-import { formatDate, mGetDate, isNumber } from '../../utils/util'
+import { querySearchingCodeOrderListApi } from '@/api/abnormal/abnormalApi'
 
 const utils = require('../../utils/util')
 
@@ -143,15 +142,18 @@ export default {
       isLogin: true,
       inputValue: '',
       // 授权弹窗
-      loadOver: false // 数据是否全部加载
+      loadOver: false, // 数据是否全部加载
+      encryptId: ''
     }
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    const searchKey = options.searchKey || ''
-    if (searchKey) {
+    if (options.encryptId) {
+      this.encryptId = options.encryptId
+    }
+    if (options.searchKey) {
       this.inputValue = searchKey
       this.handleSearch()
     }
@@ -197,7 +199,7 @@ export default {
       const item = e.target.dataset.item
       return {
         title: `运单号：${item.billCode}`,
-        path: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo}&phone=${item.address.telnumber}`,
+        path: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo}&phone=${item.sendAddress.mobile}`,
         imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
         success(res) {
           console.log('res', res)
@@ -236,7 +238,7 @@ export default {
     onExpress(item) {
       if (item.billCode) {
         uni.navigateTo({
-          url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo}&phone=${item.address.telnumber}`
+          url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo}&phone=${item.sendAddress.mobile}`
         })
       }
     },
@@ -257,16 +259,13 @@ export default {
       if (!loginRes) return
       uni.showLoading()
       const params = {
-        phone: this.inputValue,
-        pageNum: this.current,
-        pageSize: 5,
-        expressNo: 'other',
-        type: 2,
-        dateFrom: `2014-10-08 00:00:00`,
-        dateTo: `${formatDate(new Date(), '-', 'date')} 23:59:59`
+        mobile: this.inputValue,
+        current: this.current,
+        pageSize: 10,
+        encryptId: this.encryptId
       }
       try {
-        getBills(params).then(res => {
+        querySearchingCodeOrderListApi(params).then(res => {
           if (res.status) {
             if (res.list) {
               uni.hideLoading()
