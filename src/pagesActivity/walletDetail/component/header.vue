@@ -23,7 +23,7 @@
         <view class="walletmountwrap">
           <view class="mountone">
             <view class="mountnum">{{ walletObj.totalMoney }}</view>
-            <view class="mounttext">可用金额</view>
+            <view class="mounttext">可用余额</view>
           </view>
           <view class="mountone">
             <view class="mountnum">{{ walletObj.freezeMoney }}</view>
