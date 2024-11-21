@@ -443,7 +443,7 @@ export default {
     top: 60rpx;
     visibility: hidden;
     transition: all 0.2s ease-in-out;
-    z-index: 998;
+    z-index: 50;
     &.tui-dropdownlist-show {
       visibility: visible;
     }

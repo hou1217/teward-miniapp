@@ -50,13 +50,13 @@
       <view slot="content" class="info">
         <view class="info-title">说明</view>
         <view class="title-one">
-          总余额：账户总金额，总余额=可用余额+冻结余额。
+          总余额：账户总金额，总余额=可用余额+冻结金额。
         </view>
         <view class="title-one">
           可用余额：可用于购买面单或提现的金额。
         </view>
         <view class="title-one">
-          冻结余额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。
+          冻结金额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。
         </view>
       </view>
     </zto-dialog>
