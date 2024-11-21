@@ -178,7 +178,7 @@
                 "
                 class="name-yu-e"
               >
-                (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
+                (可用余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
               >
               <span
                 v-for="(subitem, idex) in item.tags"
