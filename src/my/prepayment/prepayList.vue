@@ -1,56 +1,71 @@
 <template>
   <view class="prepayment">
-    <view v-if="walletList.length > 0" class="preList">
-      <view v-for="(item, index) in walletList" :key="index" class="preone" @click="goUseDeatil(item)">
-        <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
-        <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
-        <view class="premount">
-          <text>￥{{ item.balanceMoney }}</text>
-          <text class="jiantou"></text>
+    <view v-if="walletList.length > 0 || notOpenList.length > 0" class="preList">
+      <view>
+        <view v-for="(item, index) in walletList" :key="index" class="preone">
+          <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
+          <view class="pretitle">{{ item.customerName | customerNameFilter }}（{{ item.siteName }}）</view>
+          <view class="customerCode">{{ item.customerCode }}</view>
+          <view>
+            <view class="premount" @click="goUseDeatil(item)">
+              <text>￥{{ item.balanceMoney }}</text>
+              <text class="jiantou"></text>
+            </view>
+            <view class="preStatus">
+              <view class="status"
+                ><text>扫描状态</text>
+                <text v-if="item.status === 1">禁用</text>
+                <text v-else>启用</text>
+                <zto-tooltip class="tips" :visible="false">
+                  <image
+                    class="account-count-img"
+                    src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                    mode="aspectFit"
+                    @tap.stop="onShowTips(item)"
+                  ></image>
+                </zto-tooltip>
+              </view>
+              <view class="status"
+                ><text>警戒金额</text>{{ item.guardMoney }}
+                <zto-tooltip class="tips" :visible="false">
+                  <image
+                    class="account-count-img"
+                    src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                    mode="aspectFit"
+                    @tap.stop="onShowAlert"
+                  ></image>
+                </zto-tooltip>
+              </view>
+            </view>
+            <view v-if="item.showPayForElectronicAccount" class="btns">
+              <text class="account-btn" type="default" plain="true" @tap.stop.prevent="toBuySheet(item)">
+                购买面单
+              </text>
+            </view>
+          </view>
         </view>
-        <view class="preStatus">
-          <view class="status"
-            ><text>扫描状态</text>
-            <text v-if="item.status === 1">禁用</text>
-            <text v-else>启用</text>
-            <zto-tooltip class="tips" :visible="false">
-              <image
-                class="account-count-img"
-                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                mode="aspectFit"
-                @tap.stop="onShowTips(item)"
-              ></image>
-            </zto-tooltip>
-          </view>
-          <view class="status"
-            ><text>警戒金额</text>{{ item.guardMoney }}
-            <zto-tooltip class="tips" :visible="false">
-              <image
-                class="account-count-img"
-                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                mode="aspectFit"
-                @tap.stop="onShowAlert"
-              ></image>
-            </zto-tooltip>
-          </view>
-          <view v-if="item.showPayForElectronicAccount" class="btns">
-            <button
-              class="account-btn"
-              :class="item.status !== 0 ? 'account-btn-disabled' : ''"
-              type="default"
-              plain="true"
-              @tap.stop.prevent="toBuySheet(item)"
-            >
-              购买面单
-            </button>
+      </view>
+      <view v-if="calNotOpenNum > 0">
+        <view class="noOpennum"
+          >以下<text>{{ calNotOpenNum }}</text
+          >个客户未开通预付款钱包，如需使用请联系网点开通</view
+        >
+        <view v-for="(item, index) in notOpenList" :key="index" class="preone">
+          <view class="pretitle">{{ item.customerName | customerNameFilter }}（{{ item.siteName }}）</view>
+          <view class="customerCodewrapps">
+            <text>{{ item.customerCode }}</text>
+            <view class="concatsitewrap" @click="onConcat(item)">
+              <text>联系网点</text>
+              <text class="righticon"></text>
+            </view>
           </view>
         </view>
       </view>
     </view>
     <list-empty v-else>
       <view slot="content" class="emptytext">
-        <view class="title">网点暂未帮您开通预付款钱包</view>
-        <view class="desc">您可联系合作的网点开通</view>
+        <view class="title">暂未绑定预付款钱包</view>
+        <view class="desc">如需使用请先绑定客户编码</view>
       </view>
     </list-empty>
     <bottom-submit
@@ -69,16 +84,29 @@ import { fullLinkTipsEnum } from '@/constants/constants'
 import listEmpty from './listEmpty'
 import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
 import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
+import { siteSiteInfoApi } from '@/api/quickRefund/quickRefund'
 
 export default {
   components: {
     bottomSubmit,
     listEmpty
   },
+  filters: {
+    customerNameFilter(val) {
+      if (val && val.length > 16) return `${val.slice(0, 16)}...`
+      return val
+    }
+  },
   mixins: [],
   data() {
     return {
-      walletList: []
+      walletList: [],
+      notOpenList: []
+    }
+  },
+  computed: {
+    calNotOpenNum() {
+      return this.notOpenList.length
     }
   },
   onLoad(query) {},
@@ -89,10 +117,10 @@ export default {
   methods: {
     onShowTips(item) {
       let title = '启用'
-      let content = '可正常使用扫描揽收'
+      let content = '钱包余额高于或等于警戒金额时，扫描启用，此时可进行揽件扫描'
       if (item.status === 1) {
         title = '禁用'
-        content = '已欠费，余额低于警戒金额，可充值后启用'
+        content = '钱包余额低于警戒金额时，扫描禁用，此时不可进行揽件扫描'
       }
       uni.showModal({
         title: `扫描状态-${title}`,
@@ -105,7 +133,7 @@ export default {
     onShowAlert() {
       uni.showModal({
         title: `警戒金额`,
-        content: '预付款金额低于警戒金额欠费时，网点将限制客户端的收件扫描',
+        content: '钱包余额低于警戒金额，账户将禁用，仅可进行充值，不可进行扫描',
         showCancel: false,
         confirmText: '我知道了',
         confirmColor: '#0659EE'
@@ -120,13 +148,14 @@ export default {
             const item = that.fullLinkTips(element)
             return { ...element, ...item }
           })
-          that.walletList = list || []
+          that.walletList = list.filter(ele => ele.walletStatus !== null)
+          that.notOpenList = list.filter(ele => ele.walletStatus === null)
         }
       } catch (error) {}
     },
     fullLinkTips(item) {
       const obj = fullLinkTipsEnum.find(element => {
-        return element.status === item.status
+        return element.walletStatus === item.walletStatus
       })
       return obj || {}
     },
@@ -141,22 +170,23 @@ export default {
         url: `/my/prepayment/useHistory/index?customerCode=${item.customerCode}&walletList=${walletList}`
       })
     },
-    toBuySheet(item) {
-      if (item.status !== 0) {
-        uni.showModal({
-          title: '提示',
-          content: item.buySheetTips || '',
-          confirmText: '我知道了',
-          showCancel: false,
-          confirmColor: '#006aff',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
+    async onConcat(item) {
+      try {
+        const { siteCode } = item
+        const { status, result } = await siteSiteInfoApi({ siteCode })
+        if (status && result) {
+          if (result?.rechargeSitePhone) {
+            uni.makePhoneCall({ phoneNumber: result.rechargeSitePhone })
+          } else {
+            uni.showToast({
+              title: '暂无网点联系电话',
+              icon: 'none'
+            })
           }
-        })
-        return
-      }
+        }
+      } catch (error) {}
+    },
+    toBuySheet(item) {
       uni.navigateTo({
         url: `/pages/buySheet/buySheet?from=prepayList`
       })
@@ -187,7 +217,16 @@ export default {
   }
   .preList {
     width: 100%;
-    padding-bottom: 130rpx;
+    padding-bottom: 200rpx;
+    .noOpennum {
+      width: 100%;
+      font-size: 24rpx;
+      color: #1f2835;
+      padding-bottom: 20rpx;
+      text {
+        color: #006aff;
+      }
+    }
     .preone {
       width: 100%;
       background: #ffffff;
@@ -202,16 +241,71 @@ export default {
         height: 40rpx;
         font-size: 28rpx;
         text-align: center;
-        right: 0;
-        top: 0;
-        border-radius: 0 24rpx 0 24rpx;
-        background: rgba(245, 36, 46, 0.1);
-        color: rgba(245, 36, 46, 1);
+        right: 20rpx;
+        top: 30rpx;
+        border-radius: 8rpx;
+        border: 1rpx solid #f25c5c;
+        color: #f25c5c;
       }
       .pretitle {
         width: 100%;
         font-size: 24rpx;
         color: #1f2835;
+      }
+      .customerCode {
+        width: 100%;
+        font-size: 28rpx;
+        color: #5c626c;
+      }
+      .customerCodewrapps {
+        width: 100%;
+        font-size: 28rpx;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #5c626c;
+      }
+      .concatsitewrap {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        width: 30%;
+        font-size: 24rpx;
+        color: #006aff;
+        .righticon {
+          width: 12rpx;
+          height: 12rpx;
+          border-top: 2rpx solid #006aff;
+          border-right: 2rpx solid #006aff;
+          -webkit-transform: rotate(45deg);
+          transform: rotate(45deg);
+          margin-left: 15rpx;
+          margin-left: 10rpx;
+        }
+      }
+      .noRemovewrap {
+        width: 100%;
+        padding: 30rpx 60rpx;
+        box-sizing: border-box;
+        border-top: 1rpx solid #e7e7e7;
+        margin-top: 6rpx;
+        .removetext {
+          width: 100%;
+          padding: 10rpx 0;
+          font-size: 28rpx;
+          color: #1f2835;
+        }
+        .concatSite {
+          width: 160rpx;
+          height: 58rpx;
+          line-height: 58rpx;
+          background: #006aff;
+          border-radius: 29rpx;
+          font-size: 28rpx;
+          text-align: center;
+          color: #ffffff;
+          margin: 0 auto;
+        }
       }
       .premount {
         display: flex;
@@ -261,12 +355,18 @@ export default {
         }
       }
       .btns {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        width: 100%;
+        border-top: 1rpx dashed rgba(0, 22, 46, 0.1);
+        margin-top: 20rpx;
+        padding-top: 20rpx;
         .account-btn {
-          float: right !important;
-          display: block !important;
-          min-width: 150rpx;
-          font-size: 24rpx !important;
-          height: 60rpx !important;
+          display: block;
+          width: 150rpx;
+          font-size: 24rpx;
+          height: 60rpx;
           line-height: 58rpx !important;
           padding: 0 20rpx !important;
           box-sizing: border-box;
@@ -277,7 +377,7 @@ export default {
           background: #fff;
           &.account-btn-disabled {
             border: 1rpx solid #ededed !important;
-            color: #1f2835 !important;
+            color: #999999 !important;
             background: #f2f3f5 !important;
           }
         }
