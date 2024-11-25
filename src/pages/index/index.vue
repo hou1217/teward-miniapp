@@ -1087,6 +1087,7 @@ export default {
     },
     // 进阶工具 == 功能按钮被点击
     async onAdvanceItemTap(e) {
+      app.globalData.zcatTrack('首页-专属售后', e.eventId)
       const { mustLogin, url, guideUrl, oldKey, eventId } = e
       if (mustLogin) {
         const res = await this.$handleUserLogin()
