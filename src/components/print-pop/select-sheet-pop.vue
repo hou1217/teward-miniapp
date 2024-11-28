@@ -46,6 +46,11 @@
                       class="courier-iamge"
                       src="https://fscdn.zto.com/fs41/M0A/41/7F/CgRReWYKJUqABTDAAAAQFtlAo3k341.png"
                     ></image>
+                    <image
+                      v-else-if="item.platformType === 6"
+                      class="courier-iamge"
+                      src="https://fscdn.zto.com/fs41/M06/FA/8E/CgRRbWZqlfOAdOuLAAAbw7G8i6o005.png"
+                    ></image>
                     <view class="courier-info">
                       <view class="courier-name">
                         <text class="eface-name"

@@ -806,6 +806,14 @@
           }
         },
         {
+          "path": "queryCodeForOther/queryCodeForOther",
+          "style": {
+            "navigationBarTitleText": "扫码查件",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
           "path": "modifySendCodeModel/modifySendCodeModel",
           "style": {
             "navigationBarTitleText": "新增模版",

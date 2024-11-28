@@ -285,7 +285,9 @@ export default {
       modelGoodsInfo: {
         getObjectInfo: '1单1kg生活用品',
         goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
-      } // 模板中的物品信息
+      }, // 模板中的物品信息
+      isLogin: false,
+      businessUserId: ''
     }
   },
   computed: {
@@ -305,6 +307,10 @@ export default {
       this.getSendingCodeInfo(sendingCodeId)
     }
   },
+  async onReady() {
+    const res = await this.$handleUserLogin(false)
+    this.isLogin = !!res
+  },
   /**
    * 生命周期函数--监听页面卸载
    */
@@ -316,6 +322,7 @@ export default {
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    // 查询登陆情况
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
     if (currPage.data.sendAddress == undefined || currPage.data.sendAddress == '') {
@@ -609,11 +616,15 @@ export default {
     },
     // 进入物品信息
     goObjectInfo(item, index) {
-      const goodsInfo = { ...item, index }
+      // const goodsInfo = { ...item, index }
+      const goodsInfo = item.goodsInfo || {}
+      if (goodsInfo) {
+        goodsInfo.remark = item.remark
+      }
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&index=${index}&goodsInfo=${encodeURIComponent(
-          JSON.stringify(item.goodsInfo)
-        )}`
+          JSON.stringify(goodsInfo)
+        )}&businessUserId=${this.businessUserId}`
       })
     },
     getObjectInfo(goodsInfo) {
@@ -1064,6 +1075,7 @@ export default {
             this.printerInfo = printer
             this.isSetPrint = res.result.autoPrintStatus
             this.isOnSendCode = res.result.status === 1
+            this.businessUserId = res.result.creator || ''
           } else {
             this.isOnSendCode = false
           }

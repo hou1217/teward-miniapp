@@ -271,10 +271,10 @@ export default {
                 filter[j].childAttributes[i].value &&
                 filter[j].childAttributes[i].attributeCode === 'hf0014'
               ) {
-                if (filter[j].childAttributes[i].value && filter[j].childAttributes[i].value.length > 16) {
+                if (filter[j].childAttributes[i].value && filter[j].childAttributes[i].value.length > 50) {
                   hasError = true
                   uni.showToast({
-                    title: `姓名不能超过16个字`,
+                    title: `姓名不能超过50个字`,
                     icon: 'none',
                     mask: true
                   })

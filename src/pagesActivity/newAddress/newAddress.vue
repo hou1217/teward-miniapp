@@ -25,7 +25,7 @@
               v-model="SAddress.name"
               :isFocusName="isFocusName"
               :title="'姓名'"
-              :maxlength="16"
+              :maxlength="50"
               :placeholdStr="'请输入姓名'"
               :errName="errMsgObj.errName"
               @tapInputName="tapInputName"
@@ -624,8 +624,8 @@ export default {
       let errName
       if (!name) {
         errName = '请填写姓名'
-      } else if (name && name.length > 16) {
-        errName = '姓名不能超过16个字'
+      } else if (name && name.length > 50) {
+        errName = '姓名不能超过50个字'
       }
       this.errMsgObj = {
         ...this.errMsgObj,

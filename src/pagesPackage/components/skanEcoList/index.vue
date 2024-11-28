@@ -6,7 +6,7 @@
           <block v-for="(item, index) in dataArr" :key="index">
             <view class="row">
               <image mode="scaleToFill" :src="item.icon" class="mobile-eface-col-left-image"></image>
-              <div class="eles">{{ item.pinStr }}</div>
+              <view class="eles">{{ item.pinStr }}</view>
             </view>
           </block>
         </view>

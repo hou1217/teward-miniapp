@@ -1477,7 +1477,14 @@ export default {
         sendcode: () => {
           // 跳转到下单页面 扫描到的url中的id对应的值作为参数
           uni.reLaunch({
-            url: `/pagesPackage/orderToBus/orderToBus?sendingCodeId=${obj.id}`
+            url: `/pagesPackage/orderToBus/orderToBus?sendingCodeId=${obj.id}&businessUserId=${obj.creator}`
+          })
+        },
+        // 扫（为他人查件）的二维码
+        search: () => {
+          // 跳转到下单页面 扫描到的url中的id对应的值作为参数
+          uni.reLaunch({
+            url: `/pagesActivity/owenSearch/index?encryptId=${obj.id}`
           })
         },
         // 扫共享面单账号处理
@@ -1583,6 +1590,7 @@ export default {
         const arr = newScene[i].split(':')
         obj[arr[0]] = arr[1]
       }
+      console.log('obj', obj)
       const cusType = obj?.type || ''
       if (!cusType) return
       if (handleType[cusType]) {
@@ -1606,10 +1614,11 @@ export default {
           })
           return
         }
+        const result = res.result || {}
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}
         uni.navigateTo({
-          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}`
+          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}&businessUserId=${result.createUserId}`
         })
       })
     },
