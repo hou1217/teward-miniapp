@@ -12,7 +12,7 @@ export const getDefaultElectronicAccountRechargeScene = params => {
 }
 // 钱包开通查询
 export const walletRegisterQueryApi = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/wallet/moveRegisterQuery`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/wallet/registerQuery`, { data: params }, '1')
 }
 // 查询电子面单充值详情 - 微信、支付宝
 export const electronicRechargeOrderDetailApi = params => {
@@ -20,7 +20,7 @@ export const electronicRechargeOrderDetailApi = params => {
 }
 // 钱包明细分页查询
 export const walletDetailQueryApi = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/wallet/detailQuery`, { data: params }, '1')
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/wallet/detailQuery`, { data: params }, '1')
 }
 // 查询用户已绑定面单
 export const queryCurrentUserBindedSheet = params => {
@@ -168,4 +168,7 @@ export const pageBranchCustomerApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/customerCard/pageBranchCustomer`, { data: params }, '1')
 }
 
-
+// 查询正在返款的详情
+export const queryTotalMoneyByUserApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/refundDetails/queryTotalMoneyByUser`, { data: params }, '1')
+}

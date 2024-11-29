@@ -883,9 +883,8 @@ page {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     display: -webkit-box;
-    /*! autoprefixer: off */
+    /* autoprefixer: ignore next */
     -webkit-box-orient: vertical;
-    /*! autoprefixer: on */
   }
 }
 .editicon {
