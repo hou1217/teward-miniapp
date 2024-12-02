@@ -9,8 +9,8 @@
               v-model.trim="inputValue"
               type="text"
               class="searchInput"
-              :focus="focusInput"
-              placeholder="请输入收件人手机号"
+              :focus="focusInput" 
+              placeholder="请输入收寄件人手机号查询"
             />
 
             <image
