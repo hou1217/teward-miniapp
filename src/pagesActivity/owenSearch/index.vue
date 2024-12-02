@@ -9,7 +9,7 @@
               v-model.trim="inputValue"
               type="text"
               class="searchInput"
-              :focus="focusInput" 
+              :focus="focusInput"
               placeholder="请输入收寄件人手机号查询"
             />
 
