@@ -207,9 +207,17 @@ export const storeShopOrderPlatform = {
 }
 
 export const fullLinkTipsEnum = [
-  { status: 0, tipsLabel: '', tipsDisable: true, btnDisable: false, buySheetTips: '', rechangeTips: '' },
   {
-    status: 1,
+    walletStatus: null,
+    tipsLabel: '未开通',
+    tipsDisable: false,
+    btnDisable: true,
+    buySheetTips: '钱包未开通',
+    rechangeTips: '钱包未开通'
+  },
+  { walletStatus: 0, tipsLabel: '', tipsDisable: true, btnDisable: false, buySheetTips: '', rechangeTips: '' },
+  {
+    walletStatus: 1,
     tipsLabel: '禁用',
     tipsDisable: false,
     btnDisable: true,
@@ -217,7 +225,7 @@ export const fullLinkTipsEnum = [
     rechangeTips: '钱包已禁用，不可充值，请联系网点处理'
   },
   {
-    status: 2,
+    walletStatus: 2,
     tipsLabel: '封存',
     tipsDisable: false,
     btnDisable: true,
@@ -225,7 +233,7 @@ export const fullLinkTipsEnum = [
     rechangeTips: '钱包已封存，不可充值，请联系网点处理'
   },
   {
-    status: 3,
+    walletStatus: 3,
     tipsLabel: '冻结',
     tipsDisable: false,
     btnDisable: true,
@@ -233,7 +241,7 @@ export const fullLinkTipsEnum = [
     rechangeTips: '钱包已冻结，不可充值，请联系网点处理'
   },
   {
-    status: -1,
+    walletStatus: -1,
     tipsLabel: '过期',
     tipsDisable: false,
     btnDisable: true,

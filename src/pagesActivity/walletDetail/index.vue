@@ -1,5 +1,12 @@
 <template>
   <view class="ticket-container">
+    <Header
+      ref="header"
+      :walletObj="walletObj"
+      :redunfunding="redunfunding"
+      @handleSearch="onSearch"
+      @hanldeTab="hanldeTab"
+    />
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -14,54 +21,45 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
-      <view v-if="Number(listData.length)" class="tab_list">
+      <view v-if="Number(listData.length)" class="tab_list" :class="{ tabhightPadding: redunfunding > 0 }">
         <!-- 内容布局 -->
         <view class="items_card">
           <view v-for="(item, index) in listData" :key="index" class="record-item">
             <view class="record-item-top">
               <view class="record-item-name">
                 <view class="record-item-name-header">
-                  <view class="flex-c"
-                    >{{ item.flowTypeDesc }}
+                  <view class="flex-c titles"
+                    ><text
+                      >{{ item.flowTypeDesc }} <text v-if="item.note">（{{ item.note || '' }}）</text></text
+                    >
                     <image
                       v-if="item.flowType === 6"
                       class="more-detail-icon"
-                      @tap="lookDetail(item)"
                       src="https://fscdn.zto.com/fs41/M05/45/18/CgRReWZpBpmAByNyAAABQ4NgRAw900.png"
+                      @tap="lookDetail(item)"
                     ></image
                   ></view>
-                  <view
-                    ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view
-                  >
+                  <view class="moneywraper">
+                    <text>{{ item.inexTypeFlag }} </text>
+                    <text>{{ item.changeMoney }}</text>
+                  </view>
                 </view>
 
-                <view v-if="item.note" class="note">{{ item.note }}</view>
+                <!-- <view v-if="item.note" class="note">{{ item.note }}</view> -->
                 <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
-                  <text>{{ item.latestRefundTime }}</text>
-                  <view v-if="item.statusDesc">{{ item.statusDesc }}</view>
-                  <!--                  <button-->
-                  <!--                    v-if="item.flowType === 6"-->
-                  <!--                    class="detail-btn"-->
-                  <!--                    type="primary"-->
-                  <!--                    size="mini"-->
-                  <!--                    @tap.native.prevent="lookDetail(item)"-->
-                  <!--                  >-->
-                  <!--                    查看详情-->
-                  <!--                  </button>-->
+                  <view class="recordwraoer">
+                    <text>{{ item.totalMoney || '-' }}</text>
+                    <text>{{ item.latestRefundTime }}</text>
+                  </view>
+                  <view>{{ item.statusDesc || '' }}</view>
                 </view>
               </view>
-              <!--              <view class="record-item-money">-->
-              <!--                <view-->
-              <!--                  ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view-->
-              <!--                >-->
-              <!--                <view v-if="item.statusDesc">{{ item.statusDesc }}</view>-->
-              <!--              </view>-->
             </view>
           </view>
         </view>
       </view>
-      <view v-else class="tab_list">
+      <view v-else class="tab_list" :class="{ tabhightPadding: redunfunding > 0 }">
         <zto-list-empty emptyText="暂无明细"></zto-list-empty>
       </view>
     </mescroll-uni>
@@ -70,16 +68,26 @@
 
 <script>
 import dayjs from 'dayjs'
-import { walletDetailQueryApi } from '@/api/buySheet/buySheet'
+import { walletDetailQueryApi, walletRegisterQueryApi, queryTotalMoneyByUserApi } from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
+import Header from './component/header.vue'
 
 export default {
   components: {
-    MescrollUni
+    MescrollUni,
+    Header
   },
   data() {
     return {
+      range: [
+        dayjs(new Date())
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ],
       name: 'walletDetail',
       pageName: 'walletDetail',
       //  上拉加载配置
@@ -110,10 +118,15 @@ export default {
       pageSize: 10,
       isBottom: 0,
       isLogin: false,
-      isFistLoading: true
+      isFistLoading: true,
+      walletObj: {},
+      curTab: 'totalAndFreeze',
+      redunfunding: 0 // 当前正在返款的数量
     }
   },
-  onLoad(options) {},
+  onLoad(options) {
+    this.queryTotalMoneyByUser()
+  },
   async onShow() {
     // 查询登陆情况
     const res = await this.$handleUserLogin()
@@ -123,6 +136,7 @@ export default {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
         this.isFistLoading = false
+        this.walletRegisterQuery()
       }, 200)
     }
   },
@@ -152,9 +166,22 @@ export default {
       this.mescroll.scrollTo(0)
       this.mescroll.triggerDownScroll()
     },
-    //
+    onSearch() {
+      this.pageNum = 1
+      this.pageSize = 10
+      this.listMyReceiveOrder()
+    },
+    hanldeTab(data) {
+      this.curTab = data
+    },
     listMyReceiveOrder() {
+      uni.showLoading({
+        title: '加载中',
+        mask: true
+      })
+      const getParams = this.$refs.header.getParams
       const params = {
+        ...getParams,
         pageNum: this.pageNum,
         pageSize: this.pageSize
       }
@@ -162,6 +189,7 @@ export default {
         .then(res => {
           if (!res.status) {
             showTip(res.message || '网络错误，请刷新重试', '', 2000)
+            uni.hideLoading()
             return
           }
           let content = this.listData
@@ -175,23 +203,79 @@ export default {
             if (item.latestRefundTime) {
               item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
             }
+            if (this.curTab === 'freeze') {
+              item.totalMoney = `冻结余额：￥${item.afterFreezeMoney}`
+              item.changeMoney = item.freezeMoney
+            } else {
+              item.totalMoney = `总余额：￥${item.afterTotalAndFreezeMoney}`
+              item.changeMoney = item.money
+            }
+
             return { ...item }
           })
 
           setTimeout(() => {
+            uni.hideLoading()
             this.listData = content.concat(list)
             this.mescroll.endByPage(res && res.list && Array.isArray(res.list) ? res.list.length : 0, res.total)
           }, 500)
         })
         .catch(err => {
           this.mescroll.endByPage(0, 0)
+          uni.hideLoading()
         })
+    },
+    setTitle(item) {
+      let billCodeEntry = ''
+      if (item.billCode && item.billCode.includes('_')) {
+        const billArray = item.billCode.split('_')
+        billCodeEntry = `${billArray[0]}_${billArray[1].slice(0, 3)}***${billArray[1].slice(-5, -1)}`
+      } else {
+        billCodeEntry = `${item.billCode.slice(0, 3)}***${item.billCode.slice(-5, -1)}`
+      }
+      return `${item.flowTypeDesc}(交易单号${billCodeEntry})`
     },
     // switchBtn(item) { },
     // 无数据时 展现 点击 跳转返回
     emptyclick() {
       uni.navigateBack({
         delta: 1
+      })
+    },
+    // 钱包余额查询
+    walletRegisterQuery() {
+      walletRegisterQueryApi({})
+        .then(res => {
+          if (res && res.status) {
+            const result = res.result && Array.isArray(res.result) ? res.result : []
+            if (result.length === 0) {
+              result.push({
+                totalMoney: 0,
+                walletNo: null
+              })
+            }
+            const walletObj = result[0]
+            if (!walletObj.totalMoney) {
+              walletObj.totalMoney = 0
+            }
+            this.walletObj = walletObj
+          } else {
+            this.walletObj = {}
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          }
+        })
+        .catch(err => {
+          this.walletObj = {}
+        })
+    },
+    // 当前返款的数量查询
+    queryTotalMoneyByUser() {
+      queryTotalMoneyByUserApi({}).then(res => {
+        if (res.status && res.result) {
+          this.redunfunding = res.result?.refundingOrderCount
+        } else {
+          this.redunfunding = 0
+        }
       })
     }
   }
