@@ -78,12 +78,20 @@ page {
   top: 0;
   left: 0;
   z-index: 10;
-  .tips {
-    padding: 9rpx 20rpx;
+  .tipswrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80rpx;
+    padding: 0 28rpx;
     font-size: 26rpx;
     font-weight: 400;
-    color: #ff9700;
-    background-color: #fefaf3;
+    color: #006AFF;
+    background-color: #E6F0FF;
+    image{
+      width: 32rpx;
+      height: 32rpx;
+    }
   }
   .search-zone {
     background-color: #ffffff;
