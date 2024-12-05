@@ -276,7 +276,6 @@ export default {
               } else {
                 this.orderList = [...this.orderList, ...res.list]
               }
-              this.current++
               this.total = res.total
               this.loadOver = this.total <= this.orderList.length
               uni.hideLoading()
