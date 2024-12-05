@@ -1239,12 +1239,17 @@ export default {
 }
 
 .checked-list-item {
+  display: inline-block;
   padding: 10rpx 20rpx;
   border-radius: 24rpx;
   background: #f5f5f5;
   color: #0659ee;
   font-size: 26rpx;
   margin: 20rpx 10rpx;
+  max-width: 160rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .arrow {
