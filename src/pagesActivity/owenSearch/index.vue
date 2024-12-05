@@ -16,13 +16,11 @@
               :focus="focusInput"
               placeholder="请输入收寄件人手机号查询"
             />
-
-            <image
-              v-if="inputValue"
-              class="clearImage"
-              src="https://fscdn.zto.com/fs41/M04/73/11/CgRReWOpSWeAE-hPAAAFszMVGsw806.png"
-              @tap.stop="clearInput"
-            ></image>
+            <view v-if="inputValue" class="clearImage" @tap.stop="clearInput">
+              <image
+                src="https://fscdn.zto.com/fs41/M04/73/11/CgRReWOpSWeAE-hPAAAFszMVGsw806.png"
+              ></image>
+            </view>
           </view>
           <view v-if="inputValue" class="search-Btn" @tap.stop="handleSearch">搜索</view>
         </view>
