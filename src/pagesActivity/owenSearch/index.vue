@@ -16,13 +16,9 @@
               :focus="focusInput"
               placeholder="请输入收寄件人手机号查询"
             />
-
-            <image
-              v-if="inputValue"
-              class="clearImage"
-              src="https://fscdn.zto.com/fs41/M04/73/11/CgRReWOpSWeAE-hPAAAFszMVGsw806.png"
-              @tap.stop="clearInput"
-            ></image>
+            <view v-if="inputValue" class="clearImage" @tap.stop="clearInput">
+              <image src="https://fscdn.zto.com/fs41/M04/73/11/CgRReWOpSWeAE-hPAAAFszMVGsw806.png"></image>
+            </view>
           </view>
           <view v-if="inputValue" class="search-Btn" @tap.stop="handleSearch">搜索</view>
         </view>
@@ -37,11 +33,12 @@
                     <image class="ztoLogo" :src="getExpressImage(item.expressNo)"></image>
                     <text class="billCode-num">{{ item.billCode || '' }}</text>
                     <image
+                      v-if="item.billCode"
                       class="copy"
                       src="https://fscdn.zto.com/fs41/M03/0E/53/CgRRbWZrrWOABpK1AAABht5MBKQ458.png"
                     ></image>
                   </view>
-                  <view class="state">{{ item.statusName }}</view>
+                  <view v-if="item.statusName" class="state">{{ item.statusName }}</view>
                 </view>
                 <view class="userInfo ellipsis">
                   <text class="name">{{ item.sendAddress.name }}</text>
@@ -155,7 +152,6 @@ export default {
     }
     if (options.searchKey) {
       this.inputValue = searchKey
-      this.handleSearch()
     }
   },
   /**
@@ -165,6 +161,9 @@ export default {
     this.focusInput = true
     const loginRes = await this.$handleUserLogin()
     this.isLogin = !loginRes
+    if (loginRes) {
+      this.handleSearch()
+    }
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作

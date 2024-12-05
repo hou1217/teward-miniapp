@@ -12,7 +12,7 @@
                 v-model="item.name"
                 class="input"
                 :data-index="index"
-                maxlength="32"
+                maxlength="50"
                 placeholder-class="place-holder"
                 placeholder="请输入真实姓名"
               />
@@ -429,7 +429,7 @@ export default {
         return
       }
       if (isBlank(item.name)) {
-        showTip('姓名长度为1~32位', '', 2000)
+        showTip('姓名长度为1~50位', '', 2000)
         return
       }
       let realList = this.realList
