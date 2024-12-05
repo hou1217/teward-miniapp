@@ -665,6 +665,9 @@ export default {
           app.globalData.store.getters.grayMap.mfaGray
         this.init(options)
         this.getWeChatUserInfo()
+        if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForSearchingCode) {
+          this.list = [quickList.quickSend, quickList.inviteOrders, quickList.sendCode, quickList.queryOdeNew]
+        }
       } else if (options.action === 'openKeFu') {
         uni.navigateTo({
           url: '/pages/authorization/authorization?action=openKeFu'
