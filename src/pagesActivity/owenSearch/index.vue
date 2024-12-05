@@ -38,7 +38,7 @@
                       src="https://fscdn.zto.com/fs41/M03/0E/53/CgRRbWZrrWOABpK1AAABht5MBKQ458.png"
                     ></image>
                   </view>
-                  <view class="state">{{ item.statusName }}</view>
+                  <view v-if="item.statusName" class="state">{{ item.statusName }}</view>
                 </view>
                 <view class="userInfo ellipsis">
                   <text class="name">{{ item.sendAddress.name }}</text>
@@ -152,7 +152,6 @@ export default {
     }
     if (options.searchKey) {
       this.inputValue = searchKey
-      this.handleSearch()
     }
   },
   /**
@@ -162,6 +161,9 @@ export default {
     this.focusInput = true
     const loginRes = await this.$handleUserLogin()
     this.isLogin = !loginRes
+    if(loginRes){
+      this.handleSearch()
+    }
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作
