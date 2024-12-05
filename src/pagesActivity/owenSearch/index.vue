@@ -33,6 +33,7 @@
                     <image class="ztoLogo" :src="getExpressImage(item.expressNo)"></image>
                     <text class="billCode-num">{{ item.billCode || '' }}</text>
                     <image
+                      v-if="item.billCode"
                       class="copy"
                       src="https://fscdn.zto.com/fs41/M03/0E/53/CgRRbWZrrWOABpK1AAABht5MBKQ458.png"
                     ></image>
