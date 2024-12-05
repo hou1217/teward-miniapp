@@ -4,7 +4,7 @@
       <view class="search-area">
         <view v-if="showTips" class="tipswrap">
           <text>提示：仅支持查询您在该商家下打单发货的订单</text>
-          <image src="https://fscdn.zto.com/fs41/M02/E6/45/CgRRbWdRCdqACijdAAAClKb44X0690.png" @click="onClosedTips"/>
+          <image src="https://fscdn.zto.com/fs41/M02/E6/45/CgRRbWdRCdqACijdAAAClKb44X0690.png" @click="onClosedTips" />
         </view>
         <view class="search-zone">
           <view class="search-inner">
@@ -27,7 +27,7 @@
           <view v-if="inputValue" class="search-Btn" @tap.stop="handleSearch">搜索</view>
         </view>
       </view>
-      <view class="content-list" :style="{paddingTop: showTips?'100rpx': '20rpx'}">
+      <view class="content-list" :style="{ paddingTop: showTips ? '100rpx' : '20rpx' }">
         <scroll-view class="scroll-view" :scroll-y="true">
           <view v-for="(item, index) in orderList" :key="index" class="orderItem">
             <view class="orderCon">
@@ -208,7 +208,7 @@ export default {
     }
   },
   methods: {
-    onClosedTips(){
+    onClosedTips() {
       this.showTips = false
     },
     handleSearch() {
