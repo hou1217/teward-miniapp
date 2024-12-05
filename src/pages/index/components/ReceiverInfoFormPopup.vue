@@ -6,7 +6,7 @@
 				<view class="form-wrapper">
 					<view class="form-item">
 						<text class="form-title">姓名</text>
-						<input v-model="form.name" class="form-input" />
+						<input v-model="form.name" maxlength="50" class="form-input" />
 					</view>
 					<view class="form-item">
 						<text class="form-title">电话</text>

@@ -366,8 +366,8 @@ export default {
     inputName(e) {
       let val = e.trim()
       val = filterSpace(filterEmoji(val))
-      if (val && val.length > 15) {
-        val = val.slice(0, 15)
+      if (val && val.length > 50) {
+        val = val.slice(0, 50)
       }
       this.$set(this.modifyForm, 'name', val)
     },
