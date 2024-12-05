@@ -161,7 +161,7 @@ export default {
     this.focusInput = true
     const loginRes = await this.$handleUserLogin()
     this.isLogin = !loginRes
-    if(loginRes){
+    if (loginRes) {
       this.handleSearch()
     }
   },
