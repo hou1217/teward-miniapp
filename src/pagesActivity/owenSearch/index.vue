@@ -2,6 +2,10 @@
   <block>
     <view class="phoneSearch">
       <view class="search-area">
+        <view v-if="showTips" class="tipswrap">
+          <text>提示：仅支持查询您在该商家下打单发货的订单</text>
+          <image src="https://fscdn.zto.com/fs41/M02/E6/45/CgRRbWdRCdqACijdAAAClKb44X0690.png" @click="onClosedTips"/>
+        </view>
         <view class="search-zone">
           <view class="search-inner">
             <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
@@ -23,20 +27,15 @@
           <view v-if="inputValue" class="search-Btn" @tap.stop="handleSearch">搜索</view>
         </view>
       </view>
-      <view class="content-list">
+      <view class="content-list" :style="{paddingTop: showTips?'100rpx': '20rpx'}">
         <scroll-view class="scroll-view" :scroll-y="true">
           <view v-for="(item, index) in orderList" :key="index" class="orderItem">
-            <view class="orderTitle flexBetween">
-              <view>打印时间：{{ item.printDate }}</view>
-            </view>
-
             <view class="orderCon">
               <view class="orderDetail">
                 <view class="flexBetween">
                   <view class="billCode flexBetween" @tap.stop.prevent="copyValue(item.billCode)">
                     <image class="ztoLogo" :src="getExpressImage(item.expressNo)"></image>
-                    <!-- 									<text v-if="item.expressNo != 'ZTO'" style="width: 150rpx">{{ item.expressName }}</text> -->
-                    <text class="billCode-num">{{ item.billCode }}</text>
+                    <text class="billCode-num">{{ item.billCode || '' }}</text>
                     <image
                       class="copy"
                       src="https://fscdn.zto.com/fs41/M03/0E/53/CgRRbWZrrWOABpK1AAABht5MBKQ458.png"
@@ -143,7 +142,8 @@ export default {
       inputValue: '',
       // 授权弹窗
       loadOver: false, // 数据是否全部加载
-      encryptId: ''
+      encryptId: '',
+      showTips: true
     }
   },
   /**
@@ -208,6 +208,9 @@ export default {
     }
   },
   methods: {
+    onClosedTips(){
+      this.showTips = false
+    },
     handleSearch() {
       this.firstPageOrderList()
     },
