@@ -170,8 +170,6 @@ export default {
    */
   onPullDownRefresh() {
     this.setData({
-      // 是否搜索
-      orderList: [],
       // 订单列表
       current: 1,
       // 当前页数
@@ -251,7 +249,6 @@ export default {
     },
     firstPageOrderList() {
       this.current = 1
-      this.orderList = []
       this.loadOver = false
       this.searchOrderList()
     },
@@ -286,10 +283,12 @@ export default {
               title: res.message,
               icon: 'none'
             })
+            this.orderList = []
           }
         })
       } catch (error) {
         uni.hideLoading()
+        this.orderList = []
       }
     },
 
