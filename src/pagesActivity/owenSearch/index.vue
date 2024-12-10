@@ -40,9 +40,9 @@
                   </view>
                   <view v-if="item.statusName" class="state">{{ item.statusName }}</view>
                 </view>
-                <view class="userInfo ellipsis">
-                  <text class="name">{{ item.sendAddress.name }}</text>
-                  <text class="phone">{{ item.sendAddress.mobile }}</text>
+                <view class="userInfo">
+                  <view class="name ellipsis">{{ item.sendAddress.name }}</view>
+                  <view class="phone ellipsis">{{ item.sendAddress.mobile }}</view>
                 </view>
                 <view class="address">
                   {{ item.sendAddress.prov }}{{ item.sendAddress.city }}{{ item.sendAddress.area
@@ -52,7 +52,7 @@
               <view class="orderState">
                 <view class="operationBtn">
                   <button class="share-btn" open-type="share" :data-item="item">分享</button>
-                  <view class="seeLogistics" @tap="onExpress(item)">查看物流</view>
+                  <view v-if="item.billCode" class="seeLogistics" @tap="onExpress(item)">查看物流</view>
                 </view>
               </view>
             </view>
@@ -170,8 +170,6 @@ export default {
    */
   onPullDownRefresh() {
     this.setData({
-      // 是否搜索
-      orderList: [],
       // 订单列表
       current: 1,
       // 当前页数
@@ -251,7 +249,6 @@ export default {
     },
     firstPageOrderList() {
       this.current = 1
-      this.orderList = []
       this.loadOver = false
       this.searchOrderList()
     },
@@ -286,10 +283,12 @@ export default {
               title: res.message,
               icon: 'none'
             })
+            this.orderList = []
           }
         })
       } catch (error) {
         uni.hideLoading()
+        this.orderList = []
       }
     },
 
