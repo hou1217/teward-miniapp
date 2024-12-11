@@ -59,7 +59,8 @@
           </view>
           <view v-if="orderList.length === 0 && !isLogin" class="noData">
             <image src="https://fscdn.zto.com/fs21/M00/35/6A/CgRRhGFNaWKADJcoAACmLfaOt1w378.png"></image>
-            <view>未查询到快递数据，请核对该手机号是否正确</view>
+            <view v-if="inputValue">未查询到快递数据，请核对该手机号是否正确</view>
+            <view v-else>请输入收寄件人手机号查询</view>
           </view>
         </scroll-view>
         <view v-if="orderList.length !== 0">
@@ -161,9 +162,6 @@ export default {
     this.focusInput = true
     const loginRes = await this.$handleUserLogin()
     this.isLogin = !loginRes
-    if (loginRes) {
-      this.handleSearch()
-    }
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作
