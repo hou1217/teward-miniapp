@@ -665,6 +665,9 @@ export default {
           app.globalData.store.getters.grayMap.mfaGray
         this.init(options)
         this.getWeChatUserInfo()
+        if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForSearchingCode) {
+          this.list = [quickList.quickSend, quickList.inviteOrders, quickList.sendCode, quickList.queryOdeNew]
+        }
       } else if (options.action === 'openKeFu') {
         uni.navigateTo({
           url: '/pages/authorization/authorization?action=openKeFu'
@@ -1481,6 +1484,13 @@ export default {
             url: `/pagesPackage/orderToBus/orderToBus?sendingCodeId=${obj.id}&businessUserId=${obj.creator}`
           })
         },
+        // 扫（为他人查件）的二维码
+        search: () => {
+          // 跳转到下单页面 扫描到的url中的id对应的值作为参数
+          uni.reLaunch({
+            url: `/pagesActivity/owenSearch/index?encryptId=${obj.id}`
+          })
+        },
         // 扫共享面单账号处理
         sheetsharecode: async () => {
           const loginRes = await this.handleUserAuth()
@@ -1584,6 +1594,7 @@ export default {
         const arr = newScene[i].split(':')
         obj[arr[0]] = arr[1]
       }
+      console.log('obj', obj)
       const cusType = obj?.type || ''
       if (!cusType) return
       if (handleType[cusType]) {

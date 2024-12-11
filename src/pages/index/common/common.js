@@ -247,5 +247,14 @@ export const quickList = {
     imageUrl: 'https://fscdn.zto.com/fs41/M04/81/5C/CgRReWTsK6KAVXQSAAAKn3TtIAE540.png',
     url: '/pagesPackage/queryCode/queryCode',
     eventId: 'query_ode'
+  },
+  queryOdeNew: {
+    key: 'queryOde',
+    title: '查件码',
+    mustLogin: true,
+    detail: '',
+    imageUrl: 'https://fscdn.zto.com/fs41/M04/81/5C/CgRReWTsK6KAVXQSAAAKn3TtIAE540.png',
+    url: '/pagesActivity/queryCodeForOther/queryCodeForOther',
+    eventId: 'query_ode'
   }
 }

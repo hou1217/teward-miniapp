@@ -195,6 +195,7 @@ export default {
             align-items: center;
             width: 100%;
             .receivename {
+              max-width: 280rpx;
               font-size: 28rpx;
               font-weight: bold;
               color: #000000;

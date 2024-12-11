@@ -143,6 +143,10 @@ export default {
         color: #1f2835;
         font-size: 28rpx;
         .name {
+          max-width: 160rpx;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
         }
         .phone {
           margin-left: 20rpx;

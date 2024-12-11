@@ -25,3 +25,19 @@ export const pageCustomerProblemExpressApi = params => {
 export const listProblemExpressTypeApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/problemExpress/listProblemExpressType`, { data: params }, '1')
 }
+
+/**
+ * 查询查件码分享人订单
+ * @param params
+ */
+export const querySearchingCodeOrderListApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/querySearchingCodeOrderList`, { data: params }, '1')
+}
+
+/**
+ * 生成查件码
+ * @param params
+ */
+export const generateSearchingCodeApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/generateSearchingCode`, { data: params }, '1')
+}

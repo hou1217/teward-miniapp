@@ -70,8 +70,8 @@ export default {
       const name = this.address.receiverName
       if (!name) {
         msg = '请填写姓名'
-      } else if (name && name.length > 16) {
-        msg = '姓名不能超过16个字'
+      } else if (name && name.length > 50) {
+        msg = '姓名不能超过50个字'
       }
       if (msg) {
         uni.showToast({
