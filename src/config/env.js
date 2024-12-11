@@ -14,5 +14,5 @@ const ENV = {
 }
 exports.CON_ENV = ENV
 exports.env = {
-  env: ENV.TEST3
+  env: ENV.PRO
 }
