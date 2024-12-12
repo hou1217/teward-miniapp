@@ -18,7 +18,7 @@
               <text>姓名</text>
             </view>
             <view class="formCon">
-              <input :value="name" data-type="name" maxlength="10" placeholder="请输入姓名" @input="handleInputValue" />
+              <input :value="name" data-type="name" maxlength="50" placeholder="请输入姓名" @input="handleInputValue" />
             </view>
           </view>
 
@@ -209,9 +209,7 @@
 import region from '../../../components/region/region'
 // pagesPackage/agentModel/applyAgent/applyAgent.js
 import { addSupplierAgentRelationship, miniUpdateAgentInfo } from '../../../utils/service'
-import {
-  getCustomerUserInfo
-} from '@/api/userInfo'
+import { getCustomerUserInfo } from '@/api/userInfo'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
