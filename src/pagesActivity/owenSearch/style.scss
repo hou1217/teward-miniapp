@@ -399,7 +399,6 @@ page {
 .orderDetail {
   font-size: 26rpx;
   padding: 20rpx;
-  border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
 }
 
 .billCode {
@@ -434,6 +433,7 @@ page {
 
 .orderState {
   padding: 20rpx 30rpx;
+  border-top: 2rpx solid rgba(0, 0, 0, 0.1);
   .operationBtn {
     display: flex;
     align-items: center;
@@ -446,11 +446,10 @@ page {
   padding: 0 6rpx;
   font-size: 20rpx;
   border-radius: 8rpx;
-  line-height: 36rpx;
+  line-height: 34rpx;
   color: #006AFF;
   text-align: right;
   border: 1rpx solid #006AFF;
-  box-sizing: border-box;
 }
 .share-btn {
   width: 166rpx;
