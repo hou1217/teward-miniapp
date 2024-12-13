@@ -224,6 +224,7 @@ export default {
       this.$refs[`datetime-${index}`][0].show()
     },
     submit() {
+      getApp().globalData.zcatTrack('问题件回复', '提交')
       let hasError = false
       const params = {}
       const filter = this.reasonList.filter(item => item.isChecked)
@@ -356,6 +357,11 @@ export default {
           noConflict: true
         })
         if (res.status) {
+          getApp().globalData.zcatTrack(
+            '问题件回复成功',
+            `${this.orderInfo.billCode}||${this.problemNo}`,
+            dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss')
+          )
           uni.showToast({
             title: '回复成功',
             icon: 'none',

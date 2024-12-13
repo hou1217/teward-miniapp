@@ -27,9 +27,7 @@
 
 <script>
 // pagesPackage/center/page/addShop/addShop.js
-import {
-  getShopsBaseInfoApi
-} from '@/api/print/print'
+import { getShopsBaseInfoApi } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
@@ -128,7 +126,9 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
+  async onLoad(options) {
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
     this.getShopList()
   },
   methods: {
