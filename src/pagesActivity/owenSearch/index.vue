@@ -49,10 +49,10 @@
                   }}{{ item.sendAddress.address }}
                 </view>
               </view>
-              <view class="orderState">
+              <view v-if="item.billCode" class="orderState">
                 <view class="operationBtn">
                   <button class="share-btn" open-type="share" :data-item="item">分享</button>
-                  <view v-if="item.billCode" class="seeLogistics" @tap="onExpress(item)">查看物流</view>
+                  <view class="seeLogistics" @tap="onExpress(item)">查看物流</view>
                 </view>
               </view>
             </view>

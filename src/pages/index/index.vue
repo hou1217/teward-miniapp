@@ -680,6 +680,10 @@ export default {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
+      } else if (options.action === 'openAfterSaleTwo') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
+        })
       } else if (options.action === 'openProblemList') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openProblemList&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
@@ -1278,6 +1282,14 @@ export default {
         url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
       })
     },
+    // 微信群短链进售后列表
+    goAfterSaleTwo(options) {
+      uni.reLaunch({
+        url: `/my/afterSalesList/index?from=afterSales&type=${options.type || ''}&action=${options.action}&wxRoomId=${
+          options.wxRoomId
+        }&wxRoomName=${res.result.wxRoomName}`
+      })
+    },
     goAfterSale(options) {
       app.globalData.zcatTrack('售后-售后列表-卡片跳转售后列表', options.wxRoomId)
       getWxRoomBoundUserInfoApi({
@@ -1329,6 +1341,8 @@ export default {
         await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
+      } else if (options.action === 'openAfterSaleTwo') {
+        await this.goAfterSaleTwo(options)
       } else if (options.action === 'openAfterDetail') {
         await this.goAfterSaleDetail(options)
       } else if (options.action === 'openUploadClaim') {
