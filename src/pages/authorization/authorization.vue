@@ -317,7 +317,7 @@ export default {
       const tp = type ? `&type=${type}` : ''
       const mp = middlePageParams ? `&middlePageParams=${middlePageParams}` : ''
 
-      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}${tp}${st}${gId}${tk}${mp}`
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}${tp}${mp}`
       uni.navigateTo({
         url
       })
