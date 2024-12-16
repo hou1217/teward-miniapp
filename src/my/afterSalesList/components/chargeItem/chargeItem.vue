@@ -73,6 +73,21 @@
         ><text>{{ cancelText(item) }}</text></view
       >
     </view>
+    <view
+      v-if="
+        ['check_goods_weight'].includes(item.orderTypeCode) &&
+          ((item.goodsWightPicStatus && [1, 2, 3, 4, 5].includes(item.goodsWightPicStatus)) ||
+            item.goodsWightPicStatus === 0)
+      "
+      class="bottomView"
+    >
+      <view
+        class="detail"
+        :class="[2, 3, 4, 5].includes(item.goodsWightPicStatus) ? 'item-txt-gray' : ''"
+        @tap.stop="onWeightPicClick(item)"
+        ><text>重量截图</text></view
+      >
+    </view>
   </view>
 </template>
 <script>
@@ -100,6 +115,10 @@ export default {
       default: 0
     },
     range: {
+      type: Array,
+      default: () => []
+    },
+    orderType: {
       type: Array,
       default: () => []
     }
@@ -196,6 +215,9 @@ export default {
       uni.navigateTo({
         url
       })
+    },
+    onWeightPicClick(item) {
+      this.$emit('onWeightPicClick', item)
     }
   }
 }

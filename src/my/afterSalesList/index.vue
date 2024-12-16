@@ -99,6 +99,8 @@
               :item="item"
               :itemIndex="index"
               :range="range"
+              :orderType="orderType"
+              @onWeightPicClick="onWeightPicClick"
               @onCancelClick="onCancelClick"
               @skanDetail="skanDetail"
               @changeTipsStatus="changeTipsStatus"
@@ -139,7 +141,13 @@ import { getPlatform } from '@/utils/compatible'
 import { AFTERSALESTYPES, AFTERSALESSTATUS } from '@/constants/constants'
 import chargeItem from './components/chargeItem/chargeItem'
 import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
-import { gainWorkOrderListApi, getMerchantEnumMapApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import {
+  gainWorkOrderListApi,
+  getMerchantEnumMapApi,
+  createWorkOrderApi,
+  queryGoodsWeightPicApi,
+  validateClaimsPermissionApi
+} from '@/utils/afterSaleApi'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip, isNumber } from '@/utils/util'
@@ -218,7 +226,12 @@ export default {
       total: 0,
       isFistLoading: true,
       topH: 180,
-      groupId: ''
+      groupId: '',
+      options: {},
+      timeId: null,
+      clockTime: 0,
+      isCircleQueryWeightScreenshot: false,
+      orderType: []
     }
   },
   computed: {
@@ -241,7 +254,7 @@ export default {
     }
   },
   onLoad(options) {
-    console.log('options', options)
+    console.log('----afterSalesList-options', options)
     console.log('AFTERSALESTYPES=====', AFTERSALESTYPES)
     if (options.search) {
       this.search = options.search
@@ -366,6 +379,34 @@ export default {
         this.channelType = null
         this.channelName = '全部'
       }
+    } else if (options.middlePageParams) {
+      getApp().globalData.zcatTrack('工单列表', '查重截图工单')
+      let queryObj = decodeURIComponent(options.middlePageParams)
+      queryObj = JSON.parse(queryObj)
+      // const queryObj = JSON.parse(options.middlePageParams)
+      console.log('----afterSalesList-options2:', queryObj)
+      options = {
+        ...options,
+        ...queryObj
+      }
+      this.afterSalesTypeName = '查重量'
+      const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+      salesTypes.forEach(item => {
+        if (['check_goods_weight'].includes(item.enumKey)) {
+          this.$set(item, 'selected', true)
+        } else {
+          this.$set(item, 'selected', false)
+        }
+      })
+      this.afterSalesTypes = salesTypes
+      this.channelType = null
+      this.channelName = '全部'
+      if (options.billCode) {
+        this.search = options.billCode
+      }
+      if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
+        this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
+      }
     }
     if (options.range) {
       this.activeIndex = 2
@@ -382,6 +423,8 @@ export default {
     }
     this.groupId = options.groupId || ''
     this.platform = getPlatform()
+    this.options = options
+    console.log('----afterSalesList-options1:', options)
   },
   async onShow() {
     console.log('uiuiiuuiiuiiui')
@@ -467,6 +510,7 @@ export default {
       }
       const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
+      this.orderType = orderType || []
       let orderSourceList = []
       if (!this.channelType) {
         orderSourceList = []
@@ -514,7 +558,7 @@ export default {
           let list = result.data || []
           const isArr = list && Array.isArray(list)
           list = isArr ? list : []
-          list = list.map(item => {
+          list = list.map((item, index) => {
             if (item.orderStartTime) {
               item.orderStartTime = dayjs(item.orderStartTime).format('YYYY-MM-DD HH:mm:ss')
             }
@@ -522,13 +566,17 @@ export default {
               item.processNodeTime = dayjs(item.processNodeTime).format('YYYY-MM-DD HH:mm:ss')
             }
 
-            return { ...item }
+            return { ...item, newIndex: index }
           })
           // console.log('-----0:', list)
           this.total = result.total
           uni.hideLoading()
+          content = content.concat(list)
+          content = content.map((item, index) => {
+            return { ...item, newIndex: index }
+          })
           setTimeout(() => {
-            this.listData = content.concat(list)
+            this.listData = content
             this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
           }, 500)
         })
@@ -717,11 +765,45 @@ export default {
       this.handleSearch()
     },
     // 查看详情
-    skanDetail(e) {
+    skanGoDetail(e) {
       if (!(e && e.billCode)) return
       uni.navigateTo({
         url: `${this.$urls.SALESDETAILS}?billCode=${e.billCode}&workCode=${e.workCode}`
       })
+    },
+    skanDetail(row) {
+      const that = this
+      // 只有引流的 查重类型、去详情校验权限，其他情况去原逻辑
+      if (that.options && this.options.scene === 'checkGoodsWight') {
+        that.goSkanWeightDetail(row)
+        return
+      }
+      that.skanGoDetail(row)
+    },
+    async goSkanWeightDetail(row) {
+      try {
+        const { result } = await validateClaimsPermissionApi({ billCode: row.billCode })
+        if (result) {
+          if (result.hasPermission) {
+            uni.navigateTo({
+              url: `${this.$urls.SALESDETAILS}?middlePageParams=${options.middlePageParams}`
+            })
+          } else if (result.needAuthNickname) {
+            uni.navigateTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.groupId ||
+                ''}&billCode=${this.options.billCode}&workCode=${this.options.workCode || ''}&scene=${this.options
+                .scene || ''}`
+            })
+          } else {
+            // 暂无权限
+            showTip('您暂无权限', '', 2000)
+          }
+        } else {
+          showTip(error.message || '网络异常，请稍后重试', '', 2000)
+        }
+      } catch (error) {
+        showTip(error.message || '网络异常，请稍后重试', '', 2000)
+      }
     },
     // 扫一扫
     onCodeScan() {
@@ -892,6 +974,117 @@ export default {
       })
       const { itemIndex, ...item } = newItem
       this.$set(this.listData, itemIndex, item)
+    },
+    destroyed() {
+      const that = this
+      clearInterval(that.timeId)
+      that.timeId = null
+    },
+    // 查重截图预览
+    onWeightPicClick(row) {
+      getApp().globalData.zcatTrack('工单列表', '查重截图')
+      if (
+        row.goodsWightPicStatus === 2 &&
+        row.goodsWightPicStatus === 3 &&
+        row.goodsWightPicStatus === 4 &&
+        row.goodsWightPicStatus === 5
+      ) {
+        getApp().globalData.zcatTrack('工单列表', '查重截图置灰')
+        showTip(row.goodsWeightPicStatusDesc, '', 2000)
+        return
+      }
+
+      if (this.isCircleQueryWeightScreenshot) return
+      this.isCircleQueryWeightScreenshot = true
+      this.timeQueryCircleWeightPic(row)
+    },
+    queryGoodsWeightPic(row) {
+      return new Promise((resolve, reject) => {
+        queryGoodsWeightPicApi({
+          billCode: row.billCode || '',
+          workCode: row.workCode || ''
+        })
+          .then(data => {
+            resolve(data)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
+    },
+    // 轮询查重截图
+    timeQueryCircleWeightPic(row) {
+      const that = this
+      clearInterval(that.timeId)
+      let time = 30
+      that.timeId = setInterval(async () => {
+        that.clockTime = --time
+        const tempRow = JSON.parse(JSON.stringify(row))
+        console.log('-----clockTime0:', that.clockTime)
+        console.log('-----tempRow:', tempRow)
+        try {
+          const { message, result } = await that.queryGoodsWeightPic(tempRow)
+          if (result) {
+            const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
+            if (goodsWightPicStatus === 1) {
+              getApp().globalData.zcatTrack('工单列表', '查重截图展示')
+              clearInterval(that.timeId)
+              that.timeId = null
+              that.clockTime = 0
+              that.isCircleQueryWeightScreenshot = false
+              that.previewPic(goodsWeightPicUrl)
+              const newItem = {
+                ...row,
+                ...result
+              }
+              this.$set(this.listData, row.newIndex, newItem)
+              return
+            }
+            if (goodsWightPicStatus === 0) {
+              if (this.clockTime <= 0) {
+                clearInterval(that.timeId)
+                that.timeId = null
+                that.clockTime = 0
+                that.isCircleQueryWeightScreenshot = false
+                showTip('系统繁忙，请稍后重试', '', 2000)
+              } else {
+                that.timeQueryCircleWeightPic(row)
+              }
+              return
+            }
+            const newItem = {
+              ...row,
+              ...result
+            }
+            that.$set(this.listData, row.newIndex, newItem)
+            that.isCircleQueryWeightScreenshot = false
+            showTip(goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
+            return
+          }
+          clearInterval(that.timeId)
+          that.timeId = null
+          that.clockTime = 0
+          that.isCircleQueryWeightScreenshot = false
+          showTip(message || '系统繁忙，请稍后重试', '', 2000)
+        } catch (error) {
+          clearInterval(that.timeId)
+          that.timeId = null
+          that.clockTime = 0
+          that.isCircleQueryWeightScreenshot = false
+          showTip(error.message || '系统繁忙，请稍后重试', '', 2000)
+        }
+      }, 1000)
+    },
+    previewPic(e) {
+      if (e) {
+        const arr = [e]
+        const imgArr = JSON.parse(JSON.stringify(arr))
+        uni.previewImage({
+          current: 0,
+          urls: imgArr,
+          loop: false
+        })
+      }
     }
   }
 }

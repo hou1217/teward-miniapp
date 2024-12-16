@@ -106,12 +106,21 @@
           // width: 65px;
           margin-right: 10rpx;
           // height: 20px;
+          &.item-name-black {
+            color: #1f2835;
+          }
         }
         .item-txt {
           flex: 1;
           // height: 20rpx;
           display: flex;
           align-items: center;
+          &.item-txt-blue {
+            color: #006aff;
+            &.item-txt-gray {
+              color: #999;
+            }
+          }
         }
         .copy-info {
           width: 20rpx;

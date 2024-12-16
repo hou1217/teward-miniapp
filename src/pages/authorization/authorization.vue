@@ -80,6 +80,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    console.log('-------authorization-otions:', options)
     this.onLoadClone3389(options)
     this.$handleUserLogin(false)
   },
