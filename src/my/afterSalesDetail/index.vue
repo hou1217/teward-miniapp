@@ -42,6 +42,23 @@
               <view class="item-name">受理网点:</view>
               <view class="item-txt">{{ afterSalesDetail.acceptSite ? afterSalesDetail.acceptSite : '-' }}</view>
             </view>
+            <view
+              v-if="
+                ['check_goods_weight'].includes(afterSalesDetail.orderType) &&
+                  ((afterSalesDetail.goodsWightPicStatus &&
+                    [1, 2, 3, 4, 5].includes(afterSalesDetail.goodsWightPicStatus)) ||
+                    afterSalesDetail.goodsWightPicStatus === 0)
+              "
+              class="item itemTop"
+            >
+              <view class="item-name item-name-black">重量截图:</view>
+              <view
+                class="item-txt item-txt-blue"
+                :class="[2, 3, 4, 5].includes(afterSalesDetail.goodsWightPicStatus) ? 'item-txt-gray' : ''"
+                @tap="onWeightPicClick(afterSalesDetail)"
+                >查看</view
+              >
+            </view>
           </view>
         </view>
       </view>
@@ -133,7 +150,7 @@ import footerBtns from './components/footerBtns/index'
 import { copyInfo, showTip } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
-import { createWorkOrderApi, showWorkOrderDetailApi } from '@/utils/afterSaleApi'
+import { createWorkOrderApi, showWorkOrderDetailApi, queryGoodsWeightPicApi } from '@/utils/afterSaleApi'
 import { TASKSTEPS } from '@/constants/constants'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -154,7 +171,11 @@ export default {
       isLogin: false,
       afterSalesDetail: {},
       isLoading: false,
-      timeoutId: null
+      timeoutId: null,
+
+      timeId: null,
+      clockTime: 0,
+      isCircleQueryWeightScreenshot: false
     }
   },
   onBackPress(options) {
@@ -411,6 +432,114 @@ export default {
       uni.navigateTo({
         url: this.$urls.PREVIEWMEDIA
       })
+    },
+    destroyed() {
+      const that = this
+      clearInterval(that.timeId)
+      that.timeId = null
+    },
+    // 查重截图预览
+    onWeightPicClick(row) {
+      if (
+        row.goodsWightPicStatus === 2 &&
+        row.goodsWightPicStatus === 3 &&
+        row.goodsWightPicStatus === 4 &&
+        row.goodsWightPicStatus === 5
+      ) {
+        showTip(row.goodsWeightPicStatusDesc, '', 2000)
+        return
+      }
+
+      if (this.isCircleQueryWeightScreenshot) return
+      this.isCircleQueryWeightScreenshot = true
+      this.timeQueryCircleWeightPic(row)
+    },
+    queryGoodsWeightPic(row) {
+      return new Promise((resolve, reject) => {
+        queryGoodsWeightPicApi({
+          billCode: row.billCode || '',
+          workCode: row.workCode || ''
+        })
+          .then(data => {
+            resolve(data)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
+    },
+    // 轮询查重截图
+    timeQueryCircleWeightPic(row) {
+      const that = this
+      clearInterval(that.timeId)
+      let time = 30
+      that.timeId = setInterval(async () => {
+        that.clockTime = --time
+        const tempRow = JSON.parse(JSON.stringify(row))
+        console.log('-----clockTime0:', that.clockTime)
+        console.log('-----tempRow:', tempRow)
+        try {
+          const { message, result } = await that.queryGoodsWeightPic(tempRow)
+          if (result) {
+            const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
+            if (goodsWightPicStatus === 1) {
+              clearInterval(that.timeId)
+              that.timeId = null
+              that.clockTime = 0
+              that.isCircleQueryWeightScreenshot = false
+              that.previewPic(goodsWeightPicUrl)
+              const newItem = {
+                ...tempRow,
+                ...result
+              }
+              this.$set(this, 'afterSalesDetail', newItem)
+              return
+            }
+            if (goodsWightPicStatus === 0) {
+              if (this.clockTime <= 0) {
+                clearInterval(that.timeId)
+                that.timeId = null
+                that.clockTime = 0
+                that.isCircleQueryWeightScreenshot = false
+                showTip('系统繁忙，请稍后重试', '', 2000)
+              } else {
+                that.timeQueryCircleWeightPic(row)
+              }
+              return
+            }
+            const newItem = {
+              ...tempRow,
+              ...result
+            }
+            this.$set(this, 'afterSalesDetail', newItem)
+            that.isCircleQueryWeightScreenshot = false
+            showTip(goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
+            return
+          }
+          clearInterval(that.timeId)
+          that.timeId = null
+          that.clockTime = 0
+          that.isCircleQueryWeightScreenshot = false
+          showTip(message || '系统繁忙，请稍后重试', '', 2000)
+        } catch (error) {
+          clearInterval(that.timeId)
+          that.timeId = null
+          that.clockTime = 0
+          that.isCircleQueryWeightScreenshot = false
+          showTip(error.message || '系统繁忙，请稍后重试', '', 2000)
+        }
+      }, 1000)
+    },
+    previewPic(e) {
+      if (e) {
+        const arr = [e]
+        const imgArr = JSON.parse(JSON.stringify(arr))
+        uni.previewImage({
+          current: 0,
+          urls: imgArr,
+          loop: false
+        })
+      }
     }
   }
 }

@@ -80,6 +80,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    console.log('-------authorization-otions:', options)
     this.onLoadClone3389(options)
     this.$handleUserLogin(false)
   },
@@ -303,6 +304,10 @@ export default {
       const billCode = this.options.billCode
       const workCode = this.options.workCode
       const shevlesCode = this.options.shevlesCode
+      const selectType = this.options.selectType
+      const groupId = this.options.groupId
+      const token = this.options.token
+
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
       const sc = scene ? (from ? `&scene=${scene}` : `?scene=${scene}`) : ''
       const ac = action ? `?action=${action}` : ''
@@ -312,7 +317,11 @@ export default {
       const bc = billCode ? `&billCode=${billCode}` : ''
       const shc = shevlesCode ? `?shevlesCode=${shevlesCode}` : ''
       const tp = type ? `&type=${type}` : ''
-      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}${tp}`
+      const st = selectType ? `&selectType=${selectType}` : ''
+      const gId = groupId ? `&groupId=${groupId}` : ''
+      const tk = token ? `&token=${token}` : ''
+
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}${tp}${st}${gId}${tk}`
       uni.navigateTo({
         url
       })
