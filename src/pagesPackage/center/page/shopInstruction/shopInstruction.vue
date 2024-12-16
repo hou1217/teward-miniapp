@@ -66,9 +66,7 @@
 </template>
 
 <script>
-import {
-  getShopsBaseInfoApi
-} from '@/api/print/print'
+import { getShopsBaseInfoApi } from '@/api/print/print'
 import { setJuanPiKey } from '../../../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
@@ -87,13 +85,15 @@ export default {
       remark: ''
     }
   },
-  onLoad(options) {
+  async onLoad(options) {
     this.setData({
       shopId: options.paltformId
     })
     uni.setNavigationBarTitle({
       title: `如何关联${options.paltformName}`
     })
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
     this.getShopList()
   },
   methods: {

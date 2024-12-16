@@ -512,6 +512,7 @@ export default {
       })
     },
     onReply(e) {
+      getApp().globalData.zcatTrack('问题件回复', '回复按钮')
       uni.navigateTo({
         url: `/my/problem-reply/index?problemNo=${e.problemNo}&problemTypeCode=${e.problemTypeCode}`
       })
