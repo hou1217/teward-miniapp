@@ -406,8 +406,10 @@ export default {
       this.orderType = ['check_goods_weight']
       this.btnText = '近31天'
       this.dateType = 'last_month'
+      const format = 'YYYY-MM-DD'
+      const today = new Date()
       this.range = [
-        dayjs(new Date())
+        dayjs(today)
           .add(-30, 'day')
           .format(format),
         dayjs(today).format(format)

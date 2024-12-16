@@ -681,6 +681,7 @@ export default {
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
       } else if (options.middlePageParams) {
+        console.log('----goAfterSaleTwo2:', options)
         getApp().globalData.zcatTrack('首页', '查重引流', '未登录')
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSaleTwo&middlePageParams=${options.middlePageParams}`
@@ -1285,6 +1286,7 @@ export default {
     },
     // 微信群短链进售后列表
     goAfterSaleTwo(options) {
+      console.log('----goAfterSaleTwo1:', options)
       getApp().globalData.zcatTrack('首页', '查重引流', '已登录')
       uni.reLaunch({
         url: `/my/afterSalesList/index?action=openAfterSaleTwo&middlePageParams=${options.middlePageParams}`
@@ -1342,7 +1344,8 @@ export default {
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
       } else if (options.middlePageParams) {
-        await this.goAfterSaleTwo(options)
+        console.log('----goAfterSaleTwo0:', options)
+        this.goAfterSaleTwo(options)
       } else if (options.action === 'openAfterDetail') {
         await this.goAfterSaleDetail(options)
       } else if (options.action === 'openUploadClaim') {
