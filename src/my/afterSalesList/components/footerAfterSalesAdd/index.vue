@@ -37,6 +37,7 @@ export default {
       this.$emit('addAfterSales')
     },
     addFastRefund() {
+      getApp().globalData.zcatTrack('极速理赔', '极速理赔按钮')
       this.$emit('addFastRefund')
     }
   }
