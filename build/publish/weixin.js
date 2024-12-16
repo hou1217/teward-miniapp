@@ -16,7 +16,7 @@ const { getCurrentVersion } = require('./utils')
 
 const version = getCurrentVersion()
 const project = new ci.Project({
-  appid: 'wx68f79cefc696411e',
+  appid: 'wx7786d6a843a21486',
   type: 'miniProgram',
   projectPath: path.join(__dirname, '../../dist/build/mp-weixin'),
   privateKeyPath: path.join(__dirname, './private.key'),
