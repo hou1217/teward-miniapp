@@ -680,9 +680,10 @@ export default {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
-      } else if (options.action === 'openAfterSaleTwo') {
+      } else if (options.middlePageParams) {
+        getApp().globalData.zcatTrack('首页', '查重引流', '未登录')
         uni.navigateTo({
-          url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
+          url: `/pages/authorization/authorization?middlePageParams=${options.middlePageParams}`
         })
       } else if (options.action === 'openProblemList') {
         uni.navigateTo({
@@ -1284,10 +1285,9 @@ export default {
     },
     // 微信群短链进售后列表
     goAfterSaleTwo(options) {
+      getApp().globalData.zcatTrack('首页', '查重引流', '已登录')
       uni.reLaunch({
-        url: `/my/afterSalesList/index?from=afterSales&type=${options.type || ''}&action=${options.action}&wxRoomId=${
-          options.wxRoomId
-        }&wxRoomName=${res.result.wxRoomName}`
+        url: `/my/afterSalesList/index?middlePageParams=${options.middlePageParams}`
       })
     },
     goAfterSale(options) {
@@ -1341,7 +1341,7 @@ export default {
         await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
-      } else if (options.action === 'openAfterSaleTwo') {
+      } else if (options.middlePageParams) {
         await this.goAfterSaleTwo(options)
       } else if (options.action === 'openAfterDetail') {
         await this.goAfterSaleDetail(options)
