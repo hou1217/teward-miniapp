@@ -475,60 +475,62 @@ export default {
       let time = 30
       that.timeId = setInterval(async () => {
         that.clockTime = --time
-        const tempRow = JSON.parse(JSON.stringify(row))
         console.log('-----clockTime0:', that.clockTime)
-        console.log('-----tempRow:', tempRow)
+        const temp = {
+          billCode: row.billCode,
+          workCode: row.workCode || row.workOderCode
+        }
+        console.log('-----tempRow:', temp)
         try {
-          const { message, result } = await that.queryGoodsWeightPic(tempRow)
-          if (result) {
-            const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
-            if (goodsWightPicStatus === 1) {
-              clearInterval(that.timeId)
-              that.timeId = null
-              that.clockTime = 0
-              that.isCircleQueryWeightScreenshot = false
-              that.previewPic(goodsWeightPicUrl)
+          const { message, result, status } = await that.queryGoodsWeightPic(temp)
+          if (status) {
+            if (result) {
+              const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
+              if (goodsWightPicStatus === 1) {
+                clearInterval(that.timeId)
+                that.timeId = null
+                that.clockTime = 0
+                that.isCircleQueryWeightScreenshot = false
+                that.previewPic(goodsWeightPicUrl)
+                const newItem = {
+                  ...tempRow,
+                  ...result
+                }
+                this.$set(this, 'afterSalesDetail', newItem)
+                return
+              }
+              if (goodsWightPicStatus === 0) {
+                if (this.clockTime <= 0) {
+                  that.handleErrorMsg('系统繁忙，请稍后重试')
+                } else {
+                  that.timeQueryCircleWeightPic(row)
+                }
+                return
+              }
               const newItem = {
                 ...tempRow,
                 ...result
               }
               this.$set(this, 'afterSalesDetail', newItem)
+              that.handleErrorMsg(goodsWeightPicStatusDesc)
               return
             }
-            if (goodsWightPicStatus === 0) {
-              if (this.clockTime <= 0) {
-                clearInterval(that.timeId)
-                that.timeId = null
-                that.clockTime = 0
-                that.isCircleQueryWeightScreenshot = false
-                showTip('系统繁忙，请稍后重试', '', 2000)
-              } else {
-                that.timeQueryCircleWeightPic(row)
-              }
-              return
-            }
-            const newItem = {
-              ...tempRow,
-              ...result
-            }
-            this.$set(this, 'afterSalesDetail', newItem)
-            that.isCircleQueryWeightScreenshot = false
-            showTip(goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
+            that.handleErrorMsg('')
             return
           }
-          clearInterval(that.timeId)
-          that.timeId = null
-          that.clockTime = 0
-          that.isCircleQueryWeightScreenshot = false
-          showTip(message || '系统繁忙，请稍后重试', '', 2000)
+          that.handleErrorMsg(message)
         } catch (error) {
-          clearInterval(that.timeId)
-          that.timeId = null
-          that.clockTime = 0
-          that.isCircleQueryWeightScreenshot = false
-          showTip(error.message || '系统繁忙，请稍后重试', '', 2000)
+          that.handleErrorMsg(error.message)
         }
       }, 1000)
+    },
+    handleErrorMsg(message) {
+      const that = this
+      clearInterval(that.timeId)
+      that.timeId = null
+      that.clockTime = 0
+      that.isCircleQueryWeightScreenshot = false
+      showTip(message || '系统繁忙，请稍后重试', '', 2000)
     },
     previewPic(e) {
       if (e) {

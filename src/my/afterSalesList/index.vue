@@ -802,7 +802,7 @@ export default {
         if (result) {
           if (result.hasPermission) {
             uni.navigateTo({
-              url: `${this.$urls.SALESDETAILS}?middlePageParams=${options.middlePageParams}`
+              url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&action=${this.options.action}&scene=${this.options.scene}`
             })
           } else if (result.needAuthNickname) {
             uni.navigateTo({
@@ -1039,57 +1039,55 @@ export default {
         console.log('-----clockTime0:', that.clockTime)
         console.log('-----tempRow:', tempRow)
         try {
-          const { message, result } = await that.queryGoodsWeightPic(tempRow)
-          if (result) {
-            const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
-            if (goodsWightPicStatus === 1) {
-              getApp().globalData.zcatTrack('工单列表', '查重截图展示')
-              clearInterval(that.timeId)
-              that.timeId = null
-              that.clockTime = 0
-              that.isCircleQueryWeightScreenshot = false
-              that.previewPic(goodsWeightPicUrl)
-              const newItem = {
-                ...row,
-                ...result
-              }
-              this.$set(this.listData, row.newIndex, newItem)
-              return
-            }
-            if (goodsWightPicStatus === 0) {
-              if (this.clockTime <= 0) {
+          const { message, status, result } = await that.queryGoodsWeightPic(tempRow)
+          if (status) {
+            if (result) {
+              const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
+              if (goodsWightPicStatus === 1) {
+                getApp().globalData.zcatTrack('工单列表', '查重截图展示')
                 clearInterval(that.timeId)
                 that.timeId = null
                 that.clockTime = 0
                 that.isCircleQueryWeightScreenshot = false
-                showTip('系统繁忙，请稍后重试', '', 2000)
-              } else {
-                that.timeQueryCircleWeightPic(row)
+                that.previewPic(goodsWeightPicUrl)
+                const newItem = {
+                  ...row,
+                  ...result
+                }
+                this.$set(this.listData, row.newIndex, newItem)
+                return
               }
+              if (goodsWightPicStatus === 0) {
+                if (this.clockTime <= 0) {
+                  that.handleErrorMsg('系统繁忙，请稍后重试')
+                } else {
+                  that.timeQueryCircleWeightPic(row)
+                }
+                return
+              }
+              const newItem = {
+                ...row,
+                ...result
+              }
+              that.$set(this.listData, row.newIndex, newItem)
+              that.handleErrorMsg(goodsWeightPicStatusDesc)
               return
             }
-            const newItem = {
-              ...row,
-              ...result
-            }
-            that.$set(this.listData, row.newIndex, newItem)
-            that.isCircleQueryWeightScreenshot = false
-            showTip(goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
-            return
+            that.handleErrorMsg('')
           }
-          clearInterval(that.timeId)
-          that.timeId = null
-          that.clockTime = 0
-          that.isCircleQueryWeightScreenshot = false
-          showTip(message || '系统繁忙，请稍后重试', '', 2000)
+          that.handleErrorMsg(message)
         } catch (error) {
-          clearInterval(that.timeId)
-          that.timeId = null
-          that.clockTime = 0
-          that.isCircleQueryWeightScreenshot = false
-          showTip(error.message || '系统繁忙，请稍后重试', '', 2000)
+          that.handleErrorMsg(error.message)
         }
       }, 1000)
+    },
+    handleErrorMsg(message) {
+      const that = this
+      clearInterval(that.timeId)
+      that.timeId = null
+      that.clockTime = 0
+      that.isCircleQueryWeightScreenshot = false
+      showTip(message || '系统繁忙，请稍后重试', '', 2000)
     },
     previewPic(e) {
       if (e) {
