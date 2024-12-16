@@ -683,7 +683,7 @@ export default {
       } else if (options.middlePageParams) {
         getApp().globalData.zcatTrack('首页', '查重引流', '未登录')
         uni.navigateTo({
-          url: `/pages/authorization/authorization?middlePageParams=${options.middlePageParams}`
+          url: `/pages/authorization/authorization?action=openAfterSaleTwo&middlePageParams=${options.middlePageParams}`
         })
       } else if (options.action === 'openProblemList') {
         uni.navigateTo({
@@ -1287,7 +1287,7 @@ export default {
     goAfterSaleTwo(options) {
       getApp().globalData.zcatTrack('首页', '查重引流', '已登录')
       uni.reLaunch({
-        url: `/my/afterSalesList/index?middlePageParams=${options.middlePageParams}`
+        url: `/my/afterSalesList/index?action=openAfterSaleTwo&middlePageParams=${options.middlePageParams}`
       })
     },
     goAfterSale(options) {

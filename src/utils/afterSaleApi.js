@@ -33,6 +33,10 @@ export const queryGoodsWeightPicApi = params => {
 export const validateClaimsPermissionApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/validateClaimsPermission`, { data: params }, '1')
 }
+//
+export const saveWxRoomKDGJUserRelationApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/saveWxRoomKDGJUserRelation`, { data: params }, '1')
+}
 
 // 解析地址
 export const analysisAddressApi = params => {
