@@ -501,7 +501,7 @@ export default {
               }
               if (goodsWightPicStatus === 0) {
                 if (this.clockTime <= 0) {
-                  that.handleErrorMsg('系统繁忙，请稍后重试')
+                  that.handleErrorMsg('')
                 } else {
                   that.timeQueryCircleWeightPic(row)
                 }
