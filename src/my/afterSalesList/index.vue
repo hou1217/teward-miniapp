@@ -146,7 +146,8 @@ import {
   getMerchantEnumMapApi,
   createWorkOrderApi,
   queryGoodsWeightPicApi,
-  validateClaimsPermissionApi
+  validateClaimsPermissionApi,
+  saveWxRoomKDGJUserRelationApi
 } from '@/utils/afterSaleApi'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
@@ -390,6 +391,7 @@ export default {
         ...queryObj
       }
       this.afterSalesTypeName = '查重量'
+
       const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
       salesTypes.forEach(item => {
         if (['check_goods_weight'].includes(item.enumKey)) {
@@ -401,11 +403,23 @@ export default {
       this.afterSalesTypes = salesTypes
       this.channelType = null
       this.channelName = '全部'
+      this.orderType = ['check_goods_weight']
+      this.btnText = '近31天'
+      this.dateType = 'last_month'
+      this.range = [
+        dayjs(new Date())
+          .add(-30, 'day')
+          .format(format),
+        dayjs(today).format(format)
+      ]
       if (options.billCode) {
         this.search = options.billCode
       }
       if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
         this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
+      }
+      if (options.token && options.groupId) {
+        this.handleSaveWxRoomKDGJUserRelation()
       }
     }
     if (options.range) {
@@ -1085,6 +1099,15 @@ export default {
           loop: false
         })
       }
+    },
+    // 群聊进来后，保存微信群聊和管家用户关联关系
+    handleSaveWxRoomKDGJUserRelation() {
+      saveWxRoomKDGJUserRelationApi({
+        roomId: this.options.groupId || '',
+        scene: this.options.scene || ''
+      }).then(res => {
+        console.log('保存微信群聊和管家用户关联关系成功')
+      })
     }
   }
 }
