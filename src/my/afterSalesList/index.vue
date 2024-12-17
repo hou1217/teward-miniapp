@@ -380,22 +380,19 @@ export default {
         this.channelType = null
         this.channelName = '全部'
       }
-    } else if (options.middlePageParams) {
-      console.log('----afterSalesList-options22:', options.middlePageParams)
+    } else if (options.scene === 'checkGoodsWight') {
+      const queryObj = options
+      console.log('----afterSalesList-options22:', options)
       getApp().globalData.zcatTrack('工单列表', '查重截图工单')
-      let queryObj = decodeURIComponent(options.middlePageParams)
-      console.log('----afterSalesList-options222:', queryObj)
-      queryObj = `${queryObj}`
-      console.log('----afterSalesList-options2223:', queryObj)
-      queryObj = JSON.parse(queryObj)
-      console.log('----afterSalesList-options2:', queryObj)
-      // const queryObjTwo = JSON.parse(options.middlePageParams)
+      // console.log('----afterSalesList-options222:', queryObj)
+      // if (queryObj) console.log('----afterSalesList-options2223:', queryObj)
+      // queryObj = JSON.parse(queryObj)
+      // console.log('----afterSalesList-options2:', queryObj)
       // console.log('----afterSalesList-options234:', queryObjTwo)
-
-      options = {
-        ...options,
-        ...queryObj
-      }
+      // options = {
+      //   ...options,
+      //   ...queryObj
+      // }
       this.afterSalesTypeName = '查重量'
 
       const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
@@ -808,13 +805,13 @@ export default {
         if (result) {
           if (result.hasPermission) {
             uni.navigateTo({
-              url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&action=${this.options.action}&scene=${this.options.scene}`
+              url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&scene=${this.options.scene}`
             })
           } else if (result.needAuthNickname) {
             uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.groupId ||
-                ''}&billCode=${this.options.billCode}&workCode=${this.options.workCode || ''}&scene=${this.options
-                .scene || ''}`
+              url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.options.groupId || ''}&billCode=${
+                this.options.billCode
+              }&workCode=${this.options.workCode || ''}&scene=${this.options.scene || ''}`
             })
           } else {
             // 暂无权限

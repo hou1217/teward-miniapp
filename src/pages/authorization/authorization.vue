@@ -304,7 +304,10 @@ export default {
       const billCode = this.options.billCode
       const workCode = this.options.workCode
       const shevlesCode = this.options.shevlesCode
-      const middlePageParams = this.options.middlePageParams
+
+      const groupId = this.options.groupId
+      const token = this.options.token
+      const selectType = this.options.selectType
 
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
       const sc = scene ? (from ? `&scene=${scene}` : `?scene=${scene}`) : ''
@@ -315,9 +318,12 @@ export default {
       const bc = billCode ? `&billCode=${billCode}` : ''
       const shc = shevlesCode ? `?shevlesCode=${shevlesCode}` : ''
       const tp = type ? `&type=${type}` : ''
-      const mp = middlePageParams ? `&middlePageParams=${middlePageParams}` : ''
 
-      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}${tp}${mp}`
+      const gId = groupId ? `&groupId=${groupId}` : ''
+      const tken = token ? `&token=${token}` : ''
+      const stype = selectType ? `&selectType=${selectType}` : ''
+
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${rmNm}${wc}${bc}${tp}${gId}${tken}${stype}`
       uni.navigateTo({
         url
       })
