@@ -232,7 +232,8 @@ export default {
       timeId: null,
       clockTime: 0,
       isCircleQueryWeightScreenshot: false,
-      orderType: []
+      orderType: [],
+      scene: ''
     }
   },
   computed: {
@@ -380,22 +381,19 @@ export default {
         this.channelType = null
         this.channelName = '全部'
       }
-    } else if (options.middlePageParams) {
-      console.log('----afterSalesList-options22:', options.middlePageParams)
+    } else if (options.scene === 'checkGoodsWight') {
+      const queryObj = options
+      console.log('----afterSalesList-options22:', options)
       getApp().globalData.zcatTrack('工单列表', '查重截图工单')
-      let queryObj = decodeURIComponent(options.middlePageParams)
-      console.log('----afterSalesList-options222:', queryObj)
-      queryObj = `${queryObj}`
-      console.log('----afterSalesList-options2223:', queryObj)
-      queryObj = JSON.parse(queryObj)
-      console.log('----afterSalesList-options2:', queryObj)
-      // const queryObjTwo = JSON.parse(options.middlePageParams)
+      // console.log('----afterSalesList-options222:', queryObj)
+      // if (queryObj) console.log('----afterSalesList-options2223:', queryObj)
+      // queryObj = JSON.parse(queryObj)
+      // console.log('----afterSalesList-options2:', queryObj)
       // console.log('----afterSalesList-options234:', queryObjTwo)
-
-      options = {
-        ...options,
-        ...queryObj
-      }
+      // options = {
+      //   ...options,
+      //   ...queryObj
+      // }
       this.afterSalesTypeName = '查重量'
 
       const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
@@ -444,6 +442,7 @@ export default {
       }
     }
     this.groupId = options.groupId || ''
+    this.scene = options.scene || ''
     this.platform = getPlatform()
     this.options = options
     console.log('----afterSalesList-options1:', options)
@@ -550,7 +549,8 @@ export default {
         orderType,
         orderSourceList,
         groupId: this.groupId,
-        mine: this.mine
+        mine: this.mine,
+        scene: this.scene || ''
       }
       if (this.search) {
         const billCode = this.search
@@ -804,24 +804,28 @@ export default {
     },
     async goSkanWeightDetail(row) {
       try {
-        const { result } = await validateClaimsPermissionApi({ billCode: row.billCode })
-        if (result) {
-          if (result.hasPermission) {
-            uni.navigateTo({
-              url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&action=${this.options.action}&scene=${this.options.scene}`
-            })
-          } else if (result.needAuthNickname) {
-            uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.groupId ||
-                ''}&billCode=${this.options.billCode}&workCode=${this.options.workCode || ''}&scene=${this.options
-                .scene || ''}`
-            })
+        const { status, message, result } = await validateClaimsPermissionApi({ billCode: row.billCode })
+        if (status) {
+          if (result) {
+            if (result.hasPermission) {
+              uni.navigateTo({
+                url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&scene=${this.options.scene}`
+              })
+            } else if (result.needAuthNickname) {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.options.groupId || ''}&billCode=${
+                  this.options.billCode
+                }&workCode=${this.options.workCode || ''}&scene=${this.options.scene || ''}`
+              })
+            } else {
+              // 暂无权限
+              showTip('您暂无权限查看此工单', '', 2000)
+            }
           } else {
-            // 暂无权限
-            showTip('您暂无权限', '', 2000)
+            showTip(message || '网络异常，请稍后重试', '', 2000)
           }
         } else {
-          showTip(error.message || '网络异常，请稍后重试', '', 2000)
+          showTip(message || '网络异常，请稍后重试', '', 2000)
         }
       } catch (error) {
         showTip(error.message || '网络异常，请稍后重试', '', 2000)
@@ -1009,10 +1013,11 @@ export default {
         row.goodsWightPicStatus === 2 &&
         row.goodsWightPicStatus === 3 &&
         row.goodsWightPicStatus === 4 &&
-        row.goodsWightPicStatus === 5
+        row.goodsWightPicStatus === 5 &&
+        row.goodsWightPicStatus === 6
       ) {
         getApp().globalData.zcatTrack('工单列表', '查重截图置灰')
-        showTip(row.goodsWeightPicStatusDesc, '', 2000)
+        showTip(row.goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
         return
       }
 

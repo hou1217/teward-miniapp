@@ -680,11 +680,11 @@ export default {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
-      } else if (options.middlePageParams) {
+      } else if (options.action === 'openAfterSaleTwo') {
         console.log('----goAfterSaleTwo2:', options)
         getApp().globalData.zcatTrack('首页', '查重引流', '未登录')
         uni.navigateTo({
-          url: `/pages/authorization/authorization?action=openAfterSaleTwo&middlePageParams=${options.middlePageParams}`
+          url: `/pages/authorization/authorization?groupId=${options.groupId}&workCode=${options.workCode}&billCode=${options.billCode}&token=${options.token}&selectType=${options.selectType}&scene=${options.scene}`
         })
       } else if (options.action === 'openProblemList') {
         uni.navigateTo({
@@ -1289,7 +1289,7 @@ export default {
       console.log('----goAfterSaleTwo1:', options)
       getApp().globalData.zcatTrack('首页', '查重引流', '已登录')
       uni.reLaunch({
-        url: `/my/afterSalesList/index?action=openAfterSaleTwo&middlePageParams=${options.middlePageParams}`
+        url: `/my/afterSalesList/index?groupId=${options.groupId}&workCode=${options.workCode}&billCode=${options.billCode}&token=${options.token}&selectType=${options.selectType}&scene=${options.scene}`
       })
     },
     goAfterSale(options) {
@@ -1343,7 +1343,7 @@ export default {
         await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
-      } else if (options.middlePageParams) {
+      } else if (options.action === 'openAfterSaleTwo') {
         console.log('----goAfterSaleTwo0:', options)
         this.goAfterSaleTwo(options)
       } else if (options.action === 'openAfterDetail') {
