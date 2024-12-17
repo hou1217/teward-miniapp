@@ -490,7 +490,7 @@ export default {
                 that.isCircleQueryWeightScreenshot = false
                 that.previewPic(goodsWeightPicUrl)
                 const newItem = {
-                  ...tempRow,
+                  ...row,
                   ...result
                 }
                 this.$set(this, 'afterSalesDetail', newItem)
@@ -505,7 +505,7 @@ export default {
                 return
               }
               const newItem = {
-                ...tempRow,
+                ...row,
                 ...result
               }
               this.$set(this, 'afterSalesDetail', newItem)
