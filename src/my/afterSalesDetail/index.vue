@@ -46,18 +46,14 @@
               v-if="
                 ['check_goods_weight'].includes(afterSalesDetail.orderType) &&
                   ((afterSalesDetail.goodsWightPicStatus &&
-                    [1, 2, 3, 4, 5].includes(afterSalesDetail.goodsWightPicStatus)) ||
+                    [1, 2, 3, 4, 5, 6].includes(afterSalesDetail.goodsWightPicStatus)) ||
                     afterSalesDetail.goodsWightPicStatus === 0)
               "
               class="item itemTop"
             >
               <view class="item-name item-name-black">重量截图:</view>
-              <view
-                class="item-txt item-txt-blue"
-                :class="[2, 3, 4, 5].includes(afterSalesDetail.goodsWightPicStatus) ? 'item-txt-gray' : ''"
-                @tap="onWeightPicClick(afterSalesDetail)"
-                >查看</view
-              >
+              <!-- :class="[2, 3, 4, 5].includes(afterSalesDetail.goodsWightPicStatus) ? 'item-txt-gray' : ''" -->
+              <view class="item-txt item-txt-blue" @tap="onWeightPicClick(afterSalesDetail)">查看</view>
             </view>
           </view>
         </view>
@@ -444,7 +440,8 @@ export default {
         row.goodsWightPicStatus === 2 &&
         row.goodsWightPicStatus === 3 &&
         row.goodsWightPicStatus === 4 &&
-        row.goodsWightPicStatus === 5
+        row.goodsWightPicStatus === 5 &&
+        row.goodsWightPicStatus === 6
       ) {
         showTip(row.goodsWeightPicStatusDesc, '', 2000)
         return

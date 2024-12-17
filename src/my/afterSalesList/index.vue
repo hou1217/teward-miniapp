@@ -1009,10 +1009,11 @@ export default {
         row.goodsWightPicStatus === 2 &&
         row.goodsWightPicStatus === 3 &&
         row.goodsWightPicStatus === 4 &&
-        row.goodsWightPicStatus === 5
+        row.goodsWightPicStatus === 5 &&
+        row.goodsWightPicStatus === 6
       ) {
         getApp().globalData.zcatTrack('工单列表', '查重截图置灰')
-        showTip(row.goodsWeightPicStatusDesc, '', 2000)
+        showTip(row.goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
         return
       }
 
