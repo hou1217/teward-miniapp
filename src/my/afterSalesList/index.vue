@@ -258,6 +258,9 @@ export default {
   onLoad(options) {
     console.log('----afterSalesList-options', options)
     console.log('AFTERSALESTYPES=====', AFTERSALESTYPES)
+    if (options.token && options.groupId) {
+      this.handleSaveWxRoomKDGJUserRelation()
+    }
     if (options.search) {
       this.search = options.search
     }
@@ -423,9 +426,6 @@ export default {
       }
       if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
         this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
-      }
-      if (options.token && options.groupId) {
-        this.handleSaveWxRoomKDGJUserRelation()
       }
     }
     if (options.range) {
