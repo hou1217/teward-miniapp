@@ -127,8 +127,6 @@ export default {
    * 生命周期函数--监听页面加载
    */
   async onLoad(options) {
-    const loginRes = await this.$handleUserLogin()
-    if (!loginRes) return
     this.getShopList()
   },
   methods: {
