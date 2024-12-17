@@ -680,7 +680,7 @@ export default {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
-      } else if (options.action === 'openAfterSaleTwo') {
+      } else if (options.scene === 'checkGoodsWight' && options.selectType === 'check_goods_weight') {
         console.log('----goAfterSaleTwo2:', options)
         getApp().globalData.zcatTrack('首页', '查重引流', '未登录')
         uni.navigateTo({
@@ -1343,7 +1343,7 @@ export default {
         await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
-      } else if (options.action === 'openAfterSaleTwo') {
+      } else if (options.scene === 'checkGoodsWight' && options.selectType === 'check_goods_weight') {
         console.log('----goAfterSaleTwo0:', options)
         this.goAfterSaleTwo(options)
       } else if (options.action === 'openAfterDetail') {
