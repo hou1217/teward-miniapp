@@ -92,8 +92,6 @@ export default {
     uni.setNavigationBarTitle({
       title: `如何关联${options.paltformName}`
     })
-    const loginRes = await this.$handleUserLogin()
-    if (!loginRes) return
     this.getShopList()
   },
   methods: {
