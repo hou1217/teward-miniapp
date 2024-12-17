@@ -1023,6 +1023,7 @@ export default {
 
       if (this.isCircleQueryWeightScreenshot) return
       this.isCircleQueryWeightScreenshot = true
+      this.clockTime = 30
       this.timeQueryCircleWeightPic(row)
     },
     queryGoodsWeightPic(row) {
@@ -1043,9 +1044,9 @@ export default {
     timeQueryCircleWeightPic(row) {
       const that = this
       clearInterval(that.timeId)
-      let time = 30
+      let time = that.clockTime
+      that.clockTime = --time
       that.timeId = setInterval(async () => {
-        that.clockTime = --time
         const tempRow = JSON.parse(JSON.stringify(row))
         console.log('-----clockTime0:', that.clockTime)
         console.log('-----tempRow:', tempRow)
