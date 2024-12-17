@@ -232,7 +232,8 @@ export default {
       timeId: null,
       clockTime: 0,
       isCircleQueryWeightScreenshot: false,
-      orderType: []
+      orderType: [],
+      scene: ''
     }
   },
   computed: {
@@ -441,6 +442,7 @@ export default {
       }
     }
     this.groupId = options.groupId || ''
+    this.scene = options.scene || ''
     this.platform = getPlatform()
     this.options = options
     console.log('----afterSalesList-options1:', options)
@@ -547,7 +549,8 @@ export default {
         orderType,
         orderSourceList,
         groupId: this.groupId,
-        mine: this.mine
+        mine: this.mine,
+        scene: this.scene || ''
       }
       if (this.search) {
         const billCode = this.search
@@ -801,24 +804,28 @@ export default {
     },
     async goSkanWeightDetail(row) {
       try {
-        const { result } = await validateClaimsPermissionApi({ billCode: row.billCode })
-        if (result) {
-          if (result.hasPermission) {
-            uni.navigateTo({
-              url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&scene=${this.options.scene}`
-            })
-          } else if (result.needAuthNickname) {
-            uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.options.groupId || ''}&billCode=${
-                this.options.billCode
-              }&workCode=${this.options.workCode || ''}&scene=${this.options.scene || ''}`
-            })
+        const { status, message, result } = await validateClaimsPermissionApi({ billCode: row.billCode })
+        if (status) {
+          if (result) {
+            if (result.hasPermission) {
+              uni.navigateTo({
+                url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&scene=${this.options.scene}`
+              })
+            } else if (result.needAuthNickname) {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.options.groupId || ''}&billCode=${
+                  this.options.billCode
+                }&workCode=${this.options.workCode || ''}&scene=${this.options.scene || ''}`
+              })
+            } else {
+              // 暂无权限
+              showTip('您暂无权限查看此工单', '', 2000)
+            }
           } else {
-            // 暂无权限
-            showTip('您暂无权限', '', 2000)
+            showTip(message || '网络异常，请稍后重试', '', 2000)
           }
         } else {
-          showTip(error.message || '网络异常，请稍后重试', '', 2000)
+          showTip(message || '网络异常，请稍后重试', '', 2000)
         }
       } catch (error) {
         showTip(error.message || '网络异常，请稍后重试', '', 2000)
