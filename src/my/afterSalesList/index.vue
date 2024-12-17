@@ -381,11 +381,17 @@ export default {
         this.channelName = '全部'
       }
     } else if (options.middlePageParams) {
+      console.log('----afterSalesList-options22:', options.middlePageParams)
       getApp().globalData.zcatTrack('工单列表', '查重截图工单')
       let queryObj = decodeURIComponent(options.middlePageParams)
+      console.log('----afterSalesList-options222:', queryObj)
+      queryObj = `${queryObj}`
+      console.log('----afterSalesList-options2223:', queryObj)
       queryObj = JSON.parse(queryObj)
-      // const queryObj = JSON.parse(options.middlePageParams)
       console.log('----afterSalesList-options2:', queryObj)
+      // const queryObjTwo = JSON.parse(options.middlePageParams)
+      // console.log('----afterSalesList-options234:', queryObjTwo)
+
       options = {
         ...options,
         ...queryObj
