@@ -258,8 +258,8 @@ export default {
   onLoad(options) {
     console.log('----afterSalesList-options', options)
     console.log('AFTERSALESTYPES=====', AFTERSALESTYPES)
-    if (options.token && options.groupId) {
-      this.handleSaveWxRoomKDGJUserRelation()
+    if (options.groupId) {
+      this.handleSaveWxRoomKDGJUserRelation(options)
     }
     if (options.search) {
       this.search = options.search
@@ -468,7 +468,7 @@ export default {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
         this.isFistLoading = false
-      }, 200)
+      }, 500)
       // } else if (this.isLogin && !this.isFistLoading) {
       //   this.mescroll && this.mescroll.scrollTo(0)
       this.pageNum = 1
@@ -1023,6 +1023,10 @@ export default {
 
       if (this.isCircleQueryWeightScreenshot) return
       this.isCircleQueryWeightScreenshot = true
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       this.clockTime = 30
       this.timeQueryCircleWeightPic(row)
     },
@@ -1060,6 +1064,7 @@ export default {
                 clearInterval(that.timeId)
                 that.timeId = null
                 that.clockTime = 0
+                uni.hideLoading()
                 that.isCircleQueryWeightScreenshot = false
                 that.previewPic(goodsWeightPicUrl)
                 const newItem = {
@@ -1098,10 +1103,12 @@ export default {
       clearInterval(that.timeId)
       that.timeId = null
       that.clockTime = 0
+      uni.hideLoading()
       that.isCircleQueryWeightScreenshot = false
       showTip(message || '系统繁忙，请稍后重试', '', 2000)
     },
     previewPic(e) {
+      uni.hideLoading()
       if (e) {
         const arr = [e]
         const imgArr = JSON.parse(JSON.stringify(arr))
@@ -1113,10 +1120,10 @@ export default {
       }
     },
     // 群聊进来后，保存微信群聊和管家用户关联关系
-    handleSaveWxRoomKDGJUserRelation() {
+    handleSaveWxRoomKDGJUserRelation(options) {
       saveWxRoomKDGJUserRelationApi({
-        roomId: this.options.groupId || '',
-        scene: this.options.scene || ''
+        roomId: options.groupId || '',
+        scene: options.scene || ''
       }).then(res => {
         console.log('保存微信群聊和管家用户关联关系成功')
       })
