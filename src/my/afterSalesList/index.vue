@@ -441,7 +441,7 @@ export default {
         this.channelName = '全部'
       }
     }
-    this.groupId = options.groupId || ''
+    this.groupId = options.groupId ? decodeURIComponent(options.groupId) : ''
     this.scene = options.scene || ''
     this.platform = getPlatform()
     this.options = options
