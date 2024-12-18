@@ -448,6 +448,7 @@ export default {
       }
 
       if (this.isCircleQueryWeightScreenshot) return
+      uni.showLoading()
       this.isCircleQueryWeightScreenshot = true
       this.clockTime = 30
       this.timeQueryCircleWeightPic(row)
@@ -488,6 +489,7 @@ export default {
                 clearInterval(that.timeId)
                 that.timeId = null
                 that.clockTime = 0
+                uni.hideLoading()
                 that.isCircleQueryWeightScreenshot = false
                 that.previewPic(goodsWeightPicUrl)
                 const newItem = {
@@ -527,10 +529,12 @@ export default {
       clearInterval(that.timeId)
       that.timeId = null
       that.clockTime = 0
+      uni.hideLoading()
       that.isCircleQueryWeightScreenshot = false
       showTip(message || '系统繁忙，请稍后重试', '', 2000)
     },
     previewPic(e) {
+      uni.hideLoading()
       if (e) {
         const arr = [e]
         const imgArr = JSON.parse(JSON.stringify(arr))
