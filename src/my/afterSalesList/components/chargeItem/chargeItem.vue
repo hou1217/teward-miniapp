@@ -76,7 +76,7 @@
     <view
       v-if="
         ['check_goods_weight'].includes(item.orderTypeCode) &&
-          ((item.goodsWightPicStatus && [1, 2, 3, 4, 5, 6].includes(item.goodsWightPicStatus)) ||
+          ((item.goodsWightPicStatus && [1, 2, 3, 4, 5, 6, 7].includes(item.goodsWightPicStatus)) ||
             item.goodsWightPicStatus === 0)
       "
       class="bottomView"
