@@ -162,6 +162,13 @@ export const menu = {
     url: '/pages/index/page/h5view/h5view',
     name: '在线客服',
     eventId: 'online_services'
+  },
+  oneToOne: {
+    key: 'oneToOne',
+    image: 'https://fscdn.zto.com/fs41/M0B/8E/A2/CgRReWXyhluAMmGQAAAGJOTKSX8577.png',
+    url: '/pagesActivity/oneToOne/oneToOne',
+    name: '1+1推广',
+    eventId: 'one_to_one'
   }
   // shopVersion: {
   //   key: 'shopVersion',

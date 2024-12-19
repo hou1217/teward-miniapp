@@ -137,11 +137,6 @@
             <image :src="innerItem.image" />
 
             <view>{{ innerItem.name }}</view>
-            <!-- <image
-              v-if="innerItem.name === '面单充值'"
-              class="new-image"
-              src="https://fscdn.zto.com/fs41/M06/12/86/CgRRbWTsDnKAIMfgAAAD_XBqB4A391.png"
-            ></image> -->
           </view>
         </view>
       </view>
@@ -318,7 +313,8 @@ export default {
             menu.reminder_settings,
             menu.services_feedback,
             menu.online_services,
-            menu.shopVersion
+            // menu.shopVersion,
+            menu.oneToOne
           ]
         }
       ]
