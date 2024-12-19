@@ -45,8 +45,7 @@
             <view
               v-if="
                 ['check_goods_weight'].includes(afterSalesDetail.orderType) &&
-                  ((afterSalesDetail.goodsWightPicStatus &&
-                    [1, 2, 3, 4, 5, 6, 7].includes(afterSalesDetail.goodsWightPicStatus)) ||
+                  ((afterSalesDetail.goodsWightPicStatus && [1, 2].includes(afterSalesDetail.goodsWightPicStatus)) ||
                     afterSalesDetail.goodsWightPicStatus === 0)
               "
               class="item itemTop"
@@ -436,14 +435,7 @@ export default {
     },
     // 查重截图预览
     onWeightPicClick(row) {
-      if (
-        row.goodsWightPicStatus === 2 &&
-        row.goodsWightPicStatus === 3 &&
-        row.goodsWightPicStatus === 4 &&
-        row.goodsWightPicStatus === 5 &&
-        row.goodsWightPicStatus === 6 &&
-        row.goodsWightPicStatus === 7
-      ) {
+      if (row.goodsWightPicStatus === 2) {
         showTip(row.goodsWeightPicStatusDesc, '', 2000)
         return
       }

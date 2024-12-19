@@ -424,9 +424,9 @@ export default {
       if (options.billCode) {
         this.search = options.billCode
       }
-      if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
-        this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
-      }
+      // if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
+      //   this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
+      // }
     }
     if (options.range) {
       this.activeIndex = 2
@@ -1009,13 +1009,7 @@ export default {
     // 查重截图预览
     onWeightPicClick(row) {
       getApp().globalData.zcatTrack('工单列表', '查重截图')
-      if (
-        row.goodsWightPicStatus === 2 &&
-        row.goodsWightPicStatus === 3 &&
-        row.goodsWightPicStatus === 4 &&
-        row.goodsWightPicStatus === 5 &&
-        row.goodsWightPicStatus === 6
-      ) {
+      if (row.goodsWightPicStatus === 2) {
         getApp().globalData.zcatTrack('工单列表', '查重截图置灰')
         showTip(row.goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
         return
