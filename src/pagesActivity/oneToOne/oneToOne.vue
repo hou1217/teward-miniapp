@@ -165,7 +165,6 @@
 </template>
 
 <script>
-import dayjs from 'dayjs'
 import bottomSubmit from './components/supplementBottomSubmit/supplementBottomSubmit'
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import {
@@ -186,11 +185,9 @@ import {
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
 import { queryInviteOrderListApi } from '@/api/shortVersion'
-import { commonMixin } from '@/utils/mixins/commonMixin'
 
 export default {
   components: { MescrollUni, ztoListEmpty, bottomSubmit },
-  mixins: [commonMixin],
   data() {
     return {
       pageName: 'afterSalesList',
@@ -223,19 +220,6 @@ export default {
       pageNum: 1,
       pageSize: 10,
       options: null,
-      deleteItemList: [
-        {
-          text: '取消',
-          event: 'concel'
-        },
-        {
-          text: '确认',
-          event: 'confirm',
-          active: true
-        }
-      ],
-      // 暂存需要删除的对象
-      deleteItem: {},
       isLoading: true,
 
       address: {
@@ -248,13 +232,6 @@ export default {
         errName: '',
         errTel: ''
       },
-      list: [
-        {
-          shopName: '发的地方地方',
-          mobile: '188****4155',
-          shopCount: 4
-        }
-      ],
       usermobile: '18838004155',
       username: '滑红波',
       promotionCode: 'XC0006',
@@ -267,10 +244,8 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    options.from = options && options.from ? options.from : 'invite'
+    options.from = options && options.from ? options.from : ''
     this.options = options
-    console.log('----00----', options)
-    // this.handleUserAuth()
     uni.hideShareMenu()
   },
   /**
