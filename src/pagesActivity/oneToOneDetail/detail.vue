@@ -29,8 +29,19 @@
         <view class="order">
           订单量明细
         </view>
-        <div class="time" @click="timeAlertShow = true">
-          <span>{{ date || '-' }}</span>
+        <view class="time">
+          <view class="time-txt">
+            <uni-datetime-picker
+              v-model="date"
+              type="daterange"
+              :start-placeholder="''"
+              :end-placeholder="''"
+              :clearIcon="false"
+              :border="false"
+              hide-year
+              @maskClick="maskClick"
+            ></uni-datetime-picker>
+          </view>
           <image
             class="name-right-arrow"
             :src="
@@ -41,7 +52,7 @@
             alt=""
             mode="scaleToFill"
           />
-        </div>
+        </view>
       </view>
     </view>
     <mescroll-uni
@@ -84,6 +95,7 @@ import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mesc
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
 import { queryInviteOrderListApi } from '@/api/shortVersion'
 
+const format = 'YYYY-MM-DD'
 export default {
   components: { MescrollUni, ztoListEmpty },
   data() {
@@ -123,7 +135,7 @@ export default {
       usermobile: '18838004155',
       username: '滑红波',
       shopCount: '10',
-      date: '',
+      date: [dayjs(new Date()).add(-6, 'day'), dayjs(new Date()).add(-1)],
       isFistLoading: true
     }
   },
@@ -212,5 +224,40 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.time {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  .time-txt {
+    width: 340rpx;
+    font-size: 24rpx;
+  }
+  ::v-deep {
+    .uni-date-editor .uni-date-editor--x .uni-date-x .icon-calendar {
+      display: none;
+    }
+    .icon-calendar {
+      display: none;
+    }
+    .uni-date__x-input {
+      font-size: 24rpx !important;
+    }
+    .uni-date-x--border {
+      border: none;
+    }
+    .uni-date-x {
+      background-color: transparent !important;
+      .icon-calendar {
+        display: none;
+      }
+      .uni-date__x-input {
+        line-height: initial;
+        height: auto;
+        font-size: 24rpx !important;
+      }
+    }
+  }
+}
 @import './style.scss';
 </style>
