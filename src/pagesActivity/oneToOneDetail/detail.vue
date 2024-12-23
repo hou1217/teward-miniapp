@@ -205,8 +205,8 @@ export default {
       const startTime = dayjs(date[0]).format('YYYY-MM-DD')
       const endDate = dayjs(date[1]).format('YYYY-MM-DD')
       const params = {
-        current: this.pageNum,
-        pageSize: this.pageSize,
+        // current: this.pageNum,
+        // pageSize: this.pageSize,
         receiveUserId: this.receiveUserId,
         startDate: startTime,
         endDate
@@ -224,7 +224,8 @@ export default {
           })
           setTimeout(() => {
             this.myInviteList = content.concat(list)
-            this.mescroll.endByPage(list.length, result.pageCount)
+            // this.mescroll.endByPage(list.length, result.pageCount)
+            this.mescroll.endByPage(0, 0)
             this.isLoading = false
             uni.hideLoading()
           }, 300)
