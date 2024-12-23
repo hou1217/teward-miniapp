@@ -345,4 +345,20 @@
   height: 45rpx;
   margin-right: 20rpx;
 }
-
+.tui-dropdownlist {
+  width: 100%;
+  position: absolute;
+  background: #fff;
+  overflow: hidden;
+  box-sizing: border-box;
+  // padding-top: 10rpx;
+  // padding-bottom: 26rpx;
+  left: 0;
+  top: 140rpx;
+  visibility: hidden;
+  transition: all 0.2s ease-in-out;
+  z-index: 998;
+  &.tui-dropdownlist-show {
+    visibility: visible;
+  }
+}
