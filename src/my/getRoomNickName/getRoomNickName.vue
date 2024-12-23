@@ -18,6 +18,7 @@
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { getWxRoomBoundUserInfoApi, updateWxRoomUserNickNameApi } from '@/api/quickRefund/quickRefund'
 import { validateClaimsPermissionApi } from '@/utils/afterSaleApi'
+import { showTip } from '@/utils/util'
 
 export default {
   components: { PrivacyPop },
