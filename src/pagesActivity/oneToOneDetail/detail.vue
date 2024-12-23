@@ -29,19 +29,10 @@
         <view class="order">
           订单量明细
         </view>
-        <view class="time">
-          <view class="time-txt">
-            <uni-datetime-picker
-              v-model="date"
-              type="daterange"
-              :start-placeholder="''"
-              :end-placeholder="''"
-              :clearIcon="false"
-              :border="false"
-              hide-year
-              @maskClick="maskClick"
-            ></uni-datetime-picker>
-          </view>
+        <view class="time" @tap="uptime">
+          <span class="time-txt">
+            {{ rangeName }}
+          </span>
           <image
             class="name-right-arrow"
             :src="
@@ -86,18 +77,34 @@
         <zto-list-empty emptyText="暂无记录"></zto-list-empty>
       </view>
     </mescroll-uni>
+
+    <view
+      class="tui-dropdownlist"
+      :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
+      :style="{ height: selectH + 'rpx' }"
+    >
+      <datetime-picker
+        v-model="rangeValue"
+        type="daterange"
+        :dateType="'custom'"
+        @maskClick="maskClick"
+        @input="refreshFilterTime"
+        @reset="reset"
+      />
+    </view>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
+import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
-import { otomPageAccountApi } from '@/api/shopVersion'
+import { otomListAccountOrderApi } from '@/api/shopVersion'
 
 const format = 'YYYY-MM-DD'
 export default {
-  components: { MescrollUni, ztoListEmpty },
+  components: { MescrollUni, ztoListEmpty, datetimePicker },
   data() {
     return {
       pageName: 'afterSalesList',
@@ -135,13 +142,21 @@ export default {
       mobile: '18838004155',
       username: '滑红波',
       shopCount: '10',
-      date: [dayjs(new Date()).add(-6, 'day'), dayjs(new Date()).add(-1)],
+      rangeValue: [
+        dayjs(new Date())
+          .add(-30, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date()).format('YYYY-MM-DD')
+      ],
       isFistLoading: true,
 
       receiveUserId: '',
       receiveShopCount: '',
       shopName: '',
-      receiveMobile: ''
+      receiveMobile: '',
+
+      selectH: 0,
+      rangeName: ''
     }
   },
   /**
@@ -154,6 +169,7 @@ export default {
     this.receiveShopCount = options.receiveShopCount ? options.receiveShopCount : ''
     this.options = options
     uni.hideShareMenu()
+    this.rangeName = this.handleTimeForm(this.rangeValue)
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -201,9 +217,9 @@ export default {
       this.mescroll.triggerDownScroll()
     },
     getList() {
-      const { date } = this
-      const startTime = dayjs(date[0]).format('YYYY-MM-DD')
-      const endDate = dayjs(date[1]).format('YYYY-MM-DD')
+      const { rangeValue } = this
+      const startTime = new Date(rangeValue[0].replace(/-/g, '/')).getTime()
+      const endDate = new Date(rangeValue[1].replace(/-/g, '/')).getTime()
       const params = {
         // current: this.pageNum,
         // pageSize: this.pageSize,
@@ -211,7 +227,7 @@ export default {
         startDate: startTime,
         endDate
       }
-      otomPageAccountApi(params)
+      otomListAccountOrderApi(params)
         .then(res => {
           let content = this.myInviteList
           if (this.pageNum === 1) {
@@ -237,7 +253,45 @@ export default {
         })
     },
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
-    emptyclick() {}
+    emptyclick() {},
+    uptime() {
+      this.selectH = 477 * 2
+    },
+    // 点击阴影-下拉窗消失
+    hideDropdownList() {
+      this.selectH = 0
+    },
+    refreshFilterTime(e) {
+      console.log('----refreshFilterTime:', e)
+      if (!e || e.length < 2) {
+        return
+      }
+      this.rangeName = this.handleTimeForm(e)
+      this.hideDropdownList()
+      setTimeout(() => {
+        this.handleSearch()
+      }, 200)
+    },
+    handleTimeForm(e) {
+      const start = e[0].split('-')
+      const end = e[1].split('-')
+      const text = `${start[1]}/${start[2]}-${end[1]}/${end[2]}`
+      console.log('------handleTimeForm:', text)
+      return text
+    },
+    reset() {
+      this.rangeValue = [
+        dayjs(new Date())
+          .add(-30, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date()).format('YYYY-MM-DD')
+      ]
+      this.rangeName = this.handleTimeForm(this.rangeValue)
+      this.hideDropdownList()
+      setTimeout(() => {
+        this.handleSearch()
+      }, 200)
+    }
   }
 }
 </script>
@@ -248,7 +302,7 @@ export default {
   align-items: center;
   justify-content: flex-end;
   .time-txt {
-    width: 340rpx;
+    // width: 340rpx;
     font-size: 24rpx;
   }
   ::v-deep {

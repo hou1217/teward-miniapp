@@ -99,12 +99,12 @@
                 </view>
                 <view class="list-item__right">
                   <view class="list-item__right-top">
-                    <view class="shop-name van-ellipsis">{{ item.mobile }}</view>
-                    <view class="refund-status">({{ item.shopName }})</view>
+                    <view class="shop-name van-ellipsis">{{ item.receiveMobile || '' }}</view>
+                    <view class="refund-status">({{ item.shopName || '' }})</view>
                   </view>
                   <view class="list-item__right-bottom">
                     <view class="user-mobile">绑定的店铺数</view>
-                    <view class="auth-status">{{ item.shopCount }}</view>
+                    <view class="auth-status">{{ item.receiveShopCount }}</view>
                   </view>
                 </view>
               </view>
@@ -116,7 +116,7 @@
         </view>
       </mescroll-uni>
     </template>
-    <template v-if="showAdd">
+    <template v-if="showAdd && !isLoading">
       <view class="supplement">
         <view class="title">
           请补充推广员基本信息
@@ -382,11 +382,13 @@ export default {
               this.promoteName = res.result.promoteName || ''
               this.promoteUserId = res.result.promoteUserId || ''
               this.showAdd = false
+              this.isLoading = false
               uni.hideLoading()
               resolve(res.result)
               return
             }
             this.showAdd = true
+            this.isLoading = false
             if (showMsg) {
               showTip(res.message || '网络异常，请稍后重试', '', 2000)
             }
@@ -395,6 +397,7 @@ export default {
           })
           .catch(err => {
             this.showAdd = true
+            this.isLoading = false
             uni.hideLoading()
             if (showMsg) {
               showTip(err.message || '网络异常，请稍后重试', '', 2000)
@@ -525,7 +528,7 @@ export default {
     },
     getList() {
       if (!this.promoteMobile) return
-      const params = { current: this.pageNum, pageSize: this.pageSize, mobile: '17302128301' }
+      const params = { current: this.pageNum, pageSize: this.pageSize }
 
       if (this.search) {
         params.search = this.search
@@ -537,19 +540,19 @@ export default {
             if (this.pageNum === 1) {
               content = []
             }
-            const result = res.result ? res.result : {}
-            let list = result.list ? result.list : []
+            let list = res.list ? res.list : []
             list = list.map(el => {
               return {
                 ...el,
                 shopName: el.shopName || '',
-                mobile: el.receiveMobile || '',
-                shopCount: el.receiveShopCount || el.receiveShopCount === 0 ? el.receiveShopCount : '-'
+                receiveMobile: el.receiveMobile || '',
+                receiveShopCount: el.receiveShopCount || '',
+                shopCount: el.receiveShopCount || el.receiveShopCount === 0 ? el.receiveShopCount : ''
               }
             })
             setTimeout(() => {
               this.myInviteList = content.concat(list)
-              this.mescroll.endByPage(list.length, result.pageCount)
+              this.mescroll.endByPage(list.length, res.pageSize)
               this.isLoading = false
               uni.hideLoading()
             }, 300)
@@ -571,7 +574,9 @@ export default {
 
     onItemClick(item) {
       uni.navigateTo({
-        url: `/pagesActivity/oneToOneDetail/detail?receiveShopCount=${item.receiveShopCount}&receiveMobile=${item.receiveMobile}&shopName=${item.shopName}&receiveUserId=${item.receiveUserId}`
+        url: `/pagesActivity/oneToOneDetail/detail?receiveShopCount=${item.receiveShopCount ||
+          ''}&receiveMobile=${item.receiveMobile || ''}&shopName=${item.shopName ||
+          ''}&receiveUserId=${item.receiveUserId || ''}`
       })
     }
   }
