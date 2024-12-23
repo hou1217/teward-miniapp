@@ -18,13 +18,13 @@
           </view>
           <view class="list-item__right">
             <view class="list-item__right-top">
-              <view class="shop-name van-ellipsis">{{ usermobile }}</view>
-              <view class="refund-status">({{ username }})</view>
+              <view class="shop-name van-ellipsis">{{ promoteMobile }}</view>
+              <view class="refund-status">({{ promoteName }})</view>
             </view>
             <view class="list-item__right-bottom martop">
               <view class="promotion">我的推广码：</view>
-              <view class="promotion-code">{{ promotionCode }}</view>
-              <view v-if="promotionCode" class="copy" @tap.stop="copyCode(promotionCode)">
+              <view class="promotion-code">{{ otomCode }}</view>
+              <view v-if="otomCode" class="copy" @tap.stop="copyCode(otomCode)">
                 <image
                   class="copy-info"
                   src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
@@ -184,7 +184,7 @@ import {
 
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
-import { queryInviteOrderListApi } from '@/api/shortVersion'
+import { otomBindApi, otomGetBaseApi, otomPageAccountApi, otomCreateApi } from '@/api/shopVersion'
 
 export default {
   components: { MescrollUni, ztoListEmpty, bottomSubmit },
@@ -232,12 +232,14 @@ export default {
         errName: '',
         errTel: ''
       },
-      usermobile: '18838004155',
-      username: '滑红波',
-      promotionCode: 'XC0006',
       isFistLoading: true,
       isFocus: false,
-      search: ''
+      search: '',
+
+      promoteMobile: '',
+      otomCode: '',
+      promoteName: '',
+      promoteUserId: ''
     }
   },
   /**
@@ -257,19 +259,19 @@ export default {
    */
   async onShow() {
     const isLogin = await this.$handleUserLogin()
-    if (isLogin && this.isFistLoading) {
-      if (!this.showAdd) {
-        uni.showLoading({
-          title: '加载中...',
-          mask: true
-        })
+    if (isLogin) {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
+      await this.otomGetBase(false)
+      if (!this.showAdd && this.isFistLoading) {
+        setTimeout(() => {
+          this.mescroll && this.mescroll.scrollTo(0)
+          this.mescroll && this.mescroll.triggerDownScroll()
+          this.isFistLoading = false
+        }, 200)
       }
-
-      setTimeout(() => {
-        this.mescroll && this.mescroll.scrollTo(0)
-        this.mescroll && this.mescroll.triggerDownScroll()
-        this.isFistLoading = false
-      }, 200)
     }
   },
   onShareAppMessage() {},
@@ -310,14 +312,14 @@ export default {
         errName = '请填写推广人姓名'
       } else if (name && name.length > 20) {
         errName = '姓名不能超过20个字'
+      } else {
+        errName = ''
       }
-      this.errMsgObj = {
-        ...this.errMsgObj,
-        errName
-      }
+      this.$set(this.errMsgObj, 'errName', errName)
     }, // 清空姓名
     clearName() {
-      this.$set(this.address, 'name', null)
+      this.$set(this.address, 'name', '')
+      this.validateName()
     }, // 切换 电话 view / input
     tapInputTel() {
       this.validateName()
@@ -330,15 +332,6 @@ export default {
       const phoneStr = filterSpaceAll(tel).replace(/[^0-9]/g, '')
       // console.log('-----inputTel:', phoneStr)
       this.$set(this.address, 'phone', phoneStr)
-      // this.address = {
-      //   ...this.address,
-      //   phone: phoneStr
-      // }
-      // this.SAddress = {
-      //   ...this.SAddress,
-      //   phone: phoneStr
-      // }
-      // this.SAddress = JSON.parse(JSON.stringify(this.address))
       this.validateTel()
     }, 100),
 
@@ -352,15 +345,8 @@ export default {
       }, 200)
     },
     clearPhone() {
-      this.$set(this.address, 'phone', null)
-      // this.SAddress = {
-      //   ...this.SAddress,
-      //   phone: null
-      // }
-      // this.SAddress = JSON.parse(JSON.stringify(this.address))
-      // this.setData({
-      //   'address.phone': null
-      // })
+      this.$set(this.address, 'phone', '')
+      this.validateTel()
     },
     // 校验表单-电话
     validateTel() {
@@ -383,11 +369,107 @@ export default {
         uni.setStorageSync('clipboardSuccess', true)
       })
     },
-    submit() {
-      this.showAdd = false
-      setTimeout(() => {
-        this.handleSearch()
-      }, 200)
+    otomGetBase(showMsg = true) {
+      return new Promise(resolve => {
+        otomGetBaseApi({
+          isPromoteAccount: true,
+          otomCode: ''
+        })
+          .then(res => {
+            if (res.status && res.result) {
+              this.promoteMobile = res.result.promoteMobile || ''
+              this.otomCode = res.result.otomCode || ''
+              this.promoteName = res.result.promoteName || ''
+              this.promoteUserId = res.result.promoteUserId || ''
+              this.showAdd = false
+              uni.hideLoading()
+              resolve(res.result)
+              return
+            }
+            this.showAdd = true
+            if (showMsg) {
+              showTip(res.message || '网络异常，请稍后重试', '', 2000)
+            }
+            uni.hideLoading()
+            resolve(false)
+          })
+          .catch(err => {
+            this.showAdd = true
+            uni.hideLoading()
+            if (showMsg) {
+              showTip(err.message || '网络异常，请稍后重试', '', 2000)
+            }
+            resolve(false)
+          })
+      })
+    },
+    otomCreate() {
+      const { name, phone } = this.address
+      return new Promise(resolve => {
+        otomCreateApi({
+          name,
+          mobile: phone
+        })
+          .then(res => {
+            if (res.status) {
+              showTip('创建成功', '', 2000)
+              resolve(res.result)
+              return
+            }
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+            resolve(false)
+          })
+          .catch(err => {
+            showTip(err.message || '网络异常，请稍后重试', '', 2000)
+            resolve(false)
+          })
+      })
+    },
+    submit: debounce(function() {
+      this.validateForm()
+    }, 500),
+    async validateForm() {
+      const { errName, errTel } = this.errMsgObj
+      const { name, phone } = this.address
+      console.log('----submit0:', errName)
+      if (errName) {
+        console.log('----submit1:', errName)
+        showTip(errName, '', 2000)
+        return
+      }
+      console.log('----submit2:', errTel)
+      if (errTel) {
+        showTip(errTel, '', 2000)
+        return
+      }
+      if (!name) {
+        showTip('请填写推广人姓名', '', 2000)
+        return
+      }
+      if (name && name.length > 20) {
+        showTip('姓名不能超过20个字', '', 2000)
+        return
+      }
+      if (!phone) {
+        showTip('请填写推广人手机号', '', 2000)
+        return
+      }
+      if (!isMobile(phone)) {
+        showTip('手机号格式有误', '', 2000)
+      }
+      const res = await this.otomCreate()
+      console.log('-----res:', res)
+      if (res) {
+        console.log('-----res1:', res)
+        await this.otomGetBase()
+        if (!this.showAdd) {
+          setTimeout(() => {
+            this.handleSearch()
+          }, 200)
+        }
+      } else {
+        console.log('-----res2:', res)
+      }
     },
     concel() {
       uni.navigateBack({
@@ -442,24 +524,41 @@ export default {
       this.mescroll.triggerDownScroll()
     },
     getList() {
-      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: false, type: 2 }
-      queryInviteOrderListApi(params)
+      if (!this.promoteMobile) return
+      const params = { current: this.pageNum, pageSize: this.pageSize, mobile: '17302128301' }
+
+      if (this.search) {
+        params.search = this.search
+      }
+      otomPageAccountApi(params)
         .then(res => {
-          let content = this.myInviteList
-          if (this.pageNum === 1) {
-            content = []
+          if (res.status) {
+            let content = this.myInviteList
+            if (this.pageNum === 1) {
+              content = []
+            }
+            const result = res.result ? res.result : {}
+            let list = result.list ? result.list : []
+            list = list.map(el => {
+              return {
+                ...el,
+                shopName: el.shopName || '',
+                mobile: el.receiveMobile || '',
+                shopCount: el.receiveShopCount || el.receiveShopCount === 0 ? el.receiveShopCount : '-'
+              }
+            })
+            setTimeout(() => {
+              this.myInviteList = content.concat(list)
+              this.mescroll.endByPage(list.length, result.pageCount)
+              this.isLoading = false
+              uni.hideLoading()
+            }, 300)
+            return
           }
-          const result = res.result ? res.result : {}
-          let list = result.list ? result.list : []
-          list = list.map(el => {
-            return { ...el, shopName: '发的地方地方', mobile: '188****4155', shopCount: 4 }
-          })
-          setTimeout(() => {
-            this.myInviteList = content.concat(list)
-            this.mescroll.endByPage(list.length, result.pageCount)
-            this.isLoading = false
-            uni.hideLoading()
-          }, 300)
+          showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          uni.hideLoading()
+          this.isLoading = false
+          this.mescroll.endByPage(0, 0)
         })
         .catch(err => {
           uni.hideLoading()
@@ -472,7 +571,7 @@ export default {
 
     onItemClick(item) {
       uni.navigateTo({
-        url: '/pagesActivity/oneToOneDetail/detail'
+        url: `/pagesActivity/oneToOneDetail/detail?receiveShopCount=${item.receiveShopCount}&receiveMobile=${item.receiveMobile}&shopName=${item.shopName}&receiveUserId=${item.receiveUserId}`
       })
     }
   }

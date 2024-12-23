@@ -16,12 +16,12 @@
         </view>
         <view class="list-item__right">
           <view class="list-item__right-top">
-            <view class="shop-name van-ellipsis">{{ usermobile }}</view>
-            <view class="refund-status">({{ username }})</view>
+            <view class="shop-name van-ellipsis">{{ receiveMobile }}</view>
+            <view class="refund-status">({{ shopName }})</view>
           </view>
           <view class="list-item__right-bottom martop">
             <view class="promotion">绑定的店铺数：</view>
-            <view class="promotion-code">{{ shopCount }}</view>
+            <view class="promotion-code">{{ receiveShopCount }}</view>
           </view>
         </view>
       </view>
@@ -93,7 +93,7 @@
 import dayjs from 'dayjs'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
-import { queryInviteOrderListApi } from '@/api/shortVersion'
+import { otomPageAccountApi } from '@/api/shopVersion'
 
 const format = 'YYYY-MM-DD'
 export default {
@@ -132,18 +132,26 @@ export default {
       isLoading: true,
 
       timeAlertShow: false,
-      usermobile: '18838004155',
+      mobile: '18838004155',
       username: '滑红波',
       shopCount: '10',
       date: [dayjs(new Date()).add(-6, 'day'), dayjs(new Date()).add(-1)],
-      isFistLoading: true
+      isFistLoading: true,
+
+      receiveUserId: '',
+      receiveShopCount: '',
+      shopName: '',
+      receiveMobile: ''
     }
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    options.from = options && options.from ? options.from : ''
+    this.receiveUserId = options.receiveUserId ? options.receiveUserId : ''
+    this.shopName = options.shopName ? options.shopName : ''
+    this.receiveMobile = options.receiveMobile ? options.receiveMobile : ''
+    this.receiveShopCount = options.receiveShopCount ? options.receiveShopCount : ''
     this.options = options
     uni.hideShareMenu()
   },
@@ -193,8 +201,17 @@ export default {
       this.mescroll.triggerDownScroll()
     },
     getList() {
-      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: false, type: 2 }
-      queryInviteOrderListApi(params)
+      const { date } = this
+      const startTime = dayjs(date[0]).format('YYYY-MM-DD')
+      const endDate = dayjs(date[1]).format('YYYY-MM-DD')
+      const params = {
+        current: this.pageNum,
+        pageSize: this.pageSize,
+        receiveUserId: this.receiveUserId,
+        startDate: startTime,
+        endDate
+      }
+      otomPageAccountApi(params)
         .then(res => {
           let content = this.myInviteList
           if (this.pageNum === 1) {
@@ -203,7 +220,7 @@ export default {
           const result = res.result ? res.result : {}
           let list = result.list ? result.list : []
           list = list.map(el => {
-            return { ...el, time: dayjs(new Date()).format('YYYY-MM-DD'), mobile: '188****4155', activityOrderCount: 4 }
+            return { ...el, time: dayjs(el.statDate).format('YYYY-MM-DD'), activityOrderCount: el.shopOrderCount }
           })
           setTimeout(() => {
             this.myInviteList = content.concat(list)
