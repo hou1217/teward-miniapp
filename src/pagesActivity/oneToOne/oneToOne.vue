@@ -100,10 +100,10 @@
                 <view class="list-item__right">
                   <view class="list-item__right-top">
                     <view class="shop-name van-ellipsis">{{ item.receiveMobile || '' }}</view>
-                    <view class="refund-status">({{ item.shopName || '' }})</view>
+                    <view v-if="item.shopName" class="refund-status">({{ item.shopName || '' }})</view>
                   </view>
                   <view class="list-item__right-bottom">
-                    <view class="user-mobile">绑定的店铺数</view>
+                    <view class="user-mobile">绑定的店铺数：</view>
                     <view class="auth-status">{{ item.receiveShopCount }}</view>
                   </view>
                 </view>
@@ -167,24 +167,11 @@
 <script>
 import bottomSubmit from './components/supplementBottomSubmit/supplementBottomSubmit'
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
-import {
-  copyInfo,
-  debounce,
-  isBlank,
-  isMobileOrTelS,
-  isMobileOrTel,
-  isVirtualTelS,
-  isMobile,
-  validateAddress,
-  parseAddAddress,
-  changeTel,
-  isHasInfo,
-  showTip
-} from '@/utils/util'
+import { copyInfo, debounce, isMobile, showTip } from '@/utils/util'
 
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
-import { otomBindApi, otomGetBaseApi, otomPageAccountApi, otomCreateApi } from '@/api/shopVersion'
+import { otomGetBaseApi, otomPageAccountApi, otomCreateApi } from '@/api/shopVersion'
 
 export default {
   components: { MescrollUni, ztoListEmpty, bottomSubmit },
@@ -194,12 +181,13 @@ export default {
       showAdd: true,
       //  上拉加载配置
       mescroll: null,
-      topH: 120,
+      topH: 170,
       upOptions: {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
         page: { num: 0, size: 10 }, // 默认值
+        bgColor: '#fff',
         noMoreSize: 9, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -213,6 +201,7 @@ export default {
         }
       },
       downOptions: {
+        bgColor: '#fff',
         auto: false
       },
       isBottom: 0,
@@ -330,7 +319,6 @@ export default {
     inputTel: debounce(function(e) {
       const tel = e
       const phoneStr = filterSpaceAll(tel).replace(/[^0-9]/g, '')
-      // console.log('-----inputTel:', phoneStr)
       this.$set(this.address, 'phone', phoneStr)
       this.validateTel()
     }, 100),
@@ -434,13 +422,10 @@ export default {
     async validateForm() {
       const { errName, errTel } = this.errMsgObj
       const { name, phone } = this.address
-      console.log('----submit0:', errName)
       if (errName) {
-        console.log('----submit1:', errName)
         showTip(errName, '', 2000)
         return
       }
-      console.log('----submit2:', errTel)
       if (errTel) {
         showTip(errTel, '', 2000)
         return
@@ -461,9 +446,7 @@ export default {
         showTip('手机号格式有误', '', 2000)
       }
       const res = await this.otomCreate()
-      console.log('-----res:', res)
       if (res) {
-        console.log('-----res1:', res)
         await this.otomGetBase()
         if (!this.showAdd) {
           setTimeout(() => {
@@ -471,7 +454,6 @@ export default {
           }, 200)
         }
       } else {
-        console.log('-----res2:', res)
       }
     },
     concel() {
@@ -546,8 +528,7 @@ export default {
                 ...el,
                 shopName: el.shopName || '',
                 receiveMobile: el.receiveMobile || '',
-                receiveShopCount: el.receiveShopCount || '',
-                shopCount: el.receiveShopCount || el.receiveShopCount === 0 ? el.receiveShopCount : ''
+                receiveShopCount: el.receiveShopCount || el.receiveShopCount === 0 ? el.receiveShopCount : '-'
               }
             })
             setTimeout(() => {

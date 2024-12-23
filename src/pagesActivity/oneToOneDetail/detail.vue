@@ -17,11 +17,11 @@
         <view class="list-item__right">
           <view class="list-item__right-top">
             <view class="shop-name van-ellipsis">{{ receiveMobile }}</view>
-            <view class="refund-status">({{ shopName }})</view>
+            <view v-if="shopName" class="refund-status">({{ shopName }})</view>
           </view>
           <view class="list-item__right-bottom martop">
             <view class="promotion">绑定的店铺数：</view>
-            <view class="promotion-code">{{ receiveShopCount }}</view>
+            <view class="promotion-code">{{ receiveShopCount || '-' }}</view>
           </view>
         </view>
       </view>
@@ -46,37 +46,22 @@
         </view>
       </view>
     </view>
-    <mescroll-uni
-      ref="mescrollRef"
-      :page="pageName"
-      :up="upOptions"
-      :down="downOptions"
-      :top="topH"
-      :safearea="true"
-      :showEmpty="false"
-      :bottom="isBottom"
-      @init="initData"
-      @up="upCallback"
-      @down="downCallback"
-      @emptyclick="emptyclick"
-    >
-      <view v-if="Number(myInviteList.length)" class="tab_list">
-        <!-- 内容布局 -->
-        <view class="items_card">
-          <view class="item-box-title">
-            <view class="item-box-time">日期</view>
-            <view class="item-box-count">活动单量</view>
-          </view>
-          <view v-for="(item, index) in myInviteList" :key="index" class="item-box">
-            <view class="item-box-time">{{ item.time }}</view>
-            <view class="item-box-count">{{ item.activityOrderCount }}</view>
-          </view>
+    <view v-if="Number(myInviteList.length)" class="tab_list">
+      <!-- 内容布局 -->
+      <view class="items_card">
+        <view class="item-box-title">
+          <view class="item-box-time">日期</view>
+          <view class="item-box-count">活动单量</view>
+        </view>
+        <view v-for="(item, index) in myInviteList" :key="index" class="item-box">
+          <view class="item-box-time">{{ item.statDate }}</view>
+          <view class="item-box-count">{{ item.shopOrderCount }}</view>
         </view>
       </view>
-      <view v-else class="tab_list">
-        <zto-list-empty emptyText="暂无记录"></zto-list-empty>
-      </view>
-    </mescroll-uni>
+    </view>
+    <view v-else class="tab_list marginTop">
+      <zto-list-empty emptyText="暂无记录"></zto-list-empty>
+    </view>
 
     <view
       class="tui-dropdownlist"
@@ -98,44 +83,17 @@
 <script>
 import dayjs from 'dayjs'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker'
-import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+// import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
 import { otomListAccountOrderApi } from '@/api/shopVersion'
 
-const format = 'YYYY-MM-DD'
 export default {
-  components: { MescrollUni, ztoListEmpty, datetimePicker },
+  components: { ztoListEmpty, datetimePicker },
   data() {
     return {
       pageName: 'afterSalesList',
-      //  上拉加载配置
-      mescroll: null,
-      topH: 140,
-      upOptions: {
-        auto: false,
-        textLoading: '加载中 ...', // 上拉加载中的文本
-        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 10 }, // 默认值
-        noMoreSize: 9, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
-        // 列表第一页无任何数据时,显示的空布局
-
-        toTop: {
-          // 回到顶部按钮,需配置src才显示
-          bottom: 200, // 到底部的距离
-          safearea: false
-        },
-        empty: {
-          use: false // 是否启用
-        }
-      },
-      downOptions: {
-        auto: false
-      },
-      isBottom: 0,
       myInviteList: [],
-      pageNum: 1,
-      pageSize: 10,
-      options: null,
+      options: {},
       isLoading: true,
 
       timeAlertShow: false,
@@ -185,98 +143,67 @@ export default {
         title: '加载中...',
         mask: true
       })
-
-      setTimeout(() => {
-        this.mescroll && this.mescroll.scrollTo(0)
-        this.mescroll && this.mescroll.triggerDownScroll()
-        this.isFistLoading = false
-      }, 200)
+      this.getList()
     }
   },
   onShareAppMessage() {},
   methods: {
-    // 初始方法
-    initData(mescroll) {
-      this.mescroll = mescroll
-    },
-    // 上拉加载回调
-    upCallback(page) {
-      this.pageNum = page.num
-      this.pageSize = page.size
-      this.getList()
-    },
-    // 下拉刷新回调
-    downCallback() {
-      this.mescroll.resetUpScroll()
-    },
-    /**
-     *  邀请接口
-     */
-    handleSearch() {
-      this.mescroll.scrollTo(0)
-      this.mescroll.triggerDownScroll()
-    },
     getList() {
       const { rangeValue } = this
       const startTime = new Date(rangeValue[0].replace(/-/g, '/')).getTime()
       const endDate = new Date(rangeValue[1].replace(/-/g, '/')).getTime()
       const params = {
-        // current: this.pageNum,
-        // pageSize: this.pageSize,
         receiveUserId: this.receiveUserId,
         startDate: startTime,
         endDate
       }
       otomListAccountOrderApi(params)
         .then(res => {
-          let content = this.myInviteList
-          if (this.pageNum === 1) {
-            content = []
-          }
-          const result = res.result ? res.result : {}
-          let list = result.list ? result.list : []
-          list = list.map(el => {
-            return { ...el, time: dayjs(el.statDate).format('YYYY-MM-DD'), activityOrderCount: el.shopOrderCount }
-          })
-          setTimeout(() => {
-            this.myInviteList = content.concat(list)
-            // this.mescroll.endByPage(list.length, result.pageCount)
-            this.mescroll.endByPage(0, 0)
+          if (res.status) {
+            let list = res.result ? res.result : []
+            list = list.map(el => {
+              return { ...el, statDate: dayjs(el.statDate).format('YYYY-MM-DD'), shopOrderCount: el.shopOrderCount }
+            })
+            this.myInviteList = list
             this.isLoading = false
             uni.hideLoading()
-          }, 300)
+            return
+          }
+          uni.hideLoading()
+          this.isLoading = false
+          showTip(res.message || '网络异常，请稍后重试', '', 2000)
         })
         .catch(err => {
           uni.hideLoading()
           this.isLoading = false
-          this.mescroll.endByPage(0, 0)
+          showTip(err.message || '网络异常，请稍后重试', '', 2000)
         })
     },
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
     emptyclick() {},
     uptime() {
+      this.timeAlertShow = true
       this.selectH = 477 * 2
     },
     // 点击阴影-下拉窗消失
     hideDropdownList() {
       this.selectH = 0
+      this.timeAlertShow = false
     },
     refreshFilterTime(e) {
-      console.log('----refreshFilterTime:', e)
       if (!e || e.length < 2) {
         return
       }
       this.rangeName = this.handleTimeForm(e)
       this.hideDropdownList()
       setTimeout(() => {
-        this.handleSearch()
+        this.getList()
       }, 200)
     },
     handleTimeForm(e) {
       const start = e[0].split('-')
       const end = e[1].split('-')
       const text = `${start[1]}/${start[2]}-${end[1]}/${end[2]}`
-      console.log('------handleTimeForm:', text)
       return text
     },
     reset() {
@@ -289,7 +216,7 @@ export default {
       this.rangeName = this.handleTimeForm(this.rangeValue)
       this.hideDropdownList()
       setTimeout(() => {
-        this.handleSearch()
+        this.getList()
       }, 200)
     }
   }

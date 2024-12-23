@@ -143,7 +143,7 @@
   top: 0;
   width: 750rpx;
   background: #fff;
-  height: 140rpx;
+  height: 160rpx;
   z-index: 999;
   border-bottom: 1rpx solid #ededed;
   .time-box {
@@ -188,6 +188,7 @@
   background: #fff;
   .item-box-count {
     min-width: 150rpx;
+    text-align: right;
   }
 }
 .item-box {
@@ -204,10 +205,10 @@
   background: #fff;
   .item-box-count {
     min-width: 150rpx;
-    text-align: center;
+    text-align: right;
   }
   &:nth-child(2n){
-    background: #eee !important;
+    background: rgba(239, 240, 242, 1) !important;
   }
 }
 
@@ -361,4 +362,10 @@
   &.tui-dropdownlist-show {
     visibility: visible;
   }
+}
+.tab_list {
+  padding-top: 170rpx;
+}
+.marginTop {
+  padding-top: 100rpx;
 }
