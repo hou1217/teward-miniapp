@@ -413,7 +413,7 @@ export default {
           .then(res => {
             if (res.status) {
               showTip('创建成功', '', 2000)
-              resolve(res.result)
+              resolve(res)
               return
             }
             showTip(res.message || '网络异常，请稍后重试', '', 2000)
