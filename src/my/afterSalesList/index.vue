@@ -47,6 +47,7 @@
       </view>
 
       <tab-list
+        ref="tabListRef"
         :selectH="selectH"
         :status="status"
         :stateName="stateName"
@@ -385,18 +386,8 @@ export default {
         this.channelName = '全部'
       }
     } else if (options.scene === 'checkGoodsWight') {
-      const queryObj = options
       console.log('----afterSalesList-options22:', options)
       getApp().globalData.zcatTrack('工单列表', '查重截图工单')
-      // console.log('----afterSalesList-options222:', queryObj)
-      // if (queryObj) console.log('----afterSalesList-options2223:', queryObj)
-      // queryObj = JSON.parse(queryObj)
-      // console.log('----afterSalesList-options2:', queryObj)
-      // console.log('----afterSalesList-options234:', queryObjTwo)
-      // options = {
-      //   ...options,
-      //   ...queryObj
-      // }
       this.afterSalesTypeName = '查重量'
 
       const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
@@ -411,16 +402,20 @@ export default {
       this.channelType = null
       this.channelName = '全部'
       this.orderType = ['check_goods_weight']
-      this.btnText = '近31天'
+      const formatsd = 'YYYY-MM-DD'
+      this.activeIndex = 2
       this.dateType = 'last_month'
-      const format = 'YYYY-MM-DD'
-      const today = new Date()
       this.range = [
-        dayjs(today)
+        dayjs(new Date())
           .add(-30, 'day')
-          .format(format),
-        dayjs(today).format(format)
+          .format(formatsd),
+        dayjs(new Date()).format(formatsd)
       ]
+      this.$refs.tabListRef && this.$refs.tabListRef.setTimeTab(this.dateType)
+      const obj = this.typeFilter(this.dateType, this.range, 0)
+      this.selectH = 0
+      this.btnText = obj.text
+      this.range = JSON.parse(JSON.stringify(obj.date))
       if (options.billCode) {
         this.search = options.billCode
       }
