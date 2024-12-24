@@ -292,7 +292,7 @@ export default {
       return !!(!needLogin && showWallet)
     },
     menuFunList() {
-      return [
+      const temList = [
         {
           title: '常用服务',
           subMenu: [
@@ -312,12 +312,15 @@ export default {
             menu.tool_my_agent,
             menu.reminder_settings,
             menu.services_feedback,
-            menu.online_services,
-            // menu.shopVersion,
-            menu.oneToOne
+            menu.online_services
+            // menu.shopVersion
           ]
         }
       ]
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForOtom) {
+        temList[1].subMenu.push(menu.oneToOne)
+      }
+      return temList
     },
     isTestTag() {
       const isFlag = !!(env.env !== 'pro' && env.env !== 'pre')

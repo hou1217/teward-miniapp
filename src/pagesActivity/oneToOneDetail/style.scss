@@ -156,6 +156,15 @@
     align-items: center;
     justify-content: space-between;
     margin-top: 10rpx;
+    .order{
+      display: flex;
+      align-items: center;
+    }
+    .account-count-img {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 10rpx;
+    }
     .name-right-arrow {
       width: 15rpx;
       height: 10rpx;
@@ -364,7 +373,13 @@
   }
 }
 .tab_list {
+  box-sizing: border-box;
+  background: #fff;
+  width: 100vw;
+  height: 100vh;
   padding-top: 170rpx;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 .marginTop {
   padding-top: 100rpx;
