@@ -57,7 +57,7 @@
       <view class="items_card">
         <view class="item-box-title">
           <view class="item-box-time">日期</view>
-          <view class="item-box-count">活动单量</view>
+          <view class="item-box-count">中通到件量</view>
         </view>
         <view v-for="(item, index) in myInviteList" :key="index" class="item-box">
           <view class="item-box-time">{{ item.statDate }}</view>
