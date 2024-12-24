@@ -165,7 +165,7 @@ export const menu = {
   },
   oneToOne: {
     key: 'oneToOne',
-    image: 'https://fscdn.zto.com/fs41/M0B/8E/A2/CgRReWXyhluAMmGQAAAGJOTKSX8577.png',
+    image: 'https://fscdn.zto.com/fs41/M05/6D/0B/CgRReWdqY5SAMp7zAAAJLt43zLQ122.png',
     url: '/pagesActivity/oneToOne/oneToOne',
     name: '1+1推广',
     eventId: 'one_to_one'

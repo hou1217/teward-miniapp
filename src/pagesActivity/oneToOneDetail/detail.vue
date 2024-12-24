@@ -28,6 +28,12 @@
       <view class="time-box">
         <view class="order">
           订单量明细
+          <image
+            class="account-count-img"
+            src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+            mode="aspectFit"
+            @tap.stop="shareTips"
+          ></image>
         </view>
         <view class="time" @tap="uptime">
           <span class="time-txt">
@@ -64,6 +70,7 @@
     </view>
 
     <view
+      v-if="selectH"
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
       :style="{ height: selectH + 'rpx' }"
@@ -71,12 +78,33 @@
       <datetime-picker
         v-model="rangeValue"
         type="daterange"
-        :dateType="'custom'"
+        :maxDays="maxDays"
+        :end="endDate"
+        :dateType="dateType"
         @maskClick="maskClick"
         @input="refreshFilterTime"
         @reset="reset"
       />
     </view>
+    <zto-dialog
+      ref="totalwalte"
+      :isShowTitle="false"
+      :maskClick="true"
+      :btnList="btnList"
+      @confirms="valideTypeBtnConcels"
+    >
+      <view slot="content" class="info">
+        <view class="info-title">订单量说明</view>
+        <view class="title-one">
+          <span>中通到件量：</span>当前客户绑定到推广员下的店铺，发中通快递的首中心到件单量。
+        </view>
+        <view class="title-one">
+          <span>补贴单量：</span
+          >当前客户剔除不满足补贴条件的单量后，满足补贴条件的首中心到件单量，活动单量具体计算规则，请参考活动说明。
+        </view>
+        <view class="intru-btn" @tap="mineKnow">我知道了</view>
+      </view>
+    </zto-dialog>
   </view>
 </template>
 
@@ -102,9 +130,11 @@ export default {
       shopCount: '10',
       rangeValue: [
         dayjs(new Date())
-          .add(-30, 'day')
+          .add(-14, 'day')
           .format('YYYY-MM-DD'),
-        dayjs(new Date()).format('YYYY-MM-DD')
+        dayjs(new Date())
+          .add(-1, 'day')
+          .format('YYYY-MM-DD')
       ],
       isFistLoading: true,
 
@@ -112,9 +142,11 @@ export default {
       receiveShopCount: '',
       shopName: '',
       receiveMobile: '',
-
+      dateType: 'custom',
       selectH: 0,
-      rangeName: ''
+      rangeName: '',
+      maxDays: 30,
+      endDate: dayjs(dayjs(new Date()).add(-1, 'day')).format('YYYY-MM-DD')
     }
   },
   /**
@@ -182,6 +214,7 @@ export default {
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
     emptyclick() {},
     uptime() {
+      this.dateType = 'custom'
       this.timeAlertShow = true
       this.selectH = 477 * 2
     },
@@ -194,6 +227,7 @@ export default {
       if (!e || e.length < 2) {
         return
       }
+      console.log('-------refreshFilterTime:', e)
       this.rangeName = this.handleTimeForm(e)
       this.hideDropdownList()
       setTimeout(() => {
@@ -207,22 +241,66 @@ export default {
       return text
     },
     reset() {
-      this.rangeValue = [
+      this.selectH = 0
+      this.$set(this, 'rangeValue', [
         dayjs(new Date())
-          .add(-30, 'day')
+          .add(-14, 'day')
           .format('YYYY-MM-DD'),
-        dayjs(new Date()).format('YYYY-MM-DD')
-      ]
+        dayjs(new Date())
+          .add(-1, 'day')
+          .format('YYYY-MM-DD')
+      ])
       this.rangeName = this.handleTimeForm(this.rangeValue)
       this.hideDropdownList()
       setTimeout(() => {
         this.getList()
       }, 200)
+    },
+    shareTips() {
+      this.$refs.totalwalte.open()
+    },
+    valideTypeBtnConcels() {
+      this.$refs.totalwalte.close()
+    },
+    mineKnow() {
+      this.$refs.totalwalte.close()
     }
   }
 }
 </script>
 <style lang="scss" scoped>
+.info {
+  color: #1f2835;
+  .info-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    text-align: center;
+  }
+  .title-one {
+    font-size: 30rpx;
+    font-weight: 400;
+    margin-top: 10rpx;
+    color: #666;
+    span {
+      color: #1f2835;
+    }
+    text {
+      font-weight: bold;
+    }
+  }
+  .intru-btn {
+    width: 100%;
+    height: 80rpx;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: center;
+    line-height: 80rpx;
+    font-size: 28rpx;
+    border-top: 1rpx solid #ededed;
+    margin-top: 20rpx;
+    color: #006aff;
+  }
+}
 .time {
   flex: 1;
   display: flex;
