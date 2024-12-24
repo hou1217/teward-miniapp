@@ -85,6 +85,7 @@ export default {
               this.options.from === 'ztoopen' ||
               this.options.action === 'openKeFu' ||
               this.options.action === 'openAfterSale' ||
+              (this.options.scene === 'checkGoodsWight' && this.options.selectType === 'check_goods_weight') ||
               this.options.action === 'openAfterDetail' ||
               this.options.shevlesCode
             ) {
@@ -147,6 +148,7 @@ export default {
                   this.options.from === 'ztoopen' ||
                   this.options.action === 'openKeFu' ||
                   this.options.action === 'openAfterSale' ||
+                  (this.options.scene === 'checkGoodsWight' && this.options.selectType === 'check_goods_weight') ||
                   this.options.action === 'openAfterDetail' ||
                   this.options.shevlesCode
                 ) {
