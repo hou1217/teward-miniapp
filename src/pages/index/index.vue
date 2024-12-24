@@ -680,6 +680,12 @@ export default {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
+      } else if (options.scene === 'checkGoodsWight' && options.selectType === 'check_goods_weight') {
+        console.log('----goAfterSaleTwo2:', options)
+        getApp().globalData.zcatTrack('首页', '查重引流', '未登录')
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?groupId=${options.groupId}&workCode=${options.workCode}&billCode=${options.billCode}&token=${options.token}&selectType=${options.selectType}&scene=${options.scene}`
+        })
       } else if (options.action === 'openProblemList') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openProblemList&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
@@ -1278,6 +1284,14 @@ export default {
         url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
       })
     },
+    // 微信群短链进售后列表
+    goAfterSaleTwo(options) {
+      console.log('----goAfterSaleTwo1:', options)
+      getApp().globalData.zcatTrack('首页', '查重引流', '已登录')
+      uni.reLaunch({
+        url: `/my/afterSalesList/index?groupId=${options.groupId}&workCode=${options.workCode}&billCode=${options.billCode}&token=${options.token}&selectType=${options.selectType}&scene=${options.scene}`
+      })
+    },
     goAfterSale(options) {
       app.globalData.zcatTrack('售后-售后列表-卡片跳转售后列表', options.wxRoomId)
       getWxRoomBoundUserInfoApi({
@@ -1329,6 +1343,9 @@ export default {
         await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
+      } else if (options.scene === 'checkGoodsWight' && options.selectType === 'check_goods_weight') {
+        console.log('----goAfterSaleTwo0:', options)
+        this.goAfterSaleTwo(options)
       } else if (options.action === 'openAfterDetail') {
         await this.goAfterSaleDetail(options)
       } else if (options.action === 'openUploadClaim') {
