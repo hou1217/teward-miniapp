@@ -509,11 +509,11 @@ export default {
       this.mescroll.triggerDownScroll()
     },
     getList() {
-      if (!this.promoteMobile) return
+      if (!this.otomCode) return
       const params = { current: this.pageNum, pageSize: this.pageSize }
 
       if (this.search) {
-        params.search = this.search
+        params.mobile = this.search
       }
       otomPageAccountApi(params)
         .then(res => {
@@ -528,7 +528,10 @@ export default {
                 ...el,
                 shopName: el.shopName || '',
                 receiveMobile: el.receiveMobile || '',
-                receiveShopCount: el.receiveShopCount || el.receiveShopCount === 0 ? el.receiveShopCount : '-'
+                receiveShopCount:
+                  el.receiveShopCount || el.receiveShopCount === 0 || el.receiveShopCount === '0'
+                    ? el.receiveShopCount
+                    : '-'
               }
             })
             setTimeout(() => {
@@ -555,8 +558,9 @@ export default {
 
     onItemClick(item) {
       uni.navigateTo({
-        url: `/pagesActivity/oneToOneDetail/detail?receiveShopCount=${item.receiveShopCount ||
-          ''}&receiveMobile=${item.receiveMobile || ''}&shopName=${item.shopName ||
+        url: `/pagesActivity/oneToOneDetail/detail?receiveShopCount=${
+          item.receiveShopCount
+        }&receiveMobile=${item.receiveMobile || ''}&shopName=${item.shopName ||
           ''}&receiveUserId=${item.receiveUserId || ''}`
       })
     }

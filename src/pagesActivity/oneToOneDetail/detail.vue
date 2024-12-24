@@ -21,7 +21,7 @@
           </view>
           <view class="list-item__right-bottom martop">
             <view class="promotion">绑定的店铺数：</view>
-            <view class="promotion-code">{{ receiveShopCount || '-' }}</view>
+            <view class="promotion-code">{{ receiveShopCount }}</view>
           </view>
         </view>
       </view>
@@ -114,6 +114,7 @@ import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/d
 // import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
 import { otomListAccountOrderApi } from '@/api/shopVersion'
+import { showTip } from '@/utils/util'
 
 export default {
   components: { ztoListEmpty, datetimePicker },
@@ -130,7 +131,7 @@ export default {
       shopCount: '10',
       rangeValue: [
         dayjs(new Date())
-          .add(-14, 'day')
+          .add(-15, 'day')
           .format('YYYY-MM-DD'),
         dayjs(new Date())
           .add(-1, 'day')
@@ -156,7 +157,10 @@ export default {
     this.receiveUserId = options.receiveUserId ? options.receiveUserId : ''
     this.shopName = options.shopName ? options.shopName : ''
     this.receiveMobile = options.receiveMobile ? options.receiveMobile : ''
-    this.receiveShopCount = options.receiveShopCount ? options.receiveShopCount : ''
+    this.receiveShopCount =
+      options.receiveShopCount || options.receiveShopCount === 0 || options.receiveShopCount === '0'
+        ? options.receiveShopCount
+        : '-'
     this.options = options
     uni.hideShareMenu()
     this.rangeName = this.handleTimeForm(this.rangeValue)
@@ -244,7 +248,7 @@ export default {
       this.selectH = 0
       this.$set(this, 'rangeValue', [
         dayjs(new Date())
-          .add(-14, 'day')
+          .add(-15, 'day')
           .format('YYYY-MM-DD'),
         dayjs(new Date())
           .add(-1, 'day')
