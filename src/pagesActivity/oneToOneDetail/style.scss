@@ -1,9 +1,15 @@
+page {
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+}
 .container {
   box-sizing: border-box;
   position: relative;
   background: #fff;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
   .cus-name  ::v-deep{
     .form-item .item-wrap .label {
       width: 200rpx !important;
