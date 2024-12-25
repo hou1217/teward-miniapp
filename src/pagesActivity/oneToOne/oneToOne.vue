@@ -416,6 +416,9 @@ export default {
           })
       })
     },
+    isChineseEnglishNumber(str) {
+      return /^[A-Za-z0-9\u4e00-\u9fa5]+$/.test(str)
+    },
     submit: debounce(function() {
       this.validateForm()
     }, 500),
@@ -444,6 +447,11 @@ export default {
       }
       if (!isMobile(phone)) {
         showTip('手机号格式有误', '', 2000)
+        return
+      }
+      if (!this.isChineseEnglishNumber(name)) {
+        showTip('姓名只能包含中文、英文和数字', '', 2000)
+        return
       }
       const res = await this.otomCreate()
       if (res) {
@@ -453,7 +461,6 @@ export default {
             this.handleSearch()
           }, 200)
         }
-      } else {
       }
     },
     concel() {
