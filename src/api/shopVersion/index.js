@@ -46,3 +46,23 @@ export const sendBindingSmsCodeApi = params => {
 export const unbindStoreApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/storeBinding/unbindStore`, { data: params }, '1')
 }
+// 绑定一对一推广码
+export const otomBindApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/otom/bind`, { data: params }, '1')
+}
+// 查询一对一推广基础信息
+export const otomGetBaseApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/otom/getBase`, { data: params }, '1')
+}
+// 分页查询推广管家账户
+export const otomPageAccountApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/otom/pageAccount`, { data: params }, '1')
+}
+// 列表查询管家账号订单量
+export const otomListAccountOrderApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/otom/listAccountOrder`, { data: params }, '1')
+}
+// 查询一对一推广基础信息
+export const otomCreateApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/otom/create`, { data: params }, '1')
+}

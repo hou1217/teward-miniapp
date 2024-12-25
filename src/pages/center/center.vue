@@ -137,11 +137,6 @@
             <image :src="innerItem.image" />
 
             <view>{{ innerItem.name }}</view>
-            <!-- <image
-              v-if="innerItem.name === '面单充值'"
-              class="new-image"
-              src="https://fscdn.zto.com/fs41/M06/12/86/CgRRbWTsDnKAIMfgAAAD_XBqB4A391.png"
-            ></image> -->
           </view>
         </view>
       </view>
@@ -297,7 +292,7 @@ export default {
       return !!(!needLogin && showWallet)
     },
     menuFunList() {
-      return [
+      const temList = [
         {
           title: '常用服务',
           subMenu: [
@@ -317,11 +312,15 @@ export default {
             menu.tool_my_agent,
             menu.reminder_settings,
             menu.services_feedback,
-            menu.online_services,
-            menu.shopVersion
+            menu.online_services
+            // menu.shopVersion
           ]
         }
       ]
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForOtom) {
+        temList[1].subMenu.push(menu.oneToOne)
+      }
+      return temList
     },
     isTestTag() {
       const isFlag = !!(env.env !== 'pro' && env.env !== 'pre')
