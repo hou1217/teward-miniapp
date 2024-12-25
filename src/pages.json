@@ -948,6 +948,25 @@
         {
           "path": "bill-detail/bill-detail",
           "style": {}
+        },
+        {
+          "path": "oneToOne/oneToOne",
+          "style": {  
+            "navigationBarTitleText": "1+1推广",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "oneToOneDetail/detail",
+          "style": {  
+            "navigationBarTitleText": "客户详情",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false,
+            "disableScroll": true, 
+            "allowsBounceVertical": "NO"
+          }
         }
       ]
     },
