@@ -310,6 +310,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  margin-left: 200rpx;
   .time-txt {
     // width: 340rpx;
     font-size: 24rpx;
