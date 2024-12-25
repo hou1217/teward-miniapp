@@ -78,6 +78,17 @@ page {
   margin-right: 8px;
   flex-shrink: 0;
 }
+.refund-status {
+  width: auto;
+  max-width: 250rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+  line-height: 35rpx;
+  font-size: 28rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .list-item__right {
   flex-grow: 1;
   width: calc(100% - 40px);
@@ -90,12 +101,6 @@ page {
       font-weight: 500;
       font-size: 28rpx;
       line-height: 35rpx;
-    }
-    .refund-status {
-      margin-left: 16rpx;
-      flex-shrink: 0;
-      line-height: 35rpx;
-      font-size: 28rpx;
     }
   }
   .list-item__right-bottom {
