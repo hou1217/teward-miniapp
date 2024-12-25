@@ -655,12 +655,15 @@ export default {
     },
     goRealNameTips() {
       uni.showModal({
-        title: '提示',
-        content: '您的订单已提交给供货商，不可提交给快递员',
+        title: '面单未实名',
+        content: '当前面单没有实名，请联系网点进行实名后充值',
         showCancel: false,
-        cancelColor: '#006aff',
         confirmColor: '#0659EE',
-        cancelText: '我知道了'
+        cancelText: '我知道了',
+        success(res) {
+          if (res.confirm) {
+          }
+        }
       })
     }
   }
