@@ -173,6 +173,7 @@ import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mesc
 import ztoListEmpty from '@/components/zto-list-empty/zto-list-empty'
 import { otomGetBaseApi, otomPageAccountApi, otomCreateApi } from '@/api/shopVersion'
 
+const app = getApp()
 export default {
   components: { MescrollUni, ztoListEmpty, bottomSubmit },
   data() {
@@ -237,6 +238,8 @@ export default {
   onLoad(options) {
     options.from = options && options.from ? options.from : ''
     this.options = options
+    const mobile = app.globalData.store.getters.mobile || ''
+    this.$set(this.address, 'phone', mobile)
     uni.hideShareMenu()
   },
   /**
