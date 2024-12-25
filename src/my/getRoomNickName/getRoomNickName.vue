@@ -17,6 +17,8 @@
 <script>
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { getWxRoomBoundUserInfoApi, updateWxRoomUserNickNameApi } from '@/api/quickRefund/quickRefund'
+import { validateClaimsPermissionApi } from '@/utils/afterSaleApi'
+import { showTip } from '@/utils/util'
 
 export default {
   components: { PrivacyPop },
@@ -70,6 +72,37 @@ export default {
         }
       })
     },
+    async goSkanWeightDetail(row) {
+      try {
+        const { status, message, result } = await validateClaimsPermissionApi({ billCode: row.billCode })
+        if (status) {
+          if (result) {
+            if (result.hasPermission) {
+              uni.redirectTo({
+                url: `${this.$urls.SALESDETAILS}?action=${this.options.action}&wxRoomId=${this.options.groupId ||
+                  ''}&billCode=${this.options.billCode}&workCode=${this.options.workCode || ''}&scene=${this.options
+                  .scene || ''}`
+              })
+            } else if (result.needAuthNickname) {
+              uni.redirectTo({
+                url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options
+                  .groupId || ''}&billCode=${this.options.billCode}&workCode=${this.options.workCode || ''}&scene=${this
+                  .options.scene || ''}`
+              })
+            } else {
+              // 暂无权限
+              showTip('您暂无权限查看此工单', '', 2000)
+            }
+          } else {
+            showTip(message || '网络异常，请稍后重试', '', 2000)
+          }
+        } else {
+          showTip(message || '网络异常，请稍后重试', '', 2000)
+        }
+      } catch (error) {
+        showTip(error.message || '网络异常，请稍后重试', '', 2000)
+      }
+    },
     save(e) {
       this.canTap = true
       this.nickName = e.detail.value.nickName
@@ -105,6 +138,10 @@ export default {
               if (res.status) {
                 if (this.options.action === 'openWorkOrderList') {
                   this.goAfterSalesList(this.options.date)
+                  return
+                }
+                if (this.options.scene === 'checkGoodsWight') {
+                  this.goSkanWeightDetail(this.options)
                   return
                 }
                 uni.navigateBack({

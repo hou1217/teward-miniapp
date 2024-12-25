@@ -47,6 +47,7 @@
       </view>
 
       <tab-list
+        ref="tabListRef"
         :selectH="selectH"
         :status="status"
         :stateName="stateName"
@@ -99,6 +100,8 @@
               :item="item"
               :itemIndex="index"
               :range="range"
+              :orderType="orderType"
+              @onWeightPicClick="onWeightPicClick"
               @onCancelClick="onCancelClick"
               @skanDetail="skanDetail"
               @changeTipsStatus="changeTipsStatus"
@@ -139,7 +142,14 @@ import { getPlatform } from '@/utils/compatible'
 import { AFTERSALESTYPES, AFTERSALESSTATUS } from '@/constants/constants'
 import chargeItem from './components/chargeItem/chargeItem'
 import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
-import { gainWorkOrderListApi, getMerchantEnumMapApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import {
+  gainWorkOrderListApi,
+  getMerchantEnumMapApi,
+  createWorkOrderApi,
+  queryGoodsWeightPicApi,
+  validateClaimsPermissionApi,
+  saveWxRoomKDGJUserRelationApi
+} from '@/utils/afterSaleApi'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip, isNumber } from '@/utils/util'
@@ -218,7 +228,13 @@ export default {
       total: 0,
       isFistLoading: true,
       topH: 180,
-      groupId: ''
+      groupId: '',
+      options: {},
+      timeId: null,
+      clockTime: 0,
+      isCircleQueryWeightScreenshot: false,
+      orderType: [],
+      scene: ''
     }
   },
   computed: {
@@ -241,8 +257,11 @@ export default {
     }
   },
   onLoad(options) {
-    console.log('options', options)
+    console.log('----afterSalesList-options', options)
     console.log('AFTERSALESTYPES=====', AFTERSALESTYPES)
+    if (options.groupId) {
+      this.handleSaveWxRoomKDGJUserRelation(options)
+    }
     if (options.search) {
       this.search = options.search
     }
@@ -366,6 +385,43 @@ export default {
         this.channelType = null
         this.channelName = '全部'
       }
+    } else if (options.scene === 'checkGoodsWight') {
+      console.log('----afterSalesList-options22:', options)
+      getApp().globalData.zcatTrack('工单列表', '查重截图工单')
+      this.afterSalesTypeName = '查重量'
+
+      const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+      salesTypes.forEach(item => {
+        if (['check_goods_weight'].includes(item.enumKey)) {
+          this.$set(item, 'selected', true)
+        } else {
+          this.$set(item, 'selected', false)
+        }
+      })
+      this.afterSalesTypes = salesTypes
+      this.channelType = null
+      this.channelName = '全部'
+      this.orderType = ['check_goods_weight']
+      const formatsd = 'YYYY-MM-DD'
+      this.activeIndex = 2
+      this.dateType = 'last_month'
+      this.range = [
+        dayjs(new Date())
+          .add(-30, 'day')
+          .format(formatsd),
+        dayjs(new Date()).format(formatsd)
+      ]
+      this.$refs.tabListRef && this.$refs.tabListRef.setTimeTab(this.dateType)
+      const obj = this.typeFilter(this.dateType, this.range, 0)
+      this.selectH = 0
+      this.btnText = obj.text
+      this.range = JSON.parse(JSON.stringify(obj.date))
+      if (options.billCode) {
+        this.search = options.billCode
+      }
+      // if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
+      //   this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
+      // }
     }
     if (options.range) {
       this.activeIndex = 2
@@ -380,8 +436,11 @@ export default {
         this.channelName = '全部'
       }
     }
-    this.groupId = options.groupId || ''
+    this.groupId = options.groupId ? decodeURIComponent(options.groupId) : ''
+    this.scene = options.scene || ''
     this.platform = getPlatform()
+    this.options = options
+    console.log('----afterSalesList-options1:', options)
   },
   async onShow() {
     console.log('uiuiiuuiiuiiui')
@@ -404,7 +463,7 @@ export default {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
         this.isFistLoading = false
-      }, 200)
+      }, 500)
       // } else if (this.isLogin && !this.isFistLoading) {
       //   this.mescroll && this.mescroll.scrollTo(0)
       this.pageNum = 1
@@ -467,6 +526,7 @@ export default {
       }
       const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
+      this.orderType = orderType || []
       let orderSourceList = []
       if (!this.channelType) {
         orderSourceList = []
@@ -484,7 +544,8 @@ export default {
         orderType,
         orderSourceList,
         groupId: this.groupId,
-        mine: this.mine
+        mine: this.mine,
+        scene: this.scene || ''
       }
       if (this.search) {
         const billCode = this.search
@@ -514,7 +575,7 @@ export default {
           let list = result.data || []
           const isArr = list && Array.isArray(list)
           list = isArr ? list : []
-          list = list.map(item => {
+          list = list.map((item, index) => {
             if (item.orderStartTime) {
               item.orderStartTime = dayjs(item.orderStartTime).format('YYYY-MM-DD HH:mm:ss')
             }
@@ -522,13 +583,17 @@ export default {
               item.processNodeTime = dayjs(item.processNodeTime).format('YYYY-MM-DD HH:mm:ss')
             }
 
-            return { ...item }
+            return { ...item, newIndex: index }
           })
           // console.log('-----0:', list)
           this.total = result.total
           uni.hideLoading()
+          content = content.concat(list)
+          content = content.map((item, index) => {
+            return { ...item, newIndex: index }
+          })
           setTimeout(() => {
-            this.listData = content.concat(list)
+            this.listData = content
             this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
           }, 500)
         })
@@ -717,11 +782,49 @@ export default {
       this.handleSearch()
     },
     // 查看详情
-    skanDetail(e) {
+    skanGoDetail(e) {
       if (!(e && e.billCode)) return
       uni.navigateTo({
         url: `${this.$urls.SALESDETAILS}?billCode=${e.billCode}&workCode=${e.workCode}`
       })
+    },
+    skanDetail(row) {
+      const that = this
+      // 只有引流的 查重类型、去详情校验权限，其他情况去原逻辑
+      if (that.options && this.options.scene === 'checkGoodsWight') {
+        that.goSkanWeightDetail(row)
+        return
+      }
+      that.skanGoDetail(row)
+    },
+    async goSkanWeightDetail(row) {
+      try {
+        const { status, message, result } = await validateClaimsPermissionApi({ billCode: row.billCode })
+        if (status) {
+          if (result) {
+            if (result.hasPermission) {
+              uni.navigateTo({
+                url: `${this.$urls.SALESDETAILS}?billCode=${row.billCode}&workCode=${row.workCode}&scene=${this.options.scene}`
+              })
+            } else if (result.needAuthNickname) {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?wxRoomId=${this.options.groupId || ''}&billCode=${
+                  this.options.billCode
+                }&workCode=${this.options.workCode || ''}&scene=${this.options.scene || ''}`
+              })
+            } else {
+              // 暂无权限
+              showTip('您暂无权限查看此工单', '', 2000)
+            }
+          } else {
+            showTip(message || '网络异常，请稍后重试', '', 2000)
+          }
+        } else {
+          showTip(message || '网络异常，请稍后重试', '', 2000)
+        }
+      } catch (error) {
+        showTip(error.message || '网络异常，请稍后重试', '', 2000)
+      }
     },
     // 扫一扫
     onCodeScan() {
@@ -892,6 +995,127 @@ export default {
       })
       const { itemIndex, ...item } = newItem
       this.$set(this.listData, itemIndex, item)
+    },
+    destroyed() {
+      const that = this
+      clearInterval(that.timeId)
+      that.timeId = null
+    },
+    // 查重截图预览
+    onWeightPicClick(row) {
+      getApp().globalData.zcatTrack('工单列表', '查重截图')
+      if (row.goodsWightPicStatus === 2) {
+        getApp().globalData.zcatTrack('工单列表', '查重截图置灰')
+        showTip(row.goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
+        return
+      }
+
+      if (this.isCircleQueryWeightScreenshot) return
+      this.isCircleQueryWeightScreenshot = true
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
+      this.clockTime = 30
+      this.timeQueryCircleWeightPic(row)
+    },
+    queryGoodsWeightPic(row) {
+      return new Promise((resolve, reject) => {
+        queryGoodsWeightPicApi({
+          billCode: row.billCode || '',
+          workCode: row.workCode || ''
+        })
+          .then(data => {
+            resolve(data)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
+    },
+    // 轮询查重截图
+    timeQueryCircleWeightPic(row) {
+      const that = this
+      clearInterval(that.timeId)
+      let time = that.clockTime
+      that.clockTime = --time
+      that.timeId = setInterval(async () => {
+        const tempRow = JSON.parse(JSON.stringify(row))
+        console.log('-----clockTime0:', that.clockTime)
+        console.log('-----tempRow:', tempRow)
+        try {
+          const { message, status, result } = await that.queryGoodsWeightPic(tempRow)
+          if (status) {
+            if (result) {
+              const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
+              if (goodsWightPicStatus === 1) {
+                getApp().globalData.zcatTrack('工单列表', '查重截图展示')
+                clearInterval(that.timeId)
+                that.timeId = null
+                that.clockTime = 0
+                uni.hideLoading()
+                that.isCircleQueryWeightScreenshot = false
+                that.previewPic(goodsWeightPicUrl)
+                const newItem = {
+                  ...row,
+                  ...result
+                }
+                this.$set(this.listData, row.newIndex, newItem)
+                return
+              }
+              if (goodsWightPicStatus === 0) {
+                if (this.clockTime <= 0) {
+                  that.handleErrorMsg('系统繁忙，请稍后重试')
+                } else {
+                  that.timeQueryCircleWeightPic(row)
+                }
+                return
+              }
+              const newItem = {
+                ...row,
+                ...result
+              }
+              that.$set(this.listData, row.newIndex, newItem)
+              that.handleErrorMsg(goodsWeightPicStatusDesc)
+              return
+            }
+            that.handleErrorMsg('')
+          }
+          that.handleErrorMsg(message)
+        } catch (error) {
+          that.handleErrorMsg(error.message)
+        }
+      }, 1000)
+    },
+    handleErrorMsg(message) {
+      const that = this
+      clearInterval(that.timeId)
+      that.timeId = null
+      that.clockTime = 0
+      uni.hideLoading()
+      that.isCircleQueryWeightScreenshot = false
+      showTip(message || '系统繁忙，请稍后重试', '', 2000)
+    },
+    previewPic(e) {
+      uni.hideLoading()
+      if (e) {
+        const arr = [e]
+        const imgArr = JSON.parse(JSON.stringify(arr))
+        uni.previewImage({
+          current: 0,
+          urls: imgArr,
+          loop: false
+        })
+      }
+    },
+    // 群聊进来后，保存微信群聊和管家用户关联关系
+    handleSaveWxRoomKDGJUserRelation(options) {
+      saveWxRoomKDGJUserRelationApi({
+        roomId: options.groupId || '',
+        scene: options.scene || ''
+      }).then(res => {
+        console.log('保存微信群聊和管家用户关联关系成功')
+      })
     }
   }
 }

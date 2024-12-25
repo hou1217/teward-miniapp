@@ -24,6 +24,19 @@ export const getMerchantEnumMapApi = params => {
 export const gainWorkOrderListApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/gainWorkOrderList`, { data: params }, '1')
 }
+// 查询物品重量图片
+export const queryGoodsWeightPicApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/queryGoodsWeightPic`, { data: params }, '1')
+}
+
+// 查询物品重量图片
+export const validateClaimsPermissionApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/validateClaimsPermission`, { data: params }, '1')
+}
+//
+export const saveWxRoomKDGJUserRelationApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/saveWxRoomKDGJUserRelation`, { data: params }, '1')
+}
 
 // 解析地址
 export const analysisAddressApi = params => {
