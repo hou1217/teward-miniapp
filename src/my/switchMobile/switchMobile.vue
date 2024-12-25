@@ -1,18 +1,18 @@
 <template>
   <block>
-    <i-account confirmText="保存更改" @getphonenumber="getPhoneNumber" @confirm="onConfirm" />
+    <change-account confirmText="保存更改" @getphonenumber="getPhoneNumber" @confirm="onConfirm" />
   </block>
 </template>
 
 <script>
-import iAccount from '@/components/account/index'
+import changeAccount from '@/components/changeAccount/index'
 import { login } from '../../utils/service'
 import { wechatSwitchMobile, switchMobile } from '@/api/userInfo'
 
 const app = getApp()
 export default {
   components: {
-    iAccount
+    changeAccount
   },
   data() {
     return {}
