@@ -189,9 +189,9 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 10 }, // 默认值
+        page: { num: 0, size: 30 }, // 默认值
         bgColor: '#fff',
-        noMoreSize: 9, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        noMoreSize: 10, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -210,7 +210,7 @@ export default {
       isBottom: 0,
       myInviteList: [],
       pageNum: 1,
-      pageSize: 10,
+      pageSize: 30,
       options: null,
       isLoading: true,
 
