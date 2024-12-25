@@ -46,7 +46,7 @@
               v-model="search"
               class="search-input"
               :focus="isFocus"
-              maxlength="500"
+              maxlength="11"
               confirm-type="search"
               placeholder="请输入手机号搜索"
               :enableNative="false"
