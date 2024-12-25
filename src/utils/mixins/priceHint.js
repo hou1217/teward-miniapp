@@ -98,12 +98,13 @@ export default {
           this.showReminderSite(statusCode)
           break
         case 113:
-          this.imgUrl = ''
-          this.title = ''
-          this.contentType = ''
-          this.content = `电子面单未实名，请实名后充值`
-          this.btnList = this.realNameBtn
-          this.$refs.hintDialog.open()
+          // this.imgUrl = ''
+          // this.title = ''
+          // this.contentType = ''
+          // this.content = `电子面单未实名，请实名后充值`
+          // this.btnList = this.realNameBtn
+          // this.$refs.hintDialog.open()
+          this.goRealNameTips()
           break
         case 116:
           this.showVertifyPhone()
@@ -651,6 +652,16 @@ export default {
         default:
           break
       }
+    },
+    goRealNameTips() {
+      uni.showModal({
+        title: '提示',
+        content: '您的订单已提交给供货商，不可提交给快递员',
+        showCancel: false,
+        cancelColor: '#006aff',
+        confirmColor: '#0659EE',
+        cancelText: '我知道了'
+      })
     }
   }
 }
