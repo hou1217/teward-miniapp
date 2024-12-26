@@ -436,11 +436,12 @@ export default {
         .then(res => {
           if (res.status) {
             const isRealName = res.result.realName
+            const mobile = res.result.mobile
             const shopName = res.result.shopName //身份标签是否存在&&是否实名
 
             const tags = res.result.tags
             this.$nextTick(() => {
-              this.hasMobile = app.globalData.store.getters.mobile
+              this.hasMobile = mobile || app.globalData.store.getters.mobile
               this.isRealName = isRealName
               this.tipsShow = this.closed ? false : !isRealName || !tags
             })

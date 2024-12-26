@@ -375,26 +375,26 @@ export default {
      * 获取验证码
      */
     async getCaptchaOne() {
-      const mobile = this.userMobile
+      // const mobile = this.userMobile
       const captchaCode = this.captchaCodeOne
       const captchaCodeId = this.captchaCodeIdOne
-      if (isBlank(mobile)) {
-        uni.showToast({
-          title: '请输入手机号',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (isBlank(mobile)) {
+      //   uni.showToast({
+      //     title: '请输入手机号',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
-      if (!isMobile(mobile)) {
-        uni.showToast({
-          title: '手机号格式有误',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (!isMobile(mobile)) {
+      //   uni.showToast({
+      //     title: '手机号格式有误',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
       if (!this.captchaCodeOne) {
         uni.showToast({
@@ -453,23 +453,23 @@ export default {
       const mobile = this.mobile
       const captchaCode = this.captchaCode
       const captchaCodeId = this.captchaCodeId
-      if (isBlank(mobile)) {
-        uni.showToast({
-          title: '请输入手机号',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (isBlank(mobile)) {
+      //   uni.showToast({
+      //     title: '请输入手机号',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
-      if (!isMobile(mobile)) {
-        uni.showToast({
-          title: '手机号格式有误',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (!isMobile(mobile)) {
+      //   uni.showToast({
+      //     title: '手机号格式有误',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
       // if (!this.captchaCodeOne) {
       //   uni.showToast({
