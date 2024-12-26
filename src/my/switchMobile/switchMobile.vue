@@ -95,8 +95,8 @@ export default {
           if (res.status) {
             login().then(() => {
               uni.hideLoading()
-              uni.navigateBack({
-                delta: 1
+              uni.reLaunch({
+                url: '/pages/index/index'
               })
             })
           } else {
