@@ -98,12 +98,13 @@ export default {
           this.showReminderSite(statusCode)
           break
         case 113:
-          this.imgUrl = ''
-          this.title = ''
-          this.contentType = ''
-          this.content = `电子面单未实名，请实名后充值`
-          this.btnList = this.realNameBtn
-          this.$refs.hintDialog.open()
+          // this.imgUrl = ''
+          // this.title = ''
+          // this.contentType = ''
+          // this.content = `电子面单未实名，请实名后充值`
+          // this.btnList = this.realNameBtn
+          // this.$refs.hintDialog.open()
+          this.goRealNameTips()
           break
         case 116:
           this.showVertifyPhone()
@@ -651,6 +652,19 @@ export default {
         default:
           break
       }
+    },
+    goRealNameTips() {
+      uni.showModal({
+        title: '面单未实名',
+        content: '当前面单没有实名，请联系网点进行实名后充值',
+        showCancel: false,
+        confirmColor: '#0659EE',
+        cancelText: '我知道了',
+        success(res) {
+          if (res.confirm) {
+          }
+        }
+      })
     }
   }
 }
