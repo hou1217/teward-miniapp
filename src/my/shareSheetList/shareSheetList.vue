@@ -1,0 +1,363 @@
+<script>
+import search from '@/my/shareSheetList/search.vue'
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import SetRemarkPop from '@/my/shareSheetList/set-remark-pop.vue'
+import SetShareNumberPop from '@/my/shareSheetList/set-share-number-pop.vue'
+
+export default {
+  name: 'shareSheetList',
+  components: { SetShareNumberPop, SetRemarkPop, MescrollUni, search },
+  data() {
+    return {
+      pageName: 1,
+      pageSize: 6,
+      searchText: '',
+      channel: null,
+      selectH: 0,
+      maskVisible: false,
+      mescroll: null,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
+        page: { num: 0, size: 6 }, // 默认值
+        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 200, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      downOptions: {
+        auto: false
+      },
+      isBottom: 200,
+      topH: 92,
+      listData: [{}, {}],
+      objInfo: {},
+      setRemarkVisible: false,
+      setShareNumberVisible: false
+    }
+  },
+  methods: {
+    goSearch() {
+      uni.navigateTo({
+        url: '/my/searchShareSheet/searchShareSheet'
+      })
+    },
+    // 初始方法
+    initData(meScroll) {
+      this.mescroll = meScroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      this.pageNum = page.num
+      this.pageSize = page.size
+      this.getList()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
+    onSelectChannel(e) {
+      console.log(e)
+      this.pageNum = 1
+      this.pageSize = 6
+      this.searchText = e.search
+      this.channel = e.channel
+      this.getList()
+    },
+    getList() {
+      console.log('getList=====')
+      this.mescroll.endByPage(0, 0)
+    },
+    setRemark() {
+      this.setRemarkVisible = true
+    },
+    closeSetRemark() {
+      this.setRemarkVisible = false
+    },
+    refreshData() {
+      this.pageNum = 1
+      this.pageSize = 6
+      this.getList()
+    },
+    setShareNumber() {
+      this.setShareNumberVisible = true
+    },
+    closeSetShareNumber() {
+      this.setShareNumberVisible = false
+    },
+    stopShare() {
+      uni.showModal({
+        title: '确定要停止共享吗？',
+        content: '停止共享后对方将无法获取该电子面单账号下的单号，共享的单号余额将立即被回收',
+        cancelText: '取消',
+        confirmText: '确定',
+        confirmColor: '#006AFF',
+        cancelColor: '#999DA3',
+        success: res => {
+          if (res.confirm) {
+          } else {
+            console.log('用户取消了绑单')
+          }
+        }
+      })
+    },
+    deleteShare() {
+      uni.showModal({
+        title: '确定要删除共享吗？',
+        content: '删除后，共享使用明细也将被删除',
+        cancelText: '取消',
+        confirmText: '确定',
+        confirmColor: '#006AFF',
+        cancelColor: '#999DA3',
+        success: res => {
+          if (res.confirm) {
+          } else {
+            console.log('用户取消了绑单')
+          }
+        }
+      })
+    },
+    openShare() {
+      uni.showModal({
+        title: '',
+        content: '确定开启面单共享？',
+        cancelText: '取消',
+        confirmText: '确定',
+        confirmColor: '#006AFF',
+        cancelColor: '#999DA3',
+        success: res => {
+          if (res.confirm) {
+          } else {
+            console.log('用户取消了绑单')
+          }
+        }
+      })
+    }
+  }
+}
+</script>
+
+<template>
+  <view class="share-sheet-list-wrap">
+    <search class="search-area" @selectChannel="onSelectChannel"></search>
+    <mescroll-uni
+      ref="mescrollRef"
+      :page="pageName"
+      :up="upOptions"
+      :down="downOptions"
+      :top="topH"
+      :safearea="true"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+    >
+      <view v-if="Number(listData.length)" class="tab_list">
+        <view v-for="(item, index) in listData" :key="index" class="items_card">
+          <view class="share-info">
+            <view class="share-sheet-info">
+              <view class="share-sheet-info-wrap">
+                <image
+                  src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+                  class="platform-logo"
+                />
+                <view class="share-sheet-detail">
+                  <view class="share-sheet-name"
+                    ><view>大大小晓的店-松江五部</view><view class="share-sheet-status">共享中</view></view
+                  >
+                  <view class="share-sheet-account">8201691458630004</view>
+                </view>
+              </view>
+            </view>
+            <view class="share-sheet-text">面单余额：100</view>
+            <view class="share-sheet-text">对方账号：张晓峰 15000888888</view>
+            <view class="share-sheet-text">对方店铺：张晓芬运动店</view>
+          </view>
+          <view class="btn-list">
+            <view class="btn-list-left">
+              <view type="text" class="stop-btn" @tap.stop.prevent="stopShare">停用</view>
+            </view>
+            <view class="btn-list-right">
+              <view class="default-btn" @tap.stop.prevent="setRemark">添加备注</view>
+              <view class="default-btn" @tap.stop.prevent="setShareNumber">共享额度</view>
+              <view class="default-btn">共享明细</view>
+              <view class="default-btn" @tap.stop.prevent="deleteShare">删除共享</view>
+              <view class="default-btn" @tap.stop.prevent="openShare">开启共享</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view v-else class="tab_list">
+        <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+      </view>
+    </mescroll-uni>
+    <view class="footer">
+      <view class="bottom-list">
+        <view class="bottom-search-btn" @tap="goSearch">
+          <image
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a383f96e4c5f4d77938fcb9c1142268f.png"
+            class="search-icon"
+          />
+          <view class="search-text">单号查询</view>
+        </view>
+        <view class="bottom-default-btn">
+          共享店铺面单
+        </view>
+        <view class="bottom-primary-btn">
+          共享面单
+        </view>
+      </view>
+    </view>
+    <set-remark-pop
+      v-if="setRemarkVisible"
+      :model="objInfo"
+      @close="closeSetRemark"
+      @success="refreshData"
+    ></set-remark-pop>
+    <set-share-number-pop
+      v-if="setShareNumberVisible"
+      :model="objInfo"
+      @close="closeSetShareNumber"
+      @success="refreshData"
+    />
+  </view>
+</template>
+
+<style scoped lang="scss">
+.search-area {
+  position: fixed;
+  z-index: 100;
+}
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: #ffffff;
+  .bottom-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    padding: 20rpx 0;
+    .bottom-search-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .search-icon {
+        width: 50rpx;
+        height: 50rpx;
+      }
+      .search-text {
+        font-size: 24rpx;
+        color: #1f2835;
+      }
+    }
+    .bottom-default-btn {
+      text-align: center;
+      border-radius: 44rpx;
+      border: 2rpx solid #e0e1e3;
+      width: 260rpx;
+      padding: 20rpx 0;
+      font-size: 32rpx;
+      color: #1f2835;
+    }
+    .bottom-primary-btn {
+      text-align: center;
+      border-radius: 44rpx;
+      background-color: #006aff;
+      padding: 20rpx 0;
+      width: 260rpx;
+      font-size: 32rpx;
+      color: #ffffff;
+    }
+  }
+}
+
+.tab_list {
+  padding: 20rpx;
+  .items_card {
+    margin-bottom: 20rpx;
+    background-color: #ffffff;
+    border-radius: 20rpx;
+    .btn-list {
+      padding: 20rpx 28rpx;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .btn-list-left {
+        .stop-btn {
+          font-size: 24rpx;
+          color: #999da3;
+        }
+      }
+      .btn-list-right {
+        display: flex;
+        align-items: center;
+        .default-btn {
+          padding: 12rpx 28rpx;
+          margin-left: 24rpx;
+          border-radius: 44rpx;
+          border: 1rpx solid #e0e1e3;
+          font-size: 24rpx;
+          color: #1f2835;
+        }
+      }
+    }
+    .share-info {
+      padding-bottom: 12rpx;
+      border-bottom: 1rpx solid #ebeced;
+      .share-sheet-text {
+        padding: 0 28rpx 12rpx 28rpx;
+        font-size: 24rpx;
+        color: #5c626c;
+      }
+      .share-sheet-info {
+        padding: 34rpx 28rpx 24rpx 28rpx;
+        .share-sheet-status {
+          border-radius: 8rpx;
+          border: 1rpx solid #ffb84d;
+          padding: 2rpx 8rpx;
+          font-size: 22rpx;
+          font-weight: 600;
+          color: #ff9900;
+        }
+        .share-sheet-info-wrap {
+          display: flex;
+          align-items: center;
+          .platform-logo {
+            width: 36rpx;
+            height: 36rpx;
+          }
+          .share-sheet-detail {
+            padding-left: 10rpx;
+            width: 100%;
+            .share-sheet-name {
+              font-size: 28rpx;
+              font-weight: 600;
+              color: #1f2835;
+              display: flex;
+              justify-content: space-between;
+            }
+            .share-sheet-account {
+              font-size: 24rpx;
+              padding-top: 4px;
+              color: #999da3;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+</style>

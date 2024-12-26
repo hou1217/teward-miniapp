@@ -400,6 +400,7 @@ export default {
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
       }
+      list.push(normal.miandangongxiang)
       return list
     },
     excusiveList() {
