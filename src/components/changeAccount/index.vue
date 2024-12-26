@@ -138,11 +138,10 @@
 <script>
 import iIcon from '@/components/icon/index'
 import { isBlank, isMobile } from '@/utils/util'
-import { sendvericode } from '@/utils/service'
+import { getCustomerUserInfo } from '@/api/userInfo'
 import {
   userSendvericodeApi,
   loginUserSendVeriCodeMsgApi,
-  mobileTerminalUpdatePhonegApi,
   generateGraphicVerificationCodeApi,
   getGraphicVerificationCodeCommonApi
 } from '@/api/changeAccount/index'
@@ -217,6 +216,7 @@ export default {
   },
   mounted() {
     this.userMobile = app.globalData.store.getters.mobile || ''
+    this.getCustomerUserInfoQuery()
     const accountList = uni.getStorageSync('accountList')
 
     if (accountList) {
@@ -230,6 +230,23 @@ export default {
    * 组件的方法列表
    */
   methods: {
+    getCustomerUserInfoQuery() {
+      getCustomerUserInfo()
+        .then(res => {
+          if (res.status && res.result && res.result.mobile) {
+            this.userMobile = res.result.mobile
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          console.warn('查询用户基础资料失败', err)
+        })
+    },
     getUser() {
       setTimeout(() => {
         this.setData({
