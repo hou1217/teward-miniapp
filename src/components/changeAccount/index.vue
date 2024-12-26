@@ -27,11 +27,11 @@
             maxlength="4"
             placeholder="请输入图片验证码"
             placeholder-class="fc-999 fs-30"
-            :value="captchaCode"
-            @input="onCaptchaCodeInput"
+            :value="captchaCodeOne"
+            @input="onCaptchaCodeInputOne"
           />
         </view>
-        <image :src="codeImage" class="codeImage" @tap="changeCodeImageOne"></image>
+        <image :src="codeImageOne" class="codeImage" @tap="changeCodeImageOne"></image>
       </view>
 
       <view class="x-line"></view>
@@ -43,12 +43,12 @@
             maxlength="6"
             placeholder="请输入验证码"
             placeholder-class="fc-999 fs-30"
-            :value="captcha"
-            @input="onInputCaptcha"
+            :value="captchaOne"
+            @input="onInputCaptchaOne"
           />
         </view>
-        <view v-if="canGetCaptcha" class="btn-sm fs-28 fc-blue" @tap.stop.prevent="getCaptchaOne">获取验证码</view>
-        <text v-else class="btn-sm fs-28 fc-blue">{{ clock }}s</text>
+        <view v-if="canGetCaptchaOne" class="btn-sm fs-28 fc-blue" @tap.stop.prevent="getCaptchaOne">获取验证码</view>
+        <text v-else class="btn-sm fs-28 fc-blue">{{ clockOne }}s</text>
       </view>
     </view>
     <view class="content">
@@ -75,7 +75,7 @@
             color="#999"
             @tap.native.stop.prevent="onClearMobile"
           />
-          <picker :value="index" :range="accountList" @change="onChangeMobile" @tap.stop.prevent="onBlurMobileDelay">
+          <!-- <picker :value="index" :range="accountList" @change="onChangeMobile" @tap.stop.prevent="onBlurMobileDelay">
             <i-icon
               v-if="showList && accountList.length > 0"
               :style="mobile && mobileFocus ? 'display: none;' : 'padding: 10rpx 0 10rpx 10rpx;'"
@@ -83,7 +83,7 @@
               :size="40"
               color="#999"
             />
-          </picker>
+          </picker> -->
         </view>
       </view>
 
@@ -138,8 +138,14 @@
 <script>
 import iIcon from '@/components/icon/index'
 import { isBlank, isMobile } from '@/utils/util'
-import { sendvericode, generateGraphicVerificationCode } from '@/utils/service'
-import { userSendvericodeApi, loginUserSendVeriCodeMsgApi } from '@/api/changeAccount/index'
+import { sendvericode } from '@/utils/service'
+import {
+  userSendvericodeApi,
+  loginUserSendVeriCodeMsgApi,
+  mobileTerminalUpdatePhonegApi,
+  generateGraphicVerificationCodeApi,
+  getGraphicVerificationCodeCommonApi
+} from '@/api/changeAccount/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
@@ -165,9 +171,13 @@ export default {
     return {
       mobile: '',
       captcha: '',
+      captchaOne: '',
       mobileFocus: true,
+      mobileFocusOne: true,
       canGetCaptcha: true,
+      canGetCaptchaOne: true,
       clock: 59,
+      clockOne: 59,
       accountListVisible: false,
       index: 0,
       accountList: [],
@@ -214,8 +224,7 @@ export default {
         accountList
       })
     }
-
-    this.changeCodeImage()
+    this.changeCodeImageOne()
   },
   /**
    * 组件的方法列表
@@ -261,7 +270,7 @@ export default {
 
     // 点击更换图片验证码图片
     changeCodeImage() {
-      generateGraphicVerificationCode({}).then(res => {
+      generateGraphicVerificationCodeApi({}).then(res => {
         if (res.status) {
           this.setData({
             codeImage: res.result.image,
@@ -278,11 +287,11 @@ export default {
     },
     // 点击更换图片验证码图片
     changeCodeImageOne() {
-      generateGraphicVerificationCode({}).then(res => {
+      getGraphicVerificationCodeCommonApi({ type: 4 }).then(res => {
         if (res.status) {
           this.setData({
             codeImageOne: res.result.image,
-            captchaCodeIdOne: res.result.id
+            captchaCodeIdOne: res.result.picId
           })
         } else {
           uni.showToast({
@@ -297,6 +306,11 @@ export default {
     /**
      * 监听图片验证码的输入
      */
+    onCaptchaCodeInputOne(e) {
+      this.setData({
+        captchaCodeOne: e.detail.value
+      })
+    },
     onCaptchaCodeInput(e) {
       this.setData({
         captchaCode: e.detail.value
@@ -322,7 +336,11 @@ export default {
         mobile: ''
       })
     },
-
+    onInputCaptchaOne(e) {
+      this.setData({
+        captchaOne: e.detail.value
+      })
+    },
     onInputCaptcha(e) {
       this.setData({
         captcha: e.detail.value
@@ -374,29 +392,30 @@ export default {
         title: '发送中...',
         mask: true
       })
-      const res = await sendvericode({
-        mobile,
-        verificationCode: captchaCode,
-        verificationId: captchaCodeId
+      const res = await loginUserSendVeriCodeMsgApi({
+        // mobile,
+        picCode: captchaCode,
+        picId: captchaCodeId
       })
 
       if (res.status) {
         let time = 59
         this.setData({
-          canGetCaptcha: false,
-          clock: time,
-          captcha: ''
+          canGetCaptchaOne: false,
+          clockOne: time,
+          captchaOne: ''
         })
         uni.hideLoading()
+        this.changeCodeImage()
         var interval = setInterval(() => {
           this.setData({
-            clock: --time
+            clockOne: --time
           })
 
-          if (this.clock === 0) {
+          if (this.clockOne === 0) {
             clearInterval(interval)
             this.setData({
-              canGetCaptcha: true
+              canGetCaptchaOne: true
             })
           }
         }, 1000)
@@ -406,7 +425,7 @@ export default {
           icon: 'none',
           mask: true
         })
-        this.changeCodeImage()
+        // this.changeCodeImageOne()
       }
     },
 
@@ -435,6 +454,14 @@ export default {
         return
       }
 
+      // if (!this.captchaCodeOne) {
+      //   uni.showToast({
+      //     title: '请输入原绑定手机图片验证码',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
       if (!this.captchaCode) {
         uni.showToast({
           title: '请输入图片验证码',
@@ -448,7 +475,7 @@ export default {
         title: '发送中...',
         mask: true
       })
-      const res = await sendvericode({
+      const res = await userSendvericodeApi({
         mobile,
         verificationCode: captchaCode,
         verificationId: captchaCodeId
@@ -509,6 +536,7 @@ export default {
     onConfirm() {
       const mobile = this.mobile
       const captcha = this.captcha
+      const captchaOne = this.captchaOne
 
       if (isBlank(mobile)) {
         uni.showToast({
@@ -528,9 +556,17 @@ export default {
         return
       }
 
+      if (isBlank(captchaOne)) {
+        uni.showToast({
+          title: '请输入原手机验证码',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       if (isBlank(captcha)) {
         uni.showToast({
-          title: '请输入验证码',
+          title: '请输入新手机验证码',
           icon: 'none',
           mask: true
         })
@@ -548,8 +584,9 @@ export default {
 
       this.$emit('confirm', {
         detail: {
-          mobile,
-          captcha
+          newMobile: mobile,
+          preSmsCode: captchaOne,
+          newSmsCode: captcha
         }
       })
     }
