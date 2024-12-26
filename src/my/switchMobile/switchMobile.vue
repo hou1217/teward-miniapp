@@ -7,7 +7,8 @@
 <script>
 import changeAccount from '@/components/changeAccount/index'
 import { login } from '../../utils/service'
-import { wechatSwitchMobile, switchMobile } from '@/api/userInfo'
+import { wechatSwitchMobile } from '@/api/userInfo'
+import { mobileTerminalUpdatePhonegApi } from '@/api/changeAccount/index'
 
 const app = getApp()
 export default {
@@ -15,7 +16,9 @@ export default {
     changeAccount
   },
   data() {
-    return {}
+    return {
+      isLogin: false
+    }
   },
   /**
    * 生命周期函数--监听页面加载
@@ -28,7 +31,11 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  async onShow() {
+    // 查询登陆情况
+    const res = await this.$handleUserLogin(false)
+    this.isLogin = !!res
+  },
   methods: {
     getPhoneNumber(e) {
       console.log(e)
@@ -72,17 +79,17 @@ export default {
     },
 
     onConfirm(e) {
-      const mobile = e.detail.mobile
-      const captcha = e.detail.captcha
+      const newMobile = e.detail.newMobile
+      const preSmsCode = e.detail.preSmsCode
+      const newSmsCode = e.detail.newSmsCode
       uni.showLoading({
         title: '处理中...',
         mask: true
       })
-      switchMobile({
-        request: JSON.stringify({
-          phoneNumber: mobile,
-          smsCode: captcha
-        })
+      mobileTerminalUpdatePhonegApi({
+        newMobile,
+        preSmsCode,
+        newSmsCode
       })
         .then(res => {
           if (res.status) {
