@@ -952,7 +952,7 @@
         {
           "path": "oneToOne/oneToOne",
           "style": {  
-            "navigationBarTitleText": "1+1推广",
+            "navigationBarTitleText": "1+1伙伴合作",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
           }
