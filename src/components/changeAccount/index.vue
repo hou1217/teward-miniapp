@@ -537,6 +537,8 @@ export default {
       const mobile = this.mobile
       const captcha = this.captcha
       const captchaOne = this.captchaOne
+      const captchaCode = this.captchaCode
+      const captchaCodeOne = this.captchaCodeOne
 
       if (isBlank(mobile)) {
         uni.showToast({
@@ -550,6 +552,22 @@ export default {
       if (!isMobile(mobile)) {
         uni.showToast({
           title: '手机号格式有误',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (isBlank(captchaCodeOne)) {
+        uni.showToast({
+          title: '请输入原手机图形验证码',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (isBlank(captchaCode)) {
+        uni.showToast({
+          title: '请输入新手机图形验证码',
           icon: 'none',
           mask: true
         })
