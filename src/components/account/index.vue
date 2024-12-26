@@ -92,7 +92,8 @@
 <script>
 import iIcon from '@/components/icon/index'
 import { isBlank, isMobile } from '@/utils/util'
-import { sendvericode, generateGraphicVerificationCode } from '@/utils/service'
+import { sendvericode } from '@/utils/service'
+import { generateGraphicVerificationCodeApi } from '@/api/changeAccount/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
@@ -207,7 +208,7 @@ export default {
 
     // 点击更换图片验证码图片
     changeCodeImage() {
-      generateGraphicVerificationCode({}).then(res => {
+      generateGraphicVerificationCodeApi({}).then(res => {
         if (res.status) {
           this.setData({
             codeImage: res.result.image,
