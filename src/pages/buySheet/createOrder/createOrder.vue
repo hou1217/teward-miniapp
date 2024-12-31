@@ -1,5 +1,5 @@
 <template>
-  <view class="sheet" :class="isActivityWitch && mfaGray ? 'createwrappad' : ''">
+  <view class="sheet" :class="isActivityWitch && mfaGray && isWeiXin ? 'createwrappad' : ''">
     <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
@@ -471,6 +471,12 @@ export default {
         ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
           payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
       )
+    },
+    isWeiXin() {
+      return this.platfrom === 'weixin'
+    },
+    isAlipay() {
+      return this.platfrom === 'alipay'
     }
   },
   onLoad(options) {

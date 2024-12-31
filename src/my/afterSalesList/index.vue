@@ -450,7 +450,7 @@ export default {
     if (this.isLogin && this.isFistLoading) {
       await this.getActivityBase()
       if (this.mfaGray && this.isActivityWitch) {
-        this.topH = 360
+        this.topH = 270
       } else {
         this.topH = 180
       }

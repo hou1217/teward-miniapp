@@ -797,7 +797,7 @@ export default {
   padding-bottom: 200rpx;
   box-sizing: border-box;
   &.createwrappad {
-    padding-top: 200rpx;
+    padding-top: 135rpx;
   }
   .typewraps {
     width: 100%;
