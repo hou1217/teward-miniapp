@@ -5,7 +5,7 @@
 -->
 <template>
   <view
-    v-if="isVisible && mfaGray"
+    v-if="isVisible && mfaGrayV3"
     class="banner"
     :class="{
       'banner-padding-bottom': isHasBottom,
@@ -57,7 +57,7 @@ export default {
       type: Boolean,
       default: false
     },
-    mfaGray: {
+    mfaGrayV3: {
       type: Boolean,
       default: false
     }

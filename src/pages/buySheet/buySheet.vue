@@ -1,5 +1,5 @@
 <template>
-  <view class="query" :class="isActivityWitch && mfaGray && isWeiXin ? 'query-banner' : ''">
+  <view class="query" :class="isActivityWitch && mfaGrayV3 && isWeiXin ? 'query-banner' : ''">
     <search-tabs
       ref="searchTabs"
       v-model="objModel"
@@ -13,11 +13,11 @@
       @openAccount="openAccount"
     ></search-tabs>
     <zto-year-activity-banner
-      v-if="objModel.currentIndex === 0 && isActivityWitch && mfaGray && isWeiXin"
+      v-if="objModel.currentIndex === 0 && isActivityWitch && mfaGrayV3 && isWeiXin"
       ref="ztoAcBanner"
       :pro="pageName"
       :isVisible="isActivityWitch"
-      :mfaGray="mfaGray"
+      :mfaGrayV3="mfaGrayV3"
       :class="objModel.keyword ? 'yearActivityBanner-key' : 'yearActivityBanner'"
       @closed="closedBanner"
       @goLottery="goLottery"
@@ -306,7 +306,7 @@ export default {
         if (val) {
           if (!this.isFirstLoad) {
             this.$nextTick(() => {
-              if (this.mfaGray && this.isActivityWitch) {
+              if (this.mfaGrayV3 && this.isActivityWitch) {
                 this.topH = 461
               } else if (this.isWeiXin) {
                 this.topH = 236
@@ -319,7 +319,7 @@ export default {
           }
         } else if (!this.isFirstLoad) {
           this.$nextTick(() => {
-            if (this.mfaGray && this.isActivityWitch && this.isWeiXin) {
+            if (this.mfaGrayV3 && this.isActivityWitch && this.isWeiXin) {
               this.topH = 360
             } else {
               this.topH = 206
@@ -367,7 +367,7 @@ export default {
       if (this.platfrom === 'weixin') {
         if (this.objModel.keyword) {
           this.$nextTick(() => {
-            if (this.mfaGray && this.isActivityWitch) {
+            if (this.mfaGrayV3 && this.isActivityWitch) {
               this.topH = 461
             } else {
               this.topH = 236
@@ -375,7 +375,7 @@ export default {
           })
         } else {
           this.$nextTick(() => {
-            if (this.mfaGray && this.isActivityWitch) {
+            if (this.mfaGrayV3 && this.isActivityWitch) {
               this.topH = 360
             } else {
               this.topH = 206

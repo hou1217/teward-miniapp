@@ -10,7 +10,7 @@ export const yearActivitySwitch = {
   data() {
     return {
       isActivityWitch: false,
-      mfaGray: false
+      mfaGrayV3: false
     }
   },
   computed: {},
@@ -24,11 +24,11 @@ export const yearActivitySwitch = {
               const result = res.result ? res.result : {}
               this.isActivityWitch = !!result.isActivating
 
-              this.mfaGray =
+              this.mfaGrayV3 =
                 app.globalData &&
                 app.globalData.store &&
                 app.globalData.store.getters.grayMap &&
-                app.globalData.store.getters.grayMap.mfaGray
+                app.globalData.store.getters.grayMap.mfaGrayV3
               resolve(true)
               return
             }

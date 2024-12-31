@@ -187,7 +187,7 @@
     ></zto-elect-bind>
     <!-- 活动弹窗 -->
     <van-popup
-      :show="activityVisible && mfaGray"
+      :show="activityVisible && mfaGrayV3"
       borderStyle="top: 55%;"
       custom-class="popup"
       position="center"
@@ -377,7 +377,7 @@ export default {
       isSendCodeClick: false,
       guideObj: {},
       isFirstYearActivity: true,
-      mfaGray: false,
+      mfaGrayV3: false,
       isFirstQueryLogin: true,
       showTips: false, // 是否关注公众号了
       btnInfo: {}
@@ -457,12 +457,12 @@ export default {
     if (!this.isFirstQueryLogin) {
       const loginRes = await this.$handleUserLogin(false)
       if (loginRes) {
-        this.mfaGray =
+        this.mfaGrayV3 =
           app.globalData &&
           app.globalData.store &&
           app.globalData.store.getters &&
           app.globalData.store.getters.grayMap &&
-          app.globalData.store.getters.grayMap.mfaGray
+          app.globalData.store.getters.grayMap.mfaGrayV3
       }
     }
     this.isFirstQueryLogin = false
@@ -657,12 +657,12 @@ export default {
       console.log('loginRes====', loginRes)
       console.log('options====', options)
       if (loginRes) {
-        this.mfaGray =
+        this.mfaGrayV3 =
           app.globalData &&
           app.globalData.store &&
           app.globalData.store.getters &&
           app.globalData.store.getters.grayMap &&
-          app.globalData.store.getters.grayMap.mfaGray
+          app.globalData.store.getters.grayMap.mfaGrayV3
         this.init(options)
         this.getWeChatUserInfo()
         if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForSearchingCode) {

@@ -1,9 +1,9 @@
 <template>
-  <view class="createwrap" :class="isActivityWitch && mfaGray ? 'createwrappad' : ''">
+  <view class="createwrap" :class="isActivityWitch && mfaGrayV3 ? 'createwrappad' : ''">
     <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
-      :mfaGray="mfaGray"
+      :mfaGrayV3="mfaGrayV3"
       @closed="closedBanner"
       @goLottery="goLottery"
     ></zto-year-activity-banner>
