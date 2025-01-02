@@ -80,8 +80,8 @@ export default {
         <view class="share-header">电子面单</view>
         <view class="share-col">
           <input
-            type="text"
             v-model="search"
+            type="text"
             class="share-input"
             :focus="focus"
             placeholder="请输入要共享的电子面单账号"
