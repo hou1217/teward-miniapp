@@ -974,6 +974,24 @@
       "root": "my",
       "pages": [
         {
+          "path": "shareSheetQrcode/shareSheetQrcode",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "共享账号管理"
+          }
+        },
+        {
+          "path": "shareSheet/shareSheet",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "分享面单"
+          }
+        },
+        {
           "path": "searchShareSheet/searchShareSheet",
           "style": {
             "navigationBarTextStyle": "black",

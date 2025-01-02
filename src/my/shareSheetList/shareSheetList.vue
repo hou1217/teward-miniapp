@@ -140,6 +140,11 @@ export default {
           }
         }
       })
+    },
+    goShareSheet() {
+      uni.navigateTo({
+        url: '/my/shareSheet/shareSheet'
+      })
     }
   }
 }
@@ -212,7 +217,7 @@ export default {
         <view class="bottom-default-btn">
           共享店铺面单
         </view>
-        <view class="bottom-primary-btn">
+        <view class="bottom-primary-btn" @tap.stop.prevent="goShareSheet">
           共享面单
         </view>
       </view>
