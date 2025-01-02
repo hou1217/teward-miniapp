@@ -111,22 +111,24 @@
         >处理中: {{ obj.otherWorkOrder ? obj.otherWorkOrder.processingNum || 0 : 0 }}</view
       >
     </view>
-    <view v-if="isShowAcitivity" class="activity" @tap.stop="jumpActivity">
+    <view v-if="mfaGrayV3 && isActivityWitch" class="activity" @tap.stop="goLottery">
       <image
         class="activity-img"
         src="https://fscdn.zto.com/fs41/M05/1B/AE/CgRRbWYNM9iAEYKyAABK248YMf0509.png"
         mode="widthFix"
       ></image>
-      <view class="join-close" @tap.stop="closeActivity"></view>
+      <view class="join-close" @tap.stop="closedBanner"></view>
     </view>
   </view>
 </template>
 <script>
 import { queryWxRoomWorkOrderStatisticsApi } from '@/api/buySheet/buySheet'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 
 export default {
   components: {},
+  mixins: [yearActivitySwitch],
   data() {
     return {
       date: '',
@@ -139,7 +141,7 @@ export default {
       options: '',
       list: [],
       obj: null,
-      isShowAcitivity: true,
+      isLogin: false,
       grayForWxRoomWorkOrderStatistics:
         getApp().globalData.store.getters.grayMap &&
         getApp().globalData.store.getters.grayMap.grayForWxRoomWorkOrderStatistics
@@ -159,8 +161,9 @@ export default {
     uni.setNavigationBarTitle({
       title: options.wxRoomName ? `【${options.wxRoomName}】-工单日报` : '工单日报'
     })
-    const res = await this.$handleUserLogin()
+    const res = await this.$handleUserLogin(false)
     if (res) {
+      await this.getActivityBase()
       this.getList()
     }
     // if (options.comeBackFrom === 'nickName') {
@@ -170,7 +173,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  async onShow() {},
+  onShow() {},
   onShareAppMessage() {
     const title = '点击查看每日工单统计，还可查看详情了解每日工单进度哦~'
     const path = `/pages/index/index?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}`
@@ -282,9 +285,27 @@ export default {
         }
       })
     },
-    jumpActivity() {},
-    closeActivity() {
-      this.isShowAcitivity = false
+    closedBanner() {
+      this.$nextTick(() => {
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
+      if (!this.isLogin) return
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      if (
+        lastPage &&
+        (lastPage.route === 'pagesActivity/yearActivity/index' ||
+          (lastPage.$page && lastPage.$page.fullPath === '/pagesActivity/yearActivity/index'))
+      ) {
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
+      uni.navigateTo({
+        url: `${this.$urls.YEARACTIVITY}?source=2`
+      })
     }
   }
 }
