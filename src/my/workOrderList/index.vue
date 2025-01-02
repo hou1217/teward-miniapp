@@ -111,6 +111,14 @@
         >处理中: {{ obj.otherWorkOrder ? obj.otherWorkOrder.processingNum || 0 : 0 }}</view
       >
     </view>
+    <view v-if="isShowAcitivity" class="activity" @tap.stop="jumpActivity">
+      <image
+        class="activity-img"
+        src="https://fscdn.zto.com/fs41/M05/1B/AE/CgRRbWYNM9iAEYKyAABK248YMf0509.png"
+        mode="widthFix"
+      ></image>
+      <view class="join-close" @tap.stop="closeActivity"></view>
+    </view>
   </view>
 </template>
 <script>
@@ -131,6 +139,7 @@ export default {
       options: '',
       list: [],
       obj: null,
+      isShowAcitivity: true,
       grayForWxRoomWorkOrderStatistics:
         getApp().globalData.store.getters.grayMap &&
         getApp().globalData.store.getters.grayMap.grayForWxRoomWorkOrderStatistics
@@ -214,9 +223,9 @@ export default {
           url: `/my/afterSalesList/index?from=workList&type=${type || ''}&range=${range}&groupId=${groupId || ''}`
         })
         return
-      } else {
-        getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
       }
+      getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
+
       getWxRoomBoundUserInfoApi({
         wxRoomId: this.options.wxRoomId,
         wxRoomName: this.options.wxRoomName
@@ -272,6 +281,10 @@ export default {
           })
         }
       })
+    },
+    jumpActivity() {},
+    closeActivity() {
+      this.isShowAcitivity = false
     }
   }
 }
@@ -395,6 +408,28 @@ export default {
         }
       }
     }
+  }
+}
+.activity {
+  width: 120rpx;
+  height: 120rpx;
+  position: fixed;
+  right: 20rpx;
+  bottom: 160rpx;
+  z-index: 99;
+  background: rgba($color: #000000, $alpha: 0.3);
+  .activity-img {
+    width: 100%;
+    height: 100%;
+  }
+  .join-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24rpx;
+    height: 24rpx;
+    background: url('https://fscdn.zto.com/fs21/M01/C5/5A/CgRRhWORzr-ADVRcAAACBcIKhHY573.png') no-repeat center;
+    background-size: 100% 100%;
   }
 }
 </style>

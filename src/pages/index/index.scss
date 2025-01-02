@@ -9,19 +9,19 @@ filter: gray;
 .activityPop {
 	position: relative;
 	.activityClosePopup {
-		position: absolute;
-		top: 0;
-		right: 0;
-    z-index: 1001;
+    display: block;
+    margin: 0 auto;
+    width: 39rpx;
+    height: 39rpx;
+    margin-top: 40rpx;
 	}
 	.activity-area {
 		text-align: center;
     position: relative;
 	}
 	.activity-image {
-		width: 600rpx;
-		height: 748rpx;
-
+		width: 631rpx;
+		height: 697rpx;
 	}
 	.join-image {
 		width: 486rpx;
