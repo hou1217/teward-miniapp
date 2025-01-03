@@ -33,9 +33,10 @@ export default {
   onShareAppMessage() {
     app.globalData.zcatTrack('弹窗-商家节活动-分享次数')
     return {
-      title: '中通快递管家第三届商家节活动，豪礼相赠',
+      title: '中通快递管家第三届商家节',
       path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
-      imageUrl: 'https://fscdn.zto.com/fs41/M03/79/81/CgRReWd1-rOAZsmXAAdINKIp31E931.png'
+      imageUrl:
+        'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1409ca1dbbb445628828e08b2eecd942.png'
     }
   },
   async onLoad(options) {
