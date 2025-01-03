@@ -593,7 +593,7 @@ export default {
       if (getApp().globalData.store.getters.mobile) {
         this.isFirstYearActivity = false
         getActivityBaseApi({
-          activityId: 3
+          activityId: 6
         })
           .then(res => {
             if (res.status) {

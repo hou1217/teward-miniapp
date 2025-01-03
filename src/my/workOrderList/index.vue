@@ -114,7 +114,7 @@
     <view v-if="mfaGrayV3 && isActivityWitch" class="activity" @tap.stop="goLottery">
       <image
         class="activity-img"
-        src="https://fscdn.zto.com/fs41/M05/1B/AE/CgRRbWYNM9iAEYKyAABK248YMf0509.png"
+        src="https://fscdn.zto.com/fs8/M05/B5/42/CgRfYWOiZ5uAEN8hAABcqwuWkCc604.png"
         mode="widthFix"
       ></image>
       <view class="join-close" @tap.stop="closedBanner"></view>
@@ -432,18 +432,19 @@ export default {
   }
 }
 .activity {
-  width: 120rpx;
+  width: 203rpx;
   height: 120rpx;
   position: fixed;
   right: 20rpx;
   bottom: 160rpx;
   z-index: 99;
-  background: rgba($color: #000000, $alpha: 0.3);
   .activity-img {
-    width: 100%;
-    height: 100%;
+    width: 203rpx;
+    height: 93rpx;
+    margin-top: 30rpx;
   }
   .join-close {
+    background: rgba($color: #000000, $alpha: 0.3);
     position: absolute;
     top: 0;
     right: 0;
