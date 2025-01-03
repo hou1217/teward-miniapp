@@ -111,13 +111,20 @@
         >处理中: {{ obj.otherWorkOrder ? obj.otherWorkOrder.processingNum || 0 : 0 }}</view
       >
     </view>
-    <view v-if="mfaGrayV3 && isActivityWitch" class="activity" @tap.stop="goLottery">
+    <view v-if="mfaGrayV3 && isActivityWitch" class="activity">
       <image
         class="activity-img"
         src="https://fscdn.zto.com/fs8/M05/B5/42/CgRfYWOiZ5uAEN8hAABcqwuWkCc604.png"
         mode="widthFix"
+        @tap.stop="goLottery"
       ></image>
-      <view class="join-close" @tap.stop="closedBanner"></view>
+      <view class="join-close" @tap.stop="closedBanner">
+        <image
+          class="join-close-img"
+          src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/3beb64cb260d47c08965d16107e25278.png"
+          mode="widthFix"
+        ></image>
+      </view>
     </view>
   </view>
 </template>
@@ -291,7 +298,7 @@ export default {
       })
     },
     goLottery() {
-      if (!this.isLogin) return
+      // if (!this.isLogin) return
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       if (
         lastPage &&
@@ -444,14 +451,19 @@ export default {
     margin-top: 30rpx;
   }
   .join-close {
-    background: rgba($color: #000000, $alpha: 0.3);
+    // background: rgba($color: #000000, $alpha: 0.3);
     position: absolute;
     top: 0;
     right: 0;
     width: 24rpx;
     height: 24rpx;
-    background: url('https://fscdn.zto.com/fs21/M01/C5/5A/CgRRhWORzr-ADVRcAAACBcIKhHY573.png') no-repeat center;
-    background-size: 100% 100%;
+    border-radius: 12rpx;
+    .join-close-img {
+      width: 100%;
+      height: 100%;
+    }
+    // background: url('https://fscdn.zto.com/fs21/M01/C5/5A/CgRRhWORzr-ADVRcAAACBcIKhHY573.png') no-repeat center;
+    // background-size: 100% 100%;
   }
 }
 </style>
