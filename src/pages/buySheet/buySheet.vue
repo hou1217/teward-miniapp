@@ -13,8 +13,8 @@
       @openAccount="openAccount"
     ></search-tabs>
     <zto-year-activity-banner
-      ref="ztoAcBanner"
       v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
+      ref="ztoAcBanner"
       :pro="pageName"
       :isVisible="isActivityWitch"
       :mfaGray="mfaGray"
@@ -640,7 +640,8 @@ export default {
             numText: '',
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,
-            errorTips: ''
+            errorTips: '',
+            maxAvailableStock: result.maxAvailableStock
           })
         }
       })
