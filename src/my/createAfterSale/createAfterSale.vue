@@ -1,12 +1,13 @@
 <template>
-  <view class="createwrap" :class="isActivityWitch && mfaGrayV3 ? 'createwrappad' : ''">
-    <zto-year-activity-banner
+  <!-- :class="isActivityWitch && mfaGrayV3 ? 'createwrappad' : ''" -->
+  <view class="createwrap">
+    <!-- <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
       :mfaGrayV3="mfaGrayV3"
       @closed="closedBanner"
       @goLottery="goLottery"
-    ></zto-year-activity-banner>
+    ></zto-year-activity-banner> -->
     <view class="typewraps">
       <view class="typetitle">
         <view class="typeinline"></view>
