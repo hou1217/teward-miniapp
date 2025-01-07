@@ -36,7 +36,7 @@ export default {
       title: '中通快递管家第三届商家节',
       path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
       imageUrl:
-        'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1409ca1dbbb445628828e08b2eecd942.png'
+        'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a6d9d3b09d31499ca1a1c24722545d41.png'
     }
   },
   async onLoad(options) {
