@@ -99,8 +99,8 @@ export default {
 <style lang="scss" scoped>
 .banner {
   position: fixed;
-  width: 702rpx;
-  height: 144rpx;
+  width: 710rpx;
+  height: 146rpx;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -114,11 +114,11 @@ export default {
   z-index: 2;
   &.topH {
     top: 180rpx;
-    height: 101rpx;
+    height: 102rpx;
   }
   &.topTwoH {
     top: 10rpx;
-    height: 105rpx;
+    height: 102rpx;
   }
   &.topThreeH {
     top: 10rpx;
