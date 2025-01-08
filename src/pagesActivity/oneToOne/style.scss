@@ -11,12 +11,42 @@ page {
   height: 100vh;
   .cus-name  ::v-deep{
     .form-item .item-wrap .label {
-      width: 200rpx !important;
+      width: 230rpx !important;
+    }
+    .form-item .err-message {
+      padding-left: 230rpx !important;
     }
   }
   .cus-tel  ::v-deep{
     .form-item .item-wrap .label {
-      width: 200rpx !important;
+      width: 230rpx !important;
+    }
+    .form-item .err-message {
+      padding-left: 230rpx !important;
+    }
+  }
+  
+  .cus-student {
+    &.cus-student-disable {
+      ::v-deep{
+        .form-item .item-wrap .ibox-cont{
+          color: #999 !important;
+        }
+      }
+    }
+  }
+  .sta-tip {
+    font-size: 20rpx;
+    color: orange;
+    padding-left: 230rpx;
+  }
+  .cus-student  ::v-deep{
+    .form-item .item-wrap .label {
+      width: 230rpx !important;
+    }
+    
+    .form-item .err-message {
+      padding-left: 230rpx !important;
     }
   }
   .supplement {
@@ -28,6 +58,11 @@ page {
       text-align: center;
       font-size: 30rpx;
       font-weight: 500;
+    }
+    .de-title{
+      text-align: left;
+      font-size: 28rpx;
+      margin-top: 20rpx;
     }
   }
 }
