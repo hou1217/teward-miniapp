@@ -49,6 +49,9 @@ export default {
     const loginRes = await this.$handleUserLogin(false)
     this.isShow = !!loginRes
     if (loginRes) {
+      if (this.options && this.options.channel) {
+        app.globalData.zcatTrack('弹窗-商家节活动-外链接', this.options.channel)
+      }
       this.applyUrl(this.options)
     } else {
       handleAlertLogin()
