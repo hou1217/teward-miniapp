@@ -73,7 +73,7 @@
     <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
-      :mfaGray="mfaGray"
+      :mfaGrayV3="mfaGrayV3"
       @closed="closedBanner"
       @goLottery="goLottery"
     ></zto-year-activity-banner>
@@ -160,6 +160,7 @@ import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
+const formatsd = 'YYYY-MM-DD'
 export default {
   components: {
     PrivacyPop,
@@ -348,6 +349,7 @@ export default {
         this.channelType = null
         this.channelName = '全部'
       } else if (options.type === 'claim') {
+        console.log('----afterSalesList-options22:', options)
         getApp().globalData.zcatTrack('微信群聊--工单列表--理赔工单')
         this.afterSalesTypeName = '破损短少丢失'
         const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
@@ -361,6 +363,19 @@ export default {
         this.afterSalesTypes = salesTypes
         this.channelType = null
         this.channelName = '全部'
+        this.activeIndex = 2
+        this.dateType = 'last_month'
+        this.range = [
+          dayjs(new Date())
+            .add(-30, 'day')
+            .format(formatsd),
+          dayjs(new Date()).format(formatsd)
+        ]
+        this.$refs.tabListRef && this.$refs.tabListRef.setTimeTab(this.dateType)
+        const obj = this.typeFilter(this.dateType, this.range, 0)
+        this.selectH = 0
+        this.btnText = obj.text
+        this.range = JSON.parse(JSON.stringify(obj.date))
       } else if (options.type === 'other') {
         getApp().globalData.zcatTrack('微信群聊--工单列表--其它工单')
         this.afterSalesTypeName = '催件、查重量、签收未收到、签收证明、派件上门、获取取件码'
@@ -386,7 +401,6 @@ export default {
         this.channelName = '全部'
       }
     } else if (options.scene === 'checkGoodsWight') {
-      console.log('----afterSalesList-options22:', options)
       getApp().globalData.zcatTrack('工单列表', '查重截图工单')
       this.afterSalesTypeName = '查重量'
 
@@ -402,7 +416,7 @@ export default {
       this.channelType = null
       this.channelName = '全部'
       this.orderType = ['check_goods_weight']
-      const formatsd = 'YYYY-MM-DD'
+
       this.activeIndex = 2
       this.dateType = 'last_month'
       this.range = [
@@ -449,8 +463,8 @@ export default {
     this.isLogin = !!res
     if (this.isLogin && this.isFistLoading) {
       await this.getActivityBase()
-      if (this.mfaGray && this.isActivityWitch) {
-        this.topH = 360
+      if (this.mfaGrayV3 && this.isActivityWitch) {
+        this.topH = 270
       } else {
         this.topH = 180
       }
