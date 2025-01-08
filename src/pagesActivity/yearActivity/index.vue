@@ -33,10 +33,9 @@ export default {
   onShareAppMessage() {
     app.globalData.zcatTrack('弹窗-商家节活动-分享次数')
     return {
-      title: '中通快递管家第三届商家节',
+      title: '邀您抽奖 | 开启新年好运！华为手机等超赞礼品，嗨翻全场！',
       path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
-      imageUrl:
-        'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a6d9d3b09d31499ca1a1c24722545d41.png'
+      imageUrl: 'https://fscdn.zto.com/fs41/M06/82/81/CgRReWd-FnaAceR5AAg5o2VAy4Y458.png'
     }
   },
   async onLoad(options) {
