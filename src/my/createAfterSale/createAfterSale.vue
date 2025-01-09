@@ -1,12 +1,13 @@
 <template>
-  <view class="createwrap" :class="isActivityWitch && mfaGray ? 'createwrappad' : ''">
-    <zto-year-activity-banner
+  <!-- :class="isActivityWitch && mfaGrayV3 ? 'createwrappad' : ''" -->
+  <view class="createwrap">
+    <!-- <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
-      :mfaGray="mfaGray"
+      :mfaGrayV3="mfaGrayV3"
       @closed="closedBanner"
       @goLottery="goLottery"
-    ></zto-year-activity-banner>
+    ></zto-year-activity-banner> -->
     <view class="typewraps">
       <view class="typetitle">
         <view class="typeinline"></view>
@@ -797,7 +798,7 @@ export default {
   padding-bottom: 200rpx;
   box-sizing: border-box;
   &.createwrappad {
-    padding-top: 200rpx;
+    padding-top: 135rpx;
   }
   .typewraps {
     width: 100%;

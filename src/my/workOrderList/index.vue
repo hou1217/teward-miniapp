@@ -111,14 +111,31 @@
         >处理中: {{ obj.otherWorkOrder ? obj.otherWorkOrder.processingNum || 0 : 0 }}</view
       >
     </view>
+    <view v-if="mfaGrayV3 && isActivityWitch" class="activity">
+      <image
+        class="activity-img"
+        src="https://fscdn.zto.com/fs8/M05/B5/42/CgRfYWOiZ5uAEN8hAABcqwuWkCc604.png"
+        mode="widthFix"
+        @tap.stop="goLottery"
+      ></image>
+      <view class="join-close" @tap.stop="closedBanner">
+        <image
+          class="join-close-img"
+          src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/3beb64cb260d47c08965d16107e25278.png"
+          mode="widthFix"
+        ></image>
+      </view>
+    </view>
   </view>
 </template>
 <script>
 import { queryWxRoomWorkOrderStatisticsApi } from '@/api/buySheet/buySheet'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 
 export default {
   components: {},
+  mixins: [yearActivitySwitch],
   data() {
     return {
       date: '',
@@ -131,6 +148,7 @@ export default {
       options: '',
       list: [],
       obj: null,
+      isLogin: false,
       grayForWxRoomWorkOrderStatistics:
         getApp().globalData.store.getters.grayMap &&
         getApp().globalData.store.getters.grayMap.grayForWxRoomWorkOrderStatistics
@@ -150,8 +168,9 @@ export default {
     uni.setNavigationBarTitle({
       title: options.wxRoomName ? `【${options.wxRoomName}】-工单日报` : '工单日报'
     })
-    const res = await this.$handleUserLogin()
+    const res = await this.$handleUserLogin(false)
     if (res) {
+      await this.getActivityBase()
       this.getList()
     }
     // if (options.comeBackFrom === 'nickName') {
@@ -161,7 +180,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  async onShow() {},
+  onShow() {},
   onShareAppMessage() {
     const title = '点击查看每日工单统计，还可查看详情了解每日工单进度哦~'
     const path = `/pages/index/index?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}`
@@ -214,9 +233,9 @@ export default {
           url: `/my/afterSalesList/index?from=workList&type=${type || ''}&range=${range}&groupId=${groupId || ''}`
         })
         return
-      } else {
-        getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
       }
+      getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
+
       getWxRoomBoundUserInfoApi({
         wxRoomId: this.options.wxRoomId,
         wxRoomName: this.options.wxRoomName
@@ -271,6 +290,28 @@ export default {
             icon: 'none'
           })
         }
+      })
+    },
+    closedBanner() {
+      this.$nextTick(() => {
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
+      // if (!this.isLogin) return
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      if (
+        lastPage &&
+        (lastPage.route === 'pagesActivity/yearActivity/index' ||
+          (lastPage.$page && lastPage.$page.fullPath === '/pagesActivity/yearActivity/index'))
+      ) {
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
+      uni.navigateTo({
+        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     }
   }
@@ -395,6 +436,34 @@ export default {
         }
       }
     }
+  }
+}
+.activity {
+  width: 203rpx;
+  height: 120rpx;
+  position: fixed;
+  right: 20rpx;
+  bottom: 160rpx;
+  z-index: 99;
+  .activity-img {
+    width: 203rpx;
+    height: 93rpx;
+    margin-top: 30rpx;
+  }
+  .join-close {
+    // background: rgba($color: #000000, $alpha: 0.3);
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24rpx;
+    height: 24rpx;
+    border-radius: 12rpx;
+    .join-close-img {
+      width: 100%;
+      height: 100%;
+    }
+    // background: url('https://fscdn.zto.com/fs21/M01/C5/5A/CgRRhWORzr-ADVRcAAACBcIKhHY573.png') no-repeat center;
+    // background-size: 100% 100%;
   }
 }
 </style>

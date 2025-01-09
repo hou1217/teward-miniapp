@@ -1,5 +1,5 @@
 <template>
-  <view class="query">
+  <view class="query" :class="isActivityWitch && mfaGrayV3 && isWeiXin ? 'query-banner' : ''">
     <search-tabs
       ref="searchTabs"
       v-model="objModel"
@@ -13,11 +13,11 @@
       @openAccount="openAccount"
     ></search-tabs>
     <zto-year-activity-banner
+      v-if="objModel.currentIndex === 0 && isActivityWitch && mfaGrayV3 && isWeiXin"
       ref="ztoAcBanner"
-      v-if="objModel.currentIndex === 0 || objModel.currentIndex === 1"
       :pro="pageName"
       :isVisible="isActivityWitch"
-      :mfaGray="mfaGray"
+      :mfaGrayV3="mfaGrayV3"
       :class="objModel.keyword ? 'yearActivityBanner-key' : 'yearActivityBanner'"
       @closed="closedBanner"
       @goLottery="goLottery"
@@ -306,17 +306,21 @@ export default {
         if (val) {
           if (!this.isFirstLoad) {
             this.$nextTick(() => {
-              if (this.mfaGray && this.isActivityWitch) {
-                this.topH = 491
+              if (this.mfaGrayV3 && this.isActivityWitch) {
+                this.topH = 461
+              } else if (this.isWeiXin) {
+                this.topH = 236
+              } else if (this.isAlipay && (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1)) {
+                this.topH = 276
               } else {
-                this.topH = 313
+                this.topH = 206
               }
             })
           }
         } else if (!this.isFirstLoad) {
           this.$nextTick(() => {
-            if (this.mfaGray && this.isActivityWitch) {
-              this.topH = 428
+            if (this.mfaGrayV3 && this.isActivityWitch && this.isWeiXin) {
+              this.topH = 360
             } else {
               this.topH = 206
             }
@@ -363,16 +367,16 @@ export default {
       if (this.platfrom === 'weixin') {
         if (this.objModel.keyword) {
           this.$nextTick(() => {
-            if (this.mfaGray && this.isActivityWitch) {
-              this.topH = 491
+            if (this.mfaGrayV3 && this.isActivityWitch) {
+              this.topH = 461
             } else {
-              this.topH = 313
+              this.topH = 236
             }
           })
         } else {
           this.$nextTick(() => {
-            if (this.mfaGray && this.isActivityWitch) {
-              this.topH = 414
+            if (this.mfaGrayV3 && this.isActivityWitch) {
+              this.topH = 360
             } else {
               this.topH = 206
             }
@@ -418,6 +422,9 @@ export default {
       if (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1) {
         this.getUserBindList()
       } else {
+        if (this.pageIndex === 1) {
+          this.sheetList = []
+        }
         this.getUserCustomList()
       }
     },
@@ -1277,7 +1284,7 @@ export default {
 .yearActivityBanner-key {
   ::v-deep {
     .banner {
-      top: 491rpx !important;
+      top: 290rpx !important;
     }
   }
 }
