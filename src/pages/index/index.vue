@@ -187,7 +187,7 @@
     ></zto-elect-bind>
     <!-- 活动弹窗 -->
     <van-popup
-      :show="activityVisible && mfaGray"
+      :show="activityVisible && mfaGrayV3"
       borderStyle="top: 55%;"
       custom-class="popup"
       position="center"
@@ -196,23 +196,17 @@
       @click-overlay="closeActivityPopup"
     >
       <view class="activityPop">
-        <view class="activityClosePopup" @tap.stop="closeActivityPopup">
-          <image
-            style="width: 39rpx; height: 39rpx"
-            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/3beb64cb260d47c08965d16107e25278.png"
-          ></image>
-        </view>
-        <view class="activity-area">
+        <view class="activity-area" @tap="goActivity">
           <image
             mode="scaleToFill"
             class="activity-image"
-            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/661a9f69394344b68c1aae9a714d2e3b.png"
+            src="https://fscdn.zto.com/fs41/M03/79/81/CgRReWd1-rOAZsmXAAdINKIp31E931.png"
           ></image>
+        </view>
+        <view class="activityClosePopup" @tap.stop="closeActivityPopup">
           <image
-            mode="scaleToFill"
-            class="join-image"
-            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/18c88ae262cf4caf8a32db3c9cef7dea.png"
-            @tap="goActivity"
+            style="width:100%;height:100%"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/3beb64cb260d47c08965d16107e25278.png"
           ></image>
         </view>
       </view>
@@ -377,7 +371,7 @@ export default {
       isSendCodeClick: false,
       guideObj: {},
       isFirstYearActivity: true,
-      mfaGray: false,
+      mfaGrayV3: false,
       isFirstQueryLogin: true,
       showTips: false, // 是否关注公众号了
       btnInfo: {}
@@ -457,12 +451,12 @@ export default {
     if (!this.isFirstQueryLogin) {
       const loginRes = await this.$handleUserLogin(false)
       if (loginRes) {
-        this.mfaGray =
+        this.mfaGrayV3 =
           app.globalData &&
           app.globalData.store &&
           app.globalData.store.getters &&
           app.globalData.store.getters.grayMap &&
-          app.globalData.store.getters.grayMap.mfaGray
+          app.globalData.store.getters.grayMap.mfaGrayV3
       }
     }
     this.isFirstQueryLogin = false
@@ -599,7 +593,7 @@ export default {
       if (getApp().globalData.store.getters.mobile) {
         this.isFirstYearActivity = false
         getActivityBaseApi({
-          activityId: 3
+          activityId: 6
         })
           .then(res => {
             if (res.status) {
@@ -657,12 +651,12 @@ export default {
       console.log('loginRes====', loginRes)
       console.log('options====', options)
       if (loginRes) {
-        this.mfaGray =
+        this.mfaGrayV3 =
           app.globalData &&
           app.globalData.store &&
           app.globalData.store.getters &&
           app.globalData.store.getters.grayMap &&
-          app.globalData.store.getters.grayMap.mfaGray
+          app.globalData.store.getters.grayMap.mfaGrayV3
         this.init(options)
         this.getWeChatUserInfo()
         if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForSearchingCode) {

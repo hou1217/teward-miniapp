@@ -33,9 +33,9 @@ export default {
   onShareAppMessage() {
     app.globalData.zcatTrack('弹窗-商家节活动-分享次数')
     return {
-      title: '中通快递管家第二届商家节活动，豪礼相赠',
+      title: '邀您抽奖 | 开启新年好运！华为手机等超赞礼品，嗨翻全场！',
       path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
-      imageUrl: 'https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/d546b4ebbdab4eefbe9329821cc3a4e7.png'
+      imageUrl: 'https://fscdn.zto.com/fs41/M06/82/81/CgRReWd-FnaAceR5AAg5o2VAy4Y458.png'
     }
   },
   async onLoad(options) {
@@ -49,6 +49,9 @@ export default {
     const loginRes = await this.$handleUserLogin(false)
     this.isShow = !!loginRes
     if (loginRes) {
+      if (this.options && this.options.channel) {
+        app.globalData.zcatTrack('弹窗-商家节活动-外链接', this.options.channel)
+      }
       this.applyUrl(this.options)
     } else {
       handleAlertLogin()

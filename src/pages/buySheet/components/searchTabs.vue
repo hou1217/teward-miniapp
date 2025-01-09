@@ -40,7 +40,7 @@
       v-if="((currentIndex == 0 || currentIndex == 1) && pro === 'buySheet') || pro === 'proxyCustomer'"
       class="query-box"
     >
-      <view class="search" v-if="pro === 'proxyCustomer'">
+      <view v-if="pro === 'proxyCustomer'" class="search">
         <image
           class="search-img"
           src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
@@ -141,6 +141,7 @@
 
 <script>
 import { LatOrLongToFixed } from '@/utils/util'
+
 export default {
   name: 'searchTabs',
   components: {},
@@ -257,6 +258,9 @@ export default {
         accountChecked: this.accountChecked,
         channelArr: this.channelArr,
         pro: this.pro
+      }
+      if (index === 2) {
+        objModel.keyword = ''
       }
       this.$emit('input', objModel)
     },
