@@ -173,7 +173,7 @@
           @input="inputStudentCode"
           @blur="blurStudentCode"
         ></zto-name-input>
-        <view v-if="studentCodeDisable" class="sta-tip">当前手机号已在绑定推广员时绑定了此学员码，不可修改</view>
+        <view v-if="studentCodeDisable" class="sta-tip">当前用户已在绑定推广员时绑定了此学员码，不可修改</view>
       </view>
       <bottom-submit
         ref="bottomSubmit"
