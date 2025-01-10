@@ -74,43 +74,41 @@
             !sheetCheckedAccount.eleNo
         }"
       >
-        <view class="type-title">充值数量</view>
-
-        <view class="num-input-box">
-          <input
-            v-model="numText"
-            type="number"
-            class="num-input"
-            maxlength="10"
-            placeholder="请输入充值数量"
-            placeholder-style="color:#C2C4C8;font-weight:400;font-size:36rpx;"
-            @focus="inputFocus"
-            @blur="changeNum"
-            @input="clearNotNum"
-          />
-          <view v-if="numText" class="cancel-wrap" @tap="clearWaybill">
-            <image
-              class="close-img"
-              src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
-              mode="aspectFit"
-            />
-          </view>
-          <view class="num-unit">单</view>
-          <view v-if="showNumTipsOne" class="num-tips"
-            >网点面单余额不足，只支持使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}</view
-          >
-          <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
-        </view>
+        <view class="type-title">充值数量(单)</view>
         <view class="num-list">
           <view
             v-for="(item, index) in numList"
             :key="index"
             class="num-item"
-            :class="{ checked: numChecked === item }"
+            :class="{ checked: numListChecked === item }"
             @tap="checkNum(item)"
-            >{{ item }}单
+            >{{ item }}
+          </view>
+          <view class="num-item num-item-input">
+            <input
+              v-model="numText"
+              type="number"
+              class="num-input-other"
+              maxlength="10"
+              placeholder="其他数量"
+              placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
+              @focus="inputFocus"
+              @blur="changeNum"
+              @input="clearNotNum"
+            />
+            <view v-if="numText" class="cancel-wrap" @tap="clearWaybill">
+              <image
+                class="close-img"
+                src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+                mode="aspectFit"
+              />
+            </view>
           </view>
         </view>
+        <view v-if="showNumTipsOne" class="num-tips"
+          >网点面单余额不足，只支持使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}</view
+        >
+        <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
       </view>
     </view>
     <view class="sheet-paytype">
@@ -375,6 +373,7 @@ export default {
       numList: [20, 500, 1000, 5000], // 充值单位
       numChecked: null, // 选中的充值单位
       numText: '', // 输入的充值单位
+      numListChecked: null, //
       sheetAmount: null, // 应付金额
       firstClickMobile: true, // 是否首次点击手机号tab
       sheetListByMobile: [], // 面单列表 - 手机号查单
@@ -765,6 +764,7 @@ export default {
       const numText = e.detail.value
       this.$nextTick(() => {
         this.numChecked = null
+        this.numListChecked = null
         this.numText = numText.replace(/[^0-9]/gi, '')
       })
     },
@@ -791,6 +791,7 @@ export default {
     clearNumAndPrice() {
       this.sheetAmount = null
       this.numChecked = null
+      this.numListChecked = null
       this.numText = ''
     },
     updateContractSubject() {
@@ -828,7 +829,8 @@ export default {
         this.showMsgAlert(errorTips)
         return
       }
-      this.numText = item
+      this.numText = ''
+      this.numListChecked = item
       this.numChecked = item
       this.validateSiteAmountIsNotEnough()
 
@@ -883,10 +885,12 @@ export default {
           this.clearNumAndPrice()
           return
         }
+        this.numListChecked = null
         this.numChecked = parseInt(this.numText)
         this.validateSiteAmountIsNotEnough()
       } else {
         this.numChecked = null
+        this.numListChecked = null
         // 清空应付金额
         this.sheetAmount = null
       }

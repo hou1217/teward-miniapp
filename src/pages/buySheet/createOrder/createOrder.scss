@@ -164,22 +164,85 @@ body {
 
       .num-list {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 60rpx 0 8rpx;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-wrap: wrap;
         .num-item {
-          width: 151rpx;
+          width: calc((100% - 60rpx) / 3);
           height: 60rpx;
           line-height: 60rpx;
-          background: #F2F3F5;
+          // background: #F2F3F5;
+          background: #fff;
           color: #1F2835;
           font-size: 28rpx;
           text-align: center;
-          border-radius: 30rpx;
+          border-radius: 5px;
+          box-sizing: border-box;
+          border: 1px solid #ededed;
+          &.num-item-input {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+          }
           &.checked {
             color: #0659EE;
             background: #EAF1FB;
           }
+          &:nth-child(3n+2){
+            margin-left: 28rpx;
+          }
+          &:nth-child(3n+3){
+            margin-left: 28rpx;
+          }
+          &:nth-child(n+4){
+            margin-top: 28rpx;
+          }
+          input {
+            margin: 0;
+            padding: 0;
+          }
+          .num-input-other {
+            flex: 1;
+            height: 100%;
+            font-size: 28rpx;
+            color:#1F2835;
+            border: 0;
+            padding: 0;
+            margin: 0;
+          }
+
+          
+          .cancel-wrap {
+            position: relative;
+            width: 70rpx;
+            height:100%;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            .close-img{
+              position: absolute;
+              width: 32rpx;
+              height: 32rpx;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%,-50%);
+            }
+          }
+        }
+      }
+
+      .num-tips {
+        // position: absolute;
+        // left: 0;
+        // bottom: -20px;
+        // width: 550rpx;
+        color: #FF9900;
+        font-size: 24rpx;
+        margin-top: 10rpx;
+        &-error {
+          color: #F5242D;
         }
       }
       &.last {
@@ -187,7 +250,7 @@ body {
       }
       &.linefeed {
         .type-title {
-          margin-bottom: 32rpx;
+          margin-bottom: 16rpx;
         }
         display: block;
       }
