@@ -119,23 +119,11 @@
     <template v-if="showAdd && !isLoading">
       <view class="supplement">
         <view class="title">
-          请补充推广员基本信息
+          开通推广码
         </view>
-        <zto-name-input
-          ref="ztoNameInput"
-          v-model="address.name"
-          class="cus-name"
-          :isFocusName="isFocusName"
-          :title="'推广员姓名'"
-          :maxlength="20"
-          :required="true"
-          :placeholdStr="'请输入推广员姓名'"
-          :errName="errMsgObj.errName"
-          @tapInputName="tapInputName"
-          @clearName="clearName"
-          @input="inputName"
-          @blur="blurName"
-        ></zto-name-input>
+        <view class="de-title">
+          请补充推广员基本信息:
+        </view>
         <zto-name-input
           ref="ztoNameInput"
           v-model="address.phone"
@@ -152,6 +140,40 @@
           @input="inputTel"
           @blur="blurTel"
         ></zto-name-input>
+        <zto-name-input
+          ref="ztoNameInput"
+          v-model="address.name"
+          class="cus-name"
+          :isFocusName="isFocusName"
+          :title="'推广员姓名'"
+          :maxlength="20"
+          :required="true"
+          :placeholdStr="'请输入推广员姓名'"
+          :errName="errMsgObj.errName"
+          @tapInputName="tapInputName"
+          @clearName="clearName"
+          @input="inputName"
+          @blur="blurName"
+        ></zto-name-input>
+        <zto-name-input
+          ref="ztoStudentInput"
+          v-model="address.studentCode"
+          class="cus-student"
+          :class="studentCodeDisable ? 'cus-student-disable' : ''"
+          :isFocusName="isFocusStudentCode"
+          :title="'我的玺承学员码'"
+          :maxlength="100"
+          :required="true"
+          :placeholdStr="'请输入玺承的学员码'"
+          :errName="errMsgObj.errStudentCode"
+          :isShowClose="!studentCodeDisable"
+          :disabled="studentCodeDisable"
+          @tapInputName="tapInputStudentCode"
+          @clearName="clearStudentCode"
+          @input="inputStudentCode"
+          @blur="blurStudentCode"
+        ></zto-name-input>
+        <view v-if="studentCodeDisable" class="sta-tip">当前用户已在绑定推广员时绑定了此学员码，不可修改</view>
       </view>
       <bottom-submit
         ref="bottomSubmit"
@@ -216,13 +238,15 @@ export default {
 
       address: {
         name: '',
-        phone: ''
+        phone: '',
+        studentCode: ''
       },
       isFocusName: false, // 是否聚焦 姓名
       isFocusTel: false, // 是否聚焦 电话
       errMsgObj: {
         errName: '',
-        errTel: ''
+        errTel: '',
+        errStudentCode: ''
       },
       isFistLoading: true,
       isFocus: false,
@@ -231,7 +255,10 @@ export default {
       promoteMobile: '',
       otomCode: '',
       promoteName: '',
-      promoteUserId: ''
+      promoteUserId: '',
+
+      isFocusStudentCode: '',
+      studentCodeDisable: false
     }
   },
   /**
@@ -271,6 +298,7 @@ export default {
   onShareAppMessage() {},
   methods: {
     tapInputName() {
+      this.validateTel()
       setTimeout(() => {
         this.isFocusName = true
       }, 300)
@@ -337,6 +365,52 @@ export default {
         this.isFocusTel = false
       }, 200)
     },
+    tapInputStudentCode() {
+      this.validateName()
+      this.validateTel()
+      setTimeout(() => {
+        this.isFocusStudentCode = true
+      }, 300)
+    },
+    clearStudentCode() {
+      this.$set(this.address, 'studentCode', '')
+      this.validateStudentCode()
+    },
+    inputStudentCode(e) {
+      let val = e.trim()
+      if (val && val.length > 100) {
+        val = val.slice(0, 100)
+      }
+      this.address = {
+        ...this.address,
+        studentCode: val
+      }
+    },
+    blurStudentCode() {
+      const studentCode = this.address.studentCode
+      if (studentCode) {
+        this.address = {
+          ...this.address,
+          studentCode: filterSpace(filterEmoji(studentCode))
+        }
+      }
+      this.validateStudentCode()
+      setTimeout(() => {
+        this.isFocusStudentCode = false
+      }, 200)
+    },
+    validateStudentCode() {
+      const { studentCode } = this.address
+      let errStudentCode
+      if (!studentCode) {
+        errStudentCode = '请填写我的玺承学员码'
+      } else if (studentCode && studentCode.length > 100) {
+        errStudentCode = '学员码不能超过100个字'
+      } else {
+        errStudentCode = ''
+      }
+      this.$set(this.errMsgObj, 'errStudentCode', errStudentCode)
+    },
     clearPhone() {
       this.$set(this.address, 'phone', '')
       this.validateTel()
@@ -369,7 +443,7 @@ export default {
           otomCode: ''
         })
           .then(res => {
-            if (res.status && res.result) {
+            if (res.status && res.result && res.result.promoteMobile) {
               this.promoteMobile = res.result.promoteMobile || ''
               this.otomCode = res.result.otomCode || ''
               this.promoteName = res.result.promoteName || ''
@@ -380,6 +454,16 @@ export default {
               resolve(res.result)
               return
             }
+            if (res.status && res.result && res.result.studentCode) {
+              this.$set(this.address, 'studentCode', res.result.studentCode)
+              this.studentCodeDisable = true
+              this.showAdd = true
+              this.isLoading = false
+              uni.hideLoading()
+              resolve(false)
+              return
+            }
+            this.studentCodeDisable = false
             this.showAdd = true
             this.isLoading = false
             if (showMsg) {
@@ -389,6 +473,7 @@ export default {
             resolve(false)
           })
           .catch(err => {
+            this.studentCodeDisable = false
             this.showAdd = true
             this.isLoading = false
             uni.hideLoading()
@@ -400,11 +485,12 @@ export default {
       })
     },
     otomCreate() {
-      const { name, phone } = this.address
+      const { name, phone, studentCode } = this.address
       return new Promise(resolve => {
         otomCreateApi({
           name,
-          mobile: phone
+          mobile: phone,
+          studentCode
         })
           .then(res => {
             if (res.status) {
@@ -428,14 +514,18 @@ export default {
       this.validateForm()
     }, 500),
     async validateForm() {
-      const { errName, errTel } = this.errMsgObj
-      const { name, phone } = this.address
+      const { errName, errTel, errStudentCode } = this.errMsgObj
+      const { name, phone, studentCode } = this.address
       if (errName) {
         showTip(errName, '', 2000)
         return
       }
       if (errTel) {
         showTip(errTel, '', 2000)
+        return
+      }
+      if (errStudentCode) {
+        showTip(errStudentCode, '', 2000)
         return
       }
       if (!name) {
@@ -456,6 +546,10 @@ export default {
       }
       if (!this.isChineseEnglishNumber(name)) {
         showTip('姓名只能包含中文、英文和数字', '', 2000)
+        return
+      }
+      if (!studentCode) {
+        showTip('请填写我的玺承学员码', '', 2000)
         return
       }
       const res = await this.otomCreate()

@@ -527,6 +527,12 @@ export default {
         })
       }
     },
+    wxGroupCardJumpYearActivity() {
+      app.globalData.zcatTrack('弹窗-商家节活动-微信群聊卡片')
+      uni.navigateTo({
+        url: `${this.$urls.YEARACTIVITY}?source=2`
+      })
+    },
     closeActivityPopup() {
       this.activityVisible = false
       this.judgeMask()
@@ -688,6 +694,10 @@ export default {
       } else if (options.action === 'openWorkOrderList') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openWorkOrderList&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
+        })
+      } else if (options.action === 'openYearActivity') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openYearActivity`
         })
       } else if (options.action === 'openAfterDetail') {
         uni.navigateTo({
@@ -1334,6 +1344,8 @@ export default {
         this.hasOpenKeFu = true
       } else if (options.action === 'openWorkOrderList') {
         await this.goWorkOrderList(options)
+      } else if (options.action === 'openYearActivity') {
+        await this.wxGroupCardJumpYearActivity(options)
       } else if (options.action === 'openProblemList') {
         await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {

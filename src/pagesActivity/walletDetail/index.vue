@@ -33,7 +33,7 @@
                       >{{ item.flowTypeDesc }} <text v-if="item.note">（{{ item.note || '' }}）</text></text
                     >
                     <image
-                      v-if="item.flowType === 6"
+                      v-if="item.flowType === 6 && item.isShowDetail"
                       class="more-detail-icon"
                       src="https://fscdn.zto.com/fs41/M05/45/18/CgRReWZpBpmAByNyAAABQ4NgRAw900.png"
                       @tap="lookDetail(item)"
@@ -71,6 +71,7 @@ import dayjs from 'dayjs'
 import { walletDetailQueryApi, walletRegisterQueryApi, queryTotalMoneyByUserApi } from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 import Header from './component/header.vue'
 
 export default {
@@ -121,7 +122,8 @@ export default {
       isFistLoading: true,
       walletObj: {},
       curTab: 'totalAndFreeze',
-      redunfunding: 0 // 当前正在返款的数量
+      redunfunding: 0, // 当前正在返款的数量
+      kcNotShowDetailList: []
     }
   },
   onLoad(options) {
@@ -132,15 +134,45 @@ export default {
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
     if (res && this.isFistLoading) {
+      try {
+        await this.getKcNotShowDetailList()
+        this.nextStep()
+      } catch (error) {
+        this.nextStep()
+      }
+    }
+  },
+  methods: {
+    nextStep() {
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
         this.isFistLoading = false
         this.walletRegisterQuery()
       }, 200)
-    }
-  },
-  methods: {
+    },
+    // 获取1+1推广判断标示
+    getKcNotShowDetailList() {
+      return new Promise((resolve, reject) => {
+        getPropertiesFromApollo({
+          apolloKey: 'xcxgateway.kcNotShowDetailList'
+        })
+          .then(data => {
+            if (data.status && data.result && data.result.length > 0) {
+              const kcNotShowDetailList = data.result.split(',') || []
+              this.kcNotShowDetailList = kcNotShowDetailList.filter(el => !!el) || []
+              resolve(this.kcNotShowDetailList)
+              return
+            }
+            this.kcNotShowDetailList = []
+            reject(data)
+          })
+          .catch(error => {
+            this.kcNotShowDetailList = []
+            reject(error)
+          })
+      })
+    },
     lookDetail(item) {
       console.log('item====', item)
       uni.navigateTo({
@@ -209,6 +241,11 @@ export default {
             } else {
               item.totalMoney = `总余额：￥${item.afterTotalAndFreezeMoney}`
               item.changeMoney = item.money
+            }
+
+            if (item.flowType === 6) {
+              item.note = item.note || ''
+              item.isShowDetail = !this.kcNotShowDetailList.some(subs => item.note.indexOf(subs) !== -1)
             }
 
             return { ...item }
