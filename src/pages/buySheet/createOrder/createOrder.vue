@@ -224,7 +224,7 @@
           <view class="paytype-name-top">
             <span class="pay-name-left _span">支付宝</span>
             <span class="tag-item _span hot">0手续费</span>
-            <span class="tag-item _span">无法使用</span>
+            <span class="tag-item _span">仅支持在支付宝中使用</span>
           </view>
         </view>
         <view class="paytype-icon noselect"></view>
@@ -807,12 +807,21 @@ export default {
       const payPrice = this.getPayPrice()
       let errorTips = ''
       let isError = false
+      let sheetAmount = payPrice.sheetAmount
+      if (payPrice.sheetAmount === '--' || (!payPrice.sheetAmount && payPrice.sheetAmount !== 0)) {
+        sheetAmount = 0
+      }
       if (parseInt(item) < payPrice.minBuyCount) {
         errorTips = `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`
         isError = true
-      }
-      if (parseInt(item) > payPrice.maxBuyCount) {
+      } else if (parseInt(item) > payPrice.maxBuyCount) {
         errorTips = `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`
+        isError = true
+      } else if (
+        parseInt(payPrice.maxAvailableStock) &&
+        parseInt(item) + parseInt(sheetAmount) > payPrice.maxAvailableStock
+      ) {
+        errorTips = `网点设置的最大可用库存余额上限是${payPrice.maxAvailableStock}，请调整充值数量`
         isError = true
       }
       if (isError) {
@@ -851,12 +860,22 @@ export default {
         const payPrice = this.getPayPrice()
         let errorTips = ''
         let isError = false
+        let sheetAmount = payPrice.sheetAmount
+        if (payPrice.sheetAmount === '--' || (!payPrice.sheetAmount && payPrice.sheetAmount !== 0)) {
+          sheetAmount = 0
+        }
+
         if (parseInt(this.numText) < payPrice.minBuyCount) {
           errorTips = `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`
           isError = true
-        }
-        if (parseInt(this.numText) > payPrice.maxBuyCount) {
+        } else if (parseInt(this.numText) > payPrice.maxBuyCount) {
           errorTips = `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`
+          isError = true
+        } else if (
+          parseInt(payPrice.maxAvailableStock) &&
+          parseInt(this.numText) + parseInt(sheetAmount) > payPrice.maxAvailableStock
+        ) {
+          errorTips = `网点设置的最大可用库存余额上限是${payPrice.maxAvailableStock}，请调整充值数量`
           isError = true
         }
         if (isError) {
@@ -1891,7 +1910,7 @@ export default {
         this.SET_PAY_PRICE_SITE(payPriceSite)
       }
     },
-    getQueryBalance() {
+    getQueryBalance(row) {
       const postData = {
         electronicAccount: this.sheetCheckedAccount?.eleNo,
         siteCode: this.sheetCheckedAccount?.siteCode,

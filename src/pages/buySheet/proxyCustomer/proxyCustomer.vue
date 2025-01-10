@@ -521,7 +521,8 @@ export default {
             numText: '',
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,
-            errorTips: ''
+            errorTips: '',
+            maxAvailableStock: result.maxAvailableStock
           })
         }
       })
