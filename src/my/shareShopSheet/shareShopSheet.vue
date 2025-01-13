@@ -1,4 +1,6 @@
 <script>
+import { mapState } from 'vuex'
+
 export default {
   name: 'shareSheet',
   components: {},
@@ -10,18 +12,28 @@ export default {
       selectSheetObj: null,
       search: '',
       shareType: '',
-      number: ''
+      number: '',
+      checked: true
     }
   },
   computed: {
+    ...mapState({
+      selectShop: state => state.shareSheet.selectShop, // 选中的合作网点
+      selectOtherShop: state => state.shareSheet.selectOtherShop
+    }),
     isDisabled() {
       return !this.selectSheetObj || !this.shareType || (this.shareType === 2 && !this.number)
     }
   },
+  mounted() {
+    console.log(this.selectShop)
+  },
   methods: {
     focusInput(e) {
       console.log(e)
-      this.focus = true
+      uni.navigateTo({
+        url: '/my/shareSearchShop/shareSearchShop'
+      })
     },
     selectSheet(item) {
       console.log(item)
@@ -74,44 +86,130 @@ export default {
 </script>
 
 <template>
-  <view class="share-sheet-list-wrap">
+  <view class="share-shop-list-wrap">
     <view class="share-wrap">
-      <view v-if="!selectSheetObj || focus" class="share-sheet">
-        <view class="share-header">电子面单</view>
-        <view class="share-col">
-          <input
-            v-model="search"
-            type="text"
-            class="share-input"
-            :focus="focus"
-            placeholder="请输入要共享的电子面单账号"
-            @focus="focusInput"
-            @input="searchSheet"
-            @blur="searchBlur"
-          />
-          <view v-if="search" class="cancel-wrap" @tap="clearSearch">
+      <view class="share-shop">
+        <view class="share-header">选择店铺</view>
+        <view class="share-shop-info" @tap.stop.prevent="focusInput">
+          <view v-if="!selectShop || !selectShop.data" class="share-shop-info-left">
+            <view class="share-shop-placeholder">请选中要共享的店铺</view>
+          </view>
+          <view v-else class="share-shop-info-left">
             <image
-              class="close-img"
-              src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
-              mode="aspectFit"
-            />
+              class="share-platform-icon"
+              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            ></image>
+            <view class="share-shop-name">{{ selectShop.data }}刘璟瑶的小店啊-松江五部</view>
+          </view>
+          <view class="share-shop-info-right">
+            <image
+              class="right-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/right-icon-gray.png"
+            ></image>
           </view>
         </view>
       </view>
-      <view v-else class="share-sheet">
-        <view class="share-header">电子面单</view>
-        <view class="share-sheet-info" @tap.stop.prevent="focusInput">
-          <image
-            class="share-platform-icon"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-          ></image>
-          <view class="share-sheet-detail">
-            <view class="share-sheet-name">刘璟瑶的小店啊-松江五部</view>
-            <view class="share-sheet-account">ZTO201691458630004 </view>
+      <view class="share-shop">
+        <view class="share-header">选择该店铺下的电子面单</view>
+        <view class="share-shop-sheet-list">
+          <view class="share-shop-sheet-col">
+            <view class="share-shop-sheet-col-left">
+              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
+              <view class="sheet-number">面单余额：100</view>
+            </view>
+            <view class="share-shop-sheet-col-right">
+              <checkbox :checked="checked" />
+            </view>
+          </view>
+          <view class="share-shop-sheet-col">
+            <view class="share-shop-sheet-col-left">
+              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
+              <view class="sheet-number">面单余额：100</view>
+            </view>
+            <view class="share-shop-sheet-col-right">
+              <checkbox :checked="checked" />
+            </view>
+          </view>
+          <view class="share-shop-sheet-col">
+            <view class="share-shop-sheet-col-left disabled">
+              <view class="sheet-name"
+                ><view>刘静瑶的小店-上海总部-ZTO888888888</view><view class="tag">禁用</view></view
+              >
+              <view class="sheet-number">面单余额：100</view>
+            </view>
+            <view class="share-shop-sheet-col-right"> </view>
+          </view>
+          <view class="more-btn">
+            <view class="more-text">更多面单</view>
+            <image
+              class="more-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/arrow-down.png"
+            ></image>
           </view>
         </view>
       </view>
-      <view class="share-sheet">
+    </view>
+    <view class="share-wrap">
+      <view class="share-shop">
+        <view class="share-header">对方店铺</view>
+        <view class="share-shop-info" @tap.stop.prevent="focusInput">
+          <view v-if="!selectShop" class="share-shop-info-left">
+            <view class="share-shop-placeholder">请选中对方店铺名称</view>
+          </view>
+          <view v-else class="share-shop-info-left">
+            <image
+              class="share-platform-icon"
+              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            ></image>
+            <view class="share-shop-name">刘璟瑶的小店啊-松江五部</view>
+          </view>
+          <view class="share-shop-info-right">
+            <image
+              class="right-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/right-icon-gray.png"
+            ></image>
+          </view>
+        </view>
+      </view>
+      <view class="share-shop">
+        <view class="share-header">选择要共享给的管家账号</view>
+        <view class="share-shop-sheet-list">
+          <view class="share-shop-sheet-col">
+            <view class="share-shop-sheet-col-left">
+              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
+            </view>
+            <view class="share-shop-sheet-col-right">
+              <checkbox :checked="checked" />
+            </view>
+          </view>
+          <view class="share-shop-sheet-col">
+            <view class="share-shop-sheet-col-left">
+              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
+            </view>
+            <view class="share-shop-sheet-col-right">
+              <checkbox :checked="checked" />
+            </view>
+          </view>
+          <view class="share-shop-sheet-col">
+            <view class="share-shop-sheet-col-left disabled">
+              <view class="sheet-name"
+                ><view>刘静瑶的小店-上海总部-ZTO888888888</view><view class="tag">禁用</view></view
+              >
+            </view>
+            <view class="share-shop-sheet-col-right"> </view>
+          </view>
+          <view class="more-btn">
+            <view class="more-text">更多账号</view>
+            <image
+              class="more-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/arrow-down.png"
+            ></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="share-wrap">
+      <view class="share-shop">
         <view class="share-header">共享方式</view>
         <view class="share-type-list">
           <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
@@ -122,13 +220,12 @@ export default {
           >
         </view>
       </view>
-      <view v-if="shareType === 2" class="share-sheet">
+      <view v-if="shareType === 2" class="share-shop">
         <view class="share-header">设置使用额度</view>
         <view class="share-col">
           <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
         </view>
       </view>
-      <button @tap.stop.prevent="goH5">跳转H5</button>
     </view>
     <view class="footer">
       <view class="bottom-list">
@@ -137,44 +234,73 @@ export default {
         </view>
       </view>
     </view>
-    <view
-      class="tui-dropdownlist"
-      :class="[focus > 0 ? 'tui-dropdownlist-show' : '']"
-      :style="{ height: selectH + 'rpx' }"
-    >
-      <block>
-        <view
-          v-for="(item, index) in searchList"
-          :key="index"
-          class="sheet-item"
-          :data-index="index"
-          @tap.stop="selectSheet(item)"
-        >
-          <image
-            class="platform-icon"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-          ></image>
-          <view class="sheet-info">
-            <view class="sheet-name">刘璟瑶的小店啊-松江五部</view>
-            <view class="sheet-account">ZTO201691458630004 </view>
-          </view>
-        </view>
-      </block>
-    </view>
-    <view class="tui-dropdownlist-mask" :class="focus ? 'tui-mask-show' : ''"></view>
   </view>
 </template>
 
 <style scoped lang="scss">
+.share-shop-list-wrap {
+  padding-bottom: 200rpx;
+}
 .share-wrap {
   margin: 20rpx;
   background-color: #ffffff;
   border-radius: 24rpx;
-  .share-sheet {
+  .share-shop {
     padding: 32rpx 28rpx;
     border-bottom: 1rpx solid #f5f5f6;
     &:last-child {
       border-bottom: none;
+    }
+    .share-shop-sheet-list {
+      .more-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .more-text {
+          font-size: 24rpx;
+          color: #5c626c;
+        }
+        .more-icon {
+          width: 36rpx;
+          height: 36rpx;
+        }
+      }
+      .share-shop-sheet-col {
+        border-radius: 20rpx;
+        background: #f8f9fa;
+        padding: 24rpx 28rpx;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20rpx;
+
+        .share-shop-sheet-col-left {
+          &.disabled {
+            opacity: 0.3;
+          }
+          .sheet-name {
+            font-size: 28rpx;
+            color: #1f2835;
+            display: flex;
+            align-items: center;
+            .tag {
+              border-radius: 8rpx;
+              background: #c2c4c8;
+              border: 1rpx solid #fafafa;
+              font-size: 22rpx;
+              font-weight: 600;
+              color: #ffffff;
+              padding: 4rpx 8rpx;
+              margin-left: 6rpx;
+            }
+          }
+          .sheet-number {
+            font-size: 24rpx;
+            padding-top: 16rpx;
+            color: #999da3;
+          }
+        }
+      }
     }
     .share-type-list {
       padding-bottom: 8rpx;
@@ -192,24 +318,34 @@ export default {
         }
       }
     }
-    .share-sheet-info {
+    .share-shop-info {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      .share-platform-icon {
-        width: 42rpx;
-        height: 42rpx;
+      .share-shop-info-right {
+        width: 36rpx;
+        height: 36rpx;
+        .right-icon {
+          width: 36rpx;
+          height: 36rpx;
+        }
       }
-      .share-sheet-detail {
-        padding-left: 20rpx;
-        .share-sheet-name {
+      .share-shop-info-left {
+        display: flex;
+        align-items: center;
+        .share-shop-placeholder {
+          font-size: 32rpx;
+          color: #c2c4c8;
+        }
+        .share-platform-icon {
+          width: 42rpx;
+          height: 42rpx;
+        }
+        .share-shop-name {
+          padding-left: 20rpx;
           font-size: 32rpx;
           font-weight: 600;
           color: #1f2835;
-        }
-        .share-sheet-account {
-          font-size: 28rpx;
-          padding-top: 20rpx;
-          color: #999da3;
         }
       }
     }
@@ -250,6 +386,7 @@ export default {
   width: 100%;
   padding-bottom: env(safe-area-inset-bottom);
   background-color: #ffffff;
+  z-index: 100;
   .bottom-list {
     display: flex;
     align-items: center;

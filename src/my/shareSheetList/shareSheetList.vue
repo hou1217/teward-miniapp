@@ -141,6 +141,11 @@ export default {
         }
       })
     },
+    goShareShop() {
+      uni.navigateTo({
+        url: '/my/shareShopSheet/shareShopSheet'
+      })
+    },
     goShareSheet() {
       uni.navigateTo({
         url: '/my/shareSheet/shareSheet'
@@ -214,7 +219,7 @@ export default {
           />
           <view class="search-text">单号查询</view>
         </view>
-        <view class="bottom-default-btn">
+        <view class="bottom-default-btn" @tap.stop.prevent="goShareShop">
           共享店铺面单
         </view>
         <view class="bottom-primary-btn" @tap.stop.prevent="goShareSheet">

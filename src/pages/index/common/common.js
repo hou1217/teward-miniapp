@@ -215,7 +215,7 @@ export const normal = {
     icon: 'https://fscdn.zto.com/fs8/M01/37/FF/CgRUnWZrr4KAORgvAAAIa1tkzHU990.png',
     title: '面单共享',
     detail: '',
-    url: '/my/shareSheetList/shareSheetList',
+    url: '/pages/openH5View/index',
     eventId: 'shareSheet'
   }
 }

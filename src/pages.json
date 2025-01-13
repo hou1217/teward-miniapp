@@ -974,6 +974,33 @@
       "root": "my",
       "pages": [
         {
+          "path": "shareDetail/shareDetail",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "共享面单明细"
+          }
+        },
+        {
+          "path": "shareSearchShop/shareSearchShop",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "查询店铺"
+          }
+        },
+        {
+          "path": "shareShopSheet/shareShopSheet",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "共享店铺面单"
+          }
+        },
+        {
           "path": "shareSheetQrcode/shareSheetQrcode",
           "style": {
             "navigationBarTextStyle": "black",
