@@ -89,6 +89,7 @@
               v-model="numText"
               type="number"
               class="num-input-other"
+              :class="numText ? 'num-item-input-pad' : ''"
               maxlength="10"
               placeholder="其他数量"
               placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
@@ -216,7 +217,11 @@
           }"
         ></view>
       </view>
-      <view v-if="platfrom === 'weixin'" class="paytype-box paytype-box-gray" @tap="onClickApliy">
+      <view
+        v-if="platfrom === 'weixin' && payPriceSite.settlementMode !== PAY_TYPE.OFFLINEMONTHLY"
+        class="paytype-box paytype-box-gray"
+        @tap="onClickApliy"
+      >
         <view class="paytype-icon alipay-gray"></view>
         <view class="paytype-name">
           <view class="paytype-name-top">
@@ -987,8 +992,8 @@ export default {
         return { ...ele }
       })
       // console.log('----tempPayTypeData:', tempPayTypeData)
-      console.log('----isSiteAmountsNotEnough:', isSiteAmountsNotEnough)
-      console.log('----isBalanceSmallPayType:', isBalanceSmallPayType)
+      // console.log('----isSiteAmountsNotEnough:', isSiteAmountsNotEnough)
+      // console.log('----isBalanceSmallPayType:', isBalanceSmallPayType)
       payPriceSite.payTypeList = tempPayTypeData
       this.SET_PAY_PRICE_SITE(payPriceSite)
       // 钱包、预支付钱包不满足
