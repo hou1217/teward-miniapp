@@ -71,6 +71,10 @@
       padding: 0;
       color: #1F2835;
       font-weight: 400;
+      &.num-item-input-pad{
+        flex: none;
+        width: calc(100% - 70rpx) !important;
+      }
     }
     .num-input-other {
       font-weight: 500;

@@ -22,6 +22,7 @@
               v-model="numText"
               type="number"
               class="num-input-other"
+              :class="numText ? 'num-item-input-pad' : ''"
               maxlength="10"
               placeholder="其他数量"
               placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
