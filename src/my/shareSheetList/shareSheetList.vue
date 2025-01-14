@@ -88,7 +88,7 @@ export default {
         current: this.pageNum,
         pageSize: this.pageSize,
         shareStatus: this.channel,
-        searchText: this.searchText
+        keyword: this.searchText
       })
         .then(res => {
           console.log('res.list ==>', res.list)
@@ -287,7 +287,7 @@ export default {
               }}</view
             >
             <view class="share-sheet-text">对方账号：{{ item.useRemark || item.shareUserName }} {{ item.mobile }}</view>
-            <view class="share-sheet-text">对方店铺：张晓芬运动店</view>
+            <view class="share-sheet-text">对方店铺：{{ item.useUserShopName }}</view>
           </view>
           <view class="btn-list">
             <view class="btn-list-left">

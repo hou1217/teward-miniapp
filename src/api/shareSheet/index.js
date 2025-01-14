@@ -42,3 +42,23 @@ export const querySheetListApi = params => {
 export const generateSheetshareCodeApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/generateSheetshareCode`, { data: params }, '1')
 }
+// 查询店铺列表
+export const listShopsApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/shop/listShops`, { data: params }, '1')
+}
+// 根据店铺获取客户基本信息列表
+export const listShopCustomerUserApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/listShopCustomerUser`, { data: params }, '1')
+}
+// 分页查询用户绑定的电子面单
+export const pageUserBindElectronicAccountApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/pageUserBindElectronicAccount`, { data: params }, '1')
+}
+// 店铺
+export const pageCustomerShopApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/shop/pageCustomerShop`, { data: params }, '1')
+}
+// 批量分享面单关系
+export const batchShareElectronicAccountApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/batchShareElectronicAccount`, { data: params }, '1')
+}

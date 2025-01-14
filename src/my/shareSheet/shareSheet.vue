@@ -129,14 +129,18 @@ export default {
         sheetCode: this.selectSheetObj.eleNo,
         shareUserID: app.globalData.store.getters.userId.toString(),
         shareNickName: this.wxUser.nickName,
-        sharePhotoUrl: this.wxUser.avatarUrl
+        sharePhotoUrl: this.wxUser.avatarUrl,
+        shareAmount: this.number,
+        shareType: this.shareType
         // shareUserID: query.userId,
         // shareNickName: query.nickName,
         // sharePhotoUrl: query.avatarUrl
       }).then(res => {
         if (res.status) {
           uni.navigateTo({
-            url: `/my/shareSheetQrcode/shareSheetQrcode?wechatCode=${res.result.wechatCode}&expireDate=${res.result.expireDate}&url=${res.result.url}`
+            url: `/my/shareSheetQrcode/shareSheetQrcode?wechatCode=${res.result.wechatCode}&expireDate=${
+              res.result.expireDate
+            }&url=${encodeURIComponent(res.result.pathQuery)}`
           })
         } else {
           uni.showToast({

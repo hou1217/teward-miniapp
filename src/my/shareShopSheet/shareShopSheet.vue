@@ -1,5 +1,9 @@
 <script>
-import { mapState } from 'vuex'
+import {
+  listShopCustomerUserApi,
+  pageUserBindElectronicAccountApi,
+  batchShareElectronicAccountApi
+} from '@/api/shareSheet'
 
 export default {
   name: 'shareSheet',
@@ -7,32 +11,107 @@ export default {
   data() {
     return {
       selectH: 200,
-      searchList: [{}],
+      searchList: [],
       focus: false,
       selectSheetObj: null,
       search: '',
       shareType: '',
       number: '',
-      checked: true
+      checked: true,
+      sheetList: [],
+      otherSheetList: [],
+      sheetPageNum: 1,
+      otherSheetPageSize: 3,
+      otherSheetPageNum: 1,
+      sheetPageSize: 3,
+      sheetTotal: 0,
+      otherSheetTotal: 0,
+      otherShow: true,
+      selectShop: {},
+      selectOtherShop: {}
     }
   },
   computed: {
-    ...mapState({
-      selectShop: state => state.shareSheet.selectShop, // 选中的合作网点
-      selectOtherShop: state => state.shareSheet.selectOtherShop
-    }),
     isDisabled() {
-      return !this.selectSheetObj || !this.shareType || (this.shareType === 2 && !this.number)
+      return !this.selectShop || !this.shareType || (this.shareType === 1 && !this.number)
     }
   },
-  mounted() {
-    console.log(this.selectShop)
-  },
+  watch: {},
+  onLoad(options) {},
+  onShow() {},
   methods: {
+    hideMore() {
+      this.otherShow = false
+    },
+    shopSelectChange(item) {
+      this.selectShop = item
+      this.getSheetList()
+    },
+    otherShopSelectChange(item) {
+      this.selectOtherShop = item
+      this.getOtherSheetList()
+    },
+    getOtherSheetList() {
+      listShopCustomerUserApi({
+        shopId: this.selectOtherShop.id
+      }).then(res => {
+        if (res.status) {
+          this.otherSheetList = res.result.map(item => {
+            return {
+              ...item,
+              checked: true
+            }
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
+    loadMoreSheet() {
+      this.sheetPageNum++
+      this.getSheetList()
+    },
+    getSheetList() {
+      pageUserBindElectronicAccountApi({
+        shopId: this.selectShop.shopId,
+        platformId: this.selectShop.platformId,
+        current: this.sheetPageNum,
+        pageSize: this.sheetPageSize
+      }).then(res => {
+        if (res.status) {
+          let list = res.list.map(item => {
+            return {
+              ...item,
+              checked: true
+            }
+          })
+          if (this.sheetPageNum === 1) {
+            this.sheetList = list
+          } else {
+            this.sheetList = this.sheetList.concat(list)
+          }
+          this.sheetTotal = res.total
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
     focusInput(e) {
       console.log(e)
       uni.navigateTo({
-        url: '/my/shareSearchShop/shareSearchShop'
+        url: '/my/shareSearchShop/shareSearchShop?from=my'
+      })
+    },
+    focusOtherInput(e) {
+      console.log(e)
+      uni.navigateTo({
+        url: `/my/shareSearchShop/shareSearchShop?from=other&excludeShopId=${this.selectShop.shopId}&platform=${this.selectShop.paltformId}`
       })
     },
     selectSheet(item) {
@@ -53,9 +132,25 @@ export default {
       this.shareType = index
     },
     sureShare() {
-      if (!this.selectSheetObj) {
+      if (!this.selectShop || !this.selectShop.shopId) {
         uni.showToast({
           title: '请输入要共享的电子面单账号',
+          icon: 'none'
+        })
+        return
+      }
+      const electronicAccountList = this.sheetList.filter(item => item.status !== '0' && item.checked)
+      if (!electronicAccountList || electronicAccountList.length === 0) {
+        uni.showToast({
+          title: '请选择需要分享的面单',
+          icon: 'none'
+        })
+        return
+      }
+      const userIdList = this.otherSheetList.filter(item => item.checked).map(i => i.userId)
+      if (!userIdList || userIdList.length === 0) {
+        uni.showToast({
+          title: '请选择要共享给的管家账号',
           icon: 'none'
         })
         return
@@ -67,18 +162,35 @@ export default {
         })
         return
       }
-      if (this.shareType === 2 && !this.number) {
+      if (this.shareType === 1 && !this.number) {
         uni.showToast({
-          title: '请输入要设置的额度',
+          title: '请输入要分享的额度',
           icon: 'none'
         })
         return
       }
       console.log(this.selectSheetObj)
-    },
-    goH5() {
-      uni.navigateTo({
-        url: '/pages/openH5View/index?scene=http://localhost:8081/test'
+      batchShareElectronicAccountApi({
+        useUserShopName: this.selectOtherShop.platformShopName,
+        shareAmount: this.shareType === 1 ? this.number : null,
+        shareType: this.shareType,
+        electronicAccountList,
+        userIdList
+      }).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '分享成功',
+            icon: 'none'
+          })
+          uni.navigateBack({
+            delta: 1
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
       })
     }
   }
@@ -91,15 +203,12 @@ export default {
       <view class="share-shop">
         <view class="share-header">选择店铺</view>
         <view class="share-shop-info" @tap.stop.prevent="focusInput">
-          <view v-if="!selectShop || !selectShop.data" class="share-shop-info-left">
+          <view v-if="!selectShop || !selectShop.shopId" class="share-shop-info-left">
             <view class="share-shop-placeholder">请选中要共享的店铺</view>
           </view>
           <view v-else class="share-shop-info-left">
-            <image
-              class="share-platform-icon"
-              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-            ></image>
-            <view class="share-shop-name">{{ selectShop.data }}刘璟瑶的小店啊-松江五部</view>
+            <image class="share-platform-icon" :src="selectShop.shopLogo"></image>
+            <view class="share-shop-name">{{ selectShop.shopName }}</view>
           </view>
           <view class="share-shop-info-right">
             <image
@@ -112,34 +221,25 @@ export default {
       <view class="share-shop">
         <view class="share-header">选择该店铺下的电子面单</view>
         <view class="share-shop-sheet-list">
-          <view class="share-shop-sheet-col">
+          <view v-for="(item, index) in sheetList" :key="index" class="share-shop-sheet-col">
             <view class="share-shop-sheet-col-left">
-              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
-              <view class="sheet-number">面单余额：100</view>
-            </view>
-            <view class="share-shop-sheet-col-right">
-              <checkbox :checked="checked" />
-            </view>
-          </view>
-          <view class="share-shop-sheet-col">
-            <view class="share-shop-sheet-col-left">
-              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
-              <view class="sheet-number">面单余额：100</view>
-            </view>
-            <view class="share-shop-sheet-col-right">
-              <checkbox :checked="checked" />
-            </view>
-          </view>
-          <view class="share-shop-sheet-col">
-            <view class="share-shop-sheet-col-left disabled">
-              <view class="sheet-name"
-                ><view>刘静瑶的小店-上海总部-ZTO888888888</view><view class="tag">禁用</view></view
+              <view class="sheet-name">
+                <view class="sheet-name-text"
+                  >{{ item.customerName || item.shopName }}-{{ item.siteName }}-{{ item.electronicAccount }}</view
+                >
+                <view v-if="item.status === '0'" class="tag">禁用</view></view
               >
-              <view class="sheet-number">面单余额：100</view>
+              <view class="sheet-number">面单余额：{{ item.sheetAmount || '-' }}</view>
             </view>
-            <view class="share-shop-sheet-col-right"> </view>
+            <view v-if="item.status !== '0'" class="share-shop-sheet-col-right">
+              <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+            </view>
           </view>
-          <view class="more-btn">
+          <view
+            v-if="sheetTotal > 3 && sheetList.length < sheetTotal"
+            class="more-btn"
+            @tap.stop.prevent="loadMoreSheet"
+          >
             <view class="more-text">更多面单</view>
             <image
               class="more-icon"
@@ -152,16 +252,13 @@ export default {
     <view class="share-wrap">
       <view class="share-shop">
         <view class="share-header">对方店铺</view>
-        <view class="share-shop-info" @tap.stop.prevent="focusInput">
-          <view v-if="!selectShop" class="share-shop-info-left">
+        <view class="share-shop-info" @tap.stop.prevent="focusOtherInput">
+          <view v-if="!selectOtherShop" class="share-shop-info-left">
             <view class="share-shop-placeholder">请选中对方店铺名称</view>
           </view>
           <view v-else class="share-shop-info-left">
-            <image
-              class="share-platform-icon"
-              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-            ></image>
-            <view class="share-shop-name">刘璟瑶的小店啊-松江五部</view>
+            <image class="share-platform-icon" :src="selectOtherShop.platformShopLogo"></image>
+            <view class="share-shop-name">{{ selectOtherShop.platformShopName }}</view>
           </view>
           <view class="share-shop-info-right">
             <image
@@ -174,31 +271,36 @@ export default {
       <view class="share-shop">
         <view class="share-header">选择要共享给的管家账号</view>
         <view class="share-shop-sheet-list">
-          <view class="share-shop-sheet-col">
-            <view class="share-shop-sheet-col-left">
-              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
-            </view>
-            <view class="share-shop-sheet-col-right">
-              <checkbox :checked="checked" />
-            </view>
-          </view>
-          <view class="share-shop-sheet-col">
-            <view class="share-shop-sheet-col-left">
-              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>
-            </view>
-            <view class="share-shop-sheet-col-right">
-              <checkbox :checked="checked" />
+          <view v-for="(item, index) in otherSheetList" :key="index">
+            <view v-if="index < 3 || (!otherShow && index >= 3)" class="share-shop-sheet-col">
+              <view class="share-shop-sheet-col-left">
+                <view class="sheet-name">
+                  <view class="sheet-name-text">{{ item.userName }}-{{ item.maskedMobile }}</view></view
+                >
+              </view>
+              <view class="share-shop-sheet-col-right">
+                <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+              </view>
             </view>
           </view>
-          <view class="share-shop-sheet-col">
-            <view class="share-shop-sheet-col-left disabled">
-              <view class="sheet-name"
-                ><view>刘静瑶的小店-上海总部-ZTO888888888</view><view class="tag">禁用</view></view
-              >
-            </view>
-            <view class="share-shop-sheet-col-right"> </view>
-          </view>
-          <view class="more-btn">
+
+          <!--          <view class="share-shop-sheet-col">-->
+          <!--            <view class="share-shop-sheet-col-left">-->
+          <!--              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>-->
+          <!--            </view>-->
+          <!--            <view class="share-shop-sheet-col-right">-->
+          <!--              <radio color="#0659EE" style="transform:scale(0.7)" :checked="checked" />-->
+          <!--            </view>-->
+          <!--          </view>-->
+          <!--          <view class="share-shop-sheet-col">-->
+          <!--            <view class="share-shop-sheet-col-left disabled">-->
+          <!--              <view class="sheet-name"-->
+          <!--                ><view>刘静瑶的小店-上海总部-ZTO888888888</view><view class="tag">禁用</view></view-->
+          <!--              >-->
+          <!--            </view>-->
+          <!--            <view class="share-shop-sheet-col-right"> </view>-->
+          <!--          </view>-->
+          <view v-if="otherSheetList > 3 && otherShow" class="more-btn" @tap.stop.prevent="hideMore">
             <view class="more-text">更多账号</view>
             <image
               class="more-icon"
@@ -212,15 +314,15 @@ export default {
       <view class="share-shop">
         <view class="share-header">共享方式</view>
         <view class="share-type-list">
-          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
+          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
             >无限额</view
           >
-          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
+          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
             >限定使用额度</view
           >
         </view>
       </view>
-      <view v-if="shareType === 2" class="share-shop">
+      <view v-if="shareType === 1" class="share-shop">
         <view class="share-header">设置使用额度</view>
         <view class="share-col">
           <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
@@ -229,7 +331,7 @@ export default {
     </view>
     <view class="footer">
       <view class="bottom-list">
-        <view class="bottom-primary-btn" :class="isDisabled ? 'disabled' : ''" @tap.stop.prevent="sureShare">
+        <view class="bottom-primary-btn" @tap.stop.prevent="sureShare">
           确认共享
         </view>
       </view>
@@ -283,6 +385,10 @@ export default {
             color: #1f2835;
             display: flex;
             align-items: center;
+            .sheet-name-text {
+              flex: 1;
+              word-break: break-all;
+            }
             .tag {
               border-radius: 8rpx;
               background: #c2c4c8;
