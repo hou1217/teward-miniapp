@@ -59,6 +59,7 @@ export default {
     this.$zcat.trackEvent('热启动')
   },
   methods: {
+    // #ifdef H5
     initUserInfo() {
       console.log('initUserInfo start')
       ZMemoryStore.get('APP_USER_INFO', (data, error) => {
@@ -78,6 +79,7 @@ export default {
         }
       })
     },
+    // #endif
     loadSkinData() {
       const curSkinData = uni.getStorageSync(STORAGE_KEY.SKIN_DATA)
       const cloneSkinData = JSON.parse(JSON.stringify(defaultSkinData))
