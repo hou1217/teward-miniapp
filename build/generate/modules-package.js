@@ -15,7 +15,7 @@ try {
   data = JSON.parse(data)
   delete data.version
   data.scripts = {
-    'generate:pages': data.scripts['generate:pages'],
+    'generate:pages': data.scripts['generate:pages'].replace('./build/', '../'),
     build: 'npm run build:h5',
     'build:h5': data.scripts['build:h5']
   }
