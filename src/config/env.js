@@ -21,8 +21,6 @@ if (hostname === 'yundadan-uniapp-h5.zto.com') {
   env = ENV.PRO
 } else if (/^http(s)?:\/\/.*?-uni-app-h5-(?:f.+|dme)\.test\.ztosys\.com$/.test(hostname)) {
   env = ENV.TEST
-} else {
-  env = ENV.DEV
 }
 // #endif
 exports.env = {
