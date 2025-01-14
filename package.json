@@ -3,8 +3,8 @@
   "version": "3.906.0",
   "private": true,
   "scripts": {
-    "postinstall": "node build/generate/modules-package.js",
-    "generate:pages": "node -r esm build/generate/pages.js",
+    "postinstall": "node ./build/generate/modules-package.js",
+    "generate:pages": "node -r esm ./build/generate/pages.js",
     "violation-api-check": "node ./build/violation-api-check/index.js",
     "extract-version": "node ./build/publish/ExtractVersion.js",
     "puiblish-weixin": "node ./build/publish/weixin.js",
