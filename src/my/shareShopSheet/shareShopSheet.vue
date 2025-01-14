@@ -82,7 +82,7 @@ export default {
         pageSize: this.sheetPageSize
       }).then(res => {
         if (res.status) {
-          let list = res.list.map(item => {
+          const list = res.list.map(item => {
             return {
               ...item,
               checked: true
