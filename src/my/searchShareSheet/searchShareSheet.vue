@@ -1,6 +1,7 @@
 <script>
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import isNumber from '@/utils/util'
+import { pageShareAccountUserDetailNewApi } from '@/api/shareSheet'
 
 export default {
   name: 'searchShareSheet',
@@ -10,7 +11,30 @@ export default {
       showTips: true
     }
   },
+  onLoad(options) {},
   methods: {
+    confirmSearch() {
+      uni.showLoading({
+        title: '查询中...',
+        mask: true
+      })
+      pageShareAccountUserDetailNewApi({
+        current: 1,
+        pageSize: 100,
+        billCode: this.search
+      }).then(res => {
+        uni.hideLoading()
+        if (res.status) {
+          this.list = res.list || []
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+          this.list = []
+        }
+      })
+    },
     goLogitics(item) {
       uni.navigateTo({
         url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo ||
@@ -41,6 +65,7 @@ export default {
             this.$nextTick(() => {
               // 表情空格过滤
               this.search = filterEmoji(filterSpace(url))
+              this.confirmSearch()
             })
           } else {
             uni.showModal({
@@ -77,6 +102,7 @@ export default {
           confirm-type="search"
           placeholder="请输入运单号"
           placeholder-style="color: #B3B3B3;"
+          @confirm="confirmSearch"
         />
         <view v-if="search" class="cancel-wrap" @tap="clearSearch">
           <image
@@ -103,27 +129,25 @@ export default {
       />
     </view>
     <view class="search-list">
-      <view class="items_card">
+      <view v-for="(item, index) in list" :key="index" class="items_card">
         <view class="share-info">
           <view class="share-sheet-info">
             <view class="share-sheet-info-wrap">
-              <image
-                src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-                class="platform-logo"
-              />
+              <view class="platform-logo" :class="'expressCompanyLogo-' + item.expressNo"></view>
               <view class="share-sheet-detail">
                 <view class="share-sheet-name"
-                  ><view>8201691458630004</view><view class="share-sheet-status">共享中</view></view
+                  ><view>{{ item.billCode }}</view
+                  ><view class="share-sheet-status">{{ item.recyleStatusDesc }}</view></view
                 >
               </view>
             </view>
           </view>
-          <view class="share-sheet-text">电子面单：张晓峰的店铺-菜鸟-6676766766666</view>
-          <view class="share-sheet-text">取号时间：2024-10-10 18:00:00</view>
-          <view class="share-sheet-text">取号人账户：淘宝77777（15000598989）</view>
+          <view class="share-sheet-text">电子面单：{{ item.shopName }}-菜鸟-{{ item.eAccountId }}</view>
+          <view class="share-sheet-text">取号时间：{{ item.takeBillTime }}</view>
+          <view class="share-sheet-text">取号人账户：{{ item.useAccount }}（{{ item.mobile }}）</view>
         </view>
         <view class="btn-list">
-          <view class="default-btn" @tap.stop.prevent="goLogitics">查看物流</view>
+          <view class="default-btn" @tap.stop.prevent="goLogitics(item)">查看物流</view>
         </view>
       </view>
     </view>

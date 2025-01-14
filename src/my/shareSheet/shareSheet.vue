@@ -198,10 +198,7 @@ export default {
       <view v-else class="share-sheet">
         <view class="share-header">电子面单</view>
         <view class="share-sheet-info" @tap.stop.prevent="focusInput">
-          <image
-            class="share-platform-icon"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-          ></image>
+          <view class="platform-logo2" :class="`platform-logo-` + selectSheetObj.eleSheetType"></view>
           <view class="share-sheet-detail">
             <view class="share-sheet-name">
               {{ selectSheetObj.shopName ? `${selectSheetObj.shopName}-` : '' }}{{ selectSheetObj.siteName }}</view
@@ -248,10 +245,7 @@ export default {
           :data-index="index"
           @tap.stop="selectSheet(item)"
         >
-          <image
-            class="platform-icon"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-          ></image>
+          <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
           <view class="sheet-info">
             <view class="sheet-name">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
             <view class="sheet-account">{{ item.eleNo }} </view>
@@ -264,6 +258,16 @@ export default {
 </template>
 
 <style scoped lang="scss">
+.platform-logo {
+  width: 36rpx;
+  height: 36rpx;
+  background-size: 36rpx 36rpx;
+}
+.platform-logo2 {
+  width: 42rpx;
+  height: 42rpx;
+  background-size: 42rpx 42rpx;
+}
 .share-wrap {
   margin: 20rpx;
   background-color: #ffffff;

@@ -259,10 +259,7 @@ export default {
           <view class="share-info">
             <view class="share-sheet-info">
               <view class="share-sheet-info-wrap">
-                <image
-                  src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-                  class="platform-logo"
-                />
+                <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
                 <view class="share-sheet-detail">
                   <view class="share-sheet-name"
                     ><view>{{ item.shopName }}-{{ item.siteName || item.siteCode }}</view
@@ -468,6 +465,7 @@ export default {
           .platform-logo {
             width: 36rpx;
             height: 36rpx;
+            background-size: 36rpx 36rpx;
           }
           .share-sheet-detail {
             padding-left: 10rpx;
