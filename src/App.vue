@@ -1,7 +1,6 @@
 <script>
 // #ifdef H5
-import { ZMemoryStore } from '@zto/zmini-sdk'
-import { miniappLogin } from '@/utils/service'
+import { initUserInfoFromApp } from '@/utils/userLogin'
 // #endif
 import { loadSystemInfo, loadRegionData } from '@/api/address'
 import STORAGE_KEY from '@/constants/storageKey'
@@ -45,7 +44,7 @@ export default {
     this.loadSkinData()
     // #endif
     // #ifdef H5
-    this.initUserInfo()
+    initUserInfoFromApp()
     // #endif
   },
   onShow(options) {
@@ -59,27 +58,6 @@ export default {
     this.$zcat.trackEvent('热启动')
   },
   methods: {
-    // #ifdef H5
-    initUserInfo() {
-      console.log('initUserInfo start')
-      ZMemoryStore.get('APP_USER_INFO', (data, error) => {
-        console.log('initUserInfo end', data, error)
-        if (!error && data) {
-          const result = JSON.parse(data)
-          console.log('APP_USER_INFO =>', result)
-          miniappLogin(
-            {},
-            new Promise(resolve =>
-              resolve({
-                status: true,
-                result
-              })
-            )
-          )
-        }
-      })
-    },
-    // #endif
     loadSkinData() {
       const curSkinData = uni.getStorageSync(STORAGE_KEY.SKIN_DATA)
       const cloneSkinData = JSON.parse(JSON.stringify(defaultSkinData))
