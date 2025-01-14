@@ -5,6 +5,7 @@
  */
 import App from './App';
 import Vue from 'vue';
+import VConsole from 'vconsole'
 import '@/bridge-sdk/index'
 import * as urls from '@/config/routerPath'
 // Api函数polyfill（目前为实验版本，如不需要，可删除！）';
@@ -19,6 +20,11 @@ import { formatName } from './utils/menu'
 import AES from '@/js_sdk/ar-aes/ar-aes.js'
 import {handleUserLogin} from '@/utils/userLogin'
 import '@/static/iconfont/iconfont.css'
+
+if (env.env !== 'pro') {
+  // eslint-disable-next-line no-unused-vars
+  const vConsole = new VConsole()
+}
 
 Vue.prototype.AES = AES.AES
 Vue.prototype.$store = store
