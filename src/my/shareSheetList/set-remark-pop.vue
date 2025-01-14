@@ -49,6 +49,7 @@ export default {
         })
         return
       }
+      uni.showLoading()
       const params = {
         electronicAccount: this.model.electricCode,
         shareAccount: this.model.shareUserName,
@@ -67,7 +68,12 @@ export default {
       }
       console.log('params ====>', params)
       modifyShareRelationApi(params).then(res => {
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
+          uni.showToast({
+            title: '更新成功',
+            icon: 'none'
+          })
           this.$emit('success')
           this.$emit('close')
         } else {

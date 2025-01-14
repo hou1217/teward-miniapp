@@ -43,6 +43,7 @@ export default {
    */
   onLoad(options) {
     console.log(options)
+    this.url = decodeURIComponent(options.url)
     let base64Data = `data:image/png;base64,${decodeURIComponent(options.wechatCode)}`
     base64Data = base64Data.replace(/[\r\n]/g, '')
     base64src(base64Data, data => {

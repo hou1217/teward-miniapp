@@ -1,9 +1,8 @@
 <script>
-import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { listShopsApi, pageUserBindElectronicAccountApi, pageCustomerShopApi } from '@/api/shareSheet'
 
 export default {
   name: 'search',
-  components: { MescrollUni },
   data() {
     return {
       search: '',
@@ -11,70 +10,94 @@ export default {
       selectH: 0,
       isShaiXuan: false,
       isInputSearch: false,
-      listData: [{ index: 1 }, { index: 2 }],
-      mescroll: null,
-      upOptions: {
-        auto: false,
-        textLoading: '加载中 ...', // 上拉加载中的文本
-        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 6 }, // 默认值
-        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
-        // 列表第一页无任何数据时,显示的空布局
-
-        toTop: {
-          // 回到顶部按钮,需配置src才显示
-          bottom: 200, // 到底部的距离
-          safearea: false
-        },
-        empty: {
-          use: false // 是否启用
-        }
-      },
-      downOptions: {
-        auto: false
-      },
-      isBottom: 200,
-      topH: 92,
+      listData: [],
       pageNum: 1,
-      pageSize: 6
+      pageSize: 6,
+      options: {},
+      list: [],
+      allList: []
+    }
+  },
+  onLoad(options) {
+    this.options = options
+    console.log(options)
+    if (options.from === 'my') {
+      this.getOwnList()
     }
   },
   methods: {
-    // 初始方法
-    initData(meScroll) {
-      this.mescroll = meScroll
-    },
-    // 上拉加载回调
-    upCallback(page) {
-      this.pageNum = page.num
-      this.pageSize = page.size
-      this.getList()
-    },
-    // 下拉刷新回调
-    downCallback() {
-      this.mescroll.resetUpScroll()
-    },
-    onSelectChannel(e) {
-      console.log(e)
+    onConfirmSearch() {
+      if (this.options.from === 'my') {
+        this.searchShop()
+        return
+      }
       this.pageNum = 1
       this.pageSize = 6
-      this.searchText = e.search
-      this.channel = e.channel
       this.getList()
+    },
+    searchShop() {
+      if (this.options.from === 'other') return
+      if (this.search.length >= 2) {
+        this.list = this.allList.filter(item => item.shopName && item.shopName.includes(this.search))
+        console.log('this.list====', this.list)
+      } else {
+        this.list = [...this.allList]
+      }
+    },
+    getOwnList() {
+      pageCustomerShopApi({
+        current: 1,
+        pageSize: 500
+      }).then(res => {
+        if (res.status) {
+          this.list = res.list
+          this.allList = res.list
+          console.log('this.list====', this.list)
+          console.log('this.allList====', this.allList)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            duration: 2000
+          })
+        }
+      })
     },
     getList() {
       console.log('getList=====')
-      this.mescroll.endByPage(0, 0)
+      uni.showLoading()
+      listShopsApi({
+        shopName: this.search,
+        platformId: this.options.platform,
+        excludeShopId: this.options.excludeShopId
+      }).then(res => {
+        uni.hideLoading({ noConflict: true })
+        if (res.status) {
+          this.list = res.result || []
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
     },
     clearSearch() {
       this.search = ''
     },
     selectShop(item) {
-      this.$store.commit('SET_SELECT_SHOP', { data: '111111' })
-      console.log(this.$store)
-      uni.navigateBack({
-        delta: 1
-      })
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      if (this.options.from === 'my') {
+        lastPage.$vm.shopSelectChange(item)
+        uni.navigateBack({
+          delta: 1
+        })
+      } else {
+        lastPage.$vm.otherShopSelectChange(item)
+        uni.navigateBack({
+          delta: 1
+        })
+      }
     }
   }
 }
@@ -98,7 +121,8 @@ export default {
           confirm-type="search"
           placeholder="请选择要共享的店铺"
           placeholder-style="color: #B3B3B3;"
-          @confirm="getList"
+          @input="searchShop"
+          @confirm="onConfirmSearch"
         />
         <view v-if="search" class="cancel-wrap" @tap="clearSearch">
           <image
@@ -109,39 +133,26 @@ export default {
         </view>
       </view>
     </view>
-    <mescroll-uni
-      ref="mescrollRef"
-      :page="pageNum"
-      :up="upOptions"
-      :down="downOptions"
-      :top="topH"
-      :safearea="true"
-      :showEmpty="false"
-      :bottom="isBottom"
-      @init="initData"
-      @up="upCallback"
-      @down="downCallback"
-    >
-      <view v-if="Number(listData.length)" class="tab_list">
-        <view v-for="(item, index) in listData" :key="index" class="items_card" @tap.stop.prevent="selectShop(item)">
-          <view class="share-info">
-            <image
-              class="share-platform-icon"
-              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-            ></image>
-            <view class="share-shop-name">刘璟瑶的小店啊-松江五部</view>
-          </view>
+    <view v-if="Number(list.length)" class="tab_list">
+      <view v-for="(item, index) in list" :key="index" class="items_card" @tap.stop.prevent="selectShop(item)">
+        <view class="share-info">
+          <image
+            class="share-platform-icon"
+            :src="options.from === 'other' ? item.platformShopLogo : item.shopLogo"
+          ></image>
+          <view class="share-shop-name">{{ options.from === 'other' ? item.platformShopName : item.shopName }}</view>
         </view>
       </view>
-      <view v-else class="tab_list">
-        <zto-list-empty emptyText="暂无数据"></zto-list-empty>
-      </view>
-    </mescroll-uni>
+    </view>
+    <view v-else class="tab_list">
+      <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+    </view>
   </view>
 </template>
 
 <style scoped lang="scss">
 .tab_list {
+  padding-top: 92rpx;
   .items_card {
     .share-info {
       display: flex;

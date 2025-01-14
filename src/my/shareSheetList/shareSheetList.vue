@@ -84,13 +84,15 @@ export default {
     getList() {
       console.log('getList=====')
       console.log('this.pageNum', this.pageNum)
+      uni.showLoading()
       pageShareElectronicOutListApi({
         current: this.pageNum,
         pageSize: this.pageSize,
         shareStatus: this.channel,
-        searchText: this.searchText
+        keyword: this.searchText
       })
         .then(res => {
+          uni.hideLoading({ noConflict: true })
           console.log('res.list ==>', res.list)
           const result = res.list ? res.list : {}
           let content = this.listData
@@ -287,7 +289,7 @@ export default {
               }}</view
             >
             <view class="share-sheet-text">对方账号：{{ item.useRemark || item.shareUserName }} {{ item.mobile }}</view>
-            <view class="share-sheet-text">对方店铺：张晓芬运动店</view>
+            <view class="share-sheet-text">对方店铺：{{ item.useUserShopName }}</view>
           </view>
           <view class="btn-list">
             <view class="btn-list-left">
