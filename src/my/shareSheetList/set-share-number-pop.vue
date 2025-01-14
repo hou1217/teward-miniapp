@@ -15,15 +15,15 @@
           <view class="column">
             <view class="column-left">共享方式</view>
             <view class="column-right">
-              <view class="select-btn" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="choose(1)"
+              <view class="select-btn" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="choose(2)"
                 >无限额</view
               >
-              <view class="select-btn" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="choose(2)"
+              <view class="select-btn" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="choose(1)"
                 >限定使用额度</view
               >
             </view>
           </view>
-          <view v-if="shareType === 2" class="column">
+          <view v-if="shareType === 1" class="column">
             <view class="column-left">额度数量</view>
             <view class="column-right">
               <input v-model="number" class="number" type="number" placeholder="请输入额度数量" />
@@ -39,7 +39,8 @@
   </send-popup>
 </template>
 <script>
-const app = getApp()
+import { modifyShareRelationApi } from '@/api/shareSheet/index'
+
 export default {
   props: {
     model: {
@@ -50,7 +51,7 @@ export default {
   data() {
     return {
       number: '',
-      shareType: 1
+      shareType: 2
     }
   },
   computed: {},
@@ -62,7 +63,7 @@ export default {
       this.shareType = index
     },
     save() {
-      if (this.shareType === 2 && (this.number === '' || this.number === 0)) {
+      if (this.shareType === 1 && (this.number === '' || this.number === 0)) {
         uni.showToast({
           title: '请输入额度数量',
           mask: true,
@@ -70,8 +71,37 @@ export default {
         })
         return
       }
-      this.$emit('success')
-      this.$emit('close')
+      const params = {
+        electronicAccount: this.model.electricCode,
+        shareAccount: this.model.shareUserName,
+        shareAmount: this.shareType === 1 ? this.number : null,
+        shareType: this.shareType,
+        remark: this.model.remark,
+        // 电子面单带出的信息, 页面上不显示
+        vendorCode: this.model.vendorCode,
+        expressNo: this.model.expressNo,
+        expressName: this.model.expressName,
+        shopId: this.model.shopId,
+        siteCode: this.model.siteCode,
+        siteName: this.model.siteName,
+        eorderType: this.model.eleSheetType,
+        originalShareType: this.model.shareFrom
+      }
+      console.log('params ====>', params)
+      modifyShareRelationApi(params).then(res => {
+        if (res.status) {
+          this.$emit('success')
+          this.$emit('close')
+        } else {
+          uni.showToast({
+            title: res.message,
+            mask: true,
+            icon: 'none'
+          })
+        }
+      })
+      // this.$emit('success')
+      // this.$emit('close')
     },
     open() {
       this.$nextTick(() => {

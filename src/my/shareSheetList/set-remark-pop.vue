@@ -22,7 +22,8 @@
   </send-popup>
 </template>
 <script>
-const app = getApp()
+import { modifyShareRelationApi } from '@/api/shareSheet/index'
+
 export default {
   props: {
     model: {
@@ -41,8 +42,41 @@ export default {
   },
   methods: {
     save() {
-      this.$emit('success')
-      this.$emit('close')
+      if (this.shareType === 1 && (this.number === '' || this.number === 0)) {
+        uni.showToast({
+          title: '请输入额度数量',
+          icon: 'none'
+        })
+        return
+      }
+      const params = {
+        electronicAccount: this.model.electricCode,
+        shareAccount: this.model.shareUserName,
+        shareAmount: this.model.shareNum,
+        shareType: this.model.shareFrom,
+        remark: this.remark,
+        // 电子面单带出的信息, 页面上不显示
+        vendorCode: this.model.vendorCode,
+        expressNo: this.model.expressNo,
+        expressName: this.model.expressName,
+        shopId: this.model.shopId,
+        siteCode: this.model.siteCode,
+        siteName: this.model.siteName,
+        eorderType: this.model.eleSheetType,
+        originalShareType: this.model.shareFrom
+      }
+      console.log('params ====>', params)
+      modifyShareRelationApi(params).then(res => {
+        if (res.status) {
+          this.$emit('success')
+          this.$emit('close')
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
     },
     open() {
       this.$nextTick(() => {

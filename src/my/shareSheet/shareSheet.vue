@@ -1,16 +1,20 @@
 <script>
+import { generateSheetshareCodeApi } from '@/api/shareSheet/index'
+
 export default {
   name: 'shareSheet',
   components: {},
   data() {
     return {
       selectH: 200,
-      searchList: [{}],
+      searchList: [],
+      searchTotalList: [],
       focus: false,
       selectSheetObj: null,
       search: '',
       shareType: '',
-      number: ''
+      number: '',
+      wxUser: null
     }
   },
   computed: {
@@ -18,17 +22,40 @@ export default {
       return !this.selectSheetObj || !this.shareType || (this.shareType === 2 && !this.number)
     }
   },
+  onLoad(options) {
+    this.wxUser = uni.getStorageSync('shareUserInfo')
+    this.getTotalList()
+  },
   methods: {
+    getTotalList() {
+      querySheetListApi({}).then(res => {
+        if (res.status) {
+          this.searchTotalList = res.result
+          this.searchList = res.result
+          if (this.searchList.length >= 5) {
+            this.selectH = 128 * 5
+          } else {
+            this.selectH = 128 * this.searchList.length
+          }
+        }
+      })
+    },
     focusInput(e) {
       console.log(e)
       this.focus = true
     },
     selectSheet(item) {
       console.log(item)
-      this.selectSheetObj = '123123'
+      this.search = item.eleNo
+      this.selectSheetObj = item
     },
     clearSearch() {
       this.search = ''
+      if (this.searchList.length >= 5) {
+        this.selectH = 128 * 5
+      } else {
+        this.selectH = 128 * this.searchList.length
+      }
     },
     searchSheet() {
       console.log('searchSheet=====')
@@ -36,6 +63,22 @@ export default {
     searchBlur() {
       console.log('searchBlur=====')
       this.focus = false
+      if (this.search.length > 2) {
+        console.log(this.searchTotalList.filter(item => item.eleNo && item.eleNo.includes(this.search)))
+        this.searchList = this.searchTotalList.filter(
+          item =>
+            (item.eleNo && item.eleNo.includes(this.search)) ||
+            (item.vendorCode && item.vendorCode.includes(this.search))
+        )
+        console.log('this.searchList====', this.searchList)
+      } else {
+        this.searchList = [...this.searchTotalList]
+      }
+      if (this.searchList.length >= 5) {
+        this.selectH = 128 * 5
+      } else {
+        this.selectH = 128 * this.searchList.length
+      }
     },
     selectType(index) {
       this.shareType = index
@@ -63,10 +106,44 @@ export default {
         return
       }
       console.log(this.selectSheetObj)
-    },
-    goH5() {
-      uni.navigateTo({
-        url: '/pages/openH5View/index?scene=http://localhost:8081/test'
+      generateSheetshareCodeApi({
+        electronicType: this.selectSheetObj.electronicType,
+        vendorCode: this.selectSheetObj.vendorCode,
+        shopId: this.selectSheetObj.shopId,
+        expressNo: this.selectSheetObj.expressNo,
+        siteName: this.selectSheetObj.siteName,
+        siteCode: this.selectSheetObj.siteCode,
+        sheetType: this.selectSheetObj.eleSheetType === '4' ? '0' : this.selectSheetObj.eleSheetType.toString(),
+        sheetId: this.selectSheetObj.eleNo,
+        sheetCode: this.selectSheetObj.eleNo,
+        shareUserID: app.globalData.store.getters.userId.toString(),
+        shareNickName: this.wxUser.nickName,
+        sharePhotoUrl: this.wxUser.avatarUrl
+        // shareUserID: query.userId,
+        // shareNickName: query.nickName,
+        // sharePhotoUrl: query.avatarUrl
+      }).then(res => {
+        uni.navigateTo({
+          url: `/my/shareSheetQrcode/shareSheetQrcode?wechatCode=${res.result.wechatCode}&expireDate=${res.result.expireDate}&url=${res.result.url}`
+        })
+        // if (this.$route.query.source === '2' || this.$route.query.source === 2) {
+        //   jsBridge.goToMiniProgram({
+        //     url: `/my/shareSheetQrcode/shareSheetQrcode?`
+        //     // url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo ||
+        //     //   ''}&phone=${item.sendMobile || item.recMobile}`
+        //   })
+        // } else {
+        //   console.log('share-sheet/share-sheet-qrcode===')
+        //   this.$router.push({
+        //     path: '/share-sheet/share-sheet-qrcode',
+        //     query: {
+        //       ...this.$route.query,
+        //       wechatCode: res.result.wechatCode,
+        //       expireDate: res.result.expireDate,
+        //       url: res.result.url
+        //     }
+        //   })
+        // }
       })
     }
   }

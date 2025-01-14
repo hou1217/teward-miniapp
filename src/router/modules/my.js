@@ -1,5 +1,65 @@
 export default [
   {
+    path: 'shareSearchShop/shareSearchShop',
+    h5: true,
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '查询店铺'
+    }
+  },
+  {
+    path: 'shareShopSheet/shareShopSheet',
+    h5: true,
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '共享店铺面单'
+    }
+  },
+  {
+    path: 'shareSheetQrcode/shareSheetQrcode',
+    h5: true,
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '共享账号管理'
+    }
+  },
+  {
+    path: 'shareSheet/shareSheet',
+    h5: true,
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '分享面单'
+    }
+  },
+  {
+    path: 'searchShareSheet/searchShareSheet',
+    h5: true,
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '单号查询'
+    }
+  },
+  {
+    path: 'shareSheetList/shareSheetList',
+    h5: true,
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '我共享的面单'
+    }
+  },
+  {
     path: 'scanAuthLogin/index',
     style: {
       navigationBarTextStyle: 'black',

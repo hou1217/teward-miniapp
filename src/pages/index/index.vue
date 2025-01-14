@@ -1141,26 +1141,6 @@ export default {
       if (mustLogin) {
         const res = await this.$handleUserLogin()
         if (res) {
-          if (e.eventId === normal.miandangongxiang.eventId) {
-            let wxUser = uni.getStorageSync('shareUserInfo')
-            const userId = app.globalData.store.getters.userId.toString()
-            if (!wxUser) {
-              wxUser = {
-                avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
-                nickName: '微信用户'
-              }
-            }
-            const avatarUrl = encodeURIComponent(wxUser.avatarUrl)
-            const nickName = encodeURIComponent(wxUser.nickName)
-            console.log('wxUser', wxUser)
-            const path = encodeURIComponent(
-              `http://localhost:8080/share-sheet/share-sheet-list?source=2&userId=${userId}&avatarUrl=${avatarUrl}&nickName=${nickName}&`
-            )
-            uni.navigateTo({
-              url: `${url}?scene=${path}`
-            })
-            return
-          }
           uni.navigateTo({
             url
           })

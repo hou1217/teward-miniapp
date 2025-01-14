@@ -1,6 +1,6 @@
 <script>
 import dayjs from 'dayjs'
-import SetTimePop from '@/my/shareDetail/set-time-pop.vue'
+import SetTimePop from './set-time-pop.vue'
 import {
   shareAccountUserStatisticApi,
   pageShareAccountUserDetailNewExportApi,

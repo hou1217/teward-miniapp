@@ -1,8 +1,9 @@
 <script>
-import search from '@/my/shareSheetList/search.vue'
+import { changeShareStatusApi, pageShareElectronicOutListApi } from '@/api/shareSheet/index'
+import search from './search.vue'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
-import SetRemarkPop from '@/my/shareSheetList/set-remark-pop.vue'
-import SetShareNumberPop from '@/my/shareSheetList/set-share-number-pop.vue'
+import SetRemarkPop from './set-remark-pop.vue'
+import SetShareNumberPop from './set-share-number-pop.vue'
 
 export default {
   name: 'shareSheetList',
@@ -74,6 +75,26 @@ export default {
     },
     getList() {
       console.log('getList=====')
+      console.log('this.pageNum', this.pageNum)
+      pageShareElectronicOutListApi({
+        current: this.pageNum,
+        pageSize: this.pageSize,
+        shareStatus: this.channel,
+        searchText: this.searchText
+      })
+        .then(res => {
+          console.log('res.list ==>', res.list)
+          if (this.refreshing) {
+            this.listData = []
+            this.refreshing = false
+          }
+          this.listData = this.listData.concat(res.list)
+          console.log('this.listData====>', this.listData)
+          this.finished = this.listData.length >= res.total
+        })
+        .finally(() => {
+          this.loading = false
+        })
       this.mescroll.endByPage(0, 0)
     },
     setRemark() {
@@ -93,7 +114,38 @@ export default {
     closeSetShareNumber() {
       this.setShareNumberVisible = false
     },
-    stopShare() {
+    changeShareStatus(data, type) {
+      changeShareStatusApi({
+        operateType: type,
+        shareAccount: data.shareUserName,
+        electronicAccount: data.electricCode,
+        vendorCode: data.vendorCode,
+        expressNo: data.expressNo,
+        expressName: data.expressName,
+        shopId: data.shopId,
+        siteCode: data.siteCode,
+        siteName: data.siteName,
+        eorderType: data.eleSheetType,
+        originalShareType: data.shareFrom,
+        operateChannel: 1
+      }).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '操作成功！',
+            mask: true,
+            icon: 'none'
+          })
+          this.refreshData()
+        } else {
+          uni.showToast({
+            title: res.message,
+            mask: true,
+            icon: 'none'
+          })
+        }
+      })
+    },
+    stopShare(data, type) {
       uni.showModal({
         title: '确定要停止共享吗？',
         content: '停止共享后对方将无法获取该电子面单账号下的单号，共享的单号余额将立即被回收',
@@ -103,13 +155,14 @@ export default {
         cancelColor: '#999DA3',
         success: res => {
           if (res.confirm) {
+            this.changeShareStatus(data, type)
           } else {
             console.log('用户取消了绑单')
           }
         }
       })
     },
-    deleteShare() {
+    deleteShare(data, type) {
       uni.showModal({
         title: '确定要删除共享吗？',
         content: '删除后，共享使用明细也将被删除',
@@ -119,13 +172,14 @@ export default {
         cancelColor: '#999DA3',
         success: res => {
           if (res.confirm) {
+            this.changeShareStatus(data, type)
           } else {
             console.log('用户取消了绑单')
           }
         }
       })
     },
-    openShare() {
+    openShare(data, type) {
       uni.showModal({
         title: '',
         content: '确定开启面单共享？',
@@ -135,6 +189,7 @@ export default {
         cancelColor: '#999DA3',
         success: res => {
           if (res.confirm) {
+            this.changeShareStatus(data, type)
           } else {
             console.log('用户取消了绑单')
           }
