@@ -1,23 +1,21 @@
 <template>
-  <block>
-    <view class="shareFaceAccount">
-      <view class="accountQRCodeBox">
-        <image :src="qRCodeImage" class="accountQRImage"></image>
-        <view class="qrCodePrompt">他人扫码即可加入共享账号</view>
-        <view class="qrCodePrompt">二维码有效时间（{{ expireDate }}前）</view>
-      </view>
-      <view class="footer">
-        <view class="bottom-list">
-          <view class="bottom-default-btn" @tap.stop.prevent="sharePicture">
-            分享图片
-          </view>
-          <button class="bottom-primary-btn mini" open-type="share">
-            分享链接
-          </button>
+  <view class="shareFaceAccount">
+    <view class="accountQRCodeBox">
+      <image :src="qRCodeImage" class="accountQRImage"></image>
+      <view class="qrCodePrompt">他人扫码即可加入共享账号</view>
+      <view class="qrCodePrompt">二维码有效时间（{{ expireDate }}前）</view>
+    </view>
+    <view class="footer">
+      <view class="bottom-list">
+        <view class="bottom-default-btn" @tap.stop.prevent="sharePicture">
+          分享图片
         </view>
+        <button class="bottom-primary-btn mini" open-type="share">
+          分享链接
+        </button>
       </view>
     </view>
-  </block>
+  </view>
 </template>
 
 <script>

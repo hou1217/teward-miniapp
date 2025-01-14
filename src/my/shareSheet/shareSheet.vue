@@ -1,3 +1,89 @@
+<template>
+  <view class="share-sheet-list-wrap">
+    <view class="share-wrap">
+      <view v-if="!selectSheetObj || focus" class="share-sheet">
+        <view class="share-header">电子面单</view>
+        <view class="share-col">
+          <input
+            v-model="search"
+            type="text"
+            class="share-input"
+            :focus="focus"
+            placeholder="请输入要共享的电子面单账号"
+            @focus="focusInput"
+            @input="searchSheet"
+            @blur="searchBlur"
+          />
+          <view v-if="search" class="cancel-wrap" @tap="clearSearch">
+            <image
+              class="close-img"
+              src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
+              mode="aspectFit"
+            />
+          </view>
+        </view>
+      </view>
+      <view v-else class="share-sheet">
+        <view class="share-header">电子面单</view>
+        <view class="share-sheet-info" @tap.stop.prevent="focusInput">
+          <view class="platform-logo2" :class="`platform-logo-` + selectSheetObj.eleSheetType"></view>
+          <view class="share-sheet-detail">
+            <view class="share-sheet-name">
+              {{ selectSheetObj.shopName ? `${selectSheetObj.shopName}-` : '' }}{{ selectSheetObj.siteName }}</view
+            >
+            <view class="share-sheet-account">{{ selectSheetObj.eleNo }} </view>
+          </view>
+        </view>
+      </view>
+      <view class="share-sheet">
+        <view class="share-header">共享方式</view>
+        <view class="share-type-list">
+          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
+            >无限额</view
+          >
+          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
+            >限定使用额度</view
+          >
+        </view>
+      </view>
+      <view v-if="shareType === 1" class="share-sheet">
+        <view class="share-header">设置使用额度</view>
+        <view class="share-col">
+          <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
+        </view>
+      </view>
+    </view>
+    <view class="footer">
+      <view class="bottom-list">
+        <view class="bottom-primary-btn" :class="isDisabled ? 'disabled' : ''" @tap.stop.prevent="sureShare">
+          确认共享
+        </view>
+      </view>
+    </view>
+    <view
+      class="tui-dropdownlist"
+      :class="[focus > 0 ? 'tui-dropdownlist-show' : '']"
+      :style="{ height: selectH + 'rpx' }"
+    >
+      <block>
+        <view
+          v-for="(item, index) in searchList"
+          :key="index"
+          class="sheet-item"
+          :data-index="index"
+          @tap.stop="selectSheet(item)"
+        >
+          <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
+          <view class="sheet-info">
+            <view class="sheet-name">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
+            <view class="sheet-account">{{ item.eleNo }} </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view class="tui-dropdownlist-mask" :class="focus ? 'tui-mask-show' : ''"></view>
+  </view>
+</template>
 <script>
 import { generateSheetshareCodeApi, querySheetListApi } from '@/api/shareSheet/index'
 
@@ -175,94 +261,6 @@ export default {
   }
 }
 </script>
-
-<template>
-  <view class="share-sheet-list-wrap">
-    <view class="share-wrap">
-      <view v-if="!selectSheetObj || focus" class="share-sheet">
-        <view class="share-header">电子面单</view>
-        <view class="share-col">
-          <input
-            v-model="search"
-            type="text"
-            class="share-input"
-            :focus="focus"
-            placeholder="请输入要共享的电子面单账号"
-            @focus="focusInput"
-            @input="searchSheet"
-            @blur="searchBlur"
-          />
-          <view v-if="search" class="cancel-wrap" @tap="clearSearch">
-            <image
-              class="close-img"
-              src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
-              mode="aspectFit"
-            />
-          </view>
-        </view>
-      </view>
-      <view v-else class="share-sheet">
-        <view class="share-header">电子面单</view>
-        <view class="share-sheet-info" @tap.stop.prevent="focusInput">
-          <view class="platform-logo2" :class="`platform-logo-` + selectSheetObj.eleSheetType"></view>
-          <view class="share-sheet-detail">
-            <view class="share-sheet-name">
-              {{ selectSheetObj.shopName ? `${selectSheetObj.shopName}-` : '' }}{{ selectSheetObj.siteName }}</view
-            >
-            <view class="share-sheet-account">{{ selectSheetObj.eleNo }} </view>
-          </view>
-        </view>
-      </view>
-      <view class="share-sheet">
-        <view class="share-header">共享方式</view>
-        <view class="share-type-list">
-          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
-            >无限额</view
-          >
-          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
-            >限定使用额度</view
-          >
-        </view>
-      </view>
-      <view v-if="shareType === 1" class="share-sheet">
-        <view class="share-header">设置使用额度</view>
-        <view class="share-col">
-          <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
-        </view>
-      </view>
-    </view>
-    <view class="footer">
-      <view class="bottom-list">
-        <view class="bottom-primary-btn" :class="isDisabled ? 'disabled' : ''" @tap.stop.prevent="sureShare">
-          确认共享
-        </view>
-      </view>
-    </view>
-    <view
-      class="tui-dropdownlist"
-      :class="[focus > 0 ? 'tui-dropdownlist-show' : '']"
-      :style="{ height: selectH + 'rpx' }"
-    >
-      <block>
-        <view
-          v-for="(item, index) in searchList"
-          :key="index"
-          class="sheet-item"
-          :data-index="index"
-          @tap.stop="selectSheet(item)"
-        >
-          <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
-          <view class="sheet-info">
-            <view class="sheet-name">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
-            <view class="sheet-account">{{ item.eleNo }} </view>
-          </view>
-        </view>
-      </block>
-    </view>
-    <view class="tui-dropdownlist-mask" :class="focus ? 'tui-mask-show' : ''"></view>
-  </view>
-</template>
-
 <style scoped lang="scss">
 .platform-logo {
   width: 36rpx;

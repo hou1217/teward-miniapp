@@ -1,3 +1,119 @@
+<template>
+  <view class="share-sheet-list-wrap">
+    <search class="search-area" @selectChannel="onSelectChannel" @confirm="confirmSearch"></search>
+    <mescroll-uni
+      ref="mescrollRef"
+      :page="pageName"
+      :up="upOptions"
+      :down="downOptions"
+      :top="topH"
+      :safearea="true"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+    >
+      <view v-if="Number(listData.length)" class="tab_list">
+        <view v-for="(item, index) in listData" :key="index" class="items_card">
+          <view class="share-info">
+            <view class="share-sheet-info">
+              <view class="share-sheet-info-wrap">
+                <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
+                <view class="share-sheet-detail">
+                  <view class="share-sheet-name"
+                    ><view>{{ item.shopName }}-{{ item.siteName || item.siteCode }}</view
+                    ><view
+                      class="share-sheet-status"
+                      :class="item.shareStatus === 2 || item.shareStatus === 3 ? 'stop' : ''"
+                      >{{
+                        item.shareStatus === 1
+                          ? '共享中'
+                          : item.shareStatus === 2
+                          ? '停止共享'
+                          : item.shareStatus === 3
+                          ? '删除共享'
+                          : ''
+                      }}</view
+                    ></view
+                  >
+                  <view class="share-sheet-account">{{ item.electricCode }}</view>
+                </view>
+              </view>
+            </view>
+            <view class="share-sheet-text"
+              >面单余额：{{
+                item.shareFrom === 2 ? '无限额' : !item.shareNum && item.shareNum !== 0 ? '-' : item.shareNum
+              }}</view
+            >
+            <view class="share-sheet-text">对方账号：{{ item.useRemark || item.shareUserName }} {{ item.mobile }}</view>
+            <view class="share-sheet-text">对方店铺：{{ item.useUserShopName }}</view>
+          </view>
+          <view class="btn-list">
+            <view class="btn-list-left">
+              <view v-if="item.shareStatus === 1" type="text" class="stop-btn" @tap.stop.prevent="stopShare(item, 1)"
+                >停用</view
+              >
+            </view>
+            <view class="btn-list-right">
+              <view
+                v-if="item.shareStatus === 2 || item.shareStatus === 3"
+                class="default-btn"
+                @tap.stop.prevent="deleteShare(item, 3)"
+                >删除共享</view
+              >
+              <view
+                v-if="item.shareStatus === 2 || item.shareStatus === 3"
+                class="default-btn"
+                @tap.stop.prevent="openShare(item, 2)"
+                >开启共享</view
+              >
+              <view v-if="item.shareStatus === 1" class="default-btn" @tap.stop.prevent="setRemark(item)"
+                >添加备注</view
+              >
+              <view v-if="item.shareStatus === 1" class="default-btn" @tap.stop.prevent="setShareNumber(item)"
+                >共享额度</view
+              >
+              <view class="default-btn" @tap.stop.prevent="goShareDetail(item)">共享明细</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view v-else class="tab_list">
+        <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+      </view>
+    </mescroll-uni>
+    <view class="footer">
+      <view class="bottom-list">
+        <view class="bottom-search-btn" @tap="goSearch">
+          <image
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a383f96e4c5f4d77938fcb9c1142268f.png"
+            class="search-icon"
+          />
+          <view class="search-text">单号查询</view>
+        </view>
+        <view class="bottom-default-btn" @tap.stop.prevent="goShareShop">
+          共享店铺面单
+        </view>
+        <view class="bottom-primary-btn" @tap.stop.prevent="goShareSheet">
+          共享面单
+        </view>
+      </view>
+    </view>
+    <set-remark-pop
+      v-if="setRemarkVisible"
+      :model="objInfo"
+      @close="closeSetRemark"
+      @success="refreshData"
+    ></set-remark-pop>
+    <set-share-number-pop
+      v-if="setShareNumberVisible"
+      :model="objInfo"
+      @close="closeSetShareNumber"
+      @success="refreshData"
+    />
+  </view>
+</template>
 <script>
 import { changeShareStatusApi, pageShareElectronicOutListApi } from '@/api/shareSheet/index'
 import search from './search.vue'
@@ -239,124 +355,6 @@ export default {
   }
 }
 </script>
-
-<template>
-  <view class="share-sheet-list-wrap">
-    <search class="search-area" @selectChannel="onSelectChannel" @confirm="confirmSearch"></search>
-    <mescroll-uni
-      ref="mescrollRef"
-      :page="pageName"
-      :up="upOptions"
-      :down="downOptions"
-      :top="topH"
-      :safearea="true"
-      :showEmpty="false"
-      :bottom="isBottom"
-      @init="initData"
-      @up="upCallback"
-      @down="downCallback"
-    >
-      <view v-if="Number(listData.length)" class="tab_list">
-        <view v-for="(item, index) in listData" :key="index" class="items_card">
-          <view class="share-info">
-            <view class="share-sheet-info">
-              <view class="share-sheet-info-wrap">
-                <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
-                <view class="share-sheet-detail">
-                  <view class="share-sheet-name"
-                    ><view>{{ item.shopName }}-{{ item.siteName || item.siteCode }}</view
-                    ><view
-                      class="share-sheet-status"
-                      :class="item.shareStatus === 2 || item.shareStatus === 3 ? 'stop' : ''"
-                      >{{
-                        item.shareStatus === 1
-                          ? '共享中'
-                          : item.shareStatus === 2
-                          ? '停止共享'
-                          : item.shareStatus === 3
-                          ? '删除共享'
-                          : ''
-                      }}</view
-                    ></view
-                  >
-                  <view class="share-sheet-account">{{ item.electricCode }}</view>
-                </view>
-              </view>
-            </view>
-            <view class="share-sheet-text"
-              >面单余额：{{
-                item.shareFrom === 2 ? '无限额' : !item.shareNum && item.shareNum !== 0 ? '-' : item.shareNum
-              }}</view
-            >
-            <view class="share-sheet-text">对方账号：{{ item.useRemark || item.shareUserName }} {{ item.mobile }}</view>
-            <view class="share-sheet-text">对方店铺：{{ item.useUserShopName }}</view>
-          </view>
-          <view class="btn-list">
-            <view class="btn-list-left">
-              <view v-if="item.shareStatus === 1" type="text" class="stop-btn" @tap.stop.prevent="stopShare(item, 1)"
-                >停用</view
-              >
-            </view>
-            <view class="btn-list-right">
-              <view
-                v-if="item.shareStatus === 2 || item.shareStatus === 3"
-                class="default-btn"
-                @tap.stop.prevent="deleteShare(item, 3)"
-                >删除共享</view
-              >
-              <view
-                v-if="item.shareStatus === 2 || item.shareStatus === 3"
-                class="default-btn"
-                @tap.stop.prevent="openShare(item, 2)"
-                >开启共享</view
-              >
-              <view v-if="item.shareStatus === 1" class="default-btn" @tap.stop.prevent="setRemark(item)"
-                >添加备注</view
-              >
-              <view v-if="item.shareStatus === 1" class="default-btn" @tap.stop.prevent="setShareNumber(item)"
-                >共享额度</view
-              >
-              <view class="default-btn" @tap.stop.prevent="goShareDetail(item)">共享明细</view>
-            </view>
-          </view>
-        </view>
-      </view>
-      <view v-else class="tab_list">
-        <zto-list-empty emptyText="暂无数据"></zto-list-empty>
-      </view>
-    </mescroll-uni>
-    <view class="footer">
-      <view class="bottom-list">
-        <view class="bottom-search-btn" @tap="goSearch">
-          <image
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a383f96e4c5f4d77938fcb9c1142268f.png"
-            class="search-icon"
-          />
-          <view class="search-text">单号查询</view>
-        </view>
-        <view class="bottom-default-btn" @tap.stop.prevent="goShareShop">
-          共享店铺面单
-        </view>
-        <view class="bottom-primary-btn" @tap.stop.prevent="goShareSheet">
-          共享面单
-        </view>
-      </view>
-    </view>
-    <set-remark-pop
-      v-if="setRemarkVisible"
-      :model="objInfo"
-      @close="closeSetRemark"
-      @success="refreshData"
-    ></set-remark-pop>
-    <set-share-number-pop
-      v-if="setShareNumberVisible"
-      :model="objInfo"
-      @close="closeSetShareNumber"
-      @success="refreshData"
-    />
-  </view>
-</template>
-
 <style scoped lang="scss">
 .search-area {
   position: fixed;

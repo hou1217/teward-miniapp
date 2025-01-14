@@ -1,3 +1,144 @@
+<template>
+  <view class="share-shop-list-wrap">
+    <view class="share-wrap">
+      <view class="share-shop">
+        <view class="share-header">选择店铺</view>
+        <view class="share-shop-info" @tap.stop.prevent="focusInput">
+          <view v-if="!selectShop || !selectShop.shopId" class="share-shop-info-left">
+            <view class="share-shop-placeholder">请选中要共享的店铺</view>
+          </view>
+          <view v-else class="share-shop-info-left">
+            <image class="share-platform-icon" :src="selectShop.shopLogo"></image>
+            <view class="share-shop-name">{{ selectShop.shopName }}</view>
+          </view>
+          <view class="share-shop-info-right">
+            <image
+              class="right-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/right-icon-gray.png"
+            ></image>
+          </view>
+        </view>
+      </view>
+      <view class="share-shop">
+        <view class="share-header">选择该店铺下的电子面单</view>
+        <view class="share-shop-sheet-list">
+          <view v-for="(item, index) in sheetList" :key="index" class="share-shop-sheet-col">
+            <view class="share-shop-sheet-col-left">
+              <view class="sheet-name">
+                <view class="sheet-name-text"
+                  >{{ item.customerName || item.shopName }}-{{ item.siteName }}-{{ item.electronicAccount }}</view
+                >
+                <view v-if="item.status === '0'" class="tag">禁用</view></view
+              >
+              <view class="sheet-number">面单余额：{{ item.sheetAmount || '-' }}</view>
+            </view>
+            <view v-if="item.status !== '0'" class="share-shop-sheet-col-right">
+              <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+            </view>
+          </view>
+          <view
+            v-if="sheetTotal > 3 && sheetList.length < sheetTotal"
+            class="more-btn"
+            @tap.stop.prevent="loadMoreSheet"
+          >
+            <view class="more-text">更多面单</view>
+            <image
+              class="more-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/arrow-down.png"
+            ></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="share-wrap">
+      <view class="share-shop">
+        <view class="share-header">对方店铺</view>
+        <view class="share-shop-info" @tap.stop.prevent="focusOtherInput">
+          <view v-if="!selectOtherShop" class="share-shop-info-left">
+            <view class="share-shop-placeholder">请选中对方店铺名称</view>
+          </view>
+          <view v-else class="share-shop-info-left">
+            <image class="share-platform-icon" :src="selectOtherShop.platformShopLogo"></image>
+            <view class="share-shop-name">{{ selectOtherShop.platformShopName }}</view>
+          </view>
+          <view class="share-shop-info-right">
+            <image
+              class="right-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/right-icon-gray.png"
+            ></image>
+          </view>
+        </view>
+      </view>
+      <view class="share-shop">
+        <view class="share-header">选择要共享给的管家账号</view>
+        <view class="share-shop-sheet-list">
+          <view v-for="(item, index) in otherSheetList" :key="index">
+            <view v-if="index < 3 || (!otherShow && index >= 3)" class="share-shop-sheet-col">
+              <view class="share-shop-sheet-col-left">
+                <view class="sheet-name">
+                  <view class="sheet-name-text">{{ item.userName }}-{{ item.maskedMobile }}</view></view
+                >
+              </view>
+              <view class="share-shop-sheet-col-right">
+                <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+              </view>
+            </view>
+          </view>
+
+          <!--          <view class="share-shop-sheet-col">-->
+          <!--            <view class="share-shop-sheet-col-left">-->
+          <!--              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>-->
+          <!--            </view>-->
+          <!--            <view class="share-shop-sheet-col-right">-->
+          <!--              <radio color="#0659EE" style="transform:scale(0.7)" :checked="checked" />-->
+          <!--            </view>-->
+          <!--          </view>-->
+          <!--          <view class="share-shop-sheet-col">-->
+          <!--            <view class="share-shop-sheet-col-left disabled">-->
+          <!--              <view class="sheet-name"-->
+          <!--                ><view>刘静瑶的小店-上海总部-ZTO888888888</view><view class="tag">禁用</view></view-->
+          <!--              >-->
+          <!--            </view>-->
+          <!--            <view class="share-shop-sheet-col-right"> </view>-->
+          <!--          </view>-->
+          <view v-if="otherSheetList > 3 && otherShow" class="more-btn" @tap.stop.prevent="hideMore">
+            <view class="more-text">更多账号</view>
+            <image
+              class="more-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/arrow-down.png"
+            ></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="share-wrap">
+      <view class="share-shop">
+        <view class="share-header">共享方式</view>
+        <view class="share-type-list">
+          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
+            >无限额</view
+          >
+          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
+            >限定使用额度</view
+          >
+        </view>
+      </view>
+      <view v-if="shareType === 1" class="share-shop">
+        <view class="share-header">设置使用额度</view>
+        <view class="share-col">
+          <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
+        </view>
+      </view>
+    </view>
+    <view class="footer">
+      <view class="bottom-list">
+        <view class="bottom-primary-btn" @tap.stop.prevent="sureShare">
+          确认共享
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
 <script>
 import {
   listShopCustomerUserApi,
@@ -202,149 +343,6 @@ export default {
   }
 }
 </script>
-
-<template>
-  <view class="share-shop-list-wrap">
-    <view class="share-wrap">
-      <view class="share-shop">
-        <view class="share-header">选择店铺</view>
-        <view class="share-shop-info" @tap.stop.prevent="focusInput">
-          <view v-if="!selectShop || !selectShop.shopId" class="share-shop-info-left">
-            <view class="share-shop-placeholder">请选中要共享的店铺</view>
-          </view>
-          <view v-else class="share-shop-info-left">
-            <image class="share-platform-icon" :src="selectShop.shopLogo"></image>
-            <view class="share-shop-name">{{ selectShop.shopName }}</view>
-          </view>
-          <view class="share-shop-info-right">
-            <image
-              class="right-icon"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/right-icon-gray.png"
-            ></image>
-          </view>
-        </view>
-      </view>
-      <view class="share-shop">
-        <view class="share-header">选择该店铺下的电子面单</view>
-        <view class="share-shop-sheet-list">
-          <view v-for="(item, index) in sheetList" :key="index" class="share-shop-sheet-col">
-            <view class="share-shop-sheet-col-left">
-              <view class="sheet-name">
-                <view class="sheet-name-text"
-                  >{{ item.customerName || item.shopName }}-{{ item.siteName }}-{{ item.electronicAccount }}</view
-                >
-                <view v-if="item.status === '0'" class="tag">禁用</view></view
-              >
-              <view class="sheet-number">面单余额：{{ item.sheetAmount || '-' }}</view>
-            </view>
-            <view v-if="item.status !== '0'" class="share-shop-sheet-col-right">
-              <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
-            </view>
-          </view>
-          <view
-            v-if="sheetTotal > 3 && sheetList.length < sheetTotal"
-            class="more-btn"
-            @tap.stop.prevent="loadMoreSheet"
-          >
-            <view class="more-text">更多面单</view>
-            <image
-              class="more-icon"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/arrow-down.png"
-            ></image>
-          </view>
-        </view>
-      </view>
-    </view>
-    <view class="share-wrap">
-      <view class="share-shop">
-        <view class="share-header">对方店铺</view>
-        <view class="share-shop-info" @tap.stop.prevent="focusOtherInput">
-          <view v-if="!selectOtherShop" class="share-shop-info-left">
-            <view class="share-shop-placeholder">请选中对方店铺名称</view>
-          </view>
-          <view v-else class="share-shop-info-left">
-            <image class="share-platform-icon" :src="selectOtherShop.platformShopLogo"></image>
-            <view class="share-shop-name">{{ selectOtherShop.platformShopName }}</view>
-          </view>
-          <view class="share-shop-info-right">
-            <image
-              class="right-icon"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/right-icon-gray.png"
-            ></image>
-          </view>
-        </view>
-      </view>
-      <view class="share-shop">
-        <view class="share-header">选择要共享给的管家账号</view>
-        <view class="share-shop-sheet-list">
-          <view v-for="(item, index) in otherSheetList" :key="index">
-            <view v-if="index < 3 || (!otherShow && index >= 3)" class="share-shop-sheet-col">
-              <view class="share-shop-sheet-col-left">
-                <view class="sheet-name">
-                  <view class="sheet-name-text">{{ item.userName }}-{{ item.maskedMobile }}</view></view
-                >
-              </view>
-              <view class="share-shop-sheet-col-right">
-                <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
-              </view>
-            </view>
-          </view>
-
-          <!--          <view class="share-shop-sheet-col">-->
-          <!--            <view class="share-shop-sheet-col-left">-->
-          <!--              <view class="sheet-name">刘静瑶的小店-上海总部-ZTO888888888</view>-->
-          <!--            </view>-->
-          <!--            <view class="share-shop-sheet-col-right">-->
-          <!--              <radio color="#0659EE" style="transform:scale(0.7)" :checked="checked" />-->
-          <!--            </view>-->
-          <!--          </view>-->
-          <!--          <view class="share-shop-sheet-col">-->
-          <!--            <view class="share-shop-sheet-col-left disabled">-->
-          <!--              <view class="sheet-name"-->
-          <!--                ><view>刘静瑶的小店-上海总部-ZTO888888888</view><view class="tag">禁用</view></view-->
-          <!--              >-->
-          <!--            </view>-->
-          <!--            <view class="share-shop-sheet-col-right"> </view>-->
-          <!--          </view>-->
-          <view v-if="otherSheetList > 3 && otherShow" class="more-btn" @tap.stop.prevent="hideMore">
-            <view class="more-text">更多账号</view>
-            <image
-              class="more-icon"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/arrow-down.png"
-            ></image>
-          </view>
-        </view>
-      </view>
-    </view>
-    <view class="share-wrap">
-      <view class="share-shop">
-        <view class="share-header">共享方式</view>
-        <view class="share-type-list">
-          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
-            >无限额</view
-          >
-          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
-            >限定使用额度</view
-          >
-        </view>
-      </view>
-      <view v-if="shareType === 1" class="share-shop">
-        <view class="share-header">设置使用额度</view>
-        <view class="share-col">
-          <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
-        </view>
-      </view>
-    </view>
-    <view class="footer">
-      <view class="bottom-list">
-        <view class="bottom-primary-btn" @tap.stop.prevent="sureShare">
-          确认共享
-        </view>
-      </view>
-    </view>
-  </view>
-</template>
-
 <style scoped lang="scss">
 .share-shop-list-wrap {
   padding-bottom: 200rpx;

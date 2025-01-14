@@ -1,3 +1,72 @@
+<template>
+  <view class="search-share-sheet">
+    <view class="search-wrap">
+      <view class="search-input-wrap">
+        <view class="search">
+          <image
+            class="search-img"
+            src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
+            mode="aspectFit"
+          />
+        </view>
+        <input
+          v-model="search"
+          class="search-input"
+          maxlength="500"
+          confirm-type="search"
+          placeholder="请输入运单号"
+          placeholder-style="color: #B3B3B3;"
+          @confirm="confirmSearch"
+        />
+        <view v-if="search" class="cancel-wrap" @tap="clearSearch">
+          <image
+            class="close-img"
+            src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
+            mode="aspectFit"
+          />
+        </view>
+        <view class="flexCenter" @tap="onCodeScan">
+          <image
+            mode="widthFix"
+            class="scanImage"
+            src="https://fscdn.zto.com/fs21/M02/C6/24/CgRRhWOIFOuAVYJNAAAGwGbWk44107.png"
+          ></image>
+        </view>
+      </view>
+    </view>
+    <view v-if="showTips" class="tips">
+      <view class="tips-text">规则：自己的面单账号获取的运单号信息，包括共享面单</view>
+      <image
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:bd27a20c0e1149999bd2112b73c7e4da.png"
+        class="close-tips-icon"
+        @tap.stop.prevent="closeTips"
+      />
+    </view>
+    <view class="search-list">
+      <view v-for="(item, index) in list" :key="index" class="items_card">
+        <view class="share-info">
+          <view class="share-sheet-info">
+            <view class="share-sheet-info-wrap">
+              <view class="platform-logo" :class="'expressCompanyLogo-' + item.expressNo"></view>
+              <view class="share-sheet-detail">
+                <view class="share-sheet-name"
+                  ><view>{{ item.billCode }}</view
+                  ><view class="share-sheet-status">{{ item.recyleStatusDesc }}</view></view
+                >
+              </view>
+            </view>
+          </view>
+          <view class="share-sheet-text">电子面单：{{ item.shopName }}-菜鸟-{{ item.eAccountId }}</view>
+          <view class="share-sheet-text">取号时间：{{ item.takeBillTime }}</view>
+          <view class="share-sheet-text">取号人账户：{{ item.useAccount }}（{{ item.mobile }}）</view>
+        </view>
+        <view class="btn-list">
+          <view class="default-btn" @tap.stop.prevent="goLogitics(item)">查看物流</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
 <script>
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import isNumber from '@/utils/util'
@@ -83,77 +152,6 @@ export default {
   }
 }
 </script>
-
-<template>
-  <view class="search-share-sheet">
-    <view class="search-wrap">
-      <view class="search-input-wrap">
-        <view class="search">
-          <image
-            class="search-img"
-            src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
-            mode="aspectFit"
-          />
-        </view>
-        <input
-          v-model="search"
-          class="search-input"
-          maxlength="500"
-          confirm-type="search"
-          placeholder="请输入运单号"
-          placeholder-style="color: #B3B3B3;"
-          @confirm="confirmSearch"
-        />
-        <view v-if="search" class="cancel-wrap" @tap="clearSearch">
-          <image
-            class="close-img"
-            src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
-            mode="aspectFit"
-          />
-        </view>
-        <view class="flexCenter" @tap="onCodeScan">
-          <image
-            mode="widthFix"
-            class="scanImage"
-            src="https://fscdn.zto.com/fs21/M02/C6/24/CgRRhWOIFOuAVYJNAAAGwGbWk44107.png"
-          ></image>
-        </view>
-      </view>
-    </view>
-    <view v-if="showTips" class="tips">
-      <view class="tips-text">规则：自己的面单账号获取的运单号信息，包括共享面单</view>
-      <image
-        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:bd27a20c0e1149999bd2112b73c7e4da.png"
-        class="close-tips-icon"
-        @tap.stop.prevent="closeTips"
-      />
-    </view>
-    <view class="search-list">
-      <view v-for="(item, index) in list" :key="index" class="items_card">
-        <view class="share-info">
-          <view class="share-sheet-info">
-            <view class="share-sheet-info-wrap">
-              <view class="platform-logo" :class="'expressCompanyLogo-' + item.expressNo"></view>
-              <view class="share-sheet-detail">
-                <view class="share-sheet-name"
-                  ><view>{{ item.billCode }}</view
-                  ><view class="share-sheet-status">{{ item.recyleStatusDesc }}</view></view
-                >
-              </view>
-            </view>
-          </view>
-          <view class="share-sheet-text">电子面单：{{ item.shopName }}-菜鸟-{{ item.eAccountId }}</view>
-          <view class="share-sheet-text">取号时间：{{ item.takeBillTime }}</view>
-          <view class="share-sheet-text">取号人账户：{{ item.useAccount }}（{{ item.mobile }}）</view>
-        </view>
-        <view class="btn-list">
-          <view class="default-btn" @tap.stop.prevent="goLogitics(item)">查看物流</view>
-        </view>
-      </view>
-    </view>
-  </view>
-</template>
-
 <style scoped lang="scss">
 .search-list {
   padding: 20rpx;

@@ -1,3 +1,49 @@
+<template>
+  <view>
+    <view class="search-wrap">
+      <view class="search-input-wrap">
+        <view class="search">
+          <image
+            class="search-img"
+            src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
+            mode="aspectFit"
+          />
+        </view>
+        <input
+          v-model="search"
+          class="search-input"
+          maxlength="500"
+          confirm-type="search"
+          placeholder="请选择要共享的店铺"
+          placeholder-style="color: #B3B3B3;"
+          @input="searchShop"
+          @confirm="onConfirmSearch"
+        />
+        <view v-if="search" class="cancel-wrap" @tap="clearSearch">
+          <image
+            class="close-img"
+            src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+    </view>
+    <view v-if="Number(list.length)" class="tab_list">
+      <view v-for="(item, index) in list" :key="index" class="items_card" @tap.stop.prevent="selectShop(item)">
+        <view class="share-info">
+          <image
+            class="share-platform-icon"
+            :src="options.from === 'other' ? item.platformShopLogo : item.shopLogo"
+          ></image>
+          <view class="share-shop-name">{{ options.from === 'other' ? item.platformShopName : item.shopName }}</view>
+        </view>
+      </view>
+    </view>
+    <view v-else class="tab_list">
+      <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+    </view>
+  </view>
+</template>
 <script>
 import { listShopsApi, pageUserBindElectronicAccountApi, pageCustomerShopApi } from '@/api/shareSheet'
 
@@ -102,54 +148,6 @@ export default {
   }
 }
 </script>
-
-<template>
-  <view>
-    <view class="search-wrap">
-      <view class="search-input-wrap">
-        <view class="search">
-          <image
-            class="search-img"
-            src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
-            mode="aspectFit"
-          />
-        </view>
-        <input
-          v-model="search"
-          class="search-input"
-          maxlength="500"
-          confirm-type="search"
-          placeholder="请选择要共享的店铺"
-          placeholder-style="color: #B3B3B3;"
-          @input="searchShop"
-          @confirm="onConfirmSearch"
-        />
-        <view v-if="search" class="cancel-wrap" @tap="clearSearch">
-          <image
-            class="close-img"
-            src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
-            mode="aspectFit"
-          />
-        </view>
-      </view>
-    </view>
-    <view v-if="Number(list.length)" class="tab_list">
-      <view v-for="(item, index) in list" :key="index" class="items_card" @tap.stop.prevent="selectShop(item)">
-        <view class="share-info">
-          <image
-            class="share-platform-icon"
-            :src="options.from === 'other' ? item.platformShopLogo : item.shopLogo"
-          ></image>
-          <view class="share-shop-name">{{ options.from === 'other' ? item.platformShopName : item.shopName }}</view>
-        </view>
-      </view>
-    </view>
-    <view v-else class="tab_list">
-      <zto-list-empty emptyText="暂无数据"></zto-list-empty>
-    </view>
-  </view>
-</template>
-
 <style scoped lang="scss">
 .tab_list {
   padding-top: 92rpx;

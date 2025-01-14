@@ -1,3 +1,72 @@
+<template>
+  <view class="share-detail-wrap">
+    <view class="share-detail-tips">当前页面支持2024-10-24之后的共享数据汇总，但导出共享明细则可查看全部使用记录</view>
+    <view class="share-detail-sheet-info">
+      <view class="share-sheet-info-left">
+        <image src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png" class="platform-logo" />
+      </view>
+      <view class="share-sheet-info-right">
+        <view class="share-sheet-Info">{{ account.shopName }}-{{ account.siteName }}-{{ account.electricCode }}</view>
+        <view class="share-sheet-account"
+          >对方账号：{{ account.useRemark || account.shareUserName }} {{ account.mobile }}</view
+        >
+      </view>
+    </view>
+    <view class="search-wrap">
+      <view class="search-header">
+        <view class="search-header-title">明细</view>
+        <view class="search-area-wrap">
+          <view class="search-time-wrap" @tap="showSelectTime">
+            <view class="search-time">{{ range[0] }} 至 {{ range[1] }}</view>
+            <view class="search-icon-down">
+              <image
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a9fd3e0e4a94407a8de65e85c9e68fdb.png"
+                class="search-icon-down-icon"
+              />
+            </view>
+          </view>
+          <view class="search-total-info">累计共获取单号 {{ sumCount }} 次</view>
+        </view>
+      </view>
+      <view class="search-table-wrap">
+        <view class="search-table-header">
+          <view class="search-table-header-col col-200">时间</view>
+          <view class="search-table-header-col flex">获取单号次数</view>
+        </view>
+        <view
+          v-for="(item, index) in list"
+          :key="index"
+          class="search-table-list"
+          :class="index % 2 === 0 ? 'dan' : ''"
+        >
+          <view class="search-table-list-col col-200">{{ item.takeBillDate }}</view>
+          <view class="search-table-list-col flex"
+            >{{ item.takeBillCodeCount + item.recycleBillCodeCount }}（已使用{{ item.takeBillCodeCount }}，已回收{{
+              item.recycleBillCodeCount
+            }})</view
+          >
+        </view>
+        <!--        <view class="search-table-list">-->
+        <!--          <view class="search-table-list-col col-200">2024-11-20</view>-->
+        <!--          <view class="search-table-list-col flex">20（已使用10，已回收10)</view>-->
+        <!--        </view>-->
+      </view>
+    </view>
+    <view class="footer">
+      <view class="bottom-list">
+        <view class="bottom-primary-btn" @tap.stop.prevent="downLoad">
+          导出面单共享明细
+        </view>
+      </view>
+    </view>
+    <set-time-pop
+      v-if="setTimeVisible"
+      @reset="resetTime"
+      @refreshFilterTime="refreshFilterTime"
+      @switchTypeByUser="switchTypeByUser"
+    />
+  </view>
+</template>
 <script>
 import dayjs from 'dayjs'
 import SetTimePop from './set-time-pop.vue'
@@ -209,77 +278,6 @@ export default {
   }
 }
 </script>
-
-<template>
-  <view class="share-detail-wrap">
-    <view class="share-detail-tips">当前页面支持2024-10-24之后的共享数据汇总，但导出共享明细则可查看全部使用记录</view>
-    <view class="share-detail-sheet-info">
-      <view class="share-sheet-info-left">
-        <image src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png" class="platform-logo" />
-      </view>
-      <view class="share-sheet-info-right">
-        <view class="share-sheet-Info">{{ account.shopName }}-{{ account.siteName }}-{{ account.electricCode }}</view>
-        <view class="share-sheet-account"
-          >对方账号：{{ account.useRemark || account.shareUserName }} {{ account.mobile }}</view
-        >
-      </view>
-    </view>
-    <view class="search-wrap">
-      <view class="search-header">
-        <view class="search-header-title">明细</view>
-        <view class="search-area-wrap">
-          <view class="search-time-wrap" @tap="showSelectTime">
-            <view class="search-time">{{ range[0] }} 至 {{ range[1] }}</view>
-            <view class="search-icon-down">
-              <image
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a9fd3e0e4a94407a8de65e85c9e68fdb.png"
-                class="search-icon-down-icon"
-              />
-            </view>
-          </view>
-          <view class="search-total-info">累计共获取单号 {{ sumCount }} 次</view>
-        </view>
-      </view>
-      <view class="search-table-wrap">
-        <view class="search-table-header">
-          <view class="search-table-header-col col-200">时间</view>
-          <view class="search-table-header-col flex">获取单号次数</view>
-        </view>
-        <view
-          v-for="(item, index) in list"
-          :key="index"
-          class="search-table-list"
-          :class="index % 2 === 0 ? 'dan' : ''"
-        >
-          <view class="search-table-list-col col-200">{{ item.takeBillDate }}</view>
-          <view class="search-table-list-col flex"
-            >{{ item.takeBillCodeCount + item.recycleBillCodeCount }}（已使用{{ item.takeBillCodeCount }}，已回收{{
-              item.recycleBillCodeCount
-            }})</view
-          >
-        </view>
-        <!--        <view class="search-table-list">-->
-        <!--          <view class="search-table-list-col col-200">2024-11-20</view>-->
-        <!--          <view class="search-table-list-col flex">20（已使用10，已回收10)</view>-->
-        <!--        </view>-->
-      </view>
-    </view>
-    <view class="footer">
-      <view class="bottom-list">
-        <view class="bottom-primary-btn" @tap.stop.prevent="downLoad">
-          导出面单共享明细
-        </view>
-      </view>
-    </view>
-    <set-time-pop
-      v-if="setTimeVisible"
-      @reset="resetTime"
-      @refreshFilterTime="refreshFilterTime"
-      @switchTypeByUser="switchTypeByUser"
-    />
-  </view>
-</template>
-
 <style scoped lang="scss">
 .share-detail-wrap {
   .search-wrap {

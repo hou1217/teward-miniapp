@@ -1,88 +1,3 @@
-<script>
-export default {
-  name: 'search',
-  components: {},
-  data() {
-    return {
-      search: '',
-      isFocus: false,
-      selectH: 0,
-      isShaiXuan: false,
-      isInputSearch: false,
-      channelArr: [
-        {
-          name: '全部',
-          channel: null,
-          selected: true
-        },
-        {
-          name: '共享中',
-          channel: 1,
-          selected: false
-        },
-        {
-          name: '停止共享',
-          channel: 2,
-          selected: false
-        }
-      ],
-      searchList: []
-    }
-  },
-  methods: {
-    handleSearch(e) {
-      console.log(e)
-      this.isInputSearch = true
-      this.selectH = 340
-    },
-    selectChannel(e) {
-      const index = e.currentTarget.dataset.index
-      const arr = this.channelArr
-      let channel = null
-      for (let i = 0; i < arr.length; i++) {
-        if (i === index) {
-          arr[i].selected = true
-          channel = arr[i].channel
-        } else {
-          arr[i].selected = false
-        }
-      }
-      this.selectH = 0
-      this.isShaiXuan = !this.isShaiXuan
-      this.$emit('selectChannel', { channel, search: this.search })
-    },
-    onSelect() {
-      this.isFocus = false
-      this.isShaiXuan = !this.isShaiXuan
-      if (this.isShaiXuan) {
-        this.selectH = 340
-      } else {
-        this.selectH = 0
-      }
-    },
-    confirm() {
-      console.log('confirm====')
-      this.$emit('confirm', this.search)
-    },
-    clearSearch() {
-      this.search = ''
-    },
-    // 点击阴影-下拉窗消失
-    hideDropdownList() {
-      this.selectH = 0
-      this.isInputSearch = false
-      this.isShaiXuan = false
-    },
-    selectSheet(item) {
-      this.hideDropdownList()
-      this.search = 'ZTO201691458630004'
-      const channel = this.channelArr.filter(item => item.selected).map(i => i.channel)
-      this.$emit('selectChannel', { channel: channel[0], search: this.search })
-    }
-  }
-}
-</script>
-
 <template>
   <view>
     <view class="search-wrap">
@@ -171,7 +86,90 @@ export default {
     <view class="tui-dropdownlist-mask" :class="selectH > 0 ? 'tui-mask-show' : ''" @tap.stop="hideDropdownList"></view>
   </view>
 </template>
-
+<script>
+export default {
+  name: 'search',
+  components: {},
+  data() {
+    return {
+      search: '',
+      isFocus: false,
+      selectH: 0,
+      isShaiXuan: false,
+      isInputSearch: false,
+      channelArr: [
+        {
+          name: '全部',
+          channel: null,
+          selected: true
+        },
+        {
+          name: '共享中',
+          channel: 1,
+          selected: false
+        },
+        {
+          name: '停止共享',
+          channel: 2,
+          selected: false
+        }
+      ],
+      searchList: []
+    }
+  },
+  methods: {
+    handleSearch(e) {
+      console.log(e)
+      this.isInputSearch = true
+      this.selectH = 340
+    },
+    selectChannel(e) {
+      const index = e.currentTarget.dataset.index
+      const arr = this.channelArr
+      let channel = null
+      for (let i = 0; i < arr.length; i++) {
+        if (i === index) {
+          arr[i].selected = true
+          channel = arr[i].channel
+        } else {
+          arr[i].selected = false
+        }
+      }
+      this.selectH = 0
+      this.isShaiXuan = !this.isShaiXuan
+      this.$emit('selectChannel', { channel, search: this.search })
+    },
+    onSelect() {
+      this.isFocus = false
+      this.isShaiXuan = !this.isShaiXuan
+      if (this.isShaiXuan) {
+        this.selectH = 340
+      } else {
+        this.selectH = 0
+      }
+    },
+    confirm() {
+      console.log('confirm====')
+      this.$emit('confirm', this.search)
+    },
+    clearSearch() {
+      this.search = ''
+    },
+    // 点击阴影-下拉窗消失
+    hideDropdownList() {
+      this.selectH = 0
+      this.isInputSearch = false
+      this.isShaiXuan = false
+    },
+    selectSheet(item) {
+      this.hideDropdownList()
+      this.search = 'ZTO201691458630004'
+      const channel = this.channelArr.filter(item => item.selected).map(i => i.channel)
+      this.$emit('selectChannel', { channel: channel[0], search: this.search })
+    }
+  }
+}
+</script>
 <style scoped lang="scss">
 .tui-dropdownlist-mask {
   position: fixed;
