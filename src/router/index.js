@@ -1,14 +1,25 @@
+/**
+ * 根据router配置动态生成pages.json文件，首页不需要再配置到第一个，而是通过下方HOME_PATH单独设置
+ * modules文件夹里的root是主包，其他文件时分包
+ * 配置在原配置的基础上增加三个参数（和path同级）：
+ * h5: boolean  默认false, 打包h5时只会打包明确设置h5: true的页面
+ * mp-weixin: boolean  默认true, 打包微信小程序时, 会排除明确设置 mp-weixin: false的页面
+ * mp-alipay: boolean  默认true, 打包支付宝小程序时, 会排除明确设置 mp-alipay: false的页面
+ */
+
 import RootRouter from './modules/root.js'
 import MyRouter from './modules/my.js'
 import ActivityRouter from './modules/pagesActivity.js'
 import PackageRouter from './modules/pagesPackage.js'
 
+// 支持的平台key
 const PLATFORM_KEY = {
   H5: 'h5',
   MP_WEIXIN: 'mp-weixin',
   MP_ALIPAY: 'mp-alipay'
 }
 
+// 每个平台的首页
 const HOME_PATH = {
   [PLATFORM_KEY.H5]: '',
   [PLATFORM_KEY.MP_WEIXIN]: 'pages/index/index',
@@ -53,6 +64,7 @@ if (index !== -1) {
 
 // 生成分包的pages
 const subPackages = []
+// key 是分包的名字root name, value 是分包的页面
 const subs = {
   pagesPackage: PackageRouter,
   pagesActivity: ActivityRouter,
