@@ -10,7 +10,7 @@ export default {
   components: { SetShareNumberPop, SetRemarkPop, MescrollUni, search },
   data() {
     return {
-      pageName: 1,
+      pageNum: 1,
       pageSize: 6,
       searchText: '',
       channel: null,
@@ -21,7 +21,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 6 }, // 默认值
+        page: { num: 1, size: 6 }, // 默认值
         noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -39,11 +39,14 @@ export default {
       },
       isBottom: 200,
       topH: 92,
-      listData: [{}, {}],
+      listData: [],
       objInfo: {},
       setRemarkVisible: false,
       setShareNumberVisible: false
     }
+  },
+  onLoad(options) {
+    this.getList()
   },
   methods: {
     goSearch() {
@@ -69,8 +72,13 @@ export default {
       console.log(e)
       this.pageNum = 1
       this.pageSize = 6
-      this.searchText = e.search
       this.channel = e.channel
+      this.getList()
+    },
+    confirmSearch(data) {
+      this.searchText = data
+      this.pageNum = 1
+      this.pageSize = 6
       this.getList()
     },
     getList() {
@@ -84,18 +92,33 @@ export default {
       })
         .then(res => {
           console.log('res.list ==>', res.list)
-          if (this.refreshing) {
-            this.listData = []
-            this.refreshing = false
+          const result = res.list ? res.list : {}
+          let content = this.listData
+          if (this.pageNum === 1) {
+            content = []
           }
-          this.listData = this.listData.concat(res.list)
-          console.log('this.listData====>', this.listData)
-          this.finished = this.listData.length >= res.total
+          let list = result || []
+          const isArr = list && Array.isArray(list)
+          list = isArr ? list : []
+          this.total = res.total
+          setTimeout(() => {
+            this.listData = content.concat(list)
+            this.mescroll.endByPage(isArr ? list.length : 0, res.total)
+          }, 500)
+          // if (this.refreshing) {
+          //   this.listData = []
+          //   this.refreshing = false
+          // }
+          // this.listData = this.listData.concat(res.list)
+          // console.log('this.listData====>', this.listData)
+          // this.finished = this.listData.length >= res.total
+        })
+        .catch(() => {
+          this.mescroll.endByPage(0, 0)
         })
         .finally(() => {
           this.loading = false
         })
-      this.mescroll.endByPage(0, 0)
     },
     setRemark() {
       this.setRemarkVisible = true
@@ -205,6 +228,11 @@ export default {
       uni.navigateTo({
         url: '/my/shareSheet/shareSheet'
       })
+    },
+    goShareDetail(item) {
+      uni.navigateTo({
+        url: `/my/shareDetail/shareDetail?sheet=${JSON.stringify(item)}`
+      })
     }
   }
 }
@@ -212,7 +240,7 @@ export default {
 
 <template>
   <view class="share-sheet-list-wrap">
-    <search class="search-area" @selectChannel="onSelectChannel"></search>
+    <search class="search-area" @selectChannel="onSelectChannel" @confirm="confirmSearch"></search>
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -237,26 +265,59 @@ export default {
                 />
                 <view class="share-sheet-detail">
                   <view class="share-sheet-name"
-                    ><view>大大小晓的店-松江五部</view><view class="share-sheet-status">共享中</view></view
+                    ><view>{{ item.shopName }}-{{ item.siteName || item.siteCode }}</view
+                    ><view
+                      class="share-sheet-status"
+                      :class="item.shareStatus === 2 || item.shareStatus === 3 ? 'stop' : ''"
+                      >{{
+                        item.shareStatus === 1
+                          ? '共享中'
+                          : item.shareStatus === 2
+                          ? '停止共享'
+                          : item.shareStatus === 3
+                          ? '删除共享'
+                          : ''
+                      }}</view
+                    ></view
                   >
-                  <view class="share-sheet-account">8201691458630004</view>
+                  <view class="share-sheet-account">{{ item.electricCode }}</view>
                 </view>
               </view>
             </view>
-            <view class="share-sheet-text">面单余额：100</view>
-            <view class="share-sheet-text">对方账号：张晓峰 15000888888</view>
+            <view class="share-sheet-text"
+              >面单余额：{{
+                item.shareFrom === 2 ? '无限额' : !item.shareNum && item.shareNum !== 0 ? '-' : item.shareNum
+              }}</view
+            >
+            <view class="share-sheet-text">对方账号：{{ item.useRemark || item.shareUserName }} {{ item.mobile }}</view>
             <view class="share-sheet-text">对方店铺：张晓芬运动店</view>
           </view>
           <view class="btn-list">
             <view class="btn-list-left">
-              <view type="text" class="stop-btn" @tap.stop.prevent="stopShare">停用</view>
+              <view v-if="item.shareStatus === 1" type="text" class="stop-btn" @tap.stop.prevent="stopShare(item, 1)"
+                >停用</view
+              >
             </view>
             <view class="btn-list-right">
-              <view class="default-btn" @tap.stop.prevent="setRemark">添加备注</view>
-              <view class="default-btn" @tap.stop.prevent="setShareNumber">共享额度</view>
-              <view class="default-btn">共享明细</view>
-              <view class="default-btn" @tap.stop.prevent="deleteShare">删除共享</view>
-              <view class="default-btn" @tap.stop.prevent="openShare">开启共享</view>
+              <view
+                v-if="item.shareStatus === 2 || item.shareStatus === 3"
+                class="default-btn"
+                @tap.stop.prevent="deleteShare(item, 3)"
+                >删除共享</view
+              >
+              <view
+                v-if="item.shareStatus === 2 || item.shareStatus === 3"
+                class="default-btn"
+                @tap.stop.prevent="openShare(item, 2)"
+                >开启共享</view
+              >
+              <view v-if="item.shareStatus === 1" class="default-btn" @tap.stop.prevent="setRemark(item)"
+                >添加备注</view
+              >
+              <view v-if="item.shareStatus === 1" class="default-btn" @tap.stop.prevent="setShareNumber(item)"
+                >共享额度</view
+              >
+              <view class="default-btn" @tap.stop.prevent="goShareDetail(item)">共享明细</view>
             </view>
           </view>
         </view>
@@ -396,6 +457,10 @@ export default {
           font-size: 22rpx;
           font-weight: 600;
           color: #ff9900;
+          &.stop {
+            border: 1rpx solid #f16a70;
+            color: #eb2a33;
+          }
         }
         .share-sheet-info-wrap {
           display: flex;

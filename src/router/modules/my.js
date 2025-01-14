@@ -1,5 +1,15 @@
 export default [
   {
+    path: 'shareDetail/shareDetail',
+    h5: true,
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '共享面单明细'
+    }
+  },
+  {
     path: 'shareSearchShop/shareSearchShop',
     h5: true,
     style: {

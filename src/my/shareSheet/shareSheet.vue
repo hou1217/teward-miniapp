@@ -1,6 +1,7 @@
 <script>
-import { generateSheetshareCodeApi } from '@/api/shareSheet/index'
+import { generateSheetshareCodeApi, querySheetListApi } from '@/api/shareSheet/index'
 
+const app = getApp()
 export default {
   name: 'shareSheet',
   components: {},
@@ -19,7 +20,7 @@ export default {
   },
   computed: {
     isDisabled() {
-      return !this.selectSheetObj || !this.shareType || (this.shareType === 2 && !this.number)
+      return !this.selectSheetObj || !this.shareType || (this.shareType === 1 && !this.number)
     }
   },
   onLoad(options) {
@@ -59,10 +60,6 @@ export default {
     },
     searchSheet() {
       console.log('searchSheet=====')
-    },
-    searchBlur() {
-      console.log('searchBlur=====')
-      this.focus = false
       if (this.search.length > 2) {
         console.log(this.searchTotalList.filter(item => item.eleNo && item.eleNo.includes(this.search)))
         this.searchList = this.searchTotalList.filter(
@@ -79,6 +76,10 @@ export default {
       } else {
         this.selectH = 128 * this.searchList.length
       }
+    },
+    searchBlur() {
+      console.log('searchBlur=====')
+      this.focus = false
     },
     selectType(index) {
       this.shareType = index
@@ -98,14 +99,24 @@ export default {
         })
         return
       }
-      if (this.shareType === 2 && !this.number) {
+      if (this.shareType === 1 && !this.number) {
         uni.showToast({
           title: '请输入要设置的额度',
           icon: 'none'
         })
         return
       }
-      console.log(this.selectSheetObj)
+      console.log(this.wxUser)
+      if (!this.wxUser) {
+        uni.setStorageSync('shareUserInfo', {
+          avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+          nickName: '微信用户'
+        })
+        this.wxUser = {
+          avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+          nickName: '微信用户'
+        }
+      }
       generateSheetshareCodeApi({
         electronicType: this.selectSheetObj.electronicType,
         vendorCode: this.selectSheetObj.vendorCode,
@@ -123,9 +134,18 @@ export default {
         // shareNickName: query.nickName,
         // sharePhotoUrl: query.avatarUrl
       }).then(res => {
-        uni.navigateTo({
-          url: `/my/shareSheetQrcode/shareSheetQrcode?wechatCode=${res.result.wechatCode}&expireDate=${res.result.expireDate}&url=${res.result.url}`
-        })
+        if (res.status) {
+          uni.navigateTo({
+            url: `/my/shareSheetQrcode/shareSheetQrcode?wechatCode=${res.result.wechatCode}&expireDate=${res.result.expireDate}&url=${res.result.url}`
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            duration: 2000
+          })
+        }
+
         // if (this.$route.query.source === '2' || this.$route.query.source === 2) {
         //   jsBridge.goToMiniProgram({
         //     url: `/my/shareSheetQrcode/shareSheetQrcode?`
@@ -183,29 +203,30 @@ export default {
             src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
           ></image>
           <view class="share-sheet-detail">
-            <view class="share-sheet-name">刘璟瑶的小店啊-松江五部</view>
-            <view class="share-sheet-account">ZTO201691458630004 </view>
+            <view class="share-sheet-name">
+              {{ selectSheetObj.shopName ? `${selectSheetObj.shopName}-` : '' }}{{ selectSheetObj.siteName }}</view
+            >
+            <view class="share-sheet-account">{{ selectSheetObj.eleNo }} </view>
           </view>
         </view>
       </view>
       <view class="share-sheet">
         <view class="share-header">共享方式</view>
         <view class="share-type-list">
-          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
+          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
             >无限额</view
           >
-          <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
+          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
             >限定使用额度</view
           >
         </view>
       </view>
-      <view v-if="shareType === 2" class="share-sheet">
+      <view v-if="shareType === 1" class="share-sheet">
         <view class="share-header">设置使用额度</view>
         <view class="share-col">
           <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
         </view>
       </view>
-      <button @tap.stop.prevent="goH5">跳转H5</button>
     </view>
     <view class="footer">
       <view class="bottom-list">
@@ -232,8 +253,8 @@ export default {
             src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
           ></image>
           <view class="sheet-info">
-            <view class="sheet-name">刘璟瑶的小店啊-松江五部</view>
-            <view class="sheet-account">ZTO201691458630004 </view>
+            <view class="sheet-name">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
+            <view class="sheet-account">{{ item.eleNo }} </view>
           </view>
         </view>
       </block>

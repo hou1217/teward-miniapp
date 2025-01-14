@@ -127,10 +127,10 @@ export default {
       }, 30000)
     },
 
-    checkBillStatus(exportTaskId) {
+    checkBillStatus(fileKey) {
       this.timeOutHandler = setTimeout(() => {
         const params = {
-          exportTaskId
+          fileKey
         }
         pollingExportApi(params)
           .then(res => {
