@@ -1,0 +1,26 @@
+/**
+ * @Description: 生成个模块的package.json文件, 适配一站式打包
+ * @Author dongxu1006
+ * Created on 2025/1/14 11:15
+ */
+const fs = require('fs')
+const path = require('path')
+const { chalk } = require('../utils/index')
+
+const INPUT_PATH = path.join(__dirname, '../../package.json')
+const OUTPUT_PATH = path.join(__dirname, '../h5/package.json')
+
+try {
+  let data = fs.readFileSync(INPUT_PATH, 'utf-8')
+  data = JSON.parse(data)
+  delete data.version
+  data.scripts = {
+    'generate:pages': data.scripts['generate:pages'],
+    build: 'npm run build:h5',
+    'build:h5': data.scripts['build:h5']
+  }
+  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(data, null, '  '), 'utf-8')
+  console.log(chalk.bgGreen(`生成模块package.json成功`))
+} catch (err) {
+  console.log(chalk.bgRed(`生成模块package.json失败 [${err.message}]`))
+}
