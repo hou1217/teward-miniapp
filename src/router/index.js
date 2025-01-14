@@ -2,7 +2,7 @@
  * 根据router配置动态生成pages.json文件，首页不需要再配置到第一个，而是通过下方HOME_PATH单独设置
  * modules文件夹里的root是主包，其他文件时分包
  * 配置在原配置的基础上增加三个参数（和path同级）：
- * h5: boolean  默认false, 打包h5时只会打包明确设置h5: true的页面
+ * h5: boolean  默认false, 打包h5时只会打包明确设置h5: true的页面, h5模式下, 固定没有顶部导航栏
  * mp-weixin: boolean  默认true, 打包微信小程序时, 会排除明确设置 mp-weixin: false的页面
  * mp-alipay: boolean  默认true, 打包支付宝小程序时, 会排除明确设置 mp-alipay: false的页面
  */
@@ -34,7 +34,15 @@ const HOME_PATH = {
 const getPagesByRoutes = routes => {
   if (process.env.UNI_PLATFORM === PLATFORM_KEY.H5) {
     // H5模式下的代码
-    routes = routes.filter($0 => $0[process.env.UNI_PLATFORM] === true)
+    routes = routes
+      .filter($0 => $0[process.env.UNI_PLATFORM] === true)
+      .map(item => ({
+        ...item,
+        style: {
+          ...item.style,
+          navigationStyle: 'custom'
+        }
+      }))
   }
   if ([PLATFORM_KEY.MP_WEIXIN, PLATFORM_KEY.MP_ALIPAY].includes(process.env.UNI_PLATFORM)) {
     // 支付宝/微信小程序模式下的代码
