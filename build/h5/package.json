@@ -2,7 +2,7 @@
   "name": "my-project",
   "private": true,
   "scripts": {
-    "generate:pages": "node ./build/generate/pages.js",
+    "generate:pages": "node build/generate/pages.js",
     "build": "npm run build:h5",
     "build:h5": "cross-env NODE_ENV=production UNI_PLATFORM=h5 npm run generate:pages && cross-env NODE_ENV=production UNI_PLATFORM=h5 vue-cli-service uni-build"
   },
