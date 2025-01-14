@@ -106,6 +106,7 @@ export default {
         })
         return
       }
+      uni.showLoading()
       console.log(this.wxUser)
       if (!this.wxUser) {
         uni.setStorageSync('shareUserInfo', {
@@ -136,6 +137,7 @@ export default {
         // shareNickName: query.nickName,
         // sharePhotoUrl: query.avatarUrl
       }).then(res => {
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
           uni.navigateTo({
             url: `/my/shareSheetQrcode/shareSheetQrcode?wechatCode=${res.result.wechatCode}&expireDate=${

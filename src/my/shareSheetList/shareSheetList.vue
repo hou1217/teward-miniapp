@@ -84,6 +84,7 @@ export default {
     getList() {
       console.log('getList=====')
       console.log('this.pageNum', this.pageNum)
+      uni.showLoading()
       pageShareElectronicOutListApi({
         current: this.pageNum,
         pageSize: this.pageSize,
@@ -91,6 +92,7 @@ export default {
         keyword: this.searchText
       })
         .then(res => {
+          uni.hideLoading({ noConflict: true })
           console.log('res.list ==>', res.list)
           const result = res.list ? res.list : {}
           let content = this.listData

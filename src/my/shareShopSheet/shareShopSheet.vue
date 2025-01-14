@@ -169,7 +169,10 @@ export default {
         })
         return
       }
-      console.log(this.selectSheetObj)
+      uni.showLoading({
+        title: '分享中...',
+        mask: true
+      })
       batchShareElectronicAccountApi({
         useUserShopName: this.selectOtherShop.platformShopName,
         shareAmount: this.shareType === 1 ? this.number : null,
@@ -177,14 +180,17 @@ export default {
         electronicAccountList,
         userIdList
       }).then(res => {
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
           uni.showToast({
             title: '分享成功',
             icon: 'none'
           })
-          uni.navigateBack({
-            delta: 1
-          })
+          setTimeout(() => {
+            uni.navigateBack({
+              delta: 1
+            })
+          }, 1500)
         } else {
           uni.showToast({
             title: res.message,

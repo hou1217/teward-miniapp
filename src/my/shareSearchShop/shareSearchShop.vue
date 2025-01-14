@@ -65,11 +65,13 @@ export default {
     },
     getList() {
       console.log('getList=====')
+      uni.showLoading()
       listShopsApi({
         shopName: this.search,
         platformId: this.options.platform,
         excludeShopId: this.options.excludeShopId
       }).then(res => {
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
           this.list = res.result || []
         } else {
