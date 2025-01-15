@@ -643,11 +643,11 @@ export default {
           sheetAmount = 0
         }
         if (parseInt(value) < item.minBuyCount) {
-          errorTips = `购买数量不能低于${item.minBuyCount}单`
+          errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
           numText = parseInt(value)
           color = '#F5242D'
         } else if (parseInt(value) > item.maxBuyCount) {
-          errorTips = `购买数量不能高于${item.maxBuyCount}单`
+          errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
           numText = parseInt(value)
           color = '#F5242D'
         } else if (
@@ -707,11 +707,11 @@ export default {
             sheetAmount = 0
           }
           if (parseInt(item.numText) < item.minBuyCount) {
-            errorTips = `购买数量不能低于${item.minBuyCount}单`
+            errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
             numText = parseInt(item.numText)
             color = '#F5242D'
           } else if (parseInt(item.numText) > item.maxBuyCount) {
-            errorTips = `购买数量不能高于${item.maxBuyCount}单`
+            errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
             numText = parseInt(item.numText)
             color = '#F5242D'
           } else if (
@@ -758,12 +758,12 @@ export default {
         }
         if (item.numText) {
           if (parseInt(item.numText) < item.minBuyCount) {
-            errorTips = `购买数量不能低于${item.minBuyCount}单`
+            errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
             numText = parseInt(item.numText)
             isError = true
             color = '#F5242D'
           } else if (parseInt(item.numText) > item.maxBuyCount) {
-            errorTips = `购买数量不能高于${item.maxBuyCount}单`
+            errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
             numText = parseInt(item.numText)
             isError = true
             color = '#F5242D'
@@ -891,10 +891,10 @@ export default {
             sheetAmount = 0
           }
           if (parseInt(el.numText) < el.minBuyCount) {
-            el.errorTips = `购买数量不能低于${el.minBuyCount}单`
+            el.errorTips = `购买数量不能低于${el.minBuyCount}个，如需调整请联系网点处理`
             el.color = '#F5242D'
           } else if (parseInt(el.numText) > el.maxBuyCount) {
-            el.errorTips = `购买数量不能高于${el.maxBuyCount}单`
+            el.errorTips = `今日购买额度剩余${el.maxBuyCount}单，如需提高购买额度请联系网点处理`
             el.color = '#F5242D'
           } else if (
             parseInt(el.maxAvailableStock) &&
@@ -914,10 +914,10 @@ export default {
             sheetAmount = 0
           }
           if (parseInt(el.numText) < el.minBuyCount) {
-            el.errorTips = `购买数量不能低于${el.minBuyCount}单`
+            el.errorTips = `购买数量不能低于${el.minBuyCount}个，如需调整请联系网点处理`
             el.color = '#F5242D'
           } else if (parseInt(el.numText) > el.maxBuyCount) {
-            el.errorTips = `购买数量不能高于${el.maxBuyCount}单`
+            el.errorTips = `今日购买额度剩余${el.maxBuyCount}单，如需提高购买额度请联系网点处理`
             el.color = '#F5242D'
           } else if (
             parseInt(el.maxAvailableStock) &&
