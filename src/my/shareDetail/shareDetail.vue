@@ -219,13 +219,12 @@ export default {
                 } else {
                   fileEx = file[0].split('.').pop()
                 }
-                const fileName = `账单管理-${new Date().getTime()}.${fileEx}`
-                console.log('pollingExportStatus remoteFileId=====', remoteFileId)
-                console.log('pollingExportStatus fileName=====', fileName)
-                console.log('pollingExportStatus filePath=====', `${uni.env.USER_DATA_PATH}/${fileName}`)
+                const fileName = `共享面单明细-${new Date().getTime()}.${fileEx}`
                 uni.hideLoading()
                 uni.downloadFile({
+                  // #ifdef MP-WEIXIN
                   filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
+                  // #endif
                   url: res.result, // 下载url
                   success(downloadRes) {
                     console.log('downloadFile downloadRes', downloadRes)
