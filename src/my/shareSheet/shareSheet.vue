@@ -319,8 +319,10 @@ export default {
   height: 42rpx;
   background-size: 42rpx 42rpx;
 }
+.share-sheet-list-wrap {
+  padding: 20rpx;
+}
 .share-wrap {
-  margin: 20rpx;
   background-color: #ffffff;
   border-radius: 24rpx;
   .share-sheet {
@@ -459,7 +461,7 @@ export default {
   // padding-top: 10rpx;
   // padding-bottom: 26rpx;
   left: 0;
-  top: 188rpx;
+  top: 208rpx;
   visibility: hidden;
   transition: all 0.2s ease-in-out;
   z-index: 101;
