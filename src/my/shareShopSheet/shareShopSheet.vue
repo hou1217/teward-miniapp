@@ -216,12 +216,16 @@ export default {
       this.getSheetList()
     },
     getSheetList() {
+      uni.showLoading({
+        mask: true
+      })
       pageUserBindElectronicAccountApi({
         shopId: this.selectShop.shopId,
         platformId: this.selectShop.platformId,
         current: this.sheetPageNum,
         pageSize: this.sheetPageSize
       }).then(res => {
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
           const list = res.list.map(item => {
             return {

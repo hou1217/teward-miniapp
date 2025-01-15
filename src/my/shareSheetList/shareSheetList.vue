@@ -200,7 +200,9 @@ export default {
     getList() {
       console.log('getList=====')
       console.log('this.pageNum', this.pageNum)
-      uni.showLoading()
+      uni.showLoading({
+        mask: true
+      })
       pageShareElectronicOutListApi({
         current: this.pageNum,
         pageSize: this.pageSize,

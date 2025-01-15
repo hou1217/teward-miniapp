@@ -49,7 +49,9 @@ export default {
         })
         return
       }
-      uni.showLoading()
+      uni.showLoading({
+        mask: true
+      })
       const params = {
         electronicAccount: this.model.electricCode,
         shareAccount: this.model.shareUserName,

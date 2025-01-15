@@ -111,7 +111,9 @@ export default {
     },
     getList() {
       console.log('getList=====')
-      uni.showLoading()
+      uni.showLoading({
+        mask: true
+      })
       listShopsApi({
         shopName: this.search,
         platformId: this.options.platform,

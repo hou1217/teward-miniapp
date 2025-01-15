@@ -171,7 +171,8 @@ export default {
 
       if (res.status) {
         uni.showLoading({
-          title: '下载中'
+          title: '下载中',
+          mask: true
         })
         this.checkBillStatus(res.result)
       } else {
@@ -252,7 +253,7 @@ export default {
                 })
                 this.timeOutHandler = ''
               } else {
-                this.checkBillStatus(exportTaskId)
+                this.checkBillStatus(fileKey)
               }
             } else {
               uni.hideLoading({ noConflict: true })

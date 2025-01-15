@@ -239,7 +239,9 @@ export default {
         })
         return
       }
-      uni.showLoading()
+      uni.showLoading({
+        mask: true
+      })
       console.log(this.wxUser)
       if (!this.wxUser) {
         uni.setStorageSync('shareUserInfo', {
