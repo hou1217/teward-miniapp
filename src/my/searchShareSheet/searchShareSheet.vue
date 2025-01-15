@@ -69,7 +69,7 @@
 </template>
 <script>
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import isNumber from '@/utils/util'
+import { isNumber } from '@/utils/util'
 import { pageShareAccountUserDetailNewApi } from '@/api/shareSheet'
 
 export default {
@@ -119,11 +119,9 @@ export default {
     },
     // 扫一扫
     onCodeScan() {
-      uni.scanCode({
-        fail: err => {
-          console.log('err: ', err)
-        },
-        success: res => {
+      this.$GScan
+        .scanCode()
+        .then(res => {
           console.log('res: ', res)
           if (res.errMsg != 'scanCode:ok') {
             return
@@ -147,8 +145,10 @@ export default {
               success(res) {}
             })
           }
-        }
-      })
+        })
+        .catch(err => {
+          console.log('err: ', err)
+        })
     }
   }
 }
