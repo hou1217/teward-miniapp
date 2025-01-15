@@ -835,11 +835,13 @@ export default {
         return
       }
       this.numText = ''
-      this.numListChecked = item
-      this.numChecked = item
-      this.validateSiteAmountIsNotEnough()
+      this.$nextTick(() => {
+        this.numListChecked = item
+        this.numChecked = item
+        this.validateSiteAmountIsNotEnough()
 
-      this.getAmount()
+        this.getAmount()
+      })
     },
     validateSiteAmountIsNotEnough() {
       if (this.payPriceSite && this.payPriceSite.payTypeList) {
