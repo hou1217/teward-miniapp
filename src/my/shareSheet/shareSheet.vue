@@ -459,7 +459,7 @@ export default {
   // padding-top: 10rpx;
   // padding-bottom: 26rpx;
   left: 0;
-  top: 208rpx;
+  top: 188rpx;
   visibility: hidden;
   transition: all 0.2s ease-in-out;
   z-index: 101;
