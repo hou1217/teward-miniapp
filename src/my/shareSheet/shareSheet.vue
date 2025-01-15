@@ -64,21 +64,23 @@
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
       :style="{ height: selectH + 'rpx' }"
     >
-      <block>
-        <view
-          v-for="(item, index) in searchList"
-          :key="index"
-          class="sheet-item"
-          :data-index="index"
-          @tap.stop="selectSheet(item)"
-        >
-          <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
-          <view class="sheet-info">
-            <view class="sheet-name">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
-            <view class="sheet-account">{{ item.electronicAccount }} </view>
-          </view>
+      <view
+        v-for="(item, index) in searchList"
+        :key="index"
+        class="sheet-item"
+        :class="item.status === '0' ? 'disabled' : ''"
+        :data-index="index"
+        @tap.stop="selectSheet(item)"
+      >
+        <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
+        <view class="sheet-info">
+          <view class="sheet-name">
+            <view class="sheet-name-text">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
+            <view v-if="item.status === '0'" class="tag">禁用</view></view
+          >
+          <view class="sheet-account">{{ item.electronicAccount }} </view>
         </view>
-      </block>
+      </view>
     </view>
     <view class="tui-dropdownlist-mask" :class="selectH ? 'tui-mask-show' : ''" @tap.stop.prevent="hideMask"></view>
   </view>
@@ -470,6 +472,9 @@ export default {
     align-items: center;
     border-bottom: 1rpx solid #ededed;
     padding: 24rpx 36rpx;
+    &.disabled {
+      opacity: 0.3;
+    }
     .platform-icon {
       width: 36rpx;
       height: 36rpx;
@@ -479,6 +484,22 @@ export default {
       .sheet-name {
         color: #1f2835;
         font-size: 28rpx;
+        display: flex;
+        align-items: center;
+        .sheet-name-text {
+          flex: 1;
+          word-break: break-all;
+        }
+        .tag {
+          border-radius: 8rpx;
+          background: #c2c4c8;
+          border: 1rpx solid #fafafa;
+          font-size: 22rpx;
+          font-weight: 600;
+          color: #ffffff;
+          padding: 4rpx 8rpx;
+          margin-left: 6rpx;
+        }
       }
       .sheet-account {
         color: #999da3;
