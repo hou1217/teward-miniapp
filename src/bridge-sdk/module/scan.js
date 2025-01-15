@@ -4,7 +4,7 @@ import * as zmini from '@zto/zmini-sdk'
 
 /**
  * 扫描二维码/条形码
- * @param params
+ * @param params 暂时无用
  * @returns {Promise<unknown>}
  */
 export const scanCode = function(params = {}) {

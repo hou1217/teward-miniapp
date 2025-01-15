@@ -198,6 +198,7 @@ export default {
     },
 
     checkBillStatus(fileKey) {
+      const that = this
       this.timeOutHandler = setTimeout(() => {
         const params = {
           fileKey
@@ -221,12 +222,14 @@ export default {
                 }
                 const fileName = `共享面单明细-${new Date().getTime()}.${fileEx}`
                 uni.hideLoading()
-                uni.downloadFile({
-                  // #ifdef MP-WEIXIN
-                  filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
-                  // #endif
-                  url: res.result, // 下载url
-                  success(downloadRes) {
+                this.$GDownload
+                  .downloadFile({
+                    // #ifdef MP-WEIXIN
+                    filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
+                    // #endif
+                    url: res.result // 下载url
+                  })
+                  .then(downloadRes => {
                     console.log('downloadFile downloadRes', downloadRes)
                     // 下载完成后转发
                     uni.showModal({
@@ -237,19 +240,25 @@ export default {
                       confirmColor: '#0659EE',
                       success(res) {
                         if (res.confirm) {
-                          uni.shareFileMessage({
-                            filePath: downloadRes.filePath,
-                            fileName,
-                            success() {},
-                            fail: console.error
-                          })
+                          that.$GShare
+                            .shareFile({
+                              filePath: downloadRes.filePath || downloadRes.tempFilePath,
+                              fileName
+                            })
+                            .then(res => {
+                              console.log('res ===>', res)
+                            })
+                            .catch(err => {
+                              console.log('err ===>', err)
+                            })
                         } else if (res.cancel) {
                         }
                       }
                     })
-                  },
-                  fail: console.error
-                })
+                  })
+                  .catch(err => {
+                    console.error(err)
+                  })
                 this.timeOutHandler = ''
               } else {
                 this.checkBillStatus(fileKey)

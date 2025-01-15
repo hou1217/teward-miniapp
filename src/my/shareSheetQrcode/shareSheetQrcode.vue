@@ -10,9 +10,16 @@
         <view class="bottom-default-btn" @tap.stop.prevent="sharePicture">
           分享图片
         </view>
+        <!-- #ifdef H5 -->
+        <button class="bottom-primary-btn mini" @tap.stop.prevent="shareUrl">
+          分享链接
+        </button>
+        <!-- #endif -->
+        <!-- #ifdef MP-WEIXIN -->
         <button class="bottom-primary-btn mini" open-type="share">
           分享链接
         </button>
+        <!-- #endif -->
       </view>
     </view>
   </view>
@@ -28,6 +35,7 @@ export default {
     return {
       url: '',
       isShowQRCode: false,
+      qRCodeImageBase64: '',
       // 是否显示二维码
       qRCodeImage: '',
       // 二维码图片
@@ -42,8 +50,8 @@ export default {
   onLoad(options) {
     console.log(options)
     this.url = decodeURIComponent(options.url)
-    let base64Data = `data:image/png;base64,${decodeURIComponent(options.wechatCode)}`
-    base64Data = base64Data.replace(/[\r\n]/g, '')
+    this.qRCodeImageBase64 = `data:image/png;base64,${decodeURIComponent(options.wechatCode)}`
+    const base64Data = qRCodeImageBase64.replace(/[\r\n]/g, '')
     base64src(base64Data, data => {
       console.log(data, 111111)
       this.qRCodeImage = data
@@ -76,12 +84,20 @@ export default {
       console.log(this.qRCodeImage)
       const fileEx = this.qRCodeImage.split('.').pop()
       const fileName = `${new Date().getTime()}.${fileEx}`
-      uni.shareFileMessage({
-        filePath: this.qRCodeImage,
-        fileName,
-        success() {},
-        fail: console.error
-      })
+      let filePath = ''
+      // #ifndef H5
+      filePath = this.qRCodeImage
+      // #endif
+      this.$GShare
+        .shareImage({
+          // #ifdef MP-WEIXIN
+          filePath,
+          // #endif
+          fileName,
+          fileBase64: this.qRCodeImageBase64
+        })
+        .then(res => {})
+        .catch(err => {})
       // uni.downloadFile({
       //   filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
       //   url: this.qRCodeImage, // 下载url
@@ -110,6 +126,15 @@ export default {
       //   },
       //   fail: console.error
       // })
+    },
+    shareUrl() {
+      this.$GShare.shareUMin({
+        title: 'title',
+        desc: 'desc',
+        thumbImageUrl:
+          'http://gips2.baidu.com/it/u=1674525583,3037683813&fm=3028&app=3028&f=JPEG&fmt=auto?w=1024&h=1024',
+        uniPath: this.url
+      })
     }
   }
 }
