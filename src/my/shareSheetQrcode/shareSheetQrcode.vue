@@ -76,35 +76,40 @@ export default {
       console.log(this.qRCodeImage)
       const fileEx = this.qRCodeImage.split('.').pop()
       const fileName = `${new Date().getTime()}.${fileEx}`
-
-      uni.downloadFile({
-        filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
-        url: this.qRCodeImage, // 下载url
-        success(downloadRes) {
-          console.log('downloadFile downloadRes', downloadRes)
-          console.log('fileName', fileName)
-          // 下载完成后转发
-          uni.shareFileMessage({
-            filePath: downloadRes.filePath,
-            fileName,
-            success() {},
-            fail: console.error
-          })
-          // uni.showModal({
-          //   title: '文件分享',
-          //   content: '下载完成后分享',
-          //   confirmText: '分享',
-          //   showCancel: true,
-          //   confirmColor: '#0659EE',
-          //   success(res) {
-          //     if (res.confirm) {
-          //     } else if (res.cancel) {
-          //     }
-          //   }
-          // })
-        },
+      uni.shareFileMessage({
+        filePath: this.qRCodeImage,
+        fileName,
+        success() {},
         fail: console.error
       })
+      // uni.downloadFile({
+      //   filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
+      //   url: this.qRCodeImage, // 下载url
+      //   success(downloadRes) {
+      //     console.log('downloadFile downloadRes', downloadRes)
+      //     console.log('fileName', fileName)
+      //     // 下载完成后转发
+      //     uni.shareFileMessage({
+      //       filePath: downloadRes.filePath,
+      //       fileName,
+      //       success() {},
+      //       fail: console.error
+      //     })
+      //     // uni.showModal({
+      //     //   title: '文件分享',
+      //     //   content: '下载完成后分享',
+      //     //   confirmText: '分享',
+      //     //   showCancel: true,
+      //     //   confirmColor: '#0659EE',
+      //     //   success(res) {
+      //     //     if (res.confirm) {
+      //     //     } else if (res.cancel) {
+      //     //     }
+      //     //   }
+      //     // })
+      //   },
+      //   fail: console.error
+      // })
     }
   }
 }

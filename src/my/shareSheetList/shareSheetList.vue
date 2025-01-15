@@ -47,7 +47,7 @@
               }}</view
             >
             <view class="share-sheet-text">对方账号：{{ item.useRemark || item.shareUserName }} {{ item.mobile }}</view>
-            <view class="share-sheet-text">对方店铺：{{ item.useUserShopName }}</view>
+            <view class="share-sheet-text">对方店铺：{{ item.useUserShopName || '-' }}</view>
           </view>
           <view class="btn-list">
             <view class="btn-list-left">

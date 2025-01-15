@@ -77,7 +77,8 @@ export default {
   data() {
     return {
       search: '',
-      showTips: true
+      showTips: true,
+      list: []
     }
   },
   onLoad(options) {},

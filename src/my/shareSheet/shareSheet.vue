@@ -11,10 +11,9 @@
             :focus="focus"
             placeholder="请输入要共享的电子面单账号"
             @focus="focusInput"
-            @input="searchSheet"
-            @blur="searchBlur"
+            @confirm="searchBlur"
           />
-          <view v-if="search" class="cancel-wrap" @tap="clearSearch">
+          <view v-if="search" class="cancel-wrap" @tap.stop.prevent="clearSearch">
             <image
               class="close-img"
               src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
@@ -26,12 +25,12 @@
       <view v-else class="share-sheet">
         <view class="share-header">电子面单</view>
         <view class="share-sheet-info" @tap.stop.prevent="focusInput">
-          <view class="platform-logo2" :class="`platform-logo-` + selectSheetObj.eleSheetType"></view>
+          <view class="platform-logo2" :class="`platform-logo-` + selectSheetObj.eorderType"></view>
           <view class="share-sheet-detail">
             <view class="share-sheet-name">
               {{ selectSheetObj.shopName ? `${selectSheetObj.shopName}-` : '' }}{{ selectSheetObj.siteName }}</view
             >
-            <view class="share-sheet-account">{{ selectSheetObj.eleNo }} </view>
+            <view class="share-sheet-account">{{ selectSheetObj.electronicAccount }} </view>
           </view>
         </view>
       </view>
@@ -62,7 +61,7 @@
     </view>
     <view
       class="tui-dropdownlist"
-      :class="[focus > 0 ? 'tui-dropdownlist-show' : '']"
+      :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
       :style="{ height: selectH + 'rpx' }"
     >
       <block>
@@ -73,19 +72,19 @@
           :data-index="index"
           @tap.stop="selectSheet(item)"
         >
-          <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
+          <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
           <view class="sheet-info">
             <view class="sheet-name">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
-            <view class="sheet-account">{{ item.eleNo }} </view>
+            <view class="sheet-account">{{ item.electronicAccount }} </view>
           </view>
         </view>
       </block>
     </view>
-    <view class="tui-dropdownlist-mask" :class="focus ? 'tui-mask-show' : ''"></view>
+    <view class="tui-dropdownlist-mask" :class="selectH ? 'tui-mask-show' : ''" @tap.stop.prevent="hideMask"></view>
   </view>
 </template>
 <script>
-import { generateSheetshareCodeApi, querySheetListApi } from '@/api/shareSheet/index'
+import { generateSheetshareCodeApi, pageUserBindElectronicAccountApi, querySheetListApi } from '@/api/shareSheet/index'
 
 const app = getApp()
 export default {
@@ -93,7 +92,7 @@ export default {
   components: {},
   data() {
     return {
-      selectH: 200,
+      selectH: 0,
       searchList: [],
       searchTotalList: [],
       focus: false,
@@ -111,9 +110,12 @@ export default {
   },
   onLoad(options) {
     this.wxUser = uni.getStorageSync('shareUserInfo')
-    this.getTotalList()
+    // this.getTotalList()
   },
   methods: {
+    hideMask() {
+      this.selectH = 0
+    },
     getTotalList() {
       querySheetListApi({}).then(res => {
         if (res.status) {
@@ -130,14 +132,30 @@ export default {
     focusInput(e) {
       console.log(e)
       this.focus = true
+      if (this.searchList.length >= 5) {
+        this.selectH = 128 * 5
+      } else {
+        this.selectH = 128 * this.searchList.length
+      }
     },
     selectSheet(item) {
       console.log(item)
-      this.search = item.eleNo
+      if (item.status === '0') {
+        uni.showToast({
+          title: '该面单已禁用，请选择可分享的面单',
+          icon: 'none'
+        })
+        return
+      }
+      this.search = item.electronicAccount
       this.selectSheetObj = item
+      this.selectH = 0
     },
     clearSearch() {
       this.search = ''
+      this.selectSheetObj = null
+      this.searchList = []
+      console.log('clear', this.selectSheetObj)
       if (this.searchList.length >= 5) {
         this.selectH = 128 * 5
       } else {
@@ -166,6 +184,33 @@ export default {
     searchBlur() {
       console.log('searchBlur=====')
       this.focus = false
+      if (!this.search) return
+      pageUserBindElectronicAccountApi({
+        electronicAccount: this.search,
+        current: 1,
+        pageSize: 200
+      }).then(res => {
+        if (res.status) {
+          this.searchList = res.list || []
+          console.log('this.searchList====', this.searchList)
+          if (this.searchList.length >= 5) {
+            this.selectH = 128 * 5
+          } else {
+            this.selectH = 128 * this.searchList.length
+          }
+          if (this.searchList.length === 0) {
+            uni.showToast({
+              title: '未查询到该电子面单',
+              icon: 'none'
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
     },
     selectType(index) {
       this.shareType = index
@@ -211,9 +256,9 @@ export default {
         expressNo: this.selectSheetObj.expressNo,
         siteName: this.selectSheetObj.siteName,
         siteCode: this.selectSheetObj.siteCode,
-        sheetType: this.selectSheetObj.eleSheetType === '4' ? '0' : this.selectSheetObj.eleSheetType.toString(),
-        sheetId: this.selectSheetObj.eleNo,
-        sheetCode: this.selectSheetObj.eleNo,
+        sheetType: this.selectSheetObj.eorderType === 4 ? '0' : this.selectSheetObj.eorderType.toString(),
+        sheetId: this.selectSheetObj.electronicAccount,
+        sheetCode: this.selectSheetObj.electronicAccount,
         shareUserID: app.globalData.store.getters.userId.toString(),
         shareNickName: this.wxUser.nickName,
         sharePhotoUrl: this.wxUser.avatarUrl,
