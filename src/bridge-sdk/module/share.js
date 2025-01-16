@@ -5,7 +5,8 @@ import * as zmini from '@zto/zmini-sdk'
 /**
  * 分享文件
  * @param filePath 文件地址
- * @param fileName 文件名
+ * @param fileName 文件名, APP/H5 必传
+ * @param params 其余参数
  * @returns {Promise<unknown>}
  */
 export const shareFile = function({ filePath = '', fileName = '', ...params } = {}) {

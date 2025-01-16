@@ -227,7 +227,8 @@ export default {
                     // #ifdef MP-WEIXIN
                     filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
                     // #endif
-                    url: res.result // 下载url
+                    url: res.result, // 下载url
+                    fileName
                   })
                   .then(downloadRes => {
                     console.log('downloadFile downloadRes', downloadRes)
