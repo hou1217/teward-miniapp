@@ -28,7 +28,9 @@
           <view class="platform-logo2" :class="`platform-logo-` + selectSheetObj.eorderType"></view>
           <view class="share-sheet-detail">
             <view class="share-sheet-name">
-              {{ selectSheetObj.shopName ? `${selectSheetObj.shopName}-` : '' }}{{ selectSheetObj.siteName }}</view
+              {{ selectSheetObj.expressName ? `${selectSheetObj.expressName}-` : ''
+              }}{{ selectSheetObj.shopName ? `${selectSheetObj.shopName}-` : ''
+              }}{{ selectSheetObj.siteName || '' }}</view
             >
             <view class="share-sheet-account">{{ selectSheetObj.electronicAccount }} </view>
           </view>
@@ -68,15 +70,31 @@
         v-for="(item, index) in searchList"
         :key="index"
         class="sheet-item"
-        :class="item.status === '0' ? 'disabled' : ''"
+        :class="
+          item.status !== '1'
+            ? 'disabled'
+            : item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId
+            ? 'disabled'
+            : item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3
+            ? 'disabled'
+            : ''
+        "
         :data-index="index"
         @tap.stop="selectSheet(item)"
       >
         <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
         <view class="sheet-info">
           <view class="sheet-name">
-            <view class="sheet-name-text">{{ item.shopName ? `${item.shopName}-` : '' }}{{ item.siteName }}</view>
-            <view v-if="item.status === '0'" class="tag">禁用</view></view
+            <view class="sheet-name-text"
+              >{{ item.expressName ? `${item.expressName}-` : '' }}{{ item.shopName ? `${item.shopName}-` : ''
+              }}{{ item.siteName || '' }}</view
+            >
+            <view v-if="item.status !== '1' && item.eorderType !== 4" class="tag">禁用</view>
+            <view v-else-if="item.status !== '1' && item.eorderType === 4" class="tag">终止合作</view>
+            <view v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId" class="tag">未授权</view
+            ><view v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3" class="tag"
+              >授权过期</view
+            ></view
           >
           <view class="sheet-account">{{ item.electronicAccount }} </view>
         </view>
@@ -142,9 +160,27 @@ export default {
     },
     selectSheet(item) {
       console.log(item)
-      if (item.status === '0') {
+      if (item.status !== '1' && item.eorderType !== 4) {
         uni.showToast({
           title: '该面单已禁用，请选择可分享的面单',
+          icon: 'none'
+        })
+        return
+      } else if (item.status !== '1' && item.eorderType === 4) {
+        uni.showToast({
+          title: '该面单已终止合作，请选择可分享的面单',
+          icon: 'none'
+        })
+        return
+      } else if (item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId) {
+        uni.showToast({
+          title: '该面单未授权，请选择可分享的面单',
+          icon: 'none'
+        })
+        return
+      } else if (item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3) {
+        uni.showToast({
+          title: '该面单授权过期，请选择可分享的面单',
           icon: 'none'
         })
         return
@@ -478,7 +514,7 @@ export default {
     border-bottom: 1rpx solid #ededed;
     padding: 24rpx 36rpx;
     &.disabled {
-      opacity: 0.3;
+      opacity: 0.7;
     }
     .platform-icon {
       width: 36rpx;
