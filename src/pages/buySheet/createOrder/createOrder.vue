@@ -375,7 +375,7 @@ export default {
       realMobile: '', // 已认证的手机号
       agreementChecked: false, // 协议状态
       pricePopupSwitch: false, // 金额详情弹窗开关状态
-      numList: [20, 500, 1000, 5000], // 充值单位
+      numList: [500, 1000, 2000, 5000, 10000], // 充值单位
       numChecked: null, // 选中的充值单位
       numText: '', // 输入的充值单位
       numListChecked: null, //
