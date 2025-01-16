@@ -246,7 +246,8 @@ export default {
           this.loading = false
         })
     },
-    setRemark() {
+    setRemark(item) {
+      this.objInfo = item
       this.setRemarkVisible = true
     },
     closeSetRemark() {
@@ -257,7 +258,8 @@ export default {
       this.pageSize = 6
       this.getList()
     },
-    setShareNumber() {
+    setShareNumber(item) {
+      this.objInfo = item
       this.setShareNumberVisible = true
     },
     closeSetShareNumber() {
