@@ -162,6 +162,9 @@ export default {
     }
   },
   onLoad(options) {
+    // #ifdef H5
+    this.isBottom = 126
+    // #endif
     this.getList()
   },
   methods: {
