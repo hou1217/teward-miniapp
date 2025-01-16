@@ -51,7 +51,7 @@ export default {
     console.log(options)
     this.url = decodeURIComponent(options.url)
     this.qRCodeImageBase64 = `data:image/png;base64,${decodeURIComponent(options.wechatCode)}`
-    const base64Data = qRCodeImageBase64.replace(/[\r\n]/g, '')
+    const base64Data = this.qRCodeImageBase64.replace(/[\r\n]/g, '')
     base64src(base64Data, data => {
       console.log(data, 111111)
       this.qRCodeImage = data

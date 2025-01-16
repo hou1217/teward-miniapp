@@ -30,10 +30,19 @@
                 >
                 <view v-if="item.status === '0'" class="tag">禁用</view></view
               >
-              <view class="sheet-number">面单余额：{{ item.sheetAmount || '-' }}</view>
+              <view class="sheet-number"
+                >面单余额：{{
+                  item.sheetAmount === undefined || item.sheetAmount === null ? '-' : item.sheetAmount
+                }}</view
+              >
             </view>
             <view v-if="item.status !== '0'" class="share-shop-sheet-col-right">
-              <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+              <radio
+                color="#0659EE"
+                style="transform:scale(0.7)"
+                :checked="item.checked"
+                @tap.stop.prevent="changeSelectSheet(item)"
+              />
             </view>
           </view>
           <view
@@ -80,7 +89,12 @@
                 >
               </view>
               <view class="share-shop-sheet-col-right">
-                <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+                <radio
+                  color="#0659EE"
+                  style="transform:scale(0.7)"
+                  :checked="item.checked"
+                  @tap.stop.prevent="changeSelectAccount(item)"
+                />
               </view>
             </view>
           </view>
@@ -181,6 +195,18 @@ export default {
   onLoad(options) {},
   onShow() {},
   methods: {
+    changeSelectAccount(item) {
+      console.log(item)
+      this.$nextTick(() => {
+        this.$set(item, 'checked', !item.checked)
+      })
+    },
+    changeSelectSheet(item) {
+      console.log(item)
+      this.$nextTick(() => {
+        this.$set(item, 'checked', !item.checked)
+      })
+    },
     hideMore() {
       this.otherShow = false
     },
