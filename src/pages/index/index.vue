@@ -394,6 +394,9 @@ export default {
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
       }
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchShareElectronicAccount) {
+        list.push(normal.miandangongxiang)
+      }
       return list
     },
     excusiveList() {
@@ -1536,7 +1539,7 @@ export default {
             if (res.status) {
               const result = res.result
               shareElectronicAccountApi({
-                shareType: 2,
+                shareType: result.shareType || 2,
                 useNickName: that.wxUser.nickName,
                 usePhotoUrl: that.wxUser.avatarUrl,
                 shareAccount: result.shareAccount,

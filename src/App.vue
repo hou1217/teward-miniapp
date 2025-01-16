@@ -1,4 +1,7 @@
 <script>
+// #ifdef H5
+import { initUserInfoFromApp } from '@/utils/userLogin'
+// #endif
 import { loadSystemInfo, loadRegionData } from '@/api/address'
 import STORAGE_KEY from '@/constants/storageKey'
 import { defaultSkinData } from '@/config/defaultSkin'
@@ -39,6 +42,9 @@ export default {
     // #endif
     // #ifdef  MP-WEIXIN
     this.loadSkinData()
+    // #endif
+    // #ifdef H5
+    initUserInfoFromApp()
     // #endif
   },
   onShow(options) {
@@ -537,5 +543,122 @@ button.open_type {
   background: #fff;
   color: #333;
   border: 1px solid #e5e5e5;
+}
+.platform-logo-1 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:b3b4c23283d741968e6ba3b4b1ce3c51.png')
+    no-repeat no-repeat center;
+}
+.platform-logo-6 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0fe63b822107455eb329186c839adf87.png')
+    no-repeat no-repeat center;
+}
+.platform-logo-5 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:c383010255f34d7db23735c887e3188d.png')
+    no-repeat no-repeat center;
+}
+.platform-logo-3 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/electornicType/jd-icon.png') no-repeat
+    no-repeat center;
+}
+.platform-logo-2 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:25304e3e662c4025a45f22fe864cb1ee.png')
+    no-repeat no-repeat center;
+}
+.platform-logo-7 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d825c022dfeb485b939d6c99f871582b.png')
+    no-repeat no-repeat center;
+}
+.platform-logo-4 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:a49d4b551b414493baed0cfc9147697e.png')
+    no-repeat no-repeat center;
+}
+.platform-logo-8 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:04122933646f4e6ba635614ecdbdbe79.png')
+    no-repeat no-repeat center;
+}
+.platform-logo-9 {
+  background: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:599f84096d574eeb9ef9fdd3ddd17127.png')
+    no-repeat no-repeat center;
+}
+.expressCompanyLogo-ZTO {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/zto.png');
+}
+.expressCompanyLogo-YT,
+.expressCompanyLogo-YTO {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/yt-icon.png');
+}
+.expressCompanyLogo-YD,
+.expressCompanyLogo-YUNDA {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/yd-icon.png');
+}
+.expressCompanyLogo-EMS {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/ems.png');
+}
+.expressCompanyLogo-BEST,
+.expressCompanyLogo-HTKY {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/bsht.png');
+}
+.expressCompanyLogo-SF {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/sf-icon.png');
+}
+.expressCompanyLogo-ST,
+.expressCompanyLogo-STO {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/st-icon.png');
+}
+.expressCompanyLogo-ZJS {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/zjs.png');
+}
+.expressCompanyLogo-DBKD {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/zjs.png');
+}
+.expressCompanyLogo-DBWL {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/DBWL.png');
+}
+.expressCompanyLogo-DNWL {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/DNWL.png');
+}
+.expressCompanyLogo-FWSY {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/FWSY.png');
+}
+.expressCompanyLogo-JD {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/JD-ICON.png');
+}
+.expressCompanyLogo-JT {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/JT-ICON.png');
+}
+.expressCompanyLogo-KYSY {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/KYSY.png');
+}
+.expressCompanyLogo-SNWL {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/SNWL.png');
+}
+.expressCompanyLogo-SURE {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/SURE.png');
+}
+.expressCompanyLogo-YSKD {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/YSKD.png');
+}
+.expressCompanyLogo-XFWL {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/XFWL.png');
+}
+.expressCompanyLogo-YCKY {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/YCKY.png');
+}
+.expressCompanyLogo-YZKDBG {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/YZKDBG.png');
+}
+.expressCompanyLogo-ZYKD {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/ZYKD.png');
+}
+.expressCompanyLogo-ZTOLL {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/expressCompany/ZTOLL.png');
+}
+view[class*=' expressCompanyLogo-'],
+view[class^='expressCompanyLogo-'] {
+  width: 20px;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100%;
 }
 </style>

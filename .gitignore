@@ -22,3 +22,7 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw*
+
+build/h5/*
+!build/h5/package.json
+!build/h5/package-lock.json
