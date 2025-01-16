@@ -22,7 +22,8 @@
                 <view class="platform-logo" :class="`platform-logo-` + item.eleSheetType"></view>
                 <view class="share-sheet-detail">
                   <view class="share-sheet-name"
-                    ><view>{{ item.shopName }}-{{ item.siteName || item.siteCode }}</view
+                    ><view class="share-sheet-name-text"
+                      >{{ item.expressName || '' }}{{ item.shopName || '' }}-{{ item.siteName || item.siteCode }}</view
                     ><view
                       class="share-sheet-status"
                       :class="item.shareStatus === 2 || item.shareStatus === 3 ? 'stop' : ''"
@@ -46,7 +47,9 @@
                 item.shareFrom === 2 ? '无限额' : !item.shareNum && item.shareNum !== 0 ? '-' : item.shareNum
               }}</view
             >
-            <view class="share-sheet-text">对方账号：{{ item.useRemark || item.shareUserName }} {{ item.mobile }}</view>
+            <view class="share-sheet-text"
+              >对方账号：{{ item.useRemark || item.shareUserName || '-' }} {{ item.mobile || '-' }}</view
+            >
             <view class="share-sheet-text">对方店铺：{{ item.useUserShopName || '-' }}</view>
           </view>
           <view class="btn-list">
@@ -481,6 +484,12 @@ export default {
               color: #1f2835;
               display: flex;
               justify-content: space-between;
+            }
+            .share-sheet-name-text {
+              flex: 1;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
             }
             .share-sheet-account {
               font-size: 24rpx;

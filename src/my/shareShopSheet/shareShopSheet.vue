@@ -23,10 +23,12 @@
         <view class="share-header">选择该店铺下的电子面单</view>
         <view class="share-shop-sheet-list">
           <view v-for="(item, index) in sheetList" :key="index" class="share-shop-sheet-col">
-            <view class="share-shop-sheet-col-left">
+            <view class="share-shop-sheet-col-left" :class="item.status === '0' ? 'disabled' : ''">
               <view class="sheet-name">
                 <view class="sheet-name-text"
-                  >{{ item.customerName || item.shopName }}-{{ item.siteName }}-{{ item.electronicAccount }}</view
+                  >{{ item.customerName || item.shopName }}-{{ item.siteName || item.siteCode }}-{{
+                    item.electronicAccount || item.vendorCode
+                  }}</view
                 >
                 <view v-if="item.status === '0'" class="tag">禁用</view></view
               >
@@ -212,6 +214,7 @@ export default {
     },
     shopSelectChange(item) {
       this.selectShop = item
+      this.sheetPageNum = 1
       this.getSheetList()
     },
     otherShopSelectChange(item) {
@@ -281,6 +284,13 @@ export default {
     },
     focusOtherInput(e) {
       console.log(e)
+      if (!this.selectShop || !this.selectShop.shopId) {
+        uni.showToast({
+          title: '请输入要共享的电子面单账号',
+          icon: 'none'
+        })
+        return
+      }
       uni.navigateTo({
         url: `/my/shareSearchShop/shareSearchShop?from=other&excludeShopId=${this.selectShop.shopId}&platform=${this.selectShop.paltformId}`
       })

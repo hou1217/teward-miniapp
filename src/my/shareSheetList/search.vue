@@ -39,7 +39,7 @@
         :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
         :style="{ height: selectH + 'rpx' }"
       >
-        <block v-if="isShaiXuan">
+        <view v-if="isShaiXuan">
           <view
             v-for="(item, index) in channelArr"
             :key="index"
@@ -55,32 +55,7 @@
               mode="aspectFit"
             />
           </view>
-        </block>
-        <!--        <block v-if="isInputSearch">-->
-        <!--          <view-->
-        <!--            v-for="(item, index) in searchList"-->
-        <!--            :key="index"-->
-        <!--            class="sheet-item"-->
-        <!--            :data-index="index"-->
-        <!--            @tap.stop="selectSheet(item)"-->
-        <!--          >-->
-        <!--            <image-->
-        <!--              class="platform-icon"-->
-        <!--              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"-->
-        <!--            ></image>-->
-        <!--            <view class="sheet-info">-->
-        <!--              <view class="sheet-name">刘璟瑶的小店啊-松江五部</view>-->
-        <!--              <view class="sheet-account">ZTO201691458630004 </view>-->
-        <!--            </view>-->
-        <!--            &lt;!&ndash;            <text class="tui-item-txt" :class="item.selected ? 'active' : ''">{{ item.name }}</text>&ndash;&gt;-->
-        <!--            &lt;!&ndash;            <image&ndash;&gt;-->
-        <!--            &lt;!&ndash;              v-if="item.selected"&ndash;&gt;-->
-        <!--            &lt;!&ndash;              class="tui-item-img"&ndash;&gt;-->
-        <!--            &lt;!&ndash;              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"&ndash;&gt;-->
-        <!--            &lt;!&ndash;              mode="aspectFit"&ndash;&gt;-->
-        <!--            &lt;!&ndash;            />&ndash;&gt;-->
-        <!--          </view>-->
-        <!--        </block>-->
+        </view>
       </view>
     </view>
     <view class="tui-dropdownlist-mask" :class="selectH > 0 ? 'tui-mask-show' : ''" @tap.stop="hideDropdownList"></view>
