@@ -166,19 +166,22 @@ export default {
           icon: 'none'
         })
         return
-      } else if (item.status !== '1' && item.eorderType === 4) {
+      }
+      if (item.status !== '1' && item.eorderType === 4) {
         uni.showToast({
           title: '该面单已终止合作，请选择可分享的面单',
           icon: 'none'
         })
         return
-      } else if (item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId) {
+      }
+      if (item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId) {
         uni.showToast({
           title: '该面单未授权，请选择可分享的面单',
           icon: 'none'
         })
         return
-      } else if (item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3) {
+      }
+      if (item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3) {
         uni.showToast({
           title: '该面单授权过期，请选择可分享的面单',
           icon: 'none'
