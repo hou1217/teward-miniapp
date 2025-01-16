@@ -96,8 +96,17 @@ export default {
         pageSize: 500
       }).then(res => {
         if (res.status) {
-          this.list = res.list
-          this.allList = res.list
+          this.list = res.list.filter(item => {
+            // 非过期数据
+            const isNotOverDate = new Date(item.overDate) > new Date()
+            // 线上平台
+            const isOnlinePlatform = !['OpenKDGJ', 'LocalOffline', 'JB'].includes(item.paltformId)
+            // 仅支持 淘宝（包括1688）、抖音、PDD、快手
+            const isSupport = ['TaoBao', 'ALi1688', 'LuBan', 'Pdd', 'KuaiShou'].includes(item.paltformId)
+
+            return isNotOverDate && isOnlinePlatform && isSupport
+          })
+          this.allList = [...this.list]
           console.log('this.list====', this.list)
           console.log('this.allList====', this.allList)
         } else {
