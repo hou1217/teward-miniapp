@@ -23,7 +23,8 @@ export const ENV_CONFIG = {
     },
     pcHost: 'https://yundadan.zto.com',
     yearShareUrl: 'https://yundadan-im-extend.zto.com/business-festival/index',
-    pageUrl: 'https://vip.zto.com'
+    pageUrl: 'https://vip.zto.com',
+    exstendH5: 'https://yundadan-im-extend.zto.com'
   },
   [CON_ENV.TEST]: {
     baseUrl: 'https://kdgjxcx.gw-test.ztosys.com',
@@ -47,6 +48,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
+    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.DEV]: {
@@ -71,6 +73,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
+    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.BASE]: {
@@ -95,6 +98,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
+    exstendH5: 'https://base-exsteward-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.TEST3]: {
@@ -118,6 +122,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan2.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
+    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.MOCK]: {
@@ -141,6 +146,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
+    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.PRE]: {
@@ -163,6 +169,7 @@ export const ENV_CONFIG = {
     },
     pcHost: 'https://yundadan.zto.com',
     yearShareUrl: 'https://yundadan-im-extend.zto.com/business-festival/index',
+    exstendH5: 'https://yundadan-im-extend.zto.com',
     pageUrl: 'https://vip.zto.com'
   }
 }[env.env]

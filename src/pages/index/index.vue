@@ -262,7 +262,7 @@
     </view>
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
-    <zto-protocol-confirm :pre="pageName"></zto-protocol-confirm>
+    <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
   </view>
 </template>
 
@@ -1784,6 +1784,7 @@ export default {
       }).then(res => {
         if (res.status && res.result) {
           uni.setStorageSync('serverProtocolVersion', res.result)
+          this.$refs.ztoProtocolConfirm.initData()
         }
       })
     }
