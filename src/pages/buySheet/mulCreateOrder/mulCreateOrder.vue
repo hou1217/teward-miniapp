@@ -334,7 +334,7 @@ export default {
       platfrom: getPlatform(),
       PAY_TYPE,
       isCommonCountSwitch: false,
-      numList: [20, 500, 1000, 5000], // 充值单位
+      numList: [500, 1000, 2000, 5000, 10000], // 充值单位
       numChecked: null, // 选中的充值单位
       numListChecked: null,
       offLinePayTyper: 1,
