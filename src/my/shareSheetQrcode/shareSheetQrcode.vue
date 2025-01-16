@@ -1,7 +1,7 @@
 <template>
   <view class="shareFaceAccount">
     <view class="accountQRCodeBox">
-      <image :src="qRCodeImage" class="accountQRImage"></image>
+      <image :src="qRCodeImageBase64" class="accountQRImage"></image>
       <view class="qrCodePrompt">他人扫码即可加入共享账号</view>
       <view class="qrCodePrompt">二维码有效时间（{{ expireDate }}前）</view>
     </view>
@@ -50,13 +50,18 @@ export default {
   onLoad(options) {
     console.log(options)
     this.url = decodeURIComponent(options.url)
-    this.qRCodeImageBase64 = `data:image/png;base64,${decodeURIComponent(options.wechatCode)}`
+    this.expireDate = decodeURIComponent(options.expireDate)
+    try {
+      const wechatCode = uni.getStorageSync('SHARE_QRCODE_BASE64_KEY')
+      this.qRCodeImageBase64 = `data:image/png;base64,${wechatCode}`
+    } catch (e) {}
+    // #ifdef MP-WEIXIN
     const base64Data = this.qRCodeImageBase64.replace(/[\r\n]/g, '')
     base64src(base64Data, data => {
       console.log(data, 111111)
       this.qRCodeImage = data
-      this.expireDate = decodeURIComponent(options.expireDate)
     })
+    // #enfid
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -98,34 +103,6 @@ export default {
         })
         .then(res => {})
         .catch(err => {})
-      // uni.downloadFile({
-      //   filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
-      //   url: this.qRCodeImage, // 下载url
-      //   success(downloadRes) {
-      //     console.log('downloadFile downloadRes', downloadRes)
-      //     console.log('fileName', fileName)
-      //     // 下载完成后转发
-      //     uni.shareFileMessage({
-      //       filePath: downloadRes.filePath,
-      //       fileName,
-      //       success() {},
-      //       fail: console.error
-      //     })
-      //     // uni.showModal({
-      //     //   title: '文件分享',
-      //     //   content: '下载完成后分享',
-      //     //   confirmText: '分享',
-      //     //   showCancel: true,
-      //     //   confirmColor: '#0659EE',
-      //     //   success(res) {
-      //     //     if (res.confirm) {
-      //     //     } else if (res.cancel) {
-      //     //     }
-      //     //   }
-      //     // })
-      //   },
-      //   fail: console.error
-      // })
     },
     shareUrl() {
       this.$GShare.shareUMin({

@@ -274,10 +274,11 @@ export default {
       }).then(res => {
         uni.hideLoading({ noConflict: true })
         if (res.status) {
+          uni.setStorageSync('SHARE_QRCODE_BASE64_KEY', res.result.wechatCode)
           uni.navigateTo({
-            url: `/my/shareSheetQrcode/shareSheetQrcode?wechatCode=${res.result.wechatCode}&expireDate=${
-              res.result.expireDate
-            }&url=${encodeURIComponent(res.result.pathQuery)}`
+            url: `/my/shareSheetQrcode/shareSheetQrcode?expireDate=${res.result.expireDate}&url=${encodeURIComponent(
+              res.result.pathQuery
+            )}`
           })
         } else {
           uni.showToast({
