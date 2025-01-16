@@ -1,5 +1,5 @@
 // #ifdef H5
-import { ZMemoryStore } from '@zto/zmini-sdk'
+import * as GUser from '@/bridge-sdk/module/user'
 // #endif
 import { wxGetUserInfo, miniappLogin, wxLogin, alipayLogin, grayApi } from '@/utils/service'
 import { dto } from '@/utils/userDto.js'
@@ -90,11 +90,9 @@ const setLoginInfosFromStorage = async params => {
 export const initUserInfoFromApp = () => {
   return new Promise(resolve => {
     console.log('initUserInfo start')
-    ZMemoryStore.get('APP_USER_INFO', (data, error) => {
-      console.log('initUserInfo end', data, error)
-      if (!error && data) {
-        const result = JSON.parse(data)
-        console.log('APP_USER_INFO =>', result)
+    GUser.getUserInfo()
+      .then(result => {
+        console.log('GUser.getUserInfo =>', result)
         miniappLogin(
           {},
           new Promise(resolve =>
@@ -105,10 +103,10 @@ export const initUserInfoFromApp = () => {
           )
         )
         resolve(true)
-      } else {
+      })
+      .catch(() => {
         resolve(false)
-      }
-    })
+      })
   })
 }
 // #endif
