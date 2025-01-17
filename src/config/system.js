@@ -48,7 +48,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
-    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
+    exstendH5: 'https://yundadan-im-extend.zto.com',
     TAG
   },
   [CON_ENV.DEV]: {
