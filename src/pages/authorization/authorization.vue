@@ -121,7 +121,7 @@ export default {
     },
     registerProtocol() {
       uni.navigateTo({
-        url: '/pages/index/page/h5view/h5view?url=https://yundadan-im-extend.zto.com/registerProtocol.html'
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/registerProtocol.html`)}`
       })
     },
     /**

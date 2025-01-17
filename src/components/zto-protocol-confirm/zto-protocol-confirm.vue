@@ -9,7 +9,7 @@
                 >亲爱的用户，感谢您一直以来的支持！为了更好地保护您的权益，同时遵守相关监管要求，在使用中通快递之前<span
                   class="bold"
                   >，请您务必仔细阅读、充分理解<span class="link" @tap.stop="goRegisterProtocol"
-                    >《中通会员注册服务协议》</span
+                    >《中通快递用户注册服务协议》</span
                   >及<span class="link" @tap="goPrivacyProtocol">《中通快递隐私政策》</span
                   >的条款内容后再点击同意。</span
                 ></view
@@ -30,7 +30,7 @@
               >
               <view class="popup-protocol">
                 点击同意即表示您已阅读并同意<text class="link" @tap.stop="goRegisterProtocol"
-                  >《中通会员注册服务协议》</text
+                  >《中通快递用户注册服务协议》</text
                 >及<text class="link" @tap.stop="goPrivacyProtocol">《中通快递隐私政策》</text>条款
               </view>
             </scroll-view>
@@ -179,7 +179,7 @@ export default {
     goRegisterProtocol() {
       console.log('----goRegisterProtocol')
       uni.navigateTo({
-        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/user-protocol.html`)}`
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/registerProtocol.html`)}`
       })
     },
     goPrivacyProtocol() {

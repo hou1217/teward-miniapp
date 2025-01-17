@@ -136,7 +136,7 @@
     </view>
 
     <view class="protocol" @tap.stop="handleClickPolicy">
-      <view class="user-register link">《中通会员注册服务协议》</view>
+      <view class="user-register link">《中通快递用户注册服务协议》</view>
       和
       <view class="privacy-policy link">《中通快递隐私政策》</view>
     </view>
