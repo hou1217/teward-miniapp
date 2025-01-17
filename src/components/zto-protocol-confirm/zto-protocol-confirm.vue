@@ -124,7 +124,7 @@ export default {
   },
   methods: {
     initData() {
-      const isAgree = uni.getStorageSync('isAgreeProtocolConfirm') || true
+      const isAgree = uni.getStorageSync('isAgreeProtocolConfirm')
       if (isAgree) {
         const oldVersion = uni.getStorageSync('agreeProtocolVersion')
         const PROTOCOL_VERSION = uni.getStorageSync('serverProtocolVersion')
