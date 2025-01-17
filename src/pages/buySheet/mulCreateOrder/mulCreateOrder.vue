@@ -6,43 +6,37 @@
 <template>
   <view class="sheet">
     <view class="sheet-form">
-      <view class="common-item">
-        <view class="common-item-left">本次面单充值相同数量</view>
-        <view class="common-item-right">
-          <zto-switch :checked="isCommonCountSwitch" @change="changeSwitch"></zto-switch>
-        </view>
-      </view>
-      <view v-if="isCommonCountSwitch" class="sheet-type">
-        <view class="num-input-box">
-          <view class="type-title">充值数量</view>
-          <input
-            v-model="numText"
-            type="number"
-            class="num-input"
-            maxlength="10"
-            placeholder="请输入充值数量"
-            placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
-            @focus="inputFocus(10)"
-            @blur="changeNum(10)"
-            @input="clearNotNum($event, 10)"
-          />
-          <view v-if="numText" class="cancel-wrap" @tap="clearWaybill(10)">
-            <image
-              class="close-img"
-              src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
-              mode="aspectFit"
-            />
-          </view>
-          <view class="num-unit">单</view>
-        </view>
+      <view class="sheet-type">
+        <view class="type-title">批量设置充值数量(单)</view>
         <view class="num-list">
           <view
             v-for="(item, index) in numList"
             :key="index"
             class="num-item"
-            :class="{ checked: numChecked === item }"
+            :class="{ checked: numListChecked === item }"
             @tap="checkNum(item)"
-            >{{ item }}单
+            >{{ item }}
+          </view>
+          <view class="num-item num-item-input">
+            <input
+              v-model="numText"
+              type="number"
+              class="num-input-other"
+              :class="numText ? 'num-item-input-pad' : ''"
+              maxlength="10"
+              placeholder="其他数量"
+              placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
+              @focus="inputFocus(10)"
+              @blur="changeNum(10)"
+              @input="clearNotNum($event, 10)"
+            />
+            <view v-if="numText" class="cancel-wrap" @tap="clearWaybill(10)">
+              <image
+                class="close-img"
+                src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+                mode="aspectFit"
+              />
+            </view>
           </view>
         </view>
       </view>
@@ -69,27 +63,29 @@
           <view class="type-value-he facesheettext">{{ item.contractSubject }}</view>
         </view>
       </view>
-      <view class="num-input-box">
-        <view class="type-title">充值数量</view>
-        <input
-          v-model="item.numText"
-          type="number"
-          class="num-input-other"
-          maxlength="10"
-          placeholder="请输入充值数量"
-          placeholder-style="color:#C2C4C8;font-weight:400;font-size:32rpx;"
-          @focus="inputFocus(index)"
-          @blur="changeNum(index)"
-          @input="clearNotNum($event, index)"
-        />
-        <view v-if="item.numText" class="cancel-wrap" @tap="clearWaybill(index)">
-          <image
-            class="close-img"
-            src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
-            mode="aspectFit"
+      <view class="num-input-box otherHeight">
+        <view class="num-input-box-sub">
+          <view class="type-title">充值数量</view>
+          <input
+            v-model="item.numText"
+            type="number"
+            class="num-input-other"
+            maxlength="10"
+            placeholder="请输入充值数量"
+            placeholder-style="color:#C2C4C8;font-weight:400;font-size:32rpx;"
+            @focus="inputFocus(index)"
+            @blur="changeNum(index)"
+            @input="clearNotNum($event, index)"
           />
+          <view v-if="item.numText" class="cancel-wrap" @tap="clearWaybill(index)">
+            <image
+              class="close-img"
+              src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+              mode="aspectFit"
+            />
+          </view>
+          <view class="num-unit">单</view>
         </view>
-        <view class="num-unit">单</view>
 
         <!-- <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
         <view v-else-if="showNumTipsOne" class="num-tips"
@@ -338,8 +334,9 @@ export default {
       platfrom: getPlatform(),
       PAY_TYPE,
       isCommonCountSwitch: false,
-      numList: [20, 500, 1000, 5000], // 充值单位
+      numList: [500, 1000, 2000, 5000, 10000], // 充值单位
       numChecked: null, // 选中的充值单位
+      numListChecked: null,
       offLinePayTyper: 1,
       sheetAmount: {}, // 应付金额
       agreementChecked: false, // 协议状态
@@ -631,8 +628,9 @@ export default {
     },
     // 选中充值单位
     checkNum(value) {
+      this.numListChecked = value
       this.numChecked = value
-      this.numText = value
+      this.numText = null
 
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
       let tempItem = ''
@@ -640,12 +638,23 @@ export default {
         let errorTips = ''
         let numText = ''
         let color = ''
+        let sheetAmount = item.sheetAmount
+        if (item.sheetAmount === '--' || (!item.sheetAmount && item.sheetAmount !== 0)) {
+          sheetAmount = 0
+        }
         if (parseInt(value) < item.minBuyCount) {
-          errorTips = `购买数量不能低于${item.minBuyCount}单`
+          errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
           numText = parseInt(value)
           color = '#F5242D'
         } else if (parseInt(value) > item.maxBuyCount) {
-          errorTips = `购买数量不能高于${item.maxBuyCount}单`
+          errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
+          numText = parseInt(value)
+          color = '#F5242D'
+        } else if (
+          parseInt(item.maxAvailableStock) &&
+          parseInt(value) + parseInt(sheetAmount) > item.maxAvailableStock
+        ) {
+          errorTips = `网点设置的最大可用库存余额上限是${item.maxAvailableStock}，请调整充值数量`
           numText = parseInt(value)
           color = '#F5242D'
         } else {
@@ -693,13 +702,23 @@ export default {
         const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
         const item = mulSheetCheckedAccountArr[index]
         if (item.numText) {
+          let sheetAmount = item.sheetAmount
+          if (item.sheetAmount === '--' || (!item.sheetAmount && item.sheetAmount !== 0)) {
+            sheetAmount = 0
+          }
           if (parseInt(item.numText) < item.minBuyCount) {
-            errorTips = `购买数量不能低于${item.minBuyCount}单`
+            errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
             numText = parseInt(item.numText)
             color = '#F5242D'
-          }
-          if (parseInt(item.numText) > item.maxBuyCount) {
-            errorTips = `购买数量不能高于${item.maxBuyCount}单`
+          } else if (parseInt(item.numText) > item.maxBuyCount) {
+            errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
+            numText = parseInt(item.numText)
+            color = '#F5242D'
+          } else if (
+            parseInt(item.maxAvailableStock) &&
+            parseInt(item.numText) + parseInt(sheetAmount) > item.maxAvailableStock
+          ) {
+            errorTips = `网点设置的最大可用库存余额上限是${item.maxAvailableStock}，请调整充值数量`
             numText = parseInt(item.numText)
             color = '#F5242D'
           }
@@ -733,18 +752,29 @@ export default {
         let errorTips = ''
         let numText = ''
         let color = ''
+        let sheetAmount = item.sheetAmount
+        if (item.sheetAmount === '--' || (!item.sheetAmount && item.sheetAmount !== 0)) {
+          sheetAmount = 0
+        }
         if (item.numText) {
           if (parseInt(item.numText) < item.minBuyCount) {
-            errorTips = `购买数量不能低于${item.minBuyCount}单`
+            errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
             numText = parseInt(item.numText)
             isError = true
             color = '#F5242D'
-          }
-          if (parseInt(item.numText) > item.maxBuyCount) {
-            errorTips = `购买数量不能高于${item.maxBuyCount}单`
+          } else if (parseInt(item.numText) > item.maxBuyCount) {
+            errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
             numText = parseInt(item.numText)
             isError = true
             color = '#F5242D'
+          } else if (
+            parseInt(item.maxAvailableStock) &&
+            parseInt(item.numText) + parseInt(sheetAmount) > item.maxAvailableStock
+          ) {
+            errorTips = `网点设置的最大可用库存余额上限是${item.maxAvailableStock}，请调整充值数量`
+            numText = parseInt(item.numText)
+            color = '#F5242D'
+            isError = true
           }
           numText = parseInt(item.numText)
         } else {
@@ -774,6 +804,7 @@ export default {
       const numText = e.detail.value
       if (index === 10) {
         this.$nextTick(() => {
+          this.numListChecked = null
           this.numChecked = null
           this.numText = numText.replace(/[^0-9]/gi, '')
         })
@@ -795,6 +826,7 @@ export default {
       if (index === 10) {
         this.numText = ''
         this.numChecked = null
+        this.numListChecked = null
         const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
         mulSheetCheckedAccountArr.forEach((item, index) => {
           item.numText = ''
@@ -854,12 +886,21 @@ export default {
         }
 
         if (!Number.isNaN(el.numText) && (el.numText || parseInt(el.numText) === 0)) {
-          if (parseInt(el.numText) < el.minBuyCount) {
-            el.errorTips = `购买数量不能低于${el.minBuyCount}单`
-            el.color = '#F5242D'
+          let sheetAmount = el.sheetAmount
+          if (el.sheetAmount === '--' || (!el.sheetAmount && el.sheetAmount !== 0)) {
+            sheetAmount = 0
           }
-          if (parseInt(el.numText) > el.maxBuyCount) {
-            el.errorTips = `购买数量不能高于${el.maxBuyCount}单`
+          if (parseInt(el.numText) < el.minBuyCount) {
+            el.errorTips = `购买数量不能低于${el.minBuyCount}个，如需调整请联系网点处理`
+            el.color = '#F5242D'
+          } else if (parseInt(el.numText) > el.maxBuyCount) {
+            el.errorTips = `今日购买额度剩余${el.maxBuyCount}单，如需提高购买额度请联系网点处理`
+            el.color = '#F5242D'
+          } else if (
+            parseInt(el.maxAvailableStock) &&
+            parseInt(el.numText) + parseInt(sheetAmount) > el.maxAvailableStock
+          ) {
+            el.errorTips = `网点设置的最大可用库存余额上限是${el.maxAvailableStock}，请调整充值数量`
             el.color = '#F5242D'
           }
         }
@@ -868,17 +909,22 @@ export default {
           this.offLinePayTyper = 1
         })
         if (!Number.isNaN(el.numText) && (el.numText || parseInt(el.numText) === 0)) {
+          let sheetAmount = el.sheetAmount
+          if (el.sheetAmount === '--' || (!el.sheetAmount && el.sheetAmount !== 0)) {
+            sheetAmount = 0
+          }
           if (parseInt(el.numText) < el.minBuyCount) {
-            el.errorTips = `购买数量不能低于${el.minBuyCount}单`
+            el.errorTips = `购买数量不能低于${el.minBuyCount}个，如需调整请联系网点处理`
             el.color = '#F5242D'
-          }
-          if (parseInt(el.numText) > el.maxBuyCount) {
-            el.errorTips = `购买数量不能高于${el.maxBuyCount}单`
+          } else if (parseInt(el.numText) > el.maxBuyCount) {
+            el.errorTips = `今日购买额度剩余${el.maxBuyCount}单，如需提高购买额度请联系网点处理`
             el.color = '#F5242D'
-          }
-          if (parseInt(el.numText) >= el.minBuyCount && parseInt(el.numText) <= el.maxBuyCount) {
-            el.errorTips = ''
-            el.color = ''
+          } else if (
+            parseInt(el.maxAvailableStock) &&
+            parseInt(el.numText) + parseInt(sheetAmount) > el.maxAvailableStock
+          ) {
+            el.errorTips = `网点设置的最大可用库存余额上限是${el.maxAvailableStock}，请调整充值数量`
+            el.color = '#F5242D'
           }
         } else {
           el.errorTips = ''
@@ -903,7 +949,8 @@ export default {
         if (
           !item.numText ||
           item.errorTips.indexOf('购买数量不能低于') !== -1 ||
-          item.errorTips.indexOf('购买数量不能高于') !== -1
+          item.errorTips.indexOf('购买数量不能高于') !== -1 ||
+          item.errorTips.indexOf('网点设置的最大可用库存余额上限是') !== -1
         ) {
           isHasQuantity = false
         }
@@ -1211,13 +1258,11 @@ export default {
         showTip('请选择支付方式后再提交', '', 2000)
         return false
       }
-      console.log('--000')
       // 核对全面面单是否符合最大最小值
       if (this.checkErrorTip().isError) {
-        showTip('购买数量不能小于最小值，大于最大值', '', 2000)
+        showTip('购买数量不能小于最小值，大于最大值或大于网点设置的最大可用库存余额上限', '', 2000)
         return false
       }
-      console.log('--001')
       for (let index = 0; index < this.mulSheetCheckedAccountArr.length; index++) {
         const element = this.mulSheetCheckedAccountArr[index]
         if (!element.siteCode) {
@@ -1237,9 +1282,10 @@ export default {
         }
         if (
           element.errorTips.indexOf('购买数量不能低于') !== -1 ||
-          element.errorTips.indexOf('购买数量不能高于') !== -1
+          element.errorTips.indexOf('购买数量不能高于') !== -1 ||
+          element.errorTips.indexOf('网点设置的最大可用库存余额上限') !== -1
         ) {
-          msg = '购买数量不能小于最小值，大于最大值'
+          msg = '购买数量不能小于最小值，大于最大值或大于网点设置的最大可用库存余额上限'
           flag = false
           break
         }
