@@ -74,43 +74,42 @@
             !sheetCheckedAccount.eleNo
         }"
       >
-        <view class="type-title">充值数量</view>
-
-        <view class="num-input-box">
-          <input
-            v-model="numText"
-            type="number"
-            class="num-input"
-            maxlength="10"
-            placeholder="请输入充值数量"
-            placeholder-style="color:#C2C4C8;font-weight:400;font-size:36rpx;"
-            @focus="inputFocus"
-            @blur="changeNum"
-            @input="clearNotNum"
-          />
-          <view v-if="numText" class="cancel-wrap" @tap="clearWaybill">
-            <image
-              class="close-img"
-              src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
-              mode="aspectFit"
-            />
-          </view>
-          <view class="num-unit">单</view>
-          <view v-if="showNumTipsOne" class="num-tips"
-            >网点面单余额不足，只支持使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}</view
-          >
-          <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
-        </view>
+        <view class="type-title">充值数量(单)</view>
         <view class="num-list">
           <view
             v-for="(item, index) in numList"
             :key="index"
             class="num-item"
-            :class="{ checked: numChecked === item }"
+            :class="{ checked: numListChecked === item }"
             @tap="checkNum(item)"
-            >{{ item }}单
+            >{{ item }}
+          </view>
+          <view class="num-item num-item-input">
+            <input
+              v-model="numText"
+              type="number"
+              class="num-input-other"
+              :class="numText ? 'num-item-input-pad' : ''"
+              maxlength="10"
+              placeholder="其他数量"
+              placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
+              @focus="inputFocus"
+              @blur="changeNum"
+              @input="clearNotNum"
+            />
+            <view v-if="numText" class="cancel-wrap" @tap="clearWaybill">
+              <image
+                class="close-img"
+                src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+                mode="aspectFit"
+              />
+            </view>
           </view>
         </view>
+        <view v-if="showNumTipsOne" class="num-tips"
+          >网点面单余额不足，只支持使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}</view
+        >
+        <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
       </view>
     </view>
     <view class="sheet-paytype">
@@ -218,13 +217,17 @@
           }"
         ></view>
       </view>
-      <view v-if="platfrom === 'weixin'" class="paytype-box paytype-box-gray" @tap="onClickApliy">
+      <view
+        v-if="platfrom === 'weixin' && payPriceSite.settlementMode !== PAY_TYPE.OFFLINEMONTHLY"
+        class="paytype-box paytype-box-gray"
+        @tap="onClickApliy"
+      >
         <view class="paytype-icon alipay-gray"></view>
         <view class="paytype-name">
           <view class="paytype-name-top">
             <span class="pay-name-left _span">支付宝</span>
             <span class="tag-item _span hot">0手续费</span>
-            <span class="tag-item _span">无法使用</span>
+            <span class="tag-item _span">仅支持在支付宝中使用</span>
           </view>
         </view>
         <view class="paytype-icon noselect"></view>
@@ -372,9 +375,10 @@ export default {
       realMobile: '', // 已认证的手机号
       agreementChecked: false, // 协议状态
       pricePopupSwitch: false, // 金额详情弹窗开关状态
-      numList: [20, 500, 1000, 5000], // 充值单位
+      numList: [500, 1000, 2000, 5000, 10000], // 充值单位
       numChecked: null, // 选中的充值单位
       numText: '', // 输入的充值单位
+      numListChecked: null, //
       sheetAmount: null, // 应付金额
       firstClickMobile: true, // 是否首次点击手机号tab
       sheetListByMobile: [], // 面单列表 - 手机号查单
@@ -765,6 +769,7 @@ export default {
       const numText = e.detail.value
       this.$nextTick(() => {
         this.numChecked = null
+        this.numListChecked = null
         this.numText = numText.replace(/[^0-9]/gi, '')
       })
     },
@@ -791,6 +796,7 @@ export default {
     clearNumAndPrice() {
       this.sheetAmount = null
       this.numChecked = null
+      this.numListChecked = null
       this.numText = ''
     },
     updateContractSubject() {
@@ -807,23 +813,35 @@ export default {
       const payPrice = this.getPayPrice()
       let errorTips = ''
       let isError = false
+      let sheetAmount = payPrice.sheetAmount
+      if (payPrice.sheetAmount === '--' || (!payPrice.sheetAmount && payPrice.sheetAmount !== 0)) {
+        sheetAmount = 0
+      }
       if (parseInt(item) < payPrice.minBuyCount) {
         errorTips = `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`
         isError = true
-      }
-      if (parseInt(item) > payPrice.maxBuyCount) {
+      } else if (parseInt(item) > payPrice.maxBuyCount) {
         errorTips = `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`
+        isError = true
+      } else if (
+        parseInt(payPrice.maxAvailableStock) &&
+        parseInt(item) + parseInt(sheetAmount) > payPrice.maxAvailableStock
+      ) {
+        errorTips = `网点设置的最大可用库存余额上限是${payPrice.maxAvailableStock}，请调整充值数量`
         isError = true
       }
       if (isError) {
         this.showMsgAlert(errorTips)
         return
       }
-      this.numText = item
-      this.numChecked = item
-      this.validateSiteAmountIsNotEnough()
+      this.numText = ''
+      this.$nextTick(() => {
+        this.numListChecked = item
+        this.numChecked = item
+        this.validateSiteAmountIsNotEnough()
 
-      this.getAmount()
+        this.getAmount()
+      })
     },
     validateSiteAmountIsNotEnough() {
       if (this.payPriceSite && this.payPriceSite.payTypeList) {
@@ -851,12 +869,22 @@ export default {
         const payPrice = this.getPayPrice()
         let errorTips = ''
         let isError = false
+        let sheetAmount = payPrice.sheetAmount
+        if (payPrice.sheetAmount === '--' || (!payPrice.sheetAmount && payPrice.sheetAmount !== 0)) {
+          sheetAmount = 0
+        }
+
         if (parseInt(this.numText) < payPrice.minBuyCount) {
           errorTips = `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`
           isError = true
-        }
-        if (parseInt(this.numText) > payPrice.maxBuyCount) {
+        } else if (parseInt(this.numText) > payPrice.maxBuyCount) {
           errorTips = `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`
+          isError = true
+        } else if (
+          parseInt(payPrice.maxAvailableStock) &&
+          parseInt(this.numText) + parseInt(sheetAmount) > payPrice.maxAvailableStock
+        ) {
+          errorTips = `网点设置的最大可用库存余额上限是${payPrice.maxAvailableStock}，请调整充值数量`
           isError = true
         }
         if (isError) {
@@ -864,10 +892,12 @@ export default {
           this.clearNumAndPrice()
           return
         }
+        this.numListChecked = null
         this.numChecked = parseInt(this.numText)
         this.validateSiteAmountIsNotEnough()
       } else {
         this.numChecked = null
+        this.numListChecked = null
         // 清空应付金额
         this.sheetAmount = null
       }
@@ -964,8 +994,8 @@ export default {
         return { ...ele }
       })
       // console.log('----tempPayTypeData:', tempPayTypeData)
-      console.log('----isSiteAmountsNotEnough:', isSiteAmountsNotEnough)
-      console.log('----isBalanceSmallPayType:', isBalanceSmallPayType)
+      // console.log('----isSiteAmountsNotEnough:', isSiteAmountsNotEnough)
+      // console.log('----isBalanceSmallPayType:', isBalanceSmallPayType)
       payPriceSite.payTypeList = tempPayTypeData
       this.SET_PAY_PRICE_SITE(payPriceSite)
       // 钱包、预支付钱包不满足
@@ -1891,7 +1921,7 @@ export default {
         this.SET_PAY_PRICE_SITE(payPriceSite)
       }
     },
-    getQueryBalance() {
+    getQueryBalance(row) {
       const postData = {
         electronicAccount: this.sheetCheckedAccount?.eleNo,
         siteCode: this.sheetCheckedAccount?.siteCode,

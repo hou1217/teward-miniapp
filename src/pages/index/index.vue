@@ -1540,6 +1540,7 @@ export default {
               const result = res.result
               shareElectronicAccountApi({
                 shareType: result.shareType || 2,
+                shareAmount: result.shareType === 1 ? result.shareAmount : null,
                 useNickName: that.wxUser.nickName,
                 usePhotoUrl: that.wxUser.avatarUrl,
                 shareAccount: result.shareAccount,

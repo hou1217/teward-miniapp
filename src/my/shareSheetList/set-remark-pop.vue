@@ -42,20 +42,13 @@ export default {
   },
   methods: {
     save() {
-      if (this.shareType === 1 && (this.number === '' || this.number === 0)) {
-        uni.showToast({
-          title: '请输入额度数量',
-          icon: 'none'
-        })
-        return
-      }
       uni.showLoading({
         mask: true
       })
       const params = {
         electronicAccount: this.model.electricCode,
         shareAccount: this.model.shareUserName,
-        shareAmount: this.model.shareNum,
+        shareAmount: 0,
         shareType: this.model.shareFrom,
         remark: this.remark,
         // 电子面单带出的信息, 页面上不显示
