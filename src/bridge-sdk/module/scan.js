@@ -10,7 +10,7 @@ import * as zmini from '@zto/zmini-sdk'
 export const scanCode = function(params = {}) {
   return new Promise((resolve, reject) => {
     // #ifdef H5
-    zmini.call(`ZMScan.scanCode`, params, (data, error) => {
+    zmini.call(`GScan.scanCode`, params, (data, error) => {
       if (error) {
         reject(error)
       } else {
