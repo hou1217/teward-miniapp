@@ -4,12 +4,13 @@ import * as zmini from '@zto/zmini-sdk'
 
 /**
  * 分享文件
- * @param filePath 文件地址
+ * @param filePath 文件地址, 优先级高于fileUrl
+ * @param fileUrl 文件网络地址
  * @param fileName 文件名, APP/H5 必传
  * @param params 其余参数
  * @returns {Promise<unknown>}
  */
-export const shareFile = function({ filePath = '', fileName = '', ...params } = {}) {
+export const shareFile = function({ filePath = '', fileUrl = '', fileName = '', ...params } = {}) {
   console.log('GShare shareFile ', params)
   return new Promise((resolve, reject) => {
     // #ifdef H5
