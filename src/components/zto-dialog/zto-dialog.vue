@@ -1,5 +1,5 @@
 <template>
-  <uni-popup ref="dialog" type="center" :maskClick="maskClick" @change="handleChange">
+  <uni-popup ref="dialog" type="center" :zIndex="zIndex ? zIndex : null" :maskClick="maskClick" @change="handleChange">
     <view class="zto-dialog">
       <view v-if="isShowIcon && isShowTitle && $slots.iconshot" class="title">
         <!-- 标题左边小icon -->
@@ -15,7 +15,7 @@
       <!-- 有标题没有icon -->
       <view v-else-if="!isShowIcon && isShowTitle" class="title">
         <view class="text">{{ title || '' }}</view>
-        <view class="close-btn" v-if="showClose" @click="closeBtn">
+        <view v-if="showClose" class="close-btn" @click="closeBtn">
           <image
             class="close-gray"
             src="https://fscdn.zto.com/fs21/M03/F8/BE/CgRRhWIFx82AJcFgAAABOkAbJiE260.png"
@@ -84,6 +84,15 @@ export default {
     showClose: {
       type: Boolean,
       default: false
+    },
+    // 层级
+    zIndex: {
+      type: String,
+      default: ''
+    },
+    manualClose: {
+      type: Boolean,
+      default: false
     }
   },
   methods: {
@@ -103,7 +112,9 @@ export default {
       }
     },
     triggerEvent(item) {
-      this.close()
+      if (!this.manualClose) {
+        this.close()
+      }
       if (item && item.event) {
         this.$emit(item.event)
       }
