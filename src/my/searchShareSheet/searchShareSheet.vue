@@ -120,7 +120,7 @@ export default {
     // 扫一扫
     onCodeScan() {
       this.$GScan
-        .scanCode()
+        .scanCode({ type: 2 })
         .then(res => {
           console.log('res: ', res)
           if (res.errMsg != 'scanCode:ok') {

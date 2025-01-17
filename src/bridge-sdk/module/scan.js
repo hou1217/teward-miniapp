@@ -4,13 +4,13 @@ import * as zmini from '@zto/zmini-sdk'
 
 /**
  * 扫描二维码/条形码
- * @param params 暂时无用
+ * @param type 扫描类型 0：二维码/条形码 1：二维码 2：条形码
  * @returns {Promise<unknown>}
  */
-export const scanCode = function(params = {}) {
+export const scanCode = function({ type } = {}) {
   return new Promise((resolve, reject) => {
     // #ifdef H5
-    zmini.call(`GScan.scanCode`, params, (data, error) => {
+    zmini.call(`GScan.scanCode`, { type }, (data, error) => {
       if (error) {
         reject(error)
       } else {
