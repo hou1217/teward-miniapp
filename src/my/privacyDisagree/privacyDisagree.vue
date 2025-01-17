@@ -6,7 +6,7 @@
           >在您注册/登录成为中通快递用户的过程中，您需要通过点击同意的形式在线签署<text
             class="link"
             @tap="goRegisterProtocol"
-            >《中通会员注册服务协议》</text
+            >《中通快递用户注册服务协议》</text
           >、<text class="link" @tap="goPrivacyProtocol">《中通快递隐私政策》</text
           ><text class="bold"
             >，请您务必仔细阅读、充分理解条款内容后再点击同意（尤其是以粗体并下划线标识的条款，因为这些条款可能会明确您应履行的义务或对您的权利有所限制）。</text
@@ -19,11 +19,8 @@
         >
       </view>
       <view class="protocol-wrap">
-        点击同意即表示您已阅读并同意<text class="link" @tap="goRegisterProtocol">《中通会员注册服务协议》</text>与<text
-          class="link"
-          @tap="goPrivacyProtocol"
-          >《中通快递隐私政策》</text
-        >。
+        点击同意即表示您已阅读并同意<text class="link" @tap="goRegisterProtocol">《中通快递用户注册服务协议》</text
+        >与<text class="link" @tap="goPrivacyProtocol">《中通快递隐私政策》</text>。
       </view>
     </view>
     <view class="footer">
