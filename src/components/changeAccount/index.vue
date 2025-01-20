@@ -542,7 +542,7 @@ export default {
      */
     openAgreement() {
       uni.navigateTo({
-        url: '/pagesActivity/privacyPolicy/privacyPolicy'
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/privacy-policy.html`)}`
       })
     },
     registerProtocol() {

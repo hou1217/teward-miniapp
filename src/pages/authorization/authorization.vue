@@ -51,6 +51,7 @@ import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'
 import PrivacyPop from '@/components/privacyPop/privacyPopup'
+import { ENV_CONFIG } from '@/config/system'
 
 const utils = require('../../utils/util')
 
@@ -115,12 +116,12 @@ export default {
      */
     openAgreement() {
       uni.navigateTo({
-        url: '/pagesActivity/privacyPolicy/privacyPolicy'
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/privacy-policy.html`)}`
       })
     },
     registerProtocol() {
       uni.navigateTo({
-        url: '/pages/index/page/h5view/h5view?url=https://yundadan-im-extend.zto.com/registerProtocol.html'
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/registerProtocol.html`)}`
       })
     },
     /**
