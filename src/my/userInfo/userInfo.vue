@@ -103,6 +103,30 @@
           ></image>
         </view>
       </view>
+      <view class="user-info-cell" @click="openAgreement">
+        <view class="cell-left">
+          隐私政策概要
+        </view>
+        <view class="right-info">
+          <image
+            class="right-icon"
+            mode="aspectFit"
+            src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+          ></image>
+        </view>
+      </view>
+      <view class="user-info-cell" @click="openPersonInfoCollection">
+        <view class="cell-left">
+          个人信息收集清单
+        </view>
+        <view class="right-info">
+          <image
+            class="right-icon"
+            mode="aspectFit"
+            src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+          ></image>
+        </view>
+      </view>
     </view>
     <view class="bottom-btn change-account" @tap="switchAccount">
       切换账号
@@ -110,6 +134,13 @@
     <view class="bottom-btn login-out" @tap="cancelUserBindHandle">
       退出登录
     </view>
+
+    <view class="protocol" @tap.stop="handleClickPolicy">
+      <view class="user-register link">《中通快递用户注册服务协议》</view>
+      和
+      <view class="privacy-policy link">《中通快递隐私政策》</view>
+    </view>
+
     <i-popup
       :show="shopNameVisible"
       :custom-class="
@@ -151,6 +182,7 @@ import { mapActions, mapMutations } from 'vuex'
 import { cancelUserBind } from '../../utils/service'
 import { updateCustomerShopInfo, getCustomerUserInfoV2 } from '@/api/userInfo'
 import { isBlank, event } from '@/utils/util'
+import { ENV_CONFIG } from '@/config/system'
 import { listDeliverSiteApi } from '@/api/storeShopOrder'
 const app = getApp()
 export default {
@@ -408,6 +440,21 @@ export default {
           }
         })
         .catch(err => {})
+    },
+    openAgreement() {
+      uni.navigateTo({
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/privacy-policy-summary.html`)}`
+      })
+    },
+    openPersonInfoCollection() {
+      uni.navigateTo({
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/user-info-collection-list.html`)}`
+      })
+    },
+    handleClickPolicy() {
+      uni.navigateTo({
+        url: this.$urls.PRIVACY_DISAGREE
+      })
     }
   }
 }
@@ -614,5 +661,18 @@ export default {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.protocol {
+  margin-top: 16rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24rpx;
+  line-height: 37rpx;
+  color: #333;
+
+  .link {
+    color: #006aff;
+  }
 }
 </style>
