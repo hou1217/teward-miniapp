@@ -175,7 +175,7 @@ export default {
       const url = this.$urls.PRIVACY_AGREE
       console.log('-------handleUpdateConfirm:', url)
       uni.navigateTo({
-        url,
+        url: '/pages/privacyAgree/privacyAgree',
         success(res) {
           console.log('----handleUpdateConfirm-succ:', res)
         },
