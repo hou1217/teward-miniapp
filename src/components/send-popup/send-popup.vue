@@ -1,5 +1,5 @@
 <template>
-  <block>
+  <view>
     <view
       v-if="isShow"
       class="popup-mask"
@@ -35,7 +35,7 @@
         <slot name="content"></slot>
       </view>
     </view>
-  </block>
+  </view>
 </template>
 
 <script>

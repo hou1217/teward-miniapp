@@ -778,14 +778,14 @@ export const wxLogin = () => {
   })
 }
 /** 微信 - 登录获取用户信息
- *
  * @param {Object} params {code: ''}
+ * @param {Promise} req 请求方法, 不传时请求后台接口获取用户信息
  */
 
-export const miniappLogin = params => {
+export const miniappLogin = (params, req= undefined) => {
   return new Promise((resolve, reject) => {
-    invokePermitNoOpenid(`${ENV_CONFIG.baseUrl}/miniappLogin`, { data: params }, '', '3')
-      .then(async res => {
+    if (!req) req = invokePermitNoOpenid(`${ENV_CONFIG.baseUrl}/miniappLogin`, { data: params }, '', '3')
+    req.then(async res => {
         console.log(res, '微信用户信息')
         if (res.status) {
           zcat.setUserInfo({
