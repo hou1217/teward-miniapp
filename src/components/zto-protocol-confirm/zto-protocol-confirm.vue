@@ -174,7 +174,7 @@ export default {
     handleUpdateConfirm() {
       const url = this.$urls.PRIVACY_AGREE
       console.log('-------handleUpdateConfirm:', url)
-      uni.navigateTo({
+      uni.redirectTo({
         url,
         success(res) {
           console.log('----handleUpdateConfirm-succ:', res)
