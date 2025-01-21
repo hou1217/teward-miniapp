@@ -453,7 +453,7 @@ export default {
     },
     handleClickPolicy() {
       uni.redirectTo({
-        url: this.$urls.PRIVACY_DISAGREE,
+        url: '/my/privacyDisagree/privacyDisagree',
         success(res) {
           console.log('----handleClickPolicy-succ:', res)
         },
