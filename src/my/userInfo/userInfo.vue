@@ -452,8 +452,14 @@ export default {
       })
     },
     handleClickPolicy() {
-      uni.navigateTo({
-        url: this.$urls.PRIVACY_DISAGREE
+      uni.redirectTo({
+        url: this.$urls.PRIVACY_DISAGREE,
+        success(res) {
+          console.log('----handleClickPolicy-succ:', res)
+        },
+        fail(err) {
+          console.log('----handleClickPolicy-err:', err)
+        }
       })
     }
   }
