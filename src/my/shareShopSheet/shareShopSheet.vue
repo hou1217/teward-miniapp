@@ -22,7 +22,12 @@
       <view class="share-shop">
         <view class="share-header">选择该店铺下的电子面单</view>
         <view class="share-shop-sheet-list">
-          <view v-for="(item, index) in sheetList" :key="index" class="share-shop-sheet-col">
+          <view
+            v-for="(item, index) in sheetList"
+            :key="index"
+            class="share-shop-sheet-col"
+            @tap.stop.prevent="showErrorTips(item)"
+          >
             <view class="share-shop-sheet-col-left" :class="item.status === '0' ? 'disabled' : ''">
               <view class="sheet-name">
                 <view class="sheet-name-text"
@@ -30,7 +35,10 @@
                     item.electronicAccount || item.vendorCode
                   }}</view
                 >
-                <view v-if="item.status === '0'" class="tag">禁用</view></view
+                <view v-if="!['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)" class="tag"
+                  >不支持共享</view
+                >
+                <view v-else-if="item.status === '0'" class="tag">禁用</view></view
               >
               <view class="sheet-number"
                 >面单余额：{{
@@ -38,7 +46,10 @@
                 }}</view
               >
             </view>
-            <view v-if="item.status !== '0'" class="share-shop-sheet-col-right">
+            <view
+              v-if="item.status !== '0' && ['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)"
+              class="share-shop-sheet-col-right"
+            >
               <radio
                 color="#0659EE"
                 style="transform:scale(0.7)"
@@ -197,6 +208,19 @@ export default {
   onLoad(options) {},
   onShow() {},
   methods: {
+    showErrorTips(item) {
+      if (!['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)) {
+        uni.showToast({
+          title: '当前仅支持中通、圆通、韵达、申通、极兔的面单共享',
+          icon: 'none'
+        })
+      } else if (item.status === '0') {
+        uni.showToast({
+          title: '该面单已被禁用，不可共享',
+          icon: 'none'
+        })
+      }
+    },
     changeSelectAccount(item) {
       console.log(item)
       this.$nextTick(() => {
