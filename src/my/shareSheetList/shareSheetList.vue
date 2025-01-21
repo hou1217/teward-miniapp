@@ -168,6 +168,8 @@ export default {
     // #ifdef H5
     this.isBottom = 126
     // #endif
+  },
+  onShow() {
     this.getList()
   },
   methods: {
