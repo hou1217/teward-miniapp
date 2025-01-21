@@ -128,7 +128,11 @@
           <!--            </view>-->
           <!--            <view class="share-shop-sheet-col-right"> </view>-->
           <!--          </view>-->
-          <view v-if="otherSheetList > 3 && otherShow" class="more-btn" @tap.stop.prevent="hideMore">
+          <view
+            v-if="otherSheetList && otherSheetList.length > 3 && otherShow"
+            class="more-btn"
+            @tap.stop.prevent="hideMore"
+          >
             <view class="more-text">更多账号</view>
             <image
               class="more-icon"
