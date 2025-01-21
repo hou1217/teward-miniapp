@@ -30,6 +30,7 @@ export const ORDERWAY = `${PAGE_PACK}/orderWay/index` // 物流详情 运单轨�
 // ==============> pagesActivity 模块 <==============//
 export const WALLETDEATIL = `${PAGE_ACTIVE}/walletDetail/index` // 钱包明细
 export const YEARACTIVITY = `${PAGE_ACTIVE}/yearActivity/index` // 过年商家活动
+export const PRIVACY_AGREE = `${PAGE_ACTIVE}/privacyAgree/privacyAgree` // 中通隐私政策
 
 // ==============> my 模块 <==============//
 export const CREATE_AFTER_SALE = `${MY}/createAfterSale/createAfterSale` // 发起售后
@@ -40,5 +41,4 @@ export const REPLYSITE = `${MY}/afterSalesDetail/replySite` // 回复网点
 export const MEDIA_PLAY = `${MY}/afterSalesDetail/mediaPlay` // 播放
 export const SHOP_BIND = `${MY}/shopVersion/index` // 门店绑定
 export const SHOP_BIND_LIST = `${MY}/shopVersion/shopVersionList` // 门店列表
-export const PRIVACY_AGREE = `${MY}/privacyAgree/privacyAgree` // 中通隐私政策
 export const PRIVACY_DISAGREE = `${MY}/privacyDisagree/privacyDisagree` // 隐私协议取消同意
