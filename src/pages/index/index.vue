@@ -262,6 +262,7 @@
     </view>
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
+    <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
   </view>
 </template>
 
@@ -716,6 +717,7 @@ export default {
       }
       // 获取banner图
       this.queryBanners()
+      this.getOpenPrivacyService()
     },
     // 判断弹框是否符合弹出条件
     async judgeMask() {
@@ -803,7 +805,7 @@ export default {
         apolloKey: 'xcxgateway.openServiceFlag'
       }).then(res => {
         if (res.status) {
-          this.openServiceFlag = res.result
+          // this.openServiceFlag = res.result
         }
       })
     },
@@ -1779,6 +1781,16 @@ export default {
       } catch (error) {
         this.showTips = true
       }
+    },
+    getOpenPrivacyService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.privacy.policy.version'
+      }).then(res => {
+        if (res.status && res.result) {
+          uni.setStorageSync('serverProtocolVersion', res.result)
+          this.$refs.ztoProtocolConfirm.initData()
+        }
+      })
     }
   }
 }

@@ -72,6 +72,10 @@ export default {
     isSafeArea: {
       type: Boolean,
       default: true
+    },
+    maskClick: {
+      type: Boolean,
+      default: true
     }
   },
   data() {
@@ -102,6 +106,7 @@ export default {
     },
     handleClickMask() {
       console.log('handleClickMask============')
+      if (!this.maskClick) return
       this.close()
     },
     handleClickClose() {
