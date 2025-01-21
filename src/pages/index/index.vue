@@ -1786,6 +1786,7 @@ export default {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.privacy.policy.version'
       }).then(res => {
+        console.log('-----getOpenPrivacyService:', res)
         if (res.status && res.result) {
           uni.setStorageSync('serverProtocolVersion', res.result)
           this.$refs.ztoProtocolConfirm.initData()

@@ -537,11 +537,20 @@ export default [
     }
   },
   {
-    path: 'prepayment/prepayUseDetail',
+    path: 'privacyAgree/privacyAgree',
     style: {
       navigationBarBackgroundColor: '#ffffff',
       navigationBarTextStyle: 'black',
-      navigationBarTitleText: '预付款使用明细',
+      navigationBarTitleText: '中通快递隐私政策',
+      enablePullDownRefresh: false
+    }
+  },
+  {
+    path: 'privacyDisagree/privacyDisagree',
+    style: {
+      navigationBarBackgroundColor: '#ffffff',
+      navigationBarTextStyle: 'black',
+      navigationBarTitleText: '服务条款及隐私政策',
       enablePullDownRefresh: false
     }
   }
