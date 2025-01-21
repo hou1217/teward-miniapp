@@ -26,6 +26,7 @@
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import { base64src } from '@/utils/service.js'
 
 const app = getApp()
@@ -50,7 +51,8 @@ export default {
   onLoad(options) {
     console.log(options)
     this.url = decodeURIComponent(options.url)
-    this.expireDate = decodeURIComponent(options.expireDate)
+    console.log(Number(options.expireDate))
+    this.expireDate = dayjs(Number(options.expireDate)).format('YYYY-MM-DD HH:mm:ss')
     try {
       const wechatCode = uni.getStorageSync('SHARE_QRCODE_BASE64_KEY')
       this.qRCodeImageBase64 = `data:image/png;base64,${wechatCode}`
