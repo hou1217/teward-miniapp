@@ -45,8 +45,8 @@
   </view>
 </template>
 <script>
-import { listShopsApi, pageCustomerShopApi } from '@/api/shareSheet'
 import dayjs from 'dayjs'
+import { listShopsApi, pageCustomerShopApi } from '@/api/shareSheet'
 
 export default {
   name: 'search',
