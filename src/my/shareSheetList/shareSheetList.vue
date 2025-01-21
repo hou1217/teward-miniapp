@@ -14,7 +14,7 @@
       @up="upCallback"
       @down="downCallback"
     >
-      <view v-if="Number(listData.length)" class="tab_list">
+      <view v-if="Number(listData.length) && listData.length > 0" class="tab_list">
         <view v-for="(item, index) in listData" :key="index" class="items_card">
           <view class="share-info">
             <view class="share-sheet-info">
@@ -129,6 +129,7 @@ export default {
   components: { SetShareNumberPop, SetRemarkPop, MescrollUni, search },
   data() {
     return {
+      pageName: 'shareSheetList',
       pageNum: 1,
       pageSize: 6,
       searchText: '',
