@@ -172,6 +172,7 @@ export default {
       })
     },
     handleUpdateConfirm() {
+      console.log('-------handleUpdateConfirm:', this.$urls.PRIVACY_AGREE)
       uni.navigateTo({
         url: this.$urls.PRIVACY_AGREE
       })
