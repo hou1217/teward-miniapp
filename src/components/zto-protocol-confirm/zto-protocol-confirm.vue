@@ -172,10 +172,8 @@ export default {
       })
     },
     handleUpdateConfirm() {
-      const url = this.$urls.PRIVACY_AGREE
-      console.log('-------handleUpdateConfirm:', url)
       uni.navigateTo({
-        url: '/pages/privacyAgree/privacyAgree',
+        url: '/my/privacyAgree/privacyAgree',
         success(res) {
           console.log('----handleUpdateConfirm-succ:', res)
         },

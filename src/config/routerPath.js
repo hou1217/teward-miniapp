@@ -16,7 +16,6 @@ export const CREATEORDER = `${BASE_URL}/buySheet/createOrder/createOrder` // 面
 export const MULCREATEORDER = `${BASE_URL}/buySheet/mulCreateOrder/mulCreateOrder` // 批量充值
 export const PROXYCUSTOMER = `${BASE_URL}/buySheet/proxyCustomer/proxyCustomer` // 代客充值
 export const H5_VIEW = `${BASE_URL}/index/page/h5view/h5view` // h5加载
-export const PRIVACY_AGREE = `${BASE_URL}/privacyAgree/privacyAgree` // 中通隐私政策
 
 // ==============> pagesPackage 模块 <==============//
 export const MY_ORDER_LIST = `${PAGE_PACK}/myOrderList/index` // 我的订单列表
@@ -41,4 +40,3 @@ export const REPLYSITE = `${MY}/afterSalesDetail/replySite` // 回复网点
 export const MEDIA_PLAY = `${MY}/afterSalesDetail/mediaPlay` // 播放
 export const SHOP_BIND = `${MY}/shopVersion/index` // 门店绑定
 export const SHOP_BIND_LIST = `${MY}/shopVersion/shopVersionList` // 门店列表
-export const PRIVACY_DISAGREE = `${MY}/privacyDisagree/privacyDisagree` // 隐私协议取消同意
