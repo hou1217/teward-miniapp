@@ -172,9 +172,16 @@ export default {
       })
     },
     handleUpdateConfirm() {
-      console.log('-------handleUpdateConfirm:', this.$urls.PRIVACY_AGREE)
+      const url = this.$urls.PRIVACY_AGREE
+      console.log('-------handleUpdateConfirm:', url)
       uni.navigateTo({
-        url: this.$urls.PRIVACY_AGREE
+        url,
+        success(res) {
+          console.log('----handleUpdateConfirm-succ:', res)
+        },
+        fail(err) {
+          console.log('----handleUpdateConfirm-err:', err)
+        }
       })
     },
     goRegisterProtocol() {
