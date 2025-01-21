@@ -28,7 +28,7 @@
         </view>
       </view>
     </view>
-    <view v-if="Number(list.length)" class="tab_list">
+    <view v-if="Number(list.length) && list.length > 0" class="tab_list">
       <view v-for="(item, index) in list" :key="index" class="items_card" @tap.stop.prevent="selectShop(item)">
         <view class="share-info">
           <image
@@ -45,7 +45,8 @@
   </view>
 </template>
 <script>
-import { listShopsApi, pageUserBindElectronicAccountApi, pageCustomerShopApi } from '@/api/shareSheet'
+import { listShopsApi, pageCustomerShopApi } from '@/api/shareSheet'
+import dayjs from 'dayjs'
 
 export default {
   name: 'search',
@@ -98,7 +99,7 @@ export default {
         if (res.status) {
           this.list = res.list.filter(item => {
             // 非过期数据
-            const isNotOverDate = new Date(item.overDate) > new Date()
+            const isNotOverDate = dayjs().isBefore(dayjs(item.overDate))
             // 线上平台
             const isOnlinePlatform = !['OpenKDGJ', 'LocalOffline', 'JB'].includes(item.paltformId)
             // 仅支持 淘宝（包括1688）、抖音、PDD、快手
