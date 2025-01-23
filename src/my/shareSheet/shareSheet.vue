@@ -77,6 +77,9 @@
             ? 'disabled'
             : item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3
             ? 'disabled'
+            : ![1, 2, 4, 5, 6, 7].includes(item.eorderType) ||
+              (item.eorderType === 1 && !['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo))
+            ? 'disabled'
             : ''
         "
         :data-index="index"
@@ -94,6 +97,13 @@
             <view v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId" class="tag">未授权</view
             ><view v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3" class="tag"
               >授权过期</view
+            ><view
+              v-else-if="
+                ![1, 2, 4, 5, 6, 7].includes(item.eorderType) ||
+                  (item.eorderType === 1 && !['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo))
+              "
+              class="tag"
+              >无法分享</view
             ></view
           >
           <view class="sheet-account">{{ item.electronicAccount }} </view>
@@ -184,6 +194,20 @@ export default {
       if (item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3) {
         uni.showToast({
           title: '该面单授权过期，请选择可分享的面单',
+          icon: 'none'
+        })
+        return
+      }
+      if (![1, 2, 4, 5, 6, 7].includes(item.eorderType)) {
+        uni.showToast({
+          title: '当前仅支持淘宝、抖音、拼多多、快手的面单共享',
+          icon: 'none'
+        })
+        return
+      }
+      if (item.eorderType === 1 && !['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)) {
+        uni.showToast({
+          title: '当前仅支持中通、圆通、韵达、申通、极兔的面单共享',
           icon: 'none'
         })
         return
