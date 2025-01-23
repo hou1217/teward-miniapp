@@ -42,7 +42,11 @@
           <view class="share-type-col" :class="shareType === 2 ? 'active' : ''" @tap.stop.prevent="selectType(2)"
             >无限额</view
           >
-          <view class="share-type-col" :class="shareType === 1 ? 'active' : ''" @tap.stop.prevent="selectType(1)"
+          <view
+            v-if="!(selectSheetObj.eorderType === 1 && selectSheetObj.expressNo !== 'ZTO')"
+            class="share-type-col"
+            :class="shareType === 1 ? 'active' : ''"
+            @tap.stop.prevent="selectType(1)"
             >限定使用额度</view
           >
         </view>
@@ -144,6 +148,7 @@ export default {
   },
   methods: {
     hideMask() {
+      this.focus = false
       this.selectH = 0
     },
     getTotalList() {
@@ -214,6 +219,9 @@ export default {
       }
       this.search = item.electronicAccount
       this.selectSheetObj = item
+      this.shareType = ''
+      this.number = ''
+      this.focus = false
       this.selectH = 0
     },
     clearSearch() {
