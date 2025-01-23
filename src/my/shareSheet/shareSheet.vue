@@ -58,8 +58,8 @@
             v-model="number"
             type="text"
             class="share-input"
-            @input="handleInput"
             placeholder="请输入要设置的额度"
+            @input="handleInput"
           />
         </view>
       </view>
