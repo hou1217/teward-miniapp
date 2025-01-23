@@ -212,7 +212,7 @@ export const normal = {
     mtjkey: 'miandangongxiang',
     mustLogin: true,
     checkNetwork: false,
-    icon: 'https://fscdn.zto.com/fs8/M01/37/FF/CgRUnWZrr4KAORgvAAAIa1tkzHU990.png',
+    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/miandangongxiang.png',
     title: '面单共享',
     detail: '',
     url: '/my/shareSheetList/shareSheetList',
