@@ -103,7 +103,7 @@ export default {
             // 线上平台
             const isOnlinePlatform = !['OpenKDGJ', 'LocalOffline', 'JB'].includes(item.paltformId)
             // 仅支持 淘宝（包括1688）、抖音、PDD、快手
-            const isSupport = ['TaoBao', 'ALi1688', 'LuBan', 'Pdd', 'KuaiShou'].includes(item.paltformId)
+            const isSupport = ['TaoBao', 'LuBan', 'Pdd', 'KuaiShou'].includes(item.paltformId)
 
             return isNotOverDate && isOnlinePlatform && isSupport
           })
