@@ -157,7 +157,13 @@
       <view v-if="shareType === 1" class="share-shop">
         <view class="share-header">设置使用额度</view>
         <view class="share-col">
-          <input v-model="number" type="text" class="share-input" placeholder="请输入要设置的额度" />
+          <input
+            v-model="number"
+            type="text"
+            class="share-input"
+            @input="handleInput"
+            placeholder="请输入要设置的额度"
+          />
         </view>
       </view>
     </view>
@@ -212,6 +218,14 @@ export default {
   onLoad(options) {},
   onShow() {},
   methods: {
+    handleInput(event) {
+      // 使用正则表达式只允许数字输入
+      console.log(event)
+      this.$nextTick(() => {
+        this.number = event.target.value.replace(/\D/g, '')
+        console.log('this.number', this.number)
+      })
+    },
     showErrorTips(item) {
       if (!['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)) {
         uni.showToast({
