@@ -6,7 +6,11 @@
         <image src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png" class="platform-logo" />
       </view>
       <view class="share-sheet-info-right">
-        <view class="share-sheet-Info">{{ account.shopName }}-{{ account.siteName }}-{{ account.electricCode }}</view>
+        <view class="share-sheet-Info"
+          >{{ account.shopName }}-{{ account.siteName || account.siteCode }}-{{
+            account.electricCode || account.vendorCode
+          }}</view
+        >
         <view class="share-sheet-account"
           >对方账号：{{ account.useRemark || account.shareUserName }} {{ account.mobile }}</view
         >
@@ -148,7 +152,11 @@ export default {
       shareAccountUserStatisticApi({
         startTime: `${this.range[0]} 00:00:00`,
         endTime: `${this.range[1]} 23:59:59`,
-        electronicAccount: this.account.electricCode
+        electronicAccount: this.account.electricCode,
+        siteCode: this.account.siteCode,
+        vendorCode: this.account.vendorCode,
+        expressNo: this.account.expressNo,
+        shopId: this.account.shopId
       }).then(res => {
         if (res.status) {
           this.list = res.result || []
@@ -165,7 +173,11 @@ export default {
       const params = {
         startTime: `${this.range[0]} 00:00:00`,
         endTime: `${this.range[1]} 23:59:59`,
-        electronicAccount: this.account.electricCode
+        electronicAccount: this.account.electricCode,
+        siteCode: this.account.siteCode,
+        vendorCode: this.account.vendorCode,
+        expressNo: this.account.expressNo,
+        shopId: this.account.shopId
       }
       const res = await pageShareAccountUserDetailNewExportApi(params)
 

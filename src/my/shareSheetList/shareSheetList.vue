@@ -1,6 +1,11 @@
 <template>
   <view class="share-sheet-list-wrap">
-    <search class="search-area" @selectChannel="onSelectChannel" @confirm="confirmSearch"></search>
+    <search
+      class="search-area"
+      @selectChannel="onSelectChannel"
+      @confirm="confirmSearch"
+      @change="changeSearchText"
+    ></search>
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -38,7 +43,7 @@
                       }}</view
                     ></view
                   >
-                  <view class="share-sheet-account">{{ item.electricCode }}</view>
+                  <view v-if="item.electricCode" class="share-sheet-account">{{ item.electricCode }}</view>
                 </view>
               </view>
             </view>
@@ -199,6 +204,9 @@ export default {
       this.pageSize = 6
       this.channel = e.channel
       this.getList()
+    },
+    changeSearchText(data) {
+      this.searchText = data
     },
     confirmSearch(data) {
       this.searchText = data

@@ -301,7 +301,7 @@ export default {
           const list = res.list.map(item => {
             return {
               ...item,
-              checked: true
+              checked: item.status !== '0' && ['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)
             }
           })
           if (this.sheetPageNum === 1) {
@@ -357,15 +357,25 @@ export default {
     sureShare() {
       if (!this.selectShop || !this.selectShop.shopId) {
         uni.showToast({
-          title: '请输入要共享的电子面单账号',
+          title: '请选择要共享的店铺',
           icon: 'none'
         })
         return
       }
-      const electronicAccountList = this.sheetList.filter(item => item.status !== '0' && item.checked)
+      const electronicAccountList = this.sheetList.filter(
+        item =>
+          item.status !== '0' && ['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo) && item.checked
+      )
       if (!electronicAccountList || electronicAccountList.length === 0) {
         uni.showToast({
           title: '请选择需要分享的面单',
+          icon: 'none'
+        })
+        return
+      }
+      if (!this.selectOtherShop || !this.selectOtherShop.id) {
+        uni.showToast({
+          title: '请点击输入当前平台下正确的店铺名称',
           icon: 'none'
         })
         return
