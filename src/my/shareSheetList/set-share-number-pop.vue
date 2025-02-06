@@ -113,6 +113,8 @@ export default {
     },
     open() {
       this.$nextTick(() => {
+        // console.log('this.model', this.model)
+        // this.shareType = this.model.shareFrom
         this.$refs.setShareNumber.open()
       })
     },
