@@ -56,7 +56,7 @@ export default [
       navigationBarTextStyle: 'black',
       navigationBarBackgroundColor: '#FFF',
       enablePullDownRefresh: false,
-      navigationBarTitleText: '单号查询'
+      navigationBarTitleText: '共享单号查询'
     }
   },
   {
