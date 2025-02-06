@@ -26,7 +26,7 @@
           <view v-if="shareType === 1" class="column">
             <view class="column-left">额度数量</view>
             <view class="column-right">
-              <input v-model="number" class="number" type="number" placeholder="请输入额度数量" />
+              <input v-model="number" class="number" type="number" placeholder="请输入追加额度数量" />
             </view>
           </view>
         </view>

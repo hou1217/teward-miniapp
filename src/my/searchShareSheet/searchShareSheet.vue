@@ -35,7 +35,7 @@
       </view>
     </view>
     <view v-if="showTips" class="tips">
-      <view class="tips-text">规则：自己的面单账号获取的运单号信息，包括共享面单</view>
+      <view class="tips-text">规则：支持共享面单中获取的运单号查询</view>
       <image
         src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:bd27a20c0e1149999bd2112b73c7e4da.png"
         class="close-tips-icon"
