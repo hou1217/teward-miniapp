@@ -29,7 +29,7 @@
           />
         </view>
       </view>
-      <block v-if="isShowCustomerDate">
+      <view v-if="isShowCustomerDate">
         <datetime-picker
           v-model="rangeValue"
           type="daterange"
@@ -40,7 +40,7 @@
           @input="refreshFilterTime"
           @reset="reset"
         />
-      </block>
+      </view>
     </template>
   </send-popup>
 </template>
@@ -127,10 +127,11 @@ export default {
     typeFilter(type, range) {
       const format = 'YYYY-MM-DD'
       const today = new Date()
+      const tempToday = dayjs(today).format(format)
+      const temp = dayjs(today).format(format)
       let date = JSON.parse(JSON.stringify(range))
       switch (type) {
         case 'today':
-          const tempToday = dayjs(today).format(format)
           date = [tempToday, tempToday]
           break
         case 'last_week':
@@ -154,7 +155,6 @@ export default {
         case 'custom':
           break
         default:
-          const temp = dayjs(today).format(format)
           date = [temp, temp]
           break
       }
