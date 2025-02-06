@@ -17,6 +17,7 @@
           placeholder="请输入手机号/被共享的面单账号/店铺"
           :enableNative="false"
           placeholder-style="color: #B3B3B3;"
+          @input="changeInput"
           @confirm="confirm"
         />
         <view v-if="search" class="cancel-wrap" @tap="clearSearch">
@@ -123,12 +124,17 @@ export default {
         this.selectH = 0
       }
     },
+    changeInput() {
+      console.log('changeInput====')
+      this.$emit('change', this.search)
+    },
     confirm() {
       console.log('confirm====')
       this.$emit('confirm', this.search)
     },
     clearSearch() {
       this.search = ''
+      this.$emit('change', this.search)
     },
     // 点击阴影-下拉窗消失
     hideDropdownList() {
