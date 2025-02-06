@@ -68,6 +68,7 @@
       @reset="resetTime"
       @refreshFilterTime="refreshFilterTime"
       @switchTypeByUser="switchTypeByUser"
+      @close="closeTimePop"
     />
   </view>
 </template>
@@ -141,6 +142,9 @@ export default {
       this.range = val.e
       this.setTimeVisible = false
       this.handleSearch()
+    },
+    closeTimePop() {
+      this.setTimeVisible = false
     },
     switchTypeByUser(val) {
       console.log('switchTypeByUser==', val)
@@ -265,6 +269,7 @@ export default {
                               console.log('err ===>', err)
                             })
                         } else if (res.cancel) {
+                          console.log('cancel ===>', res)
                         }
                       }
                     })
