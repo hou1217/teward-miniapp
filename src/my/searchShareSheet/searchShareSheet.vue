@@ -114,10 +114,15 @@ export default {
       })
     },
     goLogitics(item) {
+      // #ifdef MP-WEIXIN
       uni.navigateTo({
         url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo ||
           ''}&phone=${item.sendMobile || item.recMobile}`
       })
+      // #endif
+      // #ifdef H5
+      console.log('H5 goLogitics ====>')
+      // #endif
     },
     closeTips() {
       this.showTips = false
