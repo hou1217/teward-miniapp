@@ -7,10 +7,8 @@
       </view>
       <view class="share-sheet-info-right">
         <view class="share-sheet-Info"
-          >{{ account.shopName ? account.shopName + '-' : ''
-          }}{{ account.expressName ? account.expressName + '-' : '' }}-{{ account.siteName || account.siteCode }}-{{
-            account.electricCode || account.vendorCode
-          }}</view
+          >{{ account.shopName ? account.shopName + '-' : '' }}{{ account.expressName ? account.expressName + '-' : ''
+          }}{{ account.siteName || account.siteCode }}-{{ account.electricCode || account.vendorCode }}</view
         >
         <view class="share-sheet-account"
           >对方账号：{{ account.useRemark || account.shareUserName }} {{ account.mobile }}</view
