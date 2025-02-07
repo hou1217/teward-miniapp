@@ -3,11 +3,11 @@
     <view class="share-detail-tips">当前页面支持2024-10-24之后的共享数据汇总，但导出共享明细则可查看全部使用记录</view>
     <view class="share-detail-sheet-info">
       <view class="share-sheet-info-left">
-        <image src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png" class="platform-logo" />
+        <view class="platform-logo" :class="`platform-logo-` + account.eleSheetType"></view>
       </view>
       <view class="share-sheet-info-right">
         <view class="share-sheet-Info"
-          >{{ account.shopName }}-{{ account.siteName || account.siteCode }}-{{
+          >{{ account.shopName || '' }}-{{ account.siteName || account.siteCode }}-{{
             account.electricCode || account.vendorCode
           }}</view
         >
@@ -396,6 +396,7 @@ export default {
       .platform-logo {
         width: 36rpx;
         height: 36rpx;
+        background-size: 36rpx 36rpx;
       }
     }
     .share-sheet-info-right {
