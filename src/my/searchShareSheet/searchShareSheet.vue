@@ -84,6 +84,14 @@ export default {
   onLoad(options) {},
   methods: {
     confirmSearch() {
+      if (!this.search) {
+        uni.showToast({
+          title: '请输入运单号查询',
+          icon: 'none',
+          duration: 2000
+        })
+        return
+      }
       uni.showLoading({
         title: '查询中...',
         mask: true
