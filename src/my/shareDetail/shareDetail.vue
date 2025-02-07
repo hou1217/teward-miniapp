@@ -7,7 +7,8 @@
       </view>
       <view class="share-sheet-info-right">
         <view class="share-sheet-Info"
-          >{{ account.expressName || '' }}{{ account.shopName || '' }}-{{ account.siteName || account.siteCode }}-{{
+          >{{ account.shopName ? account.shopName + '-' : ''
+          }}{{ account.expressName ? account.expressName + '-' : '' }}-{{ account.siteName || account.siteCode }}-{{
             account.electricCode || account.vendorCode
           }}</view
         >
