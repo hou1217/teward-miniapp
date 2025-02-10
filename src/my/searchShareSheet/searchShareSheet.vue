@@ -72,6 +72,7 @@
   </view>
 </template>
 <script>
+import { ZLink } from '@zto/zmini-sdk'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { isNumber } from '@/utils/util'
 import { pageShareAccountUserDetailNewApi } from '@/api/shareSheet'
@@ -166,6 +167,11 @@ export default {
       // #endif
       // #ifdef H5
       console.log('H5 goLogitics ====>')
+      ZLink.open({
+        url: `https://zrn.zto.com/kdgj-search-bill/index.html?moduleName=searchBill&hideNav=false&navTitle=运单详情&billCode=${
+          item.billCode
+        }&expressNo=${item.expressNo || ''}&phone=${item.sendMobile || item.recMobile}`
+      })
       // #endif
     },
     closeTips() {
