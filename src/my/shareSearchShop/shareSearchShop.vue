@@ -14,7 +14,7 @@
           class="search-input"
           maxlength="500"
           confirm-type="search"
-          placeholder="请选择要共享的店铺"
+          :placeholder="options.from === 'other' ? '请输入对方的店铺' : '请选择要共享的店铺'"
           placeholder-style="color: #B3B3B3;"
           @input="searchShop"
           @confirm="onConfirmSearch"
