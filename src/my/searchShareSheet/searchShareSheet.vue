@@ -72,10 +72,10 @@
   </view>
 </template>
 <script>
+import { ZLink } from '@zto/zmini-sdk'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { isNumber } from '@/utils/util'
 import { pageShareAccountUserDetailNewApi } from '@/api/shareSheet'
-import { ZLink } from '@zto/zmini-sdk'
 
 export default {
   name: 'searchShareSheet',
