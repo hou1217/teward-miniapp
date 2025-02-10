@@ -21,7 +21,11 @@
       </view>
       <view v-if="selectShop && selectShop.shopId" class="share-shop">
         <view class="share-header">选择该店铺下的电子面单</view>
-        <view class="share-shop-sheet-list">
+        <view v-if="!sheetList || sheetList.length === 0" class="empty-info">
+          <image class="empty-image" src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/empty.png" />
+          <view class="empty-text">暂无电子面单</view>
+        </view>
+        <view v-else class="share-shop-sheet-list">
           <view
             v-for="(item, index) in sheetList"
             :key="index"
@@ -30,15 +34,21 @@
           >
             <view class="share-shop-sheet-col-left" :class="item.status === '0' ? 'disabled' : ''">
               <view class="sheet-name">
-                <view class="sheet-name-text"
-                  >{{ item.customerName || item.shopName }}-{{ item.siteName || item.siteCode }}-{{
-                    item.electronicAccount || item.vendorCode
-                  }}</view
-                >
+                <view class="sheet-name-text">
+                  <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
+                  <view class="sheet-name-text-info"
+                    >{{ item.customerName || item.shopName }}-{{ item.siteName || item.siteCode }}-{{
+                      item.electronicAccount || item.vendorCode
+                    }}</view
+                  >
+                </view>
                 <view v-if="!['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)" class="tag"
                   >不支持共享</view
                 >
                 <view v-else-if="item.status === '0'" class="tag">禁用</view></view
+              >
+              <view v-if="item.shipAddress && item.shipAddress.length > 0" class="sheet-number"
+                >发货地址：{{ item.shipAddress[0] }}</view
               >
               <view class="sheet-number"
                 >面单余额：{{
@@ -93,6 +103,7 @@
       </view>
       <view v-if="selectOtherShop && selectOtherShop.id" class="share-shop">
         <view class="share-header">选择要共享给的管家账号</view>
+
         <view class="share-shop-sheet-list">
           <view v-for="(item, index) in otherSheetList" :key="index">
             <view v-if="index < 3 || (!otherShow && index >= 3)" class="share-shop-sheet-col">
@@ -484,6 +495,17 @@ export default {
             .sheet-name-text {
               flex: 1;
               word-break: break-all;
+              display: flex;
+              align-items: center;
+              .platform-logo {
+                width: 40rpx;
+                height: 40rpx;
+                background-size: 36rpx 36rpx;
+              }
+              .sheet-name-text-info {
+                padding-left: 8rpx;
+                flex: 1;
+              }
             }
             .tag {
               border-radius: 8rpx;
@@ -574,6 +596,21 @@ export default {
       font-size: 28rpx;
       color: #5c626c;
       padding-bottom: 32rpx;
+    }
+    .empty-info {
+      border-radius: 20rpx;
+      background: #f8f9fa;
+      text-align: center;
+      .empty-image {
+        width: 220rpx;
+        height: 220rpx;
+        padding: 24rpx 0;
+      }
+      .empty-text {
+        font-size: 24rpx;
+        padding-bottom: 40rpx;
+        color: #1f2835;
+      }
     }
     .share-input {
       font-size: 32rpx;
