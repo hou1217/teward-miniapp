@@ -34,7 +34,7 @@
           v-model="rangeValue"
           type="daterange"
           :dateType="dateType"
-          :maxDays="30"
+          :maxDays="31"
           :end="endDate"
           @maskClick="maskClick"
           @input="refreshFilterTime"

@@ -37,9 +37,9 @@
                 <view class="sheet-name-text">
                   <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
                   <view class="sheet-name-text-info"
-                    >{{ item.customerName || item.shopName }}-{{ item.siteName || item.siteCode }}-{{
-                      item.electronicAccount || item.vendorCode
-                    }}</view
+                    >{{ item.expressName ? item.expressName + '-' : '' }}{{ item.customerName || item.shopName }}-{{
+                      item.siteName || item.siteCode
+                    }}-{{ item.electronicAccount || item.vendorCode }}</view
                   >
                 </view>
                 <view v-if="!['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo)" class="tag"
@@ -106,7 +106,7 @@
 
         <view class="share-shop-sheet-list">
           <view v-for="(item, index) in otherSheetList" :key="index">
-            <view v-if="index < 3 || (!otherShow && index >= 3)" class="share-shop-sheet-col">
+            <view v-if="index < 10 || (!otherShow && index >= 10)" class="share-shop-sheet-col">
               <view class="share-shop-sheet-col-left">
                 <view class="sheet-name">
                   <view class="sheet-name-text">{{ item.userName }}-{{ item.maskedMobile }}</view></view
@@ -373,13 +373,28 @@ export default {
         })
         return
       }
+      if (this.sheetList.length === 0) {
+        uni.showToast({
+          title: '此店铺未绑定电子面单，无法共享',
+          icon: 'none'
+        })
+        return
+      }
+      const canCheckList = this.sheetList.filter(item => item.status !== '0')
       const electronicAccountList = this.sheetList.filter(
         item =>
           item.status !== '0' && ['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo) && item.checked
       )
       if (!electronicAccountList || electronicAccountList.length === 0) {
+        if (canCheckList.length > 0) {
+          uni.showToast({
+            title: '请选择需要分享的面单',
+            icon: 'none'
+          })
+          return
+        }
         uni.showToast({
-          title: '请选择需要分享的面单',
+          title: '此店铺面单已被禁用，无法共享',
           icon: 'none'
         })
         return
