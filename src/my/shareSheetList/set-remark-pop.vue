@@ -81,7 +81,7 @@ export default {
     },
     open() {
       this.$nextTick(() => {
-        this.remark = this.model.remark || ''
+        this.remark = this.model.useRemark || ''
         this.$refs.setRemark.open()
       })
     },

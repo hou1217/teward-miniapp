@@ -56,9 +56,13 @@
               </view>
             </view>
           </view>
-          <view class="share-sheet-text">电子面单：{{ item.shopName }}-菜鸟-{{ item.eAccountId }}</view>
+          <view class="share-sheet-text"
+            >电子面单：{{ item.shopName ? item.shopName + '-' : '' }}{{ getEorderName(item) }}-{{
+              item.eAccountId
+            }}</view
+          >
           <view class="share-sheet-text">取号时间：{{ item.takeBillTime }}</view>
-          <view class="share-sheet-text">取号人账户：{{ item.useAccount }}（{{ item.mobile }}）</view>
+          <view class="share-sheet-text">取号人账户：{{ item.useRemark || item.useAccount }}（{{ item.mobile }}）</view>
         </view>
         <view class="btn-list">
           <view class="default-btn" @tap.stop.prevent="goLogitics(item)">查看物流</view>
@@ -83,6 +87,46 @@ export default {
   },
   onLoad(options) {},
   methods: {
+    getEorderName(item) {
+      let name = ''
+      switch (item.eorderType) {
+        case 0:
+          name = '线下'
+          break
+        case 2:
+          if (item.eAccountId.indexOf('CaiNiao') > -1) {
+            name = '菜鸟'
+          } else {
+            name = '淘宝'
+          }
+          break
+        case 3:
+          name = '京东无界'
+          break
+        case 4:
+          name = '协议快递员'
+          break
+        case 5:
+          name = '拼多多'
+          break
+        case 6:
+          name = '抖音'
+          break
+        case 7:
+          name = '快手'
+          break
+        case 8:
+          name = '微信小店'
+          break
+        case 9:
+          name = '小红书'
+          break
+        default:
+          name = ''
+          break
+      }
+      return name
+    },
     confirmSearch() {
       if (!this.search) {
         uni.showToast({

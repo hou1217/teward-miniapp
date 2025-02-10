@@ -155,6 +155,7 @@ export default {
       shareAccountUserStatisticApi({
         startTime: `${this.range[0]} 00:00:00`,
         endTime: `${this.range[1]} 23:59:59`,
+        useUserId: this.account.shareUserId,
         electronicAccount: this.account.electricCode,
         siteCode: this.account.siteCode,
         vendorCode: this.account.vendorCode,
@@ -176,6 +177,7 @@ export default {
       const params = {
         startTime: `${this.range[0]} 00:00:00`,
         endTime: `${this.range[1]} 23:59:59`,
+        useUserId: this.account.shareUserId,
         electronicAccount: this.account.electricCode,
         siteCode: this.account.siteCode,
         vendorCode: this.account.vendorCode,
