@@ -56,7 +56,13 @@
             <view class="share-sheet-text"
               >对方账号：{{ item.useRemark || item.shareUserName || '-' }} {{ item.mobile || '-' }}</view
             >
-            <view class="share-sheet-text">对方店铺：{{ item.useUserShopName || '-' }}</view>
+            <view class="share-sheet-text">
+              <view>对方店铺：</view>
+              <!--              <view>{{ item.useUserShopName ? richTextNodes(item.useUserShopName) : '-' }}</view>-->
+              <rich-text v-if="item.useUserShopName" :nodes="richTextNodes(item.useUserShopName)"></rich-text>
+              <!--              <view v-if="item.useUserShopName" v-html="richTextNodes(item.useUserShopName)"></view>-->
+              <view v-else>-</view>
+            </view>
           </view>
           <view class="btn-list">
             <view class="btn-list-left">
@@ -135,6 +141,7 @@ export default {
   components: { SetShareNumberPop, SetRemarkPop, MescrollUni, search },
   data() {
     return {
+      strings: '<div style="text-align:center;">sssss</div>',
       pageName: 'shareSheetList',
       pageNum: 1,
       pageSize: 6,
@@ -180,6 +187,25 @@ export default {
     this.getList()
   },
   methods: {
+    richTextNodes(text) {
+      let html = ''
+      let lastIndex = 0 // 上次匹配结束的位置
+      const index = text.indexOf(this.searchText, lastIndex) // 查找关键字的位置
+      if (index !== -1) {
+        // 如果找到关键字
+        if (index > 0) {
+          // 如果关键字前面有内容，先添加这部分内容
+          html = `<span>${text.slice(lastIndex, index)}</span>`
+        }
+        html += `<span style="color: #006AFF">${this.searchText}</span>` // 添加高亮部分
+        lastIndex = index + this.searchText.length // 更新查找的起始位置
+      }
+      if (lastIndex < text.length) {
+        // 添加剩余内容
+        html += `<span>${text.slice(lastIndex)}</span>`
+      }
+      return html
+    },
     goSearch() {
       uni.navigateTo({
         url: '/my/searchShareSheet/searchShareSheet'
@@ -466,6 +492,8 @@ export default {
         padding: 0 28rpx 12rpx 28rpx;
         font-size: 24rpx;
         color: #5c626c;
+        display: flex;
+        align-items: center;
       }
       .share-sheet-info {
         padding: 34rpx 28rpx 24rpx 28rpx;

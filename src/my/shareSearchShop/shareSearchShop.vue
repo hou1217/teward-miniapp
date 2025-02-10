@@ -14,7 +14,7 @@
           class="search-input"
           maxlength="50"
           confirm-type="search"
-          :placeholder="options.from === 'other' ? '请输入对方的店铺' : '请选择要共享的店铺'"
+          placeholder="请输入要共享的店铺"
           placeholder-style="color: #B3B3B3;"
           @input="searchShop"
           @confirm="onConfirmSearch"
@@ -33,9 +33,15 @@
         <view class="share-info">
           <image
             class="share-platform-icon"
-            :src="options.from === 'other' ? item.platformShopLogo : item.shopLogo"
+            :src="
+              options.from === 'other'
+                ? item.platformShopLogo || 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/shop.png'
+                : item.shopLogo || 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/shop.png'
+            "
           ></image>
-          <view class="share-shop-name">{{ options.from === 'other' ? item.platformShopName : item.shopName }}</view>
+          <view class="share-shop-name">
+            <rich-text :nodes="richTextNodes(item)"></rich-text>
+          </view>
         </view>
       </view>
     </view>
@@ -73,6 +79,26 @@ export default {
     }
   },
   methods: {
+    richTextNodes(item) {
+      const text = this.options.from === 'other' ? item.platformShopName : item.shopName
+      let html = ''
+      let lastIndex = 0 // 上次匹配结束的位置
+      const index = text.indexOf(this.search, lastIndex) // 查找关键字的位置
+      if (index !== -1) {
+        // 如果找到关键字
+        if (index > 0) {
+          // 如果关键字前面有内容，先添加这部分内容
+          html = `<span>${text.slice(lastIndex, index)}</span>`
+        }
+        html += `<span style="color: #006AFF">${this.search}</span>` // 添加高亮部分
+        lastIndex = index + this.search.length // 更新查找的起始位置
+      }
+      if (lastIndex < text.length) {
+        // 添加剩余内容
+        html += `<span>${text.slice(lastIndex)}</span>`
+      }
+      return html
+    },
     onConfirmSearch() {
       if (this.options.from === 'my') {
         this.searchShop()

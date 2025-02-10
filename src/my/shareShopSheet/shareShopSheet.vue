@@ -5,10 +5,13 @@
         <view class="share-header">选择店铺</view>
         <view class="share-shop-info" @tap.stop.prevent="focusInput">
           <view v-if="!selectShop || !selectShop.shopId" class="share-shop-info-left">
-            <view class="share-shop-placeholder">请选中要共享的店铺</view>
+            <view class="share-shop-placeholder">请输入要共享的店铺</view>
           </view>
           <view v-else class="share-shop-info-left">
-            <image class="share-platform-icon" :src="selectShop.shopLogo"></image>
+            <image
+              class="share-platform-icon"
+              :src="selectShop.shopLogo || 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/shop.png'"
+            ></image>
             <view class="share-shop-name">{{ selectShop.shopName }}</view>
           </view>
           <view class="share-shop-info-right">
@@ -87,7 +90,7 @@
         <view class="share-header">对方店铺</view>
         <view class="share-shop-info" @tap.stop.prevent="focusOtherInput">
           <view v-if="!selectOtherShop || !selectOtherShop.id" class="share-shop-info-left">
-            <view class="share-shop-placeholder">请输入对方店铺名称</view>
+            <view class="share-shop-placeholder">请输入要共享的店铺</view>
           </view>
           <view v-else class="share-shop-info-left">
             <image class="share-platform-icon" :src="selectOtherShop.platformShopLogo"></image>
