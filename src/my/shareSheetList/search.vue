@@ -134,7 +134,7 @@ export default {
     },
     clearSearch() {
       this.search = ''
-      this.$emit('change', this.search)
+      this.$emit('confirm', this.search)
     },
     // 点击阴影-下拉窗消失
     hideDropdownList() {

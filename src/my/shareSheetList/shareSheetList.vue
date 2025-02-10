@@ -485,8 +485,8 @@ export default {
           display: flex;
           align-items: center;
           .platform-logo {
-            width: 36rpx;
-            height: 36rpx;
+            width: 40rpx;
+            height: 40rpx;
             background-size: 36rpx 36rpx;
           }
           .share-sheet-detail {
