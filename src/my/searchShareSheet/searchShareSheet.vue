@@ -17,6 +17,7 @@
           placeholder="请输入运单号"
           placeholder-style="color: #B3B3B3;"
           @confirm="confirmSearch"
+          @input="inputSearch"
         />
         <view v-if="search" class="cancel-wrap" @tap="clearSearch">
           <image
@@ -72,7 +73,10 @@
   </view>
 </template>
 <script>
+// #ifdef H5
 import { ZLink } from '@zto/zmini-sdk'
+// #endif
+import { debounce } from '@/utils/util'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { isNumber } from '@/utils/util'
 import { pageShareAccountUserDetailNewApi } from '@/api/shareSheet'
@@ -128,6 +132,32 @@ export default {
       }
       return name
     },
+    inputSearch: debounce(function() {
+      if (!this.search) {
+        this.list = []
+        return
+      }
+      uni.showLoading({
+        title: '查询中...',
+        mask: true
+      })
+      pageShareAccountUserDetailNewApi({
+        current: 1,
+        pageSize: 100,
+        billCode: this.search
+      }).then(res => {
+        uni.hideLoading()
+        if (res.status) {
+          this.list = res.list || []
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+          this.list = []
+        }
+      })
+    }, 500),
     confirmSearch() {
       if (!this.search) {
         uni.showToast({

@@ -83,7 +83,12 @@ export default {
       this.getList()
     },
     searchShop() {
-      if (this.options.from === 'other') return
+      if (this.options.from === 'other') {
+        this.pageNum = 1
+        this.pageSize = 6
+        this.getList()
+        return
+      }
       if (this.search.length >= 2) {
         this.list = this.allList.filter(item => item.shopName && item.shopName.includes(this.search))
         console.log('this.list====', this.list)
@@ -173,6 +178,7 @@ export default {
       .share-platform-icon {
         width: 42rpx;
         height: 42rpx;
+        border-radius: 50%;
       }
       .share-shop-name {
         padding-left: 20rpx;

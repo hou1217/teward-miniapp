@@ -393,10 +393,11 @@ export default {
     background-color: #ffffff;
     border-radius: 0 0 20rpx 20rpx;
     display: flex;
+    align-items: center;
     .share-sheet-info-left {
       .platform-logo {
-        width: 36rpx;
-        height: 36rpx;
+        width: 40rpx;
+        height: 40rpx;
         background-size: 36rpx 36rpx;
       }
     }

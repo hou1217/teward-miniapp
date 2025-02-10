@@ -19,7 +19,7 @@
           </view>
         </view>
       </view>
-      <view class="share-shop">
+      <view v-if="selectShop && selectShop.shopId" class="share-shop">
         <view class="share-header">选择该店铺下的电子面单</view>
         <view class="share-shop-sheet-list">
           <view
@@ -76,8 +76,8 @@
       <view class="share-shop">
         <view class="share-header">对方店铺</view>
         <view class="share-shop-info" @tap.stop.prevent="focusOtherInput">
-          <view v-if="!selectOtherShop" class="share-shop-info-left">
-            <view class="share-shop-placeholder">请选中对方店铺名称</view>
+          <view v-if="!selectOtherShop || !selectOtherShop.id" class="share-shop-info-left">
+            <view class="share-shop-placeholder">请输入对方店铺名称</view>
           </view>
           <view v-else class="share-shop-info-left">
             <image class="share-platform-icon" :src="selectOtherShop.platformShopLogo"></image>
@@ -91,7 +91,7 @@
           </view>
         </view>
       </view>
-      <view class="share-shop">
+      <view v-if="selectOtherShop && selectOtherShop.id" class="share-shop">
         <view class="share-header">选择要共享给的管家账号</view>
         <view class="share-shop-sheet-list">
           <view v-for="(item, index) in otherSheetList" :key="index">
@@ -542,6 +542,7 @@ export default {
         .share-platform-icon {
           width: 42rpx;
           height: 42rpx;
+          border-radius: 50%;
         }
         .share-shop-name {
           padding-left: 20rpx;
