@@ -57,11 +57,18 @@
               </view>
             </view>
           </view>
-          <view class="share-sheet-text"
-            >电子面单：{{ item.shopName ? item.shopName + '-' : '' }}{{ getEorderName(item) }}-{{
-              item.eAccountId
-            }}</view
-          >
+          <view class="share-sheet-text">
+            <view class="share-sheet-text-left">电子面单：</view>
+            <view class="share-sheet-account-info">
+              <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
+              <view class="share-sheet-account-info-text"
+                >{{ item.shopName ? item.shopName + '-' : '' }}{{ item.customerName ? item.customerName + '-' : ''
+                }}{{ item.expressName ? item.expressName + '-' : '' }}{{ item.siteName || item.siteCode || '' }}-{{
+                  item.eAccountId
+                }}</view
+              >
+            </view>
+          </view>
           <view class="share-sheet-text">取号时间：{{ item.takeBillTime }}</view>
           <view class="share-sheet-text">取号人账户：{{ item.useRemark || item.useAccount }}（{{ item.mobile }}）</view>
         </view>
@@ -274,6 +281,24 @@ export default {
         padding: 0 28rpx 12rpx 28rpx;
         font-size: 24rpx;
         color: #5c626c;
+        display: flex;
+        align-items: center;
+        .share-sheet-text-left {
+          width: 130rpx;
+        }
+        .share-sheet-account-info {
+          display: flex;
+          align-items: center;
+          .share-sheet-account-info-text {
+            word-break: break-all;
+            padding-left: 8rpx;
+          }
+        }
+        .platform-logo {
+          width: 40rpx;
+          height: 40rpx;
+          background-size: 36rpx 36rpx;
+        }
       }
       .share-sheet-info {
         padding: 34rpx 28rpx 24rpx 28rpx;
