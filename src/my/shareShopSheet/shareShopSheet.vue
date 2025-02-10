@@ -59,7 +59,7 @@
             </view>
           </view>
           <view
-            v-if="sheetTotal > 3 && sheetList.length < sheetTotal"
+            v-if="sheetTotal > 10 && sheetList.length < sheetTotal"
             class="more-btn"
             @tap.stop.prevent="loadMoreSheet"
           >
@@ -129,7 +129,7 @@
           <!--            <view class="share-shop-sheet-col-right"> </view>-->
           <!--          </view>-->
           <view
-            v-if="otherSheetList && otherSheetList.length > 3 && otherShow"
+            v-if="otherSheetList && otherSheetList.length > 10 && otherShow"
             class="more-btn"
             @tap.stop.prevent="hideMore"
           >
@@ -199,9 +199,9 @@ export default {
       sheetList: [],
       otherSheetList: [],
       sheetPageNum: 1,
-      otherSheetPageSize: 3,
+      otherSheetPageSize: 10,
       otherSheetPageNum: 1,
-      sheetPageSize: 3,
+      sheetPageSize: 10,
       sheetTotal: 0,
       otherSheetTotal: 0,
       otherShow: true,
