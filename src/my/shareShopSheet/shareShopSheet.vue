@@ -392,13 +392,12 @@ export default {
             icon: 'none'
           })
           return
-        } else {
-          uni.showToast({
-            title: '此店铺面单已被禁用，无法共享',
-            icon: 'none'
-          })
-          return
         }
+        uni.showToast({
+          title: '此店铺面单已被禁用，无法共享',
+          icon: 'none'
+        })
+        return
       }
       if (!this.selectOtherShop || !this.selectOtherShop.id) {
         uni.showToast({
