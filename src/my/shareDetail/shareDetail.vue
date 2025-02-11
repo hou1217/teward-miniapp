@@ -179,7 +179,7 @@ export default {
       const params = {
         startTime: `${this.range[0]} 00:00:00`,
         endTime: `${this.range[1]} 23:59:59`,
-        useUserId: this.account.shareUserId,
+        shareAccount: this.account.shareUserName,
         electronicAccount: this.account.electricCode,
         siteCode: this.account.siteCode,
         vendorCode: this.account.vendorCode,
