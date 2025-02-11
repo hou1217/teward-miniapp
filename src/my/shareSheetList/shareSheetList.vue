@@ -155,7 +155,7 @@ export default {
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
         page: { num: 0, size: 6 }, // 默认值
-        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        noMoreSize: 2, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -184,7 +184,13 @@ export default {
     // #endif
   },
   onShow() {
+    setTimeout(() => {
+      this.mescroll && this.mescroll.scrollTo(0)
+      this.mescroll && this.mescroll.triggerDownScroll()
+    }, 500)
+    this.pageNum = 1
     this.getList()
+    // this.getList()
   },
   methods: {
     richTextNodes(text) {
@@ -227,6 +233,10 @@ export default {
     },
     onSelectChannel(e) {
       console.log(e)
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 800)
       this.pageNum = 1
       this.pageSize = 6
       this.channel = e.channel
@@ -236,6 +246,10 @@ export default {
       this.searchText = data
     },
     confirmSearch(data) {
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 800)
       this.searchText = data
       this.pageNum = 1
       this.pageSize = 6
