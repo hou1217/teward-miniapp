@@ -43,7 +43,7 @@
             >无限额</view
           >
           <view
-            v-if="!(selectSheetObj.eorderType === 1 && selectSheetObj.expressNo !== 'ZTO')"
+            v-if="!selectSheetObj || !(selectSheetObj.eorderType === 1 && selectSheetObj.expressNo !== 'ZTO')"
             class="share-type-col"
             :class="shareType === 1 ? 'active' : ''"
             @tap.stop.prevent="selectType(1)"
