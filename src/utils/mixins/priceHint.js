@@ -85,7 +85,7 @@ export default {
   },
   methods: {
     // 启动弹窗
-    openDialog(statusCode, sheet, isNewReminderSite = false) {
+    openDialog(statusCode, sheet, isNewReminderSite = false, errorMesg = '') {
       this.hintSheetItem = sheet
       this.isNewReminderSite = isNewReminderSite
       this.concelTxt = statusCode === 10003 ? '我知道了' : '关闭'
@@ -128,11 +128,14 @@ export default {
           this.showReminderSite(statusCode)
           break
         default:
-          uni.showToast({
-            title: '面单单价获取失败',
-            icon: 'none',
-            mask: true
-          })
+          {
+            const msg = errorMesg || '面单单价获取失败'
+            uni.showToast({
+              title: msg,
+              icon: 'none',
+              mask: true
+            })
+          }
           break
       }
     },

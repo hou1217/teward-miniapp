@@ -50,6 +50,7 @@
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     <privacy-pop></privacy-pop>
+    <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
   </view>
 </template>
 
@@ -62,7 +63,7 @@ import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop.vue'
-
+import { getPropertiesFromApollo } from '@/api/userInfo'
 const today = new Date()
 const app = getApp()
 export default {
@@ -76,6 +77,7 @@ export default {
   },
   data() {
     return {
+      pageName:'printed',
       btnList: [
         {
           name: '立即打印',
@@ -154,6 +156,8 @@ export default {
     }
 
     app.globalData.tabbarIndex = 2
+
+    this.getOpenPrivacyService()
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作
@@ -324,6 +328,16 @@ export default {
     },
     resetFilter() {
       this.$refs.searchTimeFilter && this.$refs.searchTimeFilter.concelFilter()
+    },
+    getOpenPrivacyService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.privacy.policy.version'
+      }).then(res => {
+        if (res.status && res.result) {
+          uni.setStorageSync('serverProtocolVersion', res.result)
+          this.$refs.ztoProtocolConfirm.initData()
+        }
+      })
     }
   }
 }
