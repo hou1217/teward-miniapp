@@ -10,8 +10,14 @@
           <view v-else class="share-shop-info-left">
             <image
               class="share-platform-icon"
-              :src="selectShop.shopLogo || 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/shop.png'"
+              :src="
+                `https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/platform-logo/${selectShop.paltformId}-icon.png`
+              "
             ></image>
+            <!--            <image-->
+            <!--              class="share-platform-icon"-->
+            <!--              :src="selectShop.shopLogo || 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/shop.png'"-->
+            <!--            ></image>-->
             <view class="share-shop-name">{{ selectShop.shopName }}</view>
           </view>
           <view class="share-shop-info-right">
@@ -93,7 +99,13 @@
             <view class="share-shop-placeholder">请输入要共享的店铺</view>
           </view>
           <view v-else class="share-shop-info-left">
-            <image class="share-platform-icon" :src="selectOtherShop.platformShopLogo"></image>
+            <image
+              class="share-platform-icon"
+              :src="
+                `https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/platform-logo/${selectOtherShop.platformId}-icon.png`
+              "
+            ></image>
+            <!--            <image class="share-platform-icon" :src="selectOtherShop.platformShopLogo"></image>-->
             <view class="share-shop-name">{{ selectOtherShop.platformShopName }}</view>
           </view>
           <view class="share-shop-info-right">

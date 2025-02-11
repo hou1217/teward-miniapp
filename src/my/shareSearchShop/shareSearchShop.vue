@@ -35,8 +35,8 @@
             class="share-platform-icon"
             :src="
               options.from === 'other'
-                ? item.platformShopLogo || 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/shop.png'
-                : item.shopLogo || 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/shop.png'
+                ? `https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/platform-logo/${item.platformId}-icon.png`
+                : `https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/platform-logo/${item.paltformId}-icon.png`
             "
           ></image>
           <view class="share-shop-name">

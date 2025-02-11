@@ -14,7 +14,7 @@
           class="search-input"
           maxlength="500"
           confirm-type="search"
-          placeholder="请输入对方手机号/被共享的面单账号/对方店铺"
+          placeholder="请输入对方手机号/面单账号/对方店铺"
           :enableNative="false"
           placeholder-style="color: #B3B3B3;"
           @input="changeInput"
