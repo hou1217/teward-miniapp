@@ -205,7 +205,7 @@ export default {
       // #ifdef H5
       console.log('H5 goLogitics ====>')
       ZLink.open({
-        url: `https://zrn.zto.com/kdgj-search-bill/index.html?moduleName=searchBill&hideNav=false&navTitle=运单详情&billCode=${
+        url: `https://zrn.zto.com/kdgj-search-bill/index.html?moduleName=billDetail&hideNav=false&navTitle=运单详情&billCode=${
           item.billCode
         }&expressNo=${item.expressNo || ''}&phone=${item.sendMobile || item.recMobile}`
       })
