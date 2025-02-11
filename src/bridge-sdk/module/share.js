@@ -57,10 +57,9 @@ export const shareImage = function({ filePath, fileName, fileBase64 } = {}) {
       }
     })
     // #endif
-    // #ifndef H5
-    uni.shareFileMessage({
-      filePath,
-      fileName,
+    // #ifdef MP-WEIXIN
+    wx.showShareImageMenu({
+      path: filePath,
       success: resolve,
       fail: reject
     })
