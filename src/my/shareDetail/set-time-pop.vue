@@ -5,7 +5,7 @@
     title="选择日期"
     :showClose="true"
     :isMh="true"
-    :zIndex="120"
+    :zIndex="90"
     :hasTitleLine="true"
     @close="close"
   >
