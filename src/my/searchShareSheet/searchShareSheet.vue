@@ -83,9 +83,8 @@
 // #ifdef H5
 import { ZLink } from '@zto/zmini-sdk'
 // #endif
-import { debounce } from '@/utils/util'
+import { debounce, isNumber } from '@/utils/util'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import { isNumber } from '@/utils/util'
 import { pageShareAccountUserDetailNewApi } from '@/api/shareSheet'
 
 export default {
@@ -223,7 +222,7 @@ export default {
         .scanCode({ type: 2 })
         .then(res => {
           console.log('res: ', res)
-          if (res.errMsg != 'scanCode:ok') {
+          if (res.errMsg !== 'scanCode:ok') {
             return
           }
 
@@ -289,9 +288,11 @@ export default {
         .share-sheet-account-info {
           display: flex;
           align-items: center;
+          flex: 1;
           .share-sheet-account-info-text {
             word-break: break-all;
             padding-left: 8rpx;
+            flex: 1;
           }
         }
         .platform-logo {
