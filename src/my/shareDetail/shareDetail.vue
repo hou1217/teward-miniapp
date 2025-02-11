@@ -1,6 +1,8 @@
 <template>
   <view class="share-detail-wrap">
-    <view class="share-detail-tips">当前页面支持2025-02-13之后的共享数据汇总，但导出共享明细则可查看全部使用记录</view>
+    <view class="share-detail-tips"
+      >当前页面支持2025-02-13之后的“已回收”数量汇总，但导出共享明细则可查看全部使用记录（包括已回收数据）</view
+    >
     <view class="share-detail-sheet-info">
       <view class="share-sheet-info-left">
         <view class="platform-logo" :class="`platform-logo-` + account.eleSheetType"></view>
