@@ -282,6 +282,8 @@ export default {
     },
     shopSelectChange(item) {
       this.selectShop = item
+      this.selectOtherShop = null
+      this.otherSheetList = []
       this.sheetPageNum = 1
       this.getSheetList()
     },
@@ -576,6 +578,7 @@ export default {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      width: 100%;
       .share-shop-info-right {
         width: 36rpx;
         height: 36rpx;
@@ -587,6 +590,7 @@ export default {
       .share-shop-info-left {
         display: flex;
         align-items: center;
+        width: calc(100% - 80rpx);
         .share-shop-placeholder {
           font-size: 32rpx;
           color: #c2c4c8;
@@ -601,6 +605,10 @@ export default {
           font-size: 32rpx;
           font-weight: 600;
           color: #1f2835;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          flex: 1;
         }
       }
     }

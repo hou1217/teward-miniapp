@@ -44,36 +44,44 @@
       />
     </view>
     <view class="search-list">
-      <view v-for="(item, index) in list" :key="index" class="items_card">
-        <view class="share-info">
-          <view class="share-sheet-info">
-            <view class="share-sheet-info-wrap">
-              <view class="platform-logo" :class="'expressCompanyLogo-' + item.expressNo"></view>
-              <view class="share-sheet-detail">
-                <view class="share-sheet-name"
-                  ><view>{{ item.billCode }}</view
-                  ><view class="share-sheet-status">{{ item.recyleStatusDesc }}</view></view
+      <view v-if="!list || list.length === 0" class="empty-info">
+        <image class="empty-image" src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/empty.png" />
+        <view class="empty-text">未查询到共享面单记录</view>
+      </view>
+      <view v-else>
+        <view v-for="(item, index) in list" :key="index" class="items_card">
+          <view class="share-info">
+            <view class="share-sheet-info">
+              <view class="share-sheet-info-wrap">
+                <view class="platform-logo" :class="'expressCompanyLogo-' + item.expressNo"></view>
+                <view class="share-sheet-detail">
+                  <view class="share-sheet-name"
+                    ><view>{{ item.billCode }}</view
+                    ><view class="share-sheet-status">{{ item.recyleStatusDesc }}</view></view
+                  >
+                </view>
+              </view>
+            </view>
+            <view class="share-sheet-text">
+              <view class="share-sheet-text-left">电子面单：</view>
+              <view class="share-sheet-account-info">
+                <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
+                <view class="share-sheet-account-info-text"
+                  >{{ item.shopName ? item.shopName + '-' : '' }}{{ item.customerName ? item.customerName + '-' : ''
+                  }}{{ item.expressName ? item.expressName + '-' : '' }}{{ item.siteName || item.siteCode || '' }}-{{
+                    item.eAccountId
+                  }}</view
                 >
               </view>
             </view>
+            <view class="share-sheet-text">取号时间：{{ item.takeBillTime }}</view>
+            <view class="share-sheet-text"
+              >取号人账户：{{ item.useRemark || item.useAccount }}（{{ item.mobile }}）</view
+            >
           </view>
-          <view class="share-sheet-text">
-            <view class="share-sheet-text-left">电子面单：</view>
-            <view class="share-sheet-account-info">
-              <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
-              <view class="share-sheet-account-info-text"
-                >{{ item.shopName ? item.shopName + '-' : '' }}{{ item.customerName ? item.customerName + '-' : ''
-                }}{{ item.expressName ? item.expressName + '-' : '' }}{{ item.siteName || item.siteCode || '' }}-{{
-                  item.eAccountId
-                }}</view
-              >
-            </view>
+          <view class="btn-list">
+            <view class="default-btn" @tap.stop.prevent="goLogitics(item)">查看物流</view>
           </view>
-          <view class="share-sheet-text">取号时间：{{ item.takeBillTime }}</view>
-          <view class="share-sheet-text">取号人账户：{{ item.useRemark || item.useAccount }}（{{ item.mobile }}）</view>
-        </view>
-        <view class="btn-list">
-          <view class="default-btn" @tap.stop.prevent="goLogitics(item)">查看物流</view>
         </view>
       </view>
     </view>
@@ -253,6 +261,20 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.empty-info {
+  padding-top: 100rpx;
+  text-align: center;
+  .empty-image {
+    width: 220rpx;
+    height: 220rpx;
+    padding: 24rpx 0;
+  }
+  .empty-text {
+    font-size: 24rpx;
+    padding-bottom: 40rpx;
+    color: #1f2835;
+  }
+}
 .search-list {
   padding: 20rpx;
   .items_card {
