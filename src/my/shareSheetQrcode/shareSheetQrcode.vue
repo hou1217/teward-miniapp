@@ -76,7 +76,7 @@ export default {
   onShareAppMessage() {
     const title = '面单分享'
     const path = this.url
-    const imageUrl = this.qRCodeImage
+    const imageUrl = 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/share-bind-sheet.png'
     // title = info.title
     // path = info.path
     // imageUrl = info.imageUrl
@@ -108,10 +108,9 @@ export default {
     },
     shareUrl() {
       this.$GShare.shareUMin({
-        title: 'title',
-        desc: 'desc',
-        thumbImageUrl:
-          'http://gips2.baidu.com/it/u=1674525583,3037683813&fm=3028&app=3028&f=JPEG&fmt=auto?w=1024&h=1024',
+        title: '面单分享',
+        desc: '面单分享',
+        thumbImageUrl: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/share-bind-sheet.png',
         uniPath: this.url
       })
     }
