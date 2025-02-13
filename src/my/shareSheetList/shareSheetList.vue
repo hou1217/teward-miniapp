@@ -367,8 +367,8 @@ export default {
     },
     deleteShare(data, type) {
       uni.showModal({
-        title: '确定要删除共享吗？',
-        content: '删除后，共享使用明细也将被删除',
+        title: '提示',
+        content: '确定要删除共享吗？',
         cancelText: '取消',
         confirmText: '确定',
         confirmColor: '#006AFF',

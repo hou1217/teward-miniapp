@@ -46,7 +46,7 @@
     <view class="search-list">
       <view v-if="!list || list.length === 0" class="empty-info">
         <image class="empty-image" src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/empty.png" />
-        <view class="empty-text">未查询到共享面单记录</view>
+        <view class="empty-text">未查询到订单，请核实输入正确的共享面单的运单号</view>
       </view>
       <view v-else>
         <view v-for="(item, index) in list" :key="index" class="items_card">
