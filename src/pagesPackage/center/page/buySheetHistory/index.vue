@@ -987,7 +987,7 @@ export default {
             eleNo: sheet.electronicAccount || ''
           }
           if (item.rechargeScene === 'proxy') {
-            let priceArr = []
+            const priceArr = []
             result.shopAndSiteName = `${item.shopName || ''}-${item.siteName || ''}`
             result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
             result.eleNo = item.eleNo
