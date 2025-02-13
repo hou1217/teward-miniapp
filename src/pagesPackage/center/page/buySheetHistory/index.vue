@@ -987,7 +987,7 @@ export default {
             eleNo: sheet.electronicAccount || ''
           }
           if (item.rechargeScene === 'proxy') {
-            let priceArr = []
+            const priceArr = []
             result.shopAndSiteName = `${item.shopName || ''}-${item.siteName || ''}`
             result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
             result.eleNo = item.eleNo
@@ -1040,10 +1040,10 @@ export default {
         this.showWeixinNotSupport()
         this.checkSheetSwitch = true
       } else {
+        uni.hideLoading()
         sheet.eleNo = sheet.electronicAccount || ''
         // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, sheet, true)
-        uni.hideLoading()
+        this.openDialog(res.statusCode, sheet, true, res.message)
         this.checkSheetSwitch = true
       }
     },
