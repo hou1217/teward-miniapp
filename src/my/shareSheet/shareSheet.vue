@@ -240,11 +240,11 @@ export default {
       this.focus = true
 
       if (this.search) {
-        if (this.searchList.length >= 5) {
-          this.selectH = 128 * 5
-        } else {
-          this.selectH = 128 * this.searchList.length
-        }
+        setTimeout(() => {
+          this.mescroll && this.mescroll.scrollTo(0)
+          this.mescroll && this.mescroll.triggerDownScroll()
+          this.focus = true
+        }, 500)
       } else {
         setTimeout(() => {
           this.mescroll && this.mescroll.scrollTo(0)
@@ -374,12 +374,14 @@ export default {
             this.mescroll.endByPage(isArr ? this.searchList.length : 0, res.total)
           }, 500)
           if (this.searchList.length === 0) {
+            this.selectSheetObj = null
             uni.showToast({
               title: '未查询到该电子面单',
               icon: 'none'
             })
           }
         } else {
+          this.selectSheetObj = null
           uni.showToast({
             title: res.message,
             icon: 'none'
