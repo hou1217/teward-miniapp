@@ -11,7 +11,7 @@
             :focus="focus"
             placeholder="请输入要共享的电子面单账号"
             @focus="focusInput"
-            @confirm="searchBlur"
+            @confirm="confirmSearch"
           />
           <view v-if="search" class="cancel-wrap" @tap.stop.prevent="clearSearch">
             <image
@@ -76,60 +76,77 @@
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
       :style="{ height: selectH + 'rpx' }"
     >
-      <view
-        v-for="(item, index) in searchList"
-        :key="index"
-        class="sheet-item"
-        :class="
-          item.status !== '1'
-            ? 'disabled'
-            : item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId
-            ? 'disabled'
-            : item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3
-            ? 'disabled'
-            : ![1, 2, 4, 5, 6, 7].includes(item.eorderType) ||
-              (item.eorderType === 1 && !['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo))
-            ? 'disabled'
-            : ''
-        "
-        :data-index="index"
-        @tap.stop="selectSheet(item)"
+      <mescroll-uni
+        ref="mescrollRef"
+        :page="pageName"
+        :up="upOptions"
+        :down="downOptions"
+        :top="topH"
+        :safearea="true"
+        :showEmpty="false"
+        :bottom="isBottom"
+        @init="initData"
+        @up="upCallback"
+        @down="downCallback"
       >
-        <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
-        <view class="sheet-info">
-          <view class="sheet-name">
-            <view class="sheet-name-text"
-              >{{ item.expressName ? `${item.expressName}-` : '' }}{{ item.shopName ? `${item.shopName}-` : ''
-              }}{{ item.siteName || '' }}</view
+        <view
+          v-for="(item, index) in searchList"
+          :key="index"
+          class="sheet-item"
+          :class="
+            item.status !== '1'
+              ? 'disabled'
+              : item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId
+              ? 'disabled'
+              : item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3
+              ? 'disabled'
+              : ![1, 2, 4, 5, 6, 7].includes(item.eorderType) ||
+                (item.eorderType === 1 && !['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo))
+              ? 'disabled'
+              : ''
+          "
+          :data-index="index"
+          @tap.stop="selectSheet(item)"
+        >
+          <view class="platform-logo" :class="`platform-logo-` + item.eorderType"></view>
+          <view class="sheet-info">
+            <view class="sheet-name">
+              <view class="sheet-name-text"
+                >{{ item.expressName ? `${item.expressName}-` : '' }}{{ item.shopName ? `${item.shopName}-` : ''
+                }}{{ item.siteName || '' }}</view
+              >
+              <view v-if="item.status !== '1' && item.eorderType !== 4" class="tag">禁用</view>
+              <view v-else-if="item.status !== '1' && item.eorderType === 4" class="tag">终止合作</view>
+              <view v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId" class="tag">未授权</view
+              ><view
+                v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3"
+                class="tag"
+                >授权过期</view
+              ><view
+                v-else-if="
+                  ![1, 2, 4, 5, 6, 7].includes(item.eorderType) ||
+                    (item.eorderType === 1 && !['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo))
+                "
+                class="tag"
+                >无法分享</view
+              ></view
             >
-            <view v-if="item.status !== '1' && item.eorderType !== 4" class="tag">禁用</view>
-            <view v-else-if="item.status !== '1' && item.eorderType === 4" class="tag">终止合作</view>
-            <view v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && !item.shopId" class="tag">未授权</view
-            ><view v-else-if="item.eorderType !== 4 && item.eorderType !== 1 && item.authorizeStatus === 3" class="tag"
-              >授权过期</view
-            ><view
-              v-else-if="
-                ![1, 2, 4, 5, 6, 7].includes(item.eorderType) ||
-                  (item.eorderType === 1 && !['ZTO', 'YTO', 'YD', 'YT', 'STO', 'ST', 'JT'].includes(item.expressNo))
-              "
-              class="tag"
-              >无法分享</view
-            ></view
-          >
-          <view class="sheet-account">{{ item.electronicAccount }} </view>
+            <view class="sheet-account">{{ item.electronicAccount }} </view>
+          </view>
         </view>
-      </view>
+      </mescroll-uni>
     </view>
     <view class="tui-dropdownlist-mask" :class="selectH ? 'tui-mask-show' : ''" @tap.stop.prevent="hideMask"></view>
   </view>
 </template>
 <script>
 import { generateSheetshareCodeApi, pageUserBindElectronicAccountApi, querySheetListApi } from '@/api/shareSheet/index'
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 
 const app = getApp()
 export default {
   name: 'shareSheet',
-  components: {},
+  components: { MescrollUni },
   data() {
     return {
       selectH: 0,
@@ -140,7 +157,33 @@ export default {
       search: '',
       shareType: '',
       number: '',
-      wxUser: null
+      wxUser: null,
+      pageName: 'shareSheet',
+      mescroll: null,
+      pageNum: 1,
+      pageSize: 10,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
+        page: { num: 0, size: 6 }, // 默认值
+        noMoreSize: 2, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 200, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      downOptions: {
+        auto: false
+      },
+      isBottom: 600,
+      topH: 210
     }
   },
   computed: {
@@ -153,6 +196,20 @@ export default {
     // this.getTotalList()
   },
   methods: {
+    // 初始方法
+    initData(meScroll) {
+      this.mescroll = meScroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      this.pageNum = page.num
+      this.pageSize = page.size
+      this.searchBlur()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
     handleInput(event) {
       // 使用正则表达式只允许数字输入
       console.log(event)
@@ -181,11 +238,29 @@ export default {
     focusInput(e) {
       console.log(e)
       this.focus = true
-      if (this.searchList.length >= 5) {
-        this.selectH = 128 * 5
+
+      if (this.search) {
+        if (this.searchList.length >= 5) {
+          this.selectH = 128 * 5
+        } else {
+          this.selectH = 128 * this.searchList.length
+        }
       } else {
-        this.selectH = 128 * this.searchList.length
+        setTimeout(() => {
+          this.mescroll && this.mescroll.scrollTo(0)
+          this.mescroll && this.mescroll.triggerDownScroll()
+        }, 500)
+        this.pageNum = 1
+        this.searchBlur()
       }
+    },
+    confirmSearch() {
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 500)
+      this.pageNum = 1
+      this.searchBlur()
     },
     selectSheet(item) {
       console.log(item)
@@ -241,13 +316,19 @@ export default {
     clearSearch() {
       this.search = ''
       this.selectSheetObj = null
-      this.searchList = []
-      console.log('clear', this.selectSheetObj)
-      if (this.searchList.length >= 5) {
-        this.selectH = 128 * 5
-      } else {
-        this.selectH = 128 * this.searchList.length
-      }
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 500)
+      this.pageNum = 1
+      this.searchBlur()
+      // this.searchList = []
+      // console.log('clear', this.selectSheetObj)
+      // if (this.searchList.length >= 5) {
+      //   this.selectH = 128 * 5
+      // } else {
+      //   this.selectH = 128 * this.searchList.length
+      // }
     },
     searchSheet() {
       console.log('searchSheet=====')
@@ -271,20 +352,27 @@ export default {
     searchBlur() {
       console.log('searchBlur=====')
       this.focus = false
-      if (!this.search) return
       pageUserBindElectronicAccountApi({
         electronicAccount: this.search,
-        current: 1,
-        pageSize: 200
+        current: this.pageNum,
+        pageSize: this.pageSize
       }).then(res => {
         if (res.status) {
-          this.searchList = res.list || []
+          if (this.pageNum === 1) {
+            this.searchList = res.list || []
+          } else {
+            this.searchList = this.searchList.concat(res.list || [])
+          }
+          const isArr = this.searchList && Array.isArray(this.searchList)
           console.log('this.searchList====', this.searchList)
           if (this.searchList.length >= 5) {
             this.selectH = 128 * 5
           } else {
             this.selectH = 128 * this.searchList.length
           }
+          setTimeout(() => {
+            this.mescroll.endByPage(isArr ? this.searchList.length : 0, res.total)
+          }, 500)
           if (this.searchList.length === 0) {
             uni.showToast({
               title: '未查询到该电子面单',
