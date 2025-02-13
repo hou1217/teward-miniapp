@@ -130,11 +130,7 @@ export default {
         default:
           {
             const msg = errorMesg || '面单单价获取失败'
-            uni.showToast({
-              title: msg,
-              icon: 'none',
-              mask: true
-            })
+            showTip(msg, '', 2000)
           }
           break
       }

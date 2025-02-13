@@ -1042,7 +1042,7 @@ export default {
       } else {
         sheet.eleNo = sheet.electronicAccount || ''
         // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, sheet, true)
+        this.openDialog(res.statusCode, sheet, true, res.message)
         uni.hideLoading()
         this.checkSheetSwitch = true
       }
