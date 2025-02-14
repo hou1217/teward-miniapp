@@ -274,6 +274,7 @@ export default {
           let content = this.listData
           if (this.pageNum === 1) {
             content = []
+            this.mescroll && this.mescroll.scrollTo(0)
           }
           let list = result || []
           const isArr = list && Array.isArray(list)
@@ -306,6 +307,9 @@ export default {
       this.setRemarkVisible = false
     },
     refreshData() {
+      setTimeout(() => {
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 800)
       this.pageNum = 1
       this.pageSize = 6
       this.getList()
