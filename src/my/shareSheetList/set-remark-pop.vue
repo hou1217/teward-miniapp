@@ -46,7 +46,7 @@ export default {
   methods: {
     initKeyboardHeight() {
       uni.onKeyboardHeightChange(res => {
-        this.keyboardHeight = res.height // 更新键盘高度
+        this.keyboardHeight = res.height / 2 // 更新键盘高度
         console.log('res.height===>', res.height)
       })
     },
