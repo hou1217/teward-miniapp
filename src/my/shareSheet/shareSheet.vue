@@ -238,7 +238,7 @@ export default {
     focusInput(e) {
       console.log(e)
       this.focus = true
-
+      this.selectH = 128 * 5
       if (this.search) {
         setTimeout(() => {
           this.mescroll && this.mescroll.scrollTo(0)
@@ -365,12 +365,13 @@ export default {
           }
           const isArr = this.searchList && Array.isArray(this.searchList)
           console.log('this.searchList====', this.searchList)
-          this.selectH = 128 * 5
+          // this.selectH = 128 * 5
           setTimeout(() => {
             this.mescroll.endByPage(isArr ? this.searchList.length : 0, res.total)
           }, 300)
           if (this.searchList.length === 0) {
             this.selectSheetObj = null
+            this.selectH = 0
             uni.showToast({
               title: '未查询到该电子面单',
               icon: 'none'
