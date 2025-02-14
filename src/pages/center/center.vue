@@ -202,6 +202,7 @@
         </view>
       </view>
     </zto-dialog>
+    <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -229,6 +230,7 @@ export default {
   },
   data() {
     return {
+      pageName: 'center',
       VERSION,
       closed: false,
       focusVisiable: true,
@@ -415,6 +417,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShowClone3389() {
+      this.getOpenPrivacyService()
       this.setData({
         needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters.mobile ? false : true
       })
@@ -683,6 +686,16 @@ export default {
     },
     valideTypeBtnConcels() {
       this.$refs.prewalte.close()
+    },
+    getOpenPrivacyService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.privacy.policy.version'
+      }).then(res => {
+        if (res.status && res.result) {
+          uni.setStorageSync('serverProtocolVersion', res.result)
+          this.$refs.ztoProtocolConfirm.initData()
+        }
+      })
     }
   }
 }

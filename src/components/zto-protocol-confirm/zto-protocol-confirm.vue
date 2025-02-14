@@ -65,7 +65,7 @@ import { mapState } from 'vuex'
 import { ENV_CONFIG } from '@/config/system'
 import { getPlatform } from '@/utils/compatible'
 
-const tabBarPages = ['home']
+const tabBarPages = ['home','center','printed','printing']
 
 export default {
   props: {
