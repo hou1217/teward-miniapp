@@ -488,7 +488,7 @@ export default {
             return
           }
           // 处理错误code弹窗（方法在mixins:priceHint）
-          that.openDialog(res.statusCode, item, true)
+          that.openDialog(res.statusCode, item, true, res.message)
         }
       } catch (error) {
         showTip('网络异常，请稍后重试')
