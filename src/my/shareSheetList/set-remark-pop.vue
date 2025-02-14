@@ -6,6 +6,7 @@
     :showClose="true"
     :isMh="true"
     :zIndex="1120"
+    :bottom="keyboardHeight"
     :hasTitleLine="true"
     @close="close"
   >
