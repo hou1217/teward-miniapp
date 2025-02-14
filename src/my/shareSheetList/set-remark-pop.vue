@@ -6,13 +6,14 @@
     :showClose="true"
     :isMh="true"
     :zIndex="1120"
+    :bottom="keyboardHeight"
     :hasTitleLine="true"
     @close="close"
   >
     <template slot="content">
       <view class="content">
-        <textarea v-model="remark" class="text-area-class" maxlength="50" placeholder="请输入备注信息"> </textarea>
-        <view class="number">{{ remark.length }}/50</view>
+        <textarea v-model="remark" class="text-area-class" maxlength="15" placeholder="请输入备注信息"> </textarea>
+        <view class="number">{{ remark.length }}/15</view>
       </view>
       <view class="footer">
         <view class="pop-footer-default-btn" @tap.stop.prevent="close">取消</view>
@@ -33,14 +34,22 @@ export default {
   },
   data() {
     return {
-      remark: ''
+      remark: '',
+      keyboardHeight: 0
     }
   },
   computed: {},
   mounted() {
     this.open()
+    this.initKeyboardHeight()
   },
   methods: {
+    initKeyboardHeight() {
+      uni.onKeyboardHeightChange(res => {
+        this.keyboardHeight = res.height / 2 // 更新键盘高度
+        console.log('res.height===>', res.height)
+      })
+    },
     save() {
       uni.showLoading({
         mask: true

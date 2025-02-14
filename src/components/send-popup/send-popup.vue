@@ -4,7 +4,7 @@
       v-if="isShow"
       class="popup-mask"
       :class="[animateFlag ? 'fade-in' : 'fade-out']"
-      :style="[zIndex ? { zIndex: zIndex - 1 } : null]"
+      :style="[zIndex ? { zIndex: zIndex - 1 } : null, bottom ? { bottom: bottom + 'px' } : null]"
       catchtouchmove="true"
       @tap="handleClickMask"
       @touchmove.stop.prevent
@@ -15,6 +15,7 @@
       :class="[animateFlag ? 'slide-up' : 'slide-down']"
       :style="[
         zIndex ? { zIndex: zIndex } : null,
+        bottom ? { bottom: bottom + 'px' } : null,
         { background: bgColor },
         isSafeArea ? { paddingBottom: 'env(safe-area-inset-bottom)' } : null
       ]"

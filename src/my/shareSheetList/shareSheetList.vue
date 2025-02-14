@@ -29,7 +29,7 @@
                   <view class="share-sheet-name"
                     ><view class="share-sheet-name-text"
                       >{{ item.shopName ? item.shopName + '-' : '' }}{{ item.expressName ? item.expressName + '-' : ''
-                      }}{{ item.siteName || item.siteCode }}</view
+                      }}{{ item.siteName || item.siteCode || '' }}</view
                     ><view
                       class="share-sheet-status"
                       :class="item.shareStatus === 2 || item.shareStatus === 3 ? 'stop' : ''"
