@@ -1,5 +1,5 @@
 <template>
-  <block>
+  <view>
     <view v-if="!netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx', background: bgColor }">
       <icon class="icon-empty"></icon>
       <view class="text" :style="{ color: titleColor }">{{ emptyText }}</view>
@@ -15,7 +15,7 @@
         刷新页面
       </view>
     </view>
-  </block>
+  </view>
 </template>
 
 <script>

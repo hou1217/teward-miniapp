@@ -136,7 +136,7 @@ export default {
     },
     goRegisterProtocol() {
       uni.navigateTo({
-        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/user-protocol.html`)}`
+        url: `${this.$urls.H5_VIEW}?url=${encodeURIComponent(`${ENV_CONFIG.exstendH5}/registerProtocol.html`)}`
       })
     },
     goPrivacyProtocol() {

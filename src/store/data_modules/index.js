@@ -1,3 +1,4 @@
 import buySheet from './buySheet'
+import shareSheet from './shareSheet'
 
-export { buySheet }
+export { buySheet, shareSheet }

@@ -395,6 +395,9 @@ export default {
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
       }
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchShareElectronicAccount) {
+        list.push(normal.miandangongxiang)
+      }
       return list
     },
     excusiveList() {
@@ -1538,7 +1541,8 @@ export default {
             if (res.status) {
               const result = res.result
               shareElectronicAccountApi({
-                shareType: 2,
+                shareType: result.shareType || 2,
+                shareAmount: result.shareType === 1 ? result.shareAmount : null,
                 useNickName: that.wxUser.nickName,
                 usePhotoUrl: that.wxUser.avatarUrl,
                 shareAccount: result.shareAccount,
@@ -1548,7 +1552,7 @@ export default {
                 shopId: result.shopId,
                 siteCode: result.siteCode,
                 siteName: result.siteName,
-                eorderType: result.electronicType
+                eorderType: result.sheetType
               }).then(res2 => {
                 if (res2.status) {
                   uni.showToast({
@@ -1782,6 +1786,7 @@ export default {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.privacy.policy.version'
       }).then(res => {
+        console.log('-----getOpenPrivacyService:', res)
         if (res.status && res.result) {
           uni.setStorageSync('serverProtocolVersion', res.result)
           this.$refs.ztoProtocolConfirm.initData()

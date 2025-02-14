@@ -13,6 +13,16 @@ const ENV = {
   BASE: 'base'
 }
 exports.CON_ENV = ENV
+// 环境
+let env = ENV.TEST
+// #ifdef H5
+const origin = window && window.location && window.location.origin ? window.location.origin : ''
+if (origin === 'https://yundadan-uniapp-h5.zto.com') {
+  env = ENV.PRO
+} else if (/^http(s)?:\/\/.*?-uni-app-h5-(?:f.+|dme)\.test\.ztosys\.com$/.test(origin)) {
+  env = ENV.TEST
+}
+// #endif
 exports.env = {
-  env: ENV.PRO
+  env
 }

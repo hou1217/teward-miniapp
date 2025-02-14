@@ -1,3 +1,6 @@
+// #ifdef H5
+import * as GUser from '@/bridge-sdk/module/user'
+// #endif
 import { wxGetUserInfo, miniappLogin, wxLogin, alipayLogin, grayApi } from '@/utils/service'
 import { dto } from '@/utils/userDto.js'
 
@@ -82,6 +85,32 @@ const setLoginInfosFromStorage = async params => {
     accountList.push(params.mobile)
   }
 }
+
+// #ifdef H5
+export const initUserInfoFromApp = () => {
+  return new Promise(resolve => {
+    console.log('initUserInfo start')
+    GUser.getUserInfo()
+      .then(result => {
+        console.log('GUser.getUserInfo =>', result)
+        miniappLogin(
+          {},
+          new Promise(resolve =>
+            resolve({
+              status: true,
+              result
+            })
+          )
+        )
+        resolve(true)
+      })
+      .catch(() => {
+        resolve(false)
+      })
+  })
+}
+// #endif
+
 /**
  * showAlert: 直接提示去登陆,不去静默登录
  * cancelUrl:点击取消后跳转的页面路径
@@ -89,6 +118,11 @@ const setLoginInfosFromStorage = async params => {
  */
 export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
   if (!handleFlag) return
+  // #ifdef H5
+  const flag = await initUserInfoFromApp()
+  if (flag) return true
+  // #endif
+
   handleFlag = false
   const app = getApp()
   const loginInfos = uni.getStorageSync('loginInfos')

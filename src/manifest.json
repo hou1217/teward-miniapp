@@ -88,6 +88,13 @@
   "mp-toutiao": {
     "usingComponents": true
   },
+  "h5": {
+    "optimization": {
+      "treeShaking": {
+        "enable": true
+      }
+    }
+  },
   "uniStatistics": {
     "enable": false
   },
