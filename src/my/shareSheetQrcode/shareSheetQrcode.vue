@@ -110,7 +110,7 @@ export default {
       this.$GShare.shareUMin({
         title: '面单分享',
         desc: '面单分享',
-        thumbImageUrl: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/share-bind-sheet.png',
+        thumbImageUrl: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/share-bind-sheet-icon.png',
         uniPath: this.url
       })
     }
