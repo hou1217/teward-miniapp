@@ -1396,7 +1396,7 @@ export default {
         this.showWeixinNotSupport()
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, filterSheet, true)
+        this.openDialog(res.statusCode, filterSheet, true, res.message)
       }
     },
     showWeixinNotSupport() {

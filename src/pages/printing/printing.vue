@@ -57,6 +57,7 @@
     <privacy-pop></privacy-pop>
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
+    <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
   </view>
 
   <!--
@@ -78,7 +79,7 @@ import { getUserHobby } from '@/utils/service'
 import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
-
+import { getPropertiesFromApollo } from '@/api/userInfo'
 const today = new Date()
 const app = getApp()
 export default {
@@ -93,6 +94,7 @@ export default {
   // 生命周期函数--监听页面加载
   data() {
     return {
+      pageName:'printing',
       isCourier: false,
       selectIncrement: null,
       printPopVisible: false,
@@ -182,6 +184,8 @@ export default {
     } else {
       this.refreshFlag = currPage.data.refreshFlag
     }
+
+    this.getOpenPrivacyService()
     this.onShowLoad()
   },
   onReady() {
@@ -496,6 +500,16 @@ export default {
     },
     resetFilter() {
       this.$refs.searchTimeFilter && this.$refs.searchTimeFilter.concelFilter()
+    },
+    getOpenPrivacyService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.privacy.policy.version'
+      }).then(res => {
+        if (res.status && res.result) {
+          uni.setStorageSync('serverProtocolVersion', res.result)
+          this.$refs.ztoProtocolConfirm.initData()
+        }
+      })
     }
   }
 }

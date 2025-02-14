@@ -306,21 +306,17 @@ export default {
         if (val) {
           if (!this.isFirstLoad) {
             this.$nextTick(() => {
-              if (this.mfaGrayV3 && this.isActivityWitch) {
-                this.topH = 461
-              } else if (this.isWeiXin) {
-                this.topH = 236
-              } else if (this.isAlipay && (this.objModel.currentIndex === 0 || this.objModel.currentIndex === 1)) {
-                this.topH = 276
+              if (this.mfaGray && this.isActivityWitch) {
+                this.topH = 491
               } else {
-                this.topH = 206
+                this.topH = 313
               }
             })
           }
         } else if (!this.isFirstLoad) {
           this.$nextTick(() => {
-            if (this.mfaGrayV3 && this.isActivityWitch && this.isWeiXin) {
-              this.topH = 360
+            if (this.mfaGray && this.isActivityWitch) {
+              this.topH = 428
             } else {
               this.topH = 206
             }
@@ -367,16 +363,16 @@ export default {
       if (this.platfrom === 'weixin') {
         if (this.objModel.keyword) {
           this.$nextTick(() => {
-            if (this.mfaGrayV3 && this.isActivityWitch) {
-              this.topH = 461
+            if (this.mfaGray && this.isActivityWitch) {
+              this.topH = 491
             } else {
-              this.topH = 236
+              this.topH = 313
             }
           })
         } else {
           this.$nextTick(() => {
-            if (this.mfaGrayV3 && this.isActivityWitch) {
-              this.topH = 360
+            if (this.mfaGray && this.isActivityWitch) {
+              this.topH = 414
             } else {
               this.topH = 206
             }
@@ -473,7 +469,7 @@ export default {
             }
 
             // 处理错误code弹窗（方法在mixins:priceHint）
-            that.openDialog(res.statusCode, item, true)
+            that.openDialog(res.statusCode, item, true, res.message)
           }
         } catch (error) {}
       } else if (item.tabIndex === 1) {
@@ -616,7 +612,7 @@ export default {
             return
           }
           // 处理错误code弹窗（方法在mixins:priceHint）
-          that.openDialog(res.statusCode, item, true)
+          that.openDialog(res.statusCode, item, true, res.message)
         }
       } catch (error) {
         showTip('网络异常，请稍后重试')
@@ -1285,7 +1281,7 @@ export default {
 .yearActivityBanner-key {
   ::v-deep {
     .banner {
-      top: 290rpx !important;
+      top: 491rpx !important;
     }
   }
 }
