@@ -238,18 +238,18 @@ export default {
     focusInput(e) {
       console.log(e)
       this.focus = true
-
+      this.selectH = 128 * 5
       if (this.search) {
         setTimeout(() => {
           this.mescroll && this.mescroll.scrollTo(0)
           this.mescroll && this.mescroll.triggerDownScroll()
           this.focus = true
-        }, 500)
+        }, 200)
       } else {
         setTimeout(() => {
           this.mescroll && this.mescroll.scrollTo(0)
           this.mescroll && this.mescroll.triggerDownScroll()
-        }, 500)
+        }, 200)
         this.pageNum = 1
         this.searchBlur()
       }
@@ -258,7 +258,7 @@ export default {
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
-      }, 500)
+      }, 200)
       this.pageNum = 1
       this.searchBlur()
     },
@@ -319,7 +319,7 @@ export default {
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
-      }, 500)
+      }, 200)
       this.pageNum = 1
       this.searchBlur()
       // this.searchList = []
@@ -365,16 +365,13 @@ export default {
           }
           const isArr = this.searchList && Array.isArray(this.searchList)
           console.log('this.searchList====', this.searchList)
-          if (this.searchList.length >= 5) {
-            this.selectH = 128 * 5
-          } else {
-            this.selectH = 128 * this.searchList.length
-          }
+          // this.selectH = 128 * 5
           setTimeout(() => {
             this.mescroll.endByPage(isArr ? this.searchList.length : 0, res.total)
-          }, 500)
+          }, 300)
           if (this.searchList.length === 0) {
             this.selectSheetObj = null
+            this.selectH = 0
             uni.showToast({
               title: '未查询到该电子面单',
               icon: 'none'
