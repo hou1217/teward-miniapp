@@ -136,9 +136,9 @@
     </view>
 
     <view class="protocol" @tap.stop="handleClickPolicy">
-      <view class="user-register link">《中通快递用户注册服务协议》</view>
+      <view class="link">《中通快递用户注册服务协议》</view>
       和
-      <view class="privacy-policy link">《中通快递隐私政策》</view>
+      <view class="link">《中通快递隐私政策》</view>
     </view>
 
     <i-popup
@@ -452,8 +452,14 @@ export default {
       })
     },
     handleClickPolicy() {
-      uni.navigateTo({
-        url: this.$urls.PRIVACY_DISAGREE
+      uni.redirectTo({
+        url: '/my/privacyDisagree/privacyDisagree',
+        success(res) {
+          console.log('----handleClickPolicy-succ:', res)
+        },
+        fail(err) {
+          console.log('----handleClickPolicy-err:', err)
+        }
       })
     }
   }

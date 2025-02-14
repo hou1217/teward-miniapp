@@ -173,7 +173,13 @@ export default {
     },
     handleUpdateConfirm() {
       uni.navigateTo({
-        url: this.$urls.PRIVACY_AGREE
+        url: '/my/privacyAgree/privacyAgree',
+        success(res) {
+          console.log('----handleUpdateConfirm-succ:', res)
+        },
+        fail(err) {
+          console.log('----handleUpdateConfirm-err:', err)
+        }
       })
     },
     goRegisterProtocol() {

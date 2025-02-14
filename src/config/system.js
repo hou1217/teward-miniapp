@@ -1,7 +1,7 @@
 import { CON_ENV, env } from '@/config/env'
 // 小程序版本号
-export const VERSION = 'V3.960.0'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv39600fat'
+export const VERSION = 'V3.848.0'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv38480fat'
 export const ENV_CONFIG = {
   [CON_ENV.PRO]: {
     baseUrl: 'https://yddapp.zto.com',
@@ -48,7 +48,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
-    exstendH5: 'https://yundadan-im-extend.zto.com',
+    exstendH5: 'https://base-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.DEV]: {
@@ -73,7 +73,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
-    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
+    exstendH5: 'https://base-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.BASE]: {
@@ -122,7 +122,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan2.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
-    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
+    exstendH5: 'https://base-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.MOCK]: {
@@ -146,7 +146,7 @@ export const ENV_CONFIG = {
     pcHost: 'https://yundadan.test.ztosys.com',
     yearShareUrl: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
     pageUrl: 'https://base-exsteward-dme.test.ztosys.com',
-    exstendH5: 'https://kdgjv39300fat-exsteward-im-extend-dme.test.ztosys.com',
+    exstendH5: 'https://base-exsteward-im-extend-dme.test.ztosys.com',
     TAG
   },
   [CON_ENV.PRE]: {

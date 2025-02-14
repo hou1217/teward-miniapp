@@ -40,5 +40,3 @@ export const REPLYSITE = `${MY}/afterSalesDetail/replySite` // 回复网点
 export const MEDIA_PLAY = `${MY}/afterSalesDetail/mediaPlay` // 播放
 export const SHOP_BIND = `${MY}/shopVersion/index` // 门店绑定
 export const SHOP_BIND_LIST = `${MY}/shopVersion/shopVersionList` // 门店列表
-export const PRIVACY_AGREE = `${MY}/privacyAgree/privacyAgree` // 中通隐私政策
-export const PRIVACY_DISAGREE = `${MY}/privacyDisagree/privacyDisagree` // 隐私协议取消同意

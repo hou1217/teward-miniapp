@@ -5,6 +5,10 @@
  */
 import App from './App';
 import Vue from 'vue';
+// #ifdef H5
+import VConsole from 'vconsole'
+// #endif
+import '@/bridge-sdk/index'
 import * as urls from '@/config/routerPath'
 // Api函数polyfill（目前为实验版本，如不需要，可删除！）';
 import Polyfill from './polyfill/polyfill';
@@ -18,6 +22,13 @@ import { formatName } from './utils/menu'
 import AES from '@/js_sdk/ar-aes/ar-aes.js'
 import {handleUserLogin} from '@/utils/userLogin'
 import '@/static/iconfont/iconfont.css'
+
+// #ifdef H5
+if (env.env !== 'pro') {
+  // eslint-disable-next-line no-unused-vars
+  const vConsole = new VConsole()
+}
+// #endif
 
 Vue.prototype.AES = AES.AES
 Vue.prototype.$store = store

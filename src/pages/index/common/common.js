@@ -206,6 +206,17 @@ export const normal = {
     detail: '',
     url: '/my/goShopSendList/index',
     eventId: 'goShopSend'
+  },
+  miandangongxiang: {
+    key: 'miandangongxiang',
+    mtjkey: 'miandangongxiang',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/miandangongxiang.png',
+    title: '面单共享',
+    detail: '',
+    url: '/my/shareSheetList/shareSheetList',
+    eventId: 'shareSheet'
   }
 }
 
