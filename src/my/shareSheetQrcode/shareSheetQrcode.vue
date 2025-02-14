@@ -76,7 +76,7 @@ export default {
   onShareAppMessage() {
     const title = '面单分享'
     const path = this.url
-    const imageUrl = 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/share-bind-sheet.png'
+    const imageUrl = 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/share-bind-sheet-icon.png'
     // title = info.title
     // path = info.path
     // imageUrl = info.imageUrl
