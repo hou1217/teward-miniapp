@@ -821,9 +821,11 @@ export default {
       let errAddress
       if (!address) {
         errAddress = '请填写详细地址'
-      } else if (!address || !address.match(/[\u2E80-\uFE4F]/g) || address.match(/[\u2E80-\uFE4F]/g).length < 4) {
-        errAddress = '详细地址至少输入4个汉字'
-      } else if (address && address.match(/[\u2E80-\uFE4F]/g).length > 100) {
+      } else if ([1, 4, 6, 9].includes(this.mode) && address.length < 3) {
+        errAddress = '详细地址至少输入3个字符'
+      } else if (![1, 4, 6, 9].includes(this.mode) && address.length < 4) {
+        errAddress = '详细地址至少输入4个字符'
+      } else if (address && address.length > 100) {
         errAddress = '详细地址不能超过100位字符'
       }
       this.errMsgObj = {
