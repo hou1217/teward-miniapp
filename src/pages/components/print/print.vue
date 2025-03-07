@@ -1893,7 +1893,7 @@ export default {
   }
 }
 .hasTotal {
-  padding-top: 190rpx !important;
+  //padding-top: 190rpx !important;
 }
 .container {
   padding: 0rpx 0 100rpx 0;

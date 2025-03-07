@@ -1,0 +1,142 @@
+<template>
+  <view class="zto-hao-kuai" :class="bgClass">
+    <view v-if="participatingStatus" class="left-view">
+      <view class="banner-title"
+        >限时福利：中通好快限时免费使用仅剩 <view>{{ trialDeadlineDays }}</view
+        >天!</view
+      >
+      <view class="content-text">送货上门率（较之前5%）</view>
+      <view class="content-text">派前电联率率（较之前5%）</view>
+    </view>
+    <view v-if="participatingStatus === 0" class="noSignUp-btn"></view>
+    <view v-if="!allOpened" class="right-view">
+      <view v-if="participatingStatus === 1 && applyStatus === 0" class="signUpandNotApply"></view>
+      <view v-if="participatingStatus === 1 && applyStatus === 1" class="signUpandApplyed"></view>
+    </view>
+  </view>
+</template>
+
+<script>
+import { queryHaoKuaiActApi } from '@/api/activity'
+
+export default {
+  props: {},
+  data() {
+    return {
+      participatingStatus: 1, // 活动报名状态：0-未报名，1-已报名
+      applyStatus: 0, // 申请状态：0-未申请，1-申请中，2-已归档
+      trialStartTime: '', // 试用开始时间
+      trialEndTime: '', // 试用结束时间
+      trialDeadlineDays: 2, // 试用截止天数
+      activityStartTime: 0, // 活动开始时间
+      activityEndTime: 0, // 活动结束时间
+      activityDeadlineDays: 2, // 活动截止天数
+      allOpened: false // true 全部电子面单已经全部开通， false 是部分开通
+    }
+  },
+  computed: {
+    bgClass() {
+      if (this.participatingStatus == 0) {
+        return 'noSignUp'
+      }
+      if (this.participatingStatus == 1) {
+        return 'inProgress'
+      }
+
+      return ''
+    },
+    btnBg() {
+      if (this.participatingStatus == 0) {
+        return 'noSign-btn'
+      }
+      return ''
+    }
+  },
+  created() {},
+  methods: {
+    query() {
+      queryHaoKuaiActApi().then(res => {
+        if (res?.status && res?.result) {
+          this.setData(res.result)
+        }
+      })
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.zto-hao-kuai {
+  height: 146rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  position: relative;
+
+  .left-view {
+    display: flex;
+    flex-direction: column;
+    margin-left: 29rpx;
+
+    .banner-title {
+      color: #ffffff;
+      font-size: 32rpx;
+      font-weight: 600;
+      display: flex;
+      flex-direction: row;
+      margin-top: 22rpx;
+      margin-bottom: 5rpx;
+    }
+    .content-text {
+      font-size: 18rpx;
+      color: #ffffff;
+      line-height: 30rpx;
+    }
+  }
+}
+.noSignUp {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3751bc66b87b472a949210fd6d96678a.png');
+  background-size: 100% 100%;
+}
+.inProgress {
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d83c99fd3a114d38a2777fdd8eb5e0e3.png');
+  background-size: 100% 100%;
+}
+.noSignUp-btn {
+  width: 182rpx;
+  height: 65rpx;
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/banner/免费试用按钮@2x.png');
+  background-size: 100% 100%;
+  position: absolute;
+  top: 40rpx;
+  right: 36.5rpx;
+}
+.signUpandNotApply {
+  width: 191rpx;
+  height: 65rpx;
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6ff7ca27559c4b819b750d67adf03a25.png');
+  background-size: 100% 100%;
+  position: absolute;
+  top: 65rpx;
+  right: 20rpx;
+}
+.signUpandApplyed {
+  width: 182rpx;
+  height: 65rpx;
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:dffb9b8382ed4e91adb7084c6a570f9f.png');
+  background-size: 100% 100%;
+  position: absolute;
+  top: 65rpx;
+  right: 20rpx;
+}
+.inProgress-btn {
+  width: 182rpx;
+  height: 65rpx;
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6ff7ca27559c4b819b750d67adf03a25.png');
+  background-size: 100% 100%;
+  position: absolute;
+  top: 40rpx;
+  right: 36.5rpx;
+}
+</style>

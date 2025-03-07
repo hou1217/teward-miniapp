@@ -80,6 +80,7 @@ import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
+
 const today = new Date()
 const app = getApp()
 export default {
@@ -94,7 +95,7 @@ export default {
   // 生命周期函数--监听页面加载
   data() {
     return {
-      pageName:'printing',
+      pageName: 'printing',
       isCourier: false,
       selectIncrement: null,
       printPopVisible: false,
@@ -514,4 +515,8 @@ export default {
   }
 }
 </script>
-<style></style>
+<style scoped>
+#printing {
+  margin-top: 190rpx;
+}
+</style>

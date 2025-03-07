@@ -1,20 +1,5 @@
 {
   "pages": [
-    // #ifdef  MP-ALIPAY
-    {
-      "path": "pages/buySheet/buySheet",
-      "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值",
-        "enablePullDownRefresh": false,
-        "allowsBounceVertical": "NO",
-        "mp-alipay":{"allowsBounceVertical":"NO"}, //可选: 取消支付宝和钉钉小程序的iOS回弹 (可配在 'globalStyle')
-        "backgroundColorTop": "#fff", // iOS APP真机bounce回弹区域颜色
-        "backgroundColorBottom":"#FFFFFF" // iOS上拉bounce回弹区域的颜色 (与up.bgColor同步)
-      }
-    },
-    // #endif
     {
       "path": "pages/index/index",
       "style": {
@@ -37,7 +22,6 @@
         "navigationBarTextStyle": "black"
       }
     },
-    // #ifdef  MP-WEIXIN
     {
       "path": "pages/buySheet/buySheet",
       "style": {
@@ -46,12 +30,13 @@
         "navigationBarTitleText": "面单充值",
         "enablePullDownRefresh": false,
         "allowsBounceVertical": "NO",
-        "mp-alipay":{"allowsBounceVertical":"NO"}, //可选: 取消支付宝和钉钉小程序的iOS回弹 (可配在 'globalStyle')
-        "backgroundColorTop": "#fff", // iOS APP真机bounce回弹区域颜色
-        "backgroundColorBottom":"#FFFFFF" // iOS上拉bounce回弹区域的颜色 (与up.bgColor同步)
+        "mp-alipay": {
+          "allowsBounceVertical": "NO"
+        },
+        "backgroundColorTop": "#fff",
+        "backgroundColorBottom": "#FFFFFF"
       }
     },
-    // #endif
     {
       "path": "pages/buySheet/createOrder/createOrder",
       "style": {
@@ -78,9 +63,11 @@
         "navigationBarTitleText": "代客充值",
         "enablePullDownRefresh": false,
         "allowsBounceVertical": "NO",
-        "mp-alipay":{"allowsBounceVertical":"NO"}, //可选: 取消支付宝和钉钉小程序的iOS回弹 (可配在 'globalStyle')
-        "backgroundColorTop": "#fff", // iOS APP真机bounce回弹区域颜色
-        "backgroundColorBottom":"#FFFFFF" // iOS上拉bounce回弹区域的颜色 (与up.bgColor同步)
+        "mp-alipay": {
+          "allowsBounceVertical": "NO"
+        },
+        "backgroundColorTop": "#fff",
+        "backgroundColorBottom": "#FFFFFF"
       }
     },
     {
@@ -217,88 +204,88 @@
     {
       "root": "pagesPackage",
       "pages": [
-      {
-        "path": "center/page/buySheetHistory/index",
-        "style": {
-          "navigationBarBackgroundColor": "#fff",
-          "navigationBarTextStyle": "black",
-          "navigationBarTitleText": "充值记录",
-          "enablePullDownRefresh": false,
-          "allowsBounceVertical": "NO"
-        }
-      },
-      {
-        "path": "newOrder/newOrder",
-        "style": {
-          "navigationBarTitleText": "寄快递",
-          "enablePullDownRefresh": false
-        }
-      },
-      {
-        "path": "objectInfo/objectInfo",
-        "style": {
-          "enablePullDownRefresh": false,
-          "navigationBarTitleText": "选择物品信息",
-          "navigationBarTextStyle": "black",
-          "navigationBarBackgroundColor": "#FFF"
-        }
-      },
-      {
-        "path": "payDetail/index",
-        "style": {
-          "navigationBarBackgroundColor": "#fff",
-          "navigationBarTextStyle": "black",
-          "navigationBarTitleText": "充值详情",
-          "enablePullDownRefresh": false
-        }
-      },
-      {
-        "path": "center/page/eFaceAccount/eFaceAccount",
-        "style": {
-          "navigationBarBackgroundColor": "#fff",
-          "navigationBarTextStyle": "black"
-        }
-      },
-      {
-        "path": "center/page/printerManagement/printerManagement",
-        "style": {
-          "navigationBarTitleText": "打印机管理",
-          "navigationBarBackgroundColor": "#fff",
-          "navigationBarTextStyle": "black",
-          "enablePullDownRefresh": false
-        }
-      },
-      {
-        "path": "center/page/cloud/cloudPrinterInstructions",
-        "style": {
-          "navigationBarTitleText": "中通快递管家说明",
-          "enablePullDownRefresh": false
-        }
-      },
-      {
-        "path": "center/page/addPrinter/addPrinter",
-        "style": {
-          "navigationBarTitleText": "添加蓝牙打印机",
-          "enablePullDownRefresh": false
-        }
-      },
-      {
-        "path": "editExpress/editExpress",
-        "style": {
-          "navigationBarTitleText": "编辑快递",
-          "backgroundColor": "#f5f5f5",
-          "enablePullDownRefresh": false
-        }
-      },
-		  {
-		    "path": "center/page/changeMobile/changeMobile",
-		    "style": {
-		      "navigationBarTitleText": "更换手机号",
-		      "navigationBarBackgroundColor": "#fff",
-		      "navigationBarTextStyle": "black",
-		      "enablePullDownRefresh": false
-		    }
-		  },
+        {
+          "path": "center/page/buySheetHistory/index",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "充值记录",
+            "enablePullDownRefresh": false,
+            "allowsBounceVertical": "NO"
+          }
+        },
+        {
+          "path": "newOrder/newOrder",
+          "style": {
+            "navigationBarTitleText": "寄快递",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "objectInfo/objectInfo",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "选择物品信息",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
+          "path": "payDetail/index",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "充值详情",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "center/page/eFaceAccount/eFaceAccount",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "center/page/printerManagement/printerManagement",
+          "style": {
+            "navigationBarTitleText": "打印机管理",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "center/page/cloud/cloudPrinterInstructions",
+          "style": {
+            "navigationBarTitleText": "中通快递管家说明",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "center/page/addPrinter/addPrinter",
+          "style": {
+            "navigationBarTitleText": "添加蓝牙打印机",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "editExpress/editExpress",
+          "style": {
+            "navigationBarTitleText": "编辑快递",
+            "backgroundColor": "#f5f5f5",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "center/page/changeMobile/changeMobile",
+          "style": {
+            "navigationBarTitleText": "更换手机号",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false
+          }
+        },
         {
           "path": "center/page/nickAndPhoto/index",
           "style": {
@@ -309,8 +296,8 @@
         {
           "path": "realNameAuth/realNameAuth",
           "style": {
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "实名认证",
             "enablePullDownRefresh": false
           }
@@ -742,8 +729,8 @@
         {
           "path": "applyFaceSheet/applyFaceSheet",
           "style": {
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "申请面单账号",
             "enablePullDownRefresh": false
           }
@@ -751,8 +738,8 @@
         {
           "path": "searchNetwork/searchNetwork",
           "style": {
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "选择网点",
             "enablePullDownRefresh": false
           }
@@ -760,8 +747,8 @@
         {
           "path": "applyFaceSheet/applyFaceDetail/applyFaceDetail",
           "style": {
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "面单申请详情",
             "enablePullDownRefresh": false
           }
@@ -769,8 +756,8 @@
         {
           "path": "applyFaceSheet/applyFaceHistory/applyFaceHistory",
           "style": {
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "申请记录",
             "enablePullDownRefresh": false
           }
@@ -778,7 +765,7 @@
         {
           "path": "realNamePage/index",
           "style": {
-						"navigationBarTitleText": "实名认证",
+            "navigationBarTitleText": "实名认证",
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
@@ -787,7 +774,7 @@
         {
           "path": "cutPic/index",
           "style": {
-						"navigationBarTitleText": "图片裁剪",
+            "navigationBarTitleText": "图片裁剪",
             "disableScroll": true,
             "allowsBounceVertical": "NO"
           }
@@ -799,7 +786,7 @@
       "pages": [
         {
           "path": "owenSearch/index",
-          "style": {  
+          "style": {
             "navigationBarTitleText": "客户自助查件",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
@@ -865,11 +852,6 @@
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
-            // "disableScroll": true,
-            // "allowsBounceVertical": "NO",
-            // "app-plus": {
-            //   "bounce": "none"
-            // }
           }
         },
         {
@@ -951,7 +933,7 @@
         },
         {
           "path": "oneToOne/oneToOne",
-          "style": {  
+          "style": {
             "navigationBarTitleText": "1+1伙伴合作",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
@@ -959,13 +941,21 @@
         },
         {
           "path": "oneToOneDetail/detail",
-          "style": {  
+          "style": {
             "navigationBarTitleText": "客户详情",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false,
-            "disableScroll": true, 
+            "disableScroll": true,
             "allowsBounceVertical": "NO"
+          }
+        },
+        {
+          "path": "haokuaiActivity/index",
+          "style": {
+            "navigationBarTitleText": "好快推广",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
           }
         }
       ]
@@ -1024,7 +1014,7 @@
             "navigationBarTextStyle": "black",
             "navigationBarBackgroundColor": "#FFF",
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "单号查询"
+            "navigationBarTitleText": "共享单号查询"
           }
         },
         {
@@ -1504,11 +1494,20 @@
           }
         },
         {
-          "path": "prepayment/prepayUseDetail",
+          "path": "privacyAgree/privacyAgree",
           "style": {
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "预付款使用明细",
+            "navigationBarTitleText": "中通快递隐私政策",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "privacyDisagree/privacyDisagree",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "服务条款及隐私政策",
             "enablePullDownRefresh": false
           }
         }

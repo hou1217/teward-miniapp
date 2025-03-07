@@ -263,6 +263,7 @@
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
+    <hk-activity-popup ref="haoKuaiPopRef" />
   </view>
 </template>
 
@@ -277,6 +278,7 @@ import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
 import ztoDoubble from '../../components/zto-doubble/zto-doubble'
 import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind'
 import officialAccount from '../../components/official-accounts/official-accounts'
+import hkActivityPopup from '../../components/hk-activity-popup/hkActivityPopup.vue'
 import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { isNumber, getQueryVariable } from '../../utils/util'
@@ -300,6 +302,7 @@ import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { BleUtil } from '@/service/blePrinter'
+import { queryHaoKuaiActApi } from '@/api/activity'
 import { tryGoToNewBill } from '@/utils/newBill'
 
 const querystring = require('querystring')
@@ -316,7 +319,8 @@ export default {
     officialAccount,
     excusive,
     bannerList,
-    excusiveNew
+    excusiveNew,
+    hkActivityPopup
   },
   mixins: [commonMixin],
   data() {
@@ -437,6 +441,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
+    this.$refs.haoKuaiPopRef.openPopup()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -506,6 +511,13 @@ export default {
         this.afterSale = false
         this.commonTool = true
       }
+    },
+    queryHkActivity() {
+      queryHaoKuaiActApi().then(res => {
+        if (res.status && res.result) {
+         // if (res.result.)
+        }
+      })
     },
     // 关闭遮罩
     closeTool() {

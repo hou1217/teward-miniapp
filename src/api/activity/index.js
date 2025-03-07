@@ -39,3 +39,18 @@ export const querySheetListBySceneApi = params => {
 export const lotteryUserList = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/lotteryUserList`, { data: params }, '1')
 }
+
+// 好快活动查询
+export const queryHaoKuaiActApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/standard/queryUserParticipatingInfo`, { data: params }, '1')
+}
+
+// 好快推广活动申请开通
+export const applyActivityApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/standard/applyForActivity`, { data: params }, '1')
+}
+
+// 好快推广活动报名
+export const onsignUpApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/standard/signUpActivity`, { data: params }, '1')
+}
