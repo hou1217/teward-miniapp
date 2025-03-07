@@ -4,7 +4,7 @@
  * @Date: 2023-09-26 18:36:21
  */
 import { ENV_CONFIG } from '@/config/system'
-import { invokeAuthenticate, invokeAuthenticateMore, invokePermitNoOpenid } from '@/utils/service'
+import { invokeAuthenticate } from '@/utils/service'
 
 // 抽奖状态查询
 export const activityDetailApi = params => {

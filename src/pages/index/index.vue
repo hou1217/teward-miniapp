@@ -515,7 +515,7 @@ export default {
     queryHkActivity() {
       queryHaoKuaiActApi().then(res => {
         if (res.status && res.result) {
-         // if (res.result.)
+          // if (res.result.)
         }
       })
     },

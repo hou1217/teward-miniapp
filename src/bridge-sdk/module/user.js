@@ -16,11 +16,11 @@ export const getUserInfo = function() {
     // #endif
 
     // #ifndef H5
-    window.addEventListener('message', event => {
-      console.log('收到消息:', event.data)
+    // window.addEventListener('message', event => {
+    //   console.log('收到消息:', event.data)
 
-      if (event.origin !== 'https://example.com') return
-    })
+    //   if (event.origin !== 'https://example.com') return
+    // })
     // #endif
   })
 }
