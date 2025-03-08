@@ -94,6 +94,7 @@
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import iPopup from '@/components/popup/index'
 import vanPopup from '@/components/popup/index'
 // pages/center/page/shareFaceAccount/shareFaceAccount.js
@@ -392,7 +393,7 @@ export default {
             console.log(data, 111111)
             that.setData({
               qRCodeImage: data,
-              expireDate: res.result.expireDate
+              expireDate: dayjs(res.result.expireDate).format('YYYY-MM-DD HH:mm:ss')
             })
           })
         } else {
