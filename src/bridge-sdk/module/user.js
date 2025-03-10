@@ -1,5 +1,7 @@
 // #ifdef H5
 import * as zmini from '@zto/zmini-sdk'
+import { env } from '@/config/env'
+import { SOURCE_ORIGIN_URL } from '@/constants/constants'
 // #endif
 
 export const getUserInfo = function() {
@@ -15,7 +17,11 @@ export const getUserInfo = function() {
     })
     if (!window) return
     window.addEventListener('message', event => {
-      console.log('收到消息:', event.data)
+      console.log('接口内嵌h5页消息:', event.data, SOURCE_ORIGIN_URL[env.env])
+      let originUrl = ''
+      if (env && env.env) {
+        originUrl = SOURCE_ORIGIN_URL[env.env]
+      }
     })
 
     // #endif

@@ -232,7 +232,7 @@ export default {
   mounted() {
     this.initData()
 
-    if (!this.calIsPC) return
+    // if (!this.calIsPC) return
     window.addEventListener(
       'message',
       event => {
@@ -360,7 +360,7 @@ body {
     flex-direction: column;
     align-items: center;
     .header-content {
-      overflow: hidden;
+      //overflow: hidden;
       background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:03aea6b6bee7454285cb78ee0eab338a.png');
       background-size: 100% 100%;
       background-repeat: no-repeat;
