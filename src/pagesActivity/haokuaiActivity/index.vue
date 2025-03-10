@@ -170,9 +170,10 @@
 </template>
 
 <script>
-import { SOURCE_FOR_HOST_KEY, SOURCE_FOR_HOST } from './utils/index'
+import { SOURCE_FOR_HOST_KEY, SOURCE_ORIGIN_URL } from './utils/index'
 import { getToken } from '@/utils/service'
 import { queryHaoKuaiActApi, applyActivityApi, onsignUpApi } from '@/api/activity'
+import { env } from '@/config/env'
 
 export default {
   name: 'hkActivity',
@@ -180,7 +181,7 @@ export default {
   data() {
     return {
       inited: false,
-      source: '', // 来源
+      source: '', // 来源1: pc, 2: 小程序， 3:app
       token: '', // 请求token
       participatingStatus: 0, // 活动报名状态：0-未报名，1-已报名
       applyStatus: 1, // 申请状态：0-未申请，1-申请中，2-已归档
@@ -232,14 +233,20 @@ export default {
     this.initData()
 
     if (!this.calIsPC) return
-    window.addEventListener('message', event => {
-      console.log('收到消息:', event)
+    window.addEventListener(
+      'message',
+      event => {
+        const { type, method, query } = event.data
+        console.log('收到好快消息:', event, SOURCE_ORIGIN_URL[env.env], query)
+        if (type === 'message' && method === 'getUserInfo') {
+        }
+        // 验证消息来源（重要！）
+        if (event.origin !== 'https://example.com') return
 
-      // 验证消息来源（重要！）
-      if (event.origin !== 'https://example.com') return
-
-      // 处理逻辑...
-    })
+        // 处理逻辑...
+      },
+      false
+    )
   },
   methods: {
     getAppToken() {
