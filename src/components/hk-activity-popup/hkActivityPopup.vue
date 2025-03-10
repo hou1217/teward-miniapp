@@ -45,13 +45,11 @@ export default {
     },
     // 处理报名
     handleSignUp() {
-      uni.showToast({
-        title: '报名成功！',
-        icon: 'success'
-      })
       this.isSignedUp = true
-      this.$emit('signup-success')
-      setTimeout(this.closePopup, 1500)
+      uni.navigateTo({
+        url: '/pagesActivity/haokuaiActivity/index'
+      })
+      setTimeout(this.closePopup, 100)
     }
   }
 }

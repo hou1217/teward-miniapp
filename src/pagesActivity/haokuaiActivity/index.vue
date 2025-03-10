@@ -230,6 +230,8 @@ export default {
   },
   mounted() {
     this.initData()
+
+    if (!this.calIsPC) return
     window.addEventListener('message', event => {
       console.log('收到消息:', event)
 

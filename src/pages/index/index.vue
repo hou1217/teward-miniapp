@@ -441,7 +441,6 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
-    this.$refs.haoKuaiPopRef.openPopup()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -514,8 +513,10 @@ export default {
     },
     queryHkActivity() {
       queryHaoKuaiActApi().then(res => {
-        if (res.status && res.result) {
-          // if (res.result.)
+        if (res && !res.result) {
+          this.$refs.haoKuaiPopRef.openPopup()
+        } else if (res.status && res.result && (res.result.allOpened || res.result.applyStatus !== 0)) {
+          this.$refs.haoKuaiPopRef.openPopup()
         }
       })
     },

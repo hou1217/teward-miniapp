@@ -8,9 +8,6 @@
       @handleSearch="searchEvent"
       @input="changeSearch"
     ></search-time-filter>
-    <View class="haokuaiView">
-      <zto-hao-kuai></zto-hao-kuai>
-    </View>
     <print
       id="printing"
       ref="printing"
@@ -348,8 +345,4 @@ export default {
   }
 }
 </script>
-<style lang="scss" scoped>
-.haokuaiView {
-  margin-top: 190rpx;
-}
-</style>
+<style lang="scss" scoped></style>

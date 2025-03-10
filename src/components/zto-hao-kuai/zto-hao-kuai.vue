@@ -1,12 +1,22 @@
 <template>
   <view class="zto-hao-kuai" :class="bgClass">
-    <view v-if="participatingStatus" class="left-view">
+    <view v-if="participatingStatus" class="left-view" @click="toSignUp">
       <view class="banner-title"
         >限时福利：中通好快限时免费使用仅剩 <view>{{ trialDeadlineDays }}</view
         >天!</view
       >
-      <view class="content-text">送货上门率（较之前5%）</view>
-      <view class="content-text">派前电联率率（较之前5%）</view>
+      <view v-show="increData.showPerInfoFlag" class="content-text"
+        >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer }}%</view>（较之前<view
+          class="warning-txt"
+          >{{ increData.incrementHomeDeliveryPer >= 0 ? '↑' : '↓' }} </view
+        >{{ increData.incrementHomeDeliveryPer }}%）</view
+      >
+      <view v-show="increData.showPerInfoFlag" class="content-text"
+        >派前电联率率 <view class="warning-txt">{{ increData.baseElectricUnionPer }}%</view>（较之前<view
+          class="warning-txt"
+          >{{ increData.incrementElectricUnionPer >= 0 ? '↑' : '↓' }}</view
+        >{{ increData.incrementElectricUnionPer }}%）</view
+      >
     </view>
     <view v-if="participatingStatus === 0" class="noSignUp-btn"></view>
     <view v-if="!allOpened" class="right-view">
@@ -17,7 +27,7 @@
 </template>
 
 <script>
-import { queryHaoKuaiActApi } from '@/api/activity'
+import { queryHaoKuaiActApi, getActivityIncrementPerApi } from '@/api/activity'
 
 export default {
   props: {},
@@ -31,7 +41,14 @@ export default {
       activityStartTime: 0, // 活动开始时间
       activityEndTime: 0, // 活动结束时间
       activityDeadlineDays: 2, // 活动截止天数
-      allOpened: false // true 全部电子面单已经全部开通， false 是部分开通
+      allOpened: false, // true 全部电子面单已经全部开通， false 是部分开通
+      increData: {
+        baseHomeDeliveryPer: 0,
+        incrementHomeDeliveryPer: 0,
+        baseElectricUnionPer: 0,
+        incrementElectricUnionPer: 0,
+        showPerInfoFlag: true
+      }
     }
   },
   computed: {
@@ -52,7 +69,10 @@ export default {
       return ''
     }
   },
-  created() {},
+  created() {
+    console.log(this.printRef, '===')
+  },
+
   methods: {
     query() {
       queryHaoKuaiActApi().then(res => {
@@ -60,6 +80,14 @@ export default {
           this.setData(res.result)
         }
       })
+    },
+    toSignUp() {
+      uni.navigateTo({
+        url: 'pagesActivity/haokuaiActivity/index'
+      })
+    },
+    getActivityIncrementData() {
+      getActivityIncrementPerApi().then(res => {})
     }
   }
 }
@@ -92,6 +120,9 @@ export default {
       font-size: 18rpx;
       color: #ffffff;
       line-height: 30rpx;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
     }
   }
 }
@@ -138,5 +169,15 @@ export default {
   position: absolute;
   top: 40rpx;
   right: 36.5rpx;
+}
+.warning-txt {
+  font-size: 21rpx;
+  color: #ffda00;
+  font-weight: 500;
+}
+</style>
+<style scoped>
+#hasTotal {
+  padding-top: 0rpx !important;
 }
 </style>
