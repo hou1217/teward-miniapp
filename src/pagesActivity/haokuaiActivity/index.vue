@@ -205,7 +205,7 @@ export default {
     // 不在三端内, 直接退出
     if (![SOURCE_FOR_HOST_KEY.PC, SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
     this.initData()
-    window.addEventListener('message', this.handleIframeMessage, false)
+
     const u = navigator.userAgent
     if (u.indexOf('iPhone') > -1) {
       console.log('不支持iPhone')
@@ -215,11 +215,19 @@ export default {
     window.removeEventListener('message', this.handleIframeMessage, false)
   },
   mounted() {
+    uni.addEventListener(
+      'message',
+      event => {
+        debugger
+        console.log(event, '能监听到吗======')
+      },
+      false
+    )
+
     this.initData()
   },
   methods: {
     handleIframeMessage(event) {
-      debugger
       console.log('接口内嵌h5页消息:', event.data)
     },
     initData() {
