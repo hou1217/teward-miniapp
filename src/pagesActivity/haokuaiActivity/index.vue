@@ -200,6 +200,14 @@ export default {
     }
   },
   onLoad(options) {
+    console.log(window, '11111')
+    window.addEventListener(
+      'message',
+      event => {
+        console.log(event, '能监听到吗======')
+      },
+      false
+    )
     const query = options.query
     this.source = options.source
     // 不在三端内, 直接退出
