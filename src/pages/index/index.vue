@@ -437,7 +437,8 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    console.log('----options:', options)
+    console.log('----options:', options, queryHaoKuaiActApi)
+
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -512,13 +513,15 @@ export default {
       }
     },
     queryHkActivity() {
-      queryHaoKuaiActApi().then(res => {
-        if (res && !res.result) {
-          this.$refs.haoKuaiPopRef.openPopup()
-        } else if (res.status && res.result && (res.result.allOpened || res.result.applyStatus !== 0)) {
-          this.$refs.haoKuaiPopRef.openPopup()
-        }
-      })
+      if (getApp().globalData.store.getters.mobile) {
+        queryHaoKuaiActApi({})
+          .then(res => {
+            if (res && res.status && res.result) {
+              this.$refs.haoKuaiPopRef.openPopup()
+            }
+          })
+          .catch(err => {})
+      }
     },
     // 关闭遮罩
     closeTool() {
@@ -1350,6 +1353,7 @@ export default {
         options = this.options
       }
       this.judgeActivityValidity()
+      this.queryHkActivity()
       this.queryEaccountBindGuide()
       getApp().globalData.isScan = false
       // 初始化页面，尝试唤起年度账单

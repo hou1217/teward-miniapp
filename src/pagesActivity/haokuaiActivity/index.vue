@@ -203,7 +203,7 @@ export default {
     const query = options.query
     this.source = options.source
     // 不在三端内, 直接退出
-    if (![SOURCE_FOR_HOST_KEY.PC, SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
+    // if (![SOURCE_FOR_HOST_KEY.PC, SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
     this.initData()
 
     const u = navigator.userAgent
@@ -215,15 +215,16 @@ export default {
     window.removeEventListener('message', this.handleIframeMessage, false)
   },
   mounted() {
-    uni.addEventListener(
+    // #ifdef h5
+    console.log(window, '11111')
+    window.addEventListener(
       'message',
       event => {
-        debugger
         console.log(event, '能监听到吗======')
       },
       false
     )
-
+    // #endif
     this.initData()
   },
   methods: {
@@ -231,7 +232,7 @@ export default {
       console.log('接口内嵌h5页消息:', event.data)
     },
     initData() {
-      queryHaoKuaiActApi({ activityId: 7 }).then(res => {
+      queryHaoKuaiActApi({}).then(res => {
         if (res.status && res.result) {
           this.setData(res.result)
         } else {
