@@ -204,30 +204,12 @@ export default {
     this.source = options.source
     // 不在三端内, 直接退出
     if (![SOURCE_FOR_HOST_KEY.PC, SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
-    if ([SOURCE_FOR_HOST_KEY.PC, SOURCE_FOR_HOST_KEY.APPLET].includes(this.source)) {
-      // PC 和 小程序, 直接去query里的token
-      this.token = query?.token
-    } else {
-      this.token = getToken()
-    }
-    // token不存在, 直接退出
-    if (!this.token) return
-    // 保存token到localStorage, 供请求层使用
-    uni.setStorageSync('h5-token', this.token)
-    uni.setStorageSync('h5-channel', this.source)
-    // 非生产环境支持自定义xDubboTag
-    if (env.ENV !== 'PRO' && query.xDubboTag) {
-      env.tag = query.xDubboTag
-    }
     this.initData()
-
+    window.addEventListener('message', this.handleIframeMessage, false)
     const u = navigator.userAgent
     if (u.indexOf('iPhone') > -1) {
       console.log('不支持iPhone')
     }
-  },
-  created() {
-    window.addEventListener('message', this.handleIframeMessage, false)
   },
   destroyed() {
     window.removeEventListener('message', this.handleIframeMessage, false)
@@ -241,7 +223,7 @@ export default {
       console.log('接口内嵌h5页消息:', event.data)
     },
     initData() {
-      queryHaoKuaiActApi({ activityId: 6 }).then(res => {
+      queryHaoKuaiActApi({ activityId: 7 }).then(res => {
         if (res.status && res.result) {
           this.setData(res.result)
         } else {
