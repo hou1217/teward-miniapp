@@ -8,13 +8,13 @@
       <view v-show="increData.showPerInfoFlag" class="content-text"
         >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer }}%</view>（较之前<view
           class="warning-txt"
-          >{{ increData.incrementHomeDeliveryPer >= 0 ? '↑' : '↓' }} </view
+          >↑</view
         >{{ increData.incrementHomeDeliveryPer }}%）</view
       >
       <view v-show="increData.showPerInfoFlag" class="content-text"
         >派前电联率率 <view class="warning-txt">{{ increData.baseElectricUnionPer }}%</view>（较之前<view
           class="warning-txt"
-          >{{ increData.incrementElectricUnionPer >= 0 ? '↑' : '↓' }}</view
+          >↑</view
         >{{ increData.incrementElectricUnionPer }}%）</view
       >
     </view>

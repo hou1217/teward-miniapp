@@ -231,22 +231,6 @@ export default {
   },
   mounted() {
     this.initData()
-
-    // if (!this.calIsPC) return
-    window.addEventListener(
-      'message',
-      event => {
-        const { type, method, query } = event.data
-        console.log('收到好快消息:', event, SOURCE_ORIGIN_URL[env.env], query)
-        if (type === 'message' && method === 'getUserInfo') {
-        }
-        // 验证消息来源（重要！）
-        if (event.origin !== 'https://example.com') return
-
-        // 处理逻辑...
-      },
-      false
-    )
   },
   methods: {
     getAppToken() {
