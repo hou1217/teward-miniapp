@@ -226,20 +226,19 @@ export default {
       console.log('不支持iPhone')
     }
   },
-  beforeDestroy() {
-    console.log('不支持iPhone')
+  created() {
+    window.addEventListener('message', this.handleIframeMessage, false)
+  },
+  destroyed() {
+    window.removeEventListener('message', this.handleIframeMessage, false)
   },
   mounted() {
     this.initData()
   },
   methods: {
-    getAppToken() {
-      return new Promise(resolve => {
-        ZMemoryStore.get('business-festival-h5-token', data => {
-          console.log(`business-festival-h5-token ==> ${data}`)
-          resolve(data)
-        })
-      })
+    handleIframeMessage(event) {
+      debugger
+      console.log('接口内嵌h5页消息:', event.data)
     },
     initData() {
       queryHaoKuaiActApi({ activityId: 6 }).then(res => {

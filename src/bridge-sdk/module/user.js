@@ -30,9 +30,7 @@ export const getUserInfo = function() {
   return new Promise((resolve, reject) => {
     // #ifdef H5
     const isPc = isPCPlatForm()
-
     if (isPc) {
-      debugger
       window.addEventListener('message', event => {
         console.log('接口内嵌h5页消息:', event.data, SOURCE_ORIGIN_URL[env.env])
         let originUrl = ''
