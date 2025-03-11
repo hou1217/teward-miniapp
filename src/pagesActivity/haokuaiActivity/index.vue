@@ -1,95 +1,6 @@
 <template>
   <div :class="{ 'haokuai-activity-view': true, 'is-app': !calIsPC, 'is-pc': calIsPC }">
-    <div v-if="calIsPC">
-      <div class="header-content"></div>
-      <div class="page-content">
-        <div class="page-content-bg">
-          <div class="item">
-            <img
-              class="img"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:b942a7de93d344ca83b59f2bcaaa0189.png"
-            />
-            <div class="text">
-              中通快递管家为广大客户推出“中通好快限时免费15天”活动，旨在让更多用户体验中通好快的高效物流服务。活动期间，符合条件的客户可享受15天的中通好快服务免费试用
-            </div>
-          </div>
-          <div class="item mt-28">
-            <img
-              class="img"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:8577a4639f9449fc984343ed818fd202.png"
-            />
-            <div class="text">{{ activityStartTime }}至{{ activityEndTime }}</div>
-          </div>
-          <div class="item mt-28">
-            <img
-              class="img"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:f0ceb5fe340e436c86f277b144eeaf34.png"
-            />
-            <div class="text">
-              符合规则的未开通好快的电子面单账号或客户编码
-            </div>
-          </div>
-          <div class="item mt-28">
-            <img
-              class="img"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0d8f82735bcc4cbb9ab759d3ecc77d90.png"
-            />
-            <div class="text">
-              从报名成功之日起，享受15天的中通好快服务免费试用
-            </div>
-          </div>
-          <div class="item mt-28">
-            <img
-              class="img"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:b67ac89d6bcc42ac92392a7a571905cc.png"
-            />
-            <div class="text">
-              试用期内，需通过中通快递管家渠道（PC、小程序、APP)打单发货，发出的快件可升级为中通好快服务。PC端支持渠道包含电商平台打单（拼多多、淘宝、抖音、快手）、电商自定义打单、极速版打单
-            </div>
-          </div>
-          <div class="item mt-28">
-            <img
-              class="img"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:add99a578a444d2e8efa36282fecc595.png"
-            />
-            <div class="text">
-              对于活动过程中通过任何方式恶意刷单，进行获利行为，情况严重者，中通总部有权中止客户活动参与资格；此次活动最终解释权归快递管家团队所有
-            </div>
-          </div>
-          <div class="page-footer mt-28">
-            <img
-              v-if="participatingStatus === 0 && activityDeadlineDays > 0"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3e8ff68938934c40a6722b287be2537d.png"
-              class="signUp-btn_primary"
-              @click="() => handleSignUp()"
-            />
-            <div v-if="participatingStatus === 1" class="activity-view mt-28">
-              <div class="pending-left-view">
-                <div v-if="trialDeadlineDays" class="activity-status_ongoing">试用中</div>
-                <div v-if="!trialDeadlineDays" class="activity-status_end">已到期</div>
-                <div class="activity-status_countdown-timer mt-12">
-                  <div v-if="!!trialDeadlineDays" class="countdown-number">{{ trialDeadlineDays }}</div>
-                  {{ !!trialDeadlineDays ? '天后到期' : '' }}
-                  <div class="countdown-date-range">试用时间：{{ trialStartTime }}-{{ trialEndTime }}</div>
-                </div>
-              </div>
-              <div class="pending-right-view">
-                <div v-if="!applyStatus" class="apply_btn_primary apply_btn" @click="handleApply">申请正式开通</div>
-                <div v-if="applyStatus === 2" class="apply_btn_primary apply_btn">正式开通</div>
-                <div v-if="applyStatus === 1" class="apply_btn_primary disabled_btn">已提交申请</div>
-              </div>
-            </div>
-
-            <img
-              v-if="activityDeadlineDays <= 0"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6659c6bd8dae40c8a314fad0c5a50da5.png"
-              class="signUp-btn_primary mt-28"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-    <div v-else class="is-app-view">
+    <div class="is-app-view">
       <div class="is-app-container">
         <div class="app-item-view">
           <img
@@ -140,7 +51,7 @@
           v-if="participatingStatus === 0 && activityDeadlineDays > 0"
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3e8ff68938934c40a6722b287be2537d.png"
           class="signUp-btn_primary"
-          @click="() => handleSignUp()"
+          @click="handleSignUp"
         />
 
         <div v-if="participatingStatus === 1" class="activity-view mt-28">
@@ -170,10 +81,12 @@
 </template>
 
 <script>
+import dayjs from 'dayjs'
+import 'dayjs/locale/zh-cn'
 import { SOURCE_FOR_HOST_KEY, SOURCE_ORIGIN_URL } from './utils/index'
-import { getToken } from '@/utils/service'
 import { queryHaoKuaiActApi, applyActivityApi, onsignUpApi } from '@/api/activity'
-import { env } from '@/config/env'
+
+const app = getApp()
 
 export default {
   name: 'hkActivity',
@@ -188,8 +101,8 @@ export default {
       trialStartTime: '', // 试用开始时间
       trialEndTime: '', // 试用结束时间
       trialDeadlineDays: 2, // 试用截止天数
-      activityStartTime: 0, // 活动开始时间
-      activityEndTime: 0, // 活动结束时间
+      activityStartTime: '', // 活动开始时间
+      activityEndTime: '', // 活动结束时间
       activityDeadlineDays: 2, // 活动截止天数
       allOpened: false // true 全部电子面单已经全部开通， false 是部分开通
     }
@@ -200,108 +113,77 @@ export default {
     }
   },
   onLoad(options) {
-    console.log(window, '11111')
-    window.addEventListener(
-      'message',
-      event => {
-        console.log(event, '能监听到吗======')
-      },
-      false
-    )
     const query = options.query
     this.source = options.source
     // 不在三端内, 直接退出
-    // if (![SOURCE_FOR_HOST_KEY.PC, SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
-    this.initData()
+    if (![SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
+    this.$handleUserLogin(false).then(res => {
+      if (getApp().globalData.store.getters.mobile) {
+        this.initData()
+      }
+    })
+  },
 
-    const u = navigator.userAgent
-    if (u.indexOf('iPhone') > -1) {
-      console.log('不支持iPhone')
-    }
-  },
-  destroyed() {
-    window.removeEventListener('message', this.handleIframeMessage, false)
-  },
-  mounted() {
-    // #ifdef h5
-    console.log(window, '11111')
-    window.addEventListener(
-      'message',
-      event => {
-        console.log(event, '能监听到吗======')
-      },
-      false
-    )
-    // #endif
-    this.initData()
-  },
   methods: {
-    handleIframeMessage(event) {
-      console.log('接口内嵌h5页消息:', event.data)
-    },
-    initData() {
-      queryHaoKuaiActApi({}).then(res => {
-        if (res.status && res.result) {
-          this.setData(res.result)
-        } else {
-          // uni.showToast({
-          //   title: res.message,
-          //   icon: 'none',
-          //   mask: true
-          // })
-        }
-      })
+    onPullDownRefresh() {
+      this.initData()
     },
 
-    onSignUpSuccess() {
-      const parentWindow = window.parent
-      if (!parentWindow) return
-      parentWindow.postMessage({ type: 'dialog', method: 'closeIm' }, '*')
-      this.ruleVisible = true
-    },
-    onSignUpErr() {
-      const parentWindow = window.parent
-      if (!parentWindow) return
-      parentWindow.postMessage({ type: 'dialog', method: 'closeIm' }, '*')
-      this.recordVisible = true
-    },
-    handleApply() {
-      applyActivityApi().then(res => {
-        if (res.status) {
-          uni.showToast({
-            title: '开通成功',
-            icon: 'success',
-            mask: true
-          })
-          this.initData()
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      })
-    },
-    handleSignUp() {
-      onsignUpApi()
-        .then(res => {
-          if (res.status) {
-            uni.showToast({
-              title: '报名成功',
-              icon: 'success',
-              mask: true
-            })
-            this.initData()
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
+    async initData() {
+      const res = await queryHaoKuaiActApi({})
+
+      if (res.status && res.result) {
+        const _res = res.result
+        this.setData({
+          ...res.result,
+          activityStartTime: _res.activityStartTime ? dayjs(_res.activityStartTime).format('YYYY年MM月DD日') : '',
+          activityEndTime: _res.activityEndTime ? dayjs(_res.activityEndTime).format('YYYY年MM月DD日') : '',
+          trialStartTime: _res.trialStartTime ? dayjs(_res.trialStartTime).format('YYYY.MM.DD') : '',
+          trialEndTime: _res.trialEndTime ? dayjs(_res.trialEndTime).format('YYYY.MM.DD') : ''
         })
-        .catch(err => {})
+      } else {
+        // uni.showToast({
+        //   title: res.message,
+        //   icon: 'none',
+        //   mask: true
+        // })
+      }
+    },
+
+    async handleApply() {
+      const res = await applyActivityApi()
+      if (res.status) {
+        uni.showToast({
+          title: '开通成功',
+          icon: 'success',
+          mask: true
+        })
+        this.initData()
+      } else {
+        uni.showToast({
+          title: res.message,
+          icon: 'none',
+          mask: true
+        })
+      }
+    },
+    async handleSignUp() {
+      const res = await onsignUpApi()
+
+      if (res && res.status) {
+        uni.showToast({
+          title: '报名成功',
+          icon: 'success',
+          mask: true
+        })
+        this.initData()
+      } else {
+        uni.showToast({
+          title: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
+          icon: 'none',
+          mask: true
+        })
+      }
     }
   }
 }
@@ -478,7 +360,7 @@ body {
     background-position: center;
 
     padding: 0 35rpx;
-    padding-top: 760rpx;
+    padding-top: 700rpx;
     display: flex;
     justify-content: center;
     .is-app-view {

@@ -269,6 +269,7 @@
 
 <script>
 import { mapState } from 'vuex'
+import dayjs from 'dayjs'
 import vanPopup from '@/components/popup/index'
 import excusive from '../../components/excusive/excusive'
 import excusiveNew from './components/excusiveNew/excusiveNew'
@@ -517,7 +518,39 @@ export default {
         queryHaoKuaiActApi({})
           .then(res => {
             if (res && res.status && res.result) {
-              this.$refs.haoKuaiPopRef.openPopup()
+              const _res = res.result
+              // 全部开通过
+              if (_res.allopened) return
+              if (_res.applyStatus) return
+              // 动态解析活动时间（假设 res.result.activityStartTime 是毫秒级时间戳） 1742140800000
+              const activityStartTime = res.result.activityStartTime ? dayjs(res.result.activityStartTime) : null
+
+              // 动态解析活动结束时间（假设 res.result.activityEndTime 是毫秒级时间戳）
+              const activityEndTime = res.result.activityEndTime ? dayjs(res.result.activityEndTime) : null
+
+              // 当前时间 mock=======
+              const now = dayjs('2025-03-19')
+
+              // 调试日志（格式化输出）
+              console.log(
+                `活动开始时间: ${activityStartTime ? activityStartTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+                `活动结束时间: ${activityEndTime ? activityEndTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+                '活动时间'
+              )
+
+              // 空值检查 + 时间段判断
+              if (
+                activityStartTime &&
+                activityEndTime &&
+                now.isAfter(activityStartTime) &&
+                now.isBefore(activityEndTime)
+              ) {
+                this.$refs.haoKuaiPopRef.openPopup({
+                  activityDeadlineDays: res.result.activityDeadlineDays
+                })
+              } else {
+                console.log('当前时间不在活动时间段内')
+              }
             }
           })
           .catch(err => {})
@@ -1353,7 +1386,9 @@ export default {
         options = this.options
       }
       this.judgeActivityValidity()
+      // #ifdef MP-WEIXIN
       this.queryHkActivity()
+      // #endif
       this.queryEaccountBindGuide()
       getApp().globalData.isScan = false
       // 初始化页面，尝试唤起年度账单

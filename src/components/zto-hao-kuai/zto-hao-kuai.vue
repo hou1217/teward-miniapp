@@ -29,11 +29,12 @@
 <script>
 import { queryHaoKuaiActApi, getActivityIncrementPerApi } from '@/api/activity'
 
+const app = getApp()
 export default {
   props: {},
   data() {
     return {
-      participatingStatus: 1, // 活动报名状态：0-未报名，1-已报名
+      participatingStatus: 0, // 活动报名状态：0-未报名，1-已报名
       applyStatus: 0, // 申请状态：0-未申请，1-申请中，2-已归档
       trialStartTime: '', // 试用开始时间
       trialEndTime: '', // 试用结束时间
@@ -69,21 +70,24 @@ export default {
       return ''
     }
   },
-  created() {
+  mounted() {
     console.log(this.printRef, '===')
+    this.query()
   },
 
   methods: {
     query() {
-      queryHaoKuaiActApi().then(res => {
-        if (res?.status && res?.result) {
-          this.setData(res.result)
-        }
-      })
+      if (getApp().globalData.store.getters.mobile) {
+        queryHaoKuaiActApi().then(res => {
+          if (res?.status && res?.result) {
+            this.setData(res.result)
+          }
+        })
+      }
     },
     toSignUp() {
       uni.navigateTo({
-        url: 'pagesActivity/haokuaiActivity/index'
+        url: 'pagesActivity/haokuaiActivity/index?source=2'
       })
     },
     getActivityIncrementData() {

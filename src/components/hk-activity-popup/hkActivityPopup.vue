@@ -7,7 +7,9 @@
         class="close-icon"
         @click="closePopup"
       />
-      <view class="activity-time">活动截止时间： <text style="color: #FCA836">8</text> 天</view>
+      <view class="activity-time"
+        >活动截止时间： <text style="color: #FCA836">{{ activityDeadlineDays }}</text> 天</view
+      >
       <!-- 关闭图标 -->
       <image
         class="popup-btn"
@@ -24,19 +26,21 @@ export default {
     // 从父组件传入的活动时间
     activityTime: {
       type: String,
-      default: '2023-12-31 23:59:59'
+      default: ''
     }
   },
   data() {
     return {
       isSignedUp: false, // 报名状态
-      info: null
+      info: null,
+      activityDeadlineDays: null
     }
   },
 
   methods: {
     // 打开弹窗
     openPopup(info) {
+      this.activityDeadlineDays = info && info.activityDeadlineDays ? info.activityDeadlineDays : 0
       this.$refs.popup.open()
     },
     // 关闭弹窗
@@ -47,7 +51,7 @@ export default {
     handleSignUp() {
       this.isSignedUp = true
       uni.navigateTo({
-        url: '/pagesActivity/haokuaiActivity/index'
+        url: '/pagesActivity/haokuaiActivity/index?source=2'
       })
       setTimeout(this.closePopup, 100)
     }
