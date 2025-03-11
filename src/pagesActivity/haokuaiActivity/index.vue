@@ -104,7 +104,8 @@ export default {
       activityStartTime: '', // 活动开始时间
       activityEndTime: '', // 活动结束时间
       activityDeadlineDays: 2, // 活动截止天数
-      allOpened: false // true 全部电子面单已经全部开通， false 是部分开通
+      allOpened: false, // true 全部电子面单已经全部开通， false 是部分开通
+      participable: true
     }
   },
   computed: {
@@ -149,34 +150,45 @@ export default {
         // })
       }
     },
-
+    refresh() {
+      setTimeout(() => {
+        this.initData()
+      }, 400)
+    },
     async handleApply() {
-      const res = await applyActivityApi()
+      const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
           title: '开通成功',
           icon: 'success',
           mask: true
         })
-        this.initData()
       } else {
         uni.showToast({
-          title: res.message,
+          title: res.message || '开通失败',
           icon: 'none',
           mask: true
         })
       }
+      this.refresh()
     },
     async handleSignUp() {
-      const res = await onsignUpApi()
-
-      if (res && res.status) {
-        uni.showToast({
-          title: '报名成功',
-          icon: 'success',
-          mask: true
-        })
-        this.initData()
+      const res = await onsignUpApi({})
+      if (this.participable) {
+        if (res && res.status) {
+          uni.showToast({
+            title: '报名成功',
+            icon: 'success',
+            mask: true
+          })
+          this.initData()
+        } else {
+          uni.showToast({
+            title: res.message || '报名失败',
+            icon: 'none',
+            mask: true
+          })
+        }
       } else {
         uni.showToast({
           title: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
@@ -368,13 +380,14 @@ body {
       flex-direction: column;
       align-items: center;
       .is-app-container {
-        height: 1060rpx;
+        //height: 1060rpx;
         //padding: 15rpx 0rpx;
         background-color: #ffffff;
         border-radius: 24rpx;
         display: flex;
         flex-direction: column;
         margin-bottom: 28rpx;
+        padding-bottom: 28rpx;
 
         .app-item-view {
           width: 100%;

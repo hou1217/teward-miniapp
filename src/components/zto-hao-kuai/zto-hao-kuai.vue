@@ -5,17 +5,17 @@
         >限时福利：中通好快限时免费使用仅剩 <view>{{ trialDeadlineDays }}</view
         >天!</view
       >
-      <view v-show="increData.showPerInfoFlag" class="content-text"
-        >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer }}%</view>（较之前<view
+      <view v-if="increData.showPerInfoFlag" class="content-text"
+        >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer || '' }}%</view>（较之前<view
           class="warning-txt"
           >↑</view
-        >{{ increData.incrementHomeDeliveryPer }}%）</view
+        >{{ increData.incrementHomeDeliveryPer || '' }}%）</view
       >
-      <view v-show="increData.showPerInfoFlag" class="content-text"
-        >派前电联率率 <view class="warning-txt">{{ increData.baseElectricUnionPer }}%</view>（较之前<view
+      <view v-if="increData.showPerInfoFlag" class="content-text"
+        >派前电联率率 <view class="warning-txt">{{ increData.baseElectricUnionPer || '' }}%</view>（较之前<view
           class="warning-txt"
           >↑</view
-        >{{ increData.incrementElectricUnionPer }}%）</view
+        >{{ increData.incrementElectricUnionPer || '' }}%）</view
       >
     </view>
     <view v-if="participatingStatus === 0" class="noSignUp-btn"></view>
@@ -48,7 +48,7 @@ export default {
         incrementHomeDeliveryPer: 0,
         baseElectricUnionPer: 0,
         incrementElectricUnionPer: 0,
-        showPerInfoFlag: true
+        showPerInfoFlag: false
       }
     }
   },
@@ -73,12 +73,13 @@ export default {
   mounted() {
     console.log(this.printRef, '===')
     this.query()
+    this.getActivityIncrementData()
   },
 
   methods: {
     query() {
       if (getApp().globalData.store.getters.mobile) {
-        queryHaoKuaiActApi().then(res => {
+        queryHaoKuaiActApi({}).then(res => {
           if (res?.status && res?.result) {
             this.setData(res.result)
           }
@@ -87,11 +88,17 @@ export default {
     },
     toSignUp() {
       uni.navigateTo({
-        url: 'pagesActivity/haokuaiActivity/index?source=2'
+        url: '/pagesActivity/haokuaiActivity/index?source=2'
       })
     },
     getActivityIncrementData() {
-      getActivityIncrementPerApi().then(res => {})
+      getActivityIncrementPerApi({}).then(res => {
+        if (res && res.status && res.result) {
+          this.setData({
+            increData: res.result
+          })
+        }
+      })
     }
   }
 }

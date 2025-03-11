@@ -529,7 +529,7 @@ export default {
               const activityEndTime = res.result.activityEndTime ? dayjs(res.result.activityEndTime) : null
 
               // 当前时间 mock=======
-              const now = dayjs('2025-03-19')
+              const now = dayjs()
 
               // 调试日志（格式化输出）
               console.log(
