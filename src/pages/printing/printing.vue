@@ -9,7 +9,7 @@
       @input="changeSearch"
     ></search-time-filter>
     <View class="haokuaiView">
-      <zto-hao-kuai></zto-hao-kuai>
+      <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
     </View>
     <print
       id="printing"
@@ -173,6 +173,7 @@ export default {
     if (!loginRes) {
       return
     }
+    this.$refs.hkBannerRef.query()
     // this.printing.onPullDownRefreshEvent()
     uni.setStorageSync('choicePhoneList', [])
   },

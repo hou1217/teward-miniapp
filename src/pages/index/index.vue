@@ -470,6 +470,11 @@ export default {
       }
     }
     this.isFirstQueryLogin = false
+    let hkShowPopList = uni.getStorageSync('hkActivityPop') || []
+    hkShowPopList = Array.from(new Set(hkShowPopList))
+    if (getApp().globalData.store.getters.mobile) {
+      uni.setStorageSync('hkActivityPop', [...hkShowPopList, getApp().globalData.store.getters.mobile])
+    }
     // this.getOpenService()
   },
   onShareAppMessage() {
@@ -519,14 +524,20 @@ export default {
           .then(res => {
             if (res && res.status && res.result) {
               const _res = res.result
+              // 当前账号是否弹窗过 -----start----
+              let hkShowPopList = uni.getStorageSync('hkActivityPop') || []
+              hkShowPopList = Array.from(new Set(hkShowPopList))
+              const hascurMobile = hkShowPopList.find(mobile => getApp().globalData.store.getters.mobile === mobile)
+              if (hkShowPopList.length && hascurMobile) return
+              // 当前账号是否弹窗过 -----end----
               // 全部开通过
               if (_res.allopened) return
               if (_res.applyStatus) return
               // 动态解析活动时间（假设 res.result.activityStartTime 是毫秒级时间戳） 1742140800000
-              const activityStartTime = res.result.activityStartTime ? dayjs(res.result.activityStartTime) : null
+              const activityStartTime = _res.activityStartTime ? dayjs(_res.activityStartTime) : null
 
               // 动态解析活动结束时间（假设 res.result.activityEndTime 是毫秒级时间戳）
-              const activityEndTime = res.result.activityEndTime ? dayjs(res.result.activityEndTime) : null
+              const activityEndTime = _res.activityEndTime ? dayjs(_res.activityEndTime) : null
 
               // 当前时间 mock=======
               const now = dayjs()
@@ -537,6 +548,8 @@ export default {
                 `活动结束时间: ${activityEndTime ? activityEndTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
                 '活动时间'
               )
+              // 异常处理
+              if (activityEndTime.isBefore(activityStartTime)) return
 
               // 空值检查 + 时间段判断
               if (
@@ -548,6 +561,8 @@ export default {
                 this.$refs.haoKuaiPopRef.openPopup({
                   activityDeadlineDays: res.result.activityDeadlineDays
                 })
+                const userMobile = getApp().globalData.store.getters.mobile
+                uni.setStorageSync('hkActivityPop', [...hkShowPopList, userMobile])
               } else {
                 console.log('当前时间不在活动时间段内')
               }

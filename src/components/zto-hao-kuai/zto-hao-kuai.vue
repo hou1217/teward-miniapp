@@ -1,5 +1,5 @@
 <template>
-  <view class="zto-hao-kuai" :class="bgClass">
+  <view v-if="showBanner" class="zto-hao-kuai" :class="bgClass">
     <view v-if="participatingStatus" class="left-view" @click="toSignUp">
       <view class="banner-title"
         >限时福利：中通好快限时免费使用仅剩 <view>{{ trialDeadlineDays }}</view
@@ -27,6 +27,7 @@
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import { queryHaoKuaiActApi, getActivityIncrementPerApi } from '@/api/activity'
 
 const app = getApp()
@@ -34,6 +35,7 @@ export default {
   props: {},
   data() {
     return {
+      showBanner: false,
       participatingStatus: 0, // 活动报名状态：0-未报名，1-已报名
       applyStatus: 0, // 申请状态：0-未申请，1-申请中，2-已归档
       trialStartTime: '', // 试用开始时间
@@ -43,6 +45,7 @@ export default {
       activityEndTime: 0, // 活动结束时间
       activityDeadlineDays: 2, // 活动截止天数
       allOpened: false, // true 全部电子面单已经全部开通， false 是部分开通
+      participable: false, // 资格报名
       increData: {
         baseHomeDeliveryPer: 0,
         incrementHomeDeliveryPer: 0,
@@ -70,21 +73,65 @@ export default {
       return ''
     }
   },
-  mounted() {
-    console.log(this.printRef, '===')
-    this.query()
-    this.getActivityIncrementData()
-  },
+  mounted() {},
 
   methods: {
+    init() {
+      this.query()
+      this.getActivityIncrementData()
+    },
     query() {
       if (getApp().globalData.store.getters.mobile) {
         queryHaoKuaiActApi({}).then(res => {
           if (res?.status && res?.result) {
             this.setData(res.result)
+            this.handleShowBanner()
           }
         })
       }
+    },
+    handleShowBanner() {
+      if (this.allOpened) {
+        this.showBanner = false
+        return
+      }
+      const now = dayjs()
+      const actStartTime = this.activityStartTime ? dayjs(this.activityStartTime) : ''
+      const actEndTime = this.activityEndTime ? dayjs(this.activityEndTime) : ''
+      const trialStartTime = this.trialStartTime ? dayjs(this.trialStartTime) : ''
+      const trialEndTime = this.trialEndTime ? dayjs(this.trialEndTime) : ''
+      console.log(
+        `活动开始时间: ${actStartTime ? actStartTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+        `活动结束时间: ${actEndTime ? actEndTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+        `试用开始时间: ${trialStartTime ? trialStartTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+        `试用结束时间: ${trialEndTime ? trialEndTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+        '活动时间'
+      )
+      // 有资格报名,未报名根据活动时间
+      if (
+        this.participable &&
+        this.participatingStatus === 0 &&
+        actStartTime &&
+        actEndTime &&
+        now.isAfter(actStartTime) &&
+        now.isBefore(actEndTime)
+      ) {
+        this.showBanner = true
+        return
+      }
+      // 报名了没参加根据试用时间
+      if (
+        this.participatingStatus === 1 &&
+        this.applyStatus === 0 &&
+        trialStartTime &&
+        trialEndTime &&
+        now.isAfter(trialStartTime) &&
+        now.isBefore(trialEndTime)
+      ) {
+        this.showBanner = true
+        return
+      }
+      this.showBanner = false
     },
     toSignUp() {
       uni.navigateTo({
