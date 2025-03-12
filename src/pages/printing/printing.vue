@@ -173,7 +173,7 @@ export default {
     if (!loginRes) {
       return
     }
-    this.$refs.hkBannerRef.query()
+
     // this.printing.onPullDownRefreshEvent()
     uni.setStorageSync('choicePhoneList', [])
   },
@@ -195,6 +195,7 @@ export default {
 
     this.getOpenPrivacyService()
     this.onShowLoad()
+    this.$refs.hkBannerRef.query()
   },
   onReady() {
     this.refreshFlag = false

@@ -8,7 +8,9 @@
             class="app-img"
           />
           <div class="app-text">
-            中通快递管家为广大客户推出“中通好快限时免费15天”活动，旨在让更多用户体验中通好快的高效物流服务。活动期间，符合条件的客户可享受15天的中通好快服务免费试用
+            中通快递管家为广大客户推出“中通好快
+            <text class="yellow-txt">限时免费15天</text>
+            ”活动，旨在让更多用户体验中通好快的高效物流服务。活动期间，符合条件的客户可享受15天的中通好快服务免费试用
           </div>
         </div>
         <div class="app-item-view">
@@ -16,7 +18,10 @@
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:2ab1261d3db548268cb0a402a65cd7b4.png"
             class="app-img"
           />
-          <div class="app-text">{{ activityStartTime }}至{{ activityEndTime }}</div>
+          <div class="app-text">
+            <text class="yellow-txt">{{ activityStartTime }}</text
+            >至<text class="yellow-txt">{{ activityEndTime }}</text>
+          </div>
         </div>
         <div class="app-item-view">
           <img
@@ -25,6 +30,15 @@
           />
           <div class="app-text">
             符合规则的未开通好快的电子面单账号或客户编码
+          </div>
+        </div>
+        <div class="app-item-view">
+          <img
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:81c896ece69d4ebdbcea8060eaae79d0.png"
+            class="app-img"
+          />
+          <div class="app-text">
+            从报名成功之日起，享受15天的中通好快服务免费试用
           </div>
         </div>
         <div class="app-item-view">
@@ -100,10 +114,10 @@ export default {
       applyStatus: 0, // 申请状态：0-未申请，1-申请中，2-已归档
       trialStartTime: '', // 试用开始时间
       trialEndTime: '', // 试用结束时间
-      trialDeadlineDays: 2, // 试用截止天数
+      trialDeadlineDays: 0, // 试用截止天数
       activityStartTime: '', // 活动开始时间
       activityEndTime: '', // 活动结束时间
-      activityDeadlineDays: 2, // 活动截止天数
+      activityDeadlineDays: 0, // 活动截止天数
       allOpened: false, // true 全部电子面单已经全部开通， false 是部分开通
       participable: true
     }
@@ -227,144 +241,6 @@ body {
       cursor: pointer;
     }
   }
-  &.is-pc {
-    height: 100%;
-    position: relative;
-    background-color: #dfebf9;
-    display: flex;
-    justify-content: flex-start;
-    flex-direction: column;
-    align-items: center;
-    .header-content {
-      //overflow: hidden;
-      background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:03aea6b6bee7454285cb78ee0eab338a.png');
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      background-position: center;
-      width: 100%;
-      height: 398px;
-      .header-image {
-        width: 100%;
-        height: 203px;
-      }
-    }
-    .page-content-bg {
-      width: 1246px;
-      height: 719px;
-      background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:087bbc659c854d5bae499c766259dbdc.png');
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      background-position: center;
-      position: absolute;
-      top: 156px;
-      left: 50%;
-      margin-left: -623px;
-      padding: 49px 76px 0 76px;
-      box-sizing: border-box;
-
-      .item {
-        display: flex;
-        flex-direction: row;
-
-        align-items: center;
-
-        .img {
-          width: 127px;
-          height: 37px;
-          margin-right: 15px;
-        }
-        .text {
-          font-size: 16px;
-          font-weight: 500;
-          color: #333333;
-        }
-      }
-      .page-footer {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-
-        .signUp-btn_primary {
-          width: 264px;
-          height: 68px;
-          cursor: pointer;
-        }
-        .signUp-end {
-          width: 264px;
-          height: 68px;
-          margin-top: 14px;
-        }
-        .activity-view {
-          box-sizing: border-box;
-          width: 753px;
-          height: 100px;
-          padding: 0 32px;
-          border-radius: 24px;
-          background: linear-gradient(180deg, #e2efff 10%, rgba(233, 239, 252, 0.45) 88%);
-          display: flex;
-          flex-direction: row;
-          justify-content: space-between;
-          align-items: center;
-
-          .apply_btn_primary {
-            width: 99px;
-            height: 32px;
-            line-height: 32px;
-            font-size: 12px;
-            text-align: center;
-            border-radius: 16px;
-            color: #ffffff;
-          }
-
-          .apply_btn {
-            background-color: #006aff;
-          }
-
-          .disabled_btn {
-            background-color: #c2c4c8;
-          }
-
-          .activity-status_ongoing {
-            color: #1068e7;
-            font-size: 20px;
-            font-weight: 500;
-          }
-
-          .activity-status_end {
-            color: #eb2a33;
-            font-size: 20px;
-            font-weight: 500;
-          }
-
-          .activity-status_countdown-timer {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            color: #333333;
-            font-size: 14px;
-          }
-          .countdown-number {
-            color: #eb2a33;
-            font-weight: 500;
-            font-size: 20px;
-            margin-right: 8px;
-          }
-          .countdown-date-range {
-            color: #999999;
-
-            margin-left: 5px;
-          }
-        }
-      }
-    }
-    .mt-28 {
-      margin-top: 1rem;
-    }
-    .mt-12 {
-      margin-top: 12px;
-    }
-  }
   &.is-app {
     height: 100vh;
     background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0722b99ca84d4af4b346b5d84226dc4c.png');
@@ -403,6 +279,9 @@ body {
             font-weight: 500;
             color: #333333;
             margin: 0 30rpx;
+          }
+          .yellow-txt {
+            color: #fd8709;
           }
         }
       }
