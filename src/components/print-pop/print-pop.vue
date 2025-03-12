@@ -84,6 +84,7 @@
               class="column no-flex"
               @tap="goIncrement"
             >
+              <!-- <view class="column no-flex" @tap="goIncrement"> -->
               <view class="column-header">
                 <view class="column-left"><view>增值服务</view></view>
                 <view class="column-text" :class="{ 'has-select': selectIncrements }">

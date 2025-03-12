@@ -8,9 +8,13 @@
       @handleSearch="searchEvent"
       @input="changeSearch"
     ></search-time-filter>
+    <View class="haokuaiView">
+      <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
+    </View>
     <print
       id="printing"
       ref="printing"
+      hideHasTol
       :supplierItem="supplierItem"
       :print="printFlag"
       :hobbyMaskShow="hobbyMaskShow"
@@ -80,6 +84,8 @@ import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
+import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
+
 const today = new Date()
 const app = getApp()
 export default {
@@ -89,12 +95,13 @@ export default {
     empty,
     print,
     moreOperations,
-    printPop
+    printPop,
+    ztoHaoKuai
   },
   // 生命周期函数--监听页面加载
   data() {
     return {
-      pageName:'printing',
+      pageName: 'printing',
       isCourier: false,
       selectIncrement: null,
       printPopVisible: false,
@@ -166,6 +173,7 @@ export default {
     if (!loginRes) {
       return
     }
+    this.$refs.hkBannerRef.query()
     // this.printing.onPullDownRefreshEvent()
     uni.setStorageSync('choicePhoneList', [])
   },
@@ -514,4 +522,8 @@ export default {
   }
 }
 </script>
-<style></style>
+<style scoped>
+.haokuaiView {
+  margin-top: 190rpx;
+}
+</style>

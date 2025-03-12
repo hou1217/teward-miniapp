@@ -1,5 +1,5 @@
 <template>
-  <view class="hasTotal" :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '']">
+  <view class="hasTotal" :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '', hideHasTol ? 'hideHasTol' : '']">
     <view v-if="yayunAlertText">
       <yayun-alert></yayun-alert>
     </view>
@@ -606,6 +606,10 @@ export default {
     searchValue: {
       type: String,
       default: ''
+    },
+    hideHasTol: {
+      type: Boolean,
+      default: false
     }
   },
   async mounted() {
@@ -1894,6 +1898,10 @@ export default {
 }
 .hasTotal {
   padding-top: 190rpx !important;
+
+  &.hideHasTol {
+    padding-top: 0rpx !important;
+  }
 }
 .container {
   padding: 0rpx 0 100rpx 0;

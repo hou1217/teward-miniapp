@@ -63,7 +63,9 @@ import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop.vue'
+import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
 import { getPropertiesFromApollo } from '@/api/userInfo'
+
 const today = new Date()
 const app = getApp()
 export default {
@@ -73,11 +75,12 @@ export default {
     searchTimeFilter,
     empty,
     print,
-    moreOperations
+    moreOperations,
+    ztoHaoKuai
   },
   data() {
     return {
-      pageName:'printed',
+      pageName: 'printed',
       btnList: [
         {
           name: '立即打印',
@@ -342,4 +345,4 @@ export default {
   }
 }
 </script>
-<style></style>
+<style lang="scss" scoped></style>

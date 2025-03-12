@@ -263,11 +263,13 @@
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
+    <hk-activity-popup ref="haoKuaiPopRef" />
   </view>
 </template>
 
 <script>
 import { mapState } from 'vuex'
+import dayjs from 'dayjs'
 import vanPopup from '@/components/popup/index'
 import excusive from '../../components/excusive/excusive'
 import excusiveNew from './components/excusiveNew/excusiveNew'
@@ -277,6 +279,7 @@ import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
 import ztoDoubble from '../../components/zto-doubble/zto-doubble'
 import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind'
 import officialAccount from '../../components/official-accounts/official-accounts'
+import hkActivityPopup from '../../components/hk-activity-popup/hkActivityPopup.vue'
 import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { isNumber, getQueryVariable } from '../../utils/util'
@@ -300,6 +303,7 @@ import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { BleUtil } from '@/service/blePrinter'
+import { queryHaoKuaiActApi } from '@/api/activity'
 import { tryGoToNewBill } from '@/utils/newBill'
 
 const querystring = require('querystring')
@@ -316,7 +320,8 @@ export default {
     officialAccount,
     excusive,
     bannerList,
-    excusiveNew
+    excusiveNew,
+    hkActivityPopup
   },
   mixins: [commonMixin],
   data() {
@@ -433,7 +438,8 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    console.log('----options:', options)
+    console.log('----options:', options, queryHaoKuaiActApi)
+
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -464,6 +470,7 @@ export default {
       }
     }
     this.isFirstQueryLogin = false
+
     // this.getOpenService()
   },
   onShareAppMessage() {
@@ -505,6 +512,59 @@ export default {
       } else {
         this.afterSale = false
         this.commonTool = true
+      }
+    },
+    queryHkActivity() {
+      if (getApp().globalData.store.getters.mobile) {
+        queryHaoKuaiActApi({})
+          .then(res => {
+            if (res && res.status && res.result) {
+              const _res = res.result
+              // 当前账号是否弹窗过 -----start----
+              let hkShowPopList = uni.getStorageSync('hkActivityPop') || []
+              hkShowPopList = Array.from(new Set(hkShowPopList))
+              const hascurMobile = hkShowPopList.find(mobile => getApp().globalData.store.getters.mobile === mobile)
+              if (hkShowPopList.length && hascurMobile) return
+              // 当前账号是否弹窗过 -----end----
+              // 全部开通过
+              if (_res.allopened) return
+              if (_res.applyStatus === 1) return
+              // 动态解析活动时间（假设 res.result.activityStartTime 是毫秒级时间戳） 1742140800000
+              const activityStartTime = _res.activityStartTime ? dayjs(_res.activityStartTime) : null
+
+              // 动态解析活动结束时间（假设 res.result.activityEndTime 是毫秒级时间戳）
+              const activityEndTime = _res.activityEndTime ? dayjs(_res.activityEndTime) : null
+
+              // 当前时间 mock=======
+              const now = dayjs()
+
+              // 调试日志（格式化输出）
+              console.log(
+                `活动开始时间: ${activityStartTime ? activityStartTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+                `活动结束时间: ${activityEndTime ? activityEndTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
+                '活动时间'
+              )
+              // 异常处理
+              if (activityEndTime.isBefore(activityStartTime)) return
+
+              // 空值检查 + 时间段判断
+              if (
+                activityStartTime &&
+                activityEndTime &&
+                now.isAfter(activityStartTime) &&
+                now.isBefore(activityEndTime)
+              ) {
+                this.$refs.haoKuaiPopRef.openPopup({
+                  activityDeadlineDays: res.result.activityDeadlineDays
+                })
+                const userMobile = getApp().globalData.store.getters.mobile
+                uni.setStorageSync('hkActivityPop', [...hkShowPopList, userMobile])
+              } else {
+                console.log('当前时间不在活动时间段内')
+              }
+            }
+          })
+          .catch(err => {})
       }
     },
     // 关闭遮罩
@@ -1337,6 +1397,9 @@ export default {
         options = this.options
       }
       this.judgeActivityValidity()
+      // #ifdef MP-WEIXIN
+      this.queryHkActivity()
+      // #endif
       this.queryEaccountBindGuide()
       getApp().globalData.isScan = false
       // 初始化页面，尝试唤起年度账单
