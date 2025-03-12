@@ -10,13 +10,28 @@
               <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">
                 <zto-switch
                   :checked="item.isChecked"
-                  :is-disabled="calExclusionService.includes(item.serviceType)"
+                  :is-disabled="calExclusionService.includes(item.serviceType) || item.applyStatus !== 4"
                   @change="changeSwitch($event, item.serviceType, item)"
                 ></zto-switch>
               </view>
               <view v-else class="item-value-txt">
                 {{ showDisabledTips(item) }}
               </view>
+              <view v-if="quickInfo && item.serviceType === 10" class="days"
+                >限时免费 剩{{ quickInfo.remainDays }}天</view
+              >
+              <view
+                v-if="
+                  quickInfo &&
+                    quickInfo.maxOrderNum > 0 &&
+                    quickInfo.maxOrderNum === quickInfo.todayOrderNum &&
+                    item.serviceType === 10
+                "
+                class="limit"
+                >今日免费好快打单已达{{ quickInfo.maxOrderNum }}单上限，{{
+                  item.isFree ? '请明日再使用' : '系统已自动切换为付费中通好快增值'
+                }}</view
+              >
             </view>
             <block v-if="item.parmInfos && item.parmInfos.length > 0 && item.isChecked">
               <view
@@ -48,11 +63,13 @@
 import { SERVICE_TYPE } from '@/constants/constants'
 import { queryServiceForPrintApi } from '@/api/print/print'
 import { showTip } from '@/utils/util'
+import { queryActivityIncrementApi } from '@/api/activity'
 
 const app = getApp()
 export default {
   data() {
     return {
+      quickInfo: {},
       isBatch: false,
       selectIncrements: null,
       selectSheet: null,
@@ -153,16 +170,78 @@ export default {
       refreshFlag: true
     })
   },
-  onLoad(options) {
+  async onLoad(options) {
     this.platformIds = JSON.parse(options?.platId) || []
     this.isBatch = JSON.parse(options?.isBatch) || false
     this.selectIncrements = JSON.parse(options.increment)
     this.selectSheet = JSON.parse(options.selectSheet)
     console.log('selectSheet=====', this.selectSheet)
-    this.queryServiceForPrint()
+    await this.queryServiceForPrint()
+    await this.getActivityIncrement()
     console.log('selectIncrements=====', this.selectIncrements)
   },
   methods: {
+    async getActivityIncrement() {
+      console.log(this.selectSheet)
+      if (
+        !this.selectSheet ||
+        this.selectSheet.shareFrom === 1 ||
+        this.selectSheet.shareFrom === 2 ||
+        this.selectSheet.platformType === 4
+      )
+        return
+      try {
+        const res = await queryActivityIncrementApi({
+          shareFrom: this.selectSheet.shareFrom,
+          vendorCode: this.selectSheet.vendorCode,
+          shopId: this.selectSheet.shopId,
+          platformType: this.selectSheet.platformType,
+          expressNo: this.selectSheet.expressNo,
+          siteCode: this.selectSheet.siteCode,
+          electronicAccount: this.selectSheet.electronicAccount,
+          platformId: 'LocalStoreApp'
+        })
+        if (res.status) {
+          this.quickInfo = res.result || null
+          const index = this.incrementList.findIndex(item => item.serviceType === 10)
+          if (this.quickInfo) {
+            if (index > -1) {
+              if (
+                this.quickInfo.remainDays > 0 &&
+                this.quickInfo.maxOrderNum > 0 &&
+                this.quickInfo.maxOrderNum !== this.quickInfo.todayOrderNum
+              ) {
+                this.incrementList[index].applyStatus = 4
+                this.incrementList[index].isFree = true
+              } else {
+                this.incrementList[index].isFree = false
+              }
+            } else {
+              this.incrementList.push({
+                applyResult: '已开通',
+                applyStatus:
+                  this.quickInfo.remainDays === 0 ||
+                  this.quickInfo.maxOrderNum === 0 ||
+                  this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+                    ? 1
+                    : 4,
+                exclusiveServiceType: [0, 2, 11],
+                isFree: true,
+                parmInfos: [],
+                serviceCode: 'bk',
+                serviceName: '中通好快',
+                serviceType: 10
+              })
+            }
+          }
+          console.log('this.incrementList ===>', this.incrementList)
+        }
+      } catch (e) {
+        console.log(e)
+      } finally {
+        uni.hideLoading()
+      }
+    },
     showDisabledTips(item) {
       let msg = ''
       if ([SERVICE_TYPE.BIAO_KUAI, SERVICE_TYPE.TE_KUAI, SERVICE_TYPE.ZUN_XIANG].includes(item.serviceType)) {
@@ -180,34 +259,39 @@ export default {
       }
       return msg
     },
-    queryServiceForPrint() {
+    async queryServiceForPrint() {
       if (!this.selectSheet) return []
       uni.showLoading()
-      queryServiceForPrintApi({
-        shareFrom: this.selectSheet.shareFrom,
-        vendorCode: this.selectSheet.vendorCode,
-        shopId: this.selectSheet.shopId,
-        platformType: this.selectSheet.platformType,
-        expressNo: this.selectSheet.expressNo,
-        siteCode: this.selectSheet.siteCode,
-        electronicAccount: this.selectSheet.electronicAccount,
-        platformId: 'LocalStoreApp'
-      })
-        .then(res => {
-          if (res.status) {
-            this.incrementList = res.result || []
-            this.setDefault()
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
+      try {
+        const res = await queryServiceForPrintApi({
+          shareFrom: this.selectSheet.shareFrom,
+          vendorCode: this.selectSheet.vendorCode,
+          shopId: this.selectSheet.shopId,
+          platformType: this.selectSheet.platformType,
+          expressNo: this.selectSheet.expressNo,
+          siteCode: this.selectSheet.siteCode,
+          electronicAccount: this.selectSheet.electronicAccount,
+          platformId: 'LocalStoreApp'
         })
-        .finally(() => {
-          uni.hideLoading()
+        if (res.status) {
+          this.incrementList = res.result || []
+          this.setDefault()
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      } catch (e) {
+        uni.showToast({
+          title: e.message,
+          icon: 'none',
+          mask: true
         })
+      } finally {
+        uni.hideLoading()
+      }
     },
     sureSelect() {
       const selectedService = this.incrementList?.filter(i => i.isChecked).map(j => j.serviceType) || []
@@ -473,6 +557,24 @@ export default {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        position: relative;
+        .days {
+          border-radius: 5rpx;
+          padding: 4rpx;
+          background: #fdeaeb;
+          font-size: 18rpx;
+          color: #eb2a33;
+          position: absolute;
+          top: 44rpx;
+          left: 160rpx;
+        }
+        .limit {
+          font-size: 18rpx;
+          position: absolute;
+          bottom: 10rpx;
+          left: 32rpx;
+          color: #ff9900;
+        }
         .disabled-text {
           color: #c2c4c8;
         }

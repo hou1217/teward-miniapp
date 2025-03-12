@@ -209,6 +209,7 @@ import {
   checkPrintOrderMini,
   queryLatestEleNoForPrintApi
 } from '@/api/print/print'
+import { queryActivityIncrementApi } from '@/api/activity/index'
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
 import { getStaffInfoByCode, zztOrderNumberBat } from '@/utils/service'
 import { getCustomerUserInfo } from '@/api/userInfo'
@@ -309,11 +310,13 @@ export default {
           checked: false
         }
       ],
-      userPrintPreferenceObj: {} // 打印偏好
+      userPrintPreferenceObj: {}, // 打印偏好
+      quickInfo: {} // 面单好快信息
     }
   },
   computed: {
     getObjectInfo() {
+      console.log('getObjectInfo===>', this.selectIncrements)
       if (!this.selectIncrements) return ''
       let str = ''
       this.selectIncrements
@@ -322,7 +325,7 @@ export default {
           if (item.inputMoney) {
             str += `${item.serviceName}${item.inputMoney}元 `
           } else {
-            str += `${item.serviceName} `
+            str += item.isFree ? `${item.serviceName}(限免) ` : `${item.serviceName} `
           }
         })
       return str
@@ -493,12 +496,8 @@ export default {
                       this.selectSheet.sheetType = 'NORMAL'
                     }
                   }
-                  // else {
-                  //   this.selectSheet = res.list[0]
-                  //   this.selectSheet.electronicAccountType = res.list[0].platformType
-                  //   this.selectSheet.electronicAccountId = res.list[0].electronicAccount
-                  //   this.selectSheet.sheetType = 'NORMAL'
-                  // }
+                  console.log('this.selectSheet===>', this.selectSheet)
+                  await this.getActivityIncrement()
                   this.queryServiceForPrint()
                   // 查询打印偏好
                   await this.queryUserPrintPreference()
@@ -511,25 +510,6 @@ export default {
               this.close()
               if (!this.isCourier) {
                 this.$emit('showEmptyDialog')
-                // uni.showModal({
-                //   title: '提示',
-                //   content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-                //   confirmText: '新增网点',
-                //   cancelText: '添快递员',
-                //   cancelColor: '#333333',
-                //   confirmColor: '#0659EE',
-                //   success(res) {
-                //     if (res.confirm) {
-                //       uni.navigateTo({
-                //         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                //       })
-                //     } else if (res.cancel) {
-                //       uni.navigateTo({
-                //         url: `/pagesPackage/staffList/staffList`
-                //       })
-                //     }
-                //   }
-                // })
               } else {
                 uni.showModal({
                   title: '提示',
@@ -701,7 +681,8 @@ export default {
       if (this.isOnline) {
         this.loadSenders()
       }
-      this.queryServiceForPrint()
+      await this.queryServiceForPrint()
+      await this.getActivityIncrement()
       // this.selectIncrements = null
       app.globalData.store.dispatch('setState', { selectIncrement: null })
       uni.setStorageSync('selectIncrement', null)
@@ -760,11 +741,72 @@ export default {
         item.isChecked = exclusiveService.includes(item.serviceType) ? false : item.isChecked
         arr.push(item)
       })
+      if (this.quickInfo) {
+        const index = arr.findIndex(i => i.serviceType === 10)
+        if (index > -1) {
+          if (
+            this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum ||
+            this.quickInfo.remainDays === 0 ||
+            this.quickInfo.maxOrderNum === 0
+          ) {
+            arr[index].isFree = false
+            arr[index].isChecked = false
+          } else {
+            arr[index].isFree = true
+            arr[index].isChecked = true
+            arr[index].applyStatus = 4
+          }
+        } else {
+          arr.push({
+            applyResult: '已开通',
+            applyStatus:
+              this.quickInfo.remainDays === 0 ||
+              this.quickInfo.maxOrderNum === 0 ||
+              this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+                ? 1
+                : 4,
+            exclusiveServiceType: [0, 2, 11],
+            isChecked: !(
+              this.quickInfo.remainDays === 0 ||
+              this.quickInfo.maxOrderNum === 0 ||
+              this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+            ),
+            isFree: true,
+            parmInfos: [],
+            serviceCode: 'bk',
+            serviceName: '中通好快',
+            serviceType: 10
+          })
+        }
+      }
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
-
+        console.log('setDefault this.selectIncrements===>', this.selectIncrements)
         this.$emit('refreshIncrement')
       })
+    },
+    async getActivityIncrement() {
+      console.log(this.selectSheet)
+      if (
+        !this.selectSheet ||
+        this.selectSheet.shareFrom === 1 ||
+        this.selectSheet.shareFrom === 2 ||
+        this.selectSheet.platformType === 4
+      )
+        return
+      const res = await queryActivityIncrementApi({
+        shareFrom: this.selectSheet.shareFrom,
+        vendorCode: this.selectSheet.vendorCode,
+        shopId: this.selectSheet.shopId,
+        platformType: this.selectSheet.platformType,
+        expressNo: this.selectSheet.expressNo,
+        siteCode: this.selectSheet.siteCode,
+        electronicAccount: this.selectSheet.electronicAccount,
+        platformId: this.platformId
+      })
+      if (res.status) {
+        this.quickInfo = res.result || null
+      }
     },
     open(e) {
       this.$nextTick(async () => {

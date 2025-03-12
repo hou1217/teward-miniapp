@@ -59,3 +59,6 @@ export const onsignUpApi = params => {
 export const getActivityIncrementPerApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/standard/getActivityIncrementPer`, { data: params }, '1')
 }
+export const queryActivityIncrementApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/standard/queryActivityIncrement`, { data: params }, '1')
+}
