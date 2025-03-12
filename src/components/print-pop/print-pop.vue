@@ -88,7 +88,21 @@
               <view class="column-header">
                 <view class="column-left"><view>增值服务</view></view>
                 <view class="column-text" :class="{ 'has-select': selectIncrements }">
-                  {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}
+                  <text v-if="!selectIncrements">请选择增值服务</text>
+                  <text v-else>
+                    <text v-for="(item, index) in selectIncrements.filter(i => i.isChecked)">
+                      {{
+                        item.inputMoney
+                          ? `${item.serviceName}${item.inputMoney}元、`
+                          : item.isFree
+                          ? `${item.serviceName}`
+                          : `${item.serviceName}、`
+                      }}
+                      <text v-if="item.isFree" style="color: #EB2A33">(限免)</text>
+                      <text v-if="item.isFree">、</text>
+                    </text>
+                  </text>
+                  <!--                  {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}-->
                 </view>
                 <view class="column-right">
                   <image
