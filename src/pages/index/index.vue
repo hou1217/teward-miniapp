@@ -470,11 +470,7 @@ export default {
       }
     }
     this.isFirstQueryLogin = false
-    let hkShowPopList = uni.getStorageSync('hkActivityPop') || []
-    hkShowPopList = Array.from(new Set(hkShowPopList))
-    if (getApp().globalData.store.getters.mobile) {
-      uni.setStorageSync('hkActivityPop', [...hkShowPopList, getApp().globalData.store.getters.mobile])
-    }
+
     // this.getOpenService()
   },
   onShareAppMessage() {
