@@ -20,7 +20,7 @@
     </view>
     <view v-if="participatingStatus === 0" class="noSignUp-btn"></view>
     <view v-if="!allOpened" class="right-view">
-      <view v-if="participatingStatus === 1 && applyStatus === 0" class="signUpandNotApply"></view>
+      <view v-if="participatingStatus === 1 && applyStatus !== 0" class="signUpandNotApply"></view>
       <view v-if="participatingStatus === 1 && applyStatus === 1" class="signUpandApplyed"></view>
     </view>
   </view>
@@ -37,7 +37,7 @@ export default {
     return {
       showBanner: false,
       participatingStatus: 0, // 活动报名状态：0-未报名，1-已报名
-      applyStatus: 0, // 申请状态：0-未申请，1-申请中，2-已归档
+      applyStatus: 0, // 申请状态：0,2-未申请，1-申请中，
       trialStartTime: '', // 试用开始时间
       trialEndTime: '', // 试用结束时间
       trialDeadlineDays: 2, // 试用截止天数
@@ -122,7 +122,7 @@ export default {
       // 报名了没参加根据试用时间
       if (
         this.participatingStatus === 1 &&
-        this.applyStatus === 0 &&
+        this.applyStatus !== 1 &&
         trialStartTime &&
         trialEndTime &&
         now.isAfter(trialStartTime) &&

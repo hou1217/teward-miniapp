@@ -532,7 +532,7 @@ export default {
               // 当前账号是否弹窗过 -----end----
               // 全部开通过
               if (_res.allopened) return
-              if (_res.applyStatus) return
+              if (_res.applyStatus === 1) return
               // 动态解析活动时间（假设 res.result.activityStartTime 是毫秒级时间戳） 1742140800000
               const activityStartTime = _res.activityStartTime ? dayjs(_res.activityStartTime) : null
 

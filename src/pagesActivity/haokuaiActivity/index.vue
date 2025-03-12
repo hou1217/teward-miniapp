@@ -65,7 +65,7 @@
             <div class="countdown-date-range">试用时间：{{ trialStartTime }}-{{ trialEndTime }}</div>
           </div>
           <div v-if="!allOpened" class="pending-right-view">
-            <div v-if="!applyStatus" class="apply_btn_primary apply_btn" @click="handleApply">申请正式开通</div>
+            <div v-if="applyStatus !== 1" class="apply_btn_primary apply_btn" @click="handleApply">申请正式开通</div>
             <div v-if="applyStatus === 1" class="apply_btn_primary disabled_btn">已提交申请</div>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default {
       source: '', // 来源1: pc, 2: 小程序， 3:app
       token: '', // 请求token
       participatingStatus: 0, // 活动报名状态：0-未报名，1-已报名
-      applyStatus: 1, // 申请状态：0-未申请，1-申请中，2-已归档
+      applyStatus: 0, // 申请状态：0-未申请，1-申请中，2-已归档
       trialStartTime: '', // 试用开始时间
       trialEndTime: '', // 试用结束时间
       trialDeadlineDays: 2, // 试用截止天数
