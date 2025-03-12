@@ -8,9 +8,13 @@
       @handleSearch="searchEvent"
       @input="changeSearch"
     ></search-time-filter>
+    <View class="haokuaiView">
+      <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
+    </View>
     <print
       id="printing"
       ref="printing"
+      hideHasTol
       :print="printFlag"
       :list="list"
       :repeat="repeat"
@@ -141,6 +145,7 @@ export default {
     this.setData({
       isLogin: !app.globalData.store.getters.mobile
     })
+
     event.on('RESETFILTER', this.resetFilter) // 清空删选
   },
   onShow() {
@@ -159,7 +164,7 @@ export default {
     }
 
     app.globalData.tabbarIndex = 2
-
+    this.$refs.hkBannerRef.query()
     this.getOpenPrivacyService()
   },
   /**
@@ -345,4 +350,8 @@ export default {
   }
 }
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.haokuaiView {
+  margin-top: 190rpx;
+}
+</style>

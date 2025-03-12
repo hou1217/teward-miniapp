@@ -3,6 +3,9 @@
     <view class="back-image">
       <image class="header-image" src="https://fscdn.zto.com/fs41/M08/0E/06/CgRRbWZrrA6AaVDLAABQJhdARCA747.png"></image>
     </view>
+    <view style="margin: 0 30rpx;">
+      <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
+    </view>
     <view class="wrapper">
       <!-- 寄 -->
       <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook" />
@@ -296,6 +299,7 @@ import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
+import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
 
 const app = getApp()
 const helpUrl =
@@ -312,7 +316,8 @@ export default {
     vanPopup,
     printerList,
     yayunAlert,
-    printPop
+    printPop,
+    ztoHaoKuai
   },
   mixins: [safeStateMixin],
   data() {
@@ -482,6 +487,7 @@ export default {
     this.getCustomerUserInfoQuery()
     this.getEfaceList()
     this.queryEaccountBindGuide()
+    this.$refs.hkBannerRef.query()
     if (options.info) {
       // 打印详情页面点击再寄一单进入该页面
       const info = JSON.parse(options.info) // 订单唯一标识符

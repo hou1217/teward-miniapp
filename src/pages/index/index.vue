@@ -514,6 +514,19 @@ export default {
         this.commonTool = true
       }
     },
+    hasDailyPopupBeenShown(hkShowPopList) {
+      const app = getApp()
+      const { mobile } = app.globalData.store.getters
+
+      // 3. 检查是否已展示过今日弹窗
+      const hasShowToday = hkShowPopList.some(
+        item => item.mobile === mobile && item.date === dayjs().format('YYYYMMDD')
+      )
+      if (hasShowToday) {
+        return true
+      }
+      return false
+    },
     queryHkActivity() {
       if (getApp().globalData.store.getters.mobile) {
         queryHaoKuaiActApi({})
@@ -522,13 +535,18 @@ export default {
               const _res = res.result
               // 当前账号是否弹窗过 -----start----
               let hkShowPopList = uni.getStorageSync('hkActivityPop') || []
-              hkShowPopList = Array.from(new Set(hkShowPopList))
-              const hascurMobile = hkShowPopList.find(mobile => getApp().globalData.store.getters.mobile === mobile)
-              if (hkShowPopList.length && hascurMobile) return
+              if (this.hasDailyPopupBeenShown(hkShowPopList)) return
               // 当前账号是否弹窗过 -----end----
+
+              // 已经报名15天免费活动的
+              if (_res.participatingStatus === 1) return
+
               // 全部开通过
               if (_res.allopened) return
+
+              // 申请过活动
               if (_res.applyStatus === 1) return
+
               // 动态解析活动时间（假设 res.result.activityStartTime 是毫秒级时间戳） 1742140800000
               const activityStartTime = _res.activityStartTime ? dayjs(_res.activityStartTime) : null
 
@@ -557,8 +575,19 @@ export default {
                 this.$refs.haoKuaiPopRef.openPopup({
                   activityDeadlineDays: res.result.activityDeadlineDays
                 })
+                const CURRENT_DATE = dayjs().format('YYYYMMDD')
+                hkShowPopList = hkShowPopList.filter(item => {
+                  return item.date === CURRENT_DATE
+                })
                 const userMobile = getApp().globalData.store.getters.mobile
-                uni.setStorageSync('hkActivityPop', [...hkShowPopList, userMobile])
+                uni.setStorageSync('hkActivityPop', [
+                  ...hkShowPopList,
+                  {
+                    mobile: userMobile,
+                    date: CURRENT_DATE,
+                    timestamp: new Date().getTime()
+                  }
+                ])
               } else {
                 console.log('当前时间不在活动时间段内')
               }
