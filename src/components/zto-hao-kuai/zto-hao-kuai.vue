@@ -7,16 +7,12 @@
       >
       <view v-else class="banner-title">中通好快限时免费活动截止时间仅剩 {{ activityDeadlineDays }}天!</view>
       <view v-if="increData.showPerInfoFlag" class="content-text"
-        >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer || '' }}%</view>（较之前<view
-          class="warning-txt"
-          >↑</view
-        >{{ increData.incrementHomeDeliveryPer || '' }}%）</view
+        >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer || '' }}</view
+        >（较之前<view class="warning-txt">↑</view>{{ increData.incrementHomeDeliveryPer || '' }}）</view
       >
       <view v-if="increData.showPerInfoFlag" class="content-text"
-        >派前电联率率 <view class="warning-txt">{{ increData.baseElectricUnionPer || '' }}%</view>（较之前<view
-          class="warning-txt"
-          >↑</view
-        >{{ increData.incrementElectricUnionPer || '' }}%）</view
+        >派前电联率率 <view class="warning-txt">{{ increData.baseElectricUnionPer || '' }}</view
+        >（较之前<view class="warning-txt">↑</view>{{ increData.incrementElectricUnionPer || '' }}）</view
       >
       <view v-if="!increData.showPerInfoFlag" class="content-text">派前电联 送货上门</view>
     </view>
