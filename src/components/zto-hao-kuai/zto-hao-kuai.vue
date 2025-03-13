@@ -19,7 +19,7 @@
 
     <view v-if="participatingStatus === 0" class="noSignUp-btn" @click="toSignUp"></view>
     <view v-if="!allOpened" class="right-view">
-      <view v-if="participatingStatus === 1 && applyStatus !== 0" class="signUpandNotApply"></view>
+      <view v-if="participatingStatus === 1 && applyStatus !== 1" class="signUpandNotApply"></view>
       <view v-if="participatingStatus === 1 && applyStatus === 1" class="signUpandApplyed"></view>
     </view>
   </view>
@@ -139,7 +139,7 @@ export default {
 
 <style lang="scss" scoped>
 .zto-hao-kuai {
-  height: 146rpx;
+  height: 166rpx;
   width: 100%;
   display: flex;
   flex-direction: row;
