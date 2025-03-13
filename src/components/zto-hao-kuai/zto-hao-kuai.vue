@@ -2,10 +2,9 @@
   <view v-if="showBanner" class="zto-hao-kuai">
     <view class="left-view">
       <view v-if="participatingStatus" class="banner-title"
-        >限时福利：中通好快限时免费使用仅剩 <view>{{ trialDeadlineDays }}</view
-        >天!</view
+        >限时福利：中通好快限时免费使用仅剩{{ trialDeadlineDays }}天!</view
       >
-      <view v-else class="banner-title">中通好快限时免费活动截止时间仅剩 {{ activityDeadlineDays }}天!</view>
+      <view v-else class="banner-title">中通好快限时免费活动截止时间仅剩{{ activityDeadlineDays }}天!</view>
       <view v-if="increData.showPerInfoFlag" class="content-text"
         >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer || '' }}</view
         >（较之前<view class="warning-txt">↑</view>{{ increData.incrementHomeDeliveryPer || '' }}）</view
