@@ -65,11 +65,11 @@ export default {
   mounted() {},
 
   methods: {
-    init() {
-      this.query()
+    query() {
+      this.init()
       this.getActivityIncrementData()
     },
-    query() {
+    init() {
       if (getApp().globalData.store.getters.mobile) {
         queryHaoKuaiActApi({}).then(res => {
           console.log('好快活动接口===>', res)
@@ -136,6 +136,7 @@ export default {
     },
     getActivityIncrementData() {
       getActivityIncrementPerApi({}).then(res => {
+        console.log('电联率接口=====>', res)
         if (res && res.status && res.result) {
           this.setData({
             increData: res.result
