@@ -119,7 +119,9 @@ export default {
       activityEndTime: '', // 活动结束时间
       activityDeadlineDays: 0, // 活动截止天数
       allOpened: false, // true 全部电子面单已经全部开通， false 是部分开通
-      participable: true
+      participable: true,
+      isSigned: false,
+      isApplyed: false
     }
   },
   computed: {
@@ -165,17 +167,23 @@ export default {
       }
     },
     refresh() {
+      uni.showLoading()
       setTimeout(() => {
         this.initData()
+        uni.hideLoading()
       }, 400)
     },
     async handleApply() {
+      if (this.isApplyed) return
       const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
           title: '开通成功',
           icon: 'success',
           mask: true
+        })
+        this.setData({
+          isApplyed: true
         })
       } else {
         uni.showToast({
@@ -187,6 +195,7 @@ export default {
       this.refresh()
     },
     async handleSignUp() {
+      if (this.isSigned) return
       const res = await onsignUpApi({})
       if (this.participable) {
         if (res && res.status) {
@@ -194,6 +203,9 @@ export default {
             title: '报名成功',
             icon: 'success',
             mask: true
+          })
+          this.setData({
+            isSigned: true
           })
           this.initData()
         } else {
