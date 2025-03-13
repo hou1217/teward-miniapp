@@ -18,7 +18,7 @@
 
     <view v-if="participatingStatus === 0" class="noSignUp-btn" @click="toSignUp"></view>
     <view v-if="!allOpened" class="right-view">
-      <view v-if="participatingStatus === 1 && applyStatus !== 1" class="signUpandNotApply"></view>
+      <view v-if="participatingStatus === 1 && applyStatus !== 1" class="signUpandNotApply" @click="handleApply"></view>
       <view v-if="participatingStatus === 1 && applyStatus === 1" class="signUpandApplyed"></view>
     </view>
   </view>
@@ -50,7 +50,8 @@ export default {
         baseElectricUnionPer: 0,
         incrementElectricUnionPer: 0,
         showPerInfoFlag: false
-      }
+      },
+      isApplyed: false
     }
   },
   computed: {
@@ -121,6 +122,31 @@ export default {
       uni.navigateTo({
         url: '/pagesActivity/haokuaiActivity/index?source=2'
       })
+    },
+    async handleApply() {
+      if (this.isApplyed) return
+      const res = await applyActivityApi({})
+      if (res.status) {
+        uni.showToast({
+          title: '开通成功',
+          icon: 'success',
+          mask: true
+        })
+        this.setData({
+          isApplyed: true
+        })
+      } else {
+        uni.showToast({
+          title: res.message || '开通失败',
+          icon: 'none',
+          mask: true
+        })
+      }
+      uni.showLoading()
+      setTimeout(() => {
+        this.init()
+        uni.hideLoading()
+      }, 300)
     },
     getActivityIncrementData() {
       getActivityIncrementPerApi({}).then(res => {
