@@ -17,7 +17,7 @@
               <view v-else class="item-value-txt">
                 {{ showDisabledTips(item) }}
               </view>
-              <view v-if="quickInfo && item.serviceType === 10" class="days"
+              <view v-if="quickInfo && quickInfo.remainDays && item.serviceType === 10" class="days"
                 >限时免费 剩{{ quickInfo.remainDays }}天</view
               >
               <view
@@ -187,8 +187,10 @@ export default {
         this.selectSheet.shareFrom === 1 ||
         this.selectSheet.shareFrom === 2 ||
         this.selectSheet.platformType === 4
-      )
+      ) {
+        this.quickInfo = null
         return
+      }
       try {
         const res = await queryActivityIncrementApi({
           shareFrom: this.selectSheet.shareFrom,
@@ -216,21 +218,28 @@ export default {
                 this.incrementList[index].isFree = false
               }
             } else {
-              this.incrementList.push({
-                applyResult: '已开通',
-                applyStatus:
-                  this.quickInfo.remainDays === 0 ||
-                  this.quickInfo.maxOrderNum === 0 ||
-                  this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
-                    ? 1
-                    : 4,
-                exclusiveServiceType: [0, 2, 11],
-                isFree: true,
-                parmInfos: [],
-                serviceCode: 'bk',
-                serviceName: '中通好快',
-                serviceType: 10
-              })
+              if (
+                this.quickInfo.remainDays > 0 &&
+                this.quickInfo.maxOrderNum > 0 &&
+                this.quickInfo.maxOrderNum !== this.quickInfo.todayOrderNum
+              ) {
+                this.incrementList.push({
+                  applyResult: '已开通',
+                  applyStatus:
+                    !this.quickInfo.remainDays ||
+                    this.quickInfo.remainDays === 0 ||
+                    this.quickInfo.maxOrderNum === 0 ||
+                    this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+                      ? 1
+                      : 4,
+                  exclusiveServiceType: [0, 2, 11],
+                  isFree: true,
+                  parmInfos: [],
+                  serviceCode: 'bk',
+                  serviceName: '中通好快',
+                  serviceType: 10
+                })
+              }
             }
           }
           console.log('this.incrementList ===>', this.incrementList)

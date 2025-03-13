@@ -760,6 +760,7 @@ export default {
         if (index > -1) {
           if (
             this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum ||
+            !this.quickInfo.remainDays ||
             this.quickInfo.remainDays === 0 ||
             this.quickInfo.maxOrderNum === 0
           ) {
@@ -771,9 +772,39 @@ export default {
             arr[index].applyStatus = 4
           }
         } else {
+          if (
+            this.quickInfo.remainDays > 0 &&
+            this.quickInfo.maxOrderNum > 0 &&
+            this.quickInfo.maxOrderNum !== this.quickInfo.todayOrderNum
+          ) {
+            this.sheetAllIncrement.push({
+              applyResult: '已开通',
+              applyStatus:
+                !this.quickInfo.remainDays ||
+                this.quickInfo.remainDays === 0 ||
+                this.quickInfo.maxOrderNum === 0 ||
+                this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+                  ? 1
+                  : 4,
+              exclusiveServiceType: [0, 2, 11],
+              isChecked: !(
+                !this.quickInfo.remainDays ||
+                this.quickInfo.remainDays === 0 ||
+                this.quickInfo.maxOrderNum === 0 ||
+                this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+              ),
+              isFree: true,
+              parmInfos: [],
+              serviceCode: 'bk',
+              serviceName: '中通好快',
+              serviceType: 10
+            })
+          }
+
           arr.push({
             applyResult: '已开通',
             applyStatus:
+              !this.quickInfo.remainDays ||
               this.quickInfo.remainDays === 0 ||
               this.quickInfo.maxOrderNum === 0 ||
               this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
@@ -781,6 +812,7 @@ export default {
                 : 4,
             exclusiveServiceType: [0, 2, 11],
             isChecked: !(
+              !this.quickInfo.remainDays ||
               this.quickInfo.remainDays === 0 ||
               this.quickInfo.maxOrderNum === 0 ||
               this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
@@ -806,8 +838,10 @@ export default {
         this.selectSheet.shareFrom === 1 ||
         this.selectSheet.shareFrom === 2 ||
         this.selectSheet.platformType === 4
-      )
+      ) {
+        this.quickInfo = null
         return
+      }
       const res = await queryActivityIncrementApi({
         shareFrom: this.selectSheet.shareFrom,
         vendorCode: this.selectSheet.vendorCode,
