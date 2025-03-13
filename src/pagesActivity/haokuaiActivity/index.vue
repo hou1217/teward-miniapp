@@ -83,7 +83,11 @@
             <div v-if="applyStatus === 1" class="apply_btn_primary disabled_btn">已提交申请</div>
           </div>
         </div>
-        <img v-if="isActUnStart" src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1728cd11eade424daf46e7c89142e0d0.png" class="signUp-btn_primary mt-28" />
+        <img
+          v-if="isActUnStart"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1728cd11eade424daf46e7c89142e0d0.png"
+          class="signUp-btn_primary mt-28"
+        />
         <img
           v-if="isActEnd"
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6659c6bd8dae40c8a314fad0c5a50da5.png"
@@ -108,7 +112,7 @@ export default {
   data() {
     return {
       inited: false,
-      source: '', // 来源1: pc, 2: 小程序， 3:app
+      srouce: '', // 来源1: pc, 2: 小程序， 3:app
       token: '', // 请求token
       participatingStatus: 0, // 活动报名状态：0-未报名，1-已报名
       applyStatus: 0, // 申请状态：0-未申请，1-申请中，2-已归档
@@ -133,9 +137,13 @@ export default {
   },
   onLoad(options) {
     const query = options.query
-    this.source = options.source
+    this.srouce = options.srouce
     // 不在三端内, 直接退出
-    if (![SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
+    // if (![SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
+    console.log(options.srouce)
+    if (options.srouce == 3) {
+      this.initData()
+    }
     this.$handleUserLogin(false).then(res => {
       if (getApp().globalData.store.getters.mobile) {
         this.initData()
@@ -172,7 +180,7 @@ export default {
         })
       } else {
         uni.showToast({
-          title: "网络问题，请刷新页面重试",
+          title: '网络问题，请刷新页面重试',
           icon: 'none',
           mask: true
         })

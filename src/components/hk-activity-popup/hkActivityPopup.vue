@@ -59,7 +59,7 @@ export default {
     handleSignUp() {
       this.isSignedUp = true
       uni.navigateTo({
-        url: '/pagesActivity/haokuaiActivity/index?source=2'
+        url: '/pagesActivity/haokuaiActivity/index?srouce=2'
       })
       setTimeout(this.closePopup, 100)
     }
