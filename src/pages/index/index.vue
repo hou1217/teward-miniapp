@@ -1433,7 +1433,7 @@ export default {
       }
       this.judgeActivityValidity()
       // #ifdef MP-WEIXIN
-       this.queryHkActivity()
+      this.queryHkActivity()
       // #endif
       this.queryEaccountBindGuide()
       getApp().globalData.isScan = false

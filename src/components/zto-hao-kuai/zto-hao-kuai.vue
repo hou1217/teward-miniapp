@@ -80,7 +80,7 @@ export default {
               participatingStatus: _res.participatingStatus ?? 0,
               applyStatus: _res.applyStatus ?? 0,
               allOpened: _res.allOpened ?? false,
-              participable:  _res.participable ?? false
+              participable: _res.participable ?? false
             })
             this.handleShowBanner()
           }
@@ -106,7 +106,6 @@ export default {
       )
       // 有资格报名,未报名根据活动时间
       if (
-        this.participable &&
         this.participatingStatus === 0 &&
         actStartTime &&
         actEndTime &&
