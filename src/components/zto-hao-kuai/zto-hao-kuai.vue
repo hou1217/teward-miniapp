@@ -167,11 +167,11 @@ export default {
     .banner-title {
       max-width: 450rpx;
       color: #ffffff;
-      font-size: 32rpx;
+      font-size: 28rpx;
       font-weight: 600;
       display: flex;
       flex-direction: row;
-      margin-top: 22rpx;
+      margin-top: 10rpx;
       margin-bottom: 5rpx;
     }
     .content-text {
