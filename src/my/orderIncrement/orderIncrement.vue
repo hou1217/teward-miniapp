@@ -177,7 +177,6 @@ export default {
     this.selectSheet = JSON.parse(options.selectSheet)
     console.log('selectSheet=====', this.selectSheet)
     await this.queryServiceForPrint()
-    await this.getActivityIncrement()
     console.log('selectIncrements=====', this.selectIncrements)
   },
   methods: {
@@ -275,6 +274,7 @@ export default {
         })
         if (res.status) {
           this.incrementList = res.result || []
+          await this.getActivityIncrement()
           this.setDefault()
         } else {
           uni.showToast({
