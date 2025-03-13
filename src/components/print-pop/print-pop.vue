@@ -759,7 +759,7 @@ export default {
         const index = arr.findIndex(i => i.serviceType === 10)
         if (index > -1) {
           if (
-            this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum ||
+            this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum ||
             !this.quickInfo.remainDays ||
             this.quickInfo.remainDays === 0 ||
             this.quickInfo.maxOrderNum === 0
@@ -772,18 +772,14 @@ export default {
             arr[index].applyStatus = 4
           }
         } else {
-          if (
-            this.quickInfo.remainDays > 0 &&
-            this.quickInfo.maxOrderNum > 0 &&
-            this.quickInfo.maxOrderNum !== this.quickInfo.todayOrderNum
-          ) {
+          if (this.quickInfo.remainDays > 0 && this.quickInfo.maxOrderNum > 0) {
             this.sheetAllIncrement.push({
               applyResult: '已开通',
               applyStatus:
                 !this.quickInfo.remainDays ||
                 this.quickInfo.remainDays === 0 ||
                 this.quickInfo.maxOrderNum === 0 ||
-                this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+                this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
                   ? 1
                   : 4,
               exclusiveServiceType: [0, 2, 11],
@@ -791,7 +787,7 @@ export default {
                 !this.quickInfo.remainDays ||
                 this.quickInfo.remainDays === 0 ||
                 this.quickInfo.maxOrderNum === 0 ||
-                this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+                this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
               ),
               isFree: true,
               parmInfos: [],
@@ -807,7 +803,7 @@ export default {
               !this.quickInfo.remainDays ||
               this.quickInfo.remainDays === 0 ||
               this.quickInfo.maxOrderNum === 0 ||
-              this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+              this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
                 ? 1
                 : 4,
             exclusiveServiceType: [0, 2, 11],
@@ -815,7 +811,7 @@ export default {
               !this.quickInfo.remainDays ||
               this.quickInfo.remainDays === 0 ||
               this.quickInfo.maxOrderNum === 0 ||
-              this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
+              this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
             ),
             isFree: true,
             parmInfos: [],

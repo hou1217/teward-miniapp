@@ -24,7 +24,7 @@
                 v-if="
                   quickInfo &&
                     quickInfo.maxOrderNum > 0 &&
-                    quickInfo.maxOrderNum === quickInfo.todayOrderNum &&
+                    quickInfo.maxOrderNum <= quickInfo.todayOrderNum &&
                     item.serviceType === 10
                 "
                 class="limit"
@@ -210,36 +210,30 @@ export default {
               if (
                 this.quickInfo.remainDays > 0 &&
                 this.quickInfo.maxOrderNum > 0 &&
-                this.quickInfo.maxOrderNum !== this.quickInfo.todayOrderNum
+                this.quickInfo.maxOrderNum > this.quickInfo.todayOrderNum
               ) {
                 this.incrementList[index].applyStatus = 4
                 this.incrementList[index].isFree = true
               } else {
                 this.incrementList[index].isFree = false
               }
-            } else {
-              if (
-                this.quickInfo.remainDays > 0 &&
-                this.quickInfo.maxOrderNum > 0 &&
-                this.quickInfo.maxOrderNum !== this.quickInfo.todayOrderNum
-              ) {
-                this.incrementList.push({
-                  applyResult: '已开通',
-                  applyStatus:
-                    !this.quickInfo.remainDays ||
-                    this.quickInfo.remainDays === 0 ||
-                    this.quickInfo.maxOrderNum === 0 ||
-                    this.quickInfo.maxOrderNum === this.quickInfo.todayOrderNum
-                      ? 1
-                      : 4,
-                  exclusiveServiceType: [0, 2, 11],
-                  isFree: true,
-                  parmInfos: [],
-                  serviceCode: 'bk',
-                  serviceName: '中通好快',
-                  serviceType: 10
-                })
-              }
+            } else if (this.quickInfo.remainDays > 0 && this.quickInfo.maxOrderNum > 0) {
+              this.incrementList.push({
+                applyResult: '已开通',
+                applyStatus:
+                  !this.quickInfo.remainDays ||
+                  this.quickInfo.remainDays === 0 ||
+                  this.quickInfo.maxOrderNum === 0 ||
+                  this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
+                    ? 1
+                    : 4,
+                exclusiveServiceType: [0, 2, 11],
+                isFree: true,
+                parmInfos: [],
+                serviceCode: 'bk',
+                serviceName: '中通好快',
+                serviceType: 10
+              })
             }
           }
           console.log('this.incrementList ===>', this.incrementList)
