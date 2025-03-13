@@ -7,6 +7,10 @@
         class="close-icon"
         @click="closePopup"
       />
+      <div class="activity-view">
+        活动时间：<text class="yellow-txt">{{ activityStartTime }}</text
+        >-<text class="yellow-txt">{{ activityEndTime }}</text>
+      </div>
       <view class="activity-time"
         >活动截止时间： <text style="color: #FCA836">{{ activityDeadlineDays }}</text> 天</view
       >
@@ -33,7 +37,9 @@ export default {
     return {
       isSignedUp: false, // 报名状态
       info: null,
-      activityDeadlineDays: null
+      activityDeadlineDays: null,
+      activityEndTime: '',
+      activityStartTime: ''
     }
   },
 
@@ -41,6 +47,8 @@ export default {
     // 打开弹窗
     openPopup(info) {
       this.activityDeadlineDays = info && info.activityDeadlineDays ? info.activityDeadlineDays : 0
+      this.activityStartTime = info && info.activityStartTime ? info.activityStartTime : ''
+      this.activityEndTime = info && info.activityEndTime ? info.activityEndTime : ''
       this.$refs.popup.open()
     },
     // 关闭弹窗
@@ -64,7 +72,7 @@ export default {
   width: 644rpx;
   height: 629rpx;
   position: relative;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:be33f1af00db4332bc9baaaa4e8dab46.png');
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:c17a988977be40f5af936f0a0d02efb4.png');
   background-size: 100% 100%;
   display: flex;
   justify-content: center;
@@ -90,5 +98,14 @@ export default {
   color: #333333;
   position: absolute;
   bottom: 50rpx;
+}
+.activity-view {
+  position: absolute;
+  color: #ffffff;
+  font-size: 22rpx;
+  top: 122rpx;
+}
+.yellow-txt {
+  color: #fdef4d;
 }
 </style>

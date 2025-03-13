@@ -533,6 +533,7 @@ export default {
           .then(res => {
             if (res && res.status && res.result) {
               const _res = res.result
+
               // 当前账号是否弹窗过 -----start----
               let hkShowPopList = uni.getStorageSync('hkActivityPop') || []
               if (this.hasDailyPopupBeenShown(hkShowPopList)) return
@@ -573,7 +574,9 @@ export default {
                 now.isBefore(activityEndTime)
               ) {
                 this.$refs.haoKuaiPopRef.openPopup({
-                  activityDeadlineDays: res.result.activityDeadlineDays
+                  activityDeadlineDays: res.result.activityDeadlineDays,
+                  activityStartTime: dayjs(_res.activityStartTime).format('YYYY年MM月DD日'),
+                  activityEndTime: dayjs(_res.activityEndTime).format('YYYY年MM月DD日')
                 })
                 const CURRENT_DATE = dayjs().format('YYYYMMDD')
                 hkShowPopList = hkShowPopList.filter(item => {
