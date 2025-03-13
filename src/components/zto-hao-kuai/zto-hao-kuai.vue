@@ -26,7 +26,7 @@
 
 <script>
 import dayjs from 'dayjs'
-import { queryHaoKuaiActApi, getActivityIncrementPerApi } from '@/api/activity'
+import { queryHaoKuaiActApi, getActivityIncrementPerApi, applyActivityApi } from '@/api/activity'
 
 const app = getApp()
 export default {
@@ -142,10 +142,8 @@ export default {
           mask: true
         })
       }
-      uni.showLoading()
       setTimeout(() => {
         this.init()
-        uni.hideLoading()
       }, 300)
     },
     getActivityIncrementData() {
