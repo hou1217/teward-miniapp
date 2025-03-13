@@ -88,10 +88,6 @@ export default {
       }
     },
     handleShowBanner() {
-      if (this.allOpened) {
-        this.showBanner = false
-        return
-      }
       const now = dayjs()
       const actStartTime = this.activityStartTime ? dayjs(this.activityStartTime) : ''
       const actEndTime = this.activityEndTime ? dayjs(this.activityEndTime) : ''
@@ -116,14 +112,7 @@ export default {
         return
       }
       // 报名了没参加根据试用时间
-      if (
-        this.participatingStatus === 1 &&
-        this.applyStatus !== 1 &&
-        trialStartTime &&
-        trialEndTime &&
-        now.isAfter(trialStartTime) &&
-        now.isBefore(trialEndTime)
-      ) {
+      if (this.participatingStatus === 1 && trialStartTime && trialEndTime && now.isBefore(trialEndTime)) {
         this.showBanner = true
         return
       }
