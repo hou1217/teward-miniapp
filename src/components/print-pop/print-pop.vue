@@ -925,6 +925,21 @@ export default {
               allServiceType.includes(SERVICE_TYPE.T3_COLLECTION))
           )
       )
+      const index = this.selectIncrements?.findIndex(i => i.isChecked && i.isFree)
+      console.log('isFree===>', index)
+      if (index > -1) {
+        const num = this.quickInfo.maxOrderNum - this.quickInfo.todayOrderNum
+        if (num === 0 || num < this.printData.length) {
+          uni.hideLoading()
+          uni.showToast({
+            title: `当前选择打印的运单数量已超出今日中通额度（剩余${num}单），请调整后重试`,
+            icon: 'none',
+            mask: true
+          })
+          this.selectIncrements[index].isChecked = false
+          return
+        }
+      }
       // if (failedIncrement.length > 0) {
       //   uni.hideLoading()
       //   uni.showToast({
