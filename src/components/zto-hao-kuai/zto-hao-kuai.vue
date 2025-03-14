@@ -16,7 +16,7 @@
       <view v-if="!increData.showPerInfoFlag" class="content-text">派前电联 送货上门</view>
     </view>
 
-    <view v-if="participatingStatus === 0" class="noSignUp-btn" @click="toSignUp"></view>
+    <view v-if="!allOpened && participatingStatus === 0" class="noSignUp-btn" @click="toSignUp"></view>
     <view v-if="!allOpened" class="right-view">
       <view v-if="participatingStatus === 1 && applyStatus !== 1" class="signUpandNotApply" @click="handleApply"></view>
       <view v-if="participatingStatus === 1 && applyStatus === 1" class="signUpandApplyed"></view>
@@ -73,16 +73,22 @@ export default {
       if (getApp().globalData.store.getters.mobile) {
         queryHaoKuaiActApi({}).then(res => {
           console.log('好快活动接口===>', res)
-          if (res?.status && res?.result) {
-            const _res = res.result
-            this.setData({
-              ...res.result,
-              participatingStatus: _res.participatingStatus ?? 0,
-              applyStatus: _res.applyStatus ?? 0,
-              allOpened: _res.allOpened ?? false,
-              participable: _res.participable ?? false
-            })
-            this.handleShowBanner()
+          if (res?.status) {
+            if (res?.result) {
+              const _res = res.result
+              this.setData({
+                ...res.result,
+                participatingStatus: _res.participatingStatus ?? 0,
+                applyStatus: _res.applyStatus ?? 0,
+                allOpened: _res.allOpened ?? false,
+                participable: _res.participable ?? false
+              })
+              this.handleShowBanner()
+            } else {
+              this.setData({
+                showBanner: false
+              })
+            }
           }
         })
       }
@@ -101,21 +107,18 @@ export default {
         '活动时间'
       )
       // 有资格报名,未报名根据活动时间
-      if (
-        this.participatingStatus === 0 &&
-        actStartTime &&
-        actEndTime &&
-        now.isAfter(actStartTime) &&
-        now.isBefore(actEndTime)
-      ) {
+      if (this.participatingStatus === 0 && this.activityDeadlineDays > 0) {
         this.showBanner = true
         return
       }
       // 报名了没参加根据试用时间
-      if (this.participatingStatus === 1 && trialStartTime && trialEndTime && now.isBefore(trialEndTime)) {
+      if (this.participatingStatus === 1 && this.trialDeadlineDays > 0) {
         this.showBanner = true
         return
       }
+      // if (!this.participatingStatus && !this.activityDeadlineDays) {
+      //   this.showBanner = false
+      // }
       this.showBanner = false
     },
     toSignUp() {

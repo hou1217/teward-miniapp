@@ -132,17 +132,18 @@ export default {
   },
   computed: {
     calIsPC() {
-      return SOURCE_FOR_HOST_KEY.PC === this.source
+      return SOURCE_FOR_HOST_KEY.PC === this.srouce
     }
   },
   onLoad(options) {
     const query = options.query
-    this.srouce = options.srouce
+    this.srouce = options.srouce || options.source
     // 不在三端内, 直接退出
     // if (![SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
-    console.log(options.srouce)
-    if (options.srouce == 3) {
+    console.log(this.srouce)
+    if (this.srouce == 3) {
       this.initData()
+      return
     }
     this.$handleUserLogin(false).then(res => {
       if (getApp().globalData.store.getters.mobile) {
