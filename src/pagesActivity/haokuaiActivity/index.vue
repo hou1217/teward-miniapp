@@ -137,10 +137,10 @@ export default {
   },
   onLoad(options) {
     const query = options.query
-    this.srouce = options.srouce || options.source
+    this.srouce = query.srouce || query.source
     // 不在三端内, 直接退出
     // if (![SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
-    console.log(this.srouce)
+    console.log(this.srouce, query)
     if (this.srouce == 3) {
       this.initData()
       return
