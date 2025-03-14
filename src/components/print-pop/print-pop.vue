@@ -695,8 +695,8 @@ export default {
       if (this.isOnline) {
         this.loadSenders()
       }
-      await this.queryServiceForPrint()
       await this.getActivityIncrement()
+      await this.queryServiceForPrint()
       // this.selectIncrements = null
       app.globalData.store.dispatch('setState', { selectIncrement: null })
       uni.setStorageSync('selectIncrement', null)
@@ -764,8 +764,8 @@ export default {
             this.quickInfo.remainDays === 0 ||
             this.quickInfo.maxOrderNum === 0
           ) {
+            arr[index].isChecked = this.sheetAllIncrement[index].isFree ? false : arr[index].isChecked
             arr[index].isFree = false
-            arr[index].isChecked = false
           } else {
             arr[index].isFree = true
             arr[index].isChecked = true
