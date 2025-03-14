@@ -700,6 +700,7 @@ export default {
       // this.selectIncrements = null
       app.globalData.store.dispatch('setState', { selectIncrement: null })
       uni.setStorageSync('selectIncrement', null)
+      this.$emit('refreshIncrement')
     },
     goSelectSheet() {
       this.selectSheetPopVisible = true
