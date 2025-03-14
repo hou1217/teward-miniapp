@@ -1,10 +1,7 @@
 <template>
-  <view v-if="showBanner" class="zto-hao-kuai">
-    <view class="left-view">
-      <view v-if="participatingStatus" class="banner-title"
-        >限时福利：中通好快限时免费使用仅剩{{ trialDeadlineDays }}天!</view
-      >
-      <view v-else class="banner-title">中通好快限时免费活动截止时间仅剩{{ activityDeadlineDays }}天!</view>
+  <view v-if="showBanner" class="zto-hao-kuai" :class="participatingStatus ? 'signedup-bg' : 'not-signedup-bg'">
+    <view v-if="participatingStatus" class="left-view">
+      <view class="banner-title">限时福利:中通好快限时免费使用仅剩{{ trialDeadlineDays }}天!</view>
       <view v-if="increData.showPerInfoFlag" class="content-text"
         >送货上门率 <view class="warning-txt">{{ increData.baseHomeDeliveryPer || '' }}</view
         >（较之前<view class="warning-txt">↑</view>{{ increData.incrementHomeDeliveryPer || '' }}）</view
@@ -13,13 +10,12 @@
         >派前电联率率 <view class="warning-txt">{{ increData.baseElectricUnionPer || '' }}</view
         >（较之前<view class="warning-txt">↑</view>{{ increData.incrementElectricUnionPer || '' }}）</view
       >
-      <view v-if="!increData.showPerInfoFlag" class="content-text">派前电联 送货上门</view>
     </view>
 
-    <view v-if="!allOpened && participatingStatus === 0" class="noSignUp-btn" @click="toSignUp"></view>
-    <view v-if="!allOpened" class="right-view">
-      <view v-if="participatingStatus === 1 && applyStatus !== 1" class="signUpandNotApply" @click="handleApply"></view>
-      <view v-if="participatingStatus === 1 && applyStatus === 1" class="signUpandApplyed"></view>
+    <view v-if="participatingStatus === 0" class="noSignUp-btn" @click="toSignUp"></view>
+    <view v-if="!allOpened && participatingStatus === 1" class="right-view">
+      <view v-if="applyStatus !== 1" class="signUpandNotApply" @click="handleApply"></view>
+      <view v-if="applyStatus === 1" class="signUpandApplyed"></view>
     </view>
   </view>
 </template>
@@ -165,15 +161,23 @@ export default {
 
 <style lang="scss" scoped>
 .zto-hao-kuai {
-  height: 166rpx;
+  height: 146rpx;
   width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   position: relative;
   z-index: 10000;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d83c99fd3a114d38a2777fdd8eb5e0e3.png');
   background-size: 100% 100%;
+  background-position: center;
+
+  &.not-signedup-bg {
+    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3751bc66b87b472a949210fd6d96678a.png');
+  }
+
+  &.signedup-bg {
+    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d83c99fd3a114d38a2777fdd8eb5e0e3.png');
+  }
 
   .left-view {
     display: flex;

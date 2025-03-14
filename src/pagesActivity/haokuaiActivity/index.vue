@@ -237,10 +237,11 @@ export default {
           })
         }
       } else {
-        uni.showToast({
-          title: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
-          icon: 'none',
-          mask: true
+        uni.showModal({
+          title: '提示',
+          content: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
+          showCancelButton: false,
+          confirmButtonText: '好的'
         })
       }
     }
