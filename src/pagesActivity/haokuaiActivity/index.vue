@@ -262,22 +262,10 @@ body {
 </style>
 <style scoped lang="scss">
 .haokuai-activity-view {
-  min-height: 100%;
+  height: 100%;
   padding-bottom: 80rpx;
-  .act-floatwrap {
-    position: fixed;
-    right: 0;
-    z-index: 10;
-    .act-rule {
-      display: flex;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.3);
-      color: #ffffff;
-      cursor: pointer;
-    }
-  }
   &.is-app {
-    height: 100vh;
+    height: 100%;
     background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0722b99ca84d4af4b346b5d84226dc4c.png');
     background-size: 100% 100%;
     background-position: center;
