@@ -160,10 +160,17 @@ export default {
     async initData() {
       const res = await queryHaoKuaiActApi({})
       console.log('好快活动接口===>', res)
-      if (res.status && res.result) {
+      if (res.status) {
         const _res = res.result
         const now = dayjs()
-
+        if (!res.result) {
+          uni.showToast({
+            title: '暂无活动参与资格',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
         this.setData({
           ...res.result,
           participatingStatus: _res.participatingStatus ?? 0,
@@ -202,13 +209,13 @@ export default {
       const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
-          title: '开通成功',
+          title: '提交申请成功',
           icon: 'success',
           mask: true
         })
       } else {
         uni.showToast({
-          title: res.message || '开通失败',
+          title: '提交申请失败',
           icon: 'none',
           mask: true
         })
@@ -235,7 +242,7 @@ export default {
           this.initData()
         } else {
           uni.showToast({
-            title: res.message || '报名失败',
+            title: '报名失败',
             icon: 'none',
             mask: true
           })
