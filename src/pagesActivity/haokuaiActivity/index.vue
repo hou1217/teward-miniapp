@@ -196,15 +196,15 @@ export default {
     },
     async handleApply() {
       if (this.isApplyed) return
+      this.setData({
+        isApplyed: true
+      })
       const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
           title: '开通成功',
           icon: 'success',
           mask: true
-        })
-        this.setData({
-          isApplyed: true
         })
       } else {
         uni.showToast({
@@ -213,10 +213,16 @@ export default {
           mask: true
         })
       }
+      this.setData({
+        isApplyed: false
+      })
       this.refresh()
     },
     async handleSignUp() {
       if (this.isSigned) return
+      this.setData({
+        isSigned: true
+      })
       const res = await onsignUpApi({})
       if (this.participable) {
         if (res && res.status) {
@@ -225,9 +231,7 @@ export default {
             icon: 'success',
             mask: true
           })
-          this.setData({
-            isSigned: true
-          })
+
           this.initData()
         } else {
           uni.showToast({
@@ -244,6 +248,9 @@ export default {
           confirmText: '我知道了'
         })
       }
+      this.setData({
+        isSigned: false
+      })
     }
   }
 }
@@ -263,7 +270,7 @@ body {
 <style scoped lang="scss">
 .haokuai-activity-view {
   height: 100%;
-  padding-bottom: 80rpx;
+
   &.is-app {
     height: 100%;
     background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0722b99ca84d4af4b346b5d84226dc4c.png');
@@ -274,6 +281,7 @@ body {
     padding-top: 700rpx;
     display: flex;
     justify-content: center;
+    padding-bottom: 80rpx;
     .is-app-view {
       display: flex;
       flex-direction: column;

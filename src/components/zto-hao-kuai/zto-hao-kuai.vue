@@ -124,15 +124,15 @@ export default {
     },
     async handleApply() {
       if (this.isApplyed) return
+      this.setData({
+        isApplyed: true
+      })
       const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
           title: '开通成功',
           icon: 'success',
           mask: true
-        })
-        this.setData({
-          isApplyed: true
         })
       } else {
         uni.showToast({
@@ -141,6 +141,9 @@ export default {
           mask: true
         })
       }
+      this.setData({
+        isApplyed: false
+      })
       setTimeout(() => {
         this.init()
       }, 300)
