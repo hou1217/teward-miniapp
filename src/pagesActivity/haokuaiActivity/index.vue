@@ -239,9 +239,9 @@ export default {
       } else {
         uni.showModal({
           title: '提示',
-          content: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
-          showCancelButton: false,
-          confirmButtonText: '好的'
+          content: '抱歉，您当前账号下电子面单/客户编码不符合本次活动参与条件，无法参加此次活动 ',
+          showCancel: false,
+          confirmText: '我知道了'
         })
       }
     }
