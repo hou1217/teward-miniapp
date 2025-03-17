@@ -124,10 +124,12 @@ export default {
         isClicked: true
       })
       uni.navigateTo({
-        url: '/pagesActivity/haokuaiActivity/index?source=2'
-      })
-      this.setData({
-        isClicked: false
+        url: '/pagesActivity/haokuaiActivity/index?source=2',
+        complete: () => {
+          this.setData({
+            isClicked: false
+          })
+        }
       })
     },
     async handleApply() {
