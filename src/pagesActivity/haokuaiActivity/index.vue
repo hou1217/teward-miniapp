@@ -132,20 +132,21 @@ export default {
   },
   computed: {
     calIsPC() {
-      return SOURCE_FOR_HOST_KEY.PC === this.source
+      return SOURCE_FOR_HOST_KEY.PC === this.srouce
     }
   },
   onLoad(options) {
     const query = options.query
-    this.srouce = options.srouce
+    this.srouce = options.srouce || options.source
     // 不在三端内, 直接退出
     // if (![SOURCE_FOR_HOST_KEY.APPLET, SOURCE_FOR_HOST_KEY.APP].includes(this.source)) return
-    console.log(options.srouce)
-    if (options.srouce == 3) {
-      this.initData()
-    }
+    console.log(this.srouce, query, getApp().globalData.store.getters.mobile)
+    // if (this.srouce == 3) {
+    //   this.initData()
+    //   return
+    // }
     this.$handleUserLogin(false).then(res => {
-      if (getApp().globalData.store.getters.mobile) {
+      if (res) {
         this.initData()
       }
     })
@@ -236,10 +237,11 @@ export default {
           })
         }
       } else {
-        uni.showToast({
-          title: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
-          icon: 'none',
-          mask: true
+        uni.showModal({
+          title: '提示',
+          content: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
+          showCancelButton: false,
+          confirmButtonText: '好的'
         })
       }
     }
