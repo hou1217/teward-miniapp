@@ -47,7 +47,8 @@ export default {
         incrementElectricUnionPer: 0,
         showPerInfoFlag: false
       },
-      isApplyed: false
+      isApplyed: false,
+      isClicked: false
     }
   },
   computed: {
@@ -118,8 +119,15 @@ export default {
       this.showBanner = false
     },
     toSignUp() {
+      if (this.isClicked) return
+      this.setData({
+        isClicked: true
+      })
       uni.navigateTo({
         url: '/pagesActivity/haokuaiActivity/index?source=2'
+      })
+      this.setData({
+        isClicked: false
       })
     },
     async handleApply() {
