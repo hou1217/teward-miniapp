@@ -47,7 +47,8 @@ export default {
         incrementElectricUnionPer: 0,
         showPerInfoFlag: false
       },
-      isApplyed: false
+      isApplyed: false,
+      isClicked: false
     }
   },
   computed: {
@@ -118,21 +119,30 @@ export default {
       this.showBanner = false
     },
     toSignUp() {
+      if (this.isClicked) return
+      this.setData({
+        isClicked: true
+      })
       uni.navigateTo({
-        url: '/pagesActivity/haokuaiActivity/index?source=2'
+        url: '/pagesActivity/haokuaiActivity/index?source=2',
+        complete: () => {
+          this.setData({
+            isClicked: false
+          })
+        }
       })
     },
     async handleApply() {
       if (this.isApplyed) return
+      this.setData({
+        isApplyed: true
+      })
       const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
           title: '开通成功',
           icon: 'success',
           mask: true
-        })
-        this.setData({
-          isApplyed: true
         })
       } else {
         uni.showToast({
@@ -141,6 +151,9 @@ export default {
           mask: true
         })
       }
+      this.setData({
+        isApplyed: false
+      })
       setTimeout(() => {
         this.init()
       }, 300)

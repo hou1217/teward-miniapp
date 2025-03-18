@@ -160,10 +160,17 @@ export default {
     async initData() {
       const res = await queryHaoKuaiActApi({})
       console.log('好快活动接口===>', res)
-      if (res.status && res.result) {
+      if (res.status) {
         const _res = res.result
         const now = dayjs()
-
+        if (!res.result) {
+          uni.showToast({
+            title: '暂无活动参与资格',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
         this.setData({
           ...res.result,
           participatingStatus: _res.participatingStatus ?? 0,
@@ -196,27 +203,33 @@ export default {
     },
     async handleApply() {
       if (this.isApplyed) return
+      this.setData({
+        isApplyed: true
+      })
       const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
-          title: '开通成功',
+          title: '提交申请成功',
           icon: 'success',
           mask: true
         })
-        this.setData({
-          isApplyed: true
-        })
       } else {
         uni.showToast({
-          title: res.message || '开通失败',
+          title: '提交申请失败',
           icon: 'none',
           mask: true
         })
       }
+      this.setData({
+        isApplyed: false
+      })
       this.refresh()
     },
     async handleSignUp() {
       if (this.isSigned) return
+      this.setData({
+        isSigned: true
+      })
       const res = await onsignUpApi({})
       if (this.participable) {
         if (res && res.status) {
@@ -225,13 +238,11 @@ export default {
             icon: 'success',
             mask: true
           })
-          this.setData({
-            isSigned: true
-          })
+
           this.initData()
         } else {
           uni.showToast({
-            title: res.message || '报名失败',
+            title: '报名失败',
             icon: 'none',
             mask: true
           })
@@ -239,11 +250,14 @@ export default {
       } else {
         uni.showModal({
           title: '提示',
-          content: '抱歉，您当前账号下电子面单/客户编码不符合活动参与条件，无法参与本次活动',
-          showCancelButton: false,
-          confirmButtonText: '好的'
+          content: '抱歉，您当前账号下电子面单/客户编码不符合本次活动参与条件，无法参加此次活动 ',
+          showCancel: false,
+          confirmText: '我知道了'
         })
       }
+      this.setData({
+        isSigned: false
+      })
     }
   }
 }
@@ -262,22 +276,10 @@ body {
 </style>
 <style scoped lang="scss">
 .haokuai-activity-view {
-  min-height: 100%;
-  padding-bottom: 80rpx;
-  .act-floatwrap {
-    position: fixed;
-    right: 0;
-    z-index: 10;
-    .act-rule {
-      display: flex;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.3);
-      color: #ffffff;
-      cursor: pointer;
-    }
-  }
+  height: 100%;
+
   &.is-app {
-    height: 100vh;
+    height: 100%;
     background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0722b99ca84d4af4b346b5d84226dc4c.png');
     background-size: 100% 100%;
     background-position: center;
@@ -286,6 +288,7 @@ body {
     padding-top: 700rpx;
     display: flex;
     justify-content: center;
+    padding-bottom: 80rpx;
     .is-app-view {
       display: flex;
       flex-direction: column;
