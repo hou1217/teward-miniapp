@@ -231,28 +231,31 @@ export default {
         isSigned: true
       })
       const res = await onsignUpApi({})
-      if (this.participable) {
-        if (res && res.status) {
-          uni.showToast({
-            title: '报名成功',
-            icon: 'success',
-            mask: true
-          })
-
-          this.initData()
-        } else {
-          uni.showToast({
-            title: '报名失败',
-            icon: 'none',
-            mask: true
-          })
-        }
-      } else {
+      if (res && res.statusCode == 501) {
         uni.showModal({
           title: '提示',
           content: '抱歉，您当前账号下电子面单/客户编码不符合本次活动参与条件，无法参加此次活动 ',
           showCancel: false,
           confirmText: '我知道了'
+        })
+        this.setData({
+          isSigned: false
+        })
+        return
+      }
+      if (res && res.status) {
+        uni.showToast({
+          title: '报名成功',
+          icon: 'success',
+          mask: true
+        })
+
+        this.initData()
+      } else {
+        uni.showToast({
+          title: '报名失败',
+          icon: 'none',
+          mask: true
         })
       }
       this.setData({
