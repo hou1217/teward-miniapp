@@ -45,7 +45,7 @@
             :disabled="item.isRealName"
             :range="papers"
             :data-index="index"
-            range-key="name"
+            range-key="title"
             :value="item.papersIndex"
             @change.stop.prevent="selectPaper"
           >
@@ -336,6 +336,7 @@ export default {
      * 选择证件类型
      */
     selectPaper: function(e) {
+      console.log('selectPaper', e)
       let realList = this.realList
       const index = e.currentTarget.dataset.index
       realList[index].papersIndex = e.detail.value
@@ -508,8 +509,9 @@ export default {
         showTip('请选择证件类型', '', 2000)
         return
       }
-
-      const cardItem = this.papers[this.papersIndex]
+      console.log('papersIndex===>', item.papersIndex)
+      const cardItem = this.papers[item.papersIndex]
+      console.log('cardItem===>', cardItem)
       const zes = cardItem.pattern
       const reg = new RegExp(zes, 'gi')
       const credFlag = reg.exec(item.numberOfId)
