@@ -62,7 +62,7 @@
       </div>
       <div class="page-footer mt-28">
         <img
-          v-if="participatingStatus === 0 && activityDeadlineDays > 0"
+          v-if="participatingStatus === 0 && activityDeadlineDays > 0 && !isActUnStart"
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3e8ff68938934c40a6722b287be2537d.png"
           class="signUp-btn_primary"
           @click="handleSignUp"
