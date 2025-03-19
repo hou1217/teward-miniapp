@@ -180,7 +180,7 @@ export default {
   flex-direction: row;
   justify-content: space-between;
   position: relative;
-  z-index: 10000;
+  z-index: 2;
   background-size: 100% 100%;
   background-position: center;
 
