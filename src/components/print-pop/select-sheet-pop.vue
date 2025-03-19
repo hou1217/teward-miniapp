@@ -69,15 +69,20 @@
                       <view v-else-if="item.platformType === 4" class="courier-id"
                         >{{ item.electronicAccount }} - {{ item.staffName }}</view
                       >
-                      <view v-else-if="item.platformType === 2 || item.platformType === 5" class="courier-id">{{
-                        item.shopName || item.electronicAccount
-                      }}</view>
+                      <view
+                        v-else-if="item.platformType === 2 || item.platformType === 5 || item.platformType === 6"
+                        class="courier-id"
+                        >{{ item.shopName || item.electronicAccount }}</view
+                      >
                       <view class="money-and-tips">
                         <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>
                         <view
                           v-else-if="
                             item.shareFrom !== 2 &&
-                              (item.platformType === 1 || item.platformType === 2 || item.platformType === 5)
+                              (item.platformType === 1 ||
+                                item.platformType === 2 ||
+                                item.platformType === 5 ||
+                                item.platformType === 6)
                           "
                           class="eface-money"
                           >{{ getSheetAmount(item) }}</view

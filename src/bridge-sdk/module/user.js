@@ -13,6 +13,7 @@ export const getUserInfo = function() {
         resolve(data)
       }
     })
+
     // #endif
   })
 }
