@@ -3,7 +3,7 @@
     <view class="back-image">
       <image class="header-image" src="https://fscdn.zto.com/fs41/M08/0E/06/CgRRbWZrrA6AaVDLAABQJhdARCA747.png"></image>
     </view>
-    <view style="margin: 0 30rpx;">
+    <view class="hk-activity">
       <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
     </view>
     <view class="wrapper">
@@ -2806,6 +2806,7 @@ export default {
     }
   }
 }
+
 .wrapper {
   display: flex;
   flex-direction: column;
