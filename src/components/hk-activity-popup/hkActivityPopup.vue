@@ -17,7 +17,7 @@
       <!-- 关闭图标 -->
       <image
         class="popup-btn"
-        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1e3c92afbe23412eba57fa4adfe9bb3c.png"
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/免费试用按钮app3x.png"
         @click="handleSignUp"
       />
     </view>
@@ -72,7 +72,7 @@ export default {
   width: 644rpx;
   height: 629rpx;
   position: relative;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:c17a988977be40f5af936f0a0d02efb4.png');
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/小程序弹窗背景app3x.png');
   background-size: 100% 100%;
   display: flex;
   justify-content: center;

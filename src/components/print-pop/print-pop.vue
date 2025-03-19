@@ -91,15 +91,9 @@
                   <text v-if="!selectIncrements">请选择增值服务</text>
                   <text v-else>
                     <text v-for="(item, index) in selectIncrements.filter(i => i.isChecked)">
-                      {{
-                        item.inputMoney
-                          ? `${item.serviceName}${item.inputMoney}元、`
-                          : item.isFree
-                          ? `${item.serviceName}`
-                          : `${item.serviceName}、`
-                      }}
+                      {{ item.inputMoney ? `${item.serviceName}${item.inputMoney}元` : `${item.serviceName}` }}
                       <text v-if="item.isFree" style="color: #EB2A33">(限免)</text>
-                      <text v-if="item.isFree">、</text>
+                      <text v-if="index !== selectIncrements.filter(i => i.isChecked).length - 1">、</text>
                     </text>
                   </text>
                   <!--                  {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}-->

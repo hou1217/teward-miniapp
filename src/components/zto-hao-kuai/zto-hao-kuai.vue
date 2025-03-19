@@ -198,13 +198,13 @@ export default {
     margin-left: 29rpx;
 
     .banner-title {
-      max-width: 450rpx;
+      max-width: 510rpx;
       color: #ffffff;
       font-size: 28rpx;
       font-weight: 600;
       display: flex;
       flex-direction: row;
-      margin-top: 10rpx;
+      margin-top: 22rpx;
       margin-bottom: 5rpx;
     }
     .content-text {

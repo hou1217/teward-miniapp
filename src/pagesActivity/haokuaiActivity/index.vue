@@ -4,7 +4,7 @@
       <div class="is-app-container">
         <div class="app-item-view">
           <img
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d38c506d170943cb978573f82b64302a.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/活动介绍标题app3x.png"
             class="app-img"
           />
           <div class="app-text">
@@ -15,7 +15,7 @@
         </div>
         <div class="app-item-view">
           <img
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:2ab1261d3db548268cb0a402a65cd7b4.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/活动时间标题app3x.png"
             class="app-img"
           />
           <div class="app-text">
@@ -25,7 +25,7 @@
         </div>
         <div class="app-item-view">
           <img
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d88e10c3d1a74ccbb5212faad89f234d.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/报名条件标题app3x.png"
             class="app-img"
           />
           <div class="app-text">
@@ -34,7 +34,7 @@
         </div>
         <div class="app-item-view">
           <img
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:81c896ece69d4ebdbcea8060eaae79d0.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/试用期限标题app3x.png"
             class="app-img"
           />
           <div class="app-text">
@@ -52,7 +52,7 @@
         </div>
         <div class="app-item-view">
           <img
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0cb2c2f4e11d468cb8edd2aeb5da06c6.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/打单渠道标题app3x.png"
             class="app-img"
           />
           <div class="app-text">
@@ -63,7 +63,7 @@
       <div class="page-footer mt-28">
         <img
           v-if="participatingStatus === 0 && activityDeadlineDays > 0 && !isActUnStart"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3e8ff68938934c40a6722b287be2537d.png"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/立即报名按钮app3x.png"
           class="signUp-btn_primary"
           @click="handleSignUp"
         />
@@ -283,7 +283,7 @@ body {
 
   &.is-app {
     height: 100%;
-    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0722b99ca84d4af4b346b5d84226dc4c.png');
+    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/背景app3x.png');
     background-size: 100% 100%;
     background-position: center;
 
@@ -317,7 +317,6 @@ body {
           }
           .app-text {
             font-size: 28rpx;
-            font-weight: 500;
             color: #333333;
             margin: 0 30rpx;
           }
@@ -386,7 +385,6 @@ body {
         .countdown-date-range {
           color: #999999;
           font-size: 24rpx;
-          margin-left: 5px;
         }
       }
       .signUp-btn_primary {
