@@ -185,11 +185,11 @@ export default {
   background-position: center;
 
   &.not-signedup-bg {
-    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3751bc66b87b472a949210fd6d96678a.png');
+    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/移动端banner免费试用切图3x.png');
   }
 
   &.signedup-bg {
-    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d83c99fd3a114d38a2777fdd8eb5e0e3.png');
+    background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/image3x.png');
   }
 
   .left-view {
@@ -230,7 +230,7 @@ export default {
 .signUpandNotApply {
   width: 191rpx;
   height: 65rpx;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6ff7ca27559c4b819b750d67adf03a25.png');
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/申请正式开通3x.png');
   background-size: 100% 100%;
   position: absolute;
   top: 65rpx;
@@ -239,7 +239,7 @@ export default {
 .signUpandApplyed {
   width: 182rpx;
   height: 65rpx;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:dffb9b8382ed4e91adb7084c6a570f9f.png');
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/已提交申请3x.png');
   background-size: 100% 100%;
   position: absolute;
   top: 65rpx;
