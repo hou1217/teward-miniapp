@@ -184,6 +184,7 @@ export default {
       console.log(this.selectSheet)
       if (
         !this.selectSheet ||
+        this.selectSheet.expressNo !== 'ZTO' ||
         this.selectSheet.shareFrom === 1 ||
         this.selectSheet.shareFrom === 2 ||
         this.selectSheet.platformType === 4
