@@ -90,7 +90,7 @@
         />
         <img
           v-if="isActEnd"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6659c6bd8dae40c8a314fad0c5a50da5.png"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/活动已结束3x.png"
           class="signUp-btn_primary mt-28"
         />
       </div>
