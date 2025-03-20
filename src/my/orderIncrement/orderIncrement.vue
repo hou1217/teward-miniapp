@@ -182,8 +182,11 @@ export default {
   methods: {
     async getActivityIncrement() {
       console.log(this.selectSheet)
+      console.log(this.platformIds)
       if (
         !this.selectSheet ||
+        this.platformIds.includes('Vdian') ||
+        this.platformIds.includes('YouZan') ||
         this.selectSheet.expressNo !== 'ZTO' ||
         this.selectSheet.shareFrom === 1 ||
         this.selectSheet.shareFrom === 2 ||
