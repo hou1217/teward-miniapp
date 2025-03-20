@@ -221,8 +221,7 @@ export default {
 .noSignUp-btn {
   width: 182rpx;
   height: 65rpx;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/banner/免费试用按钮@2x.png');
-  background-size: 100% 100%;
+
   position: absolute;
   top: 40rpx;
   right: 36.5rpx;
