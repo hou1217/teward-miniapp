@@ -198,19 +198,19 @@ export default {
     margin-left: 29rpx;
 
     .banner-title {
-      max-width: 510rpx;
+      min-width: 510rpx;
+      white-space: nowrap;
       color: #ffffff;
       font-size: 28rpx;
       font-weight: 600;
       display: flex;
       flex-direction: row;
       margin-top: 22rpx;
-      margin-bottom: 5rpx;
     }
     .content-text {
       font-size: 18rpx;
       color: #ffffff;
-      line-height: 30rpx;
+
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -228,7 +228,7 @@ export default {
 }
 .signUpandNotApply {
   width: 191rpx;
-  height: 65rpx;
+  height: 83rpx;
   background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/申请正式开通3x.png');
   background-size: 100% 100%;
   position: absolute;
@@ -237,7 +237,7 @@ export default {
 }
 .signUpandApplyed {
   width: 182rpx;
-  height: 65rpx;
+  height: 83rpx;
   background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/已提交申请3x.png');
   background-size: 100% 100%;
   position: absolute;
