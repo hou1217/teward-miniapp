@@ -206,7 +206,11 @@ export default {
       this.setData({
         isApplyed: true
       })
-      const res = await applyActivityApi({})
+      const res = await applyActivityApi({}).catch(() => {
+        this.setData({
+          isApplyed: false
+        })
+      })
       if (res.status) {
         uni.showToast({
           title: '提交申请成功',
@@ -230,7 +234,11 @@ export default {
       this.setData({
         isSigned: true
       })
-      const res = await onsignUpApi({})
+      const res = await onsignUpApi({}).catch(() => {
+        this.setData({
+          isSigned: false
+        })
+      })
       if (res && res.statusCode == 501) {
         uni.showModal({
           title: '提示',
