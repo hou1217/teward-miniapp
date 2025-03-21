@@ -158,7 +158,7 @@ export default {
     },
 
     async initData() {
-      const res = await queryHaoKuaiActApi({})
+      const res = await queryHaoKuaiActApi({ filterData: false })
       console.log('好快活动接口===>', res)
       if (res.status) {
         const _res = res.result
