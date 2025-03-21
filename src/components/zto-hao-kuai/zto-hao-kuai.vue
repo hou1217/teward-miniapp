@@ -232,7 +232,7 @@ export default {
   background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/申请正式开通3x.png');
   background-size: 100% 100%;
   position: absolute;
-  top: 65rpx;
+  bottom: 10rpx;
   right: 20rpx;
 }
 .signUpandApplyed {
@@ -243,6 +243,7 @@ export default {
   position: absolute;
   top: 65rpx;
   right: 20rpx;
+  bottom: 10rpx;
 }
 .inProgress-btn {
   width: 182rpx;
