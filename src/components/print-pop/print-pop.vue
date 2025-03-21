@@ -693,9 +693,9 @@ export default {
       await this.getActivityIncrement()
       await this.queryServiceForPrint()
       // this.selectIncrements = null
-      app.globalData.store.dispatch('setState', { selectIncrement: null })
-      uni.setStorageSync('selectIncrement', null)
-      this.$emit('refreshIncrement')
+      // app.globalData.store.dispatch('setState', { selectIncrement: null })
+      // uni.setStorageSync('selectIncrement', null)
+      // this.$emit('refreshIncrement')
     },
     goSelectSheet() {
       this.selectSheetPopVisible = true
@@ -816,10 +816,16 @@ export default {
             serviceType: 10
           })
         }
+      } else {
+        const index = arr.findIndex(i => i.serviceType === 10)
+        if (index > -1) {
+          arr[index].isFree = false
+        }
       }
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
         console.log('setDefault this.selectIncrements===>', this.selectIncrements)
+        uni.setStorageSync('selectIncrement', this.selectIncrements)
         this.$emit('refreshIncrement')
       })
     },
