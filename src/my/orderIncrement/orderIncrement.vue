@@ -5,21 +5,24 @@
       <view class="valueAdd">
         <template v-for="item in incrementList">
           <view class="item">
-            <view class="item-wrap">
-              <view class="item-title">{{ item.serviceName }}</view>
-              <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">
-                <zto-switch
-                  :checked="item.isChecked"
-                  :is-disabled="calExclusionService.includes(item.serviceType) || item.applyStatus !== 4"
-                  @change="changeSwitch($event, item.serviceType, item)"
-                ></zto-switch>
+            <view class="item-list">
+              <view class="item-wrap">
+                <view class="item-title">{{ item.serviceName }}</view>
+                <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">
+                  <zto-switch
+                    :checked="item.isChecked"
+                    :is-disabled="calExclusionService.includes(item.serviceType) || item.applyStatus !== 4"
+                    @change="changeSwitch($event, item.serviceType, item)"
+                  ></zto-switch>
+                </view>
+                <view v-else class="item-value-txt">
+                  {{ showDisabledTips(item) }}
+                </view>
+                <view v-if="quickInfo && quickInfo.remainDays && item.serviceType === 10" class="days"
+                  >限时免费 剩{{ quickInfo.remainDays }}天</view
+                >
               </view>
-              <view v-else class="item-value-txt">
-                {{ showDisabledTips(item) }}
-              </view>
-              <view v-if="quickInfo && quickInfo.remainDays && item.serviceType === 10" class="days"
-                >限时免费 剩{{ quickInfo.remainDays }}天</view
-              >
+
               <view
                 v-if="
                   quickInfo &&
@@ -182,8 +185,11 @@ export default {
   methods: {
     async getActivityIncrement() {
       console.log(this.selectSheet)
+      console.log(this.platformIds)
       if (
         !this.selectSheet ||
+        this.platformIds.includes('Vdian') ||
+        this.platformIds.includes('YouZan') ||
         this.selectSheet.expressNo !== 'ZTO' ||
         this.selectSheet.shareFrom === 1 ||
         this.selectSheet.shareFrom === 2 ||
@@ -310,12 +316,7 @@ export default {
           content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
           confirmText: '我知道了',
           showCancel: false,
-          confirmColor: '#0659EE',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
-          }
+          confirmColor: '#0659EE'
         })
         return false
       }
@@ -552,12 +553,19 @@ export default {
         font-size: 28rpx;
         color: $--color-text-secondarys;
       }
+      .item-list {
+        padding: 38rpx 32rpx;
+      }
+      .limit {
+        font-size: 18rpx;
+        padding-top: 10rpx;
+        color: #ff9900;
+      }
       .item-wrap {
         width: 100%;
-        height: 112rpx;
         font-size: 24rpx;
+        height: 48rpx;
         box-sizing: border-box;
-        padding: 0 32rpx;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -569,16 +577,10 @@ export default {
           font-size: 18rpx;
           color: #eb2a33;
           position: absolute;
-          top: 44rpx;
-          left: 160rpx;
+          top: 10rpx;
+          left: 130rpx;
         }
-        .limit {
-          font-size: 18rpx;
-          position: absolute;
-          bottom: 10rpx;
-          left: 32rpx;
-          color: #ff9900;
-        }
+
         .disabled-text {
           color: #c2c4c8;
         }

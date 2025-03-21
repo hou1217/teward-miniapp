@@ -284,6 +284,7 @@ export default {
   },
   data() {
     return {
+      isFirstPop: true,
       recordChecked: uni.getStorageSync('recordChecked') || false,
       isClick: false,
       selectAddressPopVisible: false,
@@ -824,6 +825,21 @@ export default {
     },
     async getActivityIncrement() {
       console.log(this.selectSheet)
+      const platformList = this.printData.filter(i => i.platformId === 'Vdian' || i.platformId === 'YouZan')
+      if (platformList && platformList.length > 0) {
+        if (this.isFirstPop) {
+          this.isFirstPop = false
+          uni.showModal({
+            title: '提示',
+            content: `有赞和微店订单不支持中通免费额度`,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
+          })
+        }
+        this.quickInfo = null
+        return
+      }
       if (
         !this.selectSheet ||
         this.selectSheet.expressNo !== 'ZTO' ||
@@ -877,6 +893,7 @@ export default {
         if (!this.isGetMail && !this.isCourier) {
           this.queryUserPrintPrivacySetting()
         }
+        this.isFirstPop = true
         this.$refs.popup.open()
       })
     },
@@ -924,14 +941,34 @@ export default {
       const index = this.selectIncrements?.findIndex(i => i.isChecked && i.isFree)
       console.log('isFree===>', index)
       if (index > -1) {
+        // console.log('this.printData====>', this.printData)
+        // const platformList = this.printData.filter(i => i.platformId === 'Vdian' || i.platformId === 'YouZan')
+        // if (platformList && platformList.length > 0) {
+        //   uni.hideLoading()
+        //   uni.showModal({
+        //     title: '提示',
+        //     content: `有赞和微店订单不支持中通免费额度，请调整后重试`,
+        //     showCancel: false,
+        //     cancelColor: '#333333',
+        //     confirmColor: '#0659EE'
+        //   })
+        //   return
+        // }
         const num = this.quickInfo.maxOrderNum - this.quickInfo.todayOrderNum
         if (num === 0 || num < this.printData.length) {
           uni.hideLoading()
-          uni.showToast({
-            title: `当前选择打印的运单数量已超出今日中通免费额度（剩余${num}单），请调整后重试`,
-            icon: 'none',
-            mask: true
+          uni.showModal({
+            title: '提示',
+            content: `当前选择打印的运单数量已超出今日中通免费额度（剩余${num}单），请调整后重试`,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
           })
+          // uni.showToast({
+          //   title: `当前选择打印的运单数量已超出今日中通免费额度（剩余${num}单），请调整后重试`,
+          //   icon: 'none',
+          //   mask: true
+          // })
           this.selectIncrements[index].isChecked = false
           return
         }
