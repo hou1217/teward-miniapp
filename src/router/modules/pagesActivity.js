@@ -169,5 +169,14 @@ export default [
       disableScroll: true,
       allowsBounceVertical: 'NO'
     }
+  },
+  {
+    path: 'haokuaiActivity/index',
+    h5: true,
+    style: {
+      navigationBarTitleText: '好快推广',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
   }
 ]

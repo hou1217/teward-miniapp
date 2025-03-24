@@ -84,10 +84,19 @@
               class="column no-flex"
               @tap="goIncrement"
             >
+              <!-- <view class="column no-flex" @tap="goIncrement"> -->
               <view class="column-header">
                 <view class="column-left"><view>增值服务</view></view>
                 <view class="column-text" :class="{ 'has-select': selectIncrements }">
-                  {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}
+                  <text v-if="!selectIncrements">请选择增值服务</text>
+                  <text v-else>
+                    <text v-for="(item, index) in selectIncrements.filter(i => i.isChecked)">
+                      {{ item.inputMoney ? `${item.serviceName}${item.inputMoney}元` : `${item.serviceName}` }}
+                      <text v-if="item.isFree" style="color: #EB2A33">(限免)</text>
+                      <text v-if="index !== selectIncrements.filter(i => i.isChecked).length - 1">、</text>
+                    </text>
+                  </text>
+                  <!--                  {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}-->
                 </view>
                 <view class="column-right">
                   <image
@@ -208,6 +217,7 @@ import {
   checkPrintOrderMini,
   queryLatestEleNoForPrintApi
 } from '@/api/print/print'
+import { queryActivityIncrementApi } from '@/api/activity/index'
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
 import { getStaffInfoByCode, zztOrderNumberBat } from '@/utils/service'
 import { getCustomerUserInfo } from '@/api/userInfo'
@@ -274,6 +284,7 @@ export default {
   },
   data() {
     return {
+      isFirstPop: true,
       recordChecked: uni.getStorageSync('recordChecked') || false,
       isClick: false,
       selectAddressPopVisible: false,
@@ -308,11 +319,13 @@ export default {
           checked: false
         }
       ],
-      userPrintPreferenceObj: {} // 打印偏好
+      userPrintPreferenceObj: {}, // 打印偏好
+      quickInfo: {} // 面单好快信息
     }
   },
   computed: {
     getObjectInfo() {
+      console.log('getObjectInfo===>', this.selectIncrements)
       if (!this.selectIncrements) return ''
       let str = ''
       this.selectIncrements
@@ -321,7 +334,7 @@ export default {
           if (item.inputMoney) {
             str += `${item.serviceName}${item.inputMoney}元 `
           } else {
-            str += `${item.serviceName} `
+            str += item.isFree ? `${item.serviceName}(限免) ` : `${item.serviceName} `
           }
         })
       return str
@@ -492,12 +505,8 @@ export default {
                       this.selectSheet.sheetType = 'NORMAL'
                     }
                   }
-                  // else {
-                  //   this.selectSheet = res.list[0]
-                  //   this.selectSheet.electronicAccountType = res.list[0].platformType
-                  //   this.selectSheet.electronicAccountId = res.list[0].electronicAccount
-                  //   this.selectSheet.sheetType = 'NORMAL'
-                  // }
+                  console.log('this.selectSheet===>', this.selectSheet)
+                  await this.getActivityIncrement()
                   this.queryServiceForPrint()
                   // 查询打印偏好
                   await this.queryUserPrintPreference()
@@ -510,25 +519,6 @@ export default {
               this.close()
               if (!this.isCourier) {
                 this.$emit('showEmptyDialog')
-                // uni.showModal({
-                //   title: '提示',
-                //   content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-                //   confirmText: '新增网点',
-                //   cancelText: '添快递员',
-                //   cancelColor: '#333333',
-                //   confirmColor: '#0659EE',
-                //   success(res) {
-                //     if (res.confirm) {
-                //       uni.navigateTo({
-                //         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                //       })
-                //     } else if (res.cancel) {
-                //       uni.navigateTo({
-                //         url: `/pagesPackage/staffList/staffList`
-                //       })
-                //     }
-                //   }
-                // })
               } else {
                 uni.showModal({
                   title: '提示',
@@ -700,10 +690,12 @@ export default {
       if (this.isOnline) {
         this.loadSenders()
       }
-      this.queryServiceForPrint()
+      await this.getActivityIncrement()
+      await this.queryServiceForPrint()
       // this.selectIncrements = null
-      app.globalData.store.dispatch('setState', { selectIncrement: null })
-      uni.setStorageSync('selectIncrement', null)
+      // app.globalData.store.dispatch('setState', { selectIncrement: null })
+      // uni.setStorageSync('selectIncrement', null)
+      // this.$emit('refreshIncrement')
     },
     goSelectSheet() {
       this.selectSheetPopVisible = true
@@ -759,11 +751,124 @@ export default {
         item.isChecked = exclusiveService.includes(item.serviceType) ? false : item.isChecked
         arr.push(item)
       })
+      if (this.quickInfo) {
+        const index = arr.findIndex(i => i.serviceType === 10)
+        if (index > -1) {
+          if (
+            this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum ||
+            !this.quickInfo.remainDays ||
+            this.quickInfo.remainDays === 0 ||
+            this.quickInfo.maxOrderNum === 0
+          ) {
+            arr[index].isChecked = this.sheetAllIncrement[index].isFree ? false : arr[index].isChecked
+            arr[index].isFree = false
+          } else {
+            arr[index].isFree = true
+            arr[index].isChecked = true
+            arr[index].applyStatus = 4
+          }
+        } else {
+          if (this.quickInfo.remainDays > 0 && this.quickInfo.maxOrderNum > 0) {
+            this.sheetAllIncrement.push({
+              applyResult: '已开通',
+              applyStatus:
+                !this.quickInfo.remainDays ||
+                this.quickInfo.remainDays === 0 ||
+                this.quickInfo.maxOrderNum === 0 ||
+                this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
+                  ? 1
+                  : 4,
+              exclusiveServiceType: [0, 2, 11],
+              isChecked: !(
+                !this.quickInfo.remainDays ||
+                this.quickInfo.remainDays === 0 ||
+                this.quickInfo.maxOrderNum === 0 ||
+                this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
+              ),
+              isFree: true,
+              parmInfos: [],
+              serviceCode: 'bk',
+              serviceName: '中通好快',
+              serviceType: 10
+            })
+          }
+
+          arr.push({
+            applyResult: '已开通',
+            applyStatus:
+              !this.quickInfo.remainDays ||
+              this.quickInfo.remainDays === 0 ||
+              this.quickInfo.maxOrderNum === 0 ||
+              this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
+                ? 1
+                : 4,
+            exclusiveServiceType: [0, 2, 11],
+            isChecked: !(
+              !this.quickInfo.remainDays ||
+              this.quickInfo.remainDays === 0 ||
+              this.quickInfo.maxOrderNum === 0 ||
+              this.quickInfo.maxOrderNum <= this.quickInfo.todayOrderNum
+            ),
+            isFree: true,
+            parmInfos: [],
+            serviceCode: 'bk',
+            serviceName: '中通好快',
+            serviceType: 10
+          })
+        }
+      } else {
+        const index = arr.findIndex(i => i.serviceType === 10)
+        if (index > -1) {
+          arr[index].isFree = false
+        }
+      }
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
-
+        console.log('setDefault this.selectIncrements===>', this.selectIncrements)
+        uni.setStorageSync('selectIncrement', this.selectIncrements)
         this.$emit('refreshIncrement')
       })
+    },
+    async getActivityIncrement() {
+      console.log(this.selectSheet)
+      const platformList = this.printData.filter(i => i.platformId === 'Vdian' || i.platformId === 'YouZan')
+      if (platformList && platformList.length > 0) {
+        if (this.isFirstPop) {
+          this.isFirstPop = false
+          uni.showModal({
+            title: '提示',
+            content: `有赞和微店订单不支持中通免费额度`,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
+          })
+        }
+        this.quickInfo = null
+        return
+      }
+      if (
+        !this.selectSheet ||
+        this.selectSheet.expressNo !== 'ZTO' ||
+        this.selectSheet.shareFrom === 1 ||
+        this.selectSheet.shareFrom === 2 ||
+        this.selectSheet.platformType === 4
+      ) {
+        this.quickInfo = null
+        return
+      }
+      const res = await queryActivityIncrementApi({
+        shareFrom: this.selectSheet.shareFrom,
+        vendorCode: this.selectSheet.vendorCode,
+        shopId: this.selectSheet.shopId,
+        platformType: this.selectSheet.platformType,
+        expressNo: this.selectSheet.expressNo,
+        siteCode: this.selectSheet.siteCode,
+        electronicAccount: this.selectSheet.electronicAccount,
+        platformId: this.platformId
+      })
+      if (res.status) {
+        this.quickInfo = res.result || null
+      }
     },
     open(e) {
       this.$nextTick(async () => {
@@ -794,6 +899,7 @@ export default {
         if (!this.isGetMail && !this.isCourier) {
           this.queryUserPrintPrivacySetting()
         }
+        this.isFirstPop = true
         this.$refs.popup.open()
       })
     },
@@ -838,6 +944,41 @@ export default {
               allServiceType.includes(SERVICE_TYPE.T3_COLLECTION))
           )
       )
+      const index = this.selectIncrements?.findIndex(i => i.isChecked && i.isFree)
+      console.log('isFree===>', index)
+      if (index > -1) {
+        // console.log('this.printData====>', this.printData)
+        // const platformList = this.printData.filter(i => i.platformId === 'Vdian' || i.platformId === 'YouZan')
+        // if (platformList && platformList.length > 0) {
+        //   uni.hideLoading()
+        //   uni.showModal({
+        //     title: '提示',
+        //     content: `有赞和微店订单不支持中通免费额度，请调整后重试`,
+        //     showCancel: false,
+        //     cancelColor: '#333333',
+        //     confirmColor: '#0659EE'
+        //   })
+        //   return
+        // }
+        const num = this.quickInfo.maxOrderNum - this.quickInfo.todayOrderNum
+        if (num === 0 || num < this.printData.length) {
+          uni.hideLoading()
+          uni.showModal({
+            title: '提示',
+            content: `当前选择打印的运单数量已超出今日中通免费额度（剩余${num}单），请调整后重试`,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
+          })
+          // uni.showToast({
+          //   title: `当前选择打印的运单数量已超出今日中通免费额度（剩余${num}单），请调整后重试`,
+          //   icon: 'none',
+          //   mask: true
+          // })
+          this.selectIncrements[index].isChecked = false
+          return
+        }
+      }
       // if (failedIncrement.length > 0) {
       //   uni.hideLoading()
       //   uni.showToast({

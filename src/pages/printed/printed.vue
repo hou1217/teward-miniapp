@@ -8,9 +8,13 @@
       @handleSearch="searchEvent"
       @input="changeSearch"
     ></search-time-filter>
+    <View class="haokuaiView">
+      <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
+    </View>
     <print
       id="printing"
       ref="printing"
+      hideHasTol
       :print="printFlag"
       :list="list"
       :repeat="repeat"
@@ -63,7 +67,9 @@ import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop.vue'
+import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
 import { getPropertiesFromApollo } from '@/api/userInfo'
+
 const today = new Date()
 const app = getApp()
 export default {
@@ -73,11 +79,12 @@ export default {
     searchTimeFilter,
     empty,
     print,
-    moreOperations
+    moreOperations,
+    ztoHaoKuai
   },
   data() {
     return {
-      pageName:'printed',
+      pageName: 'printed',
       btnList: [
         {
           name: '立即打印',
@@ -138,6 +145,7 @@ export default {
     this.setData({
       isLogin: !app.globalData.store.getters.mobile
     })
+
     event.on('RESETFILTER', this.resetFilter) // 清空删选
   },
   onShow() {
@@ -156,7 +164,7 @@ export default {
     }
 
     app.globalData.tabbarIndex = 2
-
+    this.$refs.hkBannerRef.query()
     this.getOpenPrivacyService()
   },
   /**
@@ -342,4 +350,8 @@ export default {
   }
 }
 </script>
-<style></style>
+<style lang="scss" scoped>
+.haokuaiView {
+  margin-top: 190rpx;
+}
+</style>

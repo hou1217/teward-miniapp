@@ -46,6 +46,7 @@
     </view>
     <view v-if="isShowAddValue" class="valueAdd">
       <view class="valueAdd-title">增值服务</view>
+      <view class="warning-tag">中通标快或其他服务在打单环节选择，最终增值以打单时的选择为准</view>
       <view v-if="isShowDaiItem" class="item firstItem">
         <view class="item-wrap">
           <view class="item-title">代收货款</view>
@@ -744,6 +745,16 @@ export default {
     align-items: center;
     letter-spacing: 0px;
     color: $--color-text-primarys;
+  }
+  .warning-tag {
+    font-size: 24rpx;
+    color: #faad14;
+    margin-left: 32rpx;
+    margin-top: 20rpx;
+    box-sizing: border-box;
+    background: #ffffff;
+    display: inline;
+    background-color: rgba(250, 173, 20, 0.1);
   }
   .item {
     width: 100%;
