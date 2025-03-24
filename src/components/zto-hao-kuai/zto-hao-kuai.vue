@@ -241,7 +241,6 @@ export default {
   background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/中通好快推广活动/已提交申请3x.png');
   background-size: 100% 100%;
   position: absolute;
-  top: 65rpx;
   right: 20rpx;
   bottom: 10rpx;
 }
