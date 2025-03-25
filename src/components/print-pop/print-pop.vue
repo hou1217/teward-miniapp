@@ -831,21 +831,6 @@ export default {
     },
     async getActivityIncrement() {
       console.log(this.selectSheet)
-      const platformList = this.printData.filter(i => i.platformId === 'Vdian' || i.platformId === 'YouZan')
-      if (platformList && platformList.length > 0) {
-        if (this.isFirstPop) {
-          this.isFirstPop = false
-          uni.showModal({
-            title: '提示',
-            content: `有赞和微店订单不支持中通免费额度`,
-            showCancel: false,
-            cancelColor: '#333333',
-            confirmColor: '#0659EE'
-          })
-        }
-        this.quickInfo = null
-        return
-      }
       if (
         !this.selectSheet ||
         this.selectSheet.expressNo !== 'ZTO' ||
@@ -867,7 +852,22 @@ export default {
         platformId: this.platformId
       })
       if (res.status) {
-        this.quickInfo = res.result || null
+        const platformList = this.printData.filter(i => i.platformId === 'Vdian' || i.platformId === 'YouZan')
+        if (res.result && platformList && platformList.length > 0) {
+          if (this.isFirstPop) {
+            this.isFirstPop = false
+            uni.showModal({
+              title: '提示',
+              content: `有赞和微店订单不支持中通免费额度`,
+              showCancel: false,
+              cancelColor: '#333333',
+              confirmColor: '#0659EE'
+            })
+          }
+          this.quickInfo = null
+        } else {
+          this.quickInfo = res.result || null
+        }
       }
     },
     open(e) {
