@@ -731,6 +731,7 @@ export default {
           }
         })
       })
+      console.log('exclusiveServiceType===>', exclusiveServiceType)
       const exclusiveService = exclusiveServiceType.flat()
       if (!this.selectSheet || !this.sheetAllIncrement) return null
       const arr = []
@@ -751,7 +752,12 @@ export default {
         item.isChecked = exclusiveService.includes(item.serviceType) ? false : item.isChecked
         arr.push(item)
       })
-      if (this.quickInfo) {
+      const lastExclusiveService = this.sheetAllIncrement
+        .filter(item => item.isChecked)
+        .map(i => i.exclusiveServiceType)
+        .flat()
+      console.log('lastExclusiveService ====>', lastExclusiveService)
+      if (this.quickInfo && !lastExclusiveService.includes(10)) {
         const index = arr.findIndex(i => i.serviceType === 10)
         if (index > -1) {
           if (
