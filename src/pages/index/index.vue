@@ -1650,7 +1650,8 @@ export default {
                 shopId: result.shopId,
                 siteCode: result.siteCode,
                 siteName: result.siteName,
-                eorderType: result.sheetType === 0 ? 4 : result.sheetType
+                eorderType: result.sheetType === 0 ? 4 : result.sheetType,
+                encryptId: obj.id
               }).then(res2 => {
                 if (res2.status) {
                   uni.showToast({
