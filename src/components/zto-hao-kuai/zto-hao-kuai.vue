@@ -140,7 +140,7 @@ export default {
       const res = await applyActivityApi({})
       if (res.status) {
         uni.showToast({
-          title: '开通成功',
+          title: '已发起申请',
           icon: 'success',
           mask: true
         })
