@@ -1636,8 +1636,6 @@ export default {
           getSheetShareInfoApi({
             encryptId: obj.id
           }).then(res => {
-            console.log('-----getSheetShareInfoApi:', res)
-            console.log('-----getSheetShareInfoApi1:', obj.id)
             if (res.status) {
               const result = res.result
               const params = {
@@ -1655,7 +1653,6 @@ export default {
                 eorderType: result.sheetType === 0 ? 4 : result.sheetType,
                 encryptId: obj.id
               }
-              console.log('-----shareElectronicAccountApi1:', params)
               shareElectronicAccountApi(params).then(res2 => {
                 if (res2.status) {
                   uni.showToast({
