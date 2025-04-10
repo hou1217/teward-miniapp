@@ -1638,7 +1638,7 @@ export default {
           }).then(res => {
             if (res.status) {
               const result = res.result
-              shareElectronicAccountApi({
+              const params = {
                 shareType: result.shareType || 2,
                 shareAmount: result.shareType === 1 ? result.shareAmount : null,
                 useNickName: that.wxUser.nickName,
@@ -1650,8 +1650,10 @@ export default {
                 shopId: result.shopId,
                 siteCode: result.siteCode,
                 siteName: result.siteName,
-                eorderType: result.sheetType === 0 ? 4 : result.sheetType
-              }).then(res2 => {
+                eorderType: result.sheetType === 0 ? 4 : result.sheetType,
+                encryptId: obj.id
+              }
+              shareElectronicAccountApi(params).then(res2 => {
                 if (res2.status) {
                   uni.showToast({
                     title: '分享面单绑定成功！',
