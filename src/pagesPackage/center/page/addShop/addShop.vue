@@ -1,24 +1,40 @@
 <template>
   <view class="container">
     <view class="info">
-      <view>中通快递管家小程序当前支持导入以下电商平台订单。</view>
-      <view>
-        <text>注：</text>
-        <text class="yellowColor">拼多多、抖音、京东、快手、有赞</text>
-        <text>电商平台订单获取与打印，请访问中通快递管家网页版(</text>
-        <text class="blueColor" @tap="copyLink">https://vip.zto.com</text>
-        <text>)</text>
-      </view>
+      <view>中通快递管家支持十几家电商平台，店铺授权后自动同步订单，打单更高效！我们支持：多店合并打单、批量打印发货、智能拆合单、面单共享、分销代发、高效筛单、物流预警、快递对账、退款提醒、自主充单号、自动售后等功能，助您高效打单发货，提升店铺运营效率！快来试试吧</view>
     </view>
-    <view v-for="(item, index) in shopList" :key="index" class="center2-content" @tap="shopInstruction(item)">
+    <view v-for="(item, index) in extendShop" :key="index" class="center2-content" @tap="shopInstruction(item)">
       <view class="shopInfo">
         <image class="shopLogo" :src="item.shopLogoForApp"></image>
-        <view class="shopName">{{ item.paltformName }}</view>
+        <view class="shopDetail">
+          <view class="shopName">{{ item.paltformName }}</view>
+          <view><text class="tag red">续订享6折优惠</text><text class="tag yellow">订购全额返款</text></view>
+        </view>
       </view>
 
       <view class="shopInfo-right">
-        <view class="status">{{ item.freeDesc }}</view>
+        <view class="status">绑定店铺</view>
         <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
+      </view>
+    </view>
+    <view class="expand-arrow" v-if="hideShop.length" @tap="handlerExpandShop">更多店铺 <image src="https://fscdn.zto.com/fs41/M01/A8/64/CgRReWc9nHmAcTSNAAABVzU4zcA189.png" :class="['arrow',show ? 'transform' : '']"/></view>
+    <view v-if="!show" class="hideShopLogo" @tap="handlerExpandShop">
+      <image class="shopLogo" v-for="(item, index) in hideShop" :key="index" :src="item.shopLogoForApp"></image>
+    </view>
+    <view v-if="show">
+      <view v-for="(item, index) in hideShop" :key="index" class="center2-content" @tap="shopInstruction(item)" >
+        <view class="shopInfo">
+          <image class="shopLogo" :src="item.shopLogoForApp"></image>
+          <view class="shopDetail">
+            <view class="shopName">{{ item.paltformName }}</view>
+            <view><text class="tag blue">免费</text></view>
+          </view>
+        </view>
+
+        <view class="shopInfo-right">
+          <view class="status">绑定店铺</view>
+          <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
+        </view>
       </view>
     </view>
     <privacy-pop></privacy-pop>
@@ -29,6 +45,7 @@
 // pagesPackage/center/page/addShop/addShop.js
 import { getShopsBaseInfoApi } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+const EXPANDED_SHOP = ['TaoBao', 'Pdd', 'LuBan', 'Jd', 'KuaiShou', 'Vdian', 'YouZan', 'ALi1688']
 
 export default {
   components: {
@@ -36,6 +53,9 @@ export default {
   },
   data() {
     return {
+      extendShop: [],
+      hideShop: [],
+      show: false,
       shopList: [
         {
           name: '淘宝/天猫',
@@ -134,6 +154,17 @@ export default {
       getShopsBaseInfoApi({}).then(res => {
         if (res.status) {
           this.shopList = res.result
+          if (res.result && res.result.length) {
+          this.extendShop = []
+          this.hideShop = []
+          res.result.forEach(item => {
+            if (EXPANDED_SHOP.find(i => i === item.paltformId)) {
+              this.extendShop.push(item)
+            } else {
+              this.hideShop.push(item)
+            }
+          })
+        }
         } else {
           uni.showToast({
             title: res.message,
@@ -157,6 +188,9 @@ export default {
       uni.navigateTo({
         url
       })
+    },
+    handlerExpandShop() {
+      this.show = !this.show
     }
   }
 }
@@ -190,16 +224,42 @@ export default {
   height: 52rpx;
   display: inline-block;
 }
+.tag {
+  line-height: 28rpx;
+  font-size: 18rpx;
+  padding: 0rpx 8rpx;
+  border-radius: 5.6rpx;
+  margin-right: 15rpx;
+
+  &.red {
+    background-color: #FDEAEB;
+    color: #EB2A33;
+  }
+
+  &.yellow {
+    background-color: #FFF5E6;
+    color: #FF9900;
+  }
+
+  &.blue {
+    background-color: #E6F0FF;
+    color: #006AFF;
+  }
+}
 
 .shopInfo {
   display: flex;
   align-items: center;
 }
 
+.shopDetail {
+  padding-left: 20rpx;
+}
+
 .shopName {
   font-size: 28rpx;
   color: #333;
-  margin-left: 20rpx;
+  
   font-weight: 500;
 }
 
@@ -223,9 +283,36 @@ export default {
 
 .info {
   padding: 20rpx;
-  color: #666;
-  font-size: 26rpx;
+  color: #232B3A;
+  font-size: 28rpx;
   line-height: 33rpx;
-  background-color: #f2f4f7;
+  background-color: #ffffff;
+  margin: 32rpx 20rpx 20rpx 20rpx;
+  border-radius: 24rpx;
+  padding: 24rpx 20rpx;
+}
+.expand-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28rpx;
+  color: #333333;
+  margin: 32rpx 0;
+
+  .transform {
+    -webkit-transform: rotate(180deg);  /* Safari/旧版Chrome */
+    -ms-transform: rotate(180deg);      /* IE9 */
+    transform: rotate(180deg);
+  }
+}
+.hideShopLogo {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  .shopLogo {
+    margin-left: -6rpx;
+    margin-bottom: 10rpx;
+  }
 }
 </style>
