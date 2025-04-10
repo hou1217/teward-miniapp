@@ -1636,9 +1636,11 @@ export default {
           getSheetShareInfoApi({
             encryptId: obj.id
           }).then(res => {
+            console.log('-----getSheetShareInfoApi:', res)
+            console.log('-----getSheetShareInfoApi1:', obj.id)
             if (res.status) {
               const result = res.result
-              shareElectronicAccountApi({
+              const params = {
                 shareType: result.shareType || 2,
                 shareAmount: result.shareType === 1 ? result.shareAmount : null,
                 useNickName: that.wxUser.nickName,
@@ -1652,7 +1654,9 @@ export default {
                 siteName: result.siteName,
                 eorderType: result.sheetType === 0 ? 4 : result.sheetType,
                 encryptId: obj.id
-              }).then(res2 => {
+              }
+              console.log('-----shareElectronicAccountApi1:', params)
+              shareElectronicAccountApi(params).then(res2 => {
                 if (res2.status) {
                   uni.showToast({
                     title: '分享面单绑定成功！',
