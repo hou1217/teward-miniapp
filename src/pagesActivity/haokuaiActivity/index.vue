@@ -83,9 +83,9 @@
             <div v-if="applyStatus === 1" class="apply_btn_primary disabled_btn">已提交申请</div>
           </div>
         </div>
-
+        <img v-if="isActUnStart" src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1728cd11eade424daf46e7c89142e0d0.png" class="signUp-btn_primary mt-28" />
         <img
-          v-if="activityDeadlineDays <= 0"
+          v-if="isActEnd"
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6659c6bd8dae40c8a314fad0c5a50da5.png"
           class="signUp-btn_primary mt-28"
         />
@@ -121,7 +121,9 @@ export default {
       allOpened: false, // true 全部电子面单已经全部开通， false 是部分开通
       participable: true,
       isSigned: false,
-      isApplyed: false
+      isApplyed: false,
+      isActUnStart: false,
+      isActEnd: false
     }
   },
   computed: {
@@ -148,22 +150,32 @@ export default {
 
     async initData() {
       const res = await queryHaoKuaiActApi({})
-
+      console.log('好快活动接口===>', res)
       if (res.status && res.result) {
         const _res = res.result
+        const now = dayjs()
+
         this.setData({
           ...res.result,
+          participatingStatus: _res.participatingStatus ?? 0,
+          applyStatus: _res.applyStatus ?? 0,
+          trialDeadlineDays: _res.trialDeadlineDays,
+          activityDeadlineDays: _res.activityDeadlineDays,
+          allOpened: _res.allOpened ?? false,
+          participable: _res.participable ?? false,
           activityStartTime: _res.activityStartTime ? dayjs(_res.activityStartTime).format('YYYY年MM月DD日') : '',
           activityEndTime: _res.activityEndTime ? dayjs(_res.activityEndTime).format('YYYY年MM月DD日') : '',
           trialStartTime: _res.trialStartTime ? dayjs(_res.trialStartTime).format('YYYY.MM.DD') : '',
-          trialEndTime: _res.trialEndTime ? dayjs(_res.trialEndTime).format('YYYY.MM.DD') : ''
+          trialEndTime: _res.trialEndTime ? dayjs(_res.trialEndTime).format('YYYY.MM.DD') : '',
+          isActUnStart: _res.activityStartTime ? now.isBefore(dayjs(_res.activityStartTime)) : false,
+          isActEnd: _res.activityEndTime ? now.isAfter(dayjs(_res.activityEndTime)) : false
         })
       } else {
-        // uni.showToast({
-        //   title: res.message,
-        //   icon: 'none',
-        //   mask: true
-        // })
+        uni.showToast({
+          title: "网络问题，请刷新页面重试",
+          icon: 'none',
+          mask: true
+        })
       }
     },
     refresh() {
@@ -241,6 +253,7 @@ body {
 <style scoped lang="scss">
 .haokuai-activity-view {
   min-height: 100%;
+  padding-bottom: 80rpx;
   .act-floatwrap {
     position: fixed;
     right: 0;

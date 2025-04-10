@@ -72,8 +72,16 @@ export default {
     query() {
       if (getApp().globalData.store.getters.mobile) {
         queryHaoKuaiActApi({}).then(res => {
+          console.log('好快活动接口===>', res)
           if (res?.status && res?.result) {
-            this.setData(res.result)
+            const _res = res.result
+            this.setData({
+              ...res.result,
+              participatingStatus: _res.participatingStatus ?? 0,
+              applyStatus: _res.applyStatus ?? 0,
+              allOpened: _res.allOpened ?? false,
+              participable:  _res.participable ?? false
+            })
             this.handleShowBanner()
           }
         })

@@ -470,7 +470,9 @@ export default {
       }
     }
     this.isFirstQueryLogin = false
-
+    // #ifdef MP-WEIXIN
+    this.queryHkActivity()
+    // #endif
     // this.getOpenService()
   },
   onShareAppMessage() {
@@ -531,6 +533,7 @@ export default {
       if (getApp().globalData.store.getters.mobile) {
         queryHaoKuaiActApi({})
           .then(res => {
+            console.log('好快活动接口===>', res)
             if (res && res.status && res.result) {
               const _res = res.result
 
@@ -1430,7 +1433,7 @@ export default {
       }
       this.judgeActivityValidity()
       // #ifdef MP-WEIXIN
-      this.queryHkActivity()
+       this.queryHkActivity()
       // #endif
       this.queryEaccountBindGuide()
       getApp().globalData.isScan = false
