@@ -1,39 +1,42 @@
 <template>
   <view class="container">
-    <view class="info">
-      <view>中通快递管家支持十几家电商平台，店铺授权后自动同步订单，打单更高效！我们支持：多店合并打单、批量打印发货、智能拆合单、面单共享、分销代发、高效筛单、物流预警、快递对账、退款提醒、自主充单号、自动售后等功能，助您高效打单发货，提升店铺运营效率！快来试试吧</view>
-    </view>
-    <view v-for="(item, index) in extendShop" :key="index" class="center2-content" @tap="shopInstruction(item)">
-      <view class="shopInfo">
-        <image class="shopLogo" :src="item.shopLogoForApp"></image>
-        <view class="shopDetail">
-          <view class="shopName">{{ item.paltformName }}</view>
-          <view><text class="tag red">续订享6折优惠</text><text class="tag yellow">订购全额返款</text></view>
-        </view>
+    <view class="bg-view"></view>
+    <view class="content">
+      <view class="info">
+        <view>中通快递管家支持十几家电商平台，店铺授权后自动同步订单，打单更高效！我们支持：多店合并打单、批量打印发货、智能拆合单、面单共享、分销代发、高效筛单、物流预警、快递对账、退款提醒、自主充单号、自动售后等功能，助您高效打单发货，提升店铺运营效率！快来试试吧</view>
       </view>
-
-      <view class="shopInfo-right">
-        <view class="status">绑定店铺</view>
-        <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
-      </view>
-    </view>
-    <view class="expand-arrow" v-if="hideShop.length" @tap="handlerExpandShop">更多店铺 <image src="https://fscdn.zto.com/fs41/M01/A8/64/CgRReWc9nHmAcTSNAAABVzU4zcA189.png" :class="['arrow',show ? 'transform' : '']"/></view>
-    <view v-if="!show" class="hideShopLogo" @tap="handlerExpandShop">
-      <image class="shopLogo" v-for="(item, index) in hideShop" :key="index" :src="item.shopLogoForApp"></image>
-    </view>
-    <view v-if="show">
-      <view v-for="(item, index) in hideShop" :key="index" class="center2-content" @tap="shopInstruction(item)" >
+      <view v-for="(item, index) in extendShop" :key="index" class="center2-content" @tap="shopInstruction(item)">
         <view class="shopInfo">
           <image class="shopLogo" :src="item.shopLogoForApp"></image>
           <view class="shopDetail">
             <view class="shopName">{{ item.paltformName }}</view>
-            <view><text class="tag blue">免费</text></view>
+            <view><text class="tag red">续订享6折优惠</text><text class="tag yellow">订购全额返款</text></view>
           </view>
         </view>
 
         <view class="shopInfo-right">
           <view class="status">绑定店铺</view>
           <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
+        </view>
+      </view>
+      <view class="expand-arrow" v-if="hideShop.length" @tap="handlerExpandShop">更多店铺 <image src="https://fscdn.zto.com/fs41/M01/A8/64/CgRReWc9nHmAcTSNAAABVzU4zcA189.png" :class="['arrow',show ? 'transform' : '']"/></view>
+      <view v-if="!show" class="hideShopLogo" @tap="handlerExpandShop">
+        <image class="shopLogo" v-for="(item, index) in hideShop" :key="index" :src="item.shopLogoForApp"></image>
+      </view>
+      <view v-if="show">
+        <view v-for="(item, index) in hideShop" :key="index" class="center2-content" @tap="shopInstruction(item)" >
+          <view class="shopInfo">
+            <image class="shopLogo" :src="item.shopLogoForApp"></image>
+            <view class="shopDetail">
+              <view class="shopName">{{ item.paltformName }}</view>
+              <view><text class="tag blue">免费</text></view>
+            </view>
+          </view>
+
+          <view class="shopInfo-right">
+            <view class="status">绑定店铺</view>
+            <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
+          </view>
         </view>
       </view>
     </view>
@@ -46,6 +49,7 @@
 import { getShopsBaseInfoApi } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 const EXPANDED_SHOP = ['TaoBao', 'Pdd', 'LuBan', 'Jd', 'KuaiShou', 'Vdian', 'YouZan', 'ALi1688']
+const app = getApp()
 
 export default {
   components: {
@@ -147,7 +151,13 @@ export default {
    * 生命周期函数--监听页面加载
    */
   async onLoad(options) {
+    console.log("添加店铺onLoad======", options)
+   
     this.getShopList()
+
+    this.$nextTick(() => {
+       app.globalData.zcatTrack("添加店铺-短信链接","1kjknjknkn", "为啥呀222")
+    }, 300)
   },
   methods: {
     getShopList() {
@@ -201,7 +211,18 @@ export default {
   align-items: center;
 }
 
+.bg-view {
+  height: 631rpx;
+  background: linear-gradient(248deg, #F8ECEC 0%, #E9F8FF 67%);
+}
+
 .container {
+  position: relative;
+}
+
+.content {
+  position: absolute;
+  top: 32rpx;
   padding-bottom: 100rpx;
 }
 
@@ -210,7 +231,8 @@ export default {
 }
 
 .center2-content {
-  padding: 30rpx 28rpx;
+  height: 112rpx;
+  padding: 0rpx 28rpx;
   margin: 0 20rpx 20rpx;
   border-radius: 24rpx;
   background-color: #fff;
@@ -225,10 +247,9 @@ export default {
   display: inline-block;
 }
 .tag {
-  line-height: 28rpx;
   font-size: 18rpx;
-  padding: 0rpx 8rpx;
-  border-radius: 5.6rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
   margin-right: 15rpx;
 
   &.red {
@@ -287,7 +308,7 @@ export default {
   font-size: 28rpx;
   line-height: 33rpx;
   background-color: #ffffff;
-  margin: 32rpx 20rpx 20rpx 20rpx;
+  margin: 0rpx 20rpx 20rpx 20rpx;
   border-radius: 24rpx;
   padding: 24rpx 20rpx;
 }
