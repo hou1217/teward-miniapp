@@ -10,7 +10,7 @@
           <image class="shopLogo" :src="item.shopLogoForApp"></image>
           <view class="shopDetail">
             <view class="shopName">{{ item.paltformName }}</view>
-            <view><text class="tag red">续订享6折优惠</text><text class="tag yellow">订购全额返款</text></view>
+            <view><text class="tag red" v-if="!!item.renewDiscountDesc">{{ item.renewDiscountDesc }}</text><text class="tag yellow" v-if="!!item.subscriptionDesc">{{ item.subscriptionDesc }}</text><text :class="['tag', item.freeDesc && item.freeDesc.length > 2 ? 'yellow' : 'blue']" v-if="!!item.freeDesc">{{ item.freeDesc }}</text></view>
           </view>
         </view>
 
@@ -29,7 +29,7 @@
             <image class="shopLogo" :src="item.shopLogoForApp"></image>
             <view class="shopDetail">
               <view class="shopName">{{ item.paltformName }}</view>
-              <view><text class="tag blue">免费</text></view>
+              <view><text class="tag red" v-if="!!item.renewDiscountDesc">{{ item.renewDiscountDesc }}</text><text class="tag yellow" v-if="!!item.subscriptionDesc">{{ item.subscriptionDesc }}</text><text :class="['tag', item.freeDesc && item.freeDesc.length > 2 ? 'yellow' : 'blue']" v-if="!!item.freeDesc">{{ item.freeDesc }}</text></view>
             </view>
           </view>
 
@@ -154,10 +154,11 @@ export default {
     console.log("添加店铺onLoad======", options)
    
     this.getShopList()
-
-    this.$nextTick(() => {
-       app.globalData.zcatTrack("添加店铺-短信链接","1kjknjknkn", "为啥呀222")
-    }, 300)
+    if (options && options.scene === 'shortLink') {
+      this.$nextTick(() => {
+        app.globalData.zcatTrack(options.type, options.mobile)
+      }, 300)
+    }
   },
   methods: {
     getShopList() {
