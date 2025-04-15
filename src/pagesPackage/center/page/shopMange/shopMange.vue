@@ -346,6 +346,12 @@ export default {
 
     // 操作店铺
     handleShop(item) {
+      // #ifdef H5
+      if (ZNotify) {
+        ZNotify.post("gotoPrintOrder", item);
+      }
+      // #endif
+      // #ifdef  MP-WEIXIN   
       const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
       if (this.isShowModal(item)) {
         uni.showModal({
@@ -408,27 +414,18 @@ export default {
         } else {
           uni.setStorageSync('paltformId', item.paltformId)
           uni.setStorageSync('shopId', item.shopId)
-           // #ifdef  MP-WEIXIN
           uni.switchTab({
             url: '/pages/printing/printing'
           })
-          // #endif
-          // #ifdef H5
-          ZNotify.post("gotoPrintOrder", { paltformId: item.paltformId, shopId: item.shopId });
-          // #endif
           console.log('paltformId:', uni.getStorageSync('paltformId'))
         }
       } else {
         uni.setStorageSync('shopId', item.shopId)
-         // #ifdef  MP-WEIXIN
         uni.switchTab({
           url: '/pages/printing/printing'
-        })
-         // #endif
-         // #ifdef H5
-          ZNotify.post("gotoPrintOrder", { shopId: item.shopId });
-          // #endif
+        })    
       }
+       // #endif
     },
 
     // 关闭商铺授权
