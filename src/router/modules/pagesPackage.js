@@ -439,6 +439,7 @@ export default [
   },
   {
     path: 'center/page/addShop/addShop',
+    h5: true,
     style: {
       navigationBarTitleText: '添加电商店铺',
       navigationBarBackgroundColor: '#fff',
@@ -448,6 +449,7 @@ export default [
   },
   {
     path: 'center/page/shopInstruction/shopInstruction',
+    h5: true,
     style: {
       navigationBarTitleText: '添加电商店铺',
       navigationBarBackgroundColor: '#FFF',
@@ -456,6 +458,7 @@ export default [
   },
   {
     path: 'center/page/shopMange/shopMange',
+    h5: true,
     style: {
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
