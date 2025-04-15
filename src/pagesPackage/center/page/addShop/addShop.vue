@@ -160,6 +160,9 @@ export default {
       }, 300)
     }
   },
+  onPullDownRefresh() {
+    this.getShopList()
+  },
   methods: {
     getShopList() {
       getShopsBaseInfoApi({}).then(res => {
