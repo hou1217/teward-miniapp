@@ -353,9 +353,7 @@ export default {
               title: '温馨提示',
               content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在${item.paltformName}服务市场续订（复制链接，在浏览器打开）`,
               showCancel: true,
-              cancelColor: '#333333',
               cancelText: '我知道了',
-              confirmColor: '#0659EE',
               confirmText: '复制链接',
               success: res => {
                 if (res.confirm) {
@@ -375,9 +373,7 @@ export default {
               title: '温馨提示',
               content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
               showCancel: true,
-              cancelColor: '#333333',
               cancelText: '我知道了',
-              confirmColor: '#0659EE',
               confirmText: '复制链接',
               success: res => {
                 if (res.confirm) {
