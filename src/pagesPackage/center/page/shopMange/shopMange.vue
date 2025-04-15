@@ -62,6 +62,7 @@
     </view>
 
     <!-- 授权弹窗 -->
+    <!-- #ifdef MP-WEIXIN -->
     <van-popup
       :show="authVisible"
       custom-class="popup"
@@ -80,6 +81,7 @@
       </view>
     </van-popup>
     <privacy-pop></privacy-pop>
+    <!-- #endif -->
   </block>
 </template>
 
@@ -154,7 +156,7 @@ export default {
     uni.setNavigationBarTitle({
       title: '电商店铺'
     })
-    this.getShopList()
+   this.getShopList()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -270,8 +272,7 @@ export default {
         pageNumber: this.current,
         isEffective: 1
       }
-      const res = await profileGetMiniAppShops(param)
-
+     const res = await profileGetMiniAppShops(param)
       try {
         if (res.status) {
           const list = res.list || []
