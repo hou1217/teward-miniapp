@@ -122,6 +122,9 @@ export const invokeAuthenticate = (url, params, version) => {
   params.data.unionid = userDto.unionid
   // #endif
   params.method = 'POST'
+  params.header = {
+     'x-dubbo-tag': "kdgjv310810dev",
+  }
 
   // #ifdef MP-WEIXIN
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
