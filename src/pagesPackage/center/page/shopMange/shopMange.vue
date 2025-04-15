@@ -343,7 +343,7 @@ export default {
         url: '/pagesPackage/center/page/addShop/addShop'
       })
     },
-  itemOperationAction = (item) => {
+  itemOperationAction(item) {
     // 查看订单
     const alertArgs = new ZAlertArgs()
     let message = `APP不支持${item.paltformName}电商平台订单操作，请通过电脑端访问中通快递管家网页版进行订单获取与操作（https://vip.zto.com）`
