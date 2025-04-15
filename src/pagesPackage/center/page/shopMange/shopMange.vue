@@ -346,14 +346,12 @@ export default {
     // #ifdef H5
     itemOperationAction(item) {
       // 查看订单
-      let message = `APP不支持${item.paltformName}电商平台订单操作，请通过电脑端访问中通快递管家网页版进行订单获取与操作（https://vip.zto.com）`
       if (item.operate === 1) {
         // 订购过期
         if (item.subscriptionExpireFlag) {
-          message = `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在${item.paltformName}服务市场续订（复制链接，在浏览器打开）`
           uni.showModal({
               title: '温馨提示',
-              content: message,
+              content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在${item.paltformName}服务市场续订（复制链接，在浏览器打开）`,
               showCancel: true,
               cancelColor: '#333333',
               cancelText: '我知道了',
@@ -373,10 +371,9 @@ export default {
         }
         // 授权过期
         if (item.authorizationExpireFlag) {
-          message = `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`
           uni.showModal({
               title: '温馨提示',
-              content: message,
+              content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
               showCancel: true,
               cancelColor: '#333333',
               cancelText: '我知道了',
