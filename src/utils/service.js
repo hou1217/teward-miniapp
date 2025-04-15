@@ -122,6 +122,9 @@ export const invokeAuthenticate = (url, params, version) => {
   params.data.unionid = userDto.unionid
   // #endif
   params.method = 'POST'
+  params.header = {
+     'x-dubbo-tag': "kdgjv310810dev",
+  }
 
   // #ifdef MP-WEIXIN
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
@@ -130,6 +133,7 @@ export const invokeAuthenticate = (url, params, version) => {
     params.header = {
       'content-type': CONTENT_TYPE,
       'X-Token': userDto.xToken,
+     
       // #ifdef MP-WEIXIN
       clientsource: 'miniApp',
       // #endif
@@ -149,6 +153,8 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
+   
+
     if (
       url === `${ENV_CONFIG.baseUrl}/bindEorderAccount` ||
       url === `${ENV_CONFIG.baseUrl}/loginWithAlipay` ||

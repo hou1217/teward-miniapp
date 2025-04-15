@@ -48,7 +48,7 @@
 // pagesPackage/center/page/addShop/addShop.js
 import { getShopsBaseInfoApi } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-const EXPANDED_SHOP = ['TaoBao', 'Pdd', 'LuBan', 'Jd', 'KuaiShou', 'Vdian', 'YouZan', 'ALi1688']
+const EXPANDED_SHOP = ['TaoBao', 'Pdd', 'LuBan', 'Jd', 'KuaiShou', 'ShiPinHao', 'YouZan', 'ALi1688']
 const app = getApp()
 
 export default {
