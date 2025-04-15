@@ -84,6 +84,9 @@
 </template>
 
 <script>
+// #ifdef H5
+import { ZNotify } from '@zto/zmini-sdk'
+// #endif
 import vanPopup from '@/components/popup/index'
 import {
   getShopsBaseInfoApi
@@ -91,7 +94,6 @@ import {
 import { profileGetMiniAppShops, wxGetUserInfo, login } from '@/utils/service'
 import { showToast } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import { ZNotify, ZToast } from "@zto/zmini-sdk";
 
 const app = getApp()
 const helpUrl =
@@ -405,30 +407,26 @@ export default {
         } else {
           uni.setStorageSync('paltformId', item.paltformId)
           uni.setStorageSync('shopId', item.shopId)
-          // #ifdef H5
-          if (ZNotify) {
-            ZNotify.post("gotoPrintOrder", {paltformId: item.paltformId, shopId: item.shopId });
-          }
-          // #endif
-          // #ifdef MP-WEIXIN
+           // #ifdef  MP-WEIXIN
           uni.switchTab({
             url: '/pages/printing/printing'
           })
+          // #endif
+          // #ifdef H5
+          ZNotify.post("gotoPrintOrder", { paltformId: item.paltformId, shopId: item.shopId });
           // #endif
           console.log('paltformId:', uni.getStorageSync('paltformId'))
         }
       } else {
         uni.setStorageSync('shopId', item.shopId)
-        // #ifdef H5
-        if (ZNotify) {
-         ZNotify.post("gotoPrintOrder", {shopId: item.shopId });
-        }
-        // #endif
-        // #ifdef MP-WEIXIN
+         // #ifdef  MP-WEIXIN
         uni.switchTab({
           url: '/pages/printing/printing'
         })
-        // #endif
+         // #endif
+         // #ifdef H5
+          ZNotify.post("gotoPrintOrder", { shopId: item.shopId });
+          // #endif
       }
     },
 
