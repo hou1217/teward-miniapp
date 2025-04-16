@@ -7,7 +7,7 @@
       <view v-if="!!shopInfo.subscriptionDesc && isFreeTrial && shopInfo.renewDiscountDesc">首次关联{{ shopInfo.paltformName || ''}}店铺，可{{ shopInfo.freeDesc }}, 到期<span class="yellowTxt">{{ shopInfo.renewDiscountDesc }}</span>还有<span class="yellowTxt">{{shopInfo.subscriptionDesc}}</span></view>
       <view v-if="!shopInfo.subscriptionDesc && isFreeTrial">首次关联{{ shopInfo.paltformName || ''}}店铺，可{{shopInfo.freeDesc }}, 到期后可续费试用</view>
     </view>
-    <view class="step" :class="shopInfo.jumpPageDesc ? '' : 'flex1'">
+    <view class="step flex1" >
       <view class="stepBox">
         <view class="dot">
           <image
