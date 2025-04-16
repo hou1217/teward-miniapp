@@ -349,6 +349,7 @@ export default {
       if (item.operate === 1) {
         // 订购过期
         if (item.subscriptionExpireFlag) {
+          console.log("1")
           uni.showModal({
               title: '温馨提示',
               content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在${item.paltformName}服务市场续订（复制链接，在浏览器打开）`,
@@ -369,6 +370,7 @@ export default {
         }
         // 授权过期
         if (item.authorizationExpireFlag) {
+           console.log("2")
           uni.showModal({
               title: '温馨提示',
               content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
@@ -387,6 +389,7 @@ export default {
             })
           return
         }
+         console.log("3")
         // 查看订单
         if (ZNotify) {
           ZNotify.post("gotoPrintOrder", item);

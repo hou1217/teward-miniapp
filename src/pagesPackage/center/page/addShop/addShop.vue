@@ -29,7 +29,7 @@
             <image class="shopLogo" :src="item.shopLogoForApp"></image>
             <view class="shopDetail">
               <view class="shopName">{{ item.paltformName }}</view>
-              <view><text class="tag red" v-if="!!item.renewDiscountDesc">{{ item.renewDiscountDesc }}</text><text class="tag yellow" v-if="!!item.subscriptionDesc">{{ item.subscriptionDesc }}</text><text :class="['tag', item.paltformId === 'TaoBaoAgent' ? 'yellow' : 'blue']" v-if="!!item.freeDesc && item.paltformId !== 'LuBanAgent'">{{ item.freeDesc }}</text></view>
+              <view><text class="tag red" v-if="!!item.renewDiscountDesc">{{ item.renewDiscountDesc }}</text><text class="tag yellow" v-if="!!item.subscriptionDesc">{{ item.subscriptionDesc }}</text><text :class="['tag', item.paltformId === 'TaoBaoAgent' ? 'yellow' : 'blue']" v-if="!!item.freeDesc && (item.freeDesc.length <= 2 || item.paltformId === 'TaoBaoAgent')">{{ item.freeDesc }}</text></view>
             </view>
           </view>
 
