@@ -344,7 +344,7 @@ export default {
         url: '/pagesPackage/center/page/addShop/addShop'
       })
     },
-    showDialog(shop) {
+    showDialog(shop, item) {
       uni.showModal({
         title: '温馨提示',
         content: shop[0].jumpPageDesc,
@@ -357,7 +357,7 @@ export default {
           if (res.confirm) {
           } else if (res.cancel) {
             uni.setClipboardData({
-              data: shop[0].authorizationUrl
+              data: item.authorizationUrl
             })
             // console.log('用户点击取消')
           }
@@ -388,7 +388,7 @@ export default {
                 }
               }
             })
-          } else if (item.accessTokenExpired) {
+          } else if (item.authorizationExpireFlag) {
             uni.showModal({
               title: '温馨提示',
               content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
@@ -408,10 +408,10 @@ export default {
               }
             })
           } else {
-            this.showDialog(shop)
+            this.showDialog(shop, item)
           }
         } else {
-          this.showDialog(shop)
+          this.showDialog(shop, item)
         }
       } else {
          uni.setStorageSync('shopId', item.shopId)
