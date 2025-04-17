@@ -62,6 +62,7 @@
     </view>
 
     <!-- 授权弹窗 -->
+    <!-- #ifdef MP-WEIXIN -->
     <van-popup
       :show="authVisible"
       custom-class="popup"
@@ -80,14 +81,16 @@
       </view>
     </van-popup>
     <privacy-pop></privacy-pop>
+    <!-- #endif -->
   </block>
 </template>
 
 <script>
+// #ifdef H5
+import { ZNotify } from '@zto/zmini-sdk'
+// #endif
 import vanPopup from '@/components/popup/index'
-import {
-  getShopsBaseInfoApi
-} from '@/api/print/print'
+import { getShopsBaseInfoApi } from '@/api/print/print'
 import { profileGetMiniAppShops, wxGetUserInfo, login } from '@/utils/service'
 import { showToast } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -115,6 +118,7 @@ export default {
 
       shopLogo: {
         LocalOffline: 'https://fscdn.zto.com/fs21/M03/A4/9F/CgRRhGOJWxaAMZVrAAAOpe0JM74458.png',
+        JB: 'https://fscdn.zto.com/fs21/M03/A4/9F/CgRRhGOJWxaAMZVrAAAOpe0JM74458.png',
         // Jd: 'https://fscdn.zto.com/fs21/M01/0E/20/CgRRhWMr0DGAU_BxAAAKsPaHXgM403.png',
         // TaoBao: 'https://fscdn.zto.com/fs8/M01/A2/70/CgRUnWOGx0aAbk4rAAAVRG6OXTk053.png',
         // Tmall: 'https://fscdn.zto.com/fs8/M01/A2/70/CgRUnWOGx0aAbk4rAAAVRG6OXTk053.png',
@@ -268,7 +272,6 @@ export default {
         isEffective: 1
       }
       const res = await profileGetMiniAppShops(param)
-
       try {
         if (res.status) {
           const list = res.list || []
@@ -339,81 +342,86 @@ export default {
         url: '/pagesPackage/center/page/addShop/addShop'
       })
     },
-
+    showDialog(item) {
+      const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
+      uni.showModal({
+        title: '温馨提示',
+        content: shop[0].jumpPageDesc,
+        showCancel: true,
+        cancelColor: '#333333',
+        cancelText: '复制',
+        confirmColor: '#0659EE',
+        confirmText: '确定',
+        success: res => {
+          if (res.cancel) {
+            uni.setClipboardData({
+              data: item.authorizationUrl
+            })
+            // console.log('用户点击取消')
+          }
+        }
+      })
+    },
     // 操作店铺
     handleShop(item) {
-      const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
       if (this.isShowModal(item)) {
-        uni.showModal({
-          title: '温馨提示',
-          content: shop[0].jumpPageDesc,
-          showCancel: true,
-          cancelColor: '#333333',
-          cancelText: '复制',
-          confirmColor: '#0659EE',
-          confirmText: '确定',
-          success: res => {
-            if (res.confirm) {
-            } else if (res.cancel) {
-              uni.setClipboardData({
-                data: item.authorizationUrl
-              })
-              // console.log('用户点击取消')
-            }
+        if (item.paltformId == 'TaoBao' || item.paltformId == 'Tmall') {
+          if (item.subscriptionExpireFlag) {
+            uni.showModal({
+              title: '温馨提示',
+              content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
+              showCancel: true,
+              cancelColor: '#333333',
+              cancelText: '我知道了',
+              confirmColor: '#0659EE',
+              confirmText: '复制链接',
+              success: res => {
+                if (res.confirm) {
+                  uni.setClipboardData({
+                    data: item.subscriptionUrl
+                  })
+                } else if (res.cancel) {
+                  // console.log('用户点击取消')
+                }
+              }
+            })
+          } else if (item.authorizationExpireFlag) {
+            uni.showModal({
+              title: '温馨提示',
+              content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
+              showCancel: true,
+              cancelColor: '#333333',
+              cancelText: '我知道了',
+              confirmColor: '#0659EE',
+              confirmText: '复制链接',
+              success: res => {
+                if (res.confirm) {
+                  uni.setClipboardData({
+                    data: item.authorizationUrl
+                  })
+                } else if (res.cancel) {
+                  // console.log('用户点击取消')
+                }
+              }
+            })
+          } else {
+            this.showDialog(item)
           }
-        })
-      } else if (item.paltformId == 'TaoBao' || item.paltformId == 'Tmall') {
-        if (item.subscriptionExpireFlag) {
-          uni.showModal({
-            title: '温馨提示',
-            content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
-            showCancel: true,
-            cancelColor: '#333333',
-            cancelText: '我知道了',
-            confirmColor: '#0659EE',
-            confirmText: '复制链接',
-            success: res => {
-              if (res.confirm) {
-                uni.setClipboardData({
-                  data: item.subscriptionUrl
-                })
-              } else if (res.cancel) {
-                // console.log('用户点击取消')
-              }
-            }
-          })
-        } else if (item.accessTokenExpired) {
-          uni.showModal({
-            title: '温馨提示',
-            content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
-            showCancel: true,
-            cancelColor: '#333333',
-            cancelText: '我知道了',
-            confirmColor: '#0659EE',
-            confirmText: '复制链接',
-            success: res => {
-              if (res.confirm) {
-                uni.setClipboardData({
-                  data: item.authorizationUrl
-                })
-              } else if (res.cancel) {
-                // console.log('用户点击取消')
-              }
-            }
-          })
         } else {
-          uni.setStorageSync('paltformId', item.paltformId)
-          uni.setStorageSync('shopId', item.shopId)
-          uni.switchTab({
-            url: '/pages/printing/printing'
-          })
-          console.log('paltformId:', uni.getStorageSync('paltformId'))
+          this.showDialog(item)
         }
       } else {
         uni.setStorageSync('shopId', item.shopId)
+        // #ifdef  MP-WEIXIN
         uni.switchTab({
           url: '/pages/printing/printing'
         })
+        // #endif
+        // #ifdef H5
+        if (ZNotify) {
+          ZNotify.post('gotoPrintOrder', item)
+        }
+        // #endif
       }
     },
 
