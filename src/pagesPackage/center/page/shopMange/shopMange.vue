@@ -90,9 +90,7 @@
 import { ZNotify } from '@zto/zmini-sdk'
 // #endif
 import vanPopup from '@/components/popup/index'
-import {
-  getShopsBaseInfoApi
-} from '@/api/print/print'
+import { getShopsBaseInfoApi } from '@/api/print/print'
 import { profileGetMiniAppShops, wxGetUserInfo, login } from '@/utils/service'
 import { showToast } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -157,7 +155,7 @@ export default {
     uni.setNavigationBarTitle({
       title: '电商店铺'
     })
-   this.getShopList()
+    this.getShopList()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -273,7 +271,7 @@ export default {
         pageNumber: this.current,
         isEffective: 1
       }
-     const res = await profileGetMiniAppShops(param)
+      const res = await profileGetMiniAppShops(param)
       try {
         if (res.status) {
           const list = res.list || []
@@ -344,7 +342,8 @@ export default {
         url: '/pagesPackage/center/page/addShop/addShop'
       })
     },
-    showDialog(shop, item) {
+    showDialog(item) {
+      const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
       uni.showModal({
         title: '温馨提示',
         content: shop[0].jumpPageDesc,
@@ -354,8 +353,7 @@ export default {
         confirmColor: '#0659EE',
         confirmText: '确定',
         success: res => {
-          if (res.confirm) {
-          } else if (res.cancel) {
+          if (res.cancel) {
             uni.setClipboardData({
               data: item.authorizationUrl
             })
@@ -366,7 +364,6 @@ export default {
     },
     // 操作店铺
     handleShop(item) {
-      const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
       if (this.isShowModal(item)) {
         if (item.paltformId == 'TaoBao' || item.paltformId == 'Tmall') {
           if (item.subscriptionExpireFlag) {
@@ -408,23 +405,23 @@ export default {
               }
             })
           } else {
-            this.showDialog(shop, item)
+            this.showDialog(item)
           }
         } else {
-          this.showDialog(shop, item)
+          this.showDialog(item)
         }
       } else {
-         uni.setStorageSync('shopId', item.shopId)
-          // #ifdef  MP-WEIXIN   
-          uni.switchTab({
-            url: '/pages/printing/printing'
-          })   
-          // #endif 
-          // #ifdef H5
-          if (ZNotify) {
-            ZNotify.post("gotoPrintOrder", item);
-          }
-          // #endif 
+        uni.setStorageSync('shopId', item.shopId)
+        // #ifdef  MP-WEIXIN
+        uni.switchTab({
+          url: '/pages/printing/printing'
+        })
+        // #endif
+        // #ifdef H5
+        if (ZNotify) {
+          ZNotify.post('gotoPrintOrder', item)
+        }
+        // #endif
       }
     },
 
