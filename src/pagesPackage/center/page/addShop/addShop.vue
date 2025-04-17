@@ -19,7 +19,7 @@
           <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
         </view>
       </view>
-      <view class="expand-arrow" v-if="hideShop.length" @tap="handlerExpandShop">更多店铺 <image src="https://fscdn.zto.com/fs41/M01/A8/64/CgRReWc9nHmAcTSNAAABVzU4zcA189.png" :class="['arrow',show ? 'transform' : '']"/></view>
+      <view class="expand-arrow" v-if="hideShop.length" @tap="handlerExpandShop">更多平台 <image src="https://fscdn.zto.com/fs41/M01/A8/64/CgRReWc9nHmAcTSNAAABVzU4zcA189.png" :class="['arrow',show ? 'transform' : '']"/></view>
       <view v-if="!show" class="hideShopLogo" @tap="handlerExpandShop">
         <image class="shopLogo" v-for="(item, index) in hideShop" :key="index" :src="item.shopLogoForApp"></image>
       </view>
@@ -251,8 +251,8 @@ export default {
   display: inline-block;
 }
 .tag {
-  font-size: 18rpx;
-  padding: 4rpx 10rpx;
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
   border-radius: 8rpx;
   margin-right: 15rpx;
 
