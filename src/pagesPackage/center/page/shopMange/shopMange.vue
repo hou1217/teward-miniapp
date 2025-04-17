@@ -344,39 +344,58 @@ export default {
         url: '/pagesPackage/center/page/addShop/addShop'
       })
     },
-    // #ifdef H5
-    itemOperationAction(item) {
-      // 查看订单
-      if (item.operate === 1) {
-        // 订购过期
-        if (item.subscriptionExpireFlag) {
-          console.log("1")
-          uni.showModal({
+    showDialog(shop) {
+      uni.showModal({
+        title: '温馨提示',
+        content: shop[0].jumpPageDesc,
+        showCancel: true,
+        cancelColor: '#333333',
+        cancelText: '复制',
+        confirmColor: '#0659EE',
+        confirmText: '确定',
+        success: res => {
+          if (res.confirm) {
+          } else if (res.cancel) {
+            uni.setClipboardData({
+              data: item.authorizationUrl
+            })
+            // console.log('用户点击取消')
+          }
+        }
+      })
+    },
+    // 操作店铺
+    handleShop(item) {
+      const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
+      if (this.isShowModal(item)) {
+        if (item.paltformId == 'TaoBao' || item.paltformId == 'Tmall') {
+          if (item.subscriptionExpireFlag) {
+            uni.showModal({
               title: '温馨提示',
-              content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在${item.paltformName}服务市场续订（复制链接，在浏览器打开）`,
+              content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
               showCancel: true,
+              cancelColor: '#333333',
               cancelText: '我知道了',
+              confirmColor: '#0659EE',
               confirmText: '复制链接',
               success: res => {
                 if (res.confirm) {
                   uni.setClipboardData({
-                    data: item.authorizationUrl
+                    data: item.subscriptionUrl
                   })
                 } else if (res.cancel) {
                   // console.log('用户点击取消')
                 }
               }
             })
-          return
-        }
-        // 授权过期
-        if (item.authorizationExpireFlag) {
-           console.log("2")
-          uni.showModal({
+          } else if (item.accessTokenExpired) {
+            uni.showModal({
               title: '温馨提示',
               content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
               showCancel: true,
+              cancelColor: '#333333',
               cancelText: '我知道了',
+              confirmColor: '#0659EE',
               confirmText: '复制链接',
               success: res => {
                 if (res.confirm) {
@@ -388,97 +407,25 @@ export default {
                 }
               }
             })
-          return
-        }
-         console.log("3")
-        // 查看订单
-        if (ZNotify) {
-          ZNotify.post("gotoPrintOrder", item);
-        }
-        return
-      }
-    },
-   // #endif
-    // 操作店铺
-    handleShop(item) {
-      // #ifdef H5
-      this.itemOperationAction(item)
-      // #endif
-      // #ifdef  MP-WEIXIN   
-      const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
-      if (this.isShowModal(item)) {
-        uni.showModal({
-          title: '温馨提示',
-          content: shop[0].jumpPageDesc,
-          showCancel: true,
-          cancelColor: '#333333',
-          cancelText: '复制',
-          confirmColor: '#0659EE',
-          confirmText: '确定',
-          success: res => {
-            if (res.confirm) {
-            } else if (res.cancel) {
-              uni.setClipboardData({
-                data: item.authorizationUrl
-              })
-              // console.log('用户点击取消')
-            }
+          } else {
+            this.showDialog(shop)
           }
-        })
-      } else if (item.paltformId == 'TaoBao' || item.paltformId == 'Tmall') {
-        if (item.subscriptionExpireFlag) {
-          uni.showModal({
-            title: '温馨提示',
-            content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
-            showCancel: true,
-            cancelColor: '#333333',
-            cancelText: '我知道了',
-            confirmColor: '#0659EE',
-            confirmText: '复制链接',
-            success: res => {
-              if (res.confirm) {
-                uni.setClipboardData({
-                  data: item.subscriptionUrl
-                })
-              } else if (res.cancel) {
-                // console.log('用户点击取消')
-              }
-            }
-          })
-        } else if (item.accessTokenExpired) {
-          uni.showModal({
-            title: '温馨提示',
-            content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
-            showCancel: true,
-            cancelColor: '#333333',
-            cancelText: '我知道了',
-            confirmColor: '#0659EE',
-            confirmText: '复制链接',
-            success: res => {
-              if (res.confirm) {
-                uni.setClipboardData({
-                  data: item.authorizationUrl
-                })
-              } else if (res.cancel) {
-                // console.log('用户点击取消')
-              }
-            }
-          })
         } else {
-          uni.setStorageSync('paltformId', item.paltformId)
-          uni.setStorageSync('shopId', item.shopId)
-          uni.switchTab({
-            url: '/pages/printing/printing'
-          })
-          console.log('paltformId:', uni.getStorageSync('paltformId'))
+          this.showDialog(shop)
         }
       } else {
-        uni.setStorageSync('shopId', item.shopId)
-        uni.switchTab({
-          url: '/pages/printing/printing'
-        })    
+         uni.setStorageSync('shopId', item.shopId)
+          // #ifdef  MP-WEIXIN   
+          uni.switchTab({
+            url: '/pages/printing/printing'
+          })   
+          // #endif 
+          // #ifdef H5
+          if (ZNotify) {
+            ZNotify.post("gotoPrintOrder", item);
+          }
+          // #endif 
       }
-       // #endif
     },
 
     // 关闭商铺授权
