@@ -62,6 +62,7 @@
     </view>
 
     <!-- 授权弹窗 -->
+    <!-- #ifdef MP-WEIXIN -->
     <van-popup
       :show="authVisible"
       custom-class="popup"
@@ -80,10 +81,14 @@
       </view>
     </van-popup>
     <privacy-pop></privacy-pop>
+    <!-- #endif -->
   </block>
 </template>
 
 <script>
+// #ifdef H5
+import { ZNotify } from '@zto/zmini-sdk'
+// #endif
 import vanPopup from '@/components/popup/index'
 import {
   getShopsBaseInfoApi
@@ -151,7 +156,7 @@ export default {
     uni.setNavigationBarTitle({
       title: '电商店铺'
     })
-    this.getShopList()
+   this.getShopList()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -267,8 +272,7 @@ export default {
         pageNumber: this.current,
         isEffective: 1
       }
-      const res = await profileGetMiniAppShops(param)
-
+     const res = await profileGetMiniAppShops(param)
       try {
         if (res.status) {
           const list = res.list || []
@@ -339,9 +343,67 @@ export default {
         url: '/pagesPackage/center/page/addShop/addShop'
       })
     },
-
+    // #ifdef H5
+    itemOperationAction(item) {
+      // 查看订单
+      if (item.operate === 1) {
+        // 订购过期
+        if (item.subscriptionExpireFlag) {
+          console.log("1")
+          uni.showModal({
+              title: '温馨提示',
+              content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在${item.paltformName}服务市场续订（复制链接，在浏览器打开）`,
+              showCancel: true,
+              cancelText: '我知道了',
+              confirmText: '复制链接',
+              success: res => {
+                if (res.confirm) {
+                  uni.setClipboardData({
+                    data: item.authorizationUrl
+                  })
+                } else if (res.cancel) {
+                  // console.log('用户点击取消')
+                }
+              }
+            })
+          return
+        }
+        // 授权过期
+        if (item.authorizationExpireFlag) {
+           console.log("2")
+          uni.showModal({
+              title: '温馨提示',
+              content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
+              showCancel: true,
+              cancelText: '我知道了',
+              confirmText: '复制链接',
+              success: res => {
+                if (res.confirm) {
+                  uni.setClipboardData({
+                    data: item.authorizationUrl
+                  })
+                } else if (res.cancel) {
+                  // console.log('用户点击取消')
+                }
+              }
+            })
+          return
+        }
+         console.log("3")
+        // 查看订单
+        if (ZNotify) {
+          ZNotify.post("gotoPrintOrder", item);
+        }
+        return
+      }
+    },
+   // #endif
     // 操作店铺
     handleShop(item) {
+      // #ifdef H5
+      this.itemOperationAction(item)
+      // #endif
+      // #ifdef  MP-WEIXIN   
       const shop = this.shopList.filter(i => i.paltformId === item.paltformId)
       if (this.isShowModal(item)) {
         uni.showModal({
@@ -413,8 +475,9 @@ export default {
         uni.setStorageSync('shopId', item.shopId)
         uni.switchTab({
           url: '/pages/printing/printing'
-        })
+        })    
       }
+       // #endif
     },
 
     // 关闭商铺授权

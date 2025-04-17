@@ -1,7 +1,13 @@
 <template>
   <view class="container">
-    <view class="remark">{{ getRemark() }}</view>
-    <view class="step" :class="shopInfo.jumpPageDesc ? '' : 'flex1'">
+    <view class="remark" >
+      <view v-if="shopInfo.freeDesc === '免费'">关联{{shopInfo.paltformName || ''}}店铺,<span class="yellowTxt">可一直免费使用</span></view>
+      <view v-if="!!shopInfo.subscriptionDesc && !isFreeTrial">关联{{shopInfo.paltformName || ''}}店铺，<span class="yellowTxt">{{ shopInfo.subscriptionDesc }}</span>，到期<span class="yellowTxt">{{shopInfo.renewDiscountDesc}}</span></view>
+      <view v-if="!!shopInfo.subscriptionDesc && isFreeTrial && !shopInfo.renewDiscountDesc">首次关联{{shopInfo.paltformName || ''}}店铺，可{{ shopInfo.freeDesc }}, 到期续费<span class="yellowTxt">{{ shopInfo.subscriptionDesc }}</span></view>
+      <view v-if="!!shopInfo.subscriptionDesc && isFreeTrial && shopInfo.renewDiscountDesc">首次关联{{ shopInfo.paltformName || ''}}店铺，可{{ shopInfo.freeDesc }}, 到期<span class="yellowTxt">{{ shopInfo.renewDiscountDesc }}</span>还有<span class="yellowTxt">{{shopInfo.subscriptionDesc}}</span></view>
+      <view v-if="!shopInfo.subscriptionDesc && isFreeTrial">首次关联{{ shopInfo.paltformName || ''}}店铺，可{{shopInfo.freeDesc }}, 到期后可续费试用</view>
+    </view>
+    <view class="step flex1" >
       <view class="stepBox">
         <view class="dot">
           <image
@@ -35,7 +41,7 @@
             class="dot-top"
             src="https://fscdn.zto.com/fs8/M03/8A/A4/CgRRcWOIe8KAUm9HAAABZz1RNW8849.png"
           ></image>
-          <view v-if="!shopInfo.jumpPageDesc" class="dot-middle">
+          <view  class="dot-middle">
             <view class="dot-point"></view>
             <view class="dot-point"></view>
             <view class="dot-point"></view>
@@ -45,7 +51,7 @@
         <view class="stepCon">登录{{ shopInfo.paltformName }}账号授权快递管家</view>
       </view>
 
-      <view v-if="!shopInfo.jumpPageDesc" class="stepBox">
+      <view class="stepBox">
         <view class="dot">
           <image
             mode="aspectFit"
@@ -57,10 +63,7 @@
         <view class="stepCon">进入“打单-待打印”列表，同步订单进行打印</view>
       </view>
     </view>
-    <view v-if="shopInfo.jumpPageDesc" class="tips">
-      温馨提示：
-      {{ shopInfo.jumpPageDesc }}
-    </view>
+   
     <privacy-pop></privacy-pop>
   </view>
 </template>
@@ -82,7 +85,13 @@ export default {
       APPsecret: null,
       lubanShopKey: null,
       lubanShopName: null,
-      remark: ''
+      remark: '',
+      getRemark: '<view>dsds</view>'
+    }
+  },
+  computed: {
+    isFreeTrial() {
+      return this.shopInfo && this.shopInfo.freeDesc && this.shopInfo.freeDesc.length > 2
     }
   },
   async onLoad(options) {
@@ -109,12 +118,7 @@ export default {
         }
       })
     },
-    getRemark() {
-      if (this.shopInfo.freeDesc === '免费') {
-        return `关联${this.shopInfo.paltformName}店铺，可一直免费使用`
-      }
-      return `首次关联${this.shopInfo.paltformName}店铺，可${this.shopInfo.freeDesc}，到期后可续费使用`
-    },
+   
     // 复制链接
     copyLink() {
       console.log('link: ', this.shopInfo.authorizationUrl)
@@ -358,5 +362,8 @@ export default {
   height: 94rpx;
   box-shadow: 0px -1px 0px 0px rgba(230, 230, 230, 1);
   padding-left: 6rpx;
+}
+.yellowTxt {
+  color: #FF9900;
 }
 </style>
