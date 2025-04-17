@@ -357,7 +357,7 @@ export default {
           if (res.confirm) {
           } else if (res.cancel) {
             uni.setClipboardData({
-              data: item.authorizationUrl
+              data: shop[0].authorizationUrl
             })
             // console.log('用户点击取消')
           }
