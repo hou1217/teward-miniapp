@@ -162,6 +162,7 @@ export default {
    */
   onShow() {
     this.state.bindShopSwitch = app.globalData.store.getters.bindShopSwitch
+    console.log('=====show====', app.globalData.store.getters)
     this.onShowClone3389()
   },
   /**
