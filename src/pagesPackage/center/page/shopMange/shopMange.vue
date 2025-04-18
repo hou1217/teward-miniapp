@@ -40,9 +40,17 @@
         <view>电商平台导入订单说明</view>
       </view>
 
+      <!-- #ifdef MP-WEIXIN -->
       <view v-if="state.bindShopSwitch" class="addShop">
         <button class="addBtn" type="primary" @tap="addShop">添加电商平台店铺</button>
       </view>
+      <!-- #endif -->
+
+      <!-- #ifdef H5 -->
+      <view class="addShop">
+        <button class="addBtn" type="primary" @tap="addShop">添加电商平台店铺</button>
+      </view>
+      <!-- #endif -->
 
       <van-popup
         :show="shopAuth"
@@ -87,7 +95,7 @@
 
 <script>
 // #ifdef H5
-import { ZNotify } from '@zto/zmini-sdk'
+import { ZNotify, ZLink } from '@zto/zmini-sdk'
 // #endif
 import vanPopup from '@/components/popup/index'
 import { getShopsBaseInfoApi } from '@/api/print/print'
@@ -162,6 +170,7 @@ export default {
    */
   onShow() {
     this.state.bindShopSwitch = app.globalData.store.getters.bindShopSwitch
+    console.log('=====show====', app.globalData.store.getters)
     this.onShowClone3389()
   },
   /**
@@ -449,9 +458,16 @@ export default {
 
     // 导入订单说明跳转
     linkToImportOrder() {
+      // #ifdef H5
+      ZLink.open({
+        url: helpUrl
+      })
+      // #endif
+      // #ifdef  MP-WEIXIN
       uni.navigateTo({
         url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
       })
+      // #endif
     },
 
     touchmove() {
