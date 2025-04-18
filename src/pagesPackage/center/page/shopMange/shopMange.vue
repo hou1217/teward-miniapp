@@ -87,7 +87,7 @@
 
 <script>
 // #ifdef H5
-import { ZNotify } from '@zto/zmini-sdk'
+import { ZNotify, ZLink } from '@zto/zmini-sdk'
 // #endif
 import vanPopup from '@/components/popup/index'
 import { getShopsBaseInfoApi } from '@/api/print/print'
@@ -449,9 +449,16 @@ export default {
 
     // 导入订单说明跳转
     linkToImportOrder() {
+      // #ifdef H5
+      ZLink.open({
+        url: helpUrl
+      })
+      // #endif
+      // #ifdef  MP-WEIXIN
       uni.navigateTo({
         url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
       })
+      // #endif
     },
 
     touchmove() {
