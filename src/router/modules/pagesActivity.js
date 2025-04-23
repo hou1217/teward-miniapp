@@ -178,5 +178,13 @@ export default [
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }
+  },
+  {
+    path: 'activityQuoteList/index',
+    style: {
+      navigationBarTitleText: '活动报价表',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
   }
 ]
