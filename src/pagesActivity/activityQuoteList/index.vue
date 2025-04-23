@@ -45,31 +45,54 @@
           </view>
           <view class="table-content">
             <view v-for="(item, index) in list" :key="index" class="table-row">
-              <view class="table-col ">{{ item.addr }}</view>
-              <view class="table-col">{{ item.a }}</view>
-              <view class="table-col">{{ item.b }}</view>
-              <view class="table-col">{{ item.c }}</view>
-              <view class="table-col">{{ item.d }}</view>
-              <view class="table-col">{{ item.e }}</view>
+              <view class="table-col " :class="{ bgColor: index % 2 === 1 }">{{ item.addr }}</view>
+              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.a }}</view>
+              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.b }}</view>
+              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.c }}</view>
+              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.d }}</view>
+              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.e }}</view>
+              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.f }}</view>
+              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.f }}</view>
             </view>
           </view>
         </view>
       </scroll-view>
     </view>
-    <view v-if="showBtn" class="page-footer">
+    <view v-if="showBtn" class="page-footer" @click="onopenModal">
       <view class="signbtn">立即参与</view>
     </view>
+    <van-popup
+      :show="popupVisible"
+      custom-class="popup"
+      position="center"
+      @close="onCloseAuthPopup"
+      @click-overlay="onCloseAuthPopup"
+    >
+      <view class="popUp-container">
+        <view class="popUp-title">推荐人工号</view>
+        <view class="popUp-content"
+          >确定参加“中通优惠寄活动”若有推荐人，可填写推荐人的中通工号；若无，可不填直接参与活动</view
+        >
+        <input v-model="number" class="uni-input" placeholder="输入推荐人工号，如无可不填" />
+        <view class="popUp-btn" @click="onSignUp">立即参与</view>
+      </view>
+    </van-popup>
   </view>
 </template>
 
 <script>
+import vanPopup from '@/components/popup/index'
 // 逻辑代码
 export default {
   name: 'activityQuoteList',
-  components: {},
+  components: {
+    vanPopup
+  },
   data() {
     return {
       showBtn: true,
+      popupVisible: false,
+      number: '',
       list: [
         {
           addr: '安徽.合肥',
@@ -77,7 +100,8 @@ export default {
           b: 5.1,
           c: 5.1,
           d: 5.1,
-          e: 5.1
+          e: 5.1,
+          f: 1
         },
         {
           addr: '安徽.合肥',
@@ -85,7 +109,8 @@ export default {
           b: 5.1,
           c: 5.1,
           d: 5.1,
-          e: 5.1
+          e: 5.1,
+          f: 1
         },
         {
           addr: '安徽.合肥',
@@ -93,12 +118,23 @@ export default {
           b: 5.1,
           c: 5.1,
           d: 5.1,
-          e: 5.1
+          e: 5.1,
+          f: 1
         }
       ]
     }
   },
-  methods: {}
+  computed: {},
+  methods: {
+    onCloseAuthPopup() {
+      this.popupVisible = false
+      this.number = ''
+    },
+    onSignUp() {},
+    onopenModal() {
+      this.popupVisible = true
+    }
+  }
 }
 </script>
 
@@ -235,7 +271,11 @@ export default {
       flex-shrink: 0;
     }
   }
-  .table-content > .table-row:nth-child(2n) {
+  .table-content .table-row:nth-child(2n) {
+    // background-color: #f9fafb;
+  }
+
+  .bgColor {
     background-color: #f9fafb;
   }
 
@@ -266,6 +306,49 @@ export default {
     line-height: 88rpx;
     text-align: center;
     margin-top: 19rpx;
+  }
+  .popUp-container {
+    width: 630rpx;
+    height: 540rpx;
+    background-color: #ffffff;
+    border-radius: 16rpx;
+    padding: 40rpx 60rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .popUp-title {
+    color: #1f2835;
+    font-size: 32rpx;
+    font-weight: 500;
+  }
+  .popUp-content {
+    margin: 30rpx 0;
+    color: #1f2835;
+    font-size: 30rpx;
+    text-align: center;
+  }
+  .uni-input {
+    width: 538rpx;
+    height: 112rpx;
+    background-color: #f2f3f5;
+    border-radius: 20rpx;
+    text-align: center;
+  }
+  .popUp-btn {
+    width: 418rpx;
+    height: 84rpx;
+    border: 2rpx solid #006aff;
+    border-radius: 44rpx;
+    font-family: PingFang SC;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 38px;
+    text-align: center;
+    letter-spacing: normal;
+    color: #006aff;
+    margin-top: 37rpx;
   }
 }
 </style>
