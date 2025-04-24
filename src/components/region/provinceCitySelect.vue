@@ -19,7 +19,7 @@
           <view class="box-di">
             <swiper class="swiper" :current="currentIndex" @change="swiperChange">
               <swiper-item
-                v-for="(swiper_item, swiper_index) in dataList"
+                v-for="(swiper_item, swiper_index) in dataList.slice(0, depth)"
                 :key="swiper_index"
                 :disable-touch="true"
                 catchtouchmove="stopTouchMove"
@@ -40,6 +40,7 @@
                           v-for="(subitem, subIndex) in hotList"
                           :key="subIndex"
                           class="hot-list-item"
+                          :class="hotSelectIndex === subIndex && !codeList.length ? 'hot-list-item-active' : ''"
                           @tap="choiceHotCity(subIndex)"
                           >{{ subitem.text }}</view
                         >
@@ -129,7 +130,7 @@ export default {
       cityAreaArray: [],
       selectIndexArr: [],
       indicatorStyleLeft: 76,
-
+      hotSelectIndex: undefined,
       currentIdex: null, // 当前索引
       currentScrollIntoView: '', // 位移元素(由于跳转元素不在一个页面中，再加上uni不能动态slot) 故用scrollTop替代
       scrollTop: 0,
@@ -236,6 +237,10 @@ export default {
     choiceHotCity(subIndex) {
       this.$emit('selectHotCity', subIndex)
       this.close()
+      this.hotSelectIndex = subIndex
+      this.selectIndexArr = []
+      this.dataList = ['请选择']
+      this.codeList = []
       // const cityObj = this.hotList[subIndex]
       // // console.log('--cityObj:', cityObj)
       // this.findProviceCity(cityObj)
@@ -400,6 +405,9 @@ export default {
     address_item_click0(swiper_index, index, idex) {
       console.log('address_item_click0====', swiper_index, index, idex)
       this.selectIndexArr.splice(swiper_index, 5, [index, idex])
+
+      this.hotSelectIndex = undefined
+
       // 判断当前是否为最下一级
       if (swiper_index === 0) {
         // 第一级
@@ -424,6 +432,10 @@ export default {
           this.currentIndex = 1
           this.changeIndicator(1)
         }, 50)
+        if (this.depth <= 1) {
+          this.$emit('selectAddress', { text: this.dataList, code: this.codeList })
+          this.close()
+        }
       } else {
         if (index === '') {
           this.dataList.splice(swiper_index, 5, '全部')
@@ -442,6 +454,16 @@ export default {
           this.timeoutIdFive = setTimeout(() => {
             this.close()
           }, 200)
+        } else {
+          const swiperObj = this.cityAreaArray[swiper_index]
+          const curObj = swiperObj[index]
+          const currentObj = curObj.data[idex]
+
+          // 无论是否有子项都直接返回
+          this.dataList.splice(swiper_index, 1, currentObj.text)
+          this.codeList.splice(swiper_index, 1, currentObj.value)
+          this.$emit('selectAddress', { text: this.dataList, code: this.codeList })
+          this.close()
           return
         }
         const swiperObj = this.cityAreaArray[swiper_index]
@@ -674,6 +696,10 @@ export default {
             text-align: center;
             color: #5c626c;
             font-size: 26rpx;
+          }
+          .hot-list-item-active {
+            background: #e6f0ff;
+            color: #006aff;
           }
           .hot-list-item:nth-child(4n + 1),
           .hot-list-item:nth-child(4n + 2),

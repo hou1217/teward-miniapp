@@ -271,6 +271,7 @@ export default {
         }
       })
     },
+    // eslint-disable-next-line no-dupe-keys, vue/no-dupe-keys
     selectHotCity(e) {
       this.address = this.hotList[e].label
       this.selectIndex = ''
@@ -280,6 +281,7 @@ export default {
         districtCode: this.hotList[e].districtCode,
         streetCode: this.hotList[e].streetCode
       }
+      console.log('热门城市', this.addressForm)
       this.getList()
     },
     selectAddress(e) {
