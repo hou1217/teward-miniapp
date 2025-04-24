@@ -4,7 +4,10 @@
       >根据您每日同一地址+取件类型产生的寄件数量（以当天业务员实际揽收的包裹数量为准），匹配对应单量梯队价格</view
     >
     <view :class="['page-container', showBtn && 'paddingBottom']">
-      <view class="city-select"><view class="select-text">江苏省 苏州市 </view><span :class="'triangle'"></span></view>
+      <view class="city-select" @click="onChooseRegion"
+        ><view class="select-text">{{ address || '请选择省市' }}</view
+        ><span :class="'triangle'"></span
+      ></view>
       <view class="page-tab-view">
         <view class="page-tab left">
           <img
@@ -77,22 +80,108 @@
         <view class="popUp-btn" @click="onSignUp">立即参与</view>
       </view>
     </van-popup>
+    <province-city-select
+      ref="choiceAddress"
+      :hotList="hotList"
+      :depth="2"
+      @selectHotCity="selectHotCity"
+      @selectAddress="selectAddress"
+    ></province-city-select>
   </view>
 </template>
 
 <script>
 import vanPopup from '@/components/popup/index'
+import provinceCitySelect from '@/components/region/provinceCitySelect'
+import { cannotArriveListMini } from '@/api/print/print'
 // 逻辑代码
 export default {
   name: 'activityQuoteList',
   components: {
-    vanPopup
+    vanPopup,
+    provinceCitySelect
   },
   data() {
     return {
       showBtn: true,
       popupVisible: false,
       number: '',
+      hotList: [],
+      resultList: [],
+      address: '',
+      selectIndex: '',
+      addressForm: {
+        provinceCode: '',
+        cityCode: '',
+        districtCode: '',
+        streetCode: ''
+      },
+      hotList: [
+        {
+          text: '上海',
+          label: '上海',
+          provinceCode: 310000,
+          cityCode: '',
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '广州',
+          label: '广东省广州市',
+          provinceCode: 440000,
+          cityCode: 440100,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '深圳',
+          label: '广东省深圳市',
+          provinceCode: 440000,
+          cityCode: 440300,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '北京',
+          label: '北京',
+          provinceCode: 110000,
+          cityCode: '',
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '杭州',
+          label: '浙江省杭州市',
+          provinceCode: 330000,
+          cityCode: 330100,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '苏州',
+          label: '江苏省苏州市',
+          provinceCode: 320000,
+          cityCode: 320500,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '成都',
+          label: '四川省成都市',
+          provinceCode: 510000,
+          cityCode: 510100,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '东莞',
+          label: '广东省东莞市',
+          provinceCode: 440000,
+          cityCode: 441900,
+          districtCode: '',
+          streetCode: ''
+        }
+      ],
       list: [
         {
           addr: '安徽.合肥',
@@ -125,6 +214,11 @@ export default {
     }
   },
   computed: {},
+  onLoad() {
+    this.$handleUserLogin(false).then(res => {
+      this.getList()
+    })
+  },
   methods: {
     onCloseAuthPopup() {
       this.popupVisible = false
@@ -133,6 +227,73 @@ export default {
     onSignUp() {},
     onopenModal() {
       this.popupVisible = true
+    },
+    onChooseRegion() {
+      this.$refs.choiceAddress.open()
+    },
+    selectHotCity(e) {
+      this.address = this.hotList[e].label
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: this.hotList[e].provinceCode,
+        cityCode: this.hotList[e].cityCode,
+        districtCode: this.hotList[e].districtCode,
+        streetCode: this.hotList[e].streetCode
+      }
+      this.getList()
+    },
+    getList() {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
+      console.log('getList')
+      cannotArriveListMini({
+        provinceCode: this.addressForm.provinceCode,
+        cityCode: this.addressForm.cityCode,
+        countyCode: this.addressForm.districtCode,
+        streetCode: this.addressForm.streetCode
+      }).then(res => {
+        if (res.status) {
+          // this.allList = res.result.stopList
+          uni.hideLoading()
+          this.resultList = res.result.stopList
+          this.time = res.result.dateStr
+          this.isEmpty = !!(res.result.stopList && res.result.stopList.length > 0)
+        } else {
+          uni.hideLoading()
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true,
+            duration: 2000
+          })
+        }
+      })
+    },
+    selectHotCity(e) {
+      this.address = this.hotList[e].label
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: this.hotList[e].provinceCode,
+        cityCode: this.hotList[e].cityCode,
+        districtCode: this.hotList[e].districtCode,
+        streetCode: this.hotList[e].streetCode
+      }
+      this.getList()
+    },
+    selectAddress(e) {
+      console.log(e)
+      this.address = e.text.join('')
+      const code = e.code
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: code[0] || '',
+        cityCode: code[1] || '',
+        districtCode: code[2] || '',
+        streetCode: code[3] || ''
+      }
+      this.getList()
     }
   }
 }
@@ -158,7 +319,7 @@ export default {
     margin: 24rpx 0rpx 0rpx 24rpx;
   }
   .select-text {
-    width: 200rpx;
+    min-width: 200rpx;
     font-size: 28rpx;
     color: #333333;
   }
