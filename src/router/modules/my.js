@@ -553,5 +553,14 @@ export default [
       navigationBarTitleText: '服务条款及隐私政策',
       enablePullDownRefresh: false
     }
+  },
+  {
+    path: 'discountBill/discountBillDetail',
+    style: {
+      navigationBarBackgroundColor: '#ffffff',
+      navigationBarTextStyle: 'black',
+      navigationBarTitleText: '优惠寄账单明细',
+      enablePullDownRefresh: true
+    }
   }
 ]
