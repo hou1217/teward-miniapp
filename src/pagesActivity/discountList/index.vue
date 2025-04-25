@@ -245,7 +245,7 @@ export default {
           content = content.concat(list)
           setTimeout(() => {
             this.listData = content
-            this.mescroll.endByPage(isArr ? list.length : 0, result.pageNum)
+            this.mescroll.endByPage(isArr ? list.length : 0, result.current)
           }, 500)
         })
         .catch(err => {
