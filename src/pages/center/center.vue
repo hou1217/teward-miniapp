@@ -310,6 +310,7 @@ export default {
           subMenu: [
             menu.center_chongzhi,
             menu.shop_mange,
+            menu.discount_order,
             menu.tools_my_goods,
             menu.tool_my_agent,
             menu.reminder_settings,
