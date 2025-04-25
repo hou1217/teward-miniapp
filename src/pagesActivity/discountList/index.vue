@@ -237,7 +237,7 @@ export default {
           if (this.pageNum === 1) {
             content = []
           }
-          let list = result.data || []
+          let list = result.list || []
           const isArr = list && Array.isArray(list)
           list = isArr ? list : []
           this.total = result.total
@@ -245,7 +245,7 @@ export default {
           content = content.concat(list)
           setTimeout(() => {
             this.listData = content
-            this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
+            this.mescroll.endByPage(isArr ? list.length : 0, result.pageNum)
           }, 500)
         })
         .catch(err => {
