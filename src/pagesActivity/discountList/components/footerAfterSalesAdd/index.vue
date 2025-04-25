@@ -6,7 +6,7 @@
           合计：<text class="boldtext">{{ total }}</text
           >件
         </view>
-        <view class="right-container">
+        <view class="right-container" @click="onExport">
           <text class="txt">导出账单</text>
         </view>
       </view>
@@ -30,6 +30,9 @@ export default {
 
   mounted() {},
   methods: {
+    onExport() {
+      this.$emit('exportEvent')
+    },
     addAfterSales() {
       this.$emit('addAfterSales')
     },

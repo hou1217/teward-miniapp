@@ -87,7 +87,7 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <footerAfterSalesAdd ref="footerAfterSalesAdd" :total="total"></footerAfterSalesAdd>
+    <footerAfterSalesAdd ref="footerAfterSalesAdd" :total="total" @exportEvent="exportEvent"></footerAfterSalesAdd>
     <view
       class="tui-dropdownlist-mask"
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
@@ -105,6 +105,7 @@ import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip } from '@/utils/util'
 import tabList from './components/tabList/tabList.vue'
 import footerAfterSalesAdd from './components/footerAfterSalesAdd/index.vue'
+import exportExcal from '../mixins/exportExcel'
 
 export default {
   components: {
@@ -113,6 +114,7 @@ export default {
     footerAfterSalesAdd,
     chargeItem
   },
+  mixins: [exportExcal],
   props: {},
   data() {
     return {
@@ -414,6 +416,10 @@ export default {
           .format('YYYY-MM-DD')
       ]
       this.handleSearch()
+    },
+    exportEvent() {
+      this.downLoad()
+      console.log(this, 'export=====')
     }
   }
 }

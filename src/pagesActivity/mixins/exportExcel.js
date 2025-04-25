@@ -1,4 +1,4 @@
-import { pageShareAccountUserDetailNewExportApi, pollingExportApi } from '@/api/shareSheet'
+import { exportStraightChainReconciliationApi, pollingExportApi } from '@/api/shareSheet'
 
 const exportExcal = {
   data() {
@@ -100,17 +100,14 @@ const exportExcal = {
     },
     async downLoad(params) {
       const exportParams = {
-        startTime: params.startTime,
-        endTime: params.endTime,
-        shareAccount: params.shareUserName,
-        electronicAccount: params.electricCode,
-        siteCode: params.siteCode,
-        vendorCode: params.vendorCode,
-        expressNo: params.expressNo,
-        shopId: params.shopId
+        billCodeList: [],
+        orderEndDate: '2025-04-25 23:59:59',
+        orderStartDate: '2025-04-18 00:00:00',
+        settlementEndDate: '',
+        settlementStartDate: ''
       }
-      this.title = params.title
-      const res = await pageShareAccountUserDetailNewExportApi(exportParams)
+      this.title = params?.title
+      const res = await exportStraightChainReconciliationApi(exportParams)
 
       if (res.status) {
         uni.showLoading({

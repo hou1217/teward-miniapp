@@ -62,3 +62,7 @@ export const pageCustomerShopApi = params => {
 export const batchShareElectronicAccountApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/batchShareElectronicAccount`, { data: params }, '1')
 }
+// 下载优惠账单
+export const exportStraightChainReconciliationApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/exportStraightChainReconciliation`, { data: params }, '1')
+}
