@@ -4,7 +4,7 @@
       <view class="submit-box">
         <view class="right-containerFast">
           合计：<text class="boldtext">{{ total }}</text
-          >件；<text class="boldtext">188.8</text>元
+          >件
         </view>
         <view class="right-container">
           <text class="txt">导出账单</text>

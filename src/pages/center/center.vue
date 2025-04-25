@@ -532,7 +532,7 @@ export default {
       }
       if (eventId === 'shopVersion') {
         this.getShopVersionInfo(e)
-      } else if(eventId === 'discount_invoice'){
+      } else if (eventId === 'discount_invoice') {
         showTip('功能开发中，开票请到电脑端vip.zto.com“快递管家-开票管理”开票')
       } else {
         this.jumpRouterUrl(url, eventId)
