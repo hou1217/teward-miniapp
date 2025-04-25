@@ -311,6 +311,7 @@ export default {
             menu.center_chongzhi,
             menu.shop_mange,
             menu.discount_order,
+            menu.discount_invoice,
             menu.tools_my_goods,
             menu.tool_my_agent,
             menu.reminder_settings,
@@ -531,6 +532,8 @@ export default {
       }
       if (eventId === 'shopVersion') {
         this.getShopVersionInfo(e)
+      } else if(eventId === 'discount_invoice'){
+        showTip('功能开发中，开票请到电脑端vip.zto.com“快递管家-开票管理”开票')
       } else {
         this.jumpRouterUrl(url, eventId)
       }

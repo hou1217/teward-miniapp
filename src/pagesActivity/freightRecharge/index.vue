@@ -13,7 +13,7 @@
         <view class="mymount">我的账户<text class="mountcale">182****3898</text></view>
         <view class="chargeWrap">
           <view
-            v-for="item in ['500', '300', '200', '100', '50', '20']"
+            v-for="item in ['500', '1000', '5000', '10000']"
             :key="item"
             class="chargemount"
             :class="{ active: rechargeVale === item }"
@@ -84,10 +84,16 @@ export default {
     onSubmit() {
       if (!this.rechargeVale) {
         showTip('请输入购买金额')
+				return
       }
       if (!this.agree) {
         showTip('请同意充值购买协议')
+				return
       }
+			if(Number(this.rechargeVale)<30 || Number(this.rechargeVale)>10000) {
+				showTip('充值范围30元≤充值额度≤10000元')
+				return
+			}
       rechargeBillWalletBalanceApi({
         amount: Number(this.rechargeVale)
       })

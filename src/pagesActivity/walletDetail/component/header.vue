@@ -152,7 +152,7 @@ export default {
       })
     },
     onMakeMoney() {
-      showTip('暂不支持提现，请到电脑端提现')
+      showTip('功能开发中，提现请到电脑端vip.zto.com“快递管家-钱包”提现')
     },
     onFreightRecharge() {
       uni.navigateTo({
