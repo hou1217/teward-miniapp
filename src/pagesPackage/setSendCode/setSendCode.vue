@@ -22,6 +22,7 @@
           <view class="diviceLine"></view>
           <view class="bottombody">
             <view class="headertopwrap">
+              <text class="pickup-type">中通优惠寄｜{{ pickUpType }}</text>
               <view class="sendCodeimg">
                 <image :src="codeImg" class="dimensionCode"></image>
               </view>
@@ -163,6 +164,7 @@ export default {
       sendCodeType: '',
       sendCodeId: '',
       setStatus: false,
+      pickUpType: '当日寄',
       sendAddressMes: {
         province: null,
         city: null,
@@ -753,13 +755,24 @@ page {
 .headertopwrap {
   width: 100%;
   background: #ffffff;
-  padding: 32rpx 0 32rpx;
+  padding: 0rpx 0 32rpx;
 }
 .imgBox {
   position: relative;
   width: 100%;
   box-sizing: border-box;
   z-index: 2;
+}
+.pickup-type {
+  padding: 4rpx;
+  color: #7433ff;
+  font-size: 20rpx;
+  line-height: 36rpx;
+  font-weight: 500;
+  border-radius: 8rpx;
+  border: 2rpx solid #7433ff;
+  background-color: #ffffff;
+  margin-left: 40rpx;
 }
 .sendcodemanage {
   display: flex;
@@ -828,6 +841,7 @@ page {
   margin: 0 auto;
   padding-bottom: 32rpx;
   box-sizing: border-box;
+  margin-top: 8rpx;
 }
 .dimensionCode {
   width: 504rpx;

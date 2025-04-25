@@ -1,6 +1,18 @@
 <template>
   <view class="discountBillDetail">
-    <view class="page-status success"></view>
+    <view class="page-status" :class="success ? 'success' : 'fail'">
+      <view class="flexRow">
+        <img
+          :src="
+            success
+              ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:f17712e38c264dae84a07693624db1ec.png'
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:3f963c6dc5de469d9fad86027f7fa7c5.png'
+          "
+          class="icon"
+        /><span class="status">{{ success ? '已结算' : '结算失败' }}</span>
+      </view>
+      <view class="fail-reson">失败原因失败原因失败原因</view>
+    </view>
     <view class="page-bill-info">
       <view class="boldTxt item-view">运单信息：</view>
       <view class="item-view">
@@ -52,7 +64,9 @@ const app = getApp()
 export default {
   components: {},
   data() {
-    return {}
+    return {
+      success: false
+    }
   },
   methods: {}
 }
@@ -65,15 +79,48 @@ export default {
   padding-bottom: 80rpx;
 
   .page-status {
-    height: 370rpx;
+    height: 120rpx;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     border-radius: 20rpx;
 
+    .icon {
+      width: 36rpx;
+      height: 36rpx;
+    }
+
     &.success {
-      background: #effaf5;
-      filter: blur(245rpx);
+      border-radius: 20rpx;
+      background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:63ae0231c83e43969e2719112b2a258e.png');
+      background-size: cover;
+
+      .status {
+        color: #37c21b;
+        font-size: 36rpx;
+        font-weight: 600;
+      }
+    }
+    &.fail {
+      border-radius: 20rpx;
+      background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:827ff02b1c8941708a57f9c139175f48.png');
+      background-size: cover;
+
+      .status {
+        color: #eb2a33;
+        font-size: 36rpx;
+        font-weight: 600;
+      }
+    }
+    .flexRow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .fail-reson {
+      color: #5c626c;
+      font-size: 24rpx;
     }
   }
   .page-bill-info {

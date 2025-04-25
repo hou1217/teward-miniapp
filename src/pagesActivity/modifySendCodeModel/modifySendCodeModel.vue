@@ -22,6 +22,12 @@
           </view>
           <view class="itemWrap">
             <view class="itemTitle">
+              <view class="itemTitle-left">中通优惠寄</view>
+              <switch class="switchclass" :checked="open" color="#0659EE" @change="switchChange"></switch>
+            </view>
+          </view>
+          <view class="itemWrap">
+            <view class="itemTitle">
               <view class="itemTitle-left">寄件信息</view>
               <view class="info-book" @tap="getWxAddress">
                 <image
@@ -41,6 +47,7 @@
                 :title="'姓名'"
                 :maxlength="50"
                 :placeholdStr="'请输入姓名'"
+                :disabled="open"
                 :errName="errMsgObj.errName"
                 @tapInputName="tapInputName('isFocusName')"
                 @clearName="clearName('name')"
@@ -58,6 +65,7 @@
                 :inputType="'text'"
                 :placeholdStr="'请输入手机号或固话'"
                 :errName="errMsgObj.errTel"
+                :disabled="open"
                 @tapInputName="tapInputTel('isFocusTel')"
                 @clearName="clearPhone('phone')"
                 @input="inputTel"
@@ -69,7 +77,7 @@
                 <view class="form-item">
                   <view class="item-wrap">
                     <view class="label">省市区</view>
-                    <view :class="['ibox', { 'ibox-err': errMsgObj.errRegion }]" @tap="showRegion">
+                    <view :class="['ibox', { 'ibox-err': errMsgObj.errRegion }]" @tap="open ? null : showRegion">
                       <view class="ibox-cont regionW">
                         <view
                           v-if="modifyForm.province || modifyForm.city || modifyForm.district"
@@ -82,7 +90,14 @@
                         <view v-else name="editArea" class="picker placeholder">请选择省市区 </view>
                       </view>
                     </view>
-                    <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
+                    <i-icon
+                      v-if="!open"
+                      class="entericon"
+                      type="enter"
+                      :size="40"
+                      color="#C2C4C8"
+                      style="display: flex"
+                    />
                   </view>
                   <view v-if="errMsgObj.errRegion" name="errArea" class="err-message">{{ errMsgObj.errRegion }}</view>
                 </view>
@@ -98,6 +113,7 @@
                 :maxlength="50"
                 :minlength="2"
                 :placeholdStr="'请输入详细地址'"
+                :disabled="open"
                 :errName="errMsgObj.errAddress"
                 @tapInputName="taptemplateName('address')"
                 @clearName="cleartemplateName('address')"
@@ -113,6 +129,24 @@
               <text v-if="getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
               <text v-else class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo }} </text>
               <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
+            </view>
+          </view>
+          <view v-if="open" class="itemWrap">
+            <view class="item-type-title">取件类型</view>
+            <view
+              v-for="(item, index) in pickupList"
+              :key="index"
+              class="item-type"
+              :class="item.value === pickupType && 'checked'"
+              @click="onSelectPickUpType(item)"
+            >
+              <text class="item-type-left">{{ item.title }}</text>
+              <text class="item-type-info">{{ item.info }}</text>
+              <img
+                v-if="pickupType === item.value"
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:701f95ea8ecf45d3923f013def45d2aa.png"
+                class="checked-icon"
+              />
             </view>
           </view>
         </view>
@@ -141,6 +175,20 @@ export default {
   mixins: [commonMixin, locationCommon],
   data() {
     return {
+      open: true,
+      pickupList: [
+        {
+          title: '当日取',
+          info: '下单后业务员联系您预约取件时间',
+          value: 1
+        },
+        {
+          title: '定时取',
+          info: '客户下单后最近2小时取件',
+          value: 2
+        }
+      ],
+      pickupType: 1,
       isFocusAddress: false, // 是否聚焦 地址
       mobileRules: REGEXP.mobileOrPhone,
       modifyForm: {
@@ -216,6 +264,14 @@ export default {
   },
   onUnload() {},
   methods: {
+    switchChange(e) {
+      console.log(e, '=========')
+      this.open = e.detail.value
+      this.pickupType = 1
+    },
+    onSelectPickUpType(item) {
+      this.pickupType = item.value
+    },
     // 获取极速理赔是否可支持
     geOptions() {
       getPropertiesFromApollo({
@@ -573,6 +629,56 @@ export default {
 <style lang="scss" scoped>
 @import './modifySendCodeModel.scss';
 
+.container {
+  height: auto;
+  padding-bottom: 200rpx;
+}
+.item-type {
+  height: 88rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  border: 1rpx solid #d8e0e7;
+  border-radius: 20rpx;
+  margin-bottom: 18rpx;
+
+  &.checked {
+    border: 2rpx solid #006aff;
+    background-color: #f4faff;
+
+    .item-type-left,
+    .item-type-info {
+      color: #006aff;
+    }
+  }
+
+  .item-type-left {
+    color: #1f2835;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-right: 40rpx;
+    margin-left: 32rpx;
+  }
+
+  .item-type-info {
+    color: #7f8a96;
+    font-size: 28rpx;
+  }
+
+  .checked-icon {
+    width: 50rpx;
+    height: 42rpx;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+.item-type-title {
+  color: #5c626c;
+  font-size: 28rpx;
+  margin-bottom: 26rpx;
+}
 .ibox {
   &.disabled {
     .ibox-cont {
@@ -595,6 +701,9 @@ export default {
   color: #333;
   padding: 10rpx 14rpx 20rpx;
   text-align: center;
+}
+.switchclass {
+  zoom: 0.85;
 }
 </style>
 <style lang="scss">
