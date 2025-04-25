@@ -965,6 +965,22 @@
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
           }
+        },
+        {
+          "path": "freightRecharge/index",
+          "style": {
+            "navigationBarTitleText": "运费充值",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "discountList/index",
+          "style": {
+            "navigationBarTitleText": "优惠寄账单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         }
       ]
     },
