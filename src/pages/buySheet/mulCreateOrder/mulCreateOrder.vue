@@ -249,7 +249,7 @@
     <view v-if="!isInputFocus" class="pay-agreement" @tap="choiceAgreement">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">
-        我已阅读并同意《<text class="agreement-title" @tap.stop="agreementOpen">购买协议</text>》
+        我已阅读并同意《<text class="agreement-title" @tap.stop="agreementOpen">充值购买协议</text>》
       </view>
     </view>
     <view v-if="!isInputFocus" class="sheet-footer">
@@ -1315,7 +1315,7 @@ export default {
         return false
       }
       if (!this.agreementChecked) {
-        showTip('请同意购买协议', '', 2000)
+        showTip('请同意充值购买协议', '', 2000)
         flag = false
         return false
       }
