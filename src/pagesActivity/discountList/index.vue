@@ -418,7 +418,15 @@ export default {
       this.handleSearch()
     },
     exportEvent() {
-      this.downLoad()
+      const params = {
+        title: '中通优惠寄',
+        billCodeList: [],
+        orderStartDate: `${rangeTime[0]} 00:00:00`,
+        orderEndDate: `${rangeTime[1]} 23:59:59`,
+        settlementEndDate: '',
+        settlementStartDate: ''
+      }
+      this.downLoad(params)
       console.log(this, 'export=====')
     }
   }

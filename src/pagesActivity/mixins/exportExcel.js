@@ -99,15 +99,8 @@ const exportExcal = {
       }, 1000)
     },
     async downLoad(params) {
-      const exportParams = {
-        billCodeList: [],
-        orderEndDate: '2025-04-25 23:59:59',
-        orderStartDate: '2025-04-18 00:00:00',
-        settlementEndDate: '',
-        settlementStartDate: ''
-      }
       this.title = params?.title
-      const res = await exportStraightChainReconciliationApi(exportParams)
+      const res = await exportStraightChainReconciliationApi(params)
 
       if (res.status) {
         uni.showLoading({
