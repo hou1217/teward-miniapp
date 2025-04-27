@@ -1,0 +1,136 @@
+<template>
+  <view class="discount-activity">
+    <view class="page-content">
+      <img
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:9adc6542bc924fcaadaf5a0431e9667a.png"
+        class="activity-rule-img"
+      />
+      <img
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:090b80c6464246d4aca6fc3a9f960ec6.png"
+        class="activity-info-img"
+      />
+    </view>
+    <view class="page-footer">
+      <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>
+      <view v-if="!inDiscountBillActivity" class="applybtn" type="primary" @click="onApplication">立即参与</view>
+
+      <view v-if="inDiscountBillActivity" class="lookPrice" plain @click="onViewOrder">查看账单</view>
+      <view v-if="inDiscountBillActivity" class="applybtn" type="primary" @click="onViewPrice">查看报价</view>
+    </view>
+  </view>
+</template>
+
+<script>
+// 逻辑代码
+import { getDiscountBillActivityApi } from '@/api/discountApi'
+
+export default {
+  components: {},
+  data() {
+    return {
+      inDiscountBillActivity: false
+    }
+  },
+  computed: {},
+  onLoad() {
+    this.$handleUserLogin(false).then(res => {
+      if (res) {
+        this.initDiscountBillActivityInfo()
+      }
+    })
+  },
+  methods: {
+    initDiscountBillActivityInfo() {
+      getDiscountBillActivityApi({}).then(res => {
+        console.log(res, '======')
+        if (res && res.result) {
+          const obj = res.result
+          obj.labelToShow = [
+            obj.customerName,
+            obj.linkManMobile,
+            [obj.province, obj.city, obj.district, obj.addressDetail].filter(i => !!i).join('')
+          ]
+            .filter(i => !!i)
+            .join(' ')
+          console.log(obj, 'pppp')
+          this.inDiscountBillActivity = true
+        } else {
+          this.inDiscountBillActivity = false
+        }
+      })
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.discount-activity {
+  width: 100%;
+  min-height: 100vh;
+  flex: 1;
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fd497c06cebd46019e77ec0933ffd690.jpg');
+
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 110%;
+  margin-bottom: 180rpx;
+
+  .page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .activity-rule-img {
+      width: 100%;
+      height: 1200rpx;
+      background-size: 100%;
+      background-position: center;
+      margin-top: 718rpx;
+    }
+
+    .activity-info-img {
+      width: 100%;
+      height: 2200rpx;
+      background-size: 100%;
+      background-position: center;
+      margin-bottom: 200rpx;
+    }
+  }
+
+  .page-footer {
+    width: 100%;
+    position: fixed;
+    height: 180rpx;
+    background-color: #ffffff;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding-top: 20rpx;
+
+    .lookPrice {
+      width: 327rpx;
+      height: 88rpx;
+      line-height: 88rpx;
+      text-align: center;
+      font-size: 32rpx;
+      border-radius: 44rpx;
+      border: 2rpx solid #e0e1e3;
+      color: #1f2835;
+    }
+    .applybtn {
+      width: 327rpx;
+      height: 88rpx;
+      line-height: 88rpx;
+      text-align: center;
+      border-radius: 44rpx;
+      border: 0;
+      font-size: 32rpx;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
+      box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
+    }
+  }
+}
+</style>

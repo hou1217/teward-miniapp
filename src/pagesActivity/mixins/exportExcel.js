@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import { exportStraightChainReconciliationApi, pollingExportApi } from '@/api/shareSheet'
 
 const exportExcal = {
@@ -5,7 +6,9 @@ const exportExcal = {
     return {
       timeOutHandler: null,
       oneceTimeHandler: null,
-      title: ''
+      title: '',
+      startDate: '',
+      endDate: ''
     }
   },
   methods: {
@@ -32,7 +35,9 @@ const exportExcal = {
                 } else {
                   fileEx = file[0].split('.').pop()
                 }
-                const fileName = `${this.title}-${new Date().getTime()}.${fileEx}`
+                const sDate = this.startDate ? dayjs(this.startDate).format('YYYY-MM-DD') : ''
+                const eDate = this.endDate ? dayjs(this.endDate).format('YYYY-MM-DD') : ''
+                const fileName = `${this.title}-${sDate}+${eDate}.${fileEx}`
                 uni.hideLoading()
                 this.$GDownload
                   .downloadFile({
@@ -100,7 +105,16 @@ const exportExcal = {
     },
     async downLoad(params) {
       this.title = params?.title
-      const res = await exportStraightChainReconciliationApi(params)
+      this.startDate = params.orderStartDate
+      this.endDate = params.orderEndDate
+      const exportParams = {
+        billCodeList: params.title,
+        orderStartDate: params.orderStartDate,
+        orderEndDate: params.orderEndDate,
+        settlementEndDate: '',
+        settlementStartDate: ''
+      }
+      const res = await exportStraightChainReconciliationApi(exportParams)
 
       if (res.status) {
         uni.showLoading({
