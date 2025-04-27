@@ -92,7 +92,7 @@ export default {
       type: Number,
       default: 0
     },
-    inDiscountBillActivity:{
+    inDiscountBillActivity: {
       type: Boolean,
       default: false
     }

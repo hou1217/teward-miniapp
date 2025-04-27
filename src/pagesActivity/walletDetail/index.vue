@@ -128,7 +128,7 @@ export default {
       kcNotShowDetailList: []
     }
   },
-  computed:{
+  computed: {
     ...mapGetters(['inDiscountBillActivity'])
   },
   onLoad(options) {

@@ -20,7 +20,7 @@ const mutations = {
   SET_REGISTRATION_INFORMATION: (state, obj) => {
     state.registrationInformation = obj
   },
-  SET_CONFIG: (state, obj) =>{
+  SET_CONFIG: (state, obj) => {
     state.registrationInformation = obj
   }
 }
