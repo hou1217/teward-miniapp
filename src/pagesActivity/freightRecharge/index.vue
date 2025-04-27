@@ -75,7 +75,8 @@ export default {
   data() {
     return {
       agree: false,
-      rechargeVale: null
+      rechargeVale: null,
+      rechargeChannel: 1 // 0:支付宝  1：微信
     }
   },
   onLoad() {},
@@ -90,12 +91,9 @@ export default {
         showTip('请同意充值购买协议')
         return
       }
-      if (Number(this.rechargeVale) < 30 || Number(this.rechargeVale) > 10000) {
-        showTip('充值范围30元≤充值额度≤10000元')
-        return
-      }
       rechargeBillWalletBalanceApi({
-        amount: Number(this.rechargeVale)
+        amount: Number(this.rechargeVale),
+        rechargeChannel: this.rechargeChannel
       })
         .then(res => {
           if (res.status) {
