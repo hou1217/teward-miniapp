@@ -47,7 +47,6 @@
                 :title="'姓名'"
                 :maxlength="50"
                 :placeholdStr="'请输入姓名'"
-                :disabled="open"
                 :errName="errMsgObj.errName"
                 @tapInputName="tapInputName('isFocusName')"
                 @clearName="clearName('name')"
@@ -65,7 +64,6 @@
                 :inputType="'text'"
                 :placeholdStr="'请输入手机号或固话'"
                 :errName="errMsgObj.errTel"
-                :disabled="open"
                 @tapInputName="tapInputTel('isFocusTel')"
                 @clearName="clearPhone('phone')"
                 @input="inputTel"
@@ -77,7 +75,7 @@
                 <view class="form-item">
                   <view class="item-wrap">
                     <view class="label">省市区</view>
-                    <view :class="['ibox', { 'ibox-err': errMsgObj.errRegion }]" @tap="open ? null : showRegion">
+                    <view :class="['ibox', { 'ibox-err': errMsgObj.errRegion }]" @tap="showRegion">
                       <view class="ibox-cont regionW">
                         <view
                           v-if="modifyForm.province || modifyForm.city || modifyForm.district"
@@ -90,14 +88,7 @@
                         <view v-else name="editArea" class="picker placeholder">请选择省市区 </view>
                       </view>
                     </view>
-                    <i-icon
-                      v-if="!open"
-                      class="entericon"
-                      type="enter"
-                      :size="40"
-                      color="#C2C4C8"
-                      style="display: flex"
-                    />
+                    <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
                   </view>
                   <view v-if="errMsgObj.errRegion" name="errArea" class="err-message">{{ errMsgObj.errRegion }}</view>
                 </view>
@@ -113,7 +104,6 @@
                 :maxlength="50"
                 :minlength="2"
                 :placeholdStr="'请输入详细地址'"
-                :disabled="open"
                 :errName="errMsgObj.errAddress"
                 @tapInputName="taptemplateName('address')"
                 @clearName="cleartemplateName('address')"
@@ -447,7 +437,8 @@ export default {
       let errName
       if (!name) {
         errName = '请填写姓名'
-      } else if (name && name.length > 50) {
+      }
+      if (name && name.length > 50) {
         errName = '姓名不能超过50个字'
       }
       this.$set(this.errMsgObj, 'errName', errName)
@@ -575,11 +566,41 @@ export default {
         this.submit()
       }
     }, 300),
+    validateZtoDiscount() {
+      const { name, phone, templateName, address, province, city, district } = this.modifyForm
+
+      if (!this.open) return false
+      if (!name) {
+        this.$set(this.errMsgObj, 'errName', '请填写姓名')
+        return true
+      }
+      if (!phone) {
+        this.$set(this.errMsgObj, 'errTel', '请填写手机号')
+        return true
+      }
+      if (!province && !city && !district) {
+        this.$set(this.errMsgObj, 'errRegion', '请填写省市区')
+        return true
+      }
+      if (!address) {
+        this.$set(this.errMsgObj, 'errAddress', '请填写详细地址')
+        return true
+      }
+      const addressRule = this.validateDetailAddress()
+      const telRule = this.validateTel()
+      console.log(addressRule, '=========')
+
+      return !addressRule || !telRule
+
+      // return false
+    },
     async submit() {
       const flagPhone = await this.validateTel()
-      if (this.modifyForm.phone && !flagPhone) {
+      const flagZtoDiscount = this.validateZtoDiscount()
+      if ((this.modifyForm.phone && !flagPhone) || flagZtoDiscount) {
         return
       }
+
       const { templateName, address, province, city, district, name, phone } = this.modifyForm
       const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
       const params = {

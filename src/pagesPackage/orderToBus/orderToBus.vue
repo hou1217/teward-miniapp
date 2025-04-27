@@ -24,7 +24,7 @@
           >
         </view>
         <view class="y-line"></view>
-        <text class="opt" @tap="toSendAddressBook">地址簿</text>
+        <text class="opt" :class="isOpenZtoDiscount && 'disable'" @tap="toSendAddressBook">地址簿</text>
       </view>
 
       <view v-if="receive.length <= 0" class="receiveAddress addressBox">
@@ -247,6 +247,7 @@ export default {
   },
   data() {
     return {
+      isOpenZtoDiscount: false,
       scanTimeout: null,
       orderNum: 0,
       printerInfo: {},
@@ -321,7 +322,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  onShow(options) {
     // 查询登陆情况
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
@@ -686,6 +687,7 @@ export default {
      * 跳转到寄件地址薄
      */
     async toSendAddressBook() {
+      if (this.isOpenZtoDiscount) return
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
@@ -1089,6 +1091,7 @@ export default {
      * 添加寄件地址
      */
     addSendAddress() {
+      if (this.isOpenZtoDiscount) return
       uni.navigateTo({
         url: '/pagesActivity/newAddress/newAddress?mode=1&addressType=1'
       })
@@ -1098,6 +1101,7 @@ export default {
      * 编辑寄件地址
      */
     editSendAddress() {
+      if (this.isOpenZtoDiscount) return
       const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
       const address = {
         province: sendProv,
@@ -1331,6 +1335,10 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+
+  &.disable {
+    color: #eeeeee;
+  }
 }
 .editwrap {
   display: flex;

@@ -226,7 +226,9 @@ export default {
     },
     onSignUp() {},
     onopenModal() {
-      this.popupVisible = true
+      uni.navigateTo({
+        url: '/pagesActivity/freightRecharge/index'
+      })
     },
     onChooseRegion() {
       this.$refs.choiceAddress.open()

@@ -190,6 +190,7 @@ export default [
   },
   {
     path: 'discountList/discountBillDetail',
+    h5: true,
     style: {
       navigationBarBackgroundColor: '#ffffff',
       navigationBarTextStyle: 'black',

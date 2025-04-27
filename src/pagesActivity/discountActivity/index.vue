@@ -74,6 +74,9 @@ export default {
         success(res) {
           if (res.confirm) {
             that.applyDiscountBillActivity()
+            uni.navigateTo({
+              url: '/pagesActivity/freightRecharge/index'
+            })
           }
         }
       })
