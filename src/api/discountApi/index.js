@@ -26,3 +26,7 @@ export const rechargeBillWalletBalanceApi = params => {
 export const getDiscountBillActivityApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/getDiscountBillActivity`, { data: params }, '1')
 }
+
+export const applyDiscountBillActivityApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/applyDiscountBillActivity`, { data: params }, '1')
+}

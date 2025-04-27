@@ -22,16 +22,19 @@
 
 <script>
 // 逻辑代码
-import { getDiscountBillActivityApi } from '@/api/discountApi'
+import { mapGetters, mapActions } from 'vuex'
+import { getDiscountBillActivityApi, applyDiscountBillActivityApi } from '@/api/discountApi'
 
 export default {
   components: {},
   data() {
     return {
-      inDiscountBillActivity: false
+      // inDiscountBillActivity: false
     }
   },
-  computed: {},
+  computed: {
+    ...mapGetters(['inDiscountBillActivity'])
+  },
   onLoad() {
     this.$handleUserLogin(false).then(res => {
       if (res) {
@@ -40,25 +43,79 @@ export default {
     })
   },
   methods: {
-    initDiscountBillActivityInfo() {
-      getDiscountBillActivityApi({}).then(res => {
-        console.log(res, '======')
-        if (res && res.result) {
-          const obj = res.result
-          obj.labelToShow = [
-            obj.customerName,
-            obj.linkManMobile,
-            [obj.province, obj.city, obj.district, obj.addressDetail].filter(i => !!i).join('')
-          ]
-            .filter(i => !!i)
-            .join(' ')
-          console.log(obj, 'pppp')
-          this.inDiscountBillActivity = true
+    ...mapActions(['initDiscountBillActivityInfo']),
+    applyDiscountBillActivity() {
+      applyDiscountBillActivityApi({}).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '提交成功',
+            icon: 'success',
+            mask: true
+          })
+          setTimeout(() => {
+            this.initDiscountBillActivityInfo()
+          }, 500)
         } else {
-          this.inDiscountBillActivity = false
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
       })
+    },
+    onApplication() {
+      const that = this
+      uni.showModal({
+        title: '提示',
+        content: '确认要参与此次活动吗？',
+        cancelColor: '#333333',
+        confirmColor: '#3B95FA',
+        success(res) {
+          if (res.confirm) {
+            that.applyDiscountBillActivity()
+          }
+        }
+      })
+    },
+    onViewOrder() {
+      // #ifdef MP-WEIXIN
+      uni.navigateTo({
+        url: '/pagesActivity/discountList/index'
+      })
+      // #endif
+      // #ifdef H5
+      // #endif
+    },
+    onViewPrice() {
+      // #ifdef MP-WEIXIN
+      uni.navigateTo({
+        url: '/pagesActivity/activityQuoteList/index'
+      })
+      // #endif
+      // #ifdef H5
+      // #endif
     }
+
+    // initDiscountBillActivityInfo() {
+    //   getDiscountBillActivityApi({}).then(res => {
+    //     console.log(res, '======')
+    //     if (res && res.result) {
+    //       const obj = res.result
+    //       obj.labelToShow = [
+    //         obj.customerName,
+    //         obj.linkManMobile,
+    //         [obj.province, obj.city, obj.district, obj.addressDetail].filter(i => !!i).join('')
+    //       ]
+    //         .filter(i => !!i)
+    //         .join(' ')
+    //       console.log(obj, 'pppp')
+    //       this.inDiscountBillActivity = true
+    //     } else {
+    //       this.inDiscountBillActivity = false
+    //     }
+    //   })
+    // }
   }
 }
 </script>

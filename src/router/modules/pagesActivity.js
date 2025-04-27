@@ -181,6 +181,7 @@ export default [
   },
   {
     path: 'activityQuoteList/index',
+    h5: true,
     style: {
       navigationBarTitleText: '活动报价表',
       navigationBarBackgroundColor: '#fff',
@@ -201,6 +202,15 @@ export default [
     h5: true,
     style: {
       navigationBarTitleText: '中通优惠寄',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
+  },
+  {
+    path: 'discountList/index',
+    h5: true,
+    style: {
+      navigationBarTitleText: '优惠寄账单',
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }

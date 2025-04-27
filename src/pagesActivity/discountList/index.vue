@@ -79,7 +79,13 @@
       <view v-if="Number(listData.length)" class="tab_list">
         <view class="items_card">
           <block v-for="(item, index) in listData" :key="index">
-            <charge-item ref="orderItem" :item="item" :itemIndex="index" :range="range"></charge-item>
+            <charge-item
+              ref="orderItem"
+              :item="item"
+              :itemIndex="index"
+              :range="range"
+              @toDetailEvent="toDetailEvent"
+            ></charge-item>
           </block>
         </view>
       </view>
@@ -255,6 +261,20 @@ export default {
           this.mescroll.endByPage(0, 0)
         })
     },
+    toDetailEvent(data) {
+      let rangeTime = JSON.parse(JSON.stringify(this.range))
+      if (Array.isArray(rangeTime) && rangeTime.length === 1) {
+        const date = rangeTime[0]
+        rangeTime.push(date)
+      } else if (Array.isArray(rangeTime) && rangeTime.length !== 2) {
+        const temp = dayjs(new Date()).format('YYYY-MM-DD')
+        rangeTime = [temp, temp]
+      }
+      uni.navigateTo({
+        url: `/pagesActivity/discountList/discountBillDetail`
+      })
+      uni.setStorageSync('billData', JSON.stringify(data))
+    },
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
     emptyclick() {},
     validateSearch(e) {
@@ -418,6 +438,14 @@ export default {
       this.handleSearch()
     },
     exportEvent() {
+      let rangeTime = JSON.parse(JSON.stringify(this.range))
+      if (Array.isArray(rangeTime) && rangeTime.length === 1) {
+        const date = rangeTime[0]
+        rangeTime.push(date)
+      } else if (Array.isArray(rangeTime) && rangeTime.length !== 2) {
+        const temp = dayjs(new Date()).format('YYYY-MM-DD')
+        rangeTime = [temp, temp]
+      }
       const params = {
         title: '中通优惠寄',
         billCodeList: [],

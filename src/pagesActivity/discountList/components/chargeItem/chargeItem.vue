@@ -16,7 +16,7 @@
           <view class="moneynum">{{ item.settlementAmount }}</view>
         </view>
       </view>
-      <view v-if="item.settlementStatus" class="topView-right">
+      <view v-if="item.settlementStatus" class="topView-right" @click="onGoDetail(item)">
         <view
           class="topView-right-status"
           :class="{
@@ -86,6 +86,9 @@ export default {
       copyInfo(waybill).then(res => {
         uni.setStorageSync('clipboardSuccess', true)
       })
+    },
+    onGoDetail(item) {
+      this.$emit('toDetailEvent', item)
     }
   }
 }
