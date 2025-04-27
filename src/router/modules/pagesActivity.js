@@ -224,5 +224,4 @@ export default [
       navigationBarTextStyle: 'black'
     }
   }
-  
 ]
