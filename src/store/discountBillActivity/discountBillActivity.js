@@ -18,15 +18,9 @@ const getters = {
 
 const mutations = {
   SET_REGISTRATION_INFORMATION: (state, obj) => {
-    if (obj) {
-      obj.labelToShow = [
-        obj.customerName,
-        obj.linkManMobile,
-        [obj.province, obj.city, obj.district, obj.addressDetail].filter(i => !!i).join('')
-      ]
-        .filter(i => !!i)
-        .join(' ')
-    }
+    state.registrationInformation = obj
+  },
+  SET_CONFIG: (state, obj) =>{
     state.registrationInformation = obj
   }
 }
@@ -34,7 +28,7 @@ const mutations = {
 const actions = {
   async initDiscountBillActivityInfo({ commit }) {
     try {
-      const ret = await getDiscountBillActivityApi()
+      const ret = await getDiscountBillActivityApi({})
       commit('SET_REGISTRATION_INFORMATION', ret.result)
     } catch (e) {
       commit('SET_REGISTRATION_INFORMATION', undefined)

@@ -865,6 +865,7 @@ export const miniappLogin = (params, req= undefined) => {
 
             uni.setStorageSync('accountList', accountList)
             uni.setStorageSync('loginInfos', res.result)
+            getApp().globalData.store.dispatch('initDiscountBillActivityInfo')
             resolve(true)
           }
         } else {

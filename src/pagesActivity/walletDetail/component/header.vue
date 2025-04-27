@@ -35,7 +35,7 @@
         </view>
         <view class="btnswrap">
           <view class="makebtn" @click="onMakeMoney">提现</view>
-          <view class="makebtn" @click="onFreightRecharge">运费充值</view>
+          <view v-if="inDiscountBillActivity" class="makebtn" @click="onFreightRecharge">运费充值</view>
           <view class="chargebtn" @click="onRecharge">购买面单</view>
         </view>
       </view>
@@ -91,6 +91,10 @@ export default {
     redunfunding: {
       type: Number,
       default: 0
+    },
+    inDiscountBillActivity:{
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -324,7 +328,7 @@ export default {
   .btnswrap {
     width: 100%;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding: 32rpx 0 4px;
     .chargebtn {
@@ -346,6 +350,7 @@ export default {
       font-size: 28rpx;
       border: 2rpx solid #006aff;
       color: #006aff;
+      margin-right: 52rpx;
       box-sizing: border-box;
     }
   }
