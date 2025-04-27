@@ -23,6 +23,6 @@ export const rechargeBillWalletBalanceApi = params => {
  * 根据用户查询优惠寄活动报名信息
  * @param params
  */
- export const getDiscountBillActivityApi = params =>{
+export const getDiscountBillActivityApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/getDiscountBillActivity`, { data: params }, '1')
- }
+}
