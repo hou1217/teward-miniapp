@@ -18,3 +18,11 @@ export const pageQueryStraightChainReconciliationApi = params => {
 export const rechargeBillWalletBalanceApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/wallet/rechargeBillWalletBalance`, { data: params }, '1')
 }
+
+/**
+ * 根据用户查询优惠寄活动报名信息
+ * @param params
+ */
+ export const getDiscountBillActivityApi = params =>{
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/getDiscountBillActivity`, { data: params }, '1')
+ }
