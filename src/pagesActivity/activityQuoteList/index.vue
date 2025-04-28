@@ -9,20 +9,20 @@
         ><span :class="'triangle'"></span
       ></view>
       <view class="page-tab-view">
-        <view class="page-tab left">
+        <view class="page-tab" :class="pickUptype === 1 && 'active'" @click="onChangeTab(1)">
           <img
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/1656491531393-数字体验@2x@3x.png"
             class="icon"
           />
           <view>
-            <view class="page-tab_title blue">当日取报价</view>
+            <view class="page-tab_title" :class="pickUptype === 1 && 'blue'">当日取报价</view>
             <view class="tab-discrib">下单当天完成上门取件</view>
           </view>
         </view>
-        <view class="page-tab right">
+        <view class="page-tab" :class="pickUptype === 2 && 'active'" @click="onChangeTab(2)">
           <img src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/image@3x.png" class="icon" />
           <view>
-            <view class="page-tab_title">定时取报价</view>
+            <view class="page-tab_title" :class="pickUptype === 2 && 'blue'">定时取报价</view>
             <view class="tab-discrib">按预约时间上门取件 </view>
           </view>
         </view>
@@ -104,6 +104,7 @@ export default {
   },
   data() {
     return {
+      pickUptype: 1, // 1.当日， 2.定时
       showBtn: true,
       popupVisible: false,
       number: '',
@@ -238,8 +239,14 @@ export default {
   methods: {
     async getTableData() {
       const params = { ...this.addressForm }
+      uni.showLoading()
       const res = await getDiscountBillPriceApi(params)
+      uni.hideLoading()
       console.log(res, 'table data====')
+    },
+    onChangeTab(index) {
+      this.pickUptype = index
+      this.getTableData()
     },
     onCloseAuthPopup() {
       this.popupVisible = false
@@ -381,14 +388,13 @@ export default {
     box-sizing: border-box;
     display: flex;
     align-items: center;
-  }
-
-  .left {
-    background-color: #e6f0ff;
-  }
-  .right {
     background-color: #f8f9fa;
   }
+
+  .active {
+    background-color: #e6f0ff;
+  }
+
   .icon {
     width: 46rpx;
     height: 46rpx;

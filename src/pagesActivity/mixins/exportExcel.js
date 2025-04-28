@@ -108,7 +108,7 @@ const exportExcal = {
       this.startDate = params.orderStartDate
       this.endDate = params.orderEndDate
       const exportParams = {
-        billCodeList: params.title,
+        billCodeList: [],
         orderStartDate: params.orderStartDate,
         orderEndDate: params.orderEndDate,
         settlementEndDate: '',
