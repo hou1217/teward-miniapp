@@ -29,7 +29,7 @@
                 <view class="labelwrap">
                   <text v-if="item.downOrderType === 1" class="pickup-type"
                     >中通优惠寄｜{{
-                      item.pickupOptionDateType ? pickupOptionDateOptions[item.pickupOptionDateType].label : ''
+                      item.schedulePickUpTimeRangeType ? pickupOptionDateOptions[item.schedulePickUpTimeRangeType] : ''
                     }}</text
                   >
                   <text v-if="item.weight">{{ item.weight }}kg</text>
@@ -93,16 +93,10 @@ export default {
   },
   data() {
     return {
-      pickupOptionDateOptions: [
-        {
-          label: '当日取',
-          value: 1
-        },
-        {
-          label: '定时取',
-          value: 2
-        }
-      ],
+      pickupOptionDateOptions: {
+        1: '当日取',
+        2: '定时取'
+      },
       printPopVisible: false,
       name: 'walletDetail',
       pageName: 'walletDetail',

@@ -21,7 +21,13 @@
                     <p class="address-info">
                       {{ item.name }}
                     </p>
-                    <view class="pickup-type">中通优惠寄｜{{ pickUpType }}</view>
+                    <view v-if="item.downOrderType === 1" class="pickup-type"
+                      >中通优惠寄｜{{
+                        item.schedulePickUpTimeRangeType
+                          ? pickupOptionDateOptions[item.schedulePickUpTimeRangeType]
+                          : ''
+                      }}</view
+                    >
                   </view>
                   <view class="courier-column-right">
                     <radio style="transform:scale(0.8)" color="#006aff" :value="index" :checked="index === current" />
@@ -49,6 +55,10 @@ export default {
   },
   data() {
     return {
+      pickupOptionDateOptions: {
+        1: '当日取',
+        2: '定时取'
+      },
       show: false,
       current: 0,
       selectItem: null

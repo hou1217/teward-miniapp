@@ -24,7 +24,7 @@
           >
         </view>
         <view class="y-line"></view>
-        <text class="opt" :class="downOrderTyp === 1 && 'disable'" @tap="toSendAddressBook">地址簿</text>
+        <text class="opt" :class="downOrderType === 1 && 'disable'" @tap="toSendAddressBook">地址簿</text>
       </view>
 
       <view v-if="receive.length <= 0" class="receiveAddress addressBox">
@@ -247,8 +247,8 @@ export default {
   },
   data() {
     return {
-      schedulePickUpTimeRangeType: null,
-      downOrderTyp: null,
+      schedulePickUpTimeRangeType: 1,
+      downOrderType: null,
       pickupOptionDateType: null,
       scanTimeout: null,
       orderNum: 0,
@@ -689,7 +689,7 @@ export default {
      * 跳转到寄件地址薄
      */
     async toSendAddressBook() {
-      if (this.downOrderTyp === 1) return
+      if (this.downOrderType === 1) return
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
@@ -902,10 +902,10 @@ export default {
         const { avatarUrl, nickName } = { ...this.wxUser }
         params.headAddress = avatarUrl
         params.nickName = nickName
-        params.downOrderTyp = this.downOrderTyp
-        params.pickupOptionDateType = this.pickupOptionDateType
-        if (this.downOrderTyp === 2) {
-          params.schedulePickUpTimeRangeType = 2
+        params.downOrderType = this.downOrderType
+        params.pickupOptionDateType = 1
+        if (this.downOrderType === 1) {
+          params.schedulePickUpTimeRangeType = this.schedulePickUpTimeRangeType
         }
         addSendingCodeOrder(params)
           .then(res => {
@@ -1028,12 +1028,12 @@ export default {
               topayMoney,
               collectionMoney,
               insureMoney,
-              downOrderTyp,
+              downOrderType,
               pickupOptionDateType,
               schedulePickUpTimeRangeType
             } = { ...res.result }
             this.isOnSendCode = true
-            this.downOrderTyp = downOrderTyp
+            this.downOrderType = downOrderType
             this.schedulePickUpTimeRangeType = schedulePickUpTimeRangeType
             this.pickupOptionDateType = pickupOptionDateType
             // 如果模板中有物品信息和增值需要带过来
@@ -1103,7 +1103,7 @@ export default {
      * 添加寄件地址
      */
     addSendAddress() {
-      if (this.downOrderTyp === 1) return
+      if (this.downOrderType === 1) return
       uni.navigateTo({
         url: '/pagesActivity/newAddress/newAddress?mode=1&addressType=1'
       })
@@ -1113,7 +1113,7 @@ export default {
      * 编辑寄件地址
      */
     editSendAddress() {
-      if (this.downOrderTyp === 1) return
+      if (this.downOrderType === 1) return
       const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
       const address = {
         province: sendProv,

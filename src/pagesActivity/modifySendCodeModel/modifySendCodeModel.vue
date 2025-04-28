@@ -127,13 +127,13 @@
               v-for="(item, index) in pickupList"
               :key="index"
               class="item-type"
-              :class="item.value === pickupOptionDateType && 'checked'"
+              :class="item.value === schedulePickUpTimeRangeType && 'checked'"
               @click="onSelectpickupOptionDateType(item)"
             >
               <text class="item-type-left">{{ item.title }}</text>
               <text class="item-type-info">{{ item.info }}</text>
               <img
-                v-if="pickupOptionDateType === item.value"
+                v-if="schedulePickUpTimeRangeType === item.value"
                 src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:701f95ea8ecf45d3923f013def45d2aa.png"
                 class="checked-icon"
               />
@@ -178,7 +178,8 @@ export default {
           value: 2
         }
       ],
-      pickupOptionDateType: 1, // 预约取件选择时间1.当日2.明天
+      pickupOptionDateType: 1,
+      schedulePickUpTimeRangeType: 1, // 预约取件选择时间1.当日2.定时
       isFocusAddress: false, // 是否聚焦 地址
       mobileRules: REGEXP.mobileOrPhone,
       modifyForm: {
@@ -264,10 +265,10 @@ export default {
       } else {
         this.downOrderType = 2
       }
-      this.pickupOptionDateType = 1
+      this.schedulePickUpTimeRangeType = 1
     },
     onSelectpickupOptionDateType(item) {
-      this.pickupOptionDateType = item.value
+      this.schedulePickUpTimeRangeType = item.value
     },
     // 获取极速理赔是否可支持
     geOptions() {
@@ -302,7 +303,9 @@ export default {
           this.modifyForm.address = result?.sendAddress
           this.modifyForm.name = result?.sendName
           this.modifyForm.phone = result?.sendMobile
-
+          this.downOrderType = result?.downOrderType
+          this.pickupOptionDateType = result?.pickupOptionDateType
+          this.schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
           this.$set(this.goodsInfo, 'weight', result.weight)
           this.$set(this.goodsInfo, 'goodsType', result.goodsTitle)
           this.$set(this.goodsInfo, 'packageCount', result.quantity)
@@ -627,8 +630,8 @@ export default {
         sendName: name,
         sendMobile: phone,
         downOrderType: this.downOrderType,
-        pickupOptionDateType: this.pickupOptionDateType,
-        schedulePickUpTimeRangeType: 2
+        pickupOptionDateType: 1,
+        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : null
       }
       let api = createSendingCodeTemplateApi
       if (this.mode === 'edit') {

@@ -77,19 +77,19 @@
       </view>
 
       <view class="shopList pickupType-view">
-        <view class="shopListTitle" :class="cooperatType === 2 && 'noBorder'">
+        <view class="shopListTitle" :class="downOrderType === 2 && 'noBorder'">
           <view class="shopPromptText">合作模式</view>
           <view class="cooperat-type">
-            <view class="cooperat-type-index" :class="cooperatType === 1 && 'active'" @click="onSelectType(1)"
+            <view class="cooperat-type-index" :class="downOrderType === 1 && 'active'" @click="onSelectType(1)"
               >中通优惠寄</view
             >
-            <view class="cooperat-type-index" :class="cooperatType === 2 && 'active'" @click="onSelectType(2)"
+            <view class="cooperat-type-index" :class="downOrderType === 2 && 'active'" @click="onSelectType(2)"
               >网点线下</view
             >
           </view>
         </view>
 
-        <view v-if="cooperatType === 1" class="">
+        <view v-if="downOrderType === 1" class="">
           <view class="item-type-title">取件类型</view>
           <view
             v-for="(item, index) in pickupList"
@@ -242,7 +242,9 @@ export default {
   },
   data() {
     return {
-      cooperatType: 1,
+      pickupOptionDateType: null,
+      downOrderType: 1,
+      schedulePickUpTimeRangeType: 1,
       pickupList: [
         {
           title: '当日取',
@@ -424,7 +426,10 @@ export default {
   },
   methods: {
     onSelectType(index) {
-      this.cooperatType = index
+      this.downOrderType = index
+      if (index === 2) {
+        this.schedulePickUpTimeRangeType = null
+      }
     },
     onSelectPickUpType(item) {
       this.pickupType = item.value
@@ -511,7 +516,10 @@ export default {
         senderProv: that.send.province,
         senderCity: that.send.city,
         senderCountry: that.send.district,
-        senderAddress: that.send.address
+        senderAddress: that.send.address,
+        downOrderType: this.downOrderType,
+        pickupOptionDateType: 1,
+        schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType
       })
         .then(shevlesRes => {
           if (shevlesRes.status) {
