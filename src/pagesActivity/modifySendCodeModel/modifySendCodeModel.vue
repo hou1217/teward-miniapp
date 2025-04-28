@@ -127,13 +127,13 @@
               v-for="(item, index) in pickupList"
               :key="index"
               class="item-type"
-              :class="item.value === pickupType && 'checked'"
-              @click="onSelectPickUpType(item)"
+              :class="item.value === pickupOptionDateType && 'checked'"
+              @click="onSelectpickupOptionDateType(item)"
             >
               <text class="item-type-left">{{ item.title }}</text>
               <text class="item-type-info">{{ item.info }}</text>
               <img
-                v-if="pickupType === item.value"
+                v-if="pickupOptionDateType === item.value"
                 src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:701f95ea8ecf45d3923f013def45d2aa.png"
                 class="checked-icon"
               />
@@ -165,7 +165,7 @@ export default {
   mixins: [commonMixin, locationCommon],
   data() {
     return {
-      open: true,
+      downOrderType: 1, // 下单类型1、总对总类型2、普通订单类型
       pickupList: [
         {
           title: '当日取',
@@ -178,7 +178,7 @@ export default {
           value: 2
         }
       ],
-      pickupType: 1,
+      pickupOptionDateType: 1, // 预约取件选择时间1.当日2.明天
       isFocusAddress: false, // 是否聚焦 地址
       mobileRules: REGEXP.mobileOrPhone,
       modifyForm: {
@@ -215,6 +215,9 @@ export default {
     }
   },
   computed: {
+    open() {
+      return this.downOrderType === 1
+    },
     getObjectInfo() {
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
       if (goodsType && weight) {
@@ -256,11 +259,15 @@ export default {
   methods: {
     switchChange(e) {
       console.log(e, '=========')
-      this.open = e.detail.value
-      this.pickupType = 1
+      if (e && e.detail.value) {
+        this.downOrderType = 1
+      } else {
+        this.downOrderType = 2
+      }
+      this.pickupOptionDateType = 1
     },
-    onSelectPickUpType(item) {
-      this.pickupType = item.value
+    onSelectpickupOptionDateType(item) {
+      this.pickupOptionDateType = item.value
     },
     // 获取极速理赔是否可支持
     geOptions() {
@@ -618,7 +625,10 @@ export default {
         creatorHeadAddress: this.wxUser.avatarUrl,
         creatorNickName: this.wxUser.nickName,
         sendName: name,
-        sendMobile: phone
+        sendMobile: phone,
+        downOrderType: this.downOrderType,
+        pickupOptionDateType: this.pickupOptionDateType,
+        schedulePickUpTimeRangeType: 2
       }
       let api = createSendingCodeTemplateApi
       if (this.mode === 'edit') {

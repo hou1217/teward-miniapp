@@ -22,7 +22,9 @@
           <view class="diviceLine"></view>
           <view class="bottombody">
             <view class="headertopwrap">
-              <text class="pickup-type">中通优惠寄｜{{ pickUpType }}</text>
+              <text v-if="downOrderType === 1" class="pickup-type"
+                >中通优惠寄｜{{ pickupOptionDateType ? pickupOptionDateOptions[pickupOptionDateType].label : '' }}</text
+              >
               <view class="sendCodeimg">
                 <image :src="codeImg" class="dimensionCode"></image>
               </view>
@@ -154,9 +156,21 @@ export default {
   },
   data() {
     return {
+      pickupOptionDateOptions: [
+        {
+          label: '当日取',
+          value: 1
+        },
+        {
+          label: '定时取',
+          value: 2
+        }
+      ],
       showGuide: false,
       printPopVisible: false,
       codeImg: '',
+      downOrderType: null,
+      pickupOptionDateType: null,
       base64Data: '',
       painting: '',
       cardImageUrl: '',
@@ -276,6 +290,8 @@ export default {
           }
           this.dealwithCodeImg(params)
           this.codeSendState = result.status === 1
+          this.downOrderType = result.downOrderType
+          this.pickupOptionDateType = result.pickupOptionDateType
 
           const sendAddressMes = {
             province: result.sendProv,

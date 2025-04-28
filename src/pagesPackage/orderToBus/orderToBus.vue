@@ -24,7 +24,7 @@
           >
         </view>
         <view class="y-line"></view>
-        <text class="opt" :class="isOpenZtoDiscount && 'disable'" @tap="toSendAddressBook">地址簿</text>
+        <text class="opt" :class="downOrderTyp === 1 && 'disable'" @tap="toSendAddressBook">地址簿</text>
       </view>
 
       <view v-if="receive.length <= 0" class="receiveAddress addressBox">
@@ -247,7 +247,9 @@ export default {
   },
   data() {
     return {
-      isOpenZtoDiscount: false,
+      schedulePickUpTimeRangeType: null,
+      downOrderTyp: null,
+      pickupOptionDateType: null,
       scanTimeout: null,
       orderNum: 0,
       printerInfo: {},
@@ -687,7 +689,7 @@ export default {
      * 跳转到寄件地址薄
      */
     async toSendAddressBook() {
-      if (this.isOpenZtoDiscount) return
+      if (this.downOrderTyp === 1) return
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
@@ -900,6 +902,11 @@ export default {
         const { avatarUrl, nickName } = { ...this.wxUser }
         params.headAddress = avatarUrl
         params.nickName = nickName
+        params.downOrderTyp = this.downOrderTyp
+        params.pickupOptionDateType = this.pickupOptionDateType
+        if (this.downOrderTyp === 2) {
+          params.schedulePickUpTimeRangeType = 2
+        }
         addSendingCodeOrder(params)
           .then(res => {
             console.log(res)
@@ -1020,10 +1027,15 @@ export default {
               weight,
               topayMoney,
               collectionMoney,
-              insureMoney
+              insureMoney,
+              downOrderTyp,
+              pickupOptionDateType,
+              schedulePickUpTimeRangeType
             } = { ...res.result }
             this.isOnSendCode = true
-
+            this.downOrderTyp = downOrderTyp
+            this.schedulePickUpTimeRangeType = schedulePickUpTimeRangeType
+            this.pickupOptionDateType = pickupOptionDateType
             // 如果模板中有物品信息和增值需要带过来
             let goodsInfo = {}
             if (goodsTitle) {
@@ -1091,7 +1103,7 @@ export default {
      * 添加寄件地址
      */
     addSendAddress() {
-      if (this.isOpenZtoDiscount) return
+      if (this.downOrderTyp === 1) return
       uni.navigateTo({
         url: '/pagesActivity/newAddress/newAddress?mode=1&addressType=1'
       })
@@ -1101,7 +1113,7 @@ export default {
      * 编辑寄件地址
      */
     editSendAddress() {
-      if (this.isOpenZtoDiscount) return
+      if (this.downOrderTyp === 1) return
       const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
       const address = {
         province: sendProv,

@@ -232,9 +232,15 @@ export default {
   onLoad() {
     this.$handleUserLogin(false).then(res => {
       this.getList()
+      this.getTableData()
     })
   },
   methods: {
+    async getTableData() {
+      const params = { ...this.addressForm }
+      const res = await getDiscountBillPriceApi(params)
+      console.log(res, 'table data====')
+    },
     onCloseAuthPopup() {
       this.popupVisible = false
       this.number = ''
@@ -305,12 +311,13 @@ export default {
       console.log(e)
       this.address = e.text.join('')
       const code = e.code
+      const text = e.text
       this.selectIndex = ''
       this.addressForm = {
         provinceCode: code[0] || '',
         cityCode: code[1] || '',
-        districtCode: code[2] || '',
-        streetCode: code[3] || ''
+        province: text[0] || '',
+        city: text[1] || ''
       }
       this.getList()
     }

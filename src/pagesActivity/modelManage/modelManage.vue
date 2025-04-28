@@ -27,7 +27,11 @@
                   寄件地址：{{ item.sendProv }}{{ item.sendCity }}{{ item.sendCountry }}{{ item.sendAddress }}
                 </view>
                 <view class="labelwrap">
-                  <text class="pickup-type">中通优惠寄｜{{ pickUpType }}</text>
+                  <text v-if="item.downOrderType === 1" class="pickup-type"
+                    >中通优惠寄｜{{
+                      item.pickupOptionDateType ? pickupOptionDateOptions[item.pickupOptionDateType].label : ''
+                    }}</text
+                  >
                   <text v-if="item.weight">{{ item.weight }}kg</text>
                   <text v-if="item.goodsTitle">{{ item.goodsTitle }}</text>
                   <text v-if="item.topayMoney">到付（￥{{ item.topayMoney }}）</text>
@@ -89,6 +93,16 @@ export default {
   },
   data() {
     return {
+      pickupOptionDateOptions: [
+        {
+          label: '当日取',
+          value: 1
+        },
+        {
+          label: '定时取',
+          value: 2
+        }
+      ],
       printPopVisible: false,
       name: 'walletDetail',
       pageName: 'walletDetail',
