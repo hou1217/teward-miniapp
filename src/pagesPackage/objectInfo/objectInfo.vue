@@ -195,8 +195,7 @@ export default {
       isLogin: false,
       businessUserId: '',
       businessGrayBeef: false,
-      downOrderType: '',
-      hidezengZhi: false
+      downOrderType: ''
     }
   },
   computed: {
@@ -225,9 +224,7 @@ export default {
       if (from === 'editExpress' || from === 'newOrder') {
         return this.downOrderType !== 1 && this.downOrderType !== '1'
       }
-      if (this.hidezengZhi) {
-        return false
-      }
+
       return true
     },
     isShowDaiItem() {
@@ -270,7 +267,6 @@ export default {
     // 查询登陆情况
     console.log('物品信息options', options)
     const res = await this.$handleUserLogin(false)
-    this.hidezengZhi = !!options?.hidezengZhi
     this.isLogin = !!res
     this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
@@ -308,6 +304,7 @@ export default {
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
       this.packageCartonId = this.address.packageCartonId || ''
+      this.downOrderType = options.downOrderType || ''
     }
 
     if (this.daofuMoney) {

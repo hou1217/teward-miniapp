@@ -223,7 +223,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=viewShare&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(item.goodsInfo)
-        )}&businessUserId=${this.businessUserId}&hidezengZhi=${this.downOrderType == 1}`
+        )}&businessUserId=${this.businessUserId}&downOrderType=${this.downOrderType}`
       })
     },
     // 预览图片

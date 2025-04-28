@@ -627,7 +627,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(goodsInfo)
-        )}&businessUserId=${this.businessUserId}&hidezengZhi=${this.downOrderType == 1}`
+        )}&businessUserId=${this.businessUserId}&downOrderType=${this.downOrderType}`
       })
     },
     getObjectInfo(goodsInfo) {
