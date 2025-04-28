@@ -680,12 +680,16 @@ export default {
                 ? `${address.recProvince}-${address.recCity}-${address.recCounty}`
                 : '请选择省-市-区'
           })
+          console.log(this.address)
           this.setData({
             'address.weight': this.address.weight > 0 ? parseFloat(this.address.weight) : 1000,
             'address.collectionMoney': this.address.collectionMoney ? this.address.collectionMoney : null,
             'address.freightMoney': this.address.freightMoney ? this.address.freightMoney : null,
             'address.topayMoney': this.address.topayMoney ? this.address.topayMoney : null
           })
+          console.log(this.address.collectionMoney)
+          console.log(this.address.freightMoney)
+          console.log(this.address.topayMoney)
           this.downOrderType = this.address.downOrderType
           this.schedulePickUpTimeRangeType = this.address.schedulePickUpTimeRangeType
           this.pickupOptionDateType = this.address.pickupOptionDateType
@@ -887,9 +891,9 @@ export default {
     // 打开物品信息弹窗
     showGoods() {
       uni.navigateTo({
-        url: `/pagesPackage/objectInfo/objectInfo?from=editExpress&address=${encodeURIComponent(
-          JSON.stringify(this.address)
-        )}`
+        url: `/pagesPackage/objectInfo/objectInfo?from=editExpress&downOrderType=${
+          this.downOrderType
+        }&address=${encodeURIComponent(JSON.stringify(this.address))}`
       })
     },
 
@@ -1259,12 +1263,30 @@ export default {
         if (this.downOrderType === 1) {
           try {
             const billResult = await this.batchPreTakeBill()
-            if (
-              !billResult.status ||
-              !billResult.result ||
-              !billResult.result.orderList ||
-              billResult.result.orderList.length === 0
-            ) {
+            if (billResult) {
+              uni.hideLoading({ noConflict: true })
+              const successList = billResult?.result?.successList || []
+              const errorList = billResult?.result?.errorList || []
+              const msg = `取号成功${successList.length || 0}条，取号失败${errorList.length || 0}条`
+              uni.showModal({
+                title: '',
+                content: msg,
+                cancelText: '立即查看',
+                confirmText: '继续下单',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success: res => {
+                  if (res.confirm) {
+                    //
+                  } else if (res.cancel) {
+                    uni.switchTab({
+                      url: '/pages/printing/printing'
+                    })
+                  }
+                }
+              })
+              return
+            } else {
               uni.hideLoading({ noConflict: true })
               return
             }
@@ -1321,7 +1343,7 @@ export default {
         return
       }
       if (!taskCode) return
-      await new Promise((resolve, reject) => {
+      return await new Promise((resolve, reject) => {
         let times = 1
         const interval = setInterval(() => {
           if (times > 60) {

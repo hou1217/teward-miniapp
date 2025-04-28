@@ -2130,7 +2130,7 @@ export default {
       if (res.status) {
         uni.setStorageSync('newOrder', 'true') // 订单列表(订单id、code)
 
-        const orderList = res.result // 存储订单信息列表
+        let orderList = res.result // 存储订单信息列表
 
         uni.setStorageSync('printOrderList', JSON.stringify(orderList))
         uni.setStorageSync('newOrderRecieve', [
@@ -2142,18 +2142,41 @@ export default {
           }
         ])
         if (this.downOrderType === 1) {
-          try {
-            const billResult = await this.batchPreTakeBill(res.result ? res.result : [])
-            if (
-              !billResult.status ||
-              !billResult.result ||
-              !billResult.result.orderList ||
-              billResult.result.orderList.length === 0
-            ) {
-              uni.hideLoading({ noConflict: true })
+          const billResult = await this.batchPreTakeBill(res.result ? res.result : [])
+          console.log('billResult===>', billResult)
+
+          if (billResult) {
+            uni.hideLoading({ noConflict: true })
+            const successList = billResult?.result?.successList || []
+            const errorList = billResult?.result?.errorList || []
+            orderList = successList.map(item => {
+              return {
+                ...item,
+                downOrderType: 1
+              }
+            })
+            if ((type !== 'print' && type !== 'courier') || errorList.length > 0) {
+              const msg = `取号成功${successList.length || 0}条，取号失败${errorList.length || 0}条`
+              uni.showModal({
+                title: '',
+                content: msg,
+                cancelText: '立即查看',
+                confirmText: '继续下单',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success: res => {
+                  if (res.confirm) {
+                    //
+                  } else if (res.cancel) {
+                    uni.switchTab({
+                      url: '/pages/printing/printing'
+                    })
+                  }
+                }
+              })
               return
             }
-          } catch (e) {
+          } else {
             uni.hideLoading({ noConflict: true })
             return
           }
@@ -2291,7 +2314,7 @@ export default {
         return
       }
       if (!taskCode) return
-      await new Promise((resolve, reject) => {
+      return await new Promise((resolve, reject) => {
         let times = 1
         const interval = setInterval(() => {
           if (times > 60) {
@@ -2300,9 +2323,12 @@ export default {
           }
           batchPreTakeBillResultApi({ taskCode, times })
             .then(printRes => {
-              if (printRes.result) {
+              if (printRes.status && printRes.result) {
                 clearInterval(interval)
                 resolve(printRes.result)
+              } else if ([16006, 16003].includes(printRes.statusCode)) {
+                clearInterval(interval)
+                resolve()
               }
             })
             .catch(err => {

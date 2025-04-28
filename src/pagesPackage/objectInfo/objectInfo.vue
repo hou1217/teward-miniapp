@@ -283,7 +283,12 @@ export default {
       this.daofuMoney = this.address.topayMoney || ''
       this.baojiaMoney = this.address.freightMoney || ''
       this.packageCartonId = this.address.packageCartonId || ''
-      this.downOrderType = this.address.downOrderType || ''
+      this.downOrderType = options.downOrderType || ''
+      if (this.downOrderType === 1 || this.downOrderType === '1') {
+        this.daishouMoney = ''
+        this.daofuMoney = ''
+        this.baojiaMoney = ''
+      }
     } else if (this.from === 'newOrder') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
       this.address = address
