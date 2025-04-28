@@ -95,13 +95,13 @@
             v-for="(item, index) in pickupList"
             :key="index"
             class="item-type"
-            :class="item.value === pickupType && 'checked'"
+            :class="item.value === schedulePickUpTimeRangeType && 'checked'"
             @click="onSelectPickUpType(item)"
           >
             <text class="item-type-left">{{ item.title }}</text>
             <text class="item-type-info">{{ item.info }}</text>
             <img
-              v-if="pickupType === item.value"
+              v-if="schedulePickUpTimeRangeType === item.value"
               src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:701f95ea8ecf45d3923f013def45d2aa.png"
               class="checked-icon"
             />
@@ -257,7 +257,6 @@ export default {
           value: 2
         }
       ],
-      pickupType: 1,
       shopInfo: {},
       shopInfoList: [],
       shopNameList: [],
@@ -432,7 +431,7 @@ export default {
       }
     },
     onSelectPickUpType(item) {
-      this.pickupType = item.value
+      this.schedulePickUpTimeRangeType = item.value
     },
     selectShopHandle(e) {
       console.log(e)

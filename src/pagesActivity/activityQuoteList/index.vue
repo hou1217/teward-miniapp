@@ -47,15 +47,22 @@
             </view>
           </view>
           <view class="table-content">
-            <view v-for="(item, index) in list" :key="index" class="table-row">
-              <view class="table-col " :class="{ bgColor: index % 2 === 1 }">{{ item.addr }}</view>
-              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.a }}</view>
-              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.b }}</view>
-              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.c }}</view>
-              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.d }}</view>
-              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.e }}</view>
-              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.f }}</view>
-              <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.f }}</view>
+            <view v-if="list.length > 0">
+              <view v-for="(item, index) in list" :key="index" class="table-row">
+                <view class="table-col " :class="{ bgColor: index % 2 === 1 }"
+                  >{{ item.provinceEnd || '' }} {{ item.cityEnd || '' }}</view
+                >
+                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.firstPiecePrice }}</view>
+                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.secondPiecePrice }}</view>
+                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.thirdPiecePrice }}</view>
+                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.forthPiecePrice }}</view>
+                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.fifthPiecePrice }}</view>
+                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.sixthPiecePrice }}</view>
+                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.continuedPrice }}</view>
+              </view>
+            </view>
+            <view v-else class="empty-view">
+              <zto-list-empty emptyText="暂无数据"></zto-list-empty>
             </view>
           </view>
         </view>
@@ -124,116 +131,79 @@ export default {
           label: '上海',
           city: '上海',
           province: '上海',
-          provinceCode: 310000,
-          cityCode: '',
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '310000',
+          cityCode: '310100'
         },
         {
           text: '广州',
           label: '广东省广州市',
-          provinceCode: 440000,
-          cityCode: 440100,
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '440000',
+          cityCode: '440100'
         },
         {
           text: '深圳',
           label: '广东省深圳市',
           province: '广东省',
           city: '深圳市',
-          provinceCode: 440000,
-          cityCode: 440300,
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '440000',
+          cityCode: '440300'
         },
         {
           text: '北京',
           label: '北京',
           province: '北京',
           city: '北京',
-          provinceCode: 110000,
-          cityCode: '',
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '110000',
+          cityCode: '110100'
         },
         {
           text: '杭州',
           label: '浙江省杭州市',
           province: '浙江省',
           city: '杭州市',
-          provinceCode: 330000,
-          cityCode: 330100,
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '330000',
+          cityCode: '330100'
         },
         {
           text: '苏州',
           label: '江苏省苏州市',
           province: '江苏省',
           city: '苏州市',
-          provinceCode: 320000,
-          cityCode: 320500,
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '320000',
+          cityCode: '320500'
         },
         {
           text: '成都',
           label: '四川省成都市',
           province: '四川省',
           city: '成都市',
-          provinceCode: 510000,
-          cityCode: 510100,
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '510000',
+          cityCode: '510100'
         },
         {
           text: '东莞',
           label: '广东省东莞市',
           province: '广东省',
           city: '东莞市',
-          provinceCode: 440000,
-          cityCode: 441900,
-          districtCode: '',
-          streetCode: ''
+          provinceCode: '440000',
+          cityCode: '441900'
         }
       ],
-      list: [
-        {
-          addr: '安徽.合肥',
-          a: '5.1',
-          b: 5.1,
-          c: 5.1,
-          d: 5.1,
-          e: 5.1,
-          f: 1
-        },
-        {
-          addr: '安徽.合肥',
-          a: '5.1',
-          b: 5.1,
-          c: 5.1,
-          d: 5.1,
-          e: 5.1,
-          f: 1
-        },
-        {
-          addr: '安徽.合肥',
-          a: '5.1',
-          b: 5.1,
-          c: 5.1,
-          d: 5.1,
-          e: 5.1,
-          f: 1
-        }
-      ]
+      dayPickUpPriceList: [], // 当日取报价
+      timedPickUpPriceList: [] // 定时取报价
     }
   },
-  computed: {},
+  computed: {
+    list() {
+      if (this.pickUptype === 1) return this.dayPickUpPriceList
+      if (this.pickUptype === 2) return this.timedPickUpPriceList
+      return []
+    }
+  },
   onLoad() {
     this.$handleUserLogin(false).then(res => {
       this.getList()
-      this.getTableData()
+      // this.getTableData()
     })
   },
   methods: {
@@ -241,6 +211,9 @@ export default {
       const params = { ...this.addressForm }
       uni.showLoading()
       const res = await getDiscountBillPriceApi(params)
+      if (res && res.status) {
+        this.dayPickUpPriceList = res.result?.dayPickUpPriceList || []
+      }
       uni.hideLoading()
       console.log(res, 'table data====')
     },
@@ -313,6 +286,7 @@ export default {
       }
       console.log('热门城市', this.addressForm)
       this.getList()
+      this.getTableData()
     },
     selectAddress(e) {
       console.log(e)
@@ -327,6 +301,7 @@ export default {
         city: text[1] || ''
       }
       this.getList()
+      this.getTableData()
     }
   }
 }
@@ -543,5 +518,8 @@ export default {
     color: #006aff;
     margin-top: 37rpx;
   }
+}
+.empty-view {
+  padding-bottom: 200rpx;
 }
 </style>

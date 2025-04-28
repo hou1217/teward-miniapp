@@ -99,6 +99,8 @@ export default {
   },
   data() {
     return {
+      downOrderType: null,
+      schedulePickUpTimeRangeType: null,
       name: 'viewShare',
       pageName: 'viewShare',
       avatar: 'https://fscdn.zto.com/fs21/M01/17/62/CgRRhGOWydiAfP_iAAAPuOEyCr0967.jpg',
@@ -154,9 +156,11 @@ export default {
     })
     this.businessUserId = options.businessUserId || ''
     this.setData({
-      shevlesCode: options.shevlesCode
+      shevlesCode: options.shevlesCode,
+      schedulePickUpTimeRangeType: options?.schedulePickUpTimeRangeType,
+      downOrderType: options?.downOrderType
     })
-    console.log('打开分享下单页面传递的参数', options.shevlesCode)
+    console.log('打开分享下单页面传递的参数', options)
 
     if (!this.handleUserAuth()) {
       return
@@ -215,10 +219,11 @@ export default {
 
     goObjectInfo(obj) {
       const { index, item } = obj
+
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=viewShare&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(item.goodsInfo)
-        )}&businessUserId=${this.businessUserId}`
+        )}&businessUserId=${this.businessUserId}&hidezengZhi=${this.downOrderType == 1}`
       })
     },
     // 预览图片
@@ -524,6 +529,11 @@ export default {
         receiveHeadPic: that.wxUser.avatarUrl,
         buyerOpenId: dto.getUserDto.openid,
         shevlesCode: that.shevlesCode
+      }
+      if (this.downOrderType) {
+        params.downOrderType = this.downOrderType
+        params.pickupOptionDateType = 1
+        params.schedulePickUpTimeRangeType = this.schedulePickUpTimeRangeType
       }
 
       try {

@@ -1748,10 +1748,18 @@ export default {
           return
         }
         const result = res.result || {}
+        const downOrderType = result?.downOrderType
+        const schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}
         uni.navigateTo({
-          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}&businessUserId=${result.createUserId}`
+          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}&businessUserId=${
+            result.createUserId
+          }${
+            downOrderType
+              ? `&downOrderType=${downOrderType}&schedulePickUpTimeRangeType=${schedulePickUpTimeRangeType}`
+              : ''
+          }`
         })
       })
     },

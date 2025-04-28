@@ -627,7 +627,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(goodsInfo)
-        )}&businessUserId=${this.businessUserId}`
+        )}&businessUserId=${this.businessUserId}&hidezengZhi=${this.downOrderType == 1}`
       })
     },
     getObjectInfo(goodsInfo) {
@@ -903,7 +903,7 @@ export default {
         params.headAddress = avatarUrl
         params.nickName = nickName
         params.downOrderType = this.downOrderType
-        params.pickupOptionDateType = 1
+        params.pickupOptionDateType = this.pickupOptionDateType
         if (this.downOrderType === 1) {
           params.schedulePickUpTimeRangeType = this.schedulePickUpTimeRangeType
         }

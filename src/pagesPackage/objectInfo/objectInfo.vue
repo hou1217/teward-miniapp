@@ -195,7 +195,8 @@ export default {
       isLogin: false,
       businessUserId: '',
       businessGrayBeef: false,
-      downOrderType: ''
+      downOrderType: '',
+      hidezengZhi: false
     }
   },
   computed: {
@@ -223,6 +224,9 @@ export default {
       console.log('isShowAddValue===>', this.downOrderType)
       if (from === 'editExpress' || from === 'newOrder') {
         return this.downOrderType !== 1 && this.downOrderType !== '1'
+      }
+      if (this.hidezengZhi) {
+        return false
       }
       return true
     },
@@ -265,6 +269,7 @@ export default {
   async onLoad(options) {
     // 查询登陆情况
     const res = await this.$handleUserLogin(false)
+    this.hidezengZhi = !!options?.hidezengZhi
     this.isLogin = !!res
     this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
