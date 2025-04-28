@@ -268,6 +268,7 @@ export default {
   },
   async onLoad(options) {
     // 查询登陆情况
+    console.log('物品信息options', options)
     const res = await this.$handleUserLogin(false)
     this.hidezengZhi = !!options?.hidezengZhi
     this.isLogin = !!res
