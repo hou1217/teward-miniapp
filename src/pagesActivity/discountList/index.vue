@@ -225,7 +225,7 @@ export default {
         orderStartDate: `${rangeTime[0]} 00:00:00`,
         orderEndDate: `${rangeTime[1]} 23:59:59`
       }
-      if (this.channelType && this.channelType !== 999) params.settlementStatus = this.channelType
+      if (this.channelType !== 999) params.settlementStatus = this.channelType
       if (this.search) {
         const billCode = this.search
           .replace(/[;；\r\n]/g, ';')
