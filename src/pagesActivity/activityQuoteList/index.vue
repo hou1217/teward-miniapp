@@ -94,6 +94,7 @@
 import vanPopup from '@/components/popup/index'
 import provinceCitySelect from '@/components/region/provinceCitySelect'
 import { cannotArriveListMini } from '@/api/print/print'
+import { getDiscountBillPriceApi } from '@/api/activity/index'
 // 逻辑代码
 export default {
   name: 'activityQuoteList',
@@ -120,6 +121,8 @@ export default {
         {
           text: '上海',
           label: '上海',
+          city: '上海',
+          province: '上海',
           provinceCode: 310000,
           cityCode: '',
           districtCode: '',
@@ -136,6 +139,8 @@ export default {
         {
           text: '深圳',
           label: '广东省深圳市',
+          province: '广东省',
+          city: '深圳市',
           provinceCode: 440000,
           cityCode: 440300,
           districtCode: '',
@@ -144,6 +149,8 @@ export default {
         {
           text: '北京',
           label: '北京',
+          province: '北京',
+          city: '北京',
           provinceCode: 110000,
           cityCode: '',
           districtCode: '',
@@ -152,6 +159,8 @@ export default {
         {
           text: '杭州',
           label: '浙江省杭州市',
+          province: '浙江省',
+          city: '杭州市',
           provinceCode: 330000,
           cityCode: 330100,
           districtCode: '',
@@ -160,6 +169,8 @@ export default {
         {
           text: '苏州',
           label: '江苏省苏州市',
+          province: '江苏省',
+          city: '苏州市',
           provinceCode: 320000,
           cityCode: 320500,
           districtCode: '',
@@ -168,6 +179,8 @@ export default {
         {
           text: '成都',
           label: '四川省成都市',
+          province: '四川省',
+          city: '成都市',
           provinceCode: 510000,
           cityCode: 510100,
           districtCode: '',
@@ -176,6 +189,8 @@ export default {
         {
           text: '东莞',
           label: '广东省东莞市',
+          province: '广东省',
+          city: '东莞市',
           provinceCode: 440000,
           cityCode: 441900,
           districtCode: '',
@@ -280,8 +295,8 @@ export default {
       this.addressForm = {
         provinceCode: this.hotList[e].provinceCode,
         cityCode: this.hotList[e].cityCode,
-        districtCode: this.hotList[e].districtCode,
-        streetCode: this.hotList[e].streetCode
+        city: this.hotList[e].city,
+        province: this.hotList[e].province
       }
       console.log('热门城市', this.addressForm)
       this.getList()
