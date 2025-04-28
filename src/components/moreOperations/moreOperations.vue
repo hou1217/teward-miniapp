@@ -277,6 +277,14 @@ export default {
 
     // 提交给供货商
     submitSupplier() {
+      if (this.list.downOrderType === 1) {
+        uni.showToast({
+          title: '"中通优惠寄"订单，暂不支持此功能。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.setData({
         cancel_show: true,
         supplierVisible: true
@@ -428,6 +436,14 @@ export default {
     // 提交给快递员
     onSubmitToExpressor(e) {
       this.onClose()
+      if (this.list.downOrderType === 1) {
+        uni.showToast({
+          title: '"中通优惠寄"订单，暂不支持此功能。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.$emit('print', {
         data: [this.list],
         isRepeat: false,

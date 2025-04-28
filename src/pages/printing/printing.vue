@@ -85,6 +85,7 @@ import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
+import { pageQueryStraightChainReconciliationApi } from '@/api/billActivity/activityApi'
 
 const today = new Date()
 const app = getApp()
@@ -173,7 +174,7 @@ export default {
     if (!loginRes) {
       return
     }
-
+    this.pageQueryStraightChainReconciliation()
     // this.printing.onPullDownRefreshEvent()
     uni.setStorageSync('choicePhoneList', [])
   },
@@ -440,6 +441,40 @@ export default {
       //   this.moreOperations.onPrinterLink(e)
       // }
     },
+    pageQueryStraightChainReconciliation() {
+      const orderEndDate = dayjs(new Date()).format('YYYY-MM-DD 23:59:59')
+      const orderStartDate = dayjs(new Date())
+        .add(-6, 'day')
+        .format('YYYY-MM-DD 00:00:00')
+      pageQueryStraightChainReconciliationApi({
+        billCodeList: [],
+        orderEndDate,
+        orderStartDate,
+        pageNum: 1,
+        pageSize: 20,
+        settlementEndDate: '',
+        settlementStartDate: '',
+        settlementStatus: 2
+      }).then(res => {
+        if (res.status && res.result && res.result.list && res.result.list.length > 0) {
+          uni.showModal({
+            title: '',
+            content: '系统检测到您的扣款失败订单，为避免影响后续的打单发货，请及时充值。',
+            cancelText: '失败订单',
+            confirmText: '立即充值',
+            cancelColor: '#999DA3',
+            confirmColor: '#006AFF',
+            success: res => {
+              if (res.confirm) {
+                // 跳转充值
+              } else if (res.cancel) {
+                // 跳转失败订单
+              }
+            }
+          })
+        }
+      })
+    },
     // 获取新用户绑单引导
     async queryEaccountBindGuide() {
       try {
@@ -454,11 +489,13 @@ export default {
       const isLogin = !app.globalData.store.getters.mobile
 
       if (this.isLogin != isLogin) {
+        this.pageQueryStraightChainReconciliation()
         this.refreshEvent()
         this.setData({
           isLogin
         })
       }
+      console.log('this.refreshFlag===>', this.refreshFlag)
       if (!this.refreshFlag) {
         // 每次点击进行数据刷新
         if (uni.getStorageSync('newOrder')) {
@@ -479,7 +516,6 @@ export default {
           if (!app.globalData.store.getters.mobile) {
             return
           }
-
           this.printing.onPullDownRefreshEvent()
         }
       }

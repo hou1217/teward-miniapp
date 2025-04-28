@@ -13,6 +13,13 @@
     >
       <template slot="content">
         <view class="content">
+          <view v-if="isIncludeOrderType" class="tips">
+            <image
+              class="tips-warning-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/warning-yellow-icon.png"
+            />
+            <view class="tips-text">“中通优惠寄”订单将使用专属面单打印，且暂不支持增值</view>
+          </view>
           <scroll-view scroll-y="true" class="form">
             <view
               v-if="!isRepeat && !(printData.length === 1 && printData[0].billCode && !isCourier)"
@@ -20,9 +27,11 @@
               @tap="goSelectSheet"
             >
               <view class="column-left">{{ isCourier ? '业务员' : '电子面单' }}</view>
-              <view class="column-text" :class="{ 'has-select': selectSheet }">
+              <view class="column-text" :class="{ 'has-select': selectSheet || isAllOrderType }">
                 {{
-                  selectSheet
+                  isAllOrderType
+                    ? '中通优惠寄专属面单'
+                    : selectSheet
                     ? `${selectSheet.expressName}${selectSheet.siteName || selectSheet.shopName ? '-' : ''}${
                         selectSheet.siteName || selectSheet.shopName ? selectSheet.siteName || selectSheet.shopName : ''
                       }-${selectSheet.electronicAccount || selectSheet.vendorCode}`
@@ -32,7 +41,7 @@
                 }}
               </view>
               <view class="column-right has-content">
-                <template>
+                <template v-if="!isAllOrderType">
                   <p v-if="!showCharge(selectSheet)" class="right-text">{{ electronicCount }}</p>
                   <image
                     class="right-icon"
@@ -80,7 +89,12 @@
               </view>
             </view>
             <view
-              v-if="!isRepeat && !(!isBatchPrint && printData[0].billCode) && sheetAllIncrement.length > 0"
+              v-if="
+                !isAllOrderType &&
+                  !isRepeat &&
+                  !(!isBatchPrint && printData[0].billCode) &&
+                  sheetAllIncrement.length > 0
+              "
               class="column no-flex"
               @tap="goIncrement"
             >
@@ -324,6 +338,16 @@ export default {
     }
   },
   computed: {
+    // 是否包含优惠寄订单
+    isIncludeOrderType() {
+      const orderTypeList = this.printData.filter(item => item.downOrderType === 1)
+      return orderTypeList.length > 0 && orderTypeList.length !== this.printData.length
+    },
+    // 是否全是优惠寄订单
+    isAllOrderType() {
+      const orderTypeList = this.printData.filter(item => item.downOrderType === 1)
+      return orderTypeList.length === this.printData.length
+    },
     getObjectInfo() {
       console.log('getObjectInfo===>', this.selectIncrements)
       if (!this.selectIncrements) return ''
@@ -698,6 +722,7 @@ export default {
       // this.$emit('refreshIncrement')
     },
     goSelectSheet() {
+      if (this.isAllOrderType) return
       this.selectSheetPopVisible = true
     },
     selectPrivacy(item) {
@@ -890,7 +915,7 @@ export default {
             uni.setStorageSync('selectIncrement', null)
           }
           this.selectIncrements = null
-        } else {
+        } else if (!this.isAllOrderType) {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
             return {
               serviceName: item.incrementName,
@@ -1973,6 +1998,21 @@ export default {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  .tips {
+    background: #fff5e6;
+    display: flex;
+    align-items: center;
+    padding: 20rpx 32rpx;
+    .tips-warning-icon {
+      width: 26rpx;
+      height: 26rpx;
+    }
+    .tips-text {
+      padding-left: 12rpx;
+      font-size: 24rpx;
+      color: #ff9900;
+    }
+  }
   .form {
     overflow-y: auto;
     .column {

@@ -28,7 +28,17 @@
           <text class="opt" @tap.stop.prevent="toAddressBook">地址簿</text>
         </view>
       </view>
-
+      <view class="order-type-col">
+        <text class="label">合作模式</text>
+        <view class="btn-list">
+          <view class="btn-list-col" :class="downOrderType === 1 ? 'active' : ''" @tap="choiceOrderType(1)"
+            >中通优惠寄</view
+          >
+          <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"
+            >网点线下</view
+          >
+        </view>
+      </view>
       <view class="content">
         <view class="address" style="background-color: #FEFAF3;">
           <view class="logo"
@@ -81,7 +91,47 @@
           </view>
         </view>
       </view>
-
+      <view v-if="downOrderType === 1" class="range-type-wrap">
+        <text class="label">取件类型</text>
+        <view class="range-type-list">
+          <view
+            class="range-type-col"
+            :class="schedulePickUpTimeRangeType === 1 ? 'active' : ''"
+            @tap="selectRangeType(1)"
+          >
+            <view class="range-type-col-title">当日取</view>
+            <view class="range-type-col-sub">下单后业务员联系您预约取件时间</view>
+            <image
+              class="select-top-right-arrow"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"
+            />
+          </view>
+          <view
+            class="range-type-col"
+            :class="schedulePickUpTimeRangeType > 1 ? 'active' : ''"
+            @tap="selectRangeType(2)"
+          >
+            <view class="range-type-col-title">定时取</view>
+            <view class="range-type-col-sub">
+              <view>{{ labelText || '请选择上门时间' }}</view>
+              <image
+                v-if="schedulePickUpTimeRangeType === 2"
+                class="right-arrow-icon"
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow.png"
+              />
+              <image
+                v-else
+                class="right-arrow-icon"
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/black-right-arrow.png"
+              />
+            </view>
+            <image
+              class="select-top-right-arrow"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"
+            />
+          </view>
+        </view>
+      </view>
       <!-- 底部固定确认栏 -->
       <view class="submit-bar"><view class="submit-btn" @tap="submitOrder">确认</view></view>
     </view>
@@ -249,10 +299,18 @@
         <view class="confirm-btn"><view class="confirm" @tap.stop.prevent="onConfirm">确认</view></view>
       </view>
     </i-popup>
+    <zto-time-picker
+      v-if="timePickerVisible"
+      :list="timeList"
+      :default="defaultTime"
+      @timeSelect="timeSelect"
+      @close="closeTimePicker"
+    ></zto-time-picker>
   </block>
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import iIcon from '@/components/icon/index'
 import iPopup from '@/components/popup/index'
 import region from '@/components/region/region'
@@ -260,10 +318,22 @@ import { isBlank, isMobileOrTelAndVirtualTel, validateAddress, changeTel } from 
 import { selectOrderInfoV2 } from '@/api/print/print'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { storeOrderUpdateApi } from '@/api/shortVersion'
+import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
+import {
+  canSupportTwoHourOrderApi,
+  getDiscountBillActivityApi,
+  batchPreTakeBillApi,
+  batchPreTakeBillResultApi
+} from '@/api/billActivity/activityApi'
 
 const app = getApp()
+const DAILY_ENUMS = {
+  TODAY: 1, // 今天
+  TOMORROW: 2 // 定时取
+}
 export default {
   components: {
+    ZtoTimePicker,
     iIcon,
     iPopup,
     region
@@ -341,7 +411,41 @@ export default {
       incrementVisible: false,
       type: '',
       incrementPlaceholder: '',
-      listItem: {}
+      listItem: {},
+      downOrderType: '',
+      schedulePickUpTimeRangeType: '',
+      pickupOptionDateType: '',
+      timeRangeList: [],
+      timeList: [],
+      days: [
+        {
+          value: DAILY_ENUMS.TODAY,
+          label: '今天'
+        },
+        {
+          value: DAILY_ENUMS.TOMORROW,
+          label: '明天'
+        }
+      ],
+      defaultTime: [],
+      labelText: '',
+      timePickerVisible: false,
+      inDiscountBillActivity: false
+    }
+  },
+  computed: {
+    calTimes() {
+      return this.timeRangeList
+        .filter(item => ![1, 2].includes(item.rangeCode))
+        .map(item => {
+          const strs = item.rangeDesc.split('-')
+          return {
+            min: strs[0],
+            max: strs[1],
+            label: item.rangeDesc,
+            value: item.rangeCode
+          }
+        })
     }
   },
   /**
@@ -351,6 +455,7 @@ export default {
     // console.log('options.list', options.list)
     const address = JSON.parse(options.list) // 获取 region 组件
     this.listItem = address
+    this.getDiscountBillActivity()
     // this.region = this.$mp.page.selectComponent('#region');
     this.getOrderDetail(address)
   },
@@ -362,9 +467,113 @@ export default {
       this.address = { ...currPage.data.address }
       this.changeAddress = { ...currPage.data.address }
       console.log(this.address)
+      this.canSupportTwoHourOrder()
     }
   },
   methods: {
+    closeTimePicker() {
+      this.timePickerVisible = false
+    },
+    getTimeText() {
+      console.log('getTimeText====>', this.timeList)
+      console.log('getTimeText====>', this.defaultTime)
+      if (this.defaultTime && this.defaultTime.length > 0) {
+        const dayLabel = this.timeList.find(item => item.value === this.defaultTime[0])
+        const timeLabel = dayLabel.children.find(i => i.value === this.defaultTime[1])
+        return `${dayLabel.label}${timeLabel.label}`
+      }
+      return ''
+    },
+    selectRangeType(index) {
+      this.schedulePickUpTimeRangeType = index
+      if (index !== 2) return
+      this.timePickerVisible = true
+    },
+    choiceOrderType(index) {
+      if (this.downOrderType === index) return
+      this.downOrderType = index
+      if (index === 1) {
+        this.$nextTick(() => {
+          this.$set(this.address, 'daishouMoney', '')
+          this.$set(this.address, 'baojiaMoney', '')
+          this.$set(this.address, 'daofuMoney', '')
+          this.$forceUpdate()
+        })
+      }
+    },
+    timeSelect(e) {
+      console.log(e)
+      this.$nextTick(() => {
+        this.defaultTime = e
+        this.pickupOptionDateType = e[0]
+        this.schedulePickUpTimeRangeType = e[1].split('-')[1]
+        this.labelText = this.getTimeText()
+        this.timePickerVisible = false
+      })
+    },
+    canSupportTwoHourOrder() {
+      canSupportTwoHourOrderApi({
+        receiveList: [],
+        sender: {
+          name: this.address.sendMan,
+          phone: this.address.sendMobile || this.address.sendPhone,
+          province: this.address.sendProvince,
+          city: this.address.sendCity,
+          district: this.address.sendCounty,
+          address: this.address.sendAddress
+        }
+      }).then(res => {
+        if (res.status) {
+          const result = res.result || {}
+          this.timeRangeList = result.twoHourRangeList || []
+          this.timeList = []
+          const today = dayjs(new Date()).format('YYYY-MM-DD')
+          const tomorrow = dayjs(new Date())
+            .add(1, 'd')
+            .format('YYYY-MM-DD')
+          const rt = this.days.map(item => {
+            const prefix = item.value === DAILY_ENUMS.TODAY ? today : tomorrow
+            const children = this.calTimes.filter(t => {
+              const now = dayjs(new Date())
+              const start = dayjs(`${prefix} ${t.min}:00`, 'YYYY-MM-DD HH:mm:ss')
+              return now.isBefore(start)
+            })
+            if (children.length > 0 && item.value === DAILY_ENUMS.TODAY)
+              children.unshift({ label: '2小时内', value: 2 })
+            return {
+              ...item,
+              children: children.map($0 => ({
+                ...$0,
+                value: `${item.value}-${$0.value}`
+              }))
+            }
+          })
+          this.timeList = rt
+          console.log(' this.timeList===>', this.timeList)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
+    getDiscountBillActivity() {
+      getDiscountBillActivityApi({}).then(res => {
+        console.log('getDiscountBillActivityApi ===>', res)
+        if (res.status) {
+          this.inDiscountBillActivity = !!res.result
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+          this.inDiscountBillActivity = false
+        }
+      })
+    },
     onEditRecAddress() {
       const rec = {
         address: this.address.recAddress,
@@ -477,6 +686,10 @@ export default {
             'address.freightMoney': this.address.freightMoney ? this.address.freightMoney : null,
             'address.topayMoney': this.address.topayMoney ? this.address.topayMoney : null
           })
+          this.downOrderType = this.address.downOrderType
+          this.schedulePickUpTimeRangeType = this.address.schedulePickUpTimeRangeType
+          this.pickupOptionDateType = this.address.pickupOptionDateType
+          this.canSupportTwoHourOrder()
         }
       } catch (err) {
         console.warn('订单详情', err)
@@ -673,26 +886,6 @@ export default {
 
     // 打开物品信息弹窗
     showGoods() {
-      // console.log(this.address)
-      // let currentGoodsType = this.goodsTypeList.indexOf(this.address.title)
-
-      // if (currentGoodsType === -1) {
-      //   currentGoodsType = 5
-      // }
-      // this.changeAddress = { ...this.address }
-      // this.setData({
-      //   // collectionMoney: item.daishouMoney,
-      //   // freightMoney: item.baojiaMoney,
-      //   // topayMoney: item.daofuMoney
-      //   daishouMoney: this.changeAddress.collectionMoney || '',
-      //   baojiaMoney: this.changeAddress.freightMoney || '',
-      //   daofuMoney: this.changeAddress.topayMoney || '',
-      //   currentGoodsType,
-      //   goodsVisible: true
-      // })
-      // console.log(this.daishouMoney)
-      // console.log(this.baojiaMoney)
-      // console.log(this.daofuMoney)
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=editExpress&address=${encodeURIComponent(
           JSON.stringify(this.address)
@@ -960,7 +1153,7 @@ export default {
     },
 
     // 编辑订单提交
-    submitOrder() {
+    async submitOrder() {
       const address = this.address
       console.log(address)
 
@@ -999,6 +1192,22 @@ export default {
         })
         return false
       }
+      if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
+        uni.showToast({
+          title: '"中通优惠寄"订单请选择取件类型',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType === 2 && !this.pickupOptionDateType) {
+        uni.showToast({
+          title: '"中通优惠寄"订单定时取，请选择时间。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       const increment = {
         collectionMoney: address.collectionMoney ? address.collectionMoney.toString() : null, // 代收金额
         topayMoney: address.topayMoney ? address.topayMoney.toString() : null, // 到付金额
@@ -1035,31 +1244,207 @@ export default {
       const params = {
         receive: receiveObj,
         sender: senderObj,
-        kdgjOrderId: address.orderId
+        kdgjOrderId: address.orderId,
+        downOrderType: this.downOrderType,
+        schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType,
+        pickupOptionDateType: this.pickupOptionDateType
       }
-      storeOrderUpdateApi(params).then(res => {
-        if (res.status) {
-          const pages = getCurrentPages()
-          const prevPage = pages[pages.length - 2]
-          prevPage.$vm.refreshData()
-          uni.navigateBack({
-            delta: 1
-          })
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+      uni.showLoading({
+        title: '保存订单',
+        mask: true
+      })
+      const res = await storeOrderUpdateApi(params)
+      console.log('storeOrderUpdateApi===>', res)
+      if (res.status) {
+        if (this.downOrderType === 1) {
+          try {
+            const billResult = await this.batchPreTakeBill()
+            if (
+              !billResult.status ||
+              !billResult.result ||
+              !billResult.result.orderList ||
+              billResult.result.orderList.length === 0
+            ) {
+              uni.hideLoading({ noConflict: true })
+              return
+            }
+          } catch (e) {
+            uni.hideLoading({ noConflict: true })
+            return
+          }
         }
+        uni.hideLoading({ noConflict: true })
+        const pages = getCurrentPages()
+        const prevPage = pages[pages.length - 2]
+        prevPage.$vm.refreshData()
+        uni.navigateBack({
+          delta: 1
+        })
+      } else {
+        uni.hideLoading({ noConflict: true })
+        uni.showToast({
+          title: res.message,
+          icon: 'none',
+          mask: true
+        })
+      }
+    },
+    /**
+     * 优惠寄提前取号
+     * @param
+     */
+    async batchPreTakeBill() {
+      let taskCode
+      const res = await batchPreTakeBillApi({
+        headQuarterPrint: true,
+        takeBillType: 1,
+        orderPlatformId: 'LocalStore',
+        orderIds: [this.address.orderId]
+      })
+      if (res.status) {
+        taskCode = res.result.taskCode
+      } else if (e.statusCode === 802 || e.statusCode === '802') {
+        uni.showModal({
+          title: '“管家钱包-预充运费”余额不足',
+          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+          cancelText: '取消',
+          confirmText: '立即充值',
+          cancelColor: '#999DA3',
+          confirmColor: '#006AFF',
+          success: res => {
+            if (res.confirm) {
+              // 跳转充值
+            } else if (res.cancel) {
+            }
+          }
+        })
+        return
+      }
+      if (!taskCode) return
+      await new Promise((resolve, reject) => {
+        let times = 1
+        const interval = setInterval(() => {
+          if (times > 60) {
+            clearInterval(interval)
+            resolve()
+          }
+          batchPreTakeBillResultApi({ taskCode, times })
+            .then(printRes => {
+              if (printRes.result) {
+                clearInterval(interval)
+                resolve(printRes.result)
+              }
+            })
+            .catch(err => {
+              if (!err) return
+              // 监控1分钟
+              if ([16006, 16003].includes(err.statusCode)) {
+                clearInterval(interval)
+                resolve()
+              }
+            })
+          times += 1
+        }, 1000)
       })
     },
-
     onTouchMove() {}
   }
 }
 </script>
 <style lang="scss" scoped>
+.range-type-wrap {
+  padding: 30rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  margin-top: 20rpx;
+  width: 650rpx;
+  margin: auto;
+  .range-type-list {
+    padding-top: 6rpx;
+    .range-type-col {
+      padding: 23rpx 32rpx;
+      border-radius: 20rpx;
+      border: 2rpx solid #d8e0e7;
+      margin-top: 18rpx;
+      position: relative;
+      display: flex;
+      align-items: center;
+      &.active {
+        background-color: #f4faff;
+        border: 2rpx solid #006aff;
+        .range-type-col-title {
+          color: #006aff;
+        }
+        .range-type-col-sub {
+          color: #006aff;
+        }
+        .select-top-right-arrow {
+          display: block;
+        }
+      }
+      .select-top-right-arrow {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50rpx;
+        height: 42rpx;
+        display: none;
+      }
+      .range-type-col-title {
+        font-size: 28rpx;
+        font-weight: 600;
+        color: #1f2835;
+        padding-right: 40rpx;
+      }
+      .range-type-col-sub {
+        font-size: 28rpx;
+        color: #7f8a96;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        .right-arrow-icon {
+          width: 20rpx;
+          height: 20rpx;
+        }
+      }
+    }
+  }
+}
+.order-type-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 650rpx;
+  margin: 0 0 20rpx 0;
+  margin: auto;
+  padding: 30rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  .label {
+    color: #333;
+    font-size: 28rpx;
+  }
+}
+.btn-list {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  .btn-list-col {
+    padding: 8rpx 32rpx;
+    font-size: 24rpx;
+    color: #1f2835;
+    border-radius: 351px;
+    background: #f2f3f5;
+    margin-left: 20rpx;
+    &.active {
+      background: #e6f0ff;
+      font-size: 24rpx;
+      font-weight: 500;
+      color: #006aff;
+    }
+  }
+}
 .trangle {
   width: 0px;
   height: 0px;
