@@ -35,8 +35,8 @@ const exportExcal = {
                 } else {
                   fileEx = file[0].split('.').pop()
                 }
-                const sDate = this.startDate ? this.startDate : ''
-                const eDate = this.endDate ? this.endDate : ''
+                const sDate = this.startDate ? dayjs(this.startDate).format('YYYY.MM.DD') : ''
+                const eDate = this.endDate ? dayjs(this.endDate).format('MM.DD') : ''
                 const fileName = `${this.title}-${sDate}+${eDate}.${fileEx}`
                 uni.hideLoading()
                 this.$GDownload
