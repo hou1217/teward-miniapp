@@ -1265,34 +1265,29 @@ export default {
             const billResult = await this.batchPreTakeBill()
             if (billResult) {
               uni.hideLoading({ noConflict: true })
-              const successList = billResult?.result?.successList || []
-              const errorList = billResult?.result?.errorList || []
-              const msg = `取号成功${successList.length || 0}条，取号失败${errorList.length || 0}条`
-              uni.showModal({
-                title: '',
-                content: msg,
-                cancelText: '立即查看',
-                confirmText: '继续下单',
-                cancelColor: '#333333',
-                confirmColor: '#0659EE',
-                success: res => {
-                  if (res.confirm) {
-                    //
-                  } else if (res.cancel) {
-                    uni.switchTab({
-                      url: '/pages/printing/printing'
-                    })
-                  }
-                }
-              })
-              return
+              const errorList = billResult?.errorList || []
+              if (errorList.length > 0) {
+                uni.showToast({
+                  title: '取号失败',
+                  icon: 'none',
+                  mask: true
+                })
+              }
             } else {
               uni.hideLoading({ noConflict: true })
-              return
+              uni.showToast({
+                title: '取号失败',
+                icon: 'none',
+                mask: true
+              })
             }
           } catch (e) {
             uni.hideLoading({ noConflict: true })
-            return
+            uni.showToast({
+              title: '取号失败',
+              icon: 'none',
+              mask: true
+            })
           }
         }
         uni.hideLoading({ noConflict: true })

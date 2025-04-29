@@ -2131,7 +2131,12 @@ export default {
         uni.setStorageSync('newOrder', 'true') // 订单列表(订单id、code)
 
         let orderList = res.result // 存储订单信息列表
-
+        orderList = orderList.map(item => {
+          return {
+            ...item,
+            downOrderType: this.downOrderType
+          }
+        })
         uni.setStorageSync('printOrderList', JSON.stringify(orderList))
         uni.setStorageSync('newOrderRecieve', [
           {
@@ -2142,51 +2147,14 @@ export default {
           }
         ])
         if (this.downOrderType === 1) {
-          const billResult = await this.batchPreTakeBill(res.result ? res.result : [])
-          console.log('billResult===>', billResult)
-
-          if (billResult) {
-            uni.hideLoading({ noConflict: true })
-            const successList = billResult?.result?.successList || []
-            const errorList = billResult?.result?.errorList || []
-            orderList = successList.map(item => {
-              return {
-                ...item,
-                downOrderType: 1
-              }
-            })
-            if ((type !== 'print' && type !== 'courier') || errorList.length > 0) {
-              const msg = `取号成功${successList.length || 0}条，取号失败${errorList.length || 0}条`
-              uni.showModal({
-                title: '',
-                content: msg,
-                cancelText: '立即查看',
-                confirmText: '继续下单',
-                cancelColor: '#333333',
-                confirmColor: '#0659EE',
-                success: res => {
-                  if (res.confirm) {
-                    //
-                  } else if (res.cancel) {
-                    uni.switchTab({
-                      url: '/pages/printing/printing'
-                    })
-                  }
-                }
-              })
-              return
-            }
-          } else {
-            uni.hideLoading({ noConflict: true })
-            return
-          }
+          await this.batchPreTakeBill(res.result ? res.result : [])
         }
         uni.hideLoading({ noConflict: true })
         if (type === 'print') {
           this.printData = [...orderList]
           this.isGetMail = false
           this.isBatchPrint = orderList && orderList.length > 1
-          if (this.isBatchPrint) {
+          if (this.isBatchPrint || this.downOrderType === 1) {
             this.selectIncrement = []
           }
           this.isRepeat = false

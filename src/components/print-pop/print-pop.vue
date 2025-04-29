@@ -368,6 +368,7 @@ export default {
     },
     isOnline() {
       if (this.isCourier) return false
+      if (this.isAllOrderType) return true
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
       // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
@@ -601,7 +602,7 @@ export default {
       })
     },
     async loadSenders() {
-      if (!this.selectSheet) return
+      if (!this.isAllOrderType && !this.selectSheet) return
       const params = {
         // electronicAccount: this.selectSheet.electronicAccount,
         // vendorCode: this.selectSheet.vendorCode,
@@ -612,7 +613,7 @@ export default {
         current: 1,
         pageSize: 500,
         isDefault: 1,
-        cpCode: this.selectSheet.expressNo
+        cpCode: this.selectSheet?.expressNo || 'ZTO'
       }
       try {
         const res = await getSenderAddressApi(params)
@@ -903,7 +904,11 @@ export default {
     },
     open(e) {
       this.$nextTick(async () => {
+        if (this.isAllOrderType) {
+          this.loadSenders()
+        }
         if (
+          !this.isAllOrderType &&
           !this.isRepeat &&
           !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
         ) {
@@ -949,6 +954,7 @@ export default {
       }, 1000)
       uni.showLoading()
       if (
+        !this.isAllOrderType &&
         !this.isRepeat &&
         !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
       ) {
@@ -1294,7 +1300,7 @@ export default {
         .map(item => item.value)
       const eface = this.selectSheet
       const appreciationList = []
-      const platformId = this.printData[0].platformId
+      // const platformId = this.printData[0].platformId
       let param = {}
       if (this.isRepeat) {
         param = {
@@ -1321,7 +1327,10 @@ export default {
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
         console.log('this.isRepeat param====', param)
-      } else if (this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode)) {
+      } else if (
+        (this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode)) ||
+        this.isAllOrderType
+      ) {
         param = {
           orderIds,
           orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId,
