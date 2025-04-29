@@ -1748,7 +1748,7 @@ export default {
           return
         }
         const result = res.result || {}
-        const downOrderType = result?.downOrderType
+        const downOrderType = result?.orderType
         const schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}

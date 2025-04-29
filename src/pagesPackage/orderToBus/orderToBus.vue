@@ -303,7 +303,7 @@ export default {
    */
   onLoad(options) {
     const { sendingCodeId, sendCodeType } = { ...options }
-    console.log(options)
+    console.log(options, '寄件码options')
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
     if (sendingCodeId) {

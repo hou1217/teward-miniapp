@@ -304,7 +304,7 @@ export default {
           this.modifyForm.name = result?.sendName
           this.modifyForm.phone = result?.sendMobile
           this.downOrderType = result?.downOrderType
-          this.pickupOptionDateType = result?.pickupOptionDateType
+          this.pickupOptionDateType = result?.pickupOptionDateType || 1
           this.schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
           this.$set(this.goodsInfo, 'weight', result.weight)
           this.$set(this.goodsInfo, 'goodsType', result.goodsTitle)
@@ -629,9 +629,9 @@ export default {
         creatorNickName: this.wxUser.nickName,
         sendName: name,
         sendMobile: phone,
-        downOrderType: this.downOrderType,
+        downOrderType: this.downOrderType ?? 2,
         pickupOptionDateType: 1,
-        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : null
+        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : 1
       }
       let api = createSendingCodeTemplateApi
       if (this.mode === 'edit') {
