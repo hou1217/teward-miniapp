@@ -769,6 +769,7 @@ export default {
           this.inDiscountBillActivity = false
         }
         this.downOrderType = this.inDiscountBillActivity ? 1 : 2
+        this.schedulePickUpTimeRangeType = this.inDiscountBillActivity ? 1 : ''
       })
     },
     canSupportTwoHourOrder() {

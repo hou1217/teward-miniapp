@@ -1865,13 +1865,13 @@ export default {
           }
         }
       }
-      const eface = this.selectSheet
+      const eface = this.selectSheet || {}
       const payType = 3
       const appreciationList = []
       const electronicAccount = {
         ...eface,
-        electronicAccountId: eface.electronicAccount,
-        electronicAccountType: eface.platformType
+        electronicAccountId: eface?.electronicAccount,
+        electronicAccountType: eface?.platformType
       }
       this.selectIncrements
         .filter(i => i.isChecked)
