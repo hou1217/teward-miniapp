@@ -30,3 +30,8 @@ export const getDiscountBillActivityApi = params => {
 export const applyDiscountBillActivityApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/applyDiscountBillActivity`, { data: params }, '1')
 }
+
+// 小微商家优惠寄取消活动报名
+export const cancelDiscountBillActivityApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/cancelDiscountBillActivity`, { data: params }, '1')
+}

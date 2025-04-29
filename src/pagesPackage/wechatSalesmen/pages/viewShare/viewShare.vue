@@ -531,9 +531,9 @@ export default {
         shevlesCode: that.shevlesCode
       }
       if (this.downOrderType) {
-        params.downOrderType = this.downOrderType
-        params.pickupOptionDateType = 1
-        params.schedulePickUpTimeRangeType = this.schedulePickUpTimeRangeType
+        param.downOrderType = this.downOrderType
+        param.pickupOptionDateType = 1
+        param.schedulePickUpTimeRangeType = this.schedulePickUpTimeRangeType
       }
 
       try {

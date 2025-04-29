@@ -30,40 +30,53 @@
       <scroll-view scroll-x="true" class="table-container">
         <view class="1">
           <view class="table-header">
-            <view class="table-header-left">目的省份</view>
+            <view class="table-header-left">发件省市</view>
+            <view class="table-header-left">目的省市</view>
             <view class="table-header-right">
               <view style="text-align: center;">首重报价（每天票数阶梯报价如下，单位元）</view>
               <view class="table-header-row">
-                <view class="table-header-col">1票</view>
-                <view class="table-header-col">2-5票</view>
-                <view class="table-header-col">6-10票</view>
-                <view class="table-header-col">11-20票</view>
-                <view class="table-header-col">21-50票</view>
-                <view class="table-header-col">≥ 50票</view>
+                <view v-for="(item, index) in priceGradeList" :key="index" class="table-header-col">{{ item }}</view>
               </view>
             </view>
             <view class="table-header-right">
               <view class="table-header-col">续重<br />报价</view>
             </view>
           </view>
-          <view class="table-content">
-            <view v-if="list.length > 0">
+          <view v-if="list.length > 0" class="table-content">
+            <view style="width: 165rpx;display: flex; justify-content: center;align-items: center;" class="table-col"
+              >{{ addressForm.province || '' }} {{ addressForm.city || '' }}</view
+            >
+            <view>
               <view v-for="(item, index) in list" :key="index" class="table-row">
-                <view class="table-col " :class="{ bgColor: index % 2 === 1 }"
+                <view class="table-col " :class="{ bgColor: index % 2 === 1 }" style="width: 165rpx;"
                   >{{ item.provinceEnd || '' }} {{ item.cityEnd || '' }}</view
                 >
-                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.firstPiecePrice }}</view>
-                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.secondPiecePrice }}</view>
-                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.thirdPiecePrice }}</view>
-                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.forthPiecePrice }}</view>
-                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.fifthPiecePrice }}</view>
-                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.sixthPiecePrice }}</view>
-                <view class="table-col" :class="{ bgColor: index % 2 === 1 }">{{ item.continuedPrice }}</view>
+                <view v-if="item.firstPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.firstPiecePrice
+                }}</view>
+                <view v-if="item.secondPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.secondPiecePrice
+                }}</view>
+                <view v-if="item.thirdPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.thirdPiecePrice
+                }}</view>
+                <view v-if="item.forthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.forthPiecePrice
+                }}</view>
+                <view v-if="item.fifthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.fifthPiecePrice
+                }}</view>
+                <view v-if="item.sixthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.sixthPiecePrice
+                }}</view>
+                <view v-if="item.continuedPrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.continuedPrice
+                }}</view>
               </view>
             </view>
-            <view v-else class="empty-view">
-              <zto-list-empty emptyText="暂无数据"></zto-list-empty>
-            </view>
+          </view>
+          <view v-else class="empty-view">
+            <zto-list-empty emptyText="暂无数据"></zto-list-empty>
           </view>
         </view>
       </scroll-view>
@@ -189,6 +202,7 @@ export default {
           cityCode: '441900'
         }
       ],
+      priceGradeList: [],
       dayPickUpPriceList: [], // 当日取报价
       timedPickUpPriceList: [] // 定时取报价
     }
@@ -213,13 +227,15 @@ export default {
       const res = await getDiscountBillPriceApi(params)
       if (res && res.status) {
         this.dayPickUpPriceList = res.result?.dayPickUpPriceList || []
+        this.priceGradeList = res.result?.priceGradeList || []
+        this.timedPickUpPriceList = res.result?.timedPickUpPriceList || []
       }
       uni.hideLoading()
       console.log(res, 'table data====')
     },
     onChangeTab(index) {
       this.pickUptype = index
-      this.getTableData()
+      // this.getTableData()
     },
     onCloseAuthPopup() {
       this.popupVisible = false
@@ -389,6 +405,7 @@ export default {
     color: #999da3;
   }
   .table-container {
+    margin-bottom: 200rpx;
   }
   .table-header {
     height: 128rpx;
@@ -404,6 +421,9 @@ export default {
     border-right: 1rpx solid #f5f5f6;
     text-align: center;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .table-header-right {
     background-color: #f9fafb;
@@ -419,6 +439,17 @@ export default {
     display: flex;
     flex-direction: row;
   }
+  .table-col {
+    width: 117rpx;
+    height: 94rpx;
+    display: flex;
+    justify-content: center;
+    border-right: 1rpx solid #f5f5f6;
+    color: #000000;
+    font-size: 23rpx;
+    align-items: center;
+    flex-shrink: 0;
+  }
   .table-row {
     display: flex;
     flex-direction: row;
@@ -426,21 +457,13 @@ export default {
     > .table-col:first-child {
       width: 165rpx;
     }
-
-    .table-col {
-      width: 117rpx;
-      height: 94rpx;
-      display: flex;
-      justify-content: center;
-      border-right: 1rpx solid #f5f5f6;
-      color: #000000;
-      font-size: 23rpx;
-      align-items: center;
-      flex-shrink: 0;
-    }
   }
-  .table-content .table-row:nth-child(2n) {
-    // background-color: #f9fafb;
+  .table-row:last-child {
+    border-bottom: 1rpx solid #f5f5f6;
+  }
+  .table-content {
+    display: flex;
+    flex-direction: row;
   }
 
   .bgColor {

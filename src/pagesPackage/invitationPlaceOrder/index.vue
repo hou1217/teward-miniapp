@@ -428,6 +428,8 @@ export default {
       this.downOrderType = index
       if (index === 2) {
         this.schedulePickUpTimeRangeType = null
+      } else {
+        this.schedulePickUpTimeRangeType = 1
       }
     },
     onSelectPickUpType(item) {

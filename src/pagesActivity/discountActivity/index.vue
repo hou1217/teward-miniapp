@@ -11,11 +11,34 @@
       />
     </view>
     <view class="page-footer">
+      <view v-if="inDiscountBillActivity" class="not-join" plain @click="onNotJoin">
+        <img
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d3059dc483eb4913a12ccd599c795763.png"
+          class="no-login-icon"
+        />
+        暂不参与</view
+      >
       <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>
       <view v-if="!inDiscountBillActivity" class="applybtn" type="primary" @click="onApplication">立即参与</view>
 
-      <view v-if="inDiscountBillActivity" class="lookPrice" plain @click="onViewOrder">查看账单</view>
-      <view v-if="inDiscountBillActivity" class="applybtn" type="primary" @click="onViewPrice">查看报价</view>
+      <view
+        v-if="inDiscountBillActivity"
+        class="lookPrice small {
+        width: 270rpx;
+      }"
+        plain
+        @click="onViewOrder"
+        >查看账单</view
+      >
+      <view
+        v-if="inDiscountBillActivity"
+        class="applybtn small {
+        width: 270rpx;
+      }"
+        type="primary"
+        @click="onViewPrice"
+        >查看报价</view
+      >
     </view>
   </view>
 </template>
@@ -23,7 +46,11 @@
 <script>
 // 逻辑代码
 import { mapGetters, mapActions } from 'vuex'
-import { getDiscountBillActivityApi, applyDiscountBillActivityApi } from '@/api/discountApi'
+import {
+  getDiscountBillActivityApi,
+  applyDiscountBillActivityApi,
+  cancelDiscountBillActivityApi
+} from '@/api/discountApi'
 
 export default {
   components: {},
@@ -63,6 +90,21 @@ export default {
           })
         }
       })
+    },
+    async onNotJoin() {
+      try {
+        const res = await cancelDiscountBillActivityApi({})
+        if (res.status) {
+          setTimeout(() => {
+            this.initDiscountBillActivityInfo()
+          }, 500)
+          uni.showToast({
+            title: '已取消参与该活动',
+            icon: 'none',
+            mask: true
+          })
+        }
+      } catch (error) {}
     },
     onApplication() {
       const that = this
@@ -168,6 +210,19 @@ export default {
     justify-content: space-around;
     padding-top: 20rpx;
 
+    .not-join {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1f2835;
+      font-size: 24rpx;
+    }
+
+    .no-login-icon {
+      width: 36rpx;
+      height: 36rpx;
+    }
+
     .lookPrice {
       width: 327rpx;
       height: 88rpx;
@@ -175,8 +230,12 @@ export default {
       text-align: center;
       font-size: 32rpx;
       border-radius: 44rpx;
-      border: 2rpx solid #e0e1e3;
-      color: #1f2835;
+      border: 2rpx solid #006aff;
+      color: #006aff;
+
+      &.small {
+        width: 270rpx;
+      }
     }
     .applybtn {
       width: 327rpx;
@@ -190,6 +249,9 @@ export default {
       color: #ffffff;
       background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
+      &.small {
+        width: 270rpx;
+      }
     }
   }
 }
