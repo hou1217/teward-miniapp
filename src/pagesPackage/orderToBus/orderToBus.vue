@@ -247,9 +247,9 @@ export default {
   },
   data() {
     return {
-      schedulePickUpTimeRangeType: 1,
-      downOrderType: null,
-      pickupOptionDateType: null,
+      schedulePickUpTimeRangeType: '',
+      downOrderType: 2,
+      pickupOptionDateType: '',
       scanTimeout: null,
       orderNum: 0,
       printerInfo: {},
@@ -758,7 +758,10 @@ export default {
         deviceId: this.printerInfo.deviceId,
         printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
         orderIds,
-        encryptId: this.sendingCodeId
+        encryptId: this.sendingCodeId,
+        downOrderType: this.downOrderType,
+        pickupOptionDateType: this.downOrderType === 1 ? this.pickupOptionDateType : '',
+        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
       }
       if (this.printerInfo.flag === 2) {
         param.qrcodeId = this.printerInfo.qrcodeId
@@ -903,10 +906,8 @@ export default {
         params.headAddress = avatarUrl
         params.nickName = nickName
         params.downOrderType = this.downOrderType
-        params.pickupOptionDateType = this.pickupOptionDateType
-        if (this.downOrderType === 1) {
-          params.schedulePickUpTimeRangeType = this.schedulePickUpTimeRangeType
-        }
+        params.pickupOptionDateType = this.downOrderType === 1 ? this.pickupOptionDateType : ''
+        params.schedulePickUpTimeRangeType = this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
         addSendingCodeOrder(params)
           .then(res => {
             console.log(res)

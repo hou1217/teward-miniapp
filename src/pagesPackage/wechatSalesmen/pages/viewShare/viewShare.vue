@@ -99,7 +99,7 @@ export default {
   },
   data() {
     return {
-      downOrderType: null,
+      downOrderType: 2,
       schedulePickUpTimeRangeType: null,
       name: 'viewShare',
       pageName: 'viewShare',
@@ -532,8 +532,8 @@ export default {
       }
       if (this.downOrderType) {
         param.downOrderType = this.downOrderType
-        param.pickupOptionDateType = 1
-        param.schedulePickUpTimeRangeType = this.schedulePickUpTimeRangeType
+        param.pickupOptionDateType = this.downOrderType == 2 ? 1 : ''
+        param.schedulePickUpTimeRangeType = this.downOrderType == 2 ? this.schedulePickUpTimeRangeType : ''
       }
 
       try {

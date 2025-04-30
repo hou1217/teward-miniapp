@@ -261,11 +261,11 @@ export default {
     switchChange(e) {
       console.log(e, '=========')
       if (e && e.detail.value) {
-        this.downOrderType = 1
+        this.downOrderType = e.detail.value
+        this.schedulePickUpTimeRangeType = e.detail.value == 1 ? 2 : ''
       } else {
         this.downOrderType = 2
       }
-      this.schedulePickUpTimeRangeType = 1
     },
     onSelectpickupOptionDateType(item) {
       this.schedulePickUpTimeRangeType = item.value
@@ -304,7 +304,7 @@ export default {
           this.modifyForm.name = result?.sendName
           this.modifyForm.phone = result?.sendMobile
           this.downOrderType = result?.downOrderType
-          this.pickupOptionDateType = result?.pickupOptionDateType || 1
+          this.pickupOptionDateType = result?.pickupOptionDateType
           this.schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
           this.$set(this.goodsInfo, 'weight', result.weight)
           this.$set(this.goodsInfo, 'goodsType', result.goodsTitle)
@@ -630,8 +630,8 @@ export default {
         sendName: name,
         sendMobile: phone,
         downOrderType: this.downOrderType ?? 2,
-        pickupOptionDateType: 1,
-        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : 1
+        pickupOptionDateType: this.downOrderType === 1 ? this.pickupOptionDateType : '',
+        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
       }
       let api = createSendingCodeTemplateApi
       if (this.mode === 'edit') {
