@@ -1,5 +1,5 @@
 <template>
-  <view class="container">
+  <view class="container discountWrap">
     <view class="topBox">
       <view class="search-wrap" :class="{ isFocus: isFocus }">
         <view class="search-input-wrap">
@@ -63,6 +63,7 @@
       </view>
     </view>
     <mescroll-uni
+      class="ini-wrapper"
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
@@ -142,7 +143,7 @@ export default {
           .format('YYYY-MM-DD')
       ],
       pageNum: 1,
-      pageSize: 5,
+      pageSize: 20,
       listData: [],
       //  上拉加载配置
       mescroll: null,
@@ -150,7 +151,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 12 }, // 默认值
+        page: { num: 0, size: 20 }, // 默认值
         noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -253,7 +254,7 @@ export default {
           content = content.concat(list)
           setTimeout(() => {
             this.listData = content
-            this.mescroll.endByPage(isArr ? list.length : 0, result.current)
+            this.mescroll.endByPage(isArr ? list.length : 0, result.total)
           }, 500)
         })
         .catch(err => {
@@ -460,6 +461,13 @@ export default {
   }
 }
 </script>
+<style lang="scss">
+.discountWrap {
+  .mescroll-safearea {
+    height: 100rpx;
+  }
+}
+</style>
 <style lang="scss" scoped>
 @import './style.scss';
 </style>

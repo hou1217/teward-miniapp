@@ -1,6 +1,6 @@
 <template>
-  <view class="record-item" :class="{ bgwhite: itemIndex % 2 === 0 }">
-    <view class="topView" @click="onGoDetail(item)">
+  <view class="record-item" :class="{ bgwhite: itemIndex % 2 === 0 }" @click="onGoDetail(item)">
+    <view class="topView">
       <view class="topView-left">
         <view class="item">
           <view class="item-txt">
