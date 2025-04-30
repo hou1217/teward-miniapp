@@ -1,6 +1,6 @@
 <template>
   <view class="record-item" :class="{ bgwhite: itemIndex % 2 === 0 }">
-    <view class="topView">
+    <view class="topView" @click="onGoDetail(item)">
       <view class="topView-left">
         <view class="item">
           <view class="item-txt">
@@ -16,7 +16,7 @@
           <view class="moneynum">{{ item.settlementAmount }}</view>
         </view>
       </view>
-      <view v-if="item.settlementStatus" class="topView-right" @click="onGoDetail(item)">
+      <view v-if="item.settlementStatus" class="topView-right">
         <view
           class="topView-right-status"
           :class="{
