@@ -1,6 +1,7 @@
 <template>
   <view class="freight_recharge_wrap">
-    <view class="tipswrap">
+    <apply-sucess v-if="isSucess"></apply-sucess>
+    <view v-if="!isSucess" class="tipswrap">
       <image
         src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/b8e136f455e44bc6a58601976c79ff22.png"
         mode="widthFix"
@@ -10,7 +11,9 @@
     </view>
     <view class="bodywrap">
       <view class="contentinner">
-        <view class="mymount">我的账户<text class="mountcale">182****3898</text></view>
+        <view class="mymount"
+          >我的账户<text class="mountcale">{{ calMobile }}</text></view
+        >
         <view class="chargeWrap">
           <view
             v-for="item in ['500', '1000', '5000', '10000']"
@@ -58,6 +61,7 @@
           <view class="ticketcontent">我已同意并阅读<text @tap.stop.prevent="onViewText">《充值购买协议》</text></view>
         </view>
       </view>
+      <order-guide v-if="isSucess"></order-guide>
     </view>
     <!-- 购买协议 -->
     <agreement ref="agreement" @agreeAgreement="agreeAgreement"></agreement>
@@ -68,21 +72,43 @@
 import { rechargeBillWalletBalanceApi } from '@/api/discountApi'
 import agreement from '@/pages/buySheet/components/agreement'
 import { showTip } from '@/utils/util'
+import applySucess from './component/applySucess.vue'
+import orderGuide from './component/orderGuide.vue'
 
+const app = getApp()
 export default {
   name: 'freightRecharge',
-  components: { agreement },
+  components: { agreement, applySucess, orderGuide },
   data() {
     return {
+      isSucess: false, // 是否是报名成功后进来的
       agree: false,
       rechargeVale: null,
       rechargeChannel: 1 // 0:支付宝  1：微信
     }
   },
-  onLoad() {},
+  computed: {
+    calMobile() {
+      if (app.globalData.store.getters.mobile) {
+        const mobile = app.globalData.store.getters.mobile
+        return mobile.substr(0, 3) + '****' + mobile.substr(7, 4)
+      }
+      return ''
+    },
+    userInfo(){
+      const loginInfos = uni.getStorageSync('loginInfos')
+      return loginInfos || {}
+    }
+  },
+  onLoad(options) {
+    if (options.from === 'apply') {
+      this.isSucess = true
+    }
+  },
   onShow() {},
   methods: {
     onSubmit() {
+      const that = this
       if (!this.rechargeVale) {
         showTip('请输入购买金额')
         return
@@ -91,20 +117,49 @@ export default {
         showTip('请同意充值购买协议')
         return
       }
+      uni.showLoading()
       rechargeBillWalletBalanceApi({
+        clientType: 1,// 客户端类型0:PC,1:小程序,2:APP,3:H5
+        unionId: this.userInfo.openid,// 微信小程序充值对应open_id支付宝小程序对应uid 
         amount: Number(this.rechargeVale),
         rechargeChannel: this.rechargeChannel
       })
         .then(res => {
           if (res.status) {
-            uni.navigateTo({
-              url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(res.result)}`
+            // uni.navigateTo({
+            //   url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(res.result)}`
+            // })
+            const payRes = JSON.parse(res.result)
+            uni.requestPayment({
+              provider: 'wxpay',
+              orderInfo: '',
+              timeStamp: payRes.timeStamp,
+              nonceStr: payRes.nonceStr,
+              package: payRes.prepayId,
+              signType: payRes.signType,
+              paySign: payRes.paySign,
+              success() {
+                uni.hideLoading()
+                setTimeout(() => {
+                  showTip('支付成功', '', 2000)
+                  uni.navigateTo({
+                    url:`/pagesActivity/freightRecharge/rechargeSuccess?money=${that.rechargeVale}`,
+                  })
+                }, 1000)
+              },
+              fail(err) {
+                uni.hideLoading()
+                setTimeout(() => {
+                  showTip('支付失败，请重试', '', 2000)
+                }, 1000)
+              }
             })
           } else {
+            uni.hideLoading()
             showTip(res.message)
           }
         })
-        .catch(err => {})
+        .catch(err => {uni.hideLoading()})
     },
     onAgree() {
       this.agree = !this.agree

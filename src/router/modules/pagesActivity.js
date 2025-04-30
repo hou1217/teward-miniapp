@@ -224,5 +224,14 @@ export default [
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }
+  },
+  {
+    path: 'freightRecharge/rechargeSuccess',
+    h5: true,
+    style: {
+      navigationBarTitleText: '运费充值',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
   }
 ]
