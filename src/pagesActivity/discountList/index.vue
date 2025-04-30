@@ -63,8 +63,8 @@
       </view>
     </view>
     <mescroll-uni
-      class="ini-wrapper"
       ref="mescrollRef"
+      class="ini-wrapper"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
