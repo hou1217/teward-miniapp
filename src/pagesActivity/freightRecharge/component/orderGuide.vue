@@ -41,16 +41,16 @@ import { copyInfo } from '@/utils/util'
 
 export default {
   name: 'orderGuide',
-	methods:{
-		onCopyCode(){
-			copyInfo('vip.zto.com')
-		},
-		onMakeOrder(){
-			uni.navigateTo({
-				url:'/pagesPackage/newOrder/newOrder',
-			})
-		}
-	}
+  methods: {
+    onCopyCode() {
+      copyInfo('vip.zto.com')
+    },
+    onMakeOrder() {
+      uni.navigateTo({
+        url: '/pagesPackage/newOrder/newOrder'
+      })
+    }
+  }
 }
 </script>
 
@@ -71,7 +71,7 @@ export default {
       display: flex;
       justify-content: space-between;
       align-items: center;
-			padding-top: 30rpx;
+      padding-top: 30rpx;
       .onetext {
         display: flex;
         align-items: center;
@@ -80,7 +80,7 @@ export default {
           height: 14rpx;
           border-radius: 50%;
           background: #006aff;
-					margin-right: 12rpx;
+          margin-right: 12rpx;
         }
         text {
           font-size: 24rpx;
@@ -92,20 +92,19 @@ export default {
         justify-content: flex-end;
         align-items: center;
         text {
-					font-size: 24rpx;
-					color: #006AFF;
-					margin-right: 8rpx;
+          font-size: 24rpx;
+          color: #006aff;
+          margin-right: 8rpx;
         }
-				.topView-right-arrow {
-					width: 10rpx;
-					height: 10rpx;
-					border-left: 2rpx solid #006aff;
-					border-bottom: 2rpx solid #006aff;
-					transform: rotate(-135deg);
-				}
+        .topView-right-arrow {
+          width: 10rpx;
+          height: 10rpx;
+          border-left: 2rpx solid #006aff;
+          border-bottom: 2rpx solid #006aff;
+          transform: rotate(-135deg);
+        }
       }
     }
   }
 }
-
 </style>

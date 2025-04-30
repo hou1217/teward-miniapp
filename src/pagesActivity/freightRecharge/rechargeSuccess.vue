@@ -6,7 +6,7 @@
         mode="widthFix"
         lazy-load="false"
       ></image>
-      <view class="money">￥{{money}}</view>
+      <view class="money">￥{{ money }}</view>
     </view>
     <view class="backHome" @click="onBackHome">返回首页</view>
     <view class="gongzhongaho">
@@ -28,8 +28,8 @@ export default {
       money: 0
     }
   },
-  onLoad(options){
-    if(options.money){
+  onLoad(options) {
+    if (options.money) {
       this.money = options.money
     }
   },

@@ -91,11 +91,11 @@ export default {
     calMobile() {
       if (app.globalData.store.getters.mobile) {
         const mobile = app.globalData.store.getters.mobile
-        return mobile.substr(0, 3) + '****' + mobile.substr(7, 4)
+        return `${mobile.substr(0, 3)}****${mobile.substr(7, 4)}`
       }
       return ''
     },
-    userInfo(){
+    userInfo() {
       const loginInfos = uni.getStorageSync('loginInfos')
       return loginInfos || {}
     }
@@ -119,8 +119,8 @@ export default {
       }
       uni.showLoading()
       rechargeBillWalletBalanceApi({
-        clientType: 1,// 客户端类型0:PC,1:小程序,2:APP,3:H5
-        unionId: this.userInfo.openid,// 微信小程序充值对应open_id支付宝小程序对应uid 
+        clientType: 1, // 客户端类型0:PC,1:小程序,2:APP,3:H5
+        unionId: this.userInfo.openid, // 微信小程序充值对应open_id支付宝小程序对应uid
         amount: Number(this.rechargeVale),
         rechargeChannel: this.rechargeChannel
       })
@@ -143,7 +143,7 @@ export default {
                 setTimeout(() => {
                   showTip('支付成功', '', 2000)
                   uni.navigateTo({
-                    url:`/pagesActivity/freightRecharge/rechargeSuccess?money=${that.rechargeVale}`,
+                    url: `/pagesActivity/freightRecharge/rechargeSuccess?money=${that.rechargeVale}`
                   })
                 }, 1000)
               },
@@ -159,7 +159,9 @@ export default {
             showTip(res.message)
           }
         })
-        .catch(err => {uni.hideLoading()})
+        .catch(err => {
+          uni.hideLoading()
+        })
     },
     onAgree() {
       this.agree = !this.agree
