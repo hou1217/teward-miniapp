@@ -1873,17 +1873,19 @@ export default {
         electronicAccountId: eface?.electronicAccount,
         electronicAccountType: eface?.platformType
       }
-      this.selectIncrements
-        .filter(i => i.isChecked)
-        .forEach(item => {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-            appreciationParamType: null
+      if (this.selectIncrements) {
+        this.selectIncrements
+          .filter(i => i.isChecked)
+          .forEach(item => {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+              appreciationParamType: null
+            })
           })
-        })
+      }
       const param = {
         electronicAccount,
         orderIds,

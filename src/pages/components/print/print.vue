@@ -104,6 +104,7 @@
               网点线下
             </view>
           </view>
+          <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
         </view>
         <!-- 已打印 -->
         <!-- 				<block v-if="!print">
@@ -1566,6 +1567,12 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.pickup-code {
+  color: #333;
+  font-size: 13px;
+  wxcs_style_font-size: 26rpx;
+  padding-top: 4rpx;
+}
 .increment-list-wrap {
   display: flex;
   align-items: center;

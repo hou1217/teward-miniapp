@@ -2147,11 +2147,8 @@ export default {
             remark: ''
           }
         ])
-        if (this.downOrderType === 1) {
-          await this.batchPreTakeBill(res.result ? res.result : [])
-        }
-        uni.hideLoading({ noConflict: true })
         if (type === 'print') {
+          uni.hideLoading({ noConflict: true })
           this.printData = [...orderList]
           this.isGetMail = false
           this.isBatchPrint = orderList && orderList.length > 1
@@ -2181,6 +2178,7 @@ export default {
           })
           this.printPopVisible = true
         } else if (type === 'courier') {
+          uni.hideLoading({ noConflict: true })
           this.printData = [...orderList]
           this.isGetMail = false
           this.isBatchPrint = orderList && orderList.length > 1
@@ -2207,6 +2205,10 @@ export default {
           })
           this.printPopVisible = true
         } else {
+          if (this.downOrderType === 1) {
+            await this.batchPreTakeBill(res.result ? res.result : [])
+          }
+          uni.hideLoading({ noConflict: true })
           this.setData(
             {
               submitResult: [],
@@ -2266,6 +2268,7 @@ export default {
       if (res.status) {
         taskCode = res.result.taskCode
       } else if (e.statusCode === 802 || e.statusCode === '802') {
+        uni.hideLoading({ noConflict: true })
         uni.showModal({
           title: '“管家钱包-预充运费”余额不足',
           content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
