@@ -287,7 +287,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=modifyModel&goodsInfo=${encodeURIComponent(
           JSON.stringify(this.goodsInfo)
-        )}`
+        )}${this.downOrderType == 1 ? '&downOrderType=1' : ''}`
       })
     },
     // 获取详情

@@ -5,7 +5,7 @@
     >
     <view :class="['page-container', showBtn && 'paddingBottom']">
       <view class="city-select" @click="onChooseRegion"
-        ><view class="select-text">{{ address || '请选择省市' }}</view
+        ><view class="select-text">{{ address || '请选择发货地' }}</view
         ><span :class="'triangle'"></span
       ></view>
       <view class="page-tab-view">
@@ -43,7 +43,7 @@
             </view>
           </view>
           <view v-if="list.length > 0" class="table-content">
-            <view style="width: 165rpx;display: flex; justify-content: center;align-items: center;" class="table-col"
+            <view class="table-col chooseAddrPicker"
               >{{ addressForm.province || '' }} {{ addressForm.city || '' }}</view
             >
             <view>
@@ -82,7 +82,8 @@
       </scroll-view>
     </view>
     <view v-if="showBtn" class="page-footer" @click="onopenModal">
-      <view class="signbtn">立即参与</view>
+      <view v-if="!inDiscountBillActivity" class="signbtn">立即参与</view>
+      <view v-if="inDiscountBillActivity" class="signbtn">查看账单</view>
     </view>
     <van-popup
       :show="popupVisible"
@@ -97,7 +98,8 @@
           >确定参加“中通优惠寄活动”若有推荐人，可填写推荐人的中通工号；若无，可不填直接参与活动</view
         >
         <input v-model="number" class="uni-input" placeholder="输入推荐人工号，如无可不填" />
-        <view class="popUp-btn" @click="onSignUp">立即参与</view>
+        <view v-if="!inDiscountBillActivity" class="popUp-btn" @click="onSignUp">立即参与1</view>
+        <view v-if="inDiscountBillActivity" class="popUp-btn" @click="onSignUp">查看账单</view>
       </view>
     </van-popup>
     <province-city-select
@@ -111,10 +113,12 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from 'vuex'
 import vanPopup from '@/components/popup/index'
 import provinceCitySelect from '@/components/region/provinceCitySelect'
 import { cannotArriveListMini } from '@/api/print/print'
 import { getDiscountBillPriceApi } from '@/api/activity/index'
+import { applyDiscountBillActivityApi } from '@/api/discountApi'
 // 逻辑代码
 export default {
   name: 'activityQuoteList',
@@ -207,7 +211,9 @@ export default {
       timedPickUpPriceList: [] // 定时取报价
     }
   },
+
   computed: {
+    ...mapGetters(['inDiscountBillActivity']),
     list() {
       if (this.pickUptype === 1) return this.dayPickUpPriceList
       if (this.pickUptype === 2) return this.timedPickUpPriceList
@@ -217,10 +223,12 @@ export default {
   onLoad() {
     this.$handleUserLogin(false).then(res => {
       this.getList()
+      this.initDiscountBillActivityInfo()
       // this.getTableData()
     })
   },
   methods: {
+    ...mapActions(['initDiscountBillActivityInfo']),
     async getTableData() {
       const params = { ...this.addressForm }
       uni.showLoading()
@@ -242,9 +250,50 @@ export default {
       this.number = ''
     },
     onSignUp() {},
+    applyDiscountBillActivity() {
+      applyDiscountBillActivityApi({}).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '提交成功',
+            icon: 'success',
+            mask: true
+          })
+          setTimeout(() => {
+            this.initDiscountBillActivityInfo()
+          }, 500)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
+    onApplication() {
+      const that = this
+      uni.showModal({
+        title: '提示',
+        content: '确认要参与此次活动吗？',
+        cancelColor: '#333333',
+        confirmColor: '#3B95FA',
+        success(res) {
+          if (res.confirm) {
+            that.applyDiscountBillActivity()
+            uni.navigateTo({
+              url: '/pagesActivity/freightRecharge/index?from=apply'
+            })
+          }
+        }
+      })
+    },
     onopenModal() {
+      if (!this.inDiscountBillActivity) {
+        this.onApplication()
+        return
+      }
       uni.navigateTo({
-        url: '/pagesActivity/freightRecharge/index'
+        url: '/pagesActivity/discountList/index'
       })
     },
     onChooseRegion() {
@@ -464,6 +513,15 @@ export default {
   .table-content {
     display: flex;
     flex-direction: row;
+  }
+
+  .chooseAddrPicker {
+    width: 165rpx;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1rpx solid #f5f5f6;
   }
 
   .bgColor {

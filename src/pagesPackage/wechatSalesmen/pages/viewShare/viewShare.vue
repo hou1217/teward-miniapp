@@ -100,7 +100,7 @@ export default {
   data() {
     return {
       downOrderType: 2,
-      schedulePickUpTimeRangeType: null,
+      schedulePickUpTimeRangeType: '',
       name: 'viewShare',
       pageName: 'viewShare',
       avatar: 'https://fscdn.zto.com/fs21/M01/17/62/CgRRhGOWydiAfP_iAAAPuOEyCr0967.jpg',
@@ -532,8 +532,8 @@ export default {
       }
       if (this.downOrderType) {
         param.downOrderType = this.downOrderType
-        param.pickupOptionDateType = this.downOrderType == 2 ? 1 : ''
-        param.schedulePickUpTimeRangeType = this.downOrderType == 2 ? this.schedulePickUpTimeRangeType : ''
+        param.pickupOptionDateType = this.downOrderType == 1 ? 1 : ''
+        param.schedulePickUpTimeRangeType = this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
       }
 
       try {

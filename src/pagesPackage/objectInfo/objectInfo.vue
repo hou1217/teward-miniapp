@@ -221,7 +221,13 @@ export default {
         )
       }
       console.log('isShowAddValue===>', this.downOrderType)
-      if (from === 'editExpress' || from === 'newOrder' || from === 'viewShare' || from === 'orderToBus') {
+      if (
+        from === 'editExpress' ||
+        from === 'newOrder' ||
+        from === 'viewShare' ||
+        from === 'orderToBus' ||
+        from === 'modifyModel'
+      ) {
         return this.downOrderType !== 1 && this.downOrderType !== '1'
       }
 

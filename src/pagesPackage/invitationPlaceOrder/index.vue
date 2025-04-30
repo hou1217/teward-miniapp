@@ -242,7 +242,7 @@ export default {
   },
   data() {
     return {
-      pickupOptionDateType: null,
+      pickupOptionDateType: '',
       downOrderType: 1,
       schedulePickUpTimeRangeType: 1,
       pickupList: [
@@ -394,7 +394,10 @@ export default {
             senderProv: that.send.province,
             senderCity: that.send.city,
             senderCountry: that.send.district,
-            senderAddress: that.send.address
+            senderAddress: that.send.address,
+            downOrderType: this.downOrderType,
+            pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
+            schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
           })
         }
       })
@@ -410,7 +413,10 @@ export default {
         senderProv: that.send.province,
         senderCity: that.send.city,
         senderCountry: that.send.district,
-        senderAddress: that.send.address
+        senderAddress: that.send.address,
+        downOrderType: this.downOrderType,
+        pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
+        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
       })
     }
     console.log('---path:', `/pages/index/index?shevlesCode=${this.shevlesCode}`)
@@ -427,7 +433,8 @@ export default {
     onSelectType(index) {
       this.downOrderType = index
       if (index === 2) {
-        this.schedulePickUpTimeRangeType = 1
+        this.schedulePickUpTimeRangeType = ''
+        this.pickupOptionDateType = ''
       } else {
         this.schedulePickUpTimeRangeType = 1
       }
@@ -519,8 +526,8 @@ export default {
         senderCountry: that.send.district,
         senderAddress: that.send.address,
         downOrderType: this.downOrderType,
-        pickupOptionDateType: 1,
-        schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType
+        pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
+        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
       })
         .then(shevlesRes => {
           if (shevlesRes.status) {
