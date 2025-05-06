@@ -6,7 +6,7 @@
         class="activity-rule-img"
       />
       <img
-        src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/中通优惠寄.png"
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/服务说明-移动端.png"
         class="activity-info-img"
       />
     </view>
