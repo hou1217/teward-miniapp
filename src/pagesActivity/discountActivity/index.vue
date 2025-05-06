@@ -82,6 +82,9 @@ export default {
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
           }, 500)
+          uni.navigateTo({
+            url: '/pagesActivity/freightRecharge/index?from=apply'
+          })
         } else {
           uni.showToast({
             title: res.message,
@@ -116,9 +119,6 @@ export default {
         success(res) {
           if (res.confirm) {
             that.applyDiscountBillActivity()
-            uni.navigateTo({
-              url: '/pagesActivity/freightRecharge/index?from=apply'
-            })
           }
         }
       })
