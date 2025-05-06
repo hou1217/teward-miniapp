@@ -15,7 +15,7 @@
       <view v-if="billData.settlementStatus === 2" class="fail-reson">{{ billData.settlementFailReason }}</view>
     </view>
     <view class="page-bill-info">
-      <view class="boldTxt item-view">运单信息：</view>
+      <view class="boldTxt item-view">运单信息</view>
       <view class="item-view">
         <view class="label">运单号：</view>
         <span calss="value">{{ billData.billCode }}</span>
@@ -38,7 +38,7 @@
       </view>
     </view>
     <view class="page-bill-info">
-      <view class="boldTxt item-view">结算信息：</view>
+      <view class="boldTxt item-view">结算信息</view>
       <view class="item-view">
         <view class="label">结算重量：</view>
         <span calss="value">{{ billData.settlementWeight }}KG</span>

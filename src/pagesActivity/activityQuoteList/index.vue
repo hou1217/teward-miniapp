@@ -261,6 +261,9 @@ export default {
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
           }, 500)
+          uni.navigateTo({
+            url: '/pagesActivity/freightRecharge/index?from=apply'
+          })
         } else {
           uni.showToast({
             title: res.message,
@@ -280,9 +283,6 @@ export default {
         success(res) {
           if (res.confirm) {
             that.applyDiscountBillActivity()
-            uni.navigateTo({
-              url: '/pagesActivity/freightRecharge/index?from=apply'
-            })
           }
         }
       })
@@ -457,7 +457,7 @@ export default {
     margin-bottom: 200rpx;
   }
   .table-header {
-    height: 128rpx;
+    height: 148rpx;
     background-color: #f9fafb;
     display: flex;
     flex-direction: row;
