@@ -483,6 +483,14 @@ export default {
     },
     // 提交给快递员
     onSubmit() {
+      if (this.orderInfo.downOrderType === 1) {
+        uni.showToast({
+          title: '"中通优惠寄"订单，暂不支持此功能。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.$emit('openEface', {
         data: this.lists,
         isGetMail: false,

@@ -1900,6 +1900,29 @@ export default {
       uni.hideLoading()
       if (res.status) {
         if (res.result.errorList.length > 0) {
+          uni.hideLoading({ noConflict: true })
+          const errMsgList = res.result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+          console.log(errMsgList)
+          if (errMsgList && errMsgList.length > 0) {
+            uni.showModal({
+              title: '“管家钱包-预充运费”余额不足',
+              content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+              cancelText: '取消',
+              confirmText: '去充值',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success: res => {
+                if (res.confirm) {
+                  //
+                  uni.navigateTo({
+                    url: '/pagesActivity/freightRecharge/index'
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+            return
+          }
           if (res.result.errorList[0].message.indexOf('未实名') > -1) {
             uni.showModal({
               title: '温馨提示',
@@ -2182,6 +2205,9 @@ export default {
         }
       }
     }
+  }
+  .content-space {
+    flex: 1;
   }
   .content-btn-list {
     padding: 19rpx 32rpx;
