@@ -722,6 +722,12 @@ export default {
     },
     choiceOrderType(index) {
       if (this.downOrderType === index) return
+      if (!this.inDiscountBillActivity) {
+        uni.navigateTo({
+          url: `/pagesActivity/discountActivity/index`
+        })
+        return
+      }
       this.downOrderType = index
       if (index === 1) {
         const rec = [...this.receive]
@@ -2206,7 +2212,32 @@ export default {
           this.printPopVisible = true
         } else {
           if (this.downOrderType === 1) {
-            await this.batchPreTakeBill(res.result ? res.result : [])
+            const result = await this.batchPreTakeBill(res.result ? res.result : [])
+            console.log('result', result)
+            if (result.errorList && result.errorList.length > 0) {
+              const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              console.log(errMsgList)
+              if (errMsgList && errMsgList.length > 0) {
+                uni.showModal({
+                  title: '“管家钱包-预充运费”余额不足',
+                  content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+                  cancelText: '取消',
+                  confirmText: '去充值',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success: res => {
+                    if (res.confirm) {
+                      //
+                      uni.navigateTo({
+                        url: '/pagesActivity/freightRecharge/index'
+                      })
+                    } else if (res.cancel) {
+                    }
+                  }
+                })
+                return
+              }
+            }
           }
           uni.hideLoading({ noConflict: true })
           this.setData(
