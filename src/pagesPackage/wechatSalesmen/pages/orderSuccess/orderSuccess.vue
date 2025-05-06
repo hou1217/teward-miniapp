@@ -92,11 +92,17 @@ export default {
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}
         const result = res.result || {}
+        const downOrderType = result?.downOrderType
+        const schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
         setTimeout(() => {
           uni.redirectTo({
             url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${
               this.shevles
-            }&businessUserId=${result.createUserId || ''}`
+            }&businessUserId=${result.createUserId || ''}${
+              downOrderType
+                ? `&downOrderType=${downOrderType}&schedulePickUpTimeRangeType=${schedulePickUpTimeRangeType}`
+                : ''
+            }`
           })
         }, 500)
       })

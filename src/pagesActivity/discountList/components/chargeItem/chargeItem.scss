@@ -1,0 +1,241 @@
+.record-item {
+  width: 100%;
+  &.bgwhite{
+    background: #FFFFFF;
+  }
+  box-sizing: border-box;
+  .topView {
+    width: 100%;
+    height: 94rpx;
+    display: flex;
+    align-items: center;
+    padding: 0 32rpx;
+    box-sizing: border-box;
+    position: relative;
+    .topView-left{
+      width: 550rpx;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .item {
+        font-size: 28rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #606266;
+        line-height: 20rpx;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        height: 34rpx;
+        .item-name {
+          margin-right: 10rpx;
+        }
+        .yundan {
+          font-weight: 600;
+          color: #333;
+        }
+        .item-txt {
+          width: 300rpx;
+          display: flex;
+          align-items: center;
+          .logistics-status-name {
+            background-color: #EBF4FF;
+            color: #2373ff;
+            font-size: 24rpx;
+            padding: 6rpx 10rpx;
+            border-radius: 8rpx;
+          }
+        }
+        .quickLabel{
+          display: inline-block;
+          width: auto;
+          height: 32rpx;
+          line-height: 32rpx;
+          padding: 0 10rpx;
+          font-size: 24rpx;
+          text-align: center;
+          color: #006AFF;
+          border-radius: 4rpx;
+          background: #E6F0FF;
+          margin-left: 12rpx;
+        }
+        .copy {
+          width: 40rpx;
+          height: 30rpx;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .copy-info {
+          width: 20rpx;
+          height: 20rpx;
+          // margin-left: 12rpx;
+        }
+        .item-txt-code {
+          color: #000000;
+        }
+      }
+      .ellipsis {
+
+        //超出隐藏
+        overflow-x: hidden;
+        //溢出显示
+        text-overflow: ellipsis;
+        //文本一行不换行直到遇到换行符
+        white-space: nowrap;
+      }
+      .itemTop {
+        margin-top: 30rpx;
+      }
+      .latest-pro {
+        width: 654rpx;
+        height: 136rpx;
+        box-sizing: border-box;
+        border-radius: 20rpx;
+        opacity: 1;
+        background: #F2F3F5;
+        position: relative;
+        padding: 24rpx;
+        margin-top: 20rpx;
+        .circle {
+          position: absolute;
+          width: 9px;
+          height: 80rpx;
+          left: 28rpx;
+          top: 24rpx;
+          padding-top: 1px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          .circle-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            box-sizing: border-box;
+            border: 1px solid #006AFF;
+            position: relative;
+            &::before {
+              position: absolute;
+              content: '';
+              top: 1px;
+              left: 1px;
+              width:5px;
+              height: 5px;
+              box-sizing: border-box;
+              // transform: translate(-50%,-50%);
+              border-radius: 50%;
+              background: #006aff;
+              z-index: 1;
+            }
+          }
+          .circle-line {
+            flex: 1;
+            width: 1rpx;
+            height: 52.61rpx;
+            background: linear-gradient(0deg, rgba(6,89,238,0.00) 0%, #006AFF 100%);
+          }
+        }
+        .pre {
+          margin-left: 15px;
+          .pre-txt {
+            height: 34rpx;
+            line-height: 34rpx;
+            font-size: 28rpx;
+            color: #333;
+          }
+          .pre-time {
+            height: 34rpx;
+            line-height: 34rpx;
+            font-size: 28rpx;
+            color: #999999;
+            margin-top: 20rpx;
+          }
+        }
+      }
+    }
+    .moneynum {
+      width: 110rpx;
+      font-size: 24rpx;
+      color: #000000;
+    }
+    .topView-right {
+      position: absolute;
+      height: 34rpx;
+      right: 32rpx;
+      top: 28rpx;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      .topView-right-status {
+        font-size: 24rpx;
+        margin-right: 8rpx;
+        &.hasOver{
+          color: #37C21B;
+        }
+        &.noOver {
+          color: #EB2A33;
+        }
+      }
+      .topView-right-arrow {
+        width: 10rpx;
+        height: 10rpx;
+        border-left: 2rpx solid #006AFF;
+        border-bottom: 2rpx solid #006AFF;
+        transform: rotate(-135deg);
+      }
+    }
+  }
+  .bottomView{
+    width: 100%;
+    height: 110rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 28rpx;
+    .detail, .concel, .pay {
+      width: 166rpx;
+      height: 54rpx;
+      box-sizing: border-box;
+      border-radius: 44rpx;
+      border: 2rpx solid #E6E6E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      font-size: 26rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #333333;
+      margin-left: 30rpx;
+    }
+    .detail {
+      &.item-txt-gray {
+        color: #999;
+      }
+    }
+    .pay {
+      border: 2rpx solid #0659EE;
+      color: #0659EE;
+    }
+  }
+  .account-count-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40rpx;
+    height: 40rpx;
+    image{
+      width: 26rpx;
+      height: 26rpx;
+    }
+  }
+  .contentty{
+    font-size: 12px;
+    color: #FFFFFF;
+    text{
+      color: #006AFF;
+    }
+  }
+}
+

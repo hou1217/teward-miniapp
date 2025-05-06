@@ -23,7 +23,17 @@
           <text>地址簿</text>
         </view>
       </view>
-
+      <view class="order-type-col">
+        <text class="label">合作模式</text>
+        <view class="btn-list">
+          <view class="btn-list-col" :class="downOrderType === 1 ? 'active' : ''" @tap="choiceOrderType(1)"
+            >中通优惠寄</view
+          >
+          <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"
+            >网点线下</view
+          >
+        </view>
+      </view>
       <!-- 收 -->
       <block v-for="(item, index) in receive" :key="index">
         <i-address-card
@@ -41,7 +51,47 @@
           @showGoods="goObjectInfo"
         ></i-address-card>
       </block>
-
+      <view v-if="downOrderType === 1" class="range-type-wrap">
+        <text class="label">取件类型</text>
+        <view class="range-type-list">
+          <view
+            class="range-type-col"
+            :class="schedulePickUpTimeRangeType === 1 ? 'active' : ''"
+            @tap="selectRangeType(1)"
+          >
+            <view class="range-type-col-title">当日取</view>
+            <view class="range-type-col-sub">下单后业务员联系您预约取件时间</view>
+            <image
+              class="select-top-right-arrow"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"
+            />
+          </view>
+          <view
+            class="range-type-col"
+            :class="schedulePickUpTimeRangeType > 1 ? 'active' : ''"
+            @tap="selectRangeType(2)"
+          >
+            <view class="range-type-col-title">定时取</view>
+            <view class="range-type-col-sub">
+              <view>{{ labelText || '请选择上门时间' }}</view>
+              <image
+                v-if="schedulePickUpTimeRangeType === 2"
+                class="right-arrow-icon"
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow.png"
+              />
+              <image
+                v-else
+                class="right-arrow-icon"
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/black-right-arrow.png"
+              />
+            </view>
+            <image
+              class="select-top-right-arrow"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"
+            />
+          </view>
+        </view>
+      </view>
       <view class="add-receive-list">
         <view class="add-receive-single" @tap="toAddReceiveInfo">
           <image
@@ -256,11 +306,19 @@
 
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
+    <zto-time-picker
+      v-if="timePickerVisible"
+      :list="timeList"
+      :default="defaultTime"
+      @timeSelect="timeSelect"
+      @close="closeTimePicker"
+    ></zto-time-picker>
   </block>
 </template>
 
 <script>
 // import iPopup from '@/components/popup/index'
+import dayjs from 'dayjs'
 import { mapMutations } from 'vuex'
 import printPop from '@/components/print-pop/print-pop'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
@@ -300,6 +358,13 @@ import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
+import {
+  canSupportTwoHourOrderApi,
+  getDiscountBillActivityApi,
+  batchPreTakeBillApi,
+  batchPreTakeBillResultApi
+} from '@/api/billActivity/activityApi'
+import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
 
 const app = getApp()
 const helpUrl =
@@ -307,8 +372,13 @@ const helpUrl =
 const utils = require('@/utils/util')
 
 const bleUtil = new BleUtil()
+const DAILY_ENUMS = {
+  TODAY: 1, // 今天
+  TOMORROW: 2 // 定时取
+}
 export default {
   components: {
+    ZtoTimePicker,
     PrivacyPop,
     // iPopup,
     iIcon,
@@ -322,6 +392,8 @@ export default {
   mixins: [safeStateMixin],
   data() {
     return {
+      timePickerVisible: false,
+      inDiscountBillActivity: false,
       isShopeVersionUser: false,
       isCourier: false,
       btnList: [
@@ -352,7 +424,9 @@ export default {
           remark: '' // 备注
         }
       ],
-
+      downOrderType: '',
+      schedulePickUpTimeRangeType: '',
+      pickupOptionDateType: '',
       // 收件信息容器（可以多个收件人）
       explainVisible: false,
 
@@ -468,13 +542,40 @@ export default {
         }
       ],
       noClick: true,
-      btnInfo: {}
+      btnInfo: {},
+      timeRangeList: [],
+      timeList: [],
+      days: [
+        {
+          value: DAILY_ENUMS.TODAY,
+          label: '今天'
+        },
+        {
+          value: DAILY_ENUMS.TOMORROW,
+          label: '明天'
+        }
+      ],
+      defaultTime: [],
+      labelText: ''
     }
   },
   computed: {
     isReceiveOne() {
       const receive = this.receive && Array.isArray(this.receive) ? this.receive : []
       return receive.length > 1
+    },
+    calTimes() {
+      return this.timeRangeList
+        .filter(item => ![1, 2].includes(item.rangeCode))
+        .map(item => {
+          const strs = item.rangeDesc.split('-')
+          return {
+            min: strs[0],
+            max: strs[1],
+            label: item.rangeDesc,
+            value: item.rangeCode
+          }
+        })
     }
   },
   /**
@@ -484,10 +585,12 @@ export default {
     if (!app.globalData.store.getters.mobile) {
       return
     }
+    this.getDiscountBillActivity()
     this.getCustomerUserInfoQuery()
     this.getEfaceList()
     this.queryEaccountBindGuide()
     this.$refs.hkBannerRef.query()
+    console.log('options===>', options)
     if (options.info) {
       // 打印详情页面点击再寄一单进入该页面
       const info = JSON.parse(options.info) // 订单唯一标识符
@@ -529,6 +632,7 @@ export default {
             this.setData({
               canSubmit: this.validateOrderInfo()
             })
+            this.canSupportTwoHourOrder()
           }
         )
       } else {
@@ -555,32 +659,15 @@ export default {
         // this.receive = JSON.parse(JSON.stringify(currPage.data.receive))
       })
     }
-    if (currPage.data.send == undefined || currPage.data.send == '' || currPage.data.send.name == undefined) {
-    } else {
-      this.send = { ...currPage.data.send }
-      // console.log(this.send)
-      // this.$nextTick(() => {
-      // 	this.$set(this, 'send', currPage.data.send)
-      // 	// this.send = currPage.data.send
-      // 	console.log(this.send)
-      // })
-    }
+    // if (currPage.data.send == undefined || currPage.data.send == '' || currPage.data.send.name == undefined) {
+    // } else {
+    //   this.send = { ...currPage.data.send }
+    // }
     if (currPage.data.faceAccount == undefined || currPage.data.faceAccount == '') {
     } else {
       this.faceAccount = currPage.data.faceAccount
     }
     this.supplierItem = uni.getStorageSync('selectedSupplier') || null
-    // if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
-    // } else {
-    //   this.supplierItem = currPage.data.supplierItem
-    // }
-    // if (currPage.data.courierItem == undefined || currPage.data.courierItem == '') {
-    // } else {
-    //   this.courierItem = currPage.data.courierItem
-    // }
-    // this.faceAccount = uni.getStorageSync('selectedAccount')
-    // this.supplierItem =uni.getStorageSync('selectedSupplier')
-    // this.courierItem =uni.getStorageSync('selectedCourier')
     this.onShowClone3389()
   },
   /**
@@ -610,6 +697,124 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    getTimeText() {
+      console.log('getTimeText====>', this.timeList)
+      console.log('getTimeText====>', this.defaultTime)
+      if (this.defaultTime && this.defaultTime.length > 0) {
+        const dayLabel = this.timeList.find(item => item.value === this.defaultTime[0])
+        const timeLabel = dayLabel.children.find(i => i.value === this.defaultTime[1])
+        return `${dayLabel.label}${timeLabel.label}`
+      }
+      return ''
+    },
+    selectRangeType(index) {
+      this.schedulePickUpTimeRangeType = index
+      if (index !== 2) return
+      if (!this.send || !this.send.phone || !this.send.name) {
+        uni.showToast({
+          title: '请先输入寄件地址',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      this.timePickerVisible = true
+    },
+    choiceOrderType(index) {
+      if (this.downOrderType === index) return
+      this.downOrderType = index
+      if (index === 1) {
+        const rec = [...this.receive]
+        this.receive = []
+        rec.forEach(item => {
+          this.$set(item, 'daishouMoney', '')
+          this.$set(item, 'baojiaMoney', '')
+          this.$set(item, 'daofuMoney', '')
+        })
+        this.$nextTick(() => {
+          this.receive = rec
+          console.log(this.receive)
+          this.$forceUpdate()
+        })
+      }
+    },
+    timeSelect(e) {
+      console.log(e)
+      this.$nextTick(() => {
+        this.defaultTime = e
+        this.pickupOptionDateType = e[0]
+        this.schedulePickUpTimeRangeType = e[1].split('-')[1]
+        this.labelText = this.getTimeText()
+        this.timePickerVisible = false
+      })
+    },
+    getSenderInfo(address) {
+      console.log(address)
+      this.$nextTick(() => {
+        this.send = address
+        this.canSupportTwoHourOrder()
+      })
+    },
+    getDiscountBillActivity() {
+      getDiscountBillActivityApi({}).then(res => {
+        console.log('getDiscountBillActivityApi ===>', res)
+        if (res.status) {
+          this.inDiscountBillActivity = !!res.result
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+          this.inDiscountBillActivity = false
+        }
+        this.downOrderType = this.inDiscountBillActivity ? 1 : 2
+        this.schedulePickUpTimeRangeType = this.inDiscountBillActivity ? 1 : ''
+      })
+    },
+    canSupportTwoHourOrder() {
+      if (!this.send || !this.send.phone || !this.send.name) return
+      console.log('this.send', this.send)
+      canSupportTwoHourOrderApi({
+        receiveList: [],
+        sender: this.send
+      }).then(res => {
+        if (res.status) {
+          const result = res.result || {}
+          this.timeRangeList = result.twoHourRangeList || []
+          this.timeList = []
+          const today = dayjs(new Date()).format('YYYY-MM-DD')
+          const tomorrow = dayjs(new Date())
+            .add(1, 'd')
+            .format('YYYY-MM-DD')
+          const rt = this.days.map(item => {
+            const prefix = item.value === DAILY_ENUMS.TODAY ? today : tomorrow
+            const children = this.calTimes.filter(t => {
+              const now = dayjs(new Date())
+              const start = dayjs(`${prefix} ${t.min}:00`, 'YYYY-MM-DD HH:mm:ss')
+              return now.isBefore(start)
+            })
+            if (children.length > 0 && item.value === DAILY_ENUMS.TODAY)
+              children.unshift({ label: '2小时内', value: 2 })
+            return {
+              ...item,
+              children: children.map($0 => ({
+                ...$0,
+                value: `${item.value}-${$0.value}`
+              }))
+            }
+          })
+          this.timeList = rt
+          console.log(' this.timeList===>', this.timeList)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
     refreshIncrement() {
       this.selectIncrement = uni.getStorageSync('selectIncrement') || []
     },
@@ -647,6 +852,14 @@ export default {
       this.printPopVisible = false
     },
     handleSupplierShow() {
+      if (this.downOrderType === 1) {
+        uni.showToast({
+          title: '"中通优惠寄"订单，暂不支持此功能。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.closePrintConfig()
       this.setData({
         supplierVisible: !this.supplierVisible
@@ -812,6 +1025,14 @@ export default {
     },
     // 快递员弹窗开关
     handleCourierShow() {
+      if (this.downOrderType === 1) {
+        uni.showToast({
+          title: '"中通优惠寄"订单，暂不支持此功能。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.saveOrder('courier')
     },
 
@@ -824,26 +1045,6 @@ export default {
       this.handlePrintConfig()
       if (!this.efaceList || (Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
         this.$refs.handlerDialog.open()
-        // uni.showModal({
-        //   title: '提示',
-        //   content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-        //   confirmText: '新增网点',
-        //   cancelText: '添快递员',
-        //   cancelColor: '#333333',
-        //   confirmColor: '#0659EE',
-        //
-        //   success(res) {
-        //     if (res.confirm) {
-        //       uni.navigateTo({
-        //         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-        //       })
-        //     } else if (res.cancel) {
-        //       uni.navigateTo({
-        //         url: `/pagesPackage/staffList/staffList`
-        //       })
-        //     }
-        //   }
-        // })
         return false
       }
       this.setData({
@@ -1070,7 +1271,25 @@ export default {
       this.$forceUpdate()
       console.log(this.receive)
     },
-
+    closeTimePicker() {
+      this.timePickerVisible = false
+    },
+    /**
+     * 合作模式
+     */
+    editDownOrderType(e) {
+      console.log('editDownOrderType==>', e)
+      this.receive[e.index].downOrderType = e.detail
+      const rec = [...this.receive]
+      this.receive = []
+      rec[e.index].daishouMoney = ''
+      rec[e.index].baojiaMoney = ''
+      rec[e.index].daofuMoney = ''
+      this.$nextTick(() => {
+        this.receive = rec
+        this.$forceUpdate()
+      })
+    },
     /**
      * 绑定用户输入的备注
      */
@@ -1170,14 +1389,6 @@ export default {
         taoBaoAppreciationParmInfos: []
       }
       if (eface && eface.type === 'cainiao') {
-        // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-        // 	return item.isSelected;
-        // });
-        // const incrementList = increment.map(item => {
-        // 	return {
-
-        // 	}
-        // })
         tbSheetInfo = {
           expressCode: eface.expressCode,
           sendProv: eface.shipInfos[0].sendProv,
@@ -1853,10 +2064,27 @@ export default {
       })
     },
     async saveOrder(type) {
+      if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
+        uni.showToast({
+          title: '"中通优惠寄"订单请选择取件类型',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType === 2 && !this.pickupOptionDateType) {
+        uni.showToast({
+          title: '"中通优惠寄"订单定时取，请选择时间。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       uni.showLoading({
         title: '保存订单',
         mask: true
       })
+
       const senderInfo = {
         sendMan: this.send.name,
         sendMobile:
@@ -1891,20 +2119,26 @@ export default {
       }) // 发起新增订单请求
       const res = await addOrderMiniNew({
         senderInfo: JSON.stringify(senderInfo),
-        recInfoList: JSON.stringify(recInfoList)
+        recInfoList: JSON.stringify(recInfoList),
+        downOrderType: this.downOrderType,
+        schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType,
+        pickupOptionDateType: this.pickupOptionDateType
       }) // 标识已经收、寄件信息已经下过单了
 
       this.setData({
         orderDataIsUse: true
       })
-      uni.hideLoading()
       if (res.status) {
         uni.setStorageSync('newOrder', 'true') // 订单列表(订单id、code)
 
-        const orderList = res.result // 存储订单信息列表
-
+        let orderList = res.result // 存储订单信息列表
+        orderList = orderList.map(item => {
+          return {
+            ...item,
+            downOrderType: this.downOrderType
+          }
+        })
         uni.setStorageSync('printOrderList', JSON.stringify(orderList))
-        uni.hideLoading()
         uni.setStorageSync('newOrderRecieve', [
           {
             goodsType: '生活用品',
@@ -1914,10 +2148,11 @@ export default {
           }
         ])
         if (type === 'print') {
-          this.printData = [...res.result]
+          uni.hideLoading({ noConflict: true })
+          this.printData = [...orderList]
           this.isGetMail = false
-          this.isBatchPrint = res.result && res.result.length > 1
-          if (this.isBatchPrint) {
+          this.isBatchPrint = orderList && orderList.length > 1
+          if (this.isBatchPrint || this.downOrderType === 1) {
             this.selectIncrement = []
           }
           this.isRepeat = false
@@ -1943,9 +2178,10 @@ export default {
           })
           this.printPopVisible = true
         } else if (type === 'courier') {
-          this.printData = [...res.result]
+          uni.hideLoading({ noConflict: true })
+          this.printData = [...orderList]
           this.isGetMail = false
-          this.isBatchPrint = res.result && res.result.length > 1
+          this.isBatchPrint = orderList && orderList.length > 1
           this.isRepeat = false
           this.isCourier = true
           this.btnList = [
@@ -1969,6 +2205,10 @@ export default {
           })
           this.printPopVisible = true
         } else {
+          if (this.downOrderType === 1) {
+            await this.batchPreTakeBill(res.result ? res.result : [])
+          }
+          uni.hideLoading({ noConflict: true })
           this.setData(
             {
               submitResult: [],
@@ -2004,12 +2244,77 @@ export default {
           )
         }
       } else {
+        uni.hideLoading({ noConflict: true })
         uni.showToast({
           title: res.message,
           icon: 'none',
           mask: true
         })
       }
+    },
+    /**
+     * 优惠寄提前取号
+     * @param list
+     */
+    async batchPreTakeBill(list) {
+      if (!list || list.length === 0) return
+      let taskCode
+      const res = await batchPreTakeBillApi({
+        headQuarterPrint: true,
+        takeBillType: 1,
+        orderPlatformId: 'LocalStore',
+        orderIds: list.map(item => item.kdgjOrderId)
+      })
+      if (res.status) {
+        taskCode = res.result.taskCode
+      } else if (e.statusCode === 802 || e.statusCode === '802') {
+        uni.hideLoading({ noConflict: true })
+        uni.showModal({
+          title: '“管家钱包-预充运费”余额不足',
+          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+          cancelText: '取消',
+          confirmText: '立即充值',
+          cancelColor: '#999DA3',
+          confirmColor: '#006AFF',
+          success: res => {
+            if (res.confirm) {
+              // 跳转充值
+            } else if (res.cancel) {
+            }
+          }
+        })
+        return
+      }
+      if (!taskCode) return
+      return await new Promise((resolve, reject) => {
+        let times = 1
+        const interval = setInterval(() => {
+          if (times > 60) {
+            clearInterval(interval)
+            resolve()
+          }
+          batchPreTakeBillResultApi({ taskCode, times })
+            .then(printRes => {
+              if (printRes.status && printRes.result) {
+                clearInterval(interval)
+                resolve(printRes.result)
+              } else if ([16006, 16003].includes(printRes.statusCode)) {
+                clearInterval(interval)
+                resolve()
+              }
+            })
+            .catch(err => {
+              if (!err) return
+              // 监控1分钟
+              if ([16006, 16003].includes(err.statusCode)) {
+                clearInterval(interval)
+                resolve()
+              }
+            })
+          times += 1
+        }, 1000)
+      })
+      // batchPreTakeBillApi()
     },
     /**
      * 提交订单
@@ -2023,7 +2328,6 @@ export default {
       // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
 
       const title = this.hobbyText
-
       if (title === '直接打印') {
         if (!this.btnInfo?.hasElectronicAccountFlag) {
           this.$refs.handlerDialog.open()
@@ -2031,83 +2335,31 @@ export default {
         }
         if (!this.efaceList || (this.efaceList && Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
           this.$refs.handlerDialog.open()
-          // uni.showModal({
-          //   title: '提示',
-          //   content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-          //   confirmText: '新增网点',
-          //   cancelText: '添快递员',
-          //   cancelColor: '#333333',
-          //   confirmColor: '#0659EE',
-          //
-          //   success(res) {
-          //     if (res.confirm) {
-          //       uni.navigateTo({
-          //         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-          //       })
-          //     } else if (res.cancel) {
-          //       uni.navigateTo({
-          //         url: `/pagesPackage/staffList/staffList`
-          //       })
-          //     }
-          //   }
-          // })
         } else {
           this.saveOrder('print')
         }
       }
       if (title === '提交给快递员打印') {
+        if (this.downOrderType === 1) {
+          uni.showToast({
+            title: '"中通优惠寄"订单，暂不支持此功能。',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
         this.saveOrder('courier')
-        // uni.showLoading({
-        //   title: '加载中',
-        //   mask: true
-        // })
-        // this.courierList = []
-        // getUserElectrialInfoMini({
-        //   callChannel: 'miniApp'
-        // })
-        //   .then(res => {
-        //     uni.hideLoading()
-        //     if (res.status) {
-        //       this.courierList = [
-        //         ...res.result.customerProtocolInfos.filter(i => {
-        //           return !(i && i.shareFlag)
-        //         })
-        //       ]
-        //       if (this.courierList.length === 0) {
-        //         uni.showModal({
-        //           title: '提示',
-        //           content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-        //           confirmText: '操作指南',
-        //           cancelColor: '#333333',
-        //           confirmColor: '#0659EE',
-        //
-        //           success(res) {
-        //             if (res.confirm) {
-        //               uni.navigateTo({
-        //                 url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-        //               })
-        //             } else if (res.cancel) {
-        //             }
-        //           }
-        //         })
-        //         return false
-        //       }
-        //       this.courierShow = true
-        //     } else {
-        //       uni.showToast({
-        //         title: res.message,
-        //         icon: 'none',
-        //         mask: true
-        //       })
-        //     }
-        //   })
-        //   .catch(err => {
-        //     uni.hideLoading()
-        //     console.warn('查询协议快递员列表出错', err)
-        //   })
       }
       if (title === '提交给供货商') {
-        uni.hideLoading()
+        if (this.downOrderType === 1) {
+          uni.showToast({
+            title: '"中通优惠寄"订单，暂不支持此功能。',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
+        // uni.hideLoading()
         this.setData({
           supplierVisible: true
         })
@@ -2497,6 +2749,14 @@ export default {
               this.setData({
                 canSubmit: this.validateOrderInfo()
               })
+              this.defaultTime =
+                orderInfo.downOrderType === 1
+                  ? [
+                      orderInfo.pickupOptionDateType,
+                      `${orderInfo.pickupOptionDateType}-${orderInfo.schedulePickUpTimeRangeType}`
+                    ]
+                  : []
+              this.canSupportTwoHourOrder()
             }
           )
         }
@@ -2524,6 +2784,7 @@ export default {
             isDefault: res.result.isDefault === '1'
           }
         })
+        this.canSupportTwoHourOrder()
       }
     },
 
@@ -2617,10 +2878,11 @@ export default {
     goObjectInfo(e) {
       // 进入物品信息
       const index = e.index
+      console.log('this.receive===>', this.receive)
       uni.navigateTo({
-        url: `/pagesPackage/objectInfo/objectInfo?from=newOrder&index=${index}&address=${encodeURIComponent(
-          JSON.stringify(this.receive[index])
-        )}`
+        url: `/pagesPackage/objectInfo/objectInfo?from=newOrder&index=${index}&downOrderType=${
+          this.downOrderType
+        }&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}`
       })
     },
     blurTooltip() {
@@ -2674,6 +2936,97 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.range-type-wrap {
+  padding: 30rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  margin-top: 20rpx;
+  width: 650rpx;
+  .range-type-list {
+    padding-top: 6rpx;
+    .range-type-col {
+      padding: 23rpx 32rpx;
+      border-radius: 20rpx;
+      border: 2rpx solid #d8e0e7;
+      margin-top: 18rpx;
+      position: relative;
+      display: flex;
+      align-items: center;
+      &.active {
+        background-color: #f4faff;
+        border: 2rpx solid #006aff;
+        .range-type-col-title {
+          color: #006aff;
+        }
+        .range-type-col-sub {
+          color: #006aff;
+        }
+        .select-top-right-arrow {
+          display: block;
+        }
+      }
+      .select-top-right-arrow {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50rpx;
+        height: 42rpx;
+        display: none;
+      }
+      .range-type-col-title {
+        font-size: 28rpx;
+        font-weight: 600;
+        color: #1f2835;
+        padding-right: 40rpx;
+      }
+      .range-type-col-sub {
+        font-size: 28rpx;
+        color: #7f8a96;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        .right-arrow-icon {
+          width: 20rpx;
+          height: 20rpx;
+        }
+      }
+    }
+  }
+}
+.order-type-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 650rpx;
+  margin: 0 0 20rpx 0;
+  padding: 30rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  .label {
+    color: #333;
+    font-size: 28rpx;
+  }
+}
+.btn-list {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  .btn-list-col {
+    padding: 8rpx 32rpx;
+    font-size: 24rpx;
+    color: #1f2835;
+    border-radius: 351px;
+    background: #f2f3f5;
+    margin-left: 20rpx;
+    &.active {
+      background: #e6f0ff;
+      font-size: 24rpx;
+      font-weight: 500;
+      color: #006aff;
+    }
+  }
+}
 .account-count-wen {
   ::v-deep .zb-tooltip {
     .zb_tooltip__popper {

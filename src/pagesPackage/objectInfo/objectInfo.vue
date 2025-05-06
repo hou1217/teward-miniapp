@@ -194,7 +194,8 @@ export default {
       packageCartonTxt: '',
       isLogin: false,
       businessUserId: '',
-      businessGrayBeef: false
+      businessGrayBeef: false,
+      downOrderType: ''
     }
   },
   computed: {
@@ -213,8 +214,23 @@ export default {
     isShowAddValue() {
       const { from } = this
       if (from === 'editExpress') {
-        return this.address.collectionMoney || this.address.topayMoney || this.address.freightMoney
+        return (
+          (this.address.collectionMoney || this.address.topayMoney || this.address.freightMoney) &&
+          this.downOrderType !== 1 &&
+          this.downOrderType !== '1'
+        )
       }
+      console.log('isShowAddValue===>', this.downOrderType)
+      if (
+        from === 'editExpress' ||
+        from === 'newOrder' ||
+        from === 'viewShare' ||
+        from === 'orderToBus' ||
+        from === 'modifyModel'
+      ) {
+        return this.downOrderType !== 1 && this.downOrderType !== '1'
+      }
+
       return true
     },
     isShowDaiItem() {
@@ -229,6 +245,7 @@ export default {
       if (from === 'editExpress') {
         return !!this.address.topayMoney
       }
+
       return true
     },
     isShowBaoItem() {
@@ -254,12 +271,13 @@ export default {
   },
   async onLoad(options) {
     // 查询登陆情况
+    console.log('物品信息options', options)
     const res = await this.$handleUserLogin(false)
     this.isLogin = !!res
     this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
     this.businessUserId = options.businessUserId || ''
-
+    console.log('options===>', options)
     if (this.from === 'editExpress') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
       address.goodsType = address.title
@@ -271,6 +289,12 @@ export default {
       this.daofuMoney = this.address.topayMoney || ''
       this.baojiaMoney = this.address.freightMoney || ''
       this.packageCartonId = this.address.packageCartonId || ''
+      this.downOrderType = options.downOrderType || ''
+      if (this.downOrderType === 1 || this.downOrderType === '1') {
+        this.daishouMoney = ''
+        this.daofuMoney = ''
+        this.baojiaMoney = ''
+      }
     } else if (this.from === 'newOrder') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
       this.address = address
@@ -280,6 +304,7 @@ export default {
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
       this.packageCartonId = this.address.packageCartonId || ''
+      this.downOrderType = options.downOrderType || ''
     } else if (this.from === 'modifyModel' || this.from === 'orderToBus' || this.from === 'viewShare') {
       // 寄件码模版新增编辑页OR寄件码下单页进来
       const address = options.goodsInfo ? JSON.parse(decodeURIComponent(options.goodsInfo)) : {}
@@ -290,6 +315,7 @@ export default {
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
       this.packageCartonId = this.address.packageCartonId || ''
+      this.downOrderType = options.downOrderType || ''
     }
 
     if (this.daofuMoney) {

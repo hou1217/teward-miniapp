@@ -1,5 +1,12 @@
 <template>
-  <view class="hasTotal" :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '', hideHasTol ? 'hideHasTol' : '']">
+  <view
+    class="hasTotal"
+    :class="[
+      lists.length > 0 ? 'hasTotal' : '',
+      print && printAll >= 1 ? 'container' : '',
+      hideHasTol ? 'hideHasTol' : ''
+    ]"
+  >
     <view v-if="yayunAlertText">
       <yayun-alert></yayun-alert>
     </view>
@@ -79,16 +86,25 @@
               }}{{ item.receiver.recAddress }}</view
             >
           </view>
-          <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
-            <view class="increment-column" v-for="item2 in item.billIncrementInfos" :key="item2.incrementType">{{
-              getIncrement(item2)
-            }}</view>
+          <view class="increment-list-wrap">
+            <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
+              <view class="increment-column" v-for="item2 in item.billIncrementInfos" :key="item2.incrementType">{{
+                getIncrement(item2)
+              }}</view>
+            </view>
+            <view class="increment-list" v-else>
+              <view class="increment-column" v-for="item2 in item.orderIncrementInfos" :key="item2.incrementType">{{
+                getIncrement(item2)
+              }}</view>
+            </view>
+            <view v-if="item.downOrderType === 1" class="down-order-type-info"
+              >中通优惠寄 | {{ item.pickupTimeTypeDesc }}({{ item.takeParcelTime }})
+            </view>
+            <view v-else class="down-order-type-info">
+              网点线下
+            </view>
           </view>
-          <view class="increment-list" v-else>
-            <view class="increment-column" v-for="item2 in item.orderIncrementInfos" :key="item2.incrementType">{{
-              getIncrement(item2)
-            }}</view>
-          </view>
+          <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
         </view>
         <!-- 已打印 -->
         <!-- 				<block v-if="!print">
@@ -403,7 +419,7 @@ export default {
 
       // 供货商弹窗状态控制
       proxyStatus: '',
-
+      downOrderType: '',
       // 关联信息
       orderFromOptions: [
         {
@@ -826,6 +842,23 @@ export default {
 
     // 提交给供货商
     handleSupplierPrintOrder: function() {
+      const list = []
+      this.checked.map((item, index) => {
+        if (item) {
+          // plate.push(this.lists[index].plateFormID)
+          list.push(this.lists[index])
+        }
+      })
+      console.log('list=====', list)
+      const downOrderTypeList = list.filter(item => item.downOrderType === 1)
+      if (downOrderTypeList && downOrderTypeList.length > 0) {
+        uni.showToast({
+          title: '"中通优惠寄"订单，暂不支持此功能。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.setData({
         supplierVisible: true
       })
@@ -843,6 +876,14 @@ export default {
       // const plate = []
       const list = []
       if (item) {
+        if (item.downOrderType === 2) {
+          uni.showToast({
+            title: '"中通优惠寄"订单，暂不支持此功能。',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
         this.$emit('openEface', {
           data: [item],
           isGetMail: false,
@@ -857,6 +898,15 @@ export default {
           }
         })
         console.log('list=====', list)
+        const downOrderTypeList = list.filter(item => item.downOrderType === 1)
+        if (downOrderTypeList && downOrderTypeList.length > 0) {
+          uni.showToast({
+            title: '"中通优惠寄"订单，暂不支持此功能。',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
         this.$emit('openEface', {
           data: list,
           isGetMail: false,
@@ -1182,9 +1232,10 @@ export default {
         orderStatus: null,
         printStatus: this.print ? 1 : 3,
         // 待打印 1；已打印 3
-        agentType: this.proxyStatus
+        agentType: this.proxyStatus,
+        downOrderType: this.downOrderType
       }
-      // console.log('查询参数param：', param);
+      console.log('查询参数param：', param)
       // console.log(this.print);
       // console.log(this.printAll);
       try {
@@ -1263,7 +1314,8 @@ export default {
         shopId: value.shopId,
         shopName: value.shopName,
         platformId: value.platformId,
-        proxyStatus: value.proxyStatus
+        proxyStatus: value.proxyStatus,
+        downOrderType: value.cooperationStatus
       })
 
       if (!value.search) {
@@ -1515,6 +1567,25 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.pickup-code {
+  color: #333;
+  font-size: 13px;
+  wxcs_style_font-size: 26rpx;
+  padding-top: 4rpx;
+}
+.increment-list-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  .down-order-type-info {
+    padding: 0 8rpx;
+    border-radius: 8rpx;
+    border: 1rpx solid #006aff;
+    font-size: 20rpx;
+    font-weight: 500;
+    color: #7433ff;
+  }
+}
 .account-count-wen {
   ::v-deep .zb-tooltip {
     .zb_tooltip__popper {
@@ -2182,7 +2253,7 @@ export default {
       font-size: 24rpx;
       font-weight: 400;
       color: #ff9700;
-      margin: 10rpx 20rpx 0 0;
+      margin: 10rpx 20rpx 10rpx 0;
     }
   }
 }

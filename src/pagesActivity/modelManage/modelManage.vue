@@ -27,6 +27,11 @@
                   寄件地址：{{ item.sendProv }}{{ item.sendCity }}{{ item.sendCountry }}{{ item.sendAddress }}
                 </view>
                 <view class="labelwrap">
+                  <text v-if="item.downOrderType === 1" class="pickup-type"
+                    >中通优惠寄｜{{
+                      item.schedulePickUpTimeRangeType ? pickupOptionDateOptions[item.schedulePickUpTimeRangeType] : ''
+                    }}</text
+                  >
                   <text v-if="item.weight">{{ item.weight }}kg</text>
                   <text v-if="item.goodsTitle">{{ item.goodsTitle }}</text>
                   <text v-if="item.topayMoney">到付（￥{{ item.topayMoney }}）</text>
@@ -88,9 +93,14 @@ export default {
   },
   data() {
     return {
+      pickupOptionDateOptions: {
+        1: '当日取',
+        2: '定时取'
+      },
       printPopVisible: false,
       name: 'walletDetail',
       pageName: 'walletDetail',
+      pickUpType: '当日取',
       //  上拉加载配置
       mescroll: null,
       upOptions: {
@@ -337,6 +347,16 @@ export default {
 </script>
 <style lang="scss" scoped>
 @import './modelManage.scss';
+.pickup-type {
+  padding: 4rpx;
+  color: #7433ff !important;
+  font-size: 20rpx;
+  line-height: 36rpx !important;
+  font-weight: 500;
+  border-radius: 4rpx;
+  border: 1rpx solid #7433ff;
+  background-color: #ffffff !important;
+}
 </style>
 <style lang="scss">
 page {

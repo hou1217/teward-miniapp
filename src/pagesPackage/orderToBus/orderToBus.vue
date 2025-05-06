@@ -24,7 +24,7 @@
           >
         </view>
         <view class="y-line"></view>
-        <text class="opt" @tap="toSendAddressBook">地址簿</text>
+        <text class="opt" :class="downOrderType === 1 && 'disable'" @tap="toSendAddressBook">地址簿</text>
       </view>
 
       <view v-if="receive.length <= 0" class="receiveAddress addressBox">
@@ -247,6 +247,9 @@ export default {
   },
   data() {
     return {
+      schedulePickUpTimeRangeType: '',
+      downOrderType: 2,
+      pickupOptionDateType: '',
       scanTimeout: null,
       orderNum: 0,
       printerInfo: {},
@@ -300,7 +303,7 @@ export default {
    */
   onLoad(options) {
     const { sendingCodeId, sendCodeType } = { ...options }
-    console.log(options)
+    console.log(options, '寄件码options')
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
     if (sendingCodeId) {
@@ -321,7 +324,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  onShow(options) {
     // 查询登陆情况
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
@@ -624,7 +627,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(goodsInfo)
-        )}&businessUserId=${this.businessUserId}`
+        )}&businessUserId=${this.businessUserId}&downOrderType=${this.downOrderType}`
       })
     },
     getObjectInfo(goodsInfo) {
@@ -686,6 +689,7 @@ export default {
      * 跳转到寄件地址薄
      */
     async toSendAddressBook() {
+      if (this.downOrderType === 1) return
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
@@ -754,7 +758,10 @@ export default {
         deviceId: this.printerInfo.deviceId,
         printerName: this.printerInfo.name || this.printerInfo.deviceLabel || null,
         orderIds,
-        encryptId: this.sendingCodeId
+        encryptId: this.sendingCodeId,
+        downOrderType: this.downOrderType,
+        pickupOptionDateType: this.downOrderType === 1 ? this.pickupOptionDateType : '',
+        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
       }
       if (this.printerInfo.flag === 2) {
         param.qrcodeId = this.printerInfo.qrcodeId
@@ -898,6 +905,9 @@ export default {
         const { avatarUrl, nickName } = { ...this.wxUser }
         params.headAddress = avatarUrl
         params.nickName = nickName
+        params.downOrderType = this.downOrderType
+        params.pickupOptionDateType = this.downOrderType === 1 ? this.pickupOptionDateType : ''
+        params.schedulePickUpTimeRangeType = this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
         addSendingCodeOrder(params)
           .then(res => {
             console.log(res)
@@ -1018,10 +1028,15 @@ export default {
               weight,
               topayMoney,
               collectionMoney,
-              insureMoney
+              insureMoney,
+              downOrderType,
+              pickupOptionDateType,
+              schedulePickUpTimeRangeType
             } = { ...res.result }
             this.isOnSendCode = true
-
+            this.downOrderType = downOrderType
+            this.schedulePickUpTimeRangeType = schedulePickUpTimeRangeType
+            this.pickupOptionDateType = pickupOptionDateType
             // 如果模板中有物品信息和增值需要带过来
             let goodsInfo = {}
             if (goodsTitle) {
@@ -1089,6 +1104,7 @@ export default {
      * 添加寄件地址
      */
     addSendAddress() {
+      if (this.downOrderType === 1) return
       uni.navigateTo({
         url: '/pagesActivity/newAddress/newAddress?mode=1&addressType=1'
       })
@@ -1098,6 +1114,7 @@ export default {
      * 编辑寄件地址
      */
     editSendAddress() {
+      if (this.downOrderType === 1) return
       const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
       const address = {
         province: sendProv,
@@ -1331,6 +1348,10 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+
+  &.disable {
+    color: #eeeeee;
+  }
 }
 .editwrap {
   display: flex;

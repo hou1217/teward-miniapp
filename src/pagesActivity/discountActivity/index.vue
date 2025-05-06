@@ -1,0 +1,258 @@
+<template>
+  <view class="discount-activity">
+    <view class="page-content">
+      <img
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:9adc6542bc924fcaadaf5a0431e9667a.png"
+        class="activity-rule-img"
+      />
+      <img
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:090b80c6464246d4aca6fc3a9f960ec6.png"
+        class="activity-info-img"
+      />
+    </view>
+    <view class="page-footer">
+      <view v-if="inDiscountBillActivity" class="not-join" plain @click="onNotJoin">
+        <img
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d3059dc483eb4913a12ccd599c795763.png"
+          class="no-login-icon"
+        />
+        暂不参与</view
+      >
+      <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>
+      <view v-if="!inDiscountBillActivity" class="applybtn" type="primary" @click="onApplication">立即参与</view>
+
+      <view
+        v-if="inDiscountBillActivity"
+        class="lookPrice small {
+        width: 270rpx;
+      }"
+        plain
+        @click="onViewOrder"
+        >查看账单</view
+      >
+      <view
+        v-if="inDiscountBillActivity"
+        class="applybtn small {
+        width: 270rpx;
+      }"
+        type="primary"
+        @click="onViewPrice"
+        >查看报价</view
+      >
+    </view>
+  </view>
+</template>
+
+<script>
+// 逻辑代码
+import { mapGetters, mapActions } from 'vuex'
+import {
+  getDiscountBillActivityApi,
+  applyDiscountBillActivityApi,
+  cancelDiscountBillActivityApi
+} from '@/api/discountApi'
+
+export default {
+  components: {},
+  data() {
+    return {
+      // inDiscountBillActivity: false
+    }
+  },
+  computed: {
+    ...mapGetters(['inDiscountBillActivity'])
+  },
+  onLoad() {
+    this.$handleUserLogin(false).then(res => {
+      if (res) {
+        this.initDiscountBillActivityInfo()
+      }
+    })
+  },
+  methods: {
+    ...mapActions(['initDiscountBillActivityInfo']),
+    applyDiscountBillActivity() {
+      applyDiscountBillActivityApi({}).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '提交成功',
+            icon: 'success',
+            mask: true
+          })
+          setTimeout(() => {
+            this.initDiscountBillActivityInfo()
+          }, 500)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
+    async onNotJoin() {
+      try {
+        const res = await cancelDiscountBillActivityApi({})
+        if (res.status) {
+          setTimeout(() => {
+            this.initDiscountBillActivityInfo()
+          }, 500)
+          uni.showToast({
+            title: '已取消参与该活动',
+            icon: 'none',
+            mask: true
+          })
+        }
+      } catch (error) {}
+    },
+    onApplication() {
+      const that = this
+      uni.showModal({
+        title: '提示',
+        content: '确认要参与此次活动吗？',
+        cancelColor: '#333333',
+        confirmColor: '#3B95FA',
+        success(res) {
+          if (res.confirm) {
+            that.applyDiscountBillActivity()
+            uni.navigateTo({
+              url: '/pagesActivity/freightRecharge/index?from=apply'
+            })
+          }
+        }
+      })
+    },
+    onViewOrder() {
+      // #ifdef MP-WEIXIN
+      uni.navigateTo({
+        url: '/pagesActivity/discountList/index'
+      })
+      // #endif
+      // #ifdef H5
+      // #endif
+    },
+    onViewPrice() {
+      // #ifdef MP-WEIXIN
+      uni.navigateTo({
+        url: '/pagesActivity/activityQuoteList/index'
+      })
+      // #endif
+      // #ifdef H5
+      // #endif
+    }
+
+    // initDiscountBillActivityInfo() {
+    //   getDiscountBillActivityApi({}).then(res => {
+    //     console.log(res, '======')
+    //     if (res && res.result) {
+    //       const obj = res.result
+    //       obj.labelToShow = [
+    //         obj.customerName,
+    //         obj.linkManMobile,
+    //         [obj.province, obj.city, obj.district, obj.addressDetail].filter(i => !!i).join('')
+    //       ]
+    //         .filter(i => !!i)
+    //         .join(' ')
+    //       console.log(obj, 'pppp')
+    //       this.inDiscountBillActivity = true
+    //     } else {
+    //       this.inDiscountBillActivity = false
+    //     }
+    //   })
+    // }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.discount-activity {
+  width: 100%;
+  min-height: 100vh;
+  flex: 1;
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fd497c06cebd46019e77ec0933ffd690.jpg');
+
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 110%;
+  margin-bottom: 180rpx;
+
+  .page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .activity-rule-img {
+      width: 100%;
+      height: 1200rpx;
+      background-size: 100%;
+      background-position: center;
+      margin-top: 718rpx;
+    }
+
+    .activity-info-img {
+      width: 100%;
+      height: 2200rpx;
+      background-size: 100%;
+      background-position: center;
+      margin-bottom: 200rpx;
+    }
+  }
+
+  .page-footer {
+    width: 100%;
+    position: fixed;
+    height: 180rpx;
+    background-color: #ffffff;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding-top: 20rpx;
+
+    .not-join {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1f2835;
+      font-size: 24rpx;
+    }
+
+    .no-login-icon {
+      width: 36rpx;
+      height: 36rpx;
+    }
+
+    .lookPrice {
+      width: 327rpx;
+      height: 88rpx;
+      line-height: 88rpx;
+      text-align: center;
+      font-size: 32rpx;
+      border-radius: 44rpx;
+      border: 2rpx solid #006aff;
+      color: #006aff;
+
+      &.small {
+        width: 270rpx;
+      }
+    }
+    .applybtn {
+      width: 327rpx;
+      height: 88rpx;
+      line-height: 88rpx;
+      text-align: center;
+      border-radius: 44rpx;
+      border: 0;
+      font-size: 32rpx;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
+      box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
+      &.small {
+        width: 270rpx;
+      }
+    }
+  }
+}
+</style>

@@ -22,6 +22,12 @@
           </view>
           <view class="itemWrap">
             <view class="itemTitle">
+              <view class="itemTitle-left">中通优惠寄</view>
+              <switch class="switchclass" :checked="open" color="#0659EE" @change="switchChange"></switch>
+            </view>
+          </view>
+          <view class="itemWrap">
+            <view class="itemTitle">
               <view class="itemTitle-left">寄件信息</view>
               <view class="info-book" @tap="getWxAddress">
                 <image
@@ -115,6 +121,24 @@
               <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
             </view>
           </view>
+          <view v-if="open" class="itemWrap">
+            <view class="item-type-title">取件类型</view>
+            <view
+              v-for="(item, index) in pickupList"
+              :key="index"
+              class="item-type"
+              :class="item.value === schedulePickUpTimeRangeType && 'checked'"
+              @click="onSelectpickupOptionDateType(item)"
+            >
+              <text class="item-type-left">{{ item.title }}</text>
+              <text class="item-type-info">{{ item.info }}</text>
+              <img
+                v-if="schedulePickUpTimeRangeType === item.value"
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:701f95ea8ecf45d3923f013def45d2aa.png"
+                class="checked-icon"
+              />
+            </view>
+          </view>
         </view>
       </view>
     </view>
@@ -141,6 +165,21 @@ export default {
   mixins: [commonMixin, locationCommon],
   data() {
     return {
+      downOrderType: 1, // 下单类型1、总对总类型2、普通订单类型
+      pickupList: [
+        {
+          title: '当日取',
+          info: '下单后业务员联系您预约取件时间',
+          value: 1
+        },
+        {
+          title: '定时取',
+          info: '客户下单后最近2小时取件',
+          value: 2
+        }
+      ],
+      pickupOptionDateType: 1,
+      schedulePickUpTimeRangeType: 1, // 预约取件选择时间1.当日2.定时
       isFocusAddress: false, // 是否聚焦 地址
       mobileRules: REGEXP.mobileOrPhone,
       modifyForm: {
@@ -177,6 +216,9 @@ export default {
     }
   },
   computed: {
+    open() {
+      return this.downOrderType === 1
+    },
     getObjectInfo() {
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
       if (goodsType && weight) {
@@ -216,6 +258,18 @@ export default {
   },
   onUnload() {},
   methods: {
+    switchChange(e) {
+      console.log(e, '=========')
+      if (e && e.detail.value) {
+        this.downOrderType = e.detail.value
+        this.schedulePickUpTimeRangeType = e.detail.value == 1 ? 2 : ''
+      } else {
+        this.downOrderType = 2
+      }
+    },
+    onSelectpickupOptionDateType(item) {
+      this.schedulePickUpTimeRangeType = item.value
+    },
     // 获取极速理赔是否可支持
     geOptions() {
       getPropertiesFromApollo({
@@ -233,7 +287,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=modifyModel&goodsInfo=${encodeURIComponent(
           JSON.stringify(this.goodsInfo)
-        )}`
+        )}${this.downOrderType == 1 ? '&downOrderType=1' : ''}`
       })
     },
     // 获取详情
@@ -249,7 +303,9 @@ export default {
           this.modifyForm.address = result?.sendAddress
           this.modifyForm.name = result?.sendName
           this.modifyForm.phone = result?.sendMobile
-
+          this.downOrderType = result?.downOrderType
+          this.pickupOptionDateType = result?.pickupOptionDateType
+          this.schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
           this.$set(this.goodsInfo, 'weight', result.weight)
           this.$set(this.goodsInfo, 'goodsType', result.goodsTitle)
           this.$set(this.goodsInfo, 'packageCount', result.quantity)
@@ -391,7 +447,8 @@ export default {
       let errName
       if (!name) {
         errName = '请填写姓名'
-      } else if (name && name.length > 50) {
+      }
+      if (name && name.length > 50) {
         errName = '姓名不能超过50个字'
       }
       this.$set(this.errMsgObj, 'errName', errName)
@@ -519,11 +576,41 @@ export default {
         this.submit()
       }
     }, 300),
+    validateZtoDiscount() {
+      const { name, phone, templateName, address, province, city, district } = this.modifyForm
+
+      if (!this.open) return false
+      if (!name) {
+        this.$set(this.errMsgObj, 'errName', '请填写姓名')
+        return true
+      }
+      if (!phone) {
+        this.$set(this.errMsgObj, 'errTel', '请填写手机号')
+        return true
+      }
+      if (!province && !city && !district) {
+        this.$set(this.errMsgObj, 'errRegion', '请填写省市区')
+        return true
+      }
+      if (!address) {
+        this.$set(this.errMsgObj, 'errAddress', '请填写详细地址')
+        return true
+      }
+      const addressRule = this.validateDetailAddress()
+      const telRule = this.validateTel()
+      console.log(addressRule, '=========')
+
+      return !addressRule || !telRule
+
+      // return false
+    },
     async submit() {
       const flagPhone = await this.validateTel()
-      if (this.modifyForm.phone && !flagPhone) {
+      const flagZtoDiscount = this.validateZtoDiscount()
+      if ((this.modifyForm.phone && !flagPhone) || flagZtoDiscount) {
         return
       }
+
       const { templateName, address, province, city, district, name, phone } = this.modifyForm
       const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
       const params = {
@@ -541,7 +628,10 @@ export default {
         creatorHeadAddress: this.wxUser.avatarUrl,
         creatorNickName: this.wxUser.nickName,
         sendName: name,
-        sendMobile: phone
+        sendMobile: phone,
+        downOrderType: this.downOrderType ?? 2,
+        pickupOptionDateType: this.downOrderType === 1 ? this.pickupOptionDateType : '',
+        schedulePickUpTimeRangeType: this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
       }
       let api = createSendingCodeTemplateApi
       if (this.mode === 'edit') {
@@ -573,6 +663,56 @@ export default {
 <style lang="scss" scoped>
 @import './modifySendCodeModel.scss';
 
+.container {
+  height: auto;
+  padding-bottom: 200rpx;
+}
+.item-type {
+  height: 88rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  border: 1rpx solid #d8e0e7;
+  border-radius: 20rpx;
+  margin-bottom: 18rpx;
+
+  &.checked {
+    border: 2rpx solid #006aff;
+    background-color: #f4faff;
+
+    .item-type-left,
+    .item-type-info {
+      color: #006aff;
+    }
+  }
+
+  .item-type-left {
+    color: #1f2835;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-right: 40rpx;
+    margin-left: 32rpx;
+  }
+
+  .item-type-info {
+    color: #7f8a96;
+    font-size: 28rpx;
+  }
+
+  .checked-icon {
+    width: 50rpx;
+    height: 42rpx;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+.item-type-title {
+  color: #5c626c;
+  font-size: 28rpx;
+  margin-bottom: 26rpx;
+}
 .ibox {
   &.disabled {
     .ibox-cont {
@@ -595,6 +735,9 @@ export default {
   color: #333;
   padding: 10rpx 14rpx 20rpx;
   text-align: center;
+}
+.switchclass {
+  zoom: 0.85;
 }
 </style>
 <style lang="scss">

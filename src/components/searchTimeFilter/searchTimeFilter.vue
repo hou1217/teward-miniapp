@@ -91,6 +91,18 @@
         </block>
         <block v-if="activeIndex === 2">
           <view class="filter-dianpu">
+            <view class="dianpu">合作模式</view>
+            <view class="cooperation-list">
+              <view
+                v-for="(item, index) in cooperationList"
+                :key="index"
+                class="cooperation-item"
+                :class="cooperationStatus === item.value ? 'cooperation-item-cur' : ''"
+                @tap.stop.prevent="selectCooperation(item)"
+              >
+                <span>{{ item.label }}</span>
+              </view>
+            </view>
             <view class="dianpu">店铺</view>
             <view class="dianpu-list">
               <view
@@ -258,6 +270,17 @@ export default {
       shopList: [],
       curr_shop: [],
       paltformId: '',
+      cooperationList: [
+        {
+          label: '中通优惠寄',
+          value: 1
+        },
+        {
+          label: '网点线下',
+          value: 2
+        }
+      ],
+      cooperationStatus: '',
       relateList: ['无关联信息', '代理提交的', '提交给供货商的'],
       // 关联信息 0 无关联信息，1：代理提交的，2提交给供货商
       proxyStatus: ''
@@ -313,6 +336,12 @@ export default {
   moved() {},
   destroyed() {},
   methods: {
+    selectCooperation(item) {
+      this.$nextTick(() => {
+        this.cooperationStatus = item.value
+        console.log(this.cooperationStatus)
+      })
+    },
     clear(e) {
       // TODO nvue 取消冒泡
       e.stopPropagation()
@@ -518,6 +547,7 @@ export default {
       // console.log('shopId:', this.shopId)
       // console.log('shopName:', this.shopName)
     },
+
     // 关联信息选择
     searchAgentInfo(e) {
       // console.log('----searchAgentInfo:', e)
@@ -533,6 +563,7 @@ export default {
         this.curr_shop = []
         this.paltformId = ''
         this.proxyStatus = ''
+        this.cooperationStatus = ''
         const obj = this.typeFilter(this.dateType, this.rangeValue, this.selectH)
         const filterObj = this.filterObj
         filterObj.selectH = 0
@@ -592,7 +623,8 @@ export default {
           shopId: this.shopId,
           shopName: this.shopName,
           platformId: this.paltformId,
-          proxyStatus: this.proxyStatus
+          proxyStatus: this.proxyStatus,
+          cooperationStatus: this.cooperationStatus
         }
       })
     }
@@ -832,6 +864,26 @@ export default {
     }
     .dianpu-item:nth-child(2n) {
       margin-left: 23rpx;
+    }
+  }
+  .cooperation-list {
+    display: flex;
+    padding: 24rpx 32rpx 32rpx;
+    font-size: 26rpx;
+    .cooperation-item {
+      width: 212rpx;
+      height: 62rpx;
+      border-radius: 351rpx;
+      opacity: 1;
+      background: #f2f3f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 24rpx;
+      &.cooperation-item-cur {
+        background: #e6f0ff;
+        color: #006aff;
+      }
     }
   }
   .relate-list {

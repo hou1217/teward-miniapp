@@ -13,6 +13,13 @@
     >
       <template slot="content">
         <view class="content">
+          <view v-if="isIncludeOrderType" class="tips">
+            <image
+              class="tips-warning-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/warning-yellow-icon.png"
+            />
+            <view class="tips-text">“中通优惠寄”订单将使用专属面单打印，且暂不支持增值</view>
+          </view>
           <scroll-view scroll-y="true" class="form">
             <view
               v-if="!isRepeat && !(printData.length === 1 && printData[0].billCode && !isCourier)"
@@ -20,9 +27,11 @@
               @tap="goSelectSheet"
             >
               <view class="column-left">{{ isCourier ? '业务员' : '电子面单' }}</view>
-              <view class="column-text" :class="{ 'has-select': selectSheet }">
+              <view class="column-text" :class="{ 'has-select': selectSheet || isAllOrderType }">
                 {{
-                  selectSheet
+                  isAllOrderType
+                    ? '中通优惠寄专属面单'
+                    : selectSheet
                     ? `${selectSheet.expressName}${selectSheet.siteName || selectSheet.shopName ? '-' : ''}${
                         selectSheet.siteName || selectSheet.shopName ? selectSheet.siteName || selectSheet.shopName : ''
                       }-${selectSheet.electronicAccount || selectSheet.vendorCode}`
@@ -32,7 +41,7 @@
                 }}
               </view>
               <view class="column-right has-content">
-                <template>
+                <template v-if="!isAllOrderType">
                   <p v-if="!showCharge(selectSheet)" class="right-text">{{ electronicCount }}</p>
                   <image
                     class="right-icon"
@@ -80,7 +89,12 @@
               </view>
             </view>
             <view
-              v-if="!isRepeat && !(!isBatchPrint && printData[0].billCode) && sheetAllIncrement.length > 0"
+              v-if="
+                !isAllOrderType &&
+                  !isRepeat &&
+                  !(!isBatchPrint && printData[0].billCode) &&
+                  sheetAllIncrement.length > 0
+              "
               class="column no-flex"
               @tap="goIncrement"
             >
@@ -324,6 +338,16 @@ export default {
     }
   },
   computed: {
+    // 是否包含优惠寄订单
+    isIncludeOrderType() {
+      const orderTypeList = this.printData.filter(item => item.downOrderType === 1)
+      return orderTypeList.length > 0 && orderTypeList.length !== this.printData.length
+    },
+    // 是否全是优惠寄订单
+    isAllOrderType() {
+      const orderTypeList = this.printData.filter(item => item.downOrderType === 1)
+      return orderTypeList.length === this.printData.length
+    },
     getObjectInfo() {
       console.log('getObjectInfo===>', this.selectIncrements)
       if (!this.selectIncrements) return ''
@@ -344,6 +368,7 @@ export default {
     },
     isOnline() {
       if (this.isCourier) return false
+      if (this.isAllOrderType) return true
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
       // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
@@ -577,7 +602,7 @@ export default {
       })
     },
     async loadSenders() {
-      if (!this.selectSheet) return
+      if (!this.isAllOrderType && !this.selectSheet) return
       const params = {
         // electronicAccount: this.selectSheet.electronicAccount,
         // vendorCode: this.selectSheet.vendorCode,
@@ -588,7 +613,7 @@ export default {
         current: 1,
         pageSize: 500,
         isDefault: 1,
-        cpCode: this.selectSheet.expressNo
+        cpCode: this.selectSheet?.expressNo || 'ZTO'
       }
       try {
         const res = await getSenderAddressApi(params)
@@ -698,6 +723,7 @@ export default {
       // this.$emit('refreshIncrement')
     },
     goSelectSheet() {
+      if (this.isAllOrderType) return
       this.selectSheetPopVisible = true
     },
     selectPrivacy(item) {
@@ -878,7 +904,11 @@ export default {
     },
     open(e) {
       this.$nextTick(async () => {
+        if (this.isAllOrderType) {
+          this.loadSenders()
+        }
         if (
+          !this.isAllOrderType &&
           !this.isRepeat &&
           !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
         ) {
@@ -890,7 +920,7 @@ export default {
             uni.setStorageSync('selectIncrement', null)
           }
           this.selectIncrements = null
-        } else {
+        } else if (!this.isAllOrderType) {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
             return {
               serviceName: item.incrementName,
@@ -924,6 +954,7 @@ export default {
       }, 1000)
       uni.showLoading()
       if (
+        !this.isAllOrderType &&
         !this.isRepeat &&
         !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
       ) {
@@ -1269,7 +1300,7 @@ export default {
         .map(item => item.value)
       const eface = this.selectSheet
       const appreciationList = []
-      const platformId = this.printData[0].platformId
+      // const platformId = this.printData[0].platformId
       let param = {}
       if (this.isRepeat) {
         param = {
@@ -1296,7 +1327,10 @@ export default {
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
         console.log('this.isRepeat param====', param)
-      } else if (this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode)) {
+      } else if (
+        (this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode)) ||
+        this.isAllOrderType
+      ) {
         param = {
           orderIds,
           orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId,
@@ -1831,25 +1865,27 @@ export default {
           }
         }
       }
-      const eface = this.selectSheet
+      const eface = this.selectSheet || {}
       const payType = 3
       const appreciationList = []
       const electronicAccount = {
         ...eface,
-        electronicAccountId: eface.electronicAccount,
-        electronicAccountType: eface.platformType
+        electronicAccountId: eface?.electronicAccount,
+        electronicAccountType: eface?.platformType
       }
-      this.selectIncrements
-        .filter(i => i.isChecked)
-        .forEach(item => {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-            appreciationParamType: null
+      if (this.selectIncrements) {
+        this.selectIncrements
+          .filter(i => i.isChecked)
+          .forEach(item => {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+              appreciationParamType: null
+            })
           })
-        })
+      }
       const param = {
         electronicAccount,
         orderIds,
@@ -1973,6 +2009,21 @@ export default {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  .tips {
+    background: #fff5e6;
+    display: flex;
+    align-items: center;
+    padding: 20rpx 32rpx;
+    .tips-warning-icon {
+      width: 26rpx;
+      height: 26rpx;
+    }
+    .tips-text {
+      padding-left: 12rpx;
+      font-size: 24rpx;
+      color: #ff9900;
+    }
+  }
   .form {
     overflow-y: auto;
     .column {

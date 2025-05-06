@@ -22,6 +22,11 @@
           <view class="diviceLine"></view>
           <view class="bottombody">
             <view class="headertopwrap">
+              <text v-if="downOrderType === 1" class="pickup-type"
+                >中通优惠寄｜{{
+                  schedulePickUpTimeRangeType ? pickupOptionDateOptions[schedulePickUpTimeRangeType] : ''
+                }}</text
+              >
               <view class="sendCodeimg">
                 <image :src="codeImg" class="dimensionCode"></image>
               </view>
@@ -153,9 +158,16 @@ export default {
   },
   data() {
     return {
+      pickupOptionDateOptions: {
+        1: '当日取',
+        2: '定时取'
+      },
       showGuide: false,
       printPopVisible: false,
       codeImg: '',
+      downOrderType: null,
+      pickupOptionDateType: null,
+      schedulePickUpTimeRangeType: 1,
       base64Data: '',
       painting: '',
       cardImageUrl: '',
@@ -274,7 +286,9 @@ export default {
           }
           this.dealwithCodeImg(params)
           this.codeSendState = result.status === 1
-
+          this.downOrderType = result.downOrderType
+          this.pickupOptionDateType = result.pickupOptionDateType
+          this.schedulePickUpTimeRangeType = result.schedulePickUpTimeRangeType
           const sendAddressMes = {
             province: result.sendProv,
             city: result.sendCity,
@@ -753,13 +767,24 @@ page {
 .headertopwrap {
   width: 100%;
   background: #ffffff;
-  padding: 32rpx 0 32rpx;
+  padding: 0rpx 0 32rpx;
 }
 .imgBox {
   position: relative;
   width: 100%;
   box-sizing: border-box;
   z-index: 2;
+}
+.pickup-type {
+  padding: 4rpx;
+  color: #7433ff;
+  font-size: 20rpx;
+  line-height: 36rpx;
+  font-weight: 500;
+  border-radius: 8rpx;
+  border: 2rpx solid #7433ff;
+  background-color: #ffffff;
+  margin-left: 40rpx;
 }
 .sendcodemanage {
   display: flex;
@@ -828,6 +853,7 @@ page {
   margin: 0 auto;
   padding-bottom: 32rpx;
   box-sizing: border-box;
+  margin-top: 8rpx;
 }
 .dimensionCode {
   width: 504rpx;

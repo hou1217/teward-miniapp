@@ -76,15 +76,50 @@
         </view>
       </view>
 
+      <view class="shopList pickupType-view">
+        <view class="shopListTitle" :class="downOrderType === 2 && 'noBorder'">
+          <view class="shopPromptText">合作模式</view>
+          <view class="cooperat-type">
+            <view class="cooperat-type-index" :class="downOrderType === 1 && 'active'" @click="onSelectType(1)"
+              >中通优惠寄</view
+            >
+            <view class="cooperat-type-index" :class="downOrderType === 2 && 'active'" @click="onSelectType(2)"
+              >网点线下</view
+            >
+          </view>
+        </view>
+
+        <view v-if="downOrderType === 1" class="">
+          <view class="item-type-title">取件类型</view>
+          <view
+            v-for="(item, index) in pickupList"
+            :key="index"
+            class="item-type"
+            :class="item.value === schedulePickUpTimeRangeType && 'checked'"
+            @click="onSelectPickUpType(item)"
+          >
+            <text class="item-type-left">{{ item.title }}</text>
+            <text class="item-type-info">{{ item.info }}</text>
+            <img
+              v-if="schedulePickUpTimeRangeType === item.value"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:701f95ea8ecf45d3923f013def45d2aa.png"
+              class="checked-icon"
+            />
+          </view>
+        </view>
+      </view>
+
       <!-- 底部‘邀请客户填写地址’项 -->
-      <button
-        class="authWxLogin invitationBtn"
-        :disabled="!shopInfo.shopName || !send.phone"
-        @tap="handleInvitationUser"
-      >
-        <image src="/static/images/wxIco.png" class="wxIco"></image>
-        <view>邀请客户填写地址</view>
-      </button>
+      <view class="page-footer">
+        <button
+          class="authWxLogin invitationBtn"
+          :disabled="!shopInfo.shopName || !send.phone"
+          @tap="handleInvitationUser"
+        >
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
+          <view>邀请客户填写地址</view>
+        </button>
+      </view>
     </view>
 
     <!-- 授权弹窗 -->
@@ -207,6 +242,21 @@ export default {
   },
   data() {
     return {
+      pickupOptionDateType: '',
+      downOrderType: 1,
+      schedulePickUpTimeRangeType: 1,
+      pickupList: [
+        {
+          title: '当日取',
+          info: '下单后业务员联系您预约取件时间',
+          value: 1
+        },
+        {
+          title: '定时取',
+          info: '客户下单后最近2小时取件',
+          value: 2
+        }
+      ],
       shopInfo: {},
       shopInfoList: [],
       shopNameList: [],
@@ -344,7 +394,10 @@ export default {
             senderProv: that.send.province,
             senderCity: that.send.city,
             senderCountry: that.send.district,
-            senderAddress: that.send.address
+            senderAddress: that.send.address,
+            downOrderType: this.downOrderType,
+            pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
+            schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
           })
         }
       })
@@ -360,7 +413,10 @@ export default {
         senderProv: that.send.province,
         senderCity: that.send.city,
         senderCountry: that.send.district,
-        senderAddress: that.send.address
+        senderAddress: that.send.address,
+        downOrderType: this.downOrderType,
+        pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
+        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
       })
     }
     console.log('---path:', `/pages/index/index?shevlesCode=${this.shevlesCode}`)
@@ -374,6 +430,18 @@ export default {
     }
   },
   methods: {
+    onSelectType(index) {
+      this.downOrderType = index
+      if (index === 2) {
+        this.schedulePickUpTimeRangeType = ''
+        this.pickupOptionDateType = ''
+      } else {
+        this.schedulePickUpTimeRangeType = 1
+      }
+    },
+    onSelectPickUpType(item) {
+      this.schedulePickUpTimeRangeType = item.value
+    },
     selectShopHandle(e) {
       console.log(e)
       this.shopInfo = this.shopInfoList[e]
@@ -456,7 +524,10 @@ export default {
         senderProv: that.send.province,
         senderCity: that.send.city,
         senderCountry: that.send.district,
-        senderAddress: that.send.address
+        senderAddress: that.send.address,
+        downOrderType: this.downOrderType,
+        pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
+        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
       })
         .then(shevlesRes => {
           if (shevlesRes.status) {
@@ -882,6 +953,84 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-bottom: 250rpx;
+
+  .cooperat-type {
+    display: flex;
+    flex-direction: row;
+
+    .cooperat-type-index {
+      width: 160rpx;
+      height: 52rpx;
+      border-radius: 350rpx;
+      background-color: #f2f3f5;
+      color: #1f2835;
+      font-size: 24rpx;
+      text-align: center;
+      line-height: 52rpx;
+      margin-left: 20rpx;
+
+      &.active {
+        background: #e6f0ff;
+        color: #006aff;
+        font-weight: 500;
+      }
+    }
+  }
+  .pickupType-view {
+    padding: 0 28rpx;
+    box-sizing: border-box;
+    .item-type {
+      height: 88rpx;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      position: relative;
+      border: 1rpx solid #d8e0e7;
+      border-radius: 20rpx;
+      margin-bottom: 18rpx;
+
+      &.checked {
+        border: 2rpx solid #006aff;
+        background-color: #f4faff;
+
+        .item-type-left,
+        .item-type-info {
+          color: #006aff;
+        }
+      }
+
+      .item-type-left {
+        color: #1f2835;
+        font-size: 28rpx;
+        font-weight: 600;
+        margin-right: 40rpx;
+        margin-left: 32rpx;
+      }
+
+      .item-type-info {
+        color: #7f8a96;
+        font-size: 28rpx;
+      }
+
+      .checked-icon {
+        width: 50rpx;
+        height: 42rpx;
+        position: absolute;
+        top: 0;
+        right: 0;
+      }
+    }
+    .item-type-title {
+      color: #5c626c;
+      font-size: 28rpx;
+      margin-bottom: 19rpx;
+      margin-top: 30rpx;
+    }
+    .noBorder {
+      border: none;
+    }
+  }
 }
 
 .invitePopup {
@@ -1146,8 +1295,14 @@ button[disabled]:not([type]) {
   margin-left: 10rpx;
   height: 80rpx;
 }
-
-.invitationBtn {
-  margin-top: 60rpx;
+.page-footer {
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  height: 180rpx;
+  background-color: #ffffff;
+  .invitationBtn {
+    margin-top: 10rpx;
+  }
 }
 </style>
