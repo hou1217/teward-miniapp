@@ -124,22 +124,14 @@ export default {
       })
     },
     onViewOrder() {
-      // #ifdef MP-WEIXIN
       uni.navigateTo({
         url: '/pagesActivity/discountList/index'
       })
-      // #endif
-      // #ifdef H5
-      // #endif
     },
     onViewPrice() {
-      // #ifdef MP-WEIXIN
       uni.navigateTo({
         url: '/pagesActivity/activityQuoteList/index'
       })
-      // #endif
-      // #ifdef H5
-      // #endif
     }
 
     // initDiscountBillActivityInfo() {
