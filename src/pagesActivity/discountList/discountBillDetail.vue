@@ -12,7 +12,7 @@
           class="icon"
         /><span class="status">{{ billData.settlementStatus | settlementStatusFilter }}</span>
       </view>
-      <view v-if="billData.settlementStatus === 2" class="fail-reson">{{ billData.settlementFailReason }}</view>
+      <view v-if="billData.settlementStatus === 2" class="fail-reson">{{ billData.settlementFailReason || '' }}</view>
     </view>
     <view class="page-bill-info">
       <view class="boldTxt item-view">运单信息</view>
