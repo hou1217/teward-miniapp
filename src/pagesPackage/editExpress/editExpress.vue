@@ -28,17 +28,17 @@
           <text class="opt" @tap.stop.prevent="toAddressBook">地址簿</text>
         </view>
       </view>
-      <view class="order-type-col">
-        <text class="label">合作模式</text>
-        <view class="btn-list">
-          <view class="btn-list-col" :class="downOrderType === 1 ? 'active' : ''" @tap="choiceOrderType(1)"
-            >中通优惠寄</view
-          >
-          <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"
-            >网点线下</view
-          >
-        </view>
-      </view>
+      <!--      <view class="order-type-col">-->
+      <!--        <text class="label">合作模式</text>-->
+      <!--        <view class="btn-list">-->
+      <!--          <view class="btn-list-col" :class="downOrderType === 1 ? 'active' : ''" @tap="choiceOrderType(1)"-->
+      <!--            >中通优惠寄</view-->
+      <!--          >-->
+      <!--          <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"-->
+      <!--            >网点线下</view-->
+      <!--          >-->
+      <!--        </view>-->
+      <!--      </view>-->
       <view class="content">
         <view class="address" style="background-color: #FEFAF3;">
           <view class="logo"
@@ -691,7 +691,10 @@ export default {
           console.log(this.address.freightMoney)
           console.log(this.address.topayMoney)
           this.downOrderType = this.address.downOrderType
-          this.schedulePickUpTimeRangeType = this.address.schedulePickUpTimeRangeType
+          this.schedulePickUpTimeRangeType = this.address.pickupTimeType
+          if (this.address.pickupTimeType > 2) {
+            this.defaultTime = []
+          }
           this.pickupOptionDateType = this.address.pickupOptionDateType
           this.canSupportTwoHourOrder()
         }
