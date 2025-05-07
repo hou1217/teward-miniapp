@@ -43,6 +43,7 @@
           :logoText="!isReceiveOne ? '收' : index + 1"
           :address="item"
           :dataIndex="index"
+          :downOrderType="downOrderType"
           @info="toEditReceiveInfo"
           @book="toReceiveAddressBook"
           @delete="deleteReceive"
@@ -1044,12 +1045,15 @@ export default {
 
     // 打开直接打印弹窗
     handleNowPrint() {
-      if (!this.btnInfo?.hasElectronicAccountFlag) {
+      if (this.downOrderType !== 1 && !this.btnInfo?.hasElectronicAccountFlag) {
         this.$refs.handlerDialog.open()
         return
       }
       this.handlePrintConfig()
-      if (!this.efaceList || (Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
+      if (
+        this.downOrderType !== 1 &&
+        (!this.efaceList || (Array.isArray(this.efaceList) && this.efaceList.length === 0))
+      ) {
         this.$refs.handlerDialog.open()
         return false
       }
@@ -2361,11 +2365,14 @@ export default {
 
       const title = this.hobbyText
       if (title === '直接打印') {
-        if (!this.btnInfo?.hasElectronicAccountFlag) {
+        if (this.downOrderType !== 1 && !this.btnInfo?.hasElectronicAccountFlag) {
           this.$refs.handlerDialog.open()
           return
         }
-        if (!this.efaceList || (this.efaceList && Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
+        if (
+          this.downOrderType !== 1 &&
+          (!this.efaceList || (this.efaceList && Array.isArray(this.efaceList) && this.efaceList.length === 0))
+        ) {
           this.$refs.handlerDialog.open()
         } else {
           this.saveOrder('print')

@@ -240,6 +240,7 @@ export default {
   methods: {
     showEmptyDialog() {
       this.printPopVisible = false
+      if (this.orderInfo.downOrderType === 1) return
       this.$refs.handlerDialog.open()
     },
     // 获取新用户绑单引导
@@ -264,7 +265,8 @@ export default {
     },
     printDetail(e) {
       console.log(e)
-      if (!e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
+      const isInclude = e?.data?.some(item => item.downOrderType === 1)
+      if (!isInclude && !e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
         this.$refs.handlerDialog.open()
         return
       }
@@ -456,7 +458,8 @@ export default {
     // 弹出电子面单账户
     openEfaceEvent(e) {
       console.log(e)
-      if (!e?.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
+      const isInclude = e?.data?.some(item => item.downOrderType === 1)
+      if (!isInclude && !e?.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
         this.$refs.handlerDialog.open()
         return
       }
