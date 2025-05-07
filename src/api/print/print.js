@@ -170,6 +170,10 @@ export const signPddMethodMini = params => {
 export const selectOrderByMasterIdForMiniApp = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/selectOrderByMasterIdForMiniApp`, { data: params }, '1')
 }
+// 取消并回收
+export const deleteOrderAndRecycleBillCodeApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/storeOrder/deleteOrderAndRecycleBillCode`, { data: params }, '1')
+}
 // 小程序端：京东平台订单解密签名
 export const getJdSignForMiniApp = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getJdSignForMiniApp`, { data: params }, '1')
