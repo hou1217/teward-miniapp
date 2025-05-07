@@ -124,6 +124,7 @@
     <print-status-dialog
       v-if="showPrintSet"
       ref="printStatusDialog"
+      :downOrderType="downOrderType"
       @closePrintSet="closePrintSet"
       @printOption="printOption"
     ></print-status-dialog>
