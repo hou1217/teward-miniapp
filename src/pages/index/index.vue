@@ -1194,6 +1194,15 @@ export default {
         uni.navigateTo({
           url: `${this.$urls.YEARACTIVITY}?source=2`
         })
+      } else if (item.adInfo[0].title === '中通优惠寄') {
+        // 如果未登录，提示登录
+        const loginRes = await this.handleUserAuth()
+        if (!loginRes) return
+
+        app.globalData.zcatTrack('banner-中通优惠寄')
+        uni.navigateTo({
+          url: `/pagesActivity/discountActivity/index?source=2`
+        })
       }
 
       this.reportAdEvent(item, 'click')

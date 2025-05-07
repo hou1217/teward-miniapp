@@ -121,7 +121,7 @@
               <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
             </view>
           </view>
-          <view v-if="open" class="itemWrap">
+          <view v-if="downOrderType === 1" class="itemWrap">
             <view class="item-type-title">取件类型</view>
             <view
               v-for="(item, index) in pickupList"
@@ -261,8 +261,8 @@ export default {
     switchChange(e) {
       console.log(e, '=========')
       if (e && e.detail.value) {
-        this.downOrderType = e.detail.value
-        this.schedulePickUpTimeRangeType = e.detail.value == 1 ? 2 : ''
+        this.downOrderType = 1
+        this.schedulePickUpTimeRangeType = e.detail.value ? 1 : ''
       } else {
         this.downOrderType = 2
       }

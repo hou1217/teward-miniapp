@@ -16,7 +16,7 @@
           <view class="moneynum">{{ item.settlementAmount }}</view>
         </view>
       </view>
-      <view v-if="item.settlementStatus" class="topView-right">
+      <view v-if="[0, 1, 2].includes(item.settlementStatus)" class="topView-right">
         <view
           class="topView-right-status"
           :class="{

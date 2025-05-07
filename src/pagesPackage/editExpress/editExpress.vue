@@ -1266,12 +1266,35 @@ export default {
             if (billResult) {
               uni.hideLoading({ noConflict: true })
               const errorList = billResult?.errorList || []
+              const errMsgList = errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              console.log(errMsgList)
+              if (errMsgList && errMsgList.length > 0) {
+                uni.showModal({
+                  title: '“管家钱包-预充运费”余额不足',
+                  content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+                  cancelText: '取消',
+                  confirmText: '去充值',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success: res => {
+                    if (res.confirm) {
+                      //
+                      uni.navigateTo({
+                        url: '/pagesActivity/freightRecharge/index'
+                      })
+                    } else if (res.cancel) {
+                    }
+                  }
+                })
+                return
+              }
               if (errorList.length > 0) {
                 uni.showToast({
                   title: '取号失败',
                   icon: 'none',
                   mask: true
                 })
+                return
               }
             } else {
               uni.hideLoading({ noConflict: true })
@@ -1280,6 +1303,7 @@ export default {
                 icon: 'none',
                 mask: true
               })
+              return
             }
           } catch (e) {
             uni.hideLoading({ noConflict: true })
@@ -1288,6 +1312,7 @@ export default {
               icon: 'none',
               mask: true
             })
+            return
           }
         }
         uni.hideLoading({ noConflict: true })
