@@ -43,6 +43,7 @@
           :logoText="!isReceiveOne ? '收' : index + 1"
           :address="item"
           :dataIndex="index"
+          :downOrderType="downOrderType"
           @info="toEditReceiveInfo"
           @book="toReceiveAddressBook"
           @delete="deleteReceive"
