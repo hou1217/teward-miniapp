@@ -624,9 +624,9 @@ export default {
               that.setData({
                 painting: obj
               })
+              that.getShareCode()
             })
           }
-          that.getShareCode()
         })
         .catch(err => {
           console.log('err: ', err)
