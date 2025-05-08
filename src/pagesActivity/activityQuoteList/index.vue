@@ -154,6 +154,8 @@ export default {
         {
           text: '广州',
           label: '广东省广州市',
+          province: '广东省',
+          city: '广州',
           provinceCode: '440000',
           cityCode: '440100'
         },
