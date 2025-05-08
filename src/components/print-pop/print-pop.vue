@@ -541,6 +541,7 @@ export default {
                 }
               })
             } else {
+              if (this.isIncludeOrderType) return
               this.close()
               if (!this.isCourier) {
                 this.$emit('showEmptyDialog')
