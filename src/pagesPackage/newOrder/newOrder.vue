@@ -2216,10 +2216,17 @@ export default {
           this.printPopVisible = true
         } else {
           if (this.downOrderType === 1) {
+            uni.showToast({
+              title: '订单保存成功',
+              icon: 'none',
+              mask: true
+            })
             const result = await this.batchPreTakeBill(res.result ? res.result : [])
             console.log('result', result)
-            if (result.errorList && result.errorList.length > 0) {
+            if (!result) return
+            if (result?.errorList && result?.errorList?.length > 0) {
               uni.hideLoading({ noConflict: true })
+
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
