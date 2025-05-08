@@ -2242,6 +2242,41 @@ export default {
                 })
                 return
               }
+              this.setData(
+                {
+                  submitResult: [],
+                  canSubmit: false,
+                  receive: [
+                    {
+                      goodsType: '生活用品',
+                      packageCount: 1,
+                      weight: 1,
+                      remark: ''
+                    }
+                  ]
+                },
+                () => {
+                  uni.showModal({
+                    title: '',
+                    content: result.errorList[0].message,
+                    cancelText: '立即查看',
+                    confirmText: '继续下单',
+                    cancelColor: '#333333',
+                    confirmColor: '#0659EE',
+                    success: res => {
+                      if (res.confirm) {
+                        //
+                      } else if (res.cancel) {
+                        uni.switchTab({
+                          url: '/pages/printing/printing'
+                        })
+                      }
+                    }
+                  })
+                }
+              )
+
+              return
             }
           }
           uni.hideLoading({ noConflict: true })
