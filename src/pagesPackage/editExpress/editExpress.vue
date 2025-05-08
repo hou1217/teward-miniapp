@@ -66,7 +66,7 @@
         <view class="remark-box">
           <view class="x-line"></view>
           <view class="info" @tap.stop.prevent="showGoods">
-            <text class="label">物品信息及增值服务</text>
+            <text class="label">{{ address.downOrderType === 1 ? '物品信息' : '物品信息及增值服务' }}</text>
             <text class="service name ellipsis-1">
               {{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title || '' }}
               {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }}
@@ -91,47 +91,47 @@
           </view>
         </view>
       </view>
-      <view v-if="downOrderType === 1" class="range-type-wrap">
-        <text class="label">取件类型</text>
-        <view class="range-type-list">
-          <view
-            class="range-type-col"
-            :class="schedulePickUpTimeRangeType === 1 ? 'active' : ''"
-            @tap="selectRangeType(1)"
-          >
-            <view class="range-type-col-title">当日取</view>
-            <view class="range-type-col-sub">下单后业务员联系您预约取件时间</view>
-            <image
-              class="select-top-right-arrow"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"
-            />
-          </view>
-          <view
-            class="range-type-col"
-            :class="schedulePickUpTimeRangeType > 1 ? 'active' : ''"
-            @tap="selectRangeType(2)"
-          >
-            <view class="range-type-col-title">定时取</view>
-            <view class="range-type-col-sub">
-              <view>{{ labelText || '请选择上门时间' }}</view>
-              <image
-                v-if="schedulePickUpTimeRangeType === 2"
-                class="right-arrow-icon"
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow.png"
-              />
-              <image
-                v-else
-                class="right-arrow-icon"
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/black-right-arrow.png"
-              />
-            </view>
-            <image
-              class="select-top-right-arrow"
-              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"
-            />
-          </view>
-        </view>
-      </view>
+      <!--      <view v-if="downOrderType === 1" class="range-type-wrap">-->
+      <!--        <text class="label">取件类型</text>-->
+      <!--        <view class="range-type-list">-->
+      <!--          <view-->
+      <!--            class="range-type-col"-->
+      <!--            :class="schedulePickUpTimeRangeType === 1 ? 'active' : ''"-->
+      <!--            @tap="selectRangeType(1)"-->
+      <!--          >-->
+      <!--            <view class="range-type-col-title">当日取</view>-->
+      <!--            <view class="range-type-col-sub">下单后业务员联系您预约取件时间</view>-->
+      <!--            <image-->
+      <!--              class="select-top-right-arrow"-->
+      <!--              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"-->
+      <!--            />-->
+      <!--          </view>-->
+      <!--          <view-->
+      <!--            class="range-type-col"-->
+      <!--            :class="schedulePickUpTimeRangeType > 1 ? 'active' : ''"-->
+      <!--            @tap="selectRangeType(2)"-->
+      <!--          >-->
+      <!--            <view class="range-type-col-title">定时取</view>-->
+      <!--            <view class="range-type-col-sub">-->
+      <!--              <view>{{ labelText || '请选择上门时间' }}</view>-->
+      <!--              <image-->
+      <!--                v-if="schedulePickUpTimeRangeType === 2"-->
+      <!--                class="right-arrow-icon"-->
+      <!--                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow.png"-->
+      <!--              />-->
+      <!--              <image-->
+      <!--                v-else-->
+      <!--                class="right-arrow-icon"-->
+      <!--                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/black-right-arrow.png"-->
+      <!--              />-->
+      <!--            </view>-->
+      <!--            <image-->
+      <!--              class="select-top-right-arrow"-->
+      <!--              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/select-top-right-arrow.png"-->
+      <!--            />-->
+      <!--          </view>-->
+      <!--        </view>-->
+      <!--      </view>-->
       <!-- 底部固定确认栏 -->
       <view class="submit-bar"><view class="submit-btn" @tap="submitOrder">确认</view></view>
     </view>
@@ -321,7 +321,6 @@ import { storeOrderUpdateApi } from '@/api/shortVersion'
 import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
 import {
   canSupportTwoHourOrderApi,
-  getDiscountBillActivityApi,
   batchPreTakeBillApi,
   batchPreTakeBillResultApi
 } from '@/api/billActivity/activityApi'
@@ -455,7 +454,6 @@ export default {
     // console.log('options.list', options.list)
     const address = JSON.parse(options.list) // 获取 region 组件
     this.listItem = address
-    this.getDiscountBillActivity()
     // this.region = this.$mp.page.selectComponent('#region');
     this.getOrderDetail(address)
   },
@@ -467,7 +465,7 @@ export default {
       this.address = { ...currPage.data.address }
       this.changeAddress = { ...currPage.data.address }
       console.log(this.address)
-      this.canSupportTwoHourOrder()
+      // this.canSupportTwoHourOrder()
     }
   },
   methods: {
@@ -509,69 +507,6 @@ export default {
         this.schedulePickUpTimeRangeType = e[1].split('-')[1]
         this.labelText = this.getTimeText()
         this.timePickerVisible = false
-      })
-    },
-    canSupportTwoHourOrder() {
-      canSupportTwoHourOrderApi({
-        receiveList: [],
-        sender: {
-          name: this.address.sendMan,
-          phone: this.address.sendMobile || this.address.sendPhone,
-          province: this.address.sendProvince,
-          city: this.address.sendCity,
-          district: this.address.sendCounty,
-          address: this.address.sendAddress
-        }
-      }).then(res => {
-        if (res.status) {
-          const result = res.result || {}
-          this.timeRangeList = result.twoHourRangeList || []
-          this.timeList = []
-          const today = dayjs(new Date()).format('YYYY-MM-DD')
-          const tomorrow = dayjs(new Date())
-            .add(1, 'd')
-            .format('YYYY-MM-DD')
-          const rt = this.days.map(item => {
-            const prefix = item.value === DAILY_ENUMS.TODAY ? today : tomorrow
-            const children = this.calTimes.filter(t => {
-              const now = dayjs(new Date())
-              const start = dayjs(`${prefix} ${t.min}:00`, 'YYYY-MM-DD HH:mm:ss')
-              return now.isBefore(start)
-            })
-            if (children.length > 0 && item.value === DAILY_ENUMS.TODAY)
-              children.unshift({ label: '2小时内', value: 2 })
-            return {
-              ...item,
-              children: children.map($0 => ({
-                ...$0,
-                value: `${item.value}-${$0.value}`
-              }))
-            }
-          })
-          this.timeList = rt
-          console.log(' this.timeList===>', this.timeList)
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      })
-    },
-    getDiscountBillActivity() {
-      getDiscountBillActivityApi({}).then(res => {
-        console.log('getDiscountBillActivityApi ===>', res)
-        if (res.status) {
-          this.inDiscountBillActivity = !!res.result
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-          this.inDiscountBillActivity = false
-        }
       })
     },
     onEditRecAddress() {
@@ -690,13 +625,6 @@ export default {
           console.log(this.address.collectionMoney)
           console.log(this.address.freightMoney)
           console.log(this.address.topayMoney)
-          this.downOrderType = this.address.downOrderType
-          this.schedulePickUpTimeRangeType = this.address.pickupTimeType
-          if (this.address.pickupTimeType > 2) {
-            this.defaultTime = []
-          }
-          this.pickupOptionDateType = this.address.pickupOptionDateType
-          this.canSupportTwoHourOrder()
         }
       } catch (err) {
         console.warn('订单详情', err)

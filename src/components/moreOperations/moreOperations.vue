@@ -112,8 +112,9 @@ import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
 import { sumbitProxyOrder, cancelProxyOrder } from '@/utils/service'
 
-import { storeOrderDeleteApi } from '@/api/shortVersion'
+// import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
+import { deleteOrderAndRecycleBillCodeApi } from '@/api/print/print'
 
 const app = getApp()
 export default {
@@ -355,8 +356,9 @@ export default {
         async success(res) {
           if (res.confirm) {
             try {
-              const res = await storeOrderDeleteApi({
-                kdgjOrderIdList: ids
+              const res = await deleteOrderAndRecycleBillCodeApi({
+                kdgjOrderIdList: ids,
+                platformId: 'LocalStore'
               })
 
               if (res.status) {

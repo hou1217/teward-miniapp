@@ -875,8 +875,9 @@ export default {
     submitCourierPrint(item) {
       // const plate = []
       const list = []
+      console.log('submitCourierPrint===>', item)
       if (item) {
-        if (item.downOrderType === 2) {
+        if (item.downOrderType === 1) {
           uni.showToast({
             title: '"中通优惠寄"订单，暂不支持此功能。',
             icon: 'none',
