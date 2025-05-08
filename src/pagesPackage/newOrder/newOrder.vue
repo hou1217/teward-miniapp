@@ -2338,7 +2338,7 @@ export default {
       })
       if (res.status) {
         taskCode = res.result.taskCode
-      } else if (e.statusCode === 802 || e.statusCode === '802') {
+      } else if (res.statusCode === 802 || res.statusCode === '802') {
         uni.hideLoading({ noConflict: true })
         uni.showModal({
           title: '“管家钱包-预充运费”余额不足',
@@ -2350,6 +2350,9 @@ export default {
           success: res => {
             if (res.confirm) {
               // 跳转充值
+              uni.navigateTo({
+                url: '/pagesActivity/freightRecharge/index'
+              })
             } else if (res.cancel) {
             }
           }
