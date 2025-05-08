@@ -313,6 +313,9 @@ export default {
           line-height: 32rpx;
           text-align: center;
           color: #444a69;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
         }
         .mounttext {
           font-size: 24rpx;
