@@ -226,6 +226,9 @@ export default {
         const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
         const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
         const str4 = daofuMoney ? `到付${daofuMoney}元` : ''
+        if (this.downOrderType === 1) {
+          return `${str1}`
+        }
         return `${str1} ${str2} ${str3} ${str4}`
       }
       return `noResult`
@@ -263,6 +266,12 @@ export default {
       if (e && e.detail.value) {
         this.downOrderType = 1
         this.schedulePickUpTimeRangeType = e.detail.value ? 1 : ''
+        this.goodsInfo = {
+          ...this.goodsInfo,
+          daishouMoney: null,
+          baojiaMoney: null,
+          daofuMoney: null
+        }
       } else {
         this.downOrderType = 2
       }
@@ -619,9 +628,9 @@ export default {
         sendCity: city,
         sendCountry: district,
         sendAddress: address,
-        topayMoney: daofuMoney || null,
-        insureMoney: baojiaMoney || null,
-        collectionMoney: daishouMoney || null,
+        topayMoney: this.downOrderType === 2 ? daofuMoney || null : null,
+        insureMoney: this.downOrderType === 2 ? baojiaMoney || null : null,
+        collectionMoney: this.downOrderType === 2 ? daishouMoney || null : null,
         weight,
         quantity: packageCount,
         goodsTitle: goodsType,
