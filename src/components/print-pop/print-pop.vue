@@ -368,7 +368,7 @@ export default {
     },
     isOnline() {
       if (this.isCourier) return false
-      if (this.isAllOrderType) return true
+      if (this.isAllOrderType && !this.isRepeat) return true
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
       // return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
