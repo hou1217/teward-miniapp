@@ -430,6 +430,12 @@ export default {
     }
   },
   methods: {
+    getSenderInfo(address) {
+      console.log(address)
+      this.$nextTick(() => {
+        this.send = address
+      })
+    },
     onSelectType(index) {
       this.downOrderType = index
       if (index === 2) {

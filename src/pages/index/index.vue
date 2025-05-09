@@ -305,6 +305,7 @@ import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { BleUtil } from '@/service/blePrinter'
 import { queryHaoKuaiActApi } from '@/api/activity'
 import { tryGoToNewBill } from '@/utils/newBill'
+import { getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
 
 const querystring = require('querystring')
 
@@ -380,7 +381,8 @@ export default {
       mfaGrayV3: false,
       isFirstQueryLogin: true,
       showTips: false, // 是否关注公众号了
-      btnInfo: {}
+      btnInfo: {},
+      inDiscountBillActivity: false
     }
   },
   computed: {
@@ -1521,9 +1523,21 @@ export default {
       }
       tryGoToNewBill()
     },
+    getDiscountBillActivity() {
+      getDiscountBillActivityApi({}).then(res => {
+        console.log('getDiscountBillActivityApi ===>', res)
+        if (res.status) {
+          this.inDiscountBillActivity = !!res.result
+        } else {
+          this.inDiscountBillActivity = false
+        }
+      })
+    },
     // 获取新用户绑单引导
     async queryEaccountBindGuide() {
       try {
+        await this.getDiscountBillActivity()
+        if (this.inDiscountBillActivity) return
         const { status, result } = await eaccountBindGuideApi({ loginGuideFlag: true })
         if (status && result) {
           this.btnInfo = result

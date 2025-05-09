@@ -541,6 +541,7 @@ export default {
                 }
               })
             } else {
+              if (this.isIncludeOrderType) return
               this.close()
               if (!this.isCourier) {
                 this.$emit('showEmptyDialog')
@@ -1686,7 +1687,6 @@ export default {
                   }
                 }
               }
-
               if (errMsg.indexOf('面单余额已用完') !== -1) {
                 params.content = errMsg
                 params.showCancel = true
@@ -1705,23 +1705,45 @@ export default {
                   }
                 }
               }
+              const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              if (errMsgList && errMsgList.length > 0) {
+                params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条，预充运费余额不足`
+                params.showCancel = true
+                params.cancelText = '取消'
+                params.cancelColor = '#333333'
+                params.confirmText = '去充值'
 
+                params.success = modalRes => {
+                  if (modalRes.confirm) {
+                    uni.navigateTo({
+                      url: '/pagesActivity/freightRecharge/index'
+                    })
+                  }
+                }
+              }
               uni.showModal(params)
             } else {
+              const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               uni.showModal({
                 title: '提示',
                 content: msg,
                 cancelText: '失败订单',
-                confirmText: '成功订单',
+                confirmText: errMsgList && errMsgList.length > 0 ? '去充值' : '成功订单',
                 cancelColor: '#333333',
                 confirmColor: '#0659EE',
                 success: res => {
                   uni.hideLoading()
 
                   if (res.confirm) {
-                    uni.navigateTo({
-                      url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
-                    })
+                    if (errMsgList && errMsgList.length > 0) {
+                      uni.navigateTo({
+                        url: '/pagesActivity/freightRecharge/index'
+                      })
+                    } else {
+                      uni.navigateTo({
+                        url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
+                      })
+                    }
                   } else if (res.cancel) {
                     uni.switchTab({
                       url: '/pages/printing/printing'

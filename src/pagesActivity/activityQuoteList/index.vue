@@ -76,7 +76,7 @@
             </view>
           </view>
           <view v-else class="empty-view">
-            <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+            <zto-list-empty emptyText="请先选择发货省市"></zto-list-empty>
           </view>
         </view>
       </scroll-view>
@@ -154,6 +154,8 @@ export default {
         {
           text: '广州',
           label: '广东省广州市',
+          province: '广东省',
+          city: '广州',
           provinceCode: '440000',
           cityCode: '440100'
         },

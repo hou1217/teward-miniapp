@@ -76,7 +76,7 @@
             <view class="range-type-col-sub">
               <view>{{ labelText || '请选择上门时间' }}</view>
               <image
-                v-if="schedulePickUpTimeRangeType === 2"
+                v-if="schedulePickUpTimeRangeType >= 2"
                 class="right-arrow-icon"
                 src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow.png"
               />
@@ -712,6 +712,7 @@ export default {
       this.schedulePickUpTimeRangeType = index
       if (index !== 2) return
       if (!this.send || !this.send.phone || !this.send.name) {
+        this.schedulePickUpTimeRangeType = 1
         uni.showToast({
           title: '请先输入寄件地址',
           icon: 'none',
@@ -719,6 +720,8 @@ export default {
         })
         return
       }
+      this.pickupOptionDateType = this.defaultTime[0]
+      this.schedulePickUpTimeRangeType = this.defaultTime[1].split('-')[1]
       this.timePickerVisible = true
     },
     choiceOrderType(index) {
@@ -801,8 +804,10 @@ export default {
               const start = dayjs(`${prefix} ${t.min}:00`, 'YYYY-MM-DD HH:mm:ss')
               return now.isBefore(start)
             })
-            if (children.length > 0 && item.value === DAILY_ENUMS.TODAY)
+            if (children.length > 0 && item.value === DAILY_ENUMS.TODAY) {
               children.unshift({ label: '2小时内', value: 2 })
+            } else {
+            }
             return {
               ...item,
               children: children.map($0 => ({
@@ -812,7 +817,14 @@ export default {
             }
           })
           this.timeList = rt
+          if (this.timeList && this.timeList[0].children && this.timeList[0].children.length > 0) {
+            this.defaultTime = [this.timeList[0].value, this.timeList[0].children[0].value]
+          } else {
+            this.defaultTime = [this.timeList[1].value, this.timeList[1].children[0].value]
+          }
+          this.labelText = this.getTimeText()
           console.log(' this.timeList===>', this.timeList)
+          console.log(' this.defaultTime===>', this.defaultTime)
         } else {
           uni.showToast({
             title: res.message,
@@ -2216,10 +2228,17 @@ export default {
           this.printPopVisible = true
         } else {
           if (this.downOrderType === 1) {
+            uni.showToast({
+              title: '订单保存成功',
+              icon: 'none',
+              mask: true
+            })
             const result = await this.batchPreTakeBill(res.result ? res.result : [])
             console.log('result', result)
-            if (result.errorList && result.errorList.length > 0) {
+            if (!result) return
+            if (result?.errorList && result?.errorList?.length > 0) {
               uni.hideLoading({ noConflict: true })
+
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
@@ -2242,6 +2261,41 @@ export default {
                 })
                 return
               }
+              this.setData(
+                {
+                  submitResult: [],
+                  canSubmit: false,
+                  receive: [
+                    {
+                      goodsType: '生活用品',
+                      packageCount: 1,
+                      weight: 1,
+                      remark: ''
+                    }
+                  ]
+                },
+                () => {
+                  uni.showModal({
+                    title: '',
+                    content: result.errorList[0].message,
+                    cancelText: '立即查看',
+                    confirmText: '继续下单',
+                    cancelColor: '#333333',
+                    confirmColor: '#0659EE',
+                    success: res => {
+                      if (res.confirm) {
+                        //
+                      } else if (res.cancel) {
+                        uni.switchTab({
+                          url: '/pages/printing/printing'
+                        })
+                      }
+                    }
+                  })
+                }
+              )
+
+              return
             }
           }
           uni.hideLoading({ noConflict: true })
@@ -2303,7 +2357,7 @@ export default {
       })
       if (res.status) {
         taskCode = res.result.taskCode
-      } else if (e.statusCode === 802 || e.statusCode === '802') {
+      } else if (res.statusCode === 802 || res.statusCode === '802') {
         uni.hideLoading({ noConflict: true })
         uni.showModal({
           title: '“管家钱包-预充运费”余额不足',
@@ -2315,6 +2369,9 @@ export default {
           success: res => {
             if (res.confirm) {
               // 跳转充值
+              uni.navigateTo({
+                url: '/pagesActivity/freightRecharge/index'
+              })
             } else if (res.cancel) {
             }
           }
