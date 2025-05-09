@@ -16,6 +16,7 @@
         <receiver-info
           ref="receiverInfo"
           sourceType="receiver"
+          :hideAddService="downOrderType == 1"
           :receivers="receivers"
           @info="toEditReceiveInfo"
           @book="toReceiveAddressBook"

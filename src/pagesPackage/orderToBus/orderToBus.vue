@@ -82,7 +82,7 @@
             </view>
             <view class="goodsinfowrap" @tap.stop.prevent="goObjectInfo(item, index)">
               <view class="goodsinfoinner">
-                <text class="label">物品信息及\n增值服务</text>
+                <text class="label">物品信息<text v-if="downOrderType == 2">及\n增值服务</text></text>
                 <text v-if="item.getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
                 <text v-else class="serviceAndIncrement ellipsis-1"> {{ item.getObjectInfo }} </text>
               </view>
