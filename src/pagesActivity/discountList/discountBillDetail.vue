@@ -59,6 +59,10 @@
         <view class="label">结算金额：</view>
         <span class="value redTxt">¥{{ billData.settlementAmount }}</span>
       </view>
+      <view class="item-view">
+        <view class="label"> 预冻结运费(元)：</view>
+        <span class="value redTxt">¥{{ billData.frozenAmount }}</span>
+      </view>
     </view>
   </view>
 </template>
