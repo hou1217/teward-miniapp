@@ -36,6 +36,15 @@
         <view class="label">揽收时间：</view>
         <span class="value">{{ billData.collectionDate || '' }}</span>
       </view>
+      <view class="item-view">
+        <view class="label" style="color: red"> 预冻结运费：</view>
+        <span class="value redTxt" @tap="showDetail"
+          >¥{{ billData.frozenAmount }}
+          <img
+            src="https://fscdn.zto.com/fs41/M0B/D9/A4/CgRRbWbX_G-ANtqQAAADvfDZrgM053.png"
+            style="width: 30rpx; height: 30rpx;margin-left: 10rpx"
+        /></span>
+      </view>
     </view>
     <view class="page-bill-info">
       <view class="boldTxt item-view">结算信息</view>
@@ -58,10 +67,6 @@
       <view class="item-view">
         <view class="label">结算金额：</view>
         <span class="value redTxt">¥{{ billData.settlementAmount }}</span>
-      </view>
-      <view class="item-view">
-        <view class="label"> 预冻结运费(元)：</view>
-        <span class="value redTxt">¥{{ billData.frozenAmount }}</span>
       </view>
     </view>
   </view>
@@ -101,7 +106,15 @@ export default {
       console.log(bill, '=======')
     }
   },
-  methods: {}
+  methods: {
+    showDetail() {
+      uni.showToast({
+        title: '根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补',
+        icon: 'none',
+        mask: true
+      })
+    }
+  }
 }
 </script>
 
@@ -174,7 +187,7 @@ export default {
     align-items: center;
   }
   .label {
-    width: 176rpx;
+    width: 186rpx;
     font-size: 28rpx;
     color: #5c626c;
     white-space: nowrap;
