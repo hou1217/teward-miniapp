@@ -553,5 +553,14 @@ export default [
       navigationBarTitleText: '服务条款及隐私政策',
       enablePullDownRefresh: false
     }
+  },
+  {
+    path: 'returnOrder/index',
+    style: {
+      navigationBarBackgroundColor: '#ffffff',
+      navigationBarTextStyle: 'black',
+      navigationBarTitleText: '退货单扫描',
+      enablePullDownRefresh: false
+    }
   }
 ]
