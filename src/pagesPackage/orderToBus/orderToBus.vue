@@ -995,7 +995,7 @@ export default {
                       title: '取号失败',
                       content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
                         result.errorList ? result.errorList.length : 0
-                      }条。\n订单已下单未打印，请联系店家打单。失败原因：\n ${
+                      }条。订单已下单未打印，请联系店家打单。\n失败原因：\n ${
                         failReason.length > 0 ? `${failReason.join('\n')}` : ''
                       }`,
                       confirmText: '知道了',
