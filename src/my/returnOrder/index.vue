@@ -1,8 +1,9 @@
 <template>
   <view class="container">
+    <custom-top ref="customNavBar" title="退货扫描"></custom-top>
     <!-- 顶部标题 -->
-    <view class="header">
-      <text class="title">退货单扫描</text>
+    <view class="header" :style="{ marginTop: marginTop + 'rpx' }">
+      <view class="title">扫描过程中请勿退出小程序，以免数据丢失 </view>
       <text class="sub-title">当前扫描的是136****4010账号下的退货单</text>
     </view>
 
@@ -12,7 +13,8 @@
       <camera
         device-position="back"
         :flash="flash"
-        style="width: 100%; height: 300px;"
+        style="width: 100%; height: 200px;"
+        :style="{ border: isScanning ? '3px solid #07c160' : 'none' }"
         mode="scanCode"
         @error="error"
         @scancode="onScanCode"
@@ -25,21 +27,28 @@
       </view>
       <view class="input-row">
         <input v-model="trackingNumber" placeholder="手动输入退货运单号" />
-        <button @tap="handleConfirm">确定</button>
+        <view @tap="handleConfirm">确定</view>
       </view>
     </view>
-
+    <view>
+      <scroll-view scroll-x>
+        <view v-for="(item, index) in list" :key="item.platform" class="tab-view" @click="changePlatform(item)">
+          <checkbox :value="item.trackingNumber" :checked="item.checked" />
+          <text>{{ item.name }}</text>
+        </view>
+      </scroll-view>
+    </view>
     <!-- 退货单列表 -->
-    <view class="list-container">
+    <scroll-view scroll-y class="list-container">
       <checkbox-group @change="checkboxChange">
         <view v-for="(item, index) in returnList" :key="index" class="list-item">
           <label class="checkbox">
-            <checkbox :value="item.id" :checked="item.checked" />
+            <checkbox :value="item.trackingNumber" :checked="item.checked" />
           </label>
           <view class="item-content">
             <view class="item-header">
               <text>退货运单号：{{ item.trackingNumber }}</text>
-              <button @tap="deleteItem(index)">删除</button>
+              <view @tap="deleteItem(index)">删除</view>
             </view>
             <text class="product-name">{{ item.productName }}</text>
             <view class="detail-row">
@@ -53,11 +62,11 @@
           </view>
         </view>
       </checkbox-group>
-    </view>
+    </scroll-view>
 
     <!-- 底部操作 -->
     <view class="footer">
-      <button @tap="clearAll">共{{ returnList.length }}单清空</button>
+      <view @tap="clearAll">共{{ returnList.map(item => item.checked).length }}单<view>清空</view></view>
       <button @tap="addRemark">添加入库备注</button>
       <button @tap="batchApprove">同意退款</button>
     </view>
@@ -65,53 +74,232 @@
 </template>
 
 <script>
+import customTop from './components/custom-top'
+
 export default {
+  components: {
+    customTop
+  },
   data() {
     return {
+      pageName: '退货扫描',
+      isScanning: false, // 扫码处理状态锁
+      lastScanTime: 0, // 记录最后一次扫码时间
+      scanInterval: 3000, // 设置3秒间隔
       torchOn: false,
+      marginTop: 128,
+      cameraContext: null,
       flash: 'off',
       trackingNumber: '',
-      returnList: [
-        // 示例数据
+      curPlatform: 'taobao',
+      list: [
         {
-          id: 1,
-          checked: false,
-          trackingNumber: '78900048622680',
-          productName: '夏季圆领印花男装情侣装',
-          afterSaleNo: '29621204469',
-          status: '待商家确认收货',
-          amount: '￥9.00',
-          reason: '商品买贵了或降价'
+          platform: 'taobao',
+          name: '淘宝',
+          data: [
+            {
+              id: 1,
+              checked: false,
+              trackingNumber: '78900048622680',
+              productName: '夏季圆领印花男装情侣装',
+              afterSaleNo: '29621204469',
+              status: '待商家确认收货',
+              amount: '￥9.00',
+              reason: '商品买贵了或降价'
+            },
+            {
+              id: 2,
+              checked: false,
+              trackingNumber: '78900048622682',
+              productName: 'sdsadsafdsadsa',
+              afterSaleNo: '29621204469',
+              status: '待商家确认收货',
+              amount: '￥9.00',
+              reason: '商品买贵了或降价'
+            }
+          ]
+        },
+        {
+          platform: 'pdd',
+          name: '拼多多',
+          data: [
+            {
+              id: 1,
+              checked: false,
+              trackingNumber: '78900048622680',
+              productName: '夏季圆领印花男装情侣装',
+              afterSaleNo: '29621204469',
+              status: '待商家确认收货',
+              amount: '￥9.00',
+              reason: '商品买贵了或降价'
+            }
+          ]
         }
       ]
     }
   },
-  mounted() {},
+  computed: {
+    returnList() {
+      if (this.list && this.curPlatform) {
+        const index = this.list.findIndex(item => item.platform === this.curPlatform)
+        if (index !== -1) {
+          return this.list[index].data || []
+        }
+      }
+      return []
+    }
+  },
+  mounted() {
+    this.cameraContext = uni.createCameraContext(this)
+
+    if (this.$refs.customNavBar) {
+      this.marginTop = this.$refs.customNavBar.navBarHeight || 128
+    }
+  },
+  onLoad() {
+    // 启动时尝试加载缓存
+  },
+  onShow() {
+    this.getData()
+  },
+  onHide() {
+    this.saveData()
+  },
+  onUnload() {
+    // 页面卸载时清空数据
+    this.list = []
+    uni.removeStorageSync('tempList')
+    console.log('页面卸载，已清空数据')
+  },
   methods: {
-    onScanCode(e) {
+    saveData() {
+      // 2. 全局变量
+      getApp().globalData.tempList = this.list
+      // 3. 本地存储
+      uni.setStorageSync('tempList', this.list)
+      const { currentSize, limitSize } = uni.getStorageInfoSync()
+      if (currentSize > limitSize * 0.9) {
+        uni.showToast({ title: '存储空间不足，数据可能会丢失', icon: 'none' })
+      }
+    },
+    getData() {
+      // let list = getApp().globalData.tempList
+      // if (!list) {
+      //   list = uni.getStorageSync('tempList')
+      // }
+      // this.list = list || []
+    },
+    pauseCamera() {
+      this.cameraContext.stop()
+    },
+    resumeCamera() {
+      this.cameraContext.start()
+    },
+    // 封装带防抖的弹窗方法
+    showScanResultModal(code) {
+      return new Promise((resolve, reject) => {
+        uni.showModal({
+          showCancel: false,
+          title: '扫描成功',
+          content: `运单号：${code}\n请检查设备状态...`,
+          success: () => resolve(),
+          fail: () => reject()
+        })
+      })
+    },
+    async onScanCode(e) {
       console.log(e, '扫码======')
+      // 防抖判断（3秒内不重复处理）
+      const now = Date.now()
+      if (this.isScanning || now - this.lastScanTime < this.scanInterval) {
+        return
+      }
+
+      // 获取扫描结果
+      const code = e.detail.result
+      if (!code) {
+        uni.showToast({ title: '未识别到有效条码', icon: 'none' })
+        return
+      }
+
+      try {
+        // 上锁防止重复处理
+        this.isScanning = true
+        this.lastScanTime = now
+
+        const data = this.queryData(code)
+        const returnList = this.list.map(item => item.platform === data.platform)
+        const isExist = returnList.some(item => item.trackingNumber === code)
+        if (isExist) {
+          uni.showToast({ title: '运单已存在', icon: 'none' })
+          return
+        }
+        // 显示模态框（带防抖）
+        await this.showScanResultModal(code)
+        this.addToList(data)
+      } catch (err) {
+        uni.showToast({ title: '扫码失败', icon: 'none' })
+      } finally {
+        // 处理完成解锁
+        this.isScanning = false
+      }
+    },
+    queryData() {
+      return {
+        id: 1,
+        checked: false,
+        trackingNumber: '78900048622680',
+        productName: '夏季圆领印花男装情侣装',
+        afterSaleNo: '29621204469',
+        status: '待商家确认收货',
+        amount: '￥9.00',
+        reason: '商品买贵了或降价',
+        platform: 'pdd'
+      }
+    },
+    changePlatform(item) {
+      this.curPlatform = item.platform
+    },
+    // 手动输入防抖
+    handleConfirm() {
+      if (!this.trackingNumber) return
+
+      // 复用扫码防抖逻辑
+      if (this.isScanning) return
+      this.isScanning = true
+
+      this.addToList(this.trackingNumber)
+      this.trackingNumber = ''
+
+      setTimeout(() => {
+        this.isScanning = false
+      }, 1000)
     },
 
     // 添加数据到列表
-    addToList(code) {
-      this.returnList.unshift({
-        id: Date.now(),
-        checked: false,
-        trackingNumber: code,
-        productName: '扫描商品',
-        afterSaleNo: '自动生成编号',
-        status: '待处理',
-        amount: '待确认',
-        reason: '扫码添加'
-      })
+    addToList(data) {
+      const index = this.list.findIndex(item => item.platform === data.platform)
+      if (index !== -1) {
+        const newList = [data, ...this.list[index].data]
+        this.$set(this.list[index], 'data', newList)
+      }
     },
 
     // 多选处理
     checkboxChange(e) {
-      const values = e.detail.value
-      this.returnList = this.returnList.map(item => {
-        return { ...item, checked: values.includes(item.id) }
+      const selectedTrackingNumbers = e.detail.value
+      const currentPlatform = this.list.find(item => item.platform === this.curPlatform)
+      if (!currentPlatform) return
+      const newData = currentPlatform.data.map(item => {
+        return {
+          ...item,
+          // 3. 根据是否在选中数组中更新checked状态
+          checked: selectedTrackingNumbers.includes(item.trackingNumber)
+        }
       })
+
+      // 4. 使用Vue.set确保响应式更新
+      this.$set(currentPlatform, 'data', newData)
     },
 
     // 批量同意退款
@@ -130,18 +318,17 @@ export default {
       } else {
         this.flash = 'off'
       }
-      // 实际手电筒控制需要调用设备API
     }
-
-    // 其他方法...
   }
 }
 </script>
 
-<style>
+<style lang="scss">
 /* 样式示例 */
 .container {
-  padding: 20rpx 0;
+  width: 100%;
+  overflow: hidden;
+  // position: fixed;
 }
 
 .header {
@@ -161,6 +348,8 @@ export default {
 }
 
 .input-row {
+  display: flex;
+  flex-direction: row;
 }
 
 .scan-area {
@@ -178,8 +367,14 @@ export default {
 .checkbox {
   margin-right: 20rpx;
 }
+.list-container {
+  height: 400rpx;
+  margin-bottom: 88rpx;
+}
 
 .footer {
+  height: 80rpx;
+  width: 100%;
   position: fixed;
   bottom: 0;
   left: 0;
@@ -189,5 +384,9 @@ export default {
   padding: 20rpx;
   background: white;
   border-top: 1px solid #eee;
+}
+.tab-view {
+  display: flex;
+  flex-direction: row;
 }
 </style>

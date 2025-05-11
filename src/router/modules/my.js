@@ -557,10 +557,10 @@ export default [
   {
     path: 'returnOrder/index',
     style: {
-      navigationBarBackgroundColor: '#ffffff',
+      enablePullDownRefresh: false,
+      navigationBarBackgroundColor: '#FFF',
       navigationBarTextStyle: 'black',
-      navigationBarTitleText: '退货单扫描',
-      enablePullDownRefresh: false
+      navigationStyle: 'custom' // 关键配置
     }
   }
 ]
