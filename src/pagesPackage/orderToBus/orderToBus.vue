@@ -980,8 +980,8 @@ export default {
                   console.log('result', result)
                   if (!result) {
                     uni.showModal({
-                      title: '下单失败',
-                      content: '取号失败，请重新下单',
+                      title: '提示',
+                      content: '订单已下单未打印，请联系店家打单',
                       confirmText: '知道了',
                       showCancel: false,
                       success: res => {}
@@ -989,17 +989,18 @@ export default {
                     fail = true
                   }
                   const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
-                  const failReason = result.errorList.map(item => item.message)
-                  if (errMsgList && errMsgList.length > 0) {
+                  const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
+                  if (result.errorList && result.errorList.length > 0) {
                     uni.showModal({
-                      title: '下单失败',
+                      title: '取号失败',
                       content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
                         result.errorList ? result.errorList.length : 0
-                      }条 ${
-                        errMsgList.length > 0 ? failReason.join(',') : ''
-                      }，暂无法下单，请联系商家，需商家充值后方可下单`,
+                      }条。\n订单已下单未打印，请联系店家打单。失败原因：\n ${
+                        failReason.length > 0 ? `${failReason.join('\n')}` : ''
+                      }`,
                       confirmText: '知道了',
                       showCancel: false,
+                      richText: true,
                       success: res => {}
                     })
                     fail = true
@@ -1007,8 +1008,8 @@ export default {
                 } catch (err) {
                   fail = true
                   uni.showModal({
-                    title: '下单失败',
-                    content: '取号失败，请重新下单',
+                    title: '提示',
+                    content: '订单已下单未打印，请联系店家打单',
                     confirmText: '知道了',
                     showCancel: false,
                     success: res => {}
