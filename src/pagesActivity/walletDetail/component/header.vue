@@ -64,7 +64,7 @@
           可用余额：可用于购买面单或提现的金额。
         </view>
         <view class="title-one">
-          冻结金额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。
+          冻结金额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。中通优惠寄的未结算订单预估运费冻结，结算时解冻。
         </view>
         <view class="title-one">
           预充运费：专项用于“中通优惠寄”的运费支付，可提现。
@@ -333,23 +333,23 @@ export default {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    padding: 32rpx 0 4px;
+    padding: 28rpx 0 0rpx;
     .chargebtn {
       width: 177rpx;
-      height: 52rpx;
-      line-height: 52rpx;
+      height: 60rpx;
+      line-height: 60rpx;
       text-align: center;
-      border-radius: 26rpx;
+      border-radius: 30rpx;
       font-size: 28rpx;
       background: #006aff;
       color: #ffffff;
     }
     .makebtn {
       width: 177rpx;
-      height: 52rpx;
-      line-height: 48rpx;
+      height: 60rpx;
+      line-height: 56rpx;
       text-align: center;
-      border-radius: 26rpx;
+      border-radius: 30rpx;
       font-size: 28rpx;
       border: 2rpx solid #006aff;
       color: #006aff;

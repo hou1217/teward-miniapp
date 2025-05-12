@@ -8,12 +8,13 @@
       ></image>
       <view class="money">￥{{ money }}</view>
     </view>
-    <view class="backHome" @click="onBackHome">返回首页</view>
+    <view class="backHome" @click="onBackHome">返回钱包首页</view>
     <view class="gongzhongaho">
       <view class="titel">👇关注“快递管家”及时获取充值进度👇</view>
       <image
         src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c5db9dec1447428ca9d5f3c843a12977.png"
         mode="widthFix"
+        :show-menu-by-longpress="true"
       ></image>
     </view>
   </view>
@@ -35,8 +36,8 @@ export default {
   },
   methods: {
     onBackHome() {
-      uni.switchTab({
-        url: '/pages/index/index'
+      uni.redirectTo({
+        url: '/pagesActivity/walletDetail/index'
       })
     }
   }
@@ -68,13 +69,13 @@ export default {
   .backHome {
     width: 610rpx;
     height: 92rpx;
-    line-height: 90rpx;
+    line-height: 88rpx;
     text-align: center;
     margin: 0 auto;
     border-radius: 46rpx;
     font-size: 32rpx;
     color: #006aff;
-    border: 1rpx solid #004ab2;
+    border: 2rpx solid #004ab2;
     margin-top: 32rpx;
     box-sizing: border-box;
   }

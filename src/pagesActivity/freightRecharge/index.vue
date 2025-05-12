@@ -248,6 +248,7 @@ export default {
         margin-bottom: 30rpx;
         box-sizing: border-box;
         &.active {
+          font-weight: bold;
           background: #f4faff;
           border: 2px solid #006aff;
           color: #006aff;
@@ -270,6 +271,7 @@ export default {
       box-sizing: border-box;
       input {
         width: 90%;
+        font-weight: bold;
         font-size: 36rpx;
       }
       text {
@@ -326,6 +328,7 @@ export default {
         text {
           display: inline-block;
           height: 32rpx;
+          line-height: 32rpx;
           border-radius: 8rpx;
           background: #ff9900;
           font-size: 20rpx;

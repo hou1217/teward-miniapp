@@ -27,7 +27,7 @@
           <view class="dato"></view>
           <text>电商平台订单需在PC端打单发货</text>
         </view>
-        <view class="jumpurl" @tap="onCopyCode">
+        <view class="jumpurl" @tap="onCopyCodeShop">
           <text>复制PC链接</text>
           <view class="topView-right-arrow"></view>
         </view>
@@ -43,7 +43,10 @@ export default {
   name: 'orderGuide',
   methods: {
     onCopyCode() {
-      copyInfo('vip.zto.com')
+      copyInfo('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add')
+    },
+    onCopyCodeShop(){
+      copyInfo('https://vip.zto.com/e-business-version/order-list')
     },
     onMakeOrder() {
       uni.navigateTo({
