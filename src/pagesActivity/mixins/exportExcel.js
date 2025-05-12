@@ -112,7 +112,8 @@ const exportExcal = {
         orderStartDate: params.orderStartDate,
         orderEndDate: params.orderEndDate,
         settlementEndDate: '',
-        settlementStartDate: ''
+        settlementStartDate: '',
+        settlementStatus: params.settlementStatus
       }
       const res = await exportStraightChainReconciliationApi(exportParams)
 

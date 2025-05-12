@@ -255,6 +255,7 @@ import dayjs from 'dayjs'
 import printOrder from '@/service/print'
 import { event } from '@/utils/util'
 import { storeOrderDeleteApi } from '@/api/shortVersion'
+import { deleteOrderAndRecycleBillCodeApi } from '@/api/print/print'
 
 const utils = require('@/utils/util')
 // const app = getApp();
@@ -405,8 +406,9 @@ export default {
         async success(res) {
           if (res.confirm) {
             try {
-              const res = await storeOrderDeleteApi({
-                kdgjOrderIdList: ids
+              const res = await deleteOrderAndRecycleBillCodeApi({
+                kdgjOrderIdList: ids,
+                platformId: 'LocalStore'
               })
 
               if (res.status) {

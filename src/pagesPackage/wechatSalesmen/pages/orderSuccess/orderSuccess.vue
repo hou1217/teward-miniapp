@@ -92,7 +92,7 @@ export default {
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}
         const result = res.result || {}
-        const downOrderType = result?.downOrderType
+        const downOrderType = result?.orderType
         const schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
         setTimeout(() => {
           uni.redirectTo({

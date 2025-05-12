@@ -452,6 +452,7 @@ export default {
         billCodeList: [],
         orderStartDate: `${rangeTime[0]} 00:00:00`,
         orderEndDate: `${rangeTime[1]} 23:59:59`,
+        settlementStatus: this.channelType,
         settlementEndDate: '',
         settlementStartDate: ''
       }
