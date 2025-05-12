@@ -33,7 +33,7 @@
     <view>
       <scroll-view scroll-x>
         <view v-for="(item, index) in list" :key="item.platform" class="tab-view" @click="changePlatform(item)">
-          <checkbox :value="item.trackingNumber" :checked="item.checked" />
+          <checkbox :value="item.trackingNumber" :checked="item.platform === curPlatform" />
           <text>{{ item.name }}</text>
         </view>
       </scroll-view>
@@ -158,6 +158,7 @@ export default {
   },
   onLoad() {
     // 启动时尝试加载缓存
+    // 检查相机权限状态
   },
   onShow() {
     this.getData()
@@ -175,8 +176,11 @@ export default {
     saveData() {
       // 2. 全局变量
       getApp().globalData.tempList = this.list
+      getApp().globalData.checkedPlatform = this.curPlatform
       // 3. 本地存储
       uni.setStorageSync('tempList', this.list)
+      uni.setStorageSync('checkedPlatform', this.curPlatform)
+
       const { currentSize, limitSize } = uni.getStorageInfoSync()
       if (currentSize > limitSize * 0.9) {
         uni.showToast({ title: '存储空间不足，数据可能会丢失', icon: 'none' })
@@ -184,6 +188,7 @@ export default {
     },
     getData() {
       // let list = getApp().globalData.tempList
+      // this.curPlatform = getApp().globalData.checkedPlatform || uni.getStorageSync('checkedPlatform')
       // if (!list) {
       //   list = uni.getStorageSync('tempList')
       // }
