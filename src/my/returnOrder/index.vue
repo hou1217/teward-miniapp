@@ -18,47 +18,57 @@
         <view class="action-btn" @tap="toggleTorch">
           {{ flash === 'on' ? '关闭手电筒' : '打开手电筒' }}
         </view>
-        <view class="action-btn" @tap="chooseImage">从相册选择</view>
       </view>
       <view class="input-row">
         <input v-model="trackingNumber" placeholder="手动输入退货运单号" />
         <view @tap="handleConfirm">确定</view>
       </view>
     </view>
-    <view>
-      <scroll-view scroll-x>
-        <view v-for="(item, index) in list" :key="item.platform" class="tab-view" @click="changePlatform(item)">
-          <checkbox :value="item.trackingNumber" :checked="item.platform === curPlatform" />
-          <text>{{ item.name }}</text>
-        </view>
-      </scroll-view>
-    </view>
-    <!-- 退货单列表 -->
-    <scroll-view scroll-y class="list-container">
-      <checkbox-group @change="checkboxChange">
-        <view v-for="(item, index) in returnList" :key="index" class="list-item">
-          <label class="checkbox">
-            <checkbox :value="item.trackingNumber" :checked="item.checked" />
-          </label>
-          <view class="item-content">
-            <view class="item-header">
-              <text>退货运单号：{{ item.trackingNumber }}</text>
-              <view @tap="deleteItem(index)">删除</view>
-            </view>
-            <text class="product-name">{{ item.productName }}</text>
-            <view class="detail-row">
-              <text>售后编号：{{ item.afterSaleNo }}</text>
-              <text>售后状态：{{ item.status }}</text>
-            </view>
-            <view class="detail-row">
-              <text>售后金额：{{ item.amount }}</text>
-              <text>售后原因：{{ item.reason }}</text>
+    <cover-view
+      v-if="showModal"
+      class="custom-modal"
+      :style="{
+        transform: `translateY(${translateY})`,
+        transition: isDragging ? 'none' : 'transform 0.3s ease'
+      }"
+      @touchstart="handleTouchStart"
+      @touchmove="handleTouchMove"
+      @touchend="handleTouchEnd"
+    >
+      <view>
+        <scroll-view scroll-x>
+          <view v-for="(item, index) in list" :key="item.platform" class="tab-view" @click="changePlatform(item)">
+            <checkbox :value="item.trackingNumber" :checked="item.platform === curPlatform" />
+            <text>{{ item.name }}</text>
+          </view>
+        </scroll-view>
+      </view>
+      <!-- 退货单列表 -->
+      <scroll-view scroll-y class="list-container">
+        <checkbox-group @change="checkboxChange">
+          <view v-for="(item, index) in returnList" :key="index" class="list-item">
+            <label class="checkbox">
+              <checkbox :value="item.trackingNumber" :checked="item.checked" />
+            </label>
+            <view class="item-content">
+              <view class="item-header">
+                <text>退货运单号：{{ item.trackingNumber }}</text>
+                <view @tap="deleteItem(index)">删除</view>
+              </view>
+              <text class="product-name">{{ item.productName }}</text>
+              <view class="detail-row">
+                <text>售后编号：{{ item.afterSaleNo }}</text>
+                <text>售后状态：{{ item.status }}</text>
+              </view>
+              <view class="detail-row">
+                <text>售后金额：{{ item.amount }}</text>
+                <text>售后原因：{{ item.reason }}</text>
+              </view>
             </view>
           </view>
-        </view>
-      </checkbox-group>
-    </scroll-view>
-
+        </checkbox-group>
+      </scroll-view>
+    </cover-view>
     <!-- 底部操作 -->
     <view class="footer">
       <view @tap="clearAll">共{{ returnList.map(item => item.checked).length }}单<view>清空</view></view>
@@ -80,6 +90,7 @@ export default {
   },
   data() {
     return {
+      showModal: true,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
@@ -133,7 +144,11 @@ export default {
             }
           ]
         }
-      ]
+      ],
+      touchStartY: 0, // 触摸起始Y坐标
+      drawerPosition: 0, // 当前抽屉位置（0=收起状态，1=展开状态）
+      translateY: '100%', // 当前Y轴位移
+      isDragging: false // 是否正在拖动
     }
   },
   computed: {
@@ -171,6 +186,42 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    // 触摸开始
+    handleTouchStart(e) {
+      this.touchStartY = e.touches[0].pageY
+      this.isDragging = true
+    },
+
+    // 触摸移动
+    handleTouchMove(e) {
+      if (!this.isDragging) return
+
+      const currentY = e.touches[0].pageY
+      const deltaY = currentY - this.touchStartY
+      const newTranslateY = Math.min(0, Math.max(-this.getDrawerHeight(), deltaY))
+
+      this.translateY = `${newTranslateY}px`
+    },
+    // 触摸结束
+    handleTouchEnd() {
+      this.isDragging = false
+      const threshold = this.getDrawerHeight() * 0.2
+
+      if (parseInt(this.translateY) > -threshold) {
+        // 回到收起状态
+        this.translateY = '0'
+        this.drawerPosition = 0
+      } else {
+        // 进入展开状态
+        this.translateY = `-${this.getDrawerHeight()}px`
+        this.drawerPosition = 1
+      }
+    },
+
+    // 获取抽屉高度
+    getDrawerHeight() {
+      return uni.upx2px(700) // 根据设计稿高度调整
+    },
     clearList() {
       this.list = []
       uni.removeStorageSync('tempList')
@@ -450,5 +501,12 @@ export default {
 .tab-view {
   display: flex;
   flex-direction: row;
+}
+.custom-modal {
+  width: 100%;
+  height: 50vh;
+  background-color: #ffffff;
+  border-top-left-radius: 20rpx;
+  border-top-right-radius: 20rpx;
 }
 </style>
