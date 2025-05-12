@@ -220,7 +220,7 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
-      const params = {
+      let params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
         orderStartDate: `${rangeTime[0]} 00:00:00`,
@@ -236,7 +236,13 @@ export default {
         if (billCode.length > 20) {
           showTip('最多查询20条运单')
         }
-        params.billCodeList = billCode.slice(0, 20)
+        params = {
+          pageSize: this.pageSize,
+          pageNum: this.pageNum,
+          orderStartDate: `${rangeTime[0]} 00:00:00`,
+          orderEndDate: `${rangeTime[1]} 23:59:59`,
+          billCodeList: billCode.slice(0, 20)
+        }
       }
       pageQueryStraightChainReconciliationApi(params)
         .then(res => {
