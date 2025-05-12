@@ -676,6 +676,9 @@ export default {
   height: auto;
   padding-bottom: 200rpx;
 }
+.tips {
+  color: #eb2a33;
+}
 .item-type {
   height: 88rpx;
   display: flex;
