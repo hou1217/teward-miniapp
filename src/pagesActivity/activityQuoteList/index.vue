@@ -3,7 +3,7 @@
     <view class="warnTip"
       >根据您每日同一地址+取件类型产生的寄件数量（以当天业务员实际揽收的包裹数量为准），匹配对应单量梯队价格</view
     >
-    <view :class="['page-container', showBtn && 'paddingBottom']">
+    <view :class="['page-container', !inDiscountBillActivity && 'paddingBottom']">
       <view class="city-select" @click="onChooseRegion"
         ><view class="select-text">{{ address || '请选择发货地' }}</view
         ><span :class="'triangle'"></span
@@ -83,8 +83,8 @@
         </view>
       </scroll-view>
     </view>
-    <view v-if="showBtn" class="page-footer" @click="onopenModal">
-      <view v-if="!inDiscountBillActivity" class="signbtn">立即参与</view>
+    <view v-if="!inDiscountBillActivity" class="page-footer" @click="onopenModal">
+      <view class="signbtn">立即参与</view>
     </view>
     <van-popup
       :show="popupVisible"
