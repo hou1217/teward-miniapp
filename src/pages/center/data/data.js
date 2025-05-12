@@ -189,7 +189,7 @@ export const menu = {
     image: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/494618c30cb248b9a725be6a56dd0497.png',
     url: '/pagesActivity/discountList/index',
     name: '优惠寄开票',
-    showNewIcon: true,
+    showNewIcon: false,
     eventId: 'discount_invoice'
   }
   // shopVersion: {
