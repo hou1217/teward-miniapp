@@ -47,6 +47,10 @@ export default {
     showShare: {
       type: Boolean,
       default: false
+    },
+    clickBackCallFn: {
+      type: Function,
+      default: () => {}
     }
   },
   data() {
@@ -73,7 +77,7 @@ export default {
       return {
         paddingTop: `${SYSTEM_INFO.statusBarHeight}px`,
         height: `${this.navBarHeight}px`,
-        backgroundColor: SYSTEM_INFO.theme === 'dark' ? '#000' : '#fff'
+        backgroundColor: 'transparent'
       }
     }
   },
@@ -117,19 +121,26 @@ export default {
         this.navBarHeight = 44
       }
     },
-
-    // 导航操作
-    handleNavigation() {
+    goBack() {
       const pages = getCurrentPages()
+
       if (pages.length > 1) {
         uni.navigateBack({
           delta: 1
         })
       } else {
         uni.switchTab({
-          url: 'pages/index/index'
+          url: '/pages/index/index'
         })
       }
+    },
+    // 导航操作
+    handleNavigation() {
+      this.$emit('clickBackCallFn', res => {
+        if (res) {
+          this.goBack()
+        }
+      })
     },
 
     // 多平台分享处理
@@ -153,7 +164,7 @@ export default {
   left: 0;
   right: 0;
   z-index: 9999;
-  background: #ffffff;
+  background: transparent;
 }
 
 .nav-content {

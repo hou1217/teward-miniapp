@@ -1,15 +1,10 @@
 <template>
   <view class="container">
-    <custom-top ref="customNavBar" title="退货扫描"></custom-top>
+    <custom-top ref="customNavBar" title="退货扫描" @clickBackCallFn="onPageBack"></custom-top>
     <!-- 顶部标题 -->
-    <view class="header" :style="{ marginTop: marginTop + 'rpx' }">
-      <view class="title">扫描过程中请勿退出小程序，以免数据丢失 </view>
-      <text class="sub-title">当前扫描的是136****4010账号下的退货单</text>
-    </view>
 
     <!-- 扫码区域 -->
     <view class="scan-area">
-      <view class="scan-tip">请扫描退货包裹上的条形码</view>
       <camera
         device-position="back"
         :flash="flash"
@@ -70,15 +65,18 @@
       <button @tap="addRemark">添加入库备注</button>
       <button @tap="batchApprove">同意退款</button>
     </view>
+    <good-list ref="goodlist"></good-list>
   </view>
 </template>
 
 <script>
 import customTop from './components/custom-top'
+import goodList from './components/good-list'
 
 export default {
   components: {
-    customTop
+    customTop,
+    goodList
   },
   data() {
     return {
@@ -158,10 +156,10 @@ export default {
   },
   onLoad() {
     // 启动时尝试加载缓存
-    // 检查相机权限状态
-    this.checkAuth()
+    // this.$refs.goodlist.openPopup()
   },
   onShow() {
+    this.checkAuth()
     this.getData()
   },
   onHide() {
@@ -169,12 +167,32 @@ export default {
   },
   onUnload() {
     // 页面卸载时清空数据
-    this.list = []
-    uni.removeStorageSync('tempList')
+    this.clearList()
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    clearList() {
+      this.list = []
+      uni.removeStorageSync('tempList')
+      uni.removeStorageSync('checkedPlatform')
+    },
+    onPageBack(cb) {
+      const that = this
+      uni.showModal({
+        title: '提示',
+        content: '确定要退出吗？退出数据将被清空',
+        cancelText: '取消',
+        confirmText: '确定',
+        success(res) {
+          if (res.confirm) {
+            that.clearList()
+            cb(true)
+          }
+        }
+      })
+    },
     checkAuth() {
+      const that = this
       uni.getSetting({
         success(res) {
           console.log('getSetting', res)
@@ -198,6 +216,7 @@ export default {
                         success(res) {
                           console.log(res.authSetting)
                           if (res.authSetting['scope.camera']) {
+                            uni.scanCode()
                           }
                         }
                       })
@@ -372,7 +391,7 @@ export default {
 .container {
   width: 100%;
   overflow: hidden;
-  // position: fixed;
+  position: fixed;
 }
 
 .header {
@@ -397,7 +416,6 @@ export default {
 }
 
 .scan-area {
-  margin: 30rpx 0;
   position: relative;
 }
 
