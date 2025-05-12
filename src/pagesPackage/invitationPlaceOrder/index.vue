@@ -76,7 +76,7 @@
         </view>
       </view>
 
-      <view v-if="inDiscountBillActivity" class="shopList pickupType-view">
+      <view class="shopList pickupType-view">
         <view class="shopListTitle" :class="downOrderType === 2 && 'noBorder'">
           <view class="shopPromptText">合作模式</view>
           <view class="cooperat-type">
@@ -446,6 +446,12 @@ export default {
       })
     },
     onSelectType(index) {
+      if (!this.inDiscountBillActivity) {
+        uni.navigateTo({
+          url: '/pagesActivity/discountActivity/index'
+        })
+        return
+      }
       this.downOrderType = index
       if (index === 2) {
         this.schedulePickUpTimeRangeType = ''

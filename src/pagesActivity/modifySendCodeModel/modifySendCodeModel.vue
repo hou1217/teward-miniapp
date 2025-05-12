@@ -20,7 +20,7 @@
               @input="inputtemplateName"
             ></zto-name-input>
           </view>
-          <view v-if="inDiscountBillActivity" class="itemWrap">
+          <view class="itemWrap">
             <view class="itemTitle">
               <view class="itemTitle-left">中通优惠寄</view>
               <switch class="switchclass" :checked="open" color="#0659EE" @change="switchChange"></switch>
@@ -269,6 +269,12 @@ export default {
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
     switchChange(e) {
+      if (!this.inDiscountBillActivity) {
+        uni.navigateTo({
+          url: '/pagesActivity/discountActivity/index'
+        })
+        return
+      }
       console.log(e, '=========')
       if (e && e.detail.value) {
         this.downOrderType = 1
