@@ -303,10 +303,10 @@ export const base64src = function(base64data, cb) {
     return new Error('ERROR_BASE64SRC_PARSE')
   } // 文件存储路径
 
-  const filePath = `${wx.env.USER_DATA_PATH}/${FILE_BASE_NAME}.${format}` // 字符串转字节流
+  const filePath = `${wx.env.USER_DATA_PATH}/${FILE_BASE_NAME}${Math.random()}.${format}` // 字符串转字节流
 
   const buffer = uni.base64ToArrayBuffer(bodyData) // 写入磁盘
-
+  
   fsm.writeFile({
     filePath,
     data: buffer,
@@ -865,6 +865,7 @@ export const miniappLogin = (params, req= undefined) => {
 
             uni.setStorageSync('accountList', accountList)
             uni.setStorageSync('loginInfos', res.result)
+            getApp().globalData.store.dispatch('initDiscountBillActivityInfo')
             resolve(true)
           }
         } else {

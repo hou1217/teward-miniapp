@@ -36,7 +36,7 @@
       <view v-if="logoText !== '寄'" class="goods">
         <view v-if="from !== 'viewShare'" class="x-line"></view>
         <view v-if="from !== 'viewShare'" class="info" @tap.stop.prevent="showGoods">
-          <text class="label">物品信息及增值服务</text>
+          <text class="label">{{ downOrderType === 1 ? '物品信息' : '物品信息及增值服务' }}</text>
           <text class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo(objAddres) }} </text>
           <i-icon type="enter" :size="40" color="#999" style="display: flex" />
         </view>
@@ -89,6 +89,10 @@ export default {
     from: {
       type: String,
       default: ''
+    },
+    downOrderType: {
+      type: Number,
+      default: 0
     }
   },
   data() {

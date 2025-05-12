@@ -4,6 +4,7 @@
       ref="header"
       :walletObj="walletObj"
       :redunfunding="redunfunding"
+      :inDiscountBillActivity="inDiscountBillActivity"
       @handleSearch="onSearch"
       @hanldeTab="hanldeTab"
     />
@@ -67,6 +68,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
 import dayjs from 'dayjs'
 import { walletDetailQueryApi, walletRegisterQueryApi, queryTotalMoneyByUserApi } from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
@@ -125,6 +127,9 @@ export default {
       redunfunding: 0, // 当前正在返款的数量
       kcNotShowDetailList: []
     }
+  },
+  computed: {
+    ...mapGetters(['inDiscountBillActivity'])
   },
   onLoad(options) {
     this.queryTotalMoneyByUser()

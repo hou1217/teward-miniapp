@@ -1,0 +1,612 @@
+<template>
+  <view class="activityQuoteList">
+    <view class="warnTip"
+      >根据您每日同一地址+取件类型产生的寄件数量（以当天业务员实际揽收的包裹数量为准），匹配对应单量梯队价格</view
+    >
+    <view :class="['page-container', !inDiscountBillActivity && 'paddingBottom']">
+      <view class="city-select" @click="onChooseRegion"
+        ><view class="select-text">{{ address || '请选择发货地' }}</view
+        ><span :class="'triangle'"></span
+      ></view>
+      <view class="page-tab-view">
+        <view class="page-tab" :class="pickUptype === 1 && 'active'" @click="onChangeTab(1)">
+          <img
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/1656491531393-数字体验@2x@3x.png"
+            class="icon"
+          />
+          <view>
+            <view class="page-tab_title" :class="pickUptype === 1 && 'blue'">当日取报价</view>
+            <view class="tab-discrib">下单当天完成上门取件</view>
+          </view>
+        </view>
+        <view class="page-tab" :class="pickUptype === 2 && 'active'" @click="onChangeTab(2)">
+          <img src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/image@3x.png" class="icon" />
+          <view>
+            <view class="page-tab_title" :class="pickUptype === 2 && 'blue'">定时取报价</view>
+            <view class="tab-discrib">按预约时间上门取件 </view>
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-x="true" class="table-container">
+        <view class="1">
+          <view class="table-header">
+            <!-- <view class="table-header-left boldTxt"></view> -->
+            <view class="table-header-left boldTxt">目的省市</view>
+            <view class="table-header-right">
+              <view style="text-align: center;font-weight: bold;white-space: nowrap"
+                >首重报价（每天票数阶梯报价如下，单位元）</view
+              >
+              <view class="table-header-row">
+                <view v-for="(item, index) in priceGradeList" :key="index" class="table-header-col boldTxt">{{
+                  item
+                }}</view>
+              </view>
+            </view>
+            <view class="table-header-right">
+              <view class="table-header-col boldTxt">续重<br />报价</view>
+            </view>
+          </view>
+          <view v-if="list.length > 0" class="table-content">
+            <!-- <view class="table-col chooseAddrPicker"></view> -->
+            <view>
+              <view v-for="(item, index) in list" :key="index" class="table-row">
+                <view class="table-col " :class="{ bgColor: index % 2 === 1 }" style="width: 165rpx;"
+                  >{{ item.provinceEnd || '' }} {{ item.cityEnd || '' }}</view
+                >
+                <view v-if="item.firstPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.firstPiecePrice
+                }}</view>
+                <view v-if="item.secondPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.secondPiecePrice
+                }}</view>
+                <view v-if="item.thirdPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.thirdPiecePrice
+                }}</view>
+                <view v-if="item.forthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.forthPiecePrice
+                }}</view>
+                <view v-if="item.fifthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.fifthPiecePrice
+                }}</view>
+                <view v-if="item.sixthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.sixthPiecePrice
+                }}</view>
+                <view v-if="item.continuedPrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.continuedPrice
+                }}</view>
+              </view>
+            </view>
+          </view>
+          <view v-else class="empty-view">
+            <zto-list-empty emptyText="请先选择发货省市"></zto-list-empty>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+    <view v-if="!inDiscountBillActivity" class="page-footer" @click="onopenModal">
+      <view class="signbtn">立即参与</view>
+    </view>
+    <van-popup
+      :show="popupVisible"
+      custom-class="popup"
+      position="center"
+      @close="onCloseAuthPopup"
+      @click-overlay="onCloseAuthPopup"
+    >
+      <view class="popUp-container">
+        <view class="popUp-title">推荐人工号</view>
+        <view class="popUp-content"
+          >确定参加“中通优惠寄活动”若有推荐人，可填写推荐人的中通工号；若无，可不填直接参与活动</view
+        >
+        <input v-model="number" class="uni-input" placeholder="输入推荐人工号，如无可不填" />
+        <view v-if="!inDiscountBillActivity" class="popUp-btn" @click="onSignUp">立即参与</view>
+        <view v-if="inDiscountBillActivity" class="popUp-btn" @click="onSignUp">查看报价</view>
+      </view>
+    </van-popup>
+    <province-city-select
+      ref="choiceAddress"
+      :hotList="hotList"
+      :depth="2"
+      @selectHotCity="selectHotCity"
+      @selectAddress="selectAddress"
+    ></province-city-select>
+  </view>
+</template>
+
+<script>
+import { mapGetters, mapActions } from 'vuex'
+import vanPopup from '@/components/popup/index'
+import provinceCitySelect from '@/components/region/provinceCitySelect'
+import { cannotArriveListMini } from '@/api/print/print'
+import { getDiscountBillPriceApi } from '@/api/activity/index'
+import { applyDiscountBillActivityApi } from '@/api/discountApi'
+// 逻辑代码
+export default {
+  name: 'activityQuoteList',
+  components: {
+    vanPopup,
+    provinceCitySelect
+  },
+  data() {
+    return {
+      pickUptype: 1, // 1.当日， 2.定时
+      showBtn: true,
+      popupVisible: false,
+      number: '',
+      hotList: [],
+      resultList: [],
+      address: '',
+      selectIndex: '',
+      addressForm: {
+        provinceCode: '',
+        cityCode: '',
+        districtCode: '',
+        streetCode: ''
+      },
+      hotList: [
+        {
+          text: '上海',
+          label: '上海',
+          city: '上海',
+          province: '上海',
+          provinceCode: '310000',
+          cityCode: '310100'
+        },
+        {
+          text: '广州',
+          label: '广东省广州市',
+          province: '广东省',
+          city: '广州',
+          provinceCode: '440000',
+          cityCode: '440100'
+        },
+        {
+          text: '深圳',
+          label: '广东省深圳市',
+          province: '广东省',
+          city: '深圳市',
+          provinceCode: '440000',
+          cityCode: '440300'
+        },
+        {
+          text: '北京',
+          label: '北京',
+          province: '北京',
+          city: '北京',
+          provinceCode: '110000',
+          cityCode: '110100'
+        },
+        {
+          text: '杭州',
+          label: '浙江省杭州市',
+          province: '浙江省',
+          city: '杭州市',
+          provinceCode: '330000',
+          cityCode: '330100'
+        },
+        {
+          text: '苏州',
+          label: '江苏省苏州市',
+          province: '江苏省',
+          city: '苏州市',
+          provinceCode: '320000',
+          cityCode: '320500'
+        },
+        {
+          text: '成都',
+          label: '四川省成都市',
+          province: '四川省',
+          city: '成都市',
+          provinceCode: '510000',
+          cityCode: '510100'
+        },
+        {
+          text: '东莞',
+          label: '广东省东莞市',
+          province: '广东省',
+          city: '东莞市',
+          provinceCode: '440000',
+          cityCode: '441900'
+        }
+      ],
+      priceGradeList: [],
+      dayPickUpPriceList: [], // 当日取报价
+      timedPickUpPriceList: [] // 定时取报价
+    }
+  },
+
+  computed: {
+    ...mapGetters(['inDiscountBillActivity']),
+    list() {
+      if (this.pickUptype === 1) return this.dayPickUpPriceList
+      if (this.pickUptype === 2) return this.timedPickUpPriceList
+      return []
+    }
+  },
+  onLoad() {
+    this.$handleUserLogin(false).then(res => {
+      this.initDiscountBillActivityInfo()
+      // this.getTableData()
+    })
+  },
+  methods: {
+    ...mapActions(['initDiscountBillActivityInfo']),
+    async getTableData() {
+      const params = { ...this.addressForm }
+      uni.showLoading()
+      const res = await getDiscountBillPriceApi(params)
+      if (res && res.status) {
+        this.dayPickUpPriceList = res.result?.dayPickUpPriceList || []
+        this.priceGradeList = res.result?.priceGradeList || []
+        this.timedPickUpPriceList = res.result?.timedPickUpPriceList || []
+      }
+      uni.hideLoading()
+      console.log(res, 'table data====')
+    },
+    onChangeTab(index) {
+      this.pickUptype = index
+      // this.getTableData()
+    },
+    onCloseAuthPopup() {
+      this.popupVisible = false
+      this.number = ''
+    },
+    onSignUp() {},
+    applyDiscountBillActivity() {
+      applyDiscountBillActivityApi({}).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '提交成功',
+            icon: 'success',
+            mask: true
+          })
+          setTimeout(() => {
+            this.initDiscountBillActivityInfo()
+          }, 500)
+          uni.navigateTo({
+            url: '/pagesActivity/freightRecharge/index?from=apply'
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
+    onApplication() {
+      const that = this
+      uni.showModal({
+        title: '提示',
+        content: '确认要参与此次活动吗？',
+        cancelColor: '#333333',
+        confirmColor: '#3B95FA',
+        success(res) {
+          if (res.confirm) {
+            that.applyDiscountBillActivity()
+          }
+        }
+      })
+    },
+    onopenModal() {
+      if (!this.inDiscountBillActivity) {
+        this.onApplication()
+        return
+      }
+      uni.navigateTo({
+        url: '/pagesActivity/discountList/index'
+      })
+    },
+    onChooseRegion() {
+      this.$refs.choiceAddress.open()
+    },
+    selectHotCity(e) {
+      this.address = this.hotList[e].label
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: this.hotList[e].provinceCode,
+        cityCode: this.hotList[e].cityCode,
+        districtCode: this.hotList[e].districtCode,
+        streetCode: this.hotList[e].streetCode
+      }
+      this.getList()
+    },
+    getList() {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
+      console.log('getList')
+      cannotArriveListMini({
+        provinceCode: this.addressForm.provinceCode,
+        cityCode: this.addressForm.cityCode,
+        countyCode: this.addressForm.districtCode,
+        streetCode: this.addressForm.streetCode
+      }).then(res => {
+        if (res.status) {
+          // this.allList = res.result.stopList
+          uni.hideLoading()
+          this.resultList = res.result.stopList
+          this.time = res.result.dateStr
+          this.isEmpty = !!(res.result.stopList && res.result.stopList.length > 0)
+        } else {
+          uni.hideLoading()
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true,
+            duration: 2000
+          })
+        }
+      })
+    },
+    // eslint-disable-next-line no-dupe-keys, vue/no-dupe-keys
+    selectHotCity(e) {
+      this.address = this.hotList[e].label
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: this.hotList[e].provinceCode,
+        cityCode: this.hotList[e].cityCode,
+        city: this.hotList[e].city,
+        province: this.hotList[e].province
+      }
+      console.log('热门城市', this.addressForm)
+      this.getList()
+      this.getTableData()
+    },
+    selectAddress(e) {
+      console.log(e)
+      this.address = e.text.join('')
+      const code = e.code
+      const text = e.text
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: code[0] || '',
+        cityCode: code[1] || '',
+        province: text[0] || '',
+        city: text[1] || ''
+      }
+      this.getList()
+      this.getTableData()
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.activityQuoteList {
+  background-color: #ffffff;
+  overflow-x: hidden;
+
+  .boldTxt {
+    font-weight: bold;
+  }
+  .warnTip {
+    font-size: 24rpx;
+    color: #faad14;
+    padding: 20rpx;
+    box-sizing: border-box;
+    background: #ffffff;
+    line-height: 32rpx;
+    background-color: rgba(250, 173, 20, 0.1);
+  }
+  .city-select {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    margin: 24rpx 0rpx 0rpx 24rpx;
+  }
+  .select-text {
+    min-width: 200rpx;
+    font-size: 28rpx;
+    color: #333333;
+  }
+  .triangle {
+    width: 0;
+    height: 0;
+    border-left: 10rpx solid transparent;
+    border-right: 10rpx solid transparent;
+    border-top: 12rpx solid #333333;
+    border-bottom: 0;
+  }
+
+  .triangle-down {
+    width: 0;
+    height: 0;
+    border-left: 10rpx solid transparent;
+    border-right: 10rpx solid transparent;
+    border-top: 12rpx solid #333333;
+  }
+
+  .page-tab-view {
+    margin: 32rpx 24rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .page-tab {
+    width: 335rpx;
+    height: 106rpx;
+    padding: 15rpx 28rpx;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    background-color: #f8f9fa;
+  }
+
+  .active {
+    background-color: #e6f0ff;
+  }
+
+  .icon {
+    width: 46rpx;
+    height: 46rpx;
+    margin-right: 10rpx;
+  }
+  .page-tab_title {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #1f2835;
+
+    &.blue {
+      color: #006aff;
+    }
+  }
+  .tab-discrib {
+    font-size: 22rpx;
+    color: #999da3;
+  }
+  .table-container {
+    margin-bottom: 200rpx;
+  }
+  .table-header {
+    height: 148rpx;
+    background-color: #f9fafb;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    color: #4b5563;
+    font-size: 24rpx;
+  }
+  .table-header-left {
+    width: 165rpx;
+    border-right: 1rpx solid #f5f5f6;
+    text-align: center;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .table-header-right {
+    background-color: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+  .table-header-col {
+    width: 162rpx;
+    text-align: center;
+  }
+  .table-header-row {
+    display: flex;
+    flex-direction: row;
+  }
+  .table-col {
+    width: 162rpx;
+    height: 94rpx;
+    display: flex;
+    justify-content: center;
+    border-right: 1rpx solid #f5f5f6;
+    color: #000000;
+    font-size: 23rpx;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .table-row {
+    display: flex;
+    flex-direction: row;
+    height: 94rpx;
+    > .table-col:first-child {
+      width: 165rpx;
+    }
+  }
+  .table-row:last-child {
+    border-bottom: 1rpx solid #f5f5f6;
+  }
+  .table-content {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .chooseAddrPicker {
+    width: 165rpx;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1rpx solid #f5f5f6;
+  }
+
+  .bgColor {
+    background-color: #f9fafb;
+  }
+
+  .page-footer {
+    width: 100%;
+    height: 158rpx;
+    position: fixed;
+    bottom: 0;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+  }
+  .paddingbottom {
+    padding-bottom: 158rpx;
+  }
+  .signbtn {
+    width: 686rpx;
+    height: 88rpx;
+    border-radius: 453rpx;
+    background: linear-gradient(92deg, #ff912a 3%, #f7ac38 57%, #ff8b20 99%);
+    box-sizing: border-box;
+    border: 1rpx solid;
+    border-image: linear-gradient(175deg, rgba(255, 255, 255, 0) 44%, #ffda60 79%);
+    box-shadow: 0px 4rpx 10rpx 0rpx rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0rpx rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 88rpx;
+    text-align: center;
+    margin-top: 19rpx;
+  }
+  .popUp-container {
+    width: 630rpx;
+    height: 540rpx;
+    background-color: #ffffff;
+    border-radius: 16rpx;
+    padding: 40rpx 60rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .popUp-title {
+    color: #1f2835;
+    font-size: 32rpx;
+    font-weight: 500;
+  }
+  .popUp-content {
+    margin: 30rpx 0;
+    color: #1f2835;
+    font-size: 30rpx;
+    text-align: center;
+  }
+  .uni-input {
+    width: 538rpx;
+    height: 112rpx;
+    background-color: #f2f3f5;
+    border-radius: 20rpx;
+    text-align: center;
+  }
+  .popUp-btn {
+    width: 418rpx;
+    height: 84rpx;
+    border: 2rpx solid #006aff;
+    border-radius: 44rpx;
+    font-family: PingFang SC;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 38px;
+    text-align: center;
+    letter-spacing: normal;
+    color: #006aff;
+    margin-top: 37rpx;
+  }
+}
+.empty-view {
+  padding-bottom: 200rpx;
+}
+</style>
