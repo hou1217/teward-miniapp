@@ -210,6 +210,7 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from 'vuex'
 import iIcon from '@/components/icon/index'
 import iAddressCard from '../components/addressCard/index'
 import vanPopup from '@/components/popup/index'
@@ -243,7 +244,7 @@ export default {
   data() {
     return {
       pickupOptionDateType: '',
-      downOrderType: 1,
+      downOrderType: 2,
       schedulePickUpTimeRangeType: 1,
       pickupList: [
         {
@@ -290,6 +291,9 @@ export default {
       selectDefault: 0
     }
   },
+  computed: {
+    ...mapGetters(['inDiscountBillActivity'])
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -308,6 +312,10 @@ export default {
       // 获取默认寄件人
       this.getDefaultSendAddress()
     }
+    this.initDiscountBillActivityInfo()
+    setTimeout(() => {
+      this.downOrderType = this.inDiscountBillActivity ? 1 : 2
+    })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -430,6 +438,7 @@ export default {
     }
   },
   methods: {
+    ...mapActions(['initDiscountBillActivityInfo']),
     getSenderInfo(address) {
       console.log(address)
       this.$nextTick(() => {
@@ -437,6 +446,12 @@ export default {
       })
     },
     onSelectType(index) {
+      if (!this.inDiscountBillActivity) {
+        uni.navigateTo({
+          url: '/pagesActivity/discountActivity/index'
+        })
+        return
+      }
       this.downOrderType = index
       if (index === 2) {
         this.schedulePickUpTimeRangeType = ''

@@ -20,10 +20,16 @@
               @input="inputtemplateName"
             ></zto-name-input>
           </view>
-          <view class="itemWrap">
+          <view v-if="inDiscountBillActivity" class="itemWrap">
             <view class="itemTitle">
               <view class="itemTitle-left">中通优惠寄</view>
-              <switch class="switchclass" :checked="open" color="#0659EE" @change="switchChange"></switch>
+              <switch
+                class="switchclass"
+                :checked="open"
+                color="#0659EE"
+                :disabled="!inDiscountBillActivity"
+                @change="switchChange"
+              ></switch>
             </view>
           </view>
           <view class="itemWrap">
@@ -148,6 +154,7 @@
   </view>
 </template>
 <script>
+import { mapGetters, mapActions } from 'vuex'
 import region from '@/components/region/region'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { locationCommon } from '@/pagesPackage/common/mixins/locationCommon'
@@ -216,6 +223,7 @@ export default {
     }
   },
   computed: {
+    ...mapGetters(['inDiscountBillActivity']),
     open() {
       return this.downOrderType === 1
     },
@@ -251,6 +259,10 @@ export default {
         nickName: '微信用户'
       }
     }
+    this.initDiscountBillActivityInfo()
+    setTimeout(() => {
+      this.downOrderType = this.inDiscountBillActivity ? 1 : 2
+    }, 400)
   },
   async onShow() {
     // 查询登陆情况
@@ -261,19 +273,26 @@ export default {
   },
   onUnload() {},
   methods: {
+    ...mapActions(['initDiscountBillActivityInfo']),
     switchChange(e) {
-      console.log(e, '=========')
-      if (e && e.detail.value) {
-        this.downOrderType = 1
-        this.schedulePickUpTimeRangeType = e.detail.value ? 1 : ''
-        this.goodsInfo = {
-          ...this.goodsInfo,
-          daishouMoney: null,
-          baojiaMoney: null,
-          daofuMoney: null
-        }
+      if (!this.inDiscountBillActivity) {
+        uni.navigateTo({
+          url: '/pagesActivity/discountActivity/index'
+        })
       } else {
-        this.downOrderType = 2
+        console.log(e, '=========')
+        if (e && e.detail.value) {
+          this.downOrderType = 1
+          this.schedulePickUpTimeRangeType = e.detail.value ? 1 : ''
+          this.goodsInfo = {
+            ...this.goodsInfo,
+            daishouMoney: null,
+            baojiaMoney: null,
+            daofuMoney: null
+          }
+        } else {
+          this.downOrderType = 2
+        }
       }
     },
     onSelectpickupOptionDateType(item) {
