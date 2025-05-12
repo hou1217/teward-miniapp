@@ -46,6 +46,8 @@
 <script>
 // 逻辑代码
 import { mapGetters, mapActions } from 'vuex'
+import dayjs from 'dayjs'
+import { dto } from '@/utils/userDto.js'
 import {
   getDiscountBillActivityApi,
   applyDiscountBillActivityApi,
@@ -56,6 +58,7 @@ export default {
   components: {},
   data() {
     return {
+      currentScene: null
       // inDiscountBillActivity: false
     }
   },
@@ -63,14 +66,40 @@ export default {
     ...mapGetters(['inDiscountBillActivity'])
   },
   onLoad() {
+    this.currentScene = getApp().globalData.scene
+    let openid = ''
+
+    this.$nextTick(() => {
+      this.handleSceneLogic()
+    })
+
     this.$handleUserLogin(false).then(res => {
       if (res) {
+        if (dto && dto.userDto && dto.userDto.openid) {
+          openid = dto.userDto.openid
+        }
+        const mobile = getApp().globalData.store.getters.mobile
+        const curDate = dayjs().format('YYYY-MM-DD')
+        getApp().globalData.zcatTrack(openid, mobile, curDate)
+
         this.initDiscountBillActivityInfo()
       }
     })
   },
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
+    handleSceneLogic() {
+      const sceneMap = {
+        1025: '公众号菜单',
+        1044: '图文卡片',
+        1043: '模板消息',
+        1035: '公众号资料页'
+      }
+      if (sceneMap[this.currentScene]) {
+        getApp().globalData.zcatTrack(`公众号-中通优惠寄次数`, sceneMap[this.currentScene])
+      }
+      console.log('当前场景:', sceneMap[this.currentScene])
+    },
     applyDiscountBillActivity() {
       applyDiscountBillActivityApi({}).then(res => {
         if (res.status) {

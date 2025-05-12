@@ -224,7 +224,6 @@ export default {
   },
   onLoad() {
     this.$handleUserLogin(false).then(res => {
-      this.getList()
       this.initDiscountBillActivityInfo()
       // this.getTableData()
     })
