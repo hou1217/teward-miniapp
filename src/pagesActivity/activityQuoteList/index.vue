@@ -30,22 +30,24 @@
       <scroll-view scroll-x="true" class="table-container">
         <view class="1">
           <view class="table-header">
-            <view class="table-header-left">发件省市</view>
-            <view class="table-header-left">目的省市</view>
+            <!-- <view class="table-header-left boldTxt"></view> -->
+            <view class="table-header-left boldTxt">目的省市</view>
             <view class="table-header-right">
-              <view style="text-align: center;">首重报价（每天票数阶梯报价如下，单位元）</view>
+              <view style="text-align: center;font-weight: bold;white-space: nowrap"
+                >首重报价（每天票数阶梯报价如下，单位元）</view
+              >
               <view class="table-header-row">
-                <view v-for="(item, index) in priceGradeList" :key="index" class="table-header-col">{{ item }}</view>
+                <view v-for="(item, index) in priceGradeList" :key="index" class="table-header-col boldTxt">{{
+                  item
+                }}</view>
               </view>
             </view>
             <view class="table-header-right">
-              <view class="table-header-col">续重<br />报价</view>
+              <view class="table-header-col boldTxt">续重<br />报价</view>
             </view>
           </view>
           <view v-if="list.length > 0" class="table-content">
-            <view class="table-col chooseAddrPicker"
-              >{{ addressForm.province || '' }} {{ addressForm.city || '' }}</view
-            >
+            <!-- <view class="table-col chooseAddrPicker"></view> -->
             <view>
               <view v-for="(item, index) in list" :key="index" class="table-row">
                 <view class="table-col " :class="{ bgColor: index % 2 === 1 }" style="width: 165rpx;"
@@ -83,7 +85,6 @@
     </view>
     <view v-if="showBtn" class="page-footer" @click="onopenModal">
       <view v-if="!inDiscountBillActivity" class="signbtn">立即参与</view>
-      <view v-if="inDiscountBillActivity" class="signbtn">查看账单</view>
     </view>
     <van-popup
       :show="popupVisible"
@@ -98,8 +99,8 @@
           >确定参加“中通优惠寄活动”若有推荐人，可填写推荐人的中通工号；若无，可不填直接参与活动</view
         >
         <input v-model="number" class="uni-input" placeholder="输入推荐人工号，如无可不填" />
-        <view v-if="!inDiscountBillActivity" class="popUp-btn" @click="onSignUp">立即参与1</view>
-        <view v-if="inDiscountBillActivity" class="popUp-btn" @click="onSignUp">查看账单</view>
+        <view v-if="!inDiscountBillActivity" class="popUp-btn" @click="onSignUp">立即参与</view>
+        <view v-if="inDiscountBillActivity" class="popUp-btn" @click="onSignUp">查看报价</view>
       </view>
     </van-popup>
     <province-city-select
@@ -377,6 +378,10 @@ export default {
 .activityQuoteList {
   background-color: #ffffff;
   overflow-x: hidden;
+
+  .boldTxt {
+    font-weight: bold;
+  }
   .warnTip {
     font-size: 24rpx;
     color: #faad14;
@@ -482,7 +487,7 @@ export default {
     justify-content: space-around;
   }
   .table-header-col {
-    width: 117rpx;
+    width: 162rpx;
     text-align: center;
   }
   .table-header-row {
@@ -490,7 +495,7 @@ export default {
     flex-direction: row;
   }
   .table-col {
-    width: 117rpx;
+    width: 162rpx;
     height: 94rpx;
     display: flex;
     justify-content: center;

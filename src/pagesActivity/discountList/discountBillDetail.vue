@@ -11,6 +11,8 @@
           "
           class="icon"
         /><span class="status">{{ billData.settlementStatus | settlementStatusFilter }}</span>
+        <view class="diot left"></view>
+        <view class="diot right"></view>
       </view>
       <view v-if="billData.settlementStatus === 2" class="fail-reson">{{ billData.settlementFailReason || '' }}</view>
     </view>
@@ -131,6 +133,24 @@ export default {
     justify-content: center;
     align-items: center;
     border-radius: 20rpx;
+    position: relative;
+
+    .diot {
+      width: 30rpx;
+      height: 30rpx;
+      border-radius: 15rpx;
+      background: #f5f8fc;
+      position: absolute;
+      z-index: 2;
+      &.left {
+        left: -15rpx;
+        bottom: -15rpx;
+      }
+      &.right {
+        right: -15rpx;
+        bottom: -15rpx;
+      }
+    }
 
     .icon {
       width: 36rpx;

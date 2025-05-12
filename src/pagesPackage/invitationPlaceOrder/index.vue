@@ -1024,7 +1024,7 @@ export default {
         height: 42rpx;
         position: absolute;
         top: 0;
-        right: 0;
+        right: -1rpx;
       }
     }
     .item-type-title {
@@ -1229,7 +1229,6 @@ button[disabled]:not([type]) {
 .shopPromptText {
   font-size: 28rpx;
   color: #333333;
-  font-weight: 600;
 }
 
 .addShopBtn {
