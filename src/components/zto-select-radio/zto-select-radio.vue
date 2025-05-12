@@ -135,7 +135,7 @@ export default {
         color: #333333;
       }
       .pickup-type {
-        padding: 4rpx;
+        padding: 4rpx 8rpx;
         color: #7433ff;
         font-size: 20rpx;
         line-height: 30rpx;

@@ -348,10 +348,10 @@ export default {
 <style lang="scss" scoped>
 @import './modelManage.scss';
 .pickup-type {
-  padding: 4rpx;
+  padding: 4rpx 8rpx;
   color: #7433ff !important;
   font-size: 20rpx;
-  line-height: 36rpx !important;
+  line-height: 40rpx !important;
   font-weight: 500;
   border-radius: 4rpx;
   border: 1rpx solid #7433ff;

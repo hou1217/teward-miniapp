@@ -100,7 +100,7 @@
             <view v-if="item.downOrderType === 1" class="down-order-type-info"
               >中通优惠寄 | {{ item.pickupTimeTypeDesc }}({{ item.takeParcelTime }})
             </view>
-            <view v-else class="down-order-type-info">
+            <view v-else class="down-order-type-info-offline">
               网点线下
             </view>
           </view>
@@ -1581,10 +1581,18 @@ export default {
   .down-order-type-info {
     padding: 0 8rpx;
     border-radius: 8rpx;
-    border: 1rpx solid #006aff;
+    border: 1rpx solid #7433ff;
     font-size: 20rpx;
     font-weight: 500;
     color: #7433ff;
+  }
+  .down-order-type-info-offline {
+    padding: 0 8rpx;
+    border-radius: 8rpx;
+    border: 1rpx solid #006aff;
+    font-size: 20rpx;
+    font-weight: 500;
+    color: #006aff;
   }
 }
 .account-count-wen {

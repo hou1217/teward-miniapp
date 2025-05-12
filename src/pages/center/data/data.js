@@ -181,6 +181,7 @@ export const menu = {
     image: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/fd40b551d05a4ab1b86ad166be20043d.png',
     url: '/pagesActivity/discountList/index',
     name: '优惠寄账单',
+    showNewIcon: true,
     eventId: 'discount_order'
   },
   discount_invoice: {
@@ -188,6 +189,7 @@ export const menu = {
     image: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/494618c30cb248b9a725be6a56dd0497.png',
     url: '/pagesActivity/discountList/index',
     name: '优惠寄开票',
+    showNewIcon: true,
     eventId: 'discount_invoice'
   }
   // shopVersion: {

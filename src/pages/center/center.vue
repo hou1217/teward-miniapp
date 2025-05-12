@@ -134,6 +134,11 @@
             class="sub-menu-item"
             @tap.stop.prevent="onNavigate(innerItem)"
           >
+            <image
+              v-if="innerItem.showNewIcon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png"
+              class="new-icon"
+            />
             <image :src="innerItem.image" />
 
             <view>{{ innerItem.name }}</view>
@@ -309,9 +314,9 @@ export default {
           title: '更多服务',
           subMenu: [
             menu.center_chongzhi,
-            menu.shop_mange,
             menu.discount_order,
             menu.discount_invoice,
+            menu.shop_mange,
             menu.tools_my_goods,
             menu.tool_my_agent,
             menu.reminder_settings,
@@ -533,7 +538,14 @@ export default {
       if (eventId === 'shopVersion') {
         this.getShopVersionInfo(e)
       } else if (eventId === 'discount_invoice') {
-        showTip('功能开发中，开票请到电脑端vip.zto.com“快递管家-开票管理”开票')
+        uni.showModal({
+          title: '',
+          content: '功能开发中，开票请到电脑端vip.zto.com“快递管家-开票管理”开票',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        // showTip()
       } else {
         this.jumpRouterUrl(url, eventId)
       }
@@ -1235,6 +1247,13 @@ export default {
   text-align: center;
   width: 25%;
   padding-bottom: 20rpx;
+  .new-icon {
+    position: absolute;
+    top: -20rpx;
+    right: 26rpx;
+    width: 38rpx;
+    height: 36rpx;
+  }
 }
 
 .sub-menu-item image {

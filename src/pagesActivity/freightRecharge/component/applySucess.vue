@@ -32,6 +32,7 @@ export default {
     width: 100%;
     font-size: 32rpx;
     color: #00162e;
+    font-weight: bold;
     image {
       width: 50rpx;
       height: 50rpx;

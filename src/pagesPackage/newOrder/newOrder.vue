@@ -107,7 +107,7 @@
         <view class="add-receive-mul" @tap="toAddressAnalysis">
           <image
             class="add-receive-mul-image"
-            src="https://fscdn.zto.com/fs41/M07/7C/79/CgRReWZrrEKAcLKRAAACi9MeAtk413.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/pil.png"
           ></image>
           <text class="add-receive-mul-text">批量识别</text>
         </view>
@@ -3042,7 +3042,7 @@ export default {
     padding-top: 6rpx;
     .range-type-col {
       padding: 23rpx 32rpx;
-      border-radius: 20rpx;
+      border-radius: 24rpx;
       border: 2rpx solid #d8e0e7;
       margin-top: 18rpx;
       position: relative;
@@ -3064,7 +3064,7 @@ export default {
       .select-top-right-arrow {
         position: absolute;
         top: 0;
-        right: 0;
+        right: -2rpx;
         width: 50rpx;
         height: 42rpx;
         display: none;

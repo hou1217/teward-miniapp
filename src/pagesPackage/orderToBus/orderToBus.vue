@@ -249,6 +249,7 @@ export default {
   data() {
     return {
       schedulePickUpTimeRangeType: '',
+      isFlag: false,
       downOrderType: 2,
       pickupOptionDateType: '',
       scanTimeout: null,
@@ -725,25 +726,28 @@ export default {
      * @param list
      */
     async batchPreTakeBill(list) {
+      this.isFlag = false
       if (!list || list.length === 0) return
       let taskCode
       const res = await batchPreTakeBillApi({
         headQuarterPrint: true,
         takeBillType: 1,
         orderPlatformId: 'LocalStore',
+        businessUserId: this.businessUserId,
         orderIds: list.map(item => item.id)
       })
       if (res.status) {
         taskCode = res.result.taskCode
       } else if (res.statusCode === 802 || res.statusCode === '802') {
         uni.hideLoading({ noConflict: true })
-        uni.showModal({
-          title: '下单失败',
-          content: '商家运费余额不足，暂无法下单，请联系商家，需商家充值后方可下单',
-          confirmText: '知道了',
-          showCancel: false,
-          success: res => {}
-        })
+        this.isFlag = true
+        // uni.showModal({
+        //   title: '取号失败',
+        //   content: '商家运费余额不足，暂无法下单，请联系商家，需商家充值后方可下单',
+        //   confirmText: '知道了',
+        //   showCancel: false,
+        //   success: res => {}
+        // })
         return
       }
       if (!taskCode) return
@@ -980,8 +984,10 @@ export default {
                   console.log('result', result)
                   if (!result) {
                     uni.showModal({
-                      title: '提示',
-                      content: '订单已下单未打印，请联系店家打单',
+                      title: '取号失败',
+                      content: `成功0条, 失败${orderList.length}条,${
+                        isFlag ? '管家钱包-预充运费余额不足，' : ''
+                      }订单已下单未打印，请联系店家打单`,
                       confirmText: '知道了',
                       showCancel: false,
                       success: res => {}
