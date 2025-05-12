@@ -159,6 +159,7 @@ export default {
   onLoad() {
     // 启动时尝试加载缓存
     // 检查相机权限状态
+    this.checkAuth()
   },
   onShow() {
     this.getData()
@@ -173,6 +174,44 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    checkAuth() {
+      uni.getSetting({
+        success(res) {
+          console.log('getSetting', res)
+          if (!res.authSetting['scope.camera']) {
+            uni.authorize({
+              scope: 'scope.camera',
+              success() {
+                console.log('authorize,success')
+              },
+              fail(err) {
+                console.log('fail,openSetting', err)
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '相机权限被禁用，请到设置中开启',
+                  confirmText: '设置',
+                  confirmColor: '#0659EE',
+                  showCancel: false,
+                  success(res) {
+                    if (res.confirm) {
+                      uni.openSetting({
+                        success(res) {
+                          console.log(res.authSetting)
+                          if (res.authSetting['scope.camera']) {
+                          }
+                        }
+                      })
+                    } else if (res.cancel) {
+                      //
+                    }
+                  }
+                })
+              }
+            })
+          }
+        }
+      })
+    },
     saveData() {
       // 2. 全局变量
       getApp().globalData.tempList = this.list
