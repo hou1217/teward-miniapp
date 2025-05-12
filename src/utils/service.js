@@ -303,10 +303,16 @@ export const base64src = function(base64data, cb) {
     return new Error('ERROR_BASE64SRC_PARSE')
   } // 文件存储路径
 
-  const filePath = `${wx.env.USER_DATA_PATH}/${FILE_BASE_NAME}.${format}` // 字符串转字节流
+  const filePath = `${wx.env.USER_DATA_PATH}/${FILE_BASE_NAME}${Math.random()}.${format}` // 字符串转字节流
 
   const buffer = uni.base64ToArrayBuffer(bodyData) // 写入磁盘
-
+  console.log(filePath, "oooooooo")
+  fsm.unlink({
+      filePath: filePath,
+      success() {
+        console.log('临时文件已删除');
+      }
+    });
   fsm.writeFile({
     filePath,
     data: buffer,
