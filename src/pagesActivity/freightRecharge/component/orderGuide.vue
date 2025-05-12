@@ -45,7 +45,7 @@ export default {
     onCopyCode() {
       copyInfo('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add')
     },
-    onCopyCodeShop(){
+    onCopyCodeShop() {
       copyInfo('https://vip.zto.com/e-business-version/order-list')
     },
     onMakeOrder() {
