@@ -29,7 +29,8 @@
       class="custom-modal"
       :style="{
         transform: `translateY(${translateY})`,
-        transition: isDragging ? 'none' : 'transform 0.3s ease'
+        transition: isDragging ? 'none' : 'transform 0.3s ease',
+        height: `${drawerHeight}vh` // 根据抽屉位置动态设置高度
       }"
       @touchstart="handleTouchStart"
       @touchmove="handleTouchMove"
@@ -147,8 +148,8 @@ export default {
       ],
       touchStartY: 0, // 触摸起始Y坐标
       drawerPosition: 0, // 当前抽屉位置（0=收起状态，1=展开状态）
-      translateY: '100%', // 当前Y轴位移
-      isDragging: false // 是否正在拖动
+      translateY: '0vh', // 当前Y轴位移
+      drawerHeight: 50 // 抽屉高度，单位vh
     }
   },
   computed: {
@@ -192,35 +193,50 @@ export default {
       this.isDragging = true
     },
 
-    // 触摸移动
-    handleTouchMove(e) {
-      if (!this.isDragging) return
+   // 触摸移动
+   handleTouchMove(e) {
+      if (!this.isDragging) return;
+      const currentY = e.touches[0].pageY;
+      const deltaY = currentY - this.touchStartY;
+      const systemInfo = uni.getSystemInfoSync();
+      const windowHeight = systemInfo.windowHeight;
 
-      const currentY = e.touches[0].pageY
-      const deltaY = currentY - this.touchStartY
-      const newTranslateY = Math.min(0, Math.max(-this.getDrawerHeight(), deltaY))
+      // 将当前的 translateY 从 vh 转换为像素值
+      let currentTranslateY = parseInt(this.translateY.replace('vh', '')) * windowHeight / 100;
+      let newTranslateY = currentTranslateY + deltaY;
 
-      this.translateY = `${newTranslateY}px`
+      // 限制 translateY 的范围，10% 屏幕高度（90% 屏状态）到 50% 屏幕高度（半屏状态）
+      newTranslateY = Math.min(50 * windowHeight / 100, Math.max(10 * windowHeight / 100, newTranslateY));
+
+      // 更新 translateY 和 drawerHeight
+      this.translateY = `${(newTranslateY * 100 / windowHeight)}vh`;
+      this.drawerHeight = 100 - (newTranslateY * 100 / windowHeight);
+
+      // 更新触摸起始位置
+      this.touchStartY = currentY;
     },
+
     // 触摸结束
     handleTouchEnd() {
-      this.isDragging = false
-      const threshold = this.getDrawerHeight() * 0.2
+      this.isDragging = false;
+      const systemInfo = uni.getSystemInfoSync();
+      const windowHeight = systemInfo.windowHeight;
+      // 将当前的 translateY 从 vh 转换为像素值
+      const currentTranslateY = parseInt(this.translateY.replace('vh', '')) * windowHeight / 100;
+      // 设定阈值，用于判断最终状态
+      const threshold = (50 * windowHeight / 100 - 10 * windowHeight / 100) / 2 + 10 * windowHeight / 100;
 
-      if (parseInt(this.translateY) > -threshold) {
-        // 回到收起状态
-        this.translateY = '0'
-        this.drawerPosition = 0
+      if (currentTranslateY > threshold) {
+        // 下拉超过阈值，回到半屏状态
+        this.translateY = '0vh';
+        this.drawerPosition = 0;
+        this.drawerHeight = 50;
       } else {
-        // 进入展开状态
-        this.translateY = `-${this.getDrawerHeight()}px`
-        this.drawerPosition = 1
+        // 上拉超过阈值，进入 90% 屏状态
+        this.translateY = '10vh';
+        this.drawerPosition = 1;
+        this.drawerHeight = 90;
       }
-    },
-
-    // 获取抽屉高度
-    getDrawerHeight() {
-      return uni.upx2px(700) // 根据设计稿高度调整
     },
     clearList() {
       this.list = []
@@ -442,7 +458,7 @@ export default {
 .container {
   width: 100%;
   overflow: hidden;
-  position: fixed;
+
 }
 
 .header {
@@ -466,9 +482,6 @@ export default {
   flex-direction: row;
 }
 
-.scan-area {
-  position: relative;
-}
 
 .list-item {
   display: flex;
@@ -502,11 +515,18 @@ export default {
   display: flex;
   flex-direction: row;
 }
+.scan-area {
+  position: relative;
+  z-index: 1;
+}
+
 .custom-modal {
   width: 100%;
-  height: 50vh;
   background-color: #ffffff;
   border-top-left-radius: 20rpx;
   border-top-right-radius: 20rpx;
+  position: fixed;
+  bottom: 0;
+  z-index: 2; 
 }
 </style>
