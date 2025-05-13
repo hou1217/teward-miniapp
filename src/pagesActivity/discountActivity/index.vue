@@ -40,6 +40,10 @@
         >查看报价</view
       >
     </view>
+    <view v-if="visible" class="custom-toast" :class="type">
+      <image v-if="icon" :src="icon" class="toast-icon" />
+      <text class="toast-text">{{ message }}</text>
+    </view>
   </view>
 </template>
 
@@ -58,7 +62,11 @@ export default {
   components: {},
   data() {
     return {
-      currentScene: null
+      currentScene: null,
+      visible: false,
+      message: '',
+      type: 'info', // 支持 success/error/warning/info
+      icon: ''
       // inDiscountBillActivity: false
     }
   },
@@ -88,6 +96,14 @@ export default {
   },
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
+    show(message, type = 'info', duration = 2000) {
+      this.message = message
+      this.type = type
+      this.visible = true
+      setTimeout(() => {
+        this.visible = false
+      }, duration)
+    },
     handleSceneLogic() {
       const sceneMap = {
         1025: '公众号菜单',
@@ -114,20 +130,8 @@ export default {
           uni.navigateTo({
             url: '/pagesActivity/freightRecharge/index?from=apply'
           })
-        } else if (res && res.message && res.message.length > 19) {
-          uni.showModal({
-            title: '提示',
-            content: res.message,
-            showCancel: false,
-            confirmText: '知道了',
-            success() {}
-          })
         } else {
-          uni.showToast({
-            title: res?.message || '',
-            icon: 'none',
-            mask: true
-          })
+          this.show(res.message, 'error')
         }
       })
     },
@@ -283,5 +287,23 @@ export default {
       }
     }
   }
+}
+.custom-toast {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20rpx 40rpx;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  z-index: 9999;
+}
+.toast-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
 }
 </style>
