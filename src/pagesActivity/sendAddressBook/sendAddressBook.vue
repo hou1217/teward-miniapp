@@ -443,9 +443,10 @@ export default {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
       if (this.mode == 1) {
-        lastPage.setData({
-          send: item
-        })
+        // lastPage.setData({
+        //   send: item
+        // })
+        lastPage.$vm.getSenderInfo(item)
         uni.setStorageSync('invitationOrderSend', item)
       } else if (this.mode == 3) {
         // const item = e.currentTarget.dataset.item

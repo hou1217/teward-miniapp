@@ -53,6 +53,12 @@ export const menuList = [
       {
         image: 'https://fscdn.zto.com/fs8/M03/41/BE/CgRfYWOIRP6Ac8VcAAARH_1rffg483.png',
         url: '/pagesPackage/wechatSalesmen/pages/myGoods/myGoods',
+        name: '优惠寄账单',
+        eventId: 'discount_order'
+      },
+      {
+        image: 'https://fscdn.zto.com/fs8/M03/41/BE/CgRfYWOIRP6Ac8VcAAARH_1rffg483.png',
+        url: '/pagesPackage/wechatSalesmen/pages/myGoods/myGoods',
         name: '我的商品',
         eventId: 'tools_my_goods'
       },
@@ -169,6 +175,22 @@ export const menu = {
     url: '/pagesActivity/oneToOne/oneToOne',
     name: '1+1伙伴合作',
     eventId: 'one_to_one'
+  },
+  discount_order: {
+    key: 'discount_order',
+    image: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/fd40b551d05a4ab1b86ad166be20043d.png',
+    url: '/pagesActivity/discountList/index',
+    name: '优惠寄账单',
+    showNewIcon: true,
+    eventId: 'discount_order'
+  },
+  discount_invoice: {
+    key: 'discount_invoice',
+    image: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/494618c30cb248b9a725be6a56dd0497.png',
+    url: '/pagesActivity/discountList/index',
+    name: '优惠寄开票',
+    showNewIcon: false,
+    eventId: 'discount_invoice'
   }
   // shopVersion: {
   //   key: 'shopVersion',

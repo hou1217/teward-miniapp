@@ -62,3 +62,8 @@ export const getActivityIncrementPerApi = params => {
 export const queryActivityIncrementApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/standard/queryActivityIncrement`, { data: params }, '1')
 }
+
+// 活动报价
+export const getDiscountBillPriceApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/activity/getDiscountBillPrice`, { data: params }, '1')
+}

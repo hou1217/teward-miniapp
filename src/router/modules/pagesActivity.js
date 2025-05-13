@@ -178,5 +178,60 @@ export default [
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }
+  },
+  {
+    path: 'activityQuoteList/index',
+    h5: true,
+    style: {
+      navigationBarTitleText: '活动报价表',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
+  },
+  {
+    path: 'discountList/discountBillDetail',
+    h5: true,
+    style: {
+      navigationBarBackgroundColor: '#ffffff',
+      navigationBarTextStyle: 'black',
+      navigationBarTitleText: '优惠寄账单明细',
+      enablePullDownRefresh: true
+    }
+  },
+  {
+    path: 'discountActivity/index',
+    h5: true,
+    style: {
+      navigationBarTitleText: '中通优惠寄',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
+  },
+  {
+    path: 'discountList/index',
+    h5: true,
+    style: {
+      navigationBarTitleText: '优惠寄账单',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
+  },
+  {
+    path: 'freightRecharge/index',
+    h5: true,
+    style: {
+      navigationBarTitleText: '运费充值',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
+  },
+  {
+    path: 'freightRecharge/rechargeSuccess',
+    h5: true,
+    style: {
+      navigationBarTitleText: '运费充值',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
   }
 ]
