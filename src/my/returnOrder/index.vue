@@ -32,9 +32,7 @@
         transition: isDragging ? 'none' : 'transform 0.3s ease',
         height: `${drawerHeight}vh` // 根据抽屉位置动态设置高度
       }"
-      @touchstart="handleTouchStart"
-      @touchmove="handleTouchMove"
-      @touchend="handleTouchEnd"
+      @click="handleOPenview"
     >
       <view>
         <scroll-view scroll-x>
@@ -187,55 +185,67 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    handleOPenview() {
+      if (this.drawerPosition === 0) {
+        this.translateY = '0vh'
+        this.drawerPosition = 1
+        this.drawerHeight = 90
+      } else {
+        // 下拉超过阈值，回到半屏状态
+        this.translateY = '0vh'
+        this.drawerPosition = 0
+        this.drawerHeight = 50
+      }
+    },
     // 触摸开始
     handleTouchStart(e) {
       this.touchStartY = e.touches[0].pageY
       this.isDragging = true
     },
 
-   // 触摸移动
-   handleTouchMove(e) {
-      if (!this.isDragging) return;
-      const currentY = e.touches[0].pageY;
-      const deltaY = currentY - this.touchStartY;
-      const systemInfo = uni.getSystemInfoSync();
-      const windowHeight = systemInfo.windowHeight;
+    // 触摸移动
+    handleTouchMove(e) {
+      if (!this.isDragging) return
+      const currentY = e.touches[0].pageY
+      const deltaY = currentY - this.touchStartY
+      const systemInfo = uni.getSystemInfoSync()
+      const windowHeight = systemInfo.windowHeight
 
       // 将当前的 translateY 从 vh 转换为像素值
-      let currentTranslateY = parseInt(this.translateY.replace('vh', '')) * windowHeight / 100;
-      let newTranslateY = currentTranslateY + deltaY;
+      const currentTranslateY = (parseInt(this.translateY.replace('vh', '')) * windowHeight) / 100
+      let newTranslateY = currentTranslateY + deltaY
 
       // 限制 translateY 的范围，10% 屏幕高度（90% 屏状态）到 50% 屏幕高度（半屏状态）
-      newTranslateY = Math.min(50 * windowHeight / 100, Math.max(10 * windowHeight / 100, newTranslateY));
+      newTranslateY = Math.min((50 * windowHeight) / 100, Math.max((10 * windowHeight) / 100, newTranslateY))
 
       // 更新 translateY 和 drawerHeight
-      this.translateY = `${(newTranslateY * 100 / windowHeight)}vh`;
-      this.drawerHeight = 100 - (newTranslateY * 100 / windowHeight);
+      this.translateY = `${(newTranslateY * 100) / windowHeight}vh`
+      this.drawerHeight = 100 - (newTranslateY * 100) / windowHeight
 
       // 更新触摸起始位置
-      this.touchStartY = currentY;
+      this.touchStartY = currentY
     },
 
     // 触摸结束
     handleTouchEnd() {
-      this.isDragging = false;
-      const systemInfo = uni.getSystemInfoSync();
-      const windowHeight = systemInfo.windowHeight;
+      this.isDragging = false
+      const systemInfo = uni.getSystemInfoSync()
+      const windowHeight = systemInfo.windowHeight
       // 将当前的 translateY 从 vh 转换为像素值
-      const currentTranslateY = parseInt(this.translateY.replace('vh', '')) * windowHeight / 100;
+      const currentTranslateY = (parseInt(this.translateY.replace('vh', '')) * windowHeight) / 100
       // 设定阈值，用于判断最终状态
-      const threshold = (50 * windowHeight / 100 - 10 * windowHeight / 100) / 2 + 10 * windowHeight / 100;
+      const threshold = ((50 * windowHeight) / 100 - (10 * windowHeight) / 100) / 2 + (10 * windowHeight) / 100
 
       if (currentTranslateY > threshold) {
         // 下拉超过阈值，回到半屏状态
-        this.translateY = '0vh';
-        this.drawerPosition = 0;
-        this.drawerHeight = 50;
+        this.translateY = '0vh'
+        this.drawerPosition = 0
+        this.drawerHeight = 50
       } else {
         // 上拉超过阈值，进入 90% 屏状态
-        this.translateY = '10vh';
-        this.drawerPosition = 1;
-        this.drawerHeight = 90;
+        this.translateY = '10vh'
+        this.drawerPosition = 1
+        this.drawerHeight = 90
       }
     },
     clearList() {
@@ -458,7 +468,6 @@ export default {
 .container {
   width: 100%;
   overflow: hidden;
-
 }
 
 .header {
@@ -481,7 +490,6 @@ export default {
   display: flex;
   flex-direction: row;
 }
-
 
 .list-item {
   display: flex;
@@ -527,6 +535,6 @@ export default {
   border-top-right-radius: 20rpx;
   position: fixed;
   bottom: 0;
-  z-index: 2; 
+  z-index: 2;
 }
 </style>
