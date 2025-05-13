@@ -108,7 +108,6 @@ export default {
 
         // 计算导航栏总高度（公式）
         this.navBarHeight = (menuButtonInfo.top - this.statusBarHeight) * 2 + menuButtonInfo.height
-        console.log(this.capsuleInfo, this.navBarHeight, '============')
       } catch (e) {
         console.error('获取失败，使用默认值', e)
         // 开发工具默认值

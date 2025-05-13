@@ -8,7 +8,7 @@
       <camera
         device-position="back"
         :flash="flash"
-        style="width: 100%; height: 200px;"
+        style="width: 100%; height: 51vh"
         :style="{ border: isScanning ? '3px solid #07c160' : 'none' }"
         mode="scanCode"
         @error="error"
@@ -24,7 +24,7 @@
         <view @tap="handleConfirm">确定</view>
       </view>
     </view>
-    <cover-view
+    <view
       v-if="showModal"
       class="custom-modal"
       :style="{
@@ -32,42 +32,53 @@
         transition: isDragging ? 'none' : 'transform 0.3s ease',
         height: `${drawerHeight}vh` // 根据抽屉位置动态设置高度
       }"
-      @click="handleOPenview"
     >
-      <view>
-        <scroll-view scroll-x>
-          <view v-for="(item, index) in list" :key="item.platform" class="tab-view" @click="changePlatform(item)">
-            <checkbox :value="item.trackingNumber" :checked="item.platform === curPlatform" />
-            <text>{{ item.name }}</text>
+      <view ref="modalRef" class="modal-container">
+        <view class="expend-view" @click="handleOPenview"></view>
+        <scroll-view scroll-x class="tab-container">
+          <view
+            class="tab-view"
+            :class="curPlatform === 'all' ? 'active' : ''"
+            @click="changePlatform({ platform: 'all' })"
+            >全部({{ countData.length || 0 }})</view
+          >
+          <view
+            v-for="(item, index) in list"
+            :key="item.platform"
+            class="tab-view"
+            :class="item.platform === curPlatform ? 'active' : ''"
+            @click="changePlatform(item)"
+            >{{ item.name }}
           </view>
         </scroll-view>
-      </view>
-      <!-- 退货单列表 -->
-      <scroll-view scroll-y class="list-container">
-        <checkbox-group @change="checkboxChange">
-          <view v-for="(item, index) in returnList" :key="index" class="list-item">
-            <label class="checkbox">
-              <checkbox :value="item.trackingNumber" :checked="item.checked" />
-            </label>
-            <view class="item-content">
-              <view class="item-header">
-                <text>退货运单号：{{ item.trackingNumber }}</text>
-                <view @tap="deleteItem(index)">删除</view>
-              </view>
-              <text class="product-name">{{ item.productName }}</text>
-              <view class="detail-row">
-                <text>售后编号：{{ item.afterSaleNo }}</text>
-                <text>售后状态：{{ item.status }}</text>
-              </view>
-              <view class="detail-row">
-                <text>售后金额：{{ item.amount }}</text>
-                <text>售后原因：{{ item.reason }}</text>
+
+        <!-- 退货单列表 -->
+        <scroll-view scroll-y class="list-container">
+          <checkbox-group @change="checkboxChange">
+            <view v-for="(item, index) in returnList" :key="index" class="list-item">
+              <label class="checkbox">
+                <checkbox :value="item.trackingNumber" :checked="item.checked" />
+              </label>
+              <view class="item-content">
+                <view class="item-header">
+                  <text>退货运单号：{{ item.trackingNumber }}--- {{ contentHeight }}</text>
+                  <view @tap="deleteItem(index)">删除</view>
+                </view>
+                <text class="product-name">{{ item.productName }}</text>
+                <view class="detail-row">
+                  <text>售后编号：{{ item.afterSaleNo }}</text>
+                  <text>售后状态：{{ item.status }}</text>
+                </view>
+                <view class="detail-row">
+                  <text>售后金额：{{ item.amount }}</text>
+                  <text>售后原因：{{ item.reason }}</text>
+                </view>
               </view>
             </view>
-          </view>
-        </checkbox-group>
-      </scroll-view>
-    </cover-view>
+          </checkbox-group>
+        </scroll-view>
+      </view>
+    </view>
     <!-- 底部操作 -->
     <view class="footer">
       <view @tap="clearAll">共{{ returnList.map(item => item.checked).length }}单<view>清空</view></view>
@@ -89,6 +100,7 @@ export default {
   },
   data() {
     return {
+      contentHeight: 0,
       showModal: true,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
@@ -99,7 +111,7 @@ export default {
       cameraContext: null,
       flash: 'off',
       trackingNumber: '',
-      curPlatform: 'taobao',
+      curPlatform: 'all',
       list: [
         {
           platform: 'taobao',
@@ -152,6 +164,9 @@ export default {
   },
   computed: {
     returnList() {
+      if (this.curPlatform === 'all') {
+        return this.countData
+      }
       if (this.list && this.curPlatform) {
         const index = this.list.findIndex(item => item.platform === this.curPlatform)
         if (index !== -1) {
@@ -159,11 +174,19 @@ export default {
         }
       }
       return []
+    },
+    countData() {
+      let total = []
+      for (let i = 0; i < this.list.length; i++) {
+        total = [...total, ...this.list[i].data]
+      }
+      return total
     }
   },
   mounted() {
     this.cameraContext = uni.createCameraContext(this)
-
+    this.calculateContentHeight()
+    console.log(this.countData, '=======')
     if (this.$refs.customNavBar) {
       this.marginTop = this.$refs.customNavBar.navBarHeight || 128
     }
@@ -185,6 +208,19 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    calculateContentHeight() {
+      const systemInfo = uni.getSystemInfoSync()
+      const windowHeight = systemInfo.windowHeight
+      uni
+        .createSelectorQuery()
+        .select('.custom-modal')
+        .boundingClientRect(headerRect => {
+          console.log(headerRect, 'ref======')
+
+          this.contentHeight = headerRect - 120
+        })
+        .exec()
+    },
     handleOPenview() {
       if (this.drawerPosition === 0) {
         this.translateY = '0vh'
@@ -522,6 +558,10 @@ export default {
 .tab-view {
   display: flex;
   flex-direction: row;
+  margin-right: 10rpx;
+  &.active {
+    border: 1rpx solid red;
+  }
 }
 .scan-area {
   position: relative;
@@ -534,7 +574,29 @@ export default {
   border-top-left-radius: 20rpx;
   border-top-right-radius: 20rpx;
   position: fixed;
+
   bottom: 0;
   z-index: 2;
+}
+.modal-container {
+  border-top-left-radius: 20rpx;
+  border-top-right-radius: 20rpx;
+}
+.expend-view {
+  height: 40rpx;
+  background-color: red;
+}
+.tab-container {
+  height: 80rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  padding: 20rpx;
+}
+.tab-view {
+  display: inline;
+  padding: 12rpx 20rpx;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
 }
 </style>
