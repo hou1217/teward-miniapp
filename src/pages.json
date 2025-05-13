@@ -957,6 +957,47 @@
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
           }
+        },
+        {
+          "path": "activityQuoteList/index",
+          "style": {
+            "navigationBarTitleText": "活动报价表",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "discountList/discountBillDetail",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "优惠寄账单明细",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
+          "path": "discountActivity/index",
+          "style": {
+            "navigationBarTitleText": "中通优惠寄",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "discountList/index",
+          "style": {
+            "navigationBarTitleText": "优惠寄账单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "freightRecharge/index",
+          "style": {
+            "navigationBarTitleText": "运费充值",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         }
       ]
     },

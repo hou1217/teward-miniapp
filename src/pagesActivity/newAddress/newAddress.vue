@@ -997,9 +997,10 @@ export default {
         }
       }
       if (lastPage) {
-        lastPage.setData({
-          send: this.address
-        })
+        lastPage.$vm.getSenderInfo(this.address)
+        // lastPage.setData({
+        //   send: this.address
+        // })
       }
 
       uni.setStorageSync('invitationOrderSend', this.address)

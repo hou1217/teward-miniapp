@@ -16,6 +16,7 @@
         <receiver-info
           ref="receiverInfo"
           sourceType="receiver"
+          :hideAddService="downOrderType == 1"
           :receivers="receivers"
           @info="toEditReceiveInfo"
           @book="toReceiveAddressBook"
@@ -84,6 +85,7 @@ import { bbkAddOrder, wxGetUserInfo } from '@/utils/service.js'
 import { dto } from '@/utils/userDto'
 import { isAllFullS } from '@/utils/validateInfo'
 import iIcon from '@/components/icon/index'
+import { batchPreTakeBillApi, batchPreTakeBillResultApi } from '@/api/billActivity/activityApi'
 
 const utils = require('@/utils/util.js')
 
@@ -99,6 +101,8 @@ export default {
   },
   data() {
     return {
+      downOrderType: 2,
+      schedulePickUpTimeRangeType: '',
       name: 'viewShare',
       pageName: 'viewShare',
       avatar: 'https://fscdn.zto.com/fs21/M01/17/62/CgRRhGOWydiAfP_iAAAPuOEyCr0967.jpg',
@@ -107,7 +111,7 @@ export default {
       isEmpty: true,
       list: [],
       addList: [],
-
+      isFlag: false,
       receive: [
         {
           goodsType: '生活用品',
@@ -154,9 +158,11 @@ export default {
     })
     this.businessUserId = options.businessUserId || ''
     this.setData({
-      shevlesCode: options.shevlesCode
+      shevlesCode: options.shevlesCode,
+      schedulePickUpTimeRangeType: options?.schedulePickUpTimeRangeType,
+      downOrderType: options?.downOrderType
     })
-    console.log('打开分享下单页面传递的参数', options.shevlesCode)
+    console.log('打开分享下单页面传递的参数', options)
 
     if (!this.handleUserAuth()) {
       return
@@ -215,10 +221,11 @@ export default {
 
     goObjectInfo(obj) {
       const { index, item } = obj
+
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=viewShare&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(item.goodsInfo)
-        )}&businessUserId=${this.businessUserId}`
+        )}&businessUserId=${this.businessUserId}&downOrderType=${this.downOrderType}`
       })
     },
     // 预览图片
@@ -456,6 +463,61 @@ export default {
       }
       return true
     },
+    /**
+     * 优惠寄提前取号
+     * @param list
+     */
+    async batchPreTakeBill(list) {
+      this.isFlag = false
+      if (!list || list.length === 0) return
+      let taskCode
+      const res = await batchPreTakeBillApi({
+        headQuarterPrint: true,
+        takeBillType: 1,
+        orderPlatformId: 'LocalStore',
+        businessUserId: this.businessUserId,
+        orderIds: list.map(item => item.id)
+      })
+      if (res.status) {
+        taskCode = res.result.taskCode
+      } else if (res.statusCode === 802 || res.statusCode === '802') {
+        uni.hideLoading({ noConflict: true })
+        this.isFlag = true
+
+        return
+      }
+      if (!taskCode) return
+      // eslint-disable-next-line no-return-await
+      return await new Promise((resolve, reject) => {
+        let times = 1
+        const interval = setInterval(() => {
+          if (times > 60) {
+            clearInterval(interval)
+            resolve()
+          }
+          batchPreTakeBillResultApi({ taskCode, times })
+            .then(printRes => {
+              if (printRes.status && printRes.result) {
+                clearInterval(interval)
+                resolve(printRes.result)
+              } else if ([16006, 16003].includes(printRes.statusCode)) {
+                clearInterval(interval)
+                resolve()
+              }
+            })
+            .catch(err => {
+              if (!err) return
+              // 监控1分钟
+              if ([16006, 16003].includes(err.statusCode)) {
+                clearInterval(interval)
+                resolve()
+              }
+            })
+          times += 1
+        }, 1000)
+      })
+      // batchPreTakeBillApi()
+    },
 
     /**
      * 立即下单
@@ -525,12 +587,67 @@ export default {
         buyerOpenId: dto.getUserDto.openid,
         shevlesCode: that.shevlesCode
       }
+      if (this.downOrderType) {
+        param.downOrderType = this.downOrderType
+        param.pickupOptionDateType = this.downOrderType == 1 ? 1 : ''
+        param.schedulePickUpTimeRangeType = this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
+      }
 
       try {
         const res = await bbkAddOrder(param)
         console.log('12313', res)
-        uni.hideLoading()
+
         if (res.status) {
+          let fail = false
+          if (this.downOrderType == 1) {
+            try {
+              const orderList = res.result && res.result.inviteOrders ? res.result.inviteOrders : []
+              const result = await this.batchPreTakeBill(orderList)
+              console.log('result', result)
+              if (!result) {
+                uni.showModal({
+                  title: '取号失败',
+                  content: `成功0条, 失败${orderList.length}条,${
+                    isFlag ? '管家钱包-预充运费余额不足，' : ''
+                  }订单已下单未打印，请联系店家打单`,
+                  confirmText: '知道了',
+                  showCancel: false,
+                  success: res => {}
+                })
+                fail = true
+              }
+              const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
+
+              if (result.errorList && result.errorList.length > 0) {
+                uni.showModal({
+                  title: '取号失败',
+                  content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
+                    result.errorList ? result.errorList.length : 0
+                  }条。\n订单已下单未打印，请联系店家打单。\n失败原因：\n ${
+                    failReason.length > 0 ? failReason.join('\n') : ''
+                  }`,
+                  confirmText: '知道了',
+                  showCancel: false,
+                  success: res => {}
+                })
+                fail = true
+              }
+            } catch (err) {
+              fail = true
+              uni.showModal({
+                title: '提示',
+                content: '订单已下单未打印，请联系店家打单',
+                confirmText: '知道了',
+                showCancel: false,
+                success: res => {}
+              })
+            } finally {
+              uni.hideLoading()
+            }
+          }
+          if (fail) return
+          uni.hideLoading()
           uni.redirectTo({
             url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&orderLines=${encodeURIComponent(
               JSON.stringify(res.result.inviteOrders)

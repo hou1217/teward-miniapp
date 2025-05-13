@@ -255,6 +255,7 @@ import dayjs from 'dayjs'
 import printOrder from '@/service/print'
 import { event } from '@/utils/util'
 import { storeOrderDeleteApi } from '@/api/shortVersion'
+import { deleteOrderAndRecycleBillCodeApi } from '@/api/print/print'
 
 const utils = require('@/utils/util')
 // const app = getApp();
@@ -405,8 +406,9 @@ export default {
         async success(res) {
           if (res.confirm) {
             try {
-              const res = await storeOrderDeleteApi({
-                kdgjOrderIdList: ids
+              const res = await deleteOrderAndRecycleBillCodeApi({
+                kdgjOrderIdList: ids,
+                platformId: 'LocalStore'
               })
 
               if (res.status) {
@@ -483,6 +485,14 @@ export default {
     },
     // 提交给快递员
     onSubmit() {
+      if (this.orderInfo.downOrderType === 1) {
+        uni.showToast({
+          title: '"中通优惠寄"订单，暂不支持此功能。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.$emit('openEface', {
         data: this.lists,
         isGetMail: false,

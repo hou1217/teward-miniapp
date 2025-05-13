@@ -14,7 +14,6 @@
         <view class="wallet-mount">
           <view class="mount-left">
             <text>{{ walletObj.totalAndFreezeMoney }}</text>
-            <view class="chargebtn" @click="onRecharge">购买面单</view>
           </view>
         </view>
         <view v-if="redunfunding > 0" class="alerttext"
@@ -26,9 +25,18 @@
             <view class="mounttext">可用余额</view>
           </view>
           <view class="mountone">
+            <view class="mountnum">{{ walletObj.freightMoney }}</view>
+            <view class="mounttext">预充运费</view>
+          </view>
+          <view class="mountone">
             <view class="mountnum">{{ walletObj.freezeMoney }}</view>
             <view class="mounttext">冻结金额</view>
           </view>
+        </view>
+        <view class="btnswrap">
+          <view class="makebtn" @click="onMakeMoney">提现</view>
+          <view v-if="inDiscountBillActivity" class="makebtn" @click="onFreightRecharge">运费充值</view>
+          <view class="chargebtn" @click="onRecharge">购买面单</view>
         </view>
       </view>
     </view>
@@ -56,7 +64,10 @@
           可用余额：可用于购买面单或提现的金额。
         </view>
         <view class="title-one">
-          冻结金额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。
+          冻结金额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。中通优惠寄的未结算订单预估运费冻结，结算时解冻。
+        </view>
+        <view class="title-one">
+          预充运费：专项用于“中通优惠寄”的运费支付，可提现。
         </view>
       </view>
     </zto-dialog>
@@ -66,6 +77,7 @@
 <script>
 import dayjs from 'dayjs'
 import TabList from './tabList'
+import { showTip } from '@/utils/util.js'
 
 export default {
   components: { TabList },
@@ -79,6 +91,10 @@ export default {
     redunfunding: {
       type: Number,
       default: 0
+    },
+    inDiscountBillActivity: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -139,6 +155,14 @@ export default {
         url: `/pages/buySheet/buySheet`
       })
     },
+    onMakeMoney() {
+      showTip('功能开发中，提现请到电脑端vip.zto.com“快递管家-钱包”提现')
+    },
+    onFreightRecharge() {
+      uni.navigateTo({
+        url: `/pagesActivity/freightRecharge/index`
+      })
+    },
     tabChange(data) {
       this.avtiveTab = data
       this.$refs.tabList.resetOption()
@@ -169,7 +193,7 @@ export default {
   .headerinner {
     position: relative;
     width: 100%;
-    height: 280rpx;
+    height: 372rpx;
     padding: 24rpx;
     background: linear-gradient(254deg, #f8ecec 0%, #e9f8ff 71%);
     box-sizing: border-box;
@@ -185,7 +209,7 @@ export default {
     margin: 0 auto;
     padding: 28rpx;
     .yue {
-      width: 350rpx;
+      width: 100%;
       height: 34rpx;
       font-size: 28rpx;
       font-family: PingFangSC-Regular, PingFang SC;
@@ -193,6 +217,7 @@ export default {
       color: #999da3;
       line-height: 34rpx;
       display: flex;
+      justify-content: center;
       align-items: center;
       .account-count-img {
         width: 28rpx;
@@ -251,21 +276,11 @@ export default {
       justify-content: flex-start;
       .mount-left {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
         width: 100%;
         height: 80rpx;
         font-size: 50rpx;
-        .chargebtn {
-          width: 177rpx;
-          height: 52rpx;
-          line-height: 52rpx;
-          text-align: center;
-          border-radius: 26rpx;
-          font-size: 28rpx;
-          background: #006aff;
-          color: #ffffff;
-        }
         .renmin {
           font-size: 40rpx;
           margin-right: 5rpx;
@@ -298,6 +313,9 @@ export default {
           line-height: 32rpx;
           text-align: center;
           color: #444a69;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
         }
         .mounttext {
           font-size: 24rpx;
@@ -310,6 +328,36 @@ export default {
       }
     }
   }
+  .btnswrap {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 28rpx 0 0rpx;
+    .chargebtn {
+      width: 177rpx;
+      height: 60rpx;
+      line-height: 60rpx;
+      text-align: center;
+      border-radius: 30rpx;
+      font-size: 28rpx;
+      background: #006aff;
+      color: #ffffff;
+    }
+    .makebtn {
+      width: 177rpx;
+      height: 60rpx;
+      line-height: 56rpx;
+      text-align: center;
+      border-radius: 30rpx;
+      font-size: 28rpx;
+      border: 2rpx solid #006aff;
+      color: #006aff;
+      margin-right: 52rpx;
+      box-sizing: border-box;
+    }
+  }
+
   .tabwraplist {
     padding-top: 125rpx;
     background: #f5f8fc;

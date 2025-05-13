@@ -15,7 +15,9 @@
         <view class="column-left">电子面单</view>
         <view class="column-text" :class="{ 'has-select': selectSheet }">
           {{
-            selectSheet
+            isYouHuiJi
+              ? '中通优惠寄专属面单'
+              : selectSheet
               ? `${selectSheet.expressName}${selectSheet.siteName || selectSheet.shopName ? '-' : ''}${
                   selectSheet.siteName || selectSheet.shopName ? selectSheet.siteName || selectSheet.shopName : ''
                 }-${selectSheet.electronicAccount || selectSheet.vendorCode}`
@@ -23,7 +25,7 @@
           }}
         </view>
         <view class="column-right">
-          <template>
+          <template v-if="!isYouHuiJi">
             <image
               class="right-icon"
               mode="aspectFit"
@@ -122,6 +124,12 @@ const app = getApp()
 export default {
   name: 'PrintStatusDialog',
   components: { selectAddressPop, selectSheetPop },
+  props: {
+    downOrderType: {
+      type: Number,
+      default: 2
+    }
+  },
   data() {
     return {
       sendList: [],
@@ -135,6 +143,9 @@ export default {
     }
   },
   computed: {
+    isYouHuiJi() {
+      return this.downOrderType === 1
+    },
     isOnline() {
       if (!this.selectSheet) return false
       if (!this.selectSheet.platformType) return false
@@ -162,7 +173,7 @@ export default {
       uni.setStorageSync('selectAddress', this.selectAddress)
     },
     onOpen() {
-      if (!this.selectSheet) {
+      if (!this.isYouHuiJi && !this.selectSheet) {
         uni.showToast({
           title: '请选择电子面单',
           icon: 'none',
@@ -207,27 +218,6 @@ export default {
       // 查询打印偏好
       // await this.queryUserPrintPreference()
     },
-    // queryUserPrintPreference() {
-    //   return new Promise(resolve => {
-    //     queryUserPrintPreferenceApi({
-    //       orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId
-    //     })
-    //       .then(res => {
-    //         if (res.status && res.result) {
-    //           // res.result = res.result.sendId || null
-    //           this.userPrintPreferenceObj = res.result
-    //           resolve(res.result)
-    //           return
-    //         }
-    //         this.userPrintPreferenceObj = {}
-    //         resolve(false)
-    //       })
-    //       .catch(err => {
-    //         this.userPrintPreferenceObj = {}
-    //         resolve(false)
-    //       })
-    //   })
-    // },
     /**
      * 打印机选择
      */
@@ -244,6 +234,7 @@ export default {
       })
     },
     goSelectSheet() {
+      if (this.isYouHuiJi) return
       this.selectSheetPopVisible = true
       console.log('this.selectSheetPopVisible', this.selectSheetPopVisible)
     },

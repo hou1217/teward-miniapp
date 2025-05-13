@@ -305,6 +305,7 @@ import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { BleUtil } from '@/service/blePrinter'
 import { queryHaoKuaiActApi } from '@/api/activity'
 import { tryGoToNewBill } from '@/utils/newBill'
+import { getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
 
 const querystring = require('querystring')
 
@@ -380,7 +381,8 @@ export default {
       mfaGrayV3: false,
       isFirstQueryLogin: true,
       showTips: false, // 是否关注公众号了
-      btnInfo: {}
+      btnInfo: {},
+      inDiscountBillActivity: false
     }
   },
   computed: {
@@ -1194,6 +1196,15 @@ export default {
         uni.navigateTo({
           url: `${this.$urls.YEARACTIVITY}?source=2`
         })
+      } else if (item.adInfo[0].title === '中通优惠寄') {
+        // 如果未登录，提示登录
+        const loginRes = await this.handleUserAuth()
+        if (!loginRes) return
+
+        app.globalData.zcatTrack('banner-中通优惠寄')
+        uni.navigateTo({
+          url: `/pagesActivity/discountActivity/index?source=2`
+        })
       }
 
       this.reportAdEvent(item, 'click')
@@ -1512,9 +1523,21 @@ export default {
       }
       tryGoToNewBill()
     },
+    getDiscountBillActivity() {
+      getDiscountBillActivityApi({}).then(res => {
+        console.log('getDiscountBillActivityApi ===>', res)
+        if (res.status) {
+          this.inDiscountBillActivity = !!res.result
+        } else {
+          this.inDiscountBillActivity = false
+        }
+      })
+    },
     // 获取新用户绑单引导
     async queryEaccountBindGuide() {
       try {
+        await this.getDiscountBillActivity()
+        if (this.inDiscountBillActivity) return
         const { status, result } = await eaccountBindGuideApi({ loginGuideFlag: true })
         if (status && result) {
           this.btnInfo = result
@@ -1748,10 +1771,18 @@ export default {
           return
         }
         const result = res.result || {}
+        const downOrderType = result?.orderType
+        const schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}
         uni.navigateTo({
-          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}&businessUserId=${result.createUserId}`
+          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}&businessUserId=${
+            result.createUserId
+          }${
+            downOrderType
+              ? `&downOrderType=${downOrderType}&schedulePickUpTimeRangeType=${schedulePickUpTimeRangeType}`
+              : ''
+          }`
         })
       })
     },

@@ -26,3 +26,4 @@ yarn-error.log*
 build/h5/*
 !build/h5/package.json
 !build/h5/package-lock.json
+package-lock.json
