@@ -114,9 +114,17 @@ export default {
           uni.navigateTo({
             url: '/pagesActivity/freightRecharge/index?from=apply'
           })
+        } else if (res && res.message && res.message.length > 19) {
+          uni.showModal({
+            title: '提示',
+            content: res.message,
+            showCancel: false,
+            confirmText: '知道了',
+            success() {}
+          })
         } else {
           uni.showToast({
-            title: res.message,
+            title: res?.message || '',
             icon: 'none',
             mask: true
           })
