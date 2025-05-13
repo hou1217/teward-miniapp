@@ -582,11 +582,11 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
+  async onLoad(options) {
     if (!app.globalData.store.getters.mobile) {
       return
     }
-    this.getDiscountBillActivity()
+    await this.getDiscountBillActivity()
     this.getCustomerUserInfoQuery()
     this.getEfaceList()
     this.queryEaccountBindGuide()
@@ -702,9 +702,9 @@ export default {
       console.log('getTimeText====>', this.timeList)
       console.log('getTimeText====>', this.defaultTime)
       if (this.defaultTime && this.defaultTime.length > 0) {
-        const dayLabel = this.timeList.find(item => item.value === this.defaultTime[0])
-        const timeLabel = dayLabel.children.find(i => i.value === this.defaultTime[1])
-        return `${dayLabel.label}${timeLabel.label}`
+        const dayLabel = this.timeList?.find(item => item.value === this.defaultTime[0])
+        const timeLabel = dayLabel?.children?.find(i => i.value === this.defaultTime[1])
+        return `${dayLabel?.label}${timeLabel?.label}`
       }
       return ''
     },
@@ -762,7 +762,9 @@ export default {
       console.log(address)
       this.$nextTick(() => {
         this.send = address
-        this.canSupportTwoHourOrder()
+        if (this.inDiscountBillActivity) {
+          this.canSupportTwoHourOrder()
+        }
       })
     },
     getDiscountBillActivity() {
@@ -817,9 +819,14 @@ export default {
             }
           })
           this.timeList = rt
-          if (this.timeList && this.timeList[0].children && this.timeList[0].children.length > 0) {
+          if (this.timeList && this.timeList[0] && this.timeList[0].children && this.timeList[0].children.length > 0) {
             this.defaultTime = [this.timeList[0].value, this.timeList[0].children[0].value]
-          } else {
+          } else if (
+            this.timeList &&
+            this.timeList[1] &&
+            this.timeList[1].children &&
+            this.timeList[1].children.length > 0
+          ) {
             this.defaultTime = [this.timeList[1].value, this.timeList[1].children[0].value]
           }
           this.labelText = this.getTimeText()
