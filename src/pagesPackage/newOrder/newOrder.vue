@@ -702,9 +702,9 @@ export default {
       console.log('getTimeText====>', this.timeList)
       console.log('getTimeText====>', this.defaultTime)
       if (this.defaultTime && this.defaultTime.length > 0) {
-        const dayLabel = this.timeList.find(item => item.value === this.defaultTime[0])
-        const timeLabel = dayLabel.children.find(i => i.value === this.defaultTime[1])
-        return `${dayLabel.label}${timeLabel.label}`
+        const dayLabel = this.timeList?.find(item => item.value === this.defaultTime[0])
+        const timeLabel = dayLabel?.children?.find(i => i.value === this.defaultTime[1])
+        return `${dayLabel?.label}${timeLabel?.label}`
       }
       return ''
     },
