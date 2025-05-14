@@ -490,7 +490,7 @@ export default {
         }
         return { mode: 4 }
       }
-      if (payPriceSite.overdraftSiteAmount) {
+      if (payPriceSite.siteRechargeMode === -1 && payPriceSite.overdraftSiteAmount) {
         return { mode: 5 }
       }
       return { mode: 6 }
