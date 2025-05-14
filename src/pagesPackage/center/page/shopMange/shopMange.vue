@@ -2,13 +2,14 @@
   <block>
     <view class="container">
       <view class="info">
-        <view>对接电商平台后，可在【待打印】中查看到平台订单。注：小程序上，电商订单打印后会自动设置为发货状态。</view>
+        <view>绑定电商平台店铺后，可在快递管家电脑端【待打印】列表中查看到平台订单，并可操作打单发货。</view>
       </view>
 
       <view
         v-for="(item, index) in list"
         :key="index"
         class="center2-content"
+        :class="index + 1 === list.length ? 'last-child' : ''"
         :data-item="item"
         @tap="handleShop(item)"
       >
@@ -33,11 +34,6 @@
           <view v-else class="status">查看订单</view>
           <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
         </view>
-      </view>
-
-      <view class="instructions" @tap="linkToImportOrder">
-        <view class="ico">?</view>
-        <view>电商平台导入订单说明</view>
       </view>
 
       <!-- #ifdef MP-WEIXIN -->
@@ -476,7 +472,7 @@ export default {
   }
 }
 </script>
-<style>
+<style lang="scss">
 .container {
   padding-bottom: 100rpx;
 }
@@ -542,7 +538,9 @@ export default {
   justify-content: space-between;
   align-items: center;
 }
-
+.last-child {
+  margin-bottom: 110rpx;
+}
 .shopLogo {
   width: 52rpx;
   height: 52rpx;
