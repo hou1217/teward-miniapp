@@ -1,5 +1,5 @@
 import { ENV_CONFIG } from '@/config/system'
-import { invokeAuthenticateMore } from '@/utils/service'
+import { invokeAuthenticateMore, invokeAuthenticate } from '@/utils/service'
 
 /**
  * 根据运单号获取运单节点信息
@@ -21,4 +21,11 @@ export const getCoordinateByAddressApi = params => {
  */
 export const baiDuDirectionApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/baiDuDirection`, { data: params }, '1')
+}
+
+// 退货扫描 rs/saveOrder
+
+// 保存退货扫描订单接口
+export const saveOrderApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/saveOrder`, { data: params }, '1')
 }
