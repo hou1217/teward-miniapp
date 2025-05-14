@@ -30,6 +30,7 @@
       :style="{
         transform: `translateY(${translateY})`,
         transition: isDragging ? 'none' : 'transform 0.3s ease',
+        top: drawerPosition ? marginTop + 'rpx' : 0,
         height: `${drawerHeight}vh` // 根据抽屉位置动态设置高度
       }"
     >
@@ -53,7 +54,7 @@
         </scroll-view>
 
         <!-- 退货单列表 -->
-        <scroll-view scroll-y class="list-container">
+        <scroll-view scroll-y class="list-container" :style="{ height: contentHeight + 'px' }">
           <checkbox-group @change="checkboxChange">
             <view v-for="(item, index) in returnList" :key="index" class="list-item">
               <label class="checkbox">
@@ -100,7 +101,7 @@ export default {
   },
   data() {
     return {
-      contentHeight: 0,
+      contentHeight: 400,
       showModal: true,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
@@ -112,6 +113,7 @@ export default {
       flash: 'off',
       trackingNumber: '',
       curPlatform: 'all',
+      bottom: '128rpx',
       list: [
         {
           platform: 'taobao',
@@ -158,8 +160,8 @@ export default {
       ],
       touchStartY: 0, // 触摸起始Y坐标
       drawerPosition: 0, // 当前抽屉位置（0=收起状态，1=展开状态）
-      translateY: '0vh', // 当前Y轴位移
-      drawerHeight: 50 // 抽屉高度，单位vh
+      translateY: '50vh', // 当前Y轴位移
+      drawerHeight: 90 // 抽屉高度，单位vh
     }
   },
   computed: {
@@ -188,7 +190,7 @@ export default {
     this.calculateContentHeight()
     console.log(this.countData, '=======')
     if (this.$refs.customNavBar) {
-      this.marginTop = this.$refs.customNavBar.navBarHeight || 128
+      this.marginTop = this.$refs.customNavBar.totalNavHeight || 128
     }
   },
   onLoad() {
@@ -217,7 +219,7 @@ export default {
         .boundingClientRect(headerRect => {
           console.log(headerRect, 'ref======')
 
-          this.contentHeight = headerRect - 120
+          this.contentHeight = headerRect.height - 120
         })
         .exec()
     },
@@ -226,12 +228,17 @@ export default {
         this.translateY = '0vh'
         this.drawerPosition = 1
         this.drawerHeight = 90
+        this.bottom = 0
       } else {
         // 下拉超过阈值，回到半屏状态
-        this.translateY = '0vh'
+        this.translateY = '50vh'
         this.drawerPosition = 0
-        this.drawerHeight = 50
+        this.drawerHeight = 90
+        this.bottom = this.marginTop
       }
+      setTimeout(() => {
+        this.calculateContentHeight()
+      }, 0)
     },
     // 触摸开始
     handleTouchStart(e) {
@@ -554,6 +561,7 @@ export default {
   padding: 20rpx;
   background: white;
   border-top: 1px solid #eee;
+  z-index: 3;
 }
 .tab-view {
   display: flex;
