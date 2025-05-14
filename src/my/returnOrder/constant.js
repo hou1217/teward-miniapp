@@ -1,5 +1,9 @@
 export const PLATFORM_BTN_OPTIONS = [
   {
+    platform: 'all',
+    footerBtns: ['remark', 'refund']
+  },
+  {
     platform: 'LuBan',
     footerBtns: ['refund', 'remark', 'clear']
   },
@@ -20,7 +24,7 @@ export const PLATFORM_BTN_OPTIONS = [
     footerBtns: ['refund', 'remark', 'clear']
   },
   {
-    platform: 'ShiPinHao',
+    platform: 'Vdian',
     footerBtns: ['refund', 'remark', 'clear']
   },
   {

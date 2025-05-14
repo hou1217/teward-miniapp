@@ -51,7 +51,7 @@
             class="tab-view"
             :class="curPlatform === 'all' ? 'active' : ''"
             @click="changePlatform({ platformId: 'all' })"
-            >全部({{ allList.length || 0 }})</text
+            >全部({{ returnList.map(item => item.checked).length || 0 }})</text
           >
           <view
             v-for="(item, index) in list"
@@ -70,75 +70,73 @@
 
         <!-- 退货单列表 -->
         <scroll-view scroll-y class="list-container" :style="{ height: contentHeight + 'px' }">
-          <view class="card-view">
-            <view v-for="(item, index) in returnList" :key="index" class="list-item">
-              <view>
-                <img
-                  class="checked-icon"
-                  :src="
-                    item.checked
-                      ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:30822eb4483b4dbeafe91a879051f8a7.png'
-                      : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
-                  "
-                  @click="checkboxChange(item)"
-                />
-              </view>
-              <view class="item-content">
-                <view class="item-header">
-                  <text>{{ index }}退货运单号：{{ item.aftersaleId }}--- {{ curPlatform }}</text>
-                  <view @tap="deleteItem(index)">删除</view>
-                </view>
-                <text class="product-name">{{ item.productName }}</text>
-                <view class="detail-row">
-                  <text>售后编号：{{ item.afterSaleNo }}</text>
-                  <text>售后状态：{{ item.status }}</text>
-                </view>
-                <view class="detail-row">
-                  <text>售后金额：{{ item.amount }}</text>
-                  <text>售后原因：{{ item.reason }}</text>
-                </view>
-              </view>
-            </view>
-          </view>
+          <item-view
+            v-for="(item, index) in returnList"
+            :key="index"
+            :item="item"
+            @onChecked="onCheckboxChange"
+          ></item-view>
         </scroll-view>
       </view>
     </view>
     <!-- 底部操作 -->
-    <view v-if="list.length" class="footer">
-      <view @tap="clearAll">共{{ returnList.map(item => item.checked).length }}单<view>清空</view></view>
-      <button @tap="addRemark">添加入库备注</button>
-      <button @tap="batchApprove">同意退款</button>
+    <view class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
+      <!-- 扫描状态文字 -->
+      <text class="scan-text">正在扫描125****3453账号下的退货单</text>
+
+      <!-- 清空按钮 -->
+      <view class="clear-btn" @click="handleClear">
+        <text>清空</text>
+      </view>
     </view>
-    <good-list ref="goodlist"></good-list>
+    <view v-if="list.length" class="footer">
+      <view class="checked-all" @tap="onCheckedAll">
+        <img
+          class="checked-icon"
+          :src="
+            checkedAll
+              ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:30822eb4483b4dbeafe91a879051f8a7.png'
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
+          "
+          @click="onCheckedAll(item)"
+        />全选({{ checkedNum }})
+      </view>
+      <view v-if="footerBtns.includes('remark')" class="btn remark-btn">入库备注</view>
+      <view v-if="footerBtns.includes('refund')" class="btn refund-btn">同意退款</view>
+    </view>
   </view>
 </template>
 
 <script>
 import { saveOrderApi } from '@/api/orderWay/orderWay'
 import customTop from './components/custom-top'
-import goodList from './components/good-list'
 import empty from './components/empty'
 import bindShop from './components/bindShop'
 import { PLATFORM_BTN_OPTIONS } from './constant'
+import itemView from './components/itemView'
 
 const EXPAND_HEIGHT = 48
 const TAB_HEIGHT = 88
+const CLEAR_HEIGHT = 64
 
 export default {
   components: {
     customTop,
-    goodList,
     empty,
-    bindShop
+    bindShop,
+    itemView
   },
   data() {
     return {
       EXPAND_HEIGHT,
       TAB_HEIGHT,
+      CLEAR_HEIGHT,
       PLATFORM_BTN_OPTIONS,
       from: null,
+      checkedAll: false,
       isBindShop: true,
       contentHeight: 400,
+      cachedCheckedNum: 0,
       showModal: true,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
@@ -160,6 +158,15 @@ export default {
     }
   },
   computed: {
+    checkedNum() {
+      // 使用缓存优化计算性能
+      if (!this.returnList || this.returnList.length === 0) return 0
+
+      // 使用reduce替代map+filter提升性能
+      return this.returnList.reduce((count, item) => {
+        return item.checked ? count + 1 : count
+      }, 0)
+    },
     returnList() {
       if (this.curPlatform === 'all') {
         return this.allList
@@ -169,6 +176,13 @@ export default {
         if (index !== -1) {
           return this.list[index].data || []
         }
+      }
+      return []
+    },
+    footerBtns() {
+      const btns = this.PLATFORM_BTN_OPTIONS.find(item => item.platform === this.curPlatform)
+      if (btns) {
+        return btns.footerBtns
       }
       return []
     }
@@ -186,7 +200,7 @@ export default {
     const param = {
       id: 1,
       checked: false,
-      platformId: 'taobao',
+      platformId: 'TaoBao',
       platformName: '淘宝',
       aftersaleId: '78900048622680',
       productName: '夏季圆领印花男装情侣装',
@@ -241,14 +255,12 @@ export default {
       this.translateY = '0vh'
       this.drawerPosition = 1
       this.drawerHeight = 90
-      //  this.bottom = 0
     },
     closeModal() {
       // 下拉超过阈值，回到半屏状态
       this.translateY = '50vh'
       this.drawerPosition = 0
-      this.drawerHeight = 50
-      // this.bottom = this.marginTop
+      //  this.drawerHeight = 50
     },
     countData() {
       let total = []
@@ -259,7 +271,10 @@ export default {
       }
       return total
     },
-    checkedAll(data) {
+    onCheckedAll() {
+      this.checkedAll = !this.checkedAll
+    },
+    checkedAllPlatData(data) {
       const selectedaftersaleIds = data.aftersaleId
       const newData = this.allList.map(item => {
         return {
@@ -272,9 +287,9 @@ export default {
       this.allList = newData
     },
     // 多选处理
-    checkboxChange(data) {
+    onCheckboxChange(data) {
       if (this.curPlatform === 'all') {
-        this.checkedAll(data)
+        this.checkedAllPlatData(data)
         return
       }
       const selectedaftersaleIds = data.aftersaleId
@@ -404,7 +419,7 @@ export default {
         .createSelectorQuery()
         .select('.custom-modal')
         .boundingClientRect(headerRect => {
-          this.contentHeight = headerRect.height - (EXPAND_HEIGHT + TAB_HEIGHT)
+          this.contentHeight = headerRect.height - (EXPAND_HEIGHT + TAB_HEIGHT + CLEAR_HEIGHT)
         })
         .exec()
     },
@@ -579,20 +594,99 @@ export default {
     flex-direction: column;
   }
 }
+.bottom-action-bar {
+  /* 固定定位 */
+  height: 64rpx;
+  position: fixed;
+  z-index: 999;
+  bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+  left: 0;
+  right: 0;
+
+  /* 布局样式 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0rpx 48rpx;
+
+  /* 视觉样式 */
+  background: #ffffff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+
+  /* 文字样式 */
+  .scan-text {
+    font-size: 24rpx;
+    color: #999da3;
+  }
+
+  /* 清空按钮 */
+  .clear-btn {
+    padding: 8rpx 16rpx;
+    border-radius: 24rpx;
+    transition: all 0.3s;
+
+    text {
+      font-size: 24rpx;
+      color: #1f2835;
+    }
+
+    /* 点击反馈 */
+    &:active {
+      background: #f5f5f5;
+      opacity: 0.8;
+    }
+  }
+}
 
 .footer {
-  height: 80rpx;
+  height: calc(env(safe-area-inset-bottom) + 120rpx);
   width: 100%;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   padding: 20rpx;
+  box-sizing: border-box;
   background: white;
   border-top: 1px solid #eee;
   z-index: 3;
+  padding-bottom: constant(safe-area-inset-bottom); /* 兼容 iOS < 11.2 */
+  padding-bottom: env(safe-area-inset-bottom);
+
+  .btn {
+    padding: 25rpx 36rpx;
+    border-radius: 50rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+
+    // 点击态效果
+    &:active {
+      opacity: 0.8;
+      transform: scale(0.98);
+    }
+  }
+  .remark-btn {
+    border: 2rpx solid #e0e1e3; // 浅灰边框
+    background: #ffffff;
+    color: #1f2835;
+  }
+
+  .refund-btn {
+    background: #006aff; // 品牌蓝色
+    color: #ffffff;
+  }
+
+  .checked-all {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: #1f2835;
+    font-size: 34rpx;
+  }
 }
 
 .scan-area {
@@ -616,7 +710,6 @@ export default {
 }
 .expend-view {
   height: 48rpx;
-  background-color: red;
 }
 .tab-container {
   height: 80rpx;
