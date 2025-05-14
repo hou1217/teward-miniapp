@@ -182,13 +182,8 @@
               v-else-if="
                 item.status === 'enable' &&
                   isSiteAmountNotEnough &&
-                  (
-                    ([2, 4, 6].includes(showWhichRechangeMode.mode) && payPriceSite.settlementMode === PAY_TYPE.SPOT) ||
-                    payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY
-                  )(
-                    (payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
-                      payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY
-                  )
+                  (([2, 4, 6].includes(showWhichRechangeMode.mode) && payPriceSite.settlementMode === PAY_TYPE.SPOT) ||
+                    payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
               "
               class="tag-item"
               >无法充值</span
