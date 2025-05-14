@@ -161,7 +161,7 @@
                 hidden:
                   item.status === 'enable' &&
                   isSiteAmountNotEnough &&
-                  ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
+                  (([2, 4, 6].includes(showWhichRechangeMode.mode) && payPriceSite.settlementMode === PAY_TYPE.SPOT) ||
                     payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
               }"
             >
@@ -172,8 +172,8 @@
               v-if="
                 item.status === 'enable' &&
                   (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
-                  isOverdraftSiteAmount &&
-                  isSiteAmountNotEnough
+                  isSiteAmountNotEnough &&
+                  [1, 3, 5].includes(showWhichRechangeMode.mode)
               "
               class="tag-item"
               >不支持</span
@@ -182,8 +182,13 @@
               v-else-if="
                 item.status === 'enable' &&
                   isSiteAmountNotEnough &&
-                  ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
-                    payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
+                  (
+                    ([2, 4, 6].includes(showWhichRechangeMode.mode) && payPriceSite.settlementMode === PAY_TYPE.SPOT) ||
+                    payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY
+                  )(
+                    (payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
+                      payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY
+                  )
               "
               class="tag-item"
               >无法充值</span
@@ -459,22 +464,41 @@ export default {
       return !!payPriceSite.overdraftSiteAmount || false
     },
     showNumTipsOne() {
-      const { numChecked, isSiteAmountNotEnough, payPriceSite, isOverdraftSiteAmount } = this
+      const { numChecked, isSiteAmountNotEnough, payPriceSite, isOverdraftSiteAmount, showWhichRechangeMode } = this
       return !!(
         numChecked &&
         isSiteAmountNotEnough &&
         payPriceSite.settlementMode === PAY_TYPE.SPOT &&
-        isOverdraftSiteAmount
+        [1, 3, 5].includes(showWhichRechangeMode.mode)
       )
     },
     showNumTipsError() {
-      const { numChecked, payPriceSite, isSiteAmountNotEnough, isOverdraftSiteAmount } = this
+      const { numChecked, payPriceSite, isSiteAmountNotEnough, isOverdraftSiteAmount, showWhichRechangeMode } = this
       return !!(
         numChecked &&
         isSiteAmountNotEnough &&
-        ((payPriceSite.settlementMode === PAY_TYPE.SPOT && !isOverdraftSiteAmount) ||
+        (([2, 4, 6].includes(showWhichRechangeMode.mode) && payPriceSite.settlementMode === PAY_TYPE.SPOT) ||
           payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
       )
+    },
+    showWhichRechangeMode() {
+      const { payPriceSite } = this
+      if (payPriceSite.siteRechargeMode === 2) {
+        if (payPriceSite.supportHeadquartersRecharge) {
+          return { mode: 1 }
+        }
+        return { mode: 2 }
+      }
+      if (payPriceSite.siteRechargeMode === 1) {
+        if (payPriceSite.supportHeadquartersRecharge) {
+          return { mode: 3 }
+        }
+        return { mode: 4 }
+      }
+      if (payPriceSite.overdraftSiteAmount) {
+        return { mode: 5 }
+      }
+      return { mode: 6 }
     },
     isWeiXin() {
       return this.platfrom === 'weixin'
@@ -655,7 +679,7 @@ export default {
         item.payType === PAY_TYPE_CHANNEL.PRWALLET &&
         this.isSiteAmountNotEnough &&
         this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
-        this.isOverdraftSiteAmount
+        [1, 3, 5].includes(this.showWhichRechangeMode.mode)
       ) {
         tipsTwo = '网点面单余额不足时，不支持用预付款钱包支付'
         flagTwo = false
@@ -664,7 +688,7 @@ export default {
         item.payType === PAY_TYPE_CHANNEL.WALLET &&
         this.isSiteAmountNotEnough &&
         this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
-        this.isOverdraftSiteAmount
+        [1, 3, 5].includes(this.showWhichRechangeMode.mode)
       ) {
         tipsTwo = '网点面单余额不足时，不支持用管家钱包支付'
         flagTwo = false
@@ -672,7 +696,7 @@ export default {
       if (
         item.status === 'enable' &&
         this.isSiteAmountNotEnough &&
-        ((this.payPriceSite.settlementMode === PAY_TYPE.SPOT && !this.isOverdraftSiteAmount) ||
+        (([2, 4, 6].includes(this.showWhichRechangeMode.mode) && this.payPriceSite.settlementMode === PAY_TYPE.SPOT) ||
           this.payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
       ) {
         const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
@@ -847,17 +871,17 @@ export default {
       if (this.payPriceSite && this.payPriceSite.payTypeList) {
         this.validatePayType(this.payPriceSite.payTypeList)
       }
-      if (
-        this.isSiteAmountNotEnough &&
-        this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
-        this.isOverdraftSiteAmount
-      ) {
-        // this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
-      } else if (this.isSiteAmountNotEnough) {
-        // const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
-        // sheetItem.statusCode = 10003
-        // this.openDialog(10003, sheetItem, true)
-      }
+      // if (
+      //   this.isSiteAmountNotEnough &&
+      //   this.payPriceSite.settlementMode === PAY_TYPE.SPOT &&
+      //   this.isOverdraftSiteAmount
+      // ) {
+      //   // this.showMsgAlert(`网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`)
+      // } else if (this.isSiteAmountNotEnough) {
+      //   // const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
+      //   // sheetItem.statusCode = 10003
+      //   // this.openDialog(10003, sheetItem, true)
+      // }
     },
     // 输入充值单位
     changeNum() {
@@ -1016,6 +1040,7 @@ export default {
           ) {
             isHas = true
             this.payTyper = element.payType
+            // eslint-disable-next-line
             await this.getAmount()
             break
           }
@@ -1042,6 +1067,7 @@ export default {
             ) {
               isHas = true
               this.payTyper = element.payType
+              // eslint-disable-next-line
               await this.getAmount()
               break
             }
@@ -1755,7 +1781,7 @@ export default {
     },
     // 判断item.status === 'enable'时 是否网点余额不足，走逻辑判断支付方式是否可用
     getSiteAmountNotEnoughPayTypeStatus(item) {
-      const { payPriceSite, isSiteAmountNotEnough, isOverdraftSiteAmount } = this
+      const { payPriceSite, isSiteAmountNotEnough, isOverdraftSiteAmount, showWhichRechangeMode } = this
       if (!isSiteAmountNotEnough) return false
       if (
         isSiteAmountNotEnough &&
@@ -1768,8 +1794,8 @@ export default {
 
       if (
         isSiteAmountNotEnough &&
-        isOverdraftSiteAmount &&
         payPriceSite.settlementMode === PAY_TYPE.SPOT &&
+        [1, 3, 5].includes(showWhichRechangeMode.mode) &&
         (item.payType === PAY_TYPE_CHANNEL.ALIPAY || item.payType === PAY_TYPE_CHANNEL.WEIXIN)
       ) {
         return false

@@ -94,11 +94,7 @@ export default {
       billData: {}
     }
   },
-  onUnload() {
-    uni.removeStorage({
-      key: billData
-    })
-  },
+  onUnload() {},
   onLoad(optios) {
     console.log('详情', optios)
     let bill = uni.getStorageSync('billData')

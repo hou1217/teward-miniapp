@@ -195,7 +195,7 @@ export default [
       navigationBarBackgroundColor: '#ffffff',
       navigationBarTextStyle: 'black',
       navigationBarTitleText: '优惠寄账单明细',
-      enablePullDownRefresh: true
+      enablePullDownRefresh: false
     }
   },
   {
