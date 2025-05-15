@@ -84,13 +84,13 @@
             <view class="refund-col-2-header">原因描述 </view>
             <view class="check-input">
               <textarea
-                v-model="subForm.description"
+                v-model="subForm.rejectRemark"
                 type="text"
                 placeholder="请详细描述拒绝原因"
                 placeholder-class="placeHolderclass"
                 maxlength="200"
               />
-              <view class="length-label">{{ subForm.description.length }}/200</view>
+              <view class="length-label">{{ subForm.rejectRemark.length }}/200</view>
             </view>
           </view>
           <view class="refund-col">
@@ -108,6 +108,7 @@
 </template>
 <script>
 import { kdgjUploadMixin } from '@/utils/mixins/kdgjUploadMixin'
+import { approveRefundApi } from '@/api/returnScan/returnScan'
 
 export default {
   mixins: [kdgjUploadMixin],
@@ -134,7 +135,7 @@ export default {
       subForm: {
         fileName: [],
         fileNameUrl: [],
-        description: ''
+        rejectRemark: ''
       }
     }
   },
@@ -169,6 +170,31 @@ export default {
         return
       }
       // Todo 确认接口调用
+      const rsOrderIdList = this.refundData.map(item => item.rsOrderId)
+      approveRefundApi({
+        returnFreight: this.selectType,
+        rsOrderIdList,
+        rejectPicList: this.subForm.fileNameUrl,
+        rejectRemark: this.subForm.rejectRemark
+      }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        if (res.status) {
+          uni.showToast({
+            title: '同意退款成功',
+            icon: 'none',
+            mask: true
+          })
+          this.$emit('success', this.refundData)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
       this.$emit('confirm', this.refundData)
     },
     async upLoadImage(mediaUrl) {

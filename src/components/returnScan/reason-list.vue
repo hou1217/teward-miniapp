@@ -1,11 +1,11 @@
 <template>
   <send-popup
-    ref="reasonList"
+    ref="reasonListPop"
     class="reason-list-pop"
     title="拒绝理由"
     :showClose="true"
     :isMh="true"
-    :zIndex="1120"
+    :zIndex="1130"
     :hasTitleLine="true"
     @close="close"
   >
@@ -15,9 +15,9 @@
           <view class="courier-list">
             <radio-group>
               <view v-for="(item, index) in reasonList" :key="index" class="item">
-                <view class="courier-column" @tap="radioChange(index)">
+                <view class="courier-column" @tap="radioChange(index, item)">
                   <view class="courier-column-left">
-                    <view>{{ item.label }}</view>
+                    <view>{{ item.rejectReasonDesc }}</view>
                   </view>
                   <view class="courier-column-right">
                     <radio
@@ -37,30 +37,55 @@
   </send-popup>
 </template>
 <script>
-const app = getApp()
+import { getRejectReasonApi } from '@/api/returnScan/returnScan'
+
 export default {
   props: {
-    reasonList: {
-      type: Array,
-      default: () => []
+    rsOrderId: {
+      type: String,
+      default: ''
     },
     selectIndex: {
-      type: Number,
-      default: 0
+      type: [Number, String],
+      default: ''
     }
   },
   data() {
-    return {}
+    return {
+      reasonList: [],
+      select: ''
+    }
   },
   computed: {},
   mounted() {
     this.open()
   },
   methods: {
+    getReasonList() {
+      uni.showLoading()
+      getRejectReasonApi({
+        rsOrderId: this.rsOrderId
+      }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        if (res.status) {
+          this.reasonList = res.result || []
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
     open() {
-      console.log('this.printData=======', this.printData)
+      console.log('this.printData=======', this.reasonList)
       this.$nextTick(() => {
-        this.$refs.reasonList.open()
+        this.$refs.reasonListPop.open()
+        this.select = this.selectIndex
+        this.getReasonList()
       })
     },
     close() {
@@ -68,8 +93,12 @@ export default {
         this.$emit('close')
       })
     },
-    radioChange(index) {
-      this.$emit('change', index)
+    radioChange(index, item) {
+      this.select = index
+      this.$emit('change', {
+        index,
+        data: item
+      })
       this.close()
     }
   }

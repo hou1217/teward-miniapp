@@ -32,6 +32,8 @@
   </send-popup>
 </template>
 <script>
+import { saveRemarkApi } from '@/api/returnScan/returnScan'
+
 export default {
   props: {
     refundData: {
@@ -60,8 +62,27 @@ export default {
         })
         return
       }
-      // Todo 确认接口调用
-      this.$emit('confirm', { list: this.refundData, remark: this.subForm.remark })
+      const rsOrderIdList = this.refundData.map(item => item.rsOrderId)
+      saveRemarkApi({
+        rsOrderIdList,
+        remark: this.subForm.remark
+      }).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '修改入库备注信息成功',
+            icon: 'none',
+            mask: true
+          })
+          this.$emit('confirm', { list: this.refundData, remark: this.subForm.remark })
+          // this.$emit('success', this.refundData)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
     },
     open() {
       console.log('this.refundData=======', this.refundData)

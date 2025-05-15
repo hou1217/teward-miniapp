@@ -1,85 +1,97 @@
 <template>
-  <send-popup
-    ref="agreeRefund"
-    class="agree-refund-pop"
-    title="拒绝退款"
-    :showClose="true"
-    :isSafeArea="true"
-    :isMh="true"
-    :zIndex="1120"
-    :hasTitleLine="false"
-    @close="close"
-  >
-    <template slot="content">
-      <view class="content">
-        <scroll-view scroll-y="true" class="scroll-class">
-          <view class="refund-col">
-            <view class="refund-col-left">拒绝理由<text class="red-point">*</text></view>
-            <view class="refund-col-right" @tap="showReasonList">
-              <view class="reason-text" :class="subForm.reason ? '' : 'placeholder'">{{
-                subForm.reason ? subForm.reason : '请选择'
-              }}</view>
-              <image
-                class="right-icon"
-                mode="aspectFit"
-                src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
-              ></image>
-            </view>
-          </view>
-          <view class="refund-col-2">
-            <view class="refund-col-2-header"
-              >上传凭证<text class="red-point">*</text><text class="header-sub">(最多上传5张，最大xx，支持格式xx)</text>
-            </view>
-            <view class="image-wrap">
-              <view v-if="subForm.fileNameUrl.length < 5" class="image-value">
+  <view>
+    <send-popup
+      ref="rejectRefund"
+      class="reject-refund-pop"
+      title="拒绝退款"
+      :showClose="true"
+      :isSafeArea="true"
+      :isMh="true"
+      :zIndex="1120"
+      :hasTitleLine="true"
+      @close="close"
+    >
+      <template slot="content">
+        <view class="content">
+          <scroll-view scroll-y="true" class="scroll-class">
+            <view class="refund-col">
+              <view class="refund-col-left">拒绝理由<text class="red-point">*</text></view>
+              <view class="refund-col-right" @tap="showReasonList">
+                <view class="reason-text" :class="subForm.rejectReasonDesc ? '' : 'placeholder'">{{
+                  subForm.rejectReasonDesc ? subForm.rejectReasonDesc : '请选择'
+                }}</view>
                 <image
-                  class="img"
-                  src="https://fscdn.zto.com/fs8/M04/74/18/CgRUnWbNLueAFjDfAAAE9FmDTI0833.png"
+                  class="right-icon"
                   mode="aspectFit"
-                  @tap.stop.prevent="handleChooseImage"
-                />
-              </view>
-              <view v-for="(item, index) in subForm.fileNameUrl" :key="index" class="image-value">
-                <image
-                  class="close-img"
-                  src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
-                  @tap="onDeleteImage(index)"
+                  src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
                 ></image>
-                <image class="img" :src="item" mode="aspectFit" @tap="prevImages(0, [item])" />
               </view>
             </view>
-          </view>
-          <view class="refund-col-2">
-            <view class="refund-col-2-header">原因描述 </view>
-            <view class="check-input">
-              <textarea
-                v-model="subForm.description"
-                type="text"
-                placeholder="请详细描述拒绝原因"
-                placeholder-class="placeHolderclass"
-                maxlength="200"
-              />
-              <view class="length-label">{{ subForm.description.length }}/200</view>
+            <view class="refund-col-2">
+              <view class="refund-col-2-header"
+                >上传凭证<text v-if="selectReason && selectReason.requiredRejectImage" class="red-point">*</text
+                ><text class="header-sub">(最多上传5张，最大xx，支持格式xx)</text>
+              </view>
+              <view class="image-wrap">
+                <view v-if="subForm.fileNameUrl.length < 5" class="image-value">
+                  <image
+                    class="img"
+                    src="https://fscdn.zto.com/fs8/M04/74/18/CgRUnWbNLueAFjDfAAAE9FmDTI0833.png"
+                    mode="aspectFit"
+                    @tap.stop.prevent="handleChooseImage"
+                  />
+                </view>
+                <view v-for="(item, index) in subForm.fileNameUrl" :key="index" class="image-value">
+                  <image
+                    class="close-img"
+                    src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
+                    @tap="onDeleteImage(index)"
+                  ></image>
+                  <image class="img" :src="item" mode="aspectFit" @tap="prevImages(0, [item])" />
+                </view>
+              </view>
             </view>
+            <view class="refund-col-2">
+              <view class="refund-col-2-header"
+                >原因描述<text v-if="selectReason && selectReason.requiredRejectRemark" class="red-point">*</text></view
+              >
+              <view class="check-input">
+                <textarea
+                  v-model="subForm.rejectRemark"
+                  type="text"
+                  placeholder="请详细描述拒绝原因"
+                  placeholder-class="placeHolderclass"
+                  maxlength="200"
+                />
+                <view class="length-label">{{ subForm.rejectRemark.length }}/200</view>
+              </view>
+            </view>
+          </scroll-view>
+          <view class="btn-list">
+            <view class="sure-btn" @tap="sureSubmit">提交</view>
           </view>
-        </scroll-view>
-        <view class="btn-list">
-          <view class="sure-btn" @tap="sureRefund">提交</view>
         </view>
-      </view>
-    </template>
-    <reason-list-pop v-if="reasonListVisible" @closed="closeReasonList" />
-  </send-popup>
+      </template>
+    </send-popup>
+    <reason-list-pop
+      v-if="reasonListVisible"
+      :select-index="selectIndex"
+      :rs-order-id="rsOrderId"
+      @closed="closeReasonList"
+      @change="changeReasonHandle"
+    />
+  </view>
 </template>
 <script>
 import { kdgjUploadMixin } from '@/utils/mixins/kdgjUploadMixin'
 import reasonListPop from '@/components/returnScan/reason-list.vue'
+import { rejectRefundApi } from '@/api/returnScan/returnScan'
 
 export default {
-  mixins: [kdgjUploadMixin],
   components: {
     reasonListPop
   },
+  mixins: [kdgjUploadMixin],
   props: {
     refundData: {
       type: Array,
@@ -91,41 +103,48 @@ export default {
       subForm: {
         fileName: [],
         fileNameUrl: [],
-        description: '',
-        reason: 'asdasdasdasdasdasdasdasdasdasdasdasdasdasdasdasdasdasdsdfdsfsgsdfg'
+        rejectRemark: '',
+        rejectReasonCode: '',
+        rejectReasonDesc: ''
       },
-      reasonListVisible: false
+      reasonListVisible: false,
+      selectIndex: '',
+      selectReason: null,
+      rsOrderId: ''
     }
   },
-  computed: {
-    calIsBatch() {
-      return this.refundData.length > 1
-    },
-    calRefundMoney() {
-      if (!this.refundData || this.refundData.length < 2) return
-      return this.refundData.reduce((sum, e) => sum + Number(e.refundMoney || 0), 0)
-    }
-  },
+  computed: {},
   mounted() {
     this.open()
   },
   methods: {
+    changeReasonHandle(e) {
+      console.log('changeReasonHandle===>', e)
+      this.selectIndex = e.index
+      this.selectReason = e.data
+      this.subForm.rejectRemark = e.data.rejectReasonDefault
+      this.subForm.rejectReasonCode = e.data.rejectReasonCode
+      this.subForm.rejectReasonDesc = e.data.rejectReasonDesc
+    },
     closeReasonList() {
       this.reasonListVisible = false
     },
     showReasonList() {
       this.reasonListVisible = true
     },
-    sureRefund() {
-      if (!this.selectType) {
+    sureSubmit() {
+      if (!this.subForm.rejectRemark && this.selectReason.requiredRejectRemark) {
         uni.showToast({
-          title: '请选择退货运费类型',
+          title: '请输入拒绝原因描述',
           icon: 'none',
           mask: true
         })
         return
       }
-      if (this.selectType === 2 && (!this.subForm.fileNameUrl || this.subForm.fileNameUrl.length === 0)) {
+      if (
+        (!this.subForm.fileNameUrl || this.subForm.fileNameUrl.length === 0) &&
+        this.selectReason.requiredRejectImage
+      ) {
         uni.showToast({
           title: '请上传凭证',
           icon: 'none',
@@ -133,8 +152,33 @@ export default {
         })
         return
       }
+      uni.showLoading()
       // Todo 确认接口调用
-      this.$emit('confirm', this.refundData)
+      rejectRefundApi({
+        rejectPicList: this.subForm.fileNameUrl || [],
+        rejectRemark: this.subForm.rejectRemark,
+        rejectReasonDesc: this.subForm.rejectReasonDesc,
+        rejectReasonCode: this.subForm.rejectReasonCode,
+        rsOrderId: this.rsOrderId
+      }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        if (res.status) {
+          uni.showToast({
+            title: '拒绝退款成功',
+            icon: 'none',
+            mask: true
+          })
+          this.$emit('success', this.refundData)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
     },
     async upLoadImage(mediaUrl) {
       console.log('mediaUrl', mediaUrl)
@@ -204,16 +248,11 @@ export default {
       this.subForm.fileNameUrl.splice(index, 1)
       console.log('this.subForm=============', this.subForm)
     },
-    selectRadioHandle(item) {
-      this.selectType = item.value
-    },
-    closeTips() {
-      this.showTips = false
-    },
     open() {
       console.log('this.refundData=======', this.refundData)
       this.$nextTick(() => {
-        this.$refs.agreeRefund.open()
+        this.rsOrderId = this.refundData[0]?.rsOrderId || ''
+        this.$refs.rejectRefund.open()
       })
     },
     close() {
@@ -344,7 +383,7 @@ export default {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-        max-width: 540rpx;
+        max-width: 500rpx;
         &.placeholder {
           color: rgba(0, 0, 0, 0.4);
         }
