@@ -5,7 +5,8 @@ export const PLATFORM_BTN_OPTIONS = [
   },
   {
     platform: 'LuBan',
-    footerBtns: ['refund', 'remark', 'clear']
+    footerBtns: ['refund', 'remark', 'clear'],
+    btn: ['refund']
   },
   {
     platform: 'TaoBao',
@@ -17,15 +18,18 @@ export const PLATFORM_BTN_OPTIONS = [
   },
   {
     platform: 'KuaiShou',
-    footerBtns: ['remark', 'clear']
+    footerBtns: ['remark', 'clear'],
+    btn: ['refund', 'agree']
   },
   {
     platform: 'XiaoHongShu',
-    footerBtns: ['refund', 'remark', 'clear']
+    footerBtns: ['refund', 'remark', 'clear'],
+    btn: ['refund']
   },
   {
     platform: 'Vdian',
-    footerBtns: ['refund', 'remark', 'clear']
+    footerBtns: ['refund', 'remark', 'clear'],
+    btn: ['refund']
   },
   {
     platform: 'ALi1688',

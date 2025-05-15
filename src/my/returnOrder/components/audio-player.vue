@@ -8,7 +8,9 @@ const audioMap = {
   success: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Right.wav',
   error: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Wrong.wav',
   repeat: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Repeat.wav',
-  noFind: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/未找到售后单.mp3'
+  noFind: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/未找到售后单.mp3',
+  registered:
+    'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/已登记.mp3 这个是已登记的语音.mp3'
   // 更多场景...
 }
 
@@ -22,7 +24,7 @@ export default {
     autoPlay: {
       // 是否自动播放
       type: Boolean,
-      default: false
+      default: true
     },
     loop: {
       // 循环播放
@@ -87,7 +89,7 @@ export default {
     play() {
       if (!this.innerAudio) this.initAudio()
       console.log(this.currentUrl, '音频资源')
-      this.innerAudio.src = 'https://web-ext-storage.dcloud.net.cn/uni-app/ForElise.mp3'
+      this.innerAudio.src = this.currentUrl
       this.innerAudio.play()
     },
 

@@ -48,13 +48,18 @@
     <!-- 底部操作栏 -->
     <view class="action-bar">
       <text class="refund-amount">退款金额：￥322.34</text>
-      <view class="refuse-btn" @click="handleRefuse">
+      <view v-if="btns.includes('agree')" class="refuse-btn" @click="handleRefuse">
+        <text class="btn-text">同意退款</text>
+      </view>
+      <view v-if="btns.includes('refund')" class="refuse-btn" @click="handleRefuse">
         <text class="btn-text">拒绝退款</text>
       </view>
     </view>
   </view>
 </template>
 <script>
+import { PLATFORM_BTN_OPTIONS } from '../constant'
+
 export default {
   props: {
     item: {
@@ -67,9 +72,18 @@ export default {
     }
   },
   data() {
-    return {}
+    return {
+      PLATFORM_BTN_OPTIONS
+    }
   },
   computed: {
+    btns() {
+      const btns = this.PLATFORM_BTN_OPTIONS.find(item => item.platform === this.item.platformId)
+      if (btns && btns.btn) {
+        return btns.btn
+      }
+      return []
+    },
     splitNumber(splitFromEnd = 4) {
       if (!this.item.aftersaleId) {
         return {

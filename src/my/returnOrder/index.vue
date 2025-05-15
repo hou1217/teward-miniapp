@@ -14,8 +14,8 @@
         @error="error"
         @scancode="onScanCode"
       ></camera>
-      <cover-view class="action-buttons">
-        <cover-view class="act-btn-view"
+      <cover-view v-if="!searchModalVisible" class="action-buttons">
+        <cover-view class="act-btn-view" @tap="searchModalVisible = true"
           ><cover-image
             class="act-btn"
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
@@ -29,7 +29,7 @@
       </cover-view>
     </view>
     <view
-      v-if="showModal"
+      v-if="showOrderModal"
       class="custom-modal"
       :style="{
         transform: `translateY(${translateY})`,
@@ -82,7 +82,7 @@
       <text class="scan-text">正在扫描125****3453账号下的退货单</text>
 
       <!-- 清空按钮 -->
-      <view class="clear-btn" @click="handleClear">
+      <view class="clear-btn" @click="handleClearAllData">
         <text>清空</text>
       </view>
     </view>
@@ -103,6 +103,15 @@
         <view v-if="footerBtns.includes('refund')" class="btn refund-btn" @click="batchApprove">同意退款</view>
       </view>
     </view>
+    <cutom-modal ref="customModal" :modalContent="modalContent" @cancel="onCancel"></cutom-modal>
+    <search-order-modal
+      ref="searchOrderModal"
+      :visible="searchModalVisible"
+      @confirm="onsearchConfirm"
+      @cancel="onsearchCancel"
+    ></search-order-modal>
+    <audio-player ref="AudioPlayer"></audio-player>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -113,7 +122,10 @@ import empty from './components/empty'
 import bindShop from './components/bindShop'
 import { PLATFORM_BTN_OPTIONS } from './constant'
 import itemView from './components/itemView'
-import AudioPlayer from './components/audio-player'
+import audioPlayer from './components/audio-player'
+import cutomModal from './components/customModal.vue'
+import searchOrderModal from './components/searchOrderModal.vue'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const EXPAND_HEIGHT = 48
 const TAB_HEIGHT = 88
@@ -128,7 +140,10 @@ export default {
     empty,
     bindShop,
     itemView,
-    AudioPlayer
+    audioPlayer,
+    cutomModal,
+    searchOrderModal,
+    PrivacyPop
   },
   data() {
     return {
@@ -140,11 +155,14 @@ export default {
       SHOW_HEIGHT,
       ORDER_REGEX,
       from: null,
+      stopScan: false,
+      searchModalVisible: false,
       checkedAll: false,
       isBindShop: true,
       contentHeight: 400,
+      modalContent: '',
       cachedCheckedNum: 0,
-      showModal: true,
+      showOrderModal: true,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
@@ -158,12 +176,47 @@ export default {
       bottom: '128rpx',
       list: [
         {
+          platformId: 'KuaiShou',
+          platformName: '快手',
+          data: [
+            {
+              id: 1,
+              checked: false,
+              platformId: 'KuaiShou',
+              platformName: '淘宝',
+              aftersaleId: '78900048622680',
+              productName: '夏季圆领印花男装情侣装',
+              afterSaleNo: '29621204469',
+              status: '待商家确认收货',
+              amount: '￥9.00',
+              reason: '商品买贵了或降价',
+              platform: 'pdd',
+              isNew: true
+            },
+            {
+              id: 1,
+              checked: false,
+              platformId: 'KuaiShou',
+              platformName: '淘宝',
+              aftersaleId: '78900048622680',
+              productName: '夏季圆领印花男装情侣装',
+              afterSaleNo: '29621204469',
+              status: '待商家确认收货',
+              amount: '￥9.00',
+              reason: '商品买贵了或降价',
+              platform: 'pdd',
+              isNew: true
+            }
+          ]
+        },
+        {
           platformId: '32321321',
           platformName: 'dds',
           data: [
             {
               id: 1,
               checked: false,
+              rsOrderId: 1,
               platformId: 'taobao',
               platformName: '淘宝',
               aftersaleId: '78900048622680',
@@ -178,6 +231,7 @@ export default {
             {
               id: 1,
               checked: false,
+              rsOrderId: 2,
               platformId: 'taobao',
               platformName: '淘宝',
               aftersaleId: '78900048622680',
@@ -237,8 +291,35 @@ export default {
       return []
     }
   },
+  watch: {
+    searchModalVisible(val) {
+      if (val) {
+        this.stopRecord()
+        this.stopScan = true
+      } else {
+        this.stopScan = false
+        this.startRecord()
+      }
+    },
+    drawerPosition(val) {
+      if (val == 0) {
+        this.stopScan = true
+      } else {
+        this.stopScan = false
+      }
+    },
+    list: {
+      handler(val) {
+        if (val.length === 0) {
+        }
+      },
+      immediate: true,
+      deep: true
+    }
+  },
   mounted() {
-    this.cameraContext = uni.createCameraContext(this)
+    this.initCamera()
+    console.log(this.cameraContext, '====')
     this.calculateContentHeight()
     if (this.$refs.customNavBar) {
       this.marginTop = this.$refs.customNavBar.totalNavHeight || 128
@@ -250,13 +331,6 @@ export default {
       this.qrUrl = options.qrUrl
       this.queryBindShop()
     }
-    const innerAudioContext = uni.createInnerAudioContext()
-    innerAudioContext.autoplay = true
-    innerAudioContext.src = 'https://web-ext-storage.dcloud.net.cn/uni-app/ForElise.mp3'
-    innerAudioContext.onError(() => {
-      console.log('errrrr, 111')
-    })
-    innerAudioContext.play()
 
     const param = {
       id: 1,
@@ -292,11 +366,20 @@ export default {
   methods: {
     async queryData(code) {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
+      console.log('接口saveOrderApi==》', res)
       if (res && res.status) {
+        // isNew if (data.isNew) {
+        const scene = res.result.isNew ? 'success' : 'registered'
+        this.onAudioPlay(scene)
+        // 播报已登记；扫描失败提示音使用收件扫描的提示音 registered
+      } else {
+        // 播报未查询到售后单的提示音：未找到售后单 noFind
+        this.onAudioPlay('noFind')
       }
       return {
         id: 1,
         checked: false,
+        rsOrderId: 3,
         platformId: 'taobao',
         platformName: '淘宝',
         aftersaleId: '78900048622680',
@@ -331,7 +414,19 @@ export default {
       }
     },
     //  清空
-
+    handleClearAllData() {
+      const that = this
+      uni.showModal({
+        content: '清空全部退货单不可恢复，确认清空吗？',
+        cancelText: '取消',
+        confirmText: '清空',
+        success(res) {
+          if (res.confirm) {
+            that.clearList()
+          }
+        }
+      })
+    },
     // 批量同意退款
     batchApprove() {
       const selectedItems = this.getSelectedList()
@@ -340,6 +435,32 @@ export default {
         title: '确认处理',
         content: `确定要处理选中的${selectedItems.length}个退款单吗？`
       })
+      this.removeItemsByRsOrderId()
+    },
+    onsearchCancel() {
+      this.searchModalVisible = false
+    },
+
+    removeItemsByRsOrderId(ids) {
+      // 1. 将目标ID数组转为Set提高查询效率
+      const targetIds = new Set(ids)
+
+      // 2. 创建新数组避免直接修改原数据
+      this.list.forEach(platform => {
+        // 3. 过滤当前平台的数据
+        const filteredData = platform.data.filter(item => {
+          // 4. 只处理包含rsOrderId的项
+          if ('rsOrderId' in item) {
+            return !targetIds.has(item.rsOrderId)
+          }
+          return true // 保留没有rsOrderId的项
+        })
+
+        // 5. 返回更新后的平台数据
+        this.$set(this.list, 'data', filteredData)
+      })
+
+      // return newList
     },
     handlePlay(scene) {
       console.log('开始播放:', scene)
@@ -478,6 +599,7 @@ export default {
 
     async onScanCode(e) {
       console.log(e, '扫码======')
+      if (this.stopScan) return
       if (this.drawerPosition === 1) return
       // 防抖判断（3秒内不重复处理）
       const now = Date.now()
@@ -499,17 +621,27 @@ export default {
         const isExist = this.allList.find(item => item.returnBillCode === code)
         if (isExist) {
           // 播报重复语音播报 repeat
-
+          this.onAudioPlay('repeat')
           return
         }
         const data = await this.queryData(code)
         if (!data) {
           // 播报未查询到售后单的提示音：未找到售后单 noFind
+          this.onAudioPlay('noFind')
+          uni.showModal({
+            title: '未查询到关联的售后单',
+            content: '请核对退货快递单号或买家核对',
+            showCancel: false,
+            confirmText: '我知道了',
+            success() {}
+          })
+          return
         }
-        if (data.isNew) {
-          // 播报已登记；扫描失败提示音使用收件扫描的提示音
-        }
+
         this.addToList(data)
+        if (data.platformId !== this.curPlatform) {
+          this.changePlatform('all')
+        }
       } catch (err) {
         uni.showToast({ title: '扫码失败', icon: 'none' })
       } finally {
@@ -638,13 +770,33 @@ export default {
         }
       })
     },
+    onAudioPlay(scene) {
+      this.$refs.AudioPlayer.loadAudio(scene)
+    },
+    initCamera() {
+      this.cameraContext = uni.createCameraContext(this)
+    },
+    // 开始扫码
+    startScan() {
+      this.isScanning = true
+      // 启动扫码监听
+      this.cameraContext.startScan({
+        onlyFromCamera: true, // 仅相机扫码
+        success: () => console.log('扫码已启动'),
+        fail: err => console.error('启动失败:', err)
+      })
+    },
 
-    pauseCamera() {
-      this.cameraContext.stop()
+    // 停止扫码
+    stopScan() {
+      this.isScanning = false
+      // 停止扫码监听
+      this.cameraContext.stopScan({
+        success: () => console.log('扫码已停止'),
+        fail: err => console.error('停止失败:', err)
+      })
     },
-    resumeCamera() {
-      this.cameraContext.start()
-    },
+
     // 封装带防抖的弹窗方法
     showScanResultModal(code) {
       return new Promise((resolve, reject) => {
@@ -659,15 +811,14 @@ export default {
     },
 
     // 手动输入防抖
-    handleConfirm() {
-      if (!this.aftersaleId) return
+    onsearchConfirm(orderCode) {
+      if (!this.orderCode) return
 
       // 复用扫码防抖逻辑
       if (this.isScanning) return
       this.isScanning = true
 
-      this.addToList(this.aftersaleId)
-      this.aftersaleId = ''
+      this.queryData(orderCode)
 
       setTimeout(() => {
         this.isScanning = false
@@ -873,6 +1024,7 @@ export default {
   height: 48rpx;
 }
 .tab-container {
+  width: 100vw;
   height: 80rpx;
   box-sizing: border-box;
   display: flex;
