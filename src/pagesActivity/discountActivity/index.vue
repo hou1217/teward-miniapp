@@ -119,6 +119,7 @@ export default {
     applyDiscountBillActivity() {
       applyDiscountBillActivityApi({}).then(res => {
         if (res.status) {
+          getApp().globalData.zcatTrack(`参与此次活动成功`)
           uni.showToast({
             title: '提交成功',
             icon: 'success',
@@ -131,6 +132,7 @@ export default {
             url: '/pagesActivity/freightRecharge/index?from=apply'
           })
         } else {
+          getApp().globalData.zcatTrack(`参与此次活动失败`, res.message)
           this.show(res.message, 'error')
         }
       })
@@ -139,6 +141,7 @@ export default {
       try {
         const res = await cancelDiscountBillActivityApi({})
         if (res.status) {
+          getApp().globalData.zcatTrack(`取消参与该活动`)
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
           }, 500)
@@ -159,6 +162,7 @@ export default {
         confirmColor: '#3B95FA',
         success(res) {
           if (res.confirm) {
+            getApp().globalData.zcatTrack(`参与此次活动`)
             that.applyDiscountBillActivity()
           }
         }
