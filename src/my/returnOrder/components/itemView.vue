@@ -48,10 +48,10 @@
     <!-- 底部操作栏 -->
     <view class="action-bar">
       <text class="refund-amount">退款金额：￥322.34</text>
-      <view v-if="btns.includes('agree')" class="refuse-btn" @click="handleRefuse">
+      <view v-if="btns.includes('agree') && item.aftersaleStatus == 5" class="refuse-btn" @click="handleRefuse">
         <text class="btn-text">同意退款</text>
       </view>
-      <view v-if="btns.includes('refund')" class="refuse-btn" @click="handleRefuse">
+      <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="handleRefuse">
         <text class="btn-text">拒绝退款</text>
       </view>
     </view>

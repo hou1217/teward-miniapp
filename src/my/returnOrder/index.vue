@@ -112,6 +112,7 @@
     ></search-order-modal>
     <audio-player ref="AudioPlayer"></audio-player>
     <privacy-pop></privacy-pop>
+    <good-list-modal :visible="true"></good-list-modal>
   </view>
 </template>
 
@@ -126,6 +127,7 @@ import audioPlayer from './components/audio-player'
 import cutomModal from './components/customModal.vue'
 import searchOrderModal from './components/searchOrderModal.vue'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import goodListModal from './components/goodListModal.vue'
 
 const EXPAND_HEIGHT = 48
 const TAB_HEIGHT = 88
@@ -143,7 +145,8 @@ export default {
     audioPlayer,
     cutomModal,
     searchOrderModal,
-    PrivacyPop
+    PrivacyPop,
+    goodListModal
   },
   data() {
     return {
@@ -360,7 +363,7 @@ export default {
   },
   onUnload() {
     // 页面卸载时清空数据
-    this.clearList()
+    this.destoryList()
     console.log('页面卸载，已清空数据')
   },
   methods: {
@@ -422,7 +425,7 @@ export default {
         confirmText: '清空',
         success(res) {
           if (res.confirm) {
-            that.clearList()
+            that.destoryList()
           }
         }
       })
@@ -435,10 +438,43 @@ export default {
         title: '确认处理',
         content: `确定要处理选中的${selectedItems.length}个退款单吗？`
       })
-      this.removeItemsByRsOrderId()
-    },
-    onsearchCancel() {
-      this.searchModalVisible = false
+      const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
+      const selectedItemsNew =
+        selectedItems.filter(item => {
+          if (item.platformId && !filterPlat.includes(item.platformId) && item.aftersaleStatus == 5) {
+            return item
+          }
+        }) || []
+
+      if (filterPlat.includes(this.curPlatform) || selectedItems.length == selectedItemsNew.length) {
+        uni.showModal({
+          title: '提示',
+          constnet: '当前勾选的订单来自淘宝、1688、快手或不符合退款条件，暂不支持批量同意退款操作',
+          confirmText: '我知道了',
+          showCancel: false,
+          success(res) {}
+        })
+        return
+      }
+      if (selectedItemsNew.length > 20) {
+        uni.showToast({
+          title: '批量同意退款最多支持20单',
+          icon: 'none'
+        })
+        return
+      }
+      uni.showModal({
+        title: '提示',
+        constnet: `系统已过滤淘宝、1688、快手平台以及售后状态不支持同意退款售后单，已剔除${selectedItems.length -
+          selectedItemsNew.length}单，剩余${selectedItemsNew.length}单`,
+        cancelText: '取消',
+        confirmText: '继续处理',
+        success(res) {
+          if (res.confirm) {
+            // 弹出批量同意退款弹窗
+          }
+        }
+      })
     },
 
     removeItemsByRsOrderId(ids) {
@@ -558,7 +594,7 @@ export default {
     // 获取选中数据方法
     getSelectedList() {
       // 1. 过滤出已选中的退货单
-      const selectedItems = this.returnList.filter(item => item.checked)
+      const selectedItems = this.returnList.filter(item => item.checked) || []
 
       // 2. 有效性检查
       if (selectedItems.length === 0) {
@@ -654,12 +690,13 @@ export default {
       this.curPlatform = item.platformId
       this.checkedAll = false
     },
-    clearList() {
+    destoryList() {
       this.list = []
 
       uni.removeStorageSync('tempList')
       uni.removeStorageSync('checkedPlatform')
     },
+    // 数据持久化====
     saveData() {
       // 2. 全局变量
       getApp().globalData.tempList = this.list
@@ -714,7 +751,9 @@ export default {
       this.touchStartY = e.touches[0].pageY
       this.isDragging = true
     },
-
+    onsearchCancel() {
+      this.searchModalVisible = false
+    },
     onPageBack(cb) {
       const that = this
       uni.showModal({
@@ -724,7 +763,7 @@ export default {
         confirmText: '确定',
         success(res) {
           if (res.confirm) {
-            that.clearList()
+            that.destoryList()
             cb(true)
           }
         }
