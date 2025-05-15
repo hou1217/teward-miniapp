@@ -18,8 +18,10 @@
         />
         暂不参与</view
       >
-      <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>
-      <view v-if="!inDiscountBillActivity" class="applybtn" type="primary" @click="onApplication">立即参与</view>
+      <!--      <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>-->
+      <view v-if="!inDiscountBillActivity" class="applybtn only-btn" type="primary" @click="onApplication"
+        >立即参与</view
+      >
 
       <view
         v-if="inDiscountBillActivity"
@@ -288,6 +290,9 @@ export default {
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
       &.small {
         width: 270rpx;
+      }
+      &.only-btn {
+        width: 686rpx;
       }
     }
   }
