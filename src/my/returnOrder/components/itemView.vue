@@ -60,6 +60,10 @@ export default {
     item: {
       type: Object,
       default: null
+    },
+    curPlatform: {
+      type: String,
+      default: ''
     }
   },
   data() {

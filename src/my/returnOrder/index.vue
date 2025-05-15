@@ -15,22 +15,18 @@
         @scancode="onScanCode"
       ></camera>
       <cover-view class="action-buttons">
-        <view class="act-btn-view"
-          ><img
+        <cover-view class="act-btn-view"
+          ><cover-image
             class="act-btn"
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
-        /></view>
-        <view class="act-btn-view" @tap="toggleTorch">
-          <img
+        /></cover-view>
+        <cover-view class="act-btn-view" @tap="toggleTorch">
+          <cover-image
             class="act-btn"
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:816e86b2a1eb4825acef21cd37ffcdd6.png"
           />
-        </view>
+        </cover-view>
       </cover-view>
-      <view class="input-row">
-        <input v-model="aftersaleId" placeholder="手动输入退货运单号" />
-        <view @tap="handleConfirm">确定</view>
-      </view>
     </view>
     <view
       v-if="showModal"
@@ -74,13 +70,14 @@
             v-for="(item, index) in returnList"
             :key="index"
             :item="item"
+            :curPlatform="curPlatform"
             @onChecked="onCheckboxChange"
           ></item-view>
         </scroll-view>
       </view>
     </view>
     <!-- 底部操作 -->
-    <view class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
+    <view v-if="footerBtns.includes('clear')" class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
       <!-- 扫描状态文字 -->
       <text class="scan-text">正在扫描125****3453账号下的退货单</text>
 
@@ -90,7 +87,7 @@
       </view>
     </view>
     <view v-if="list.length" class="footer">
-      <view class="checked-all" @tap="onCheckedAll">
+      <view class="checked-all" @click="onCheckedAll(item)">
         <img
           class="checked-icon"
           :src="
@@ -98,33 +95,40 @@
               ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:30822eb4483b4dbeafe91a879051f8a7.png'
               : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
           "
-          @click="onCheckedAll(item)"
         />全选({{ checkedNum }})
       </view>
-      <view v-if="footerBtns.includes('remark')" class="btn remark-btn">入库备注</view>
-      <view v-if="footerBtns.includes('refund')" class="btn refund-btn">同意退款</view>
+      <view class="btn-container">
+        <view v-if="footerBtns.includes('toOperate')" class="btn toOperate-btn">因平台功能限制 请前往商家后台退款</view>
+        <view v-if="footerBtns.includes('remark')" class="btn remark-btn">入库备注</view>
+        <view v-if="footerBtns.includes('refund')" class="btn refund-btn" @click="batchApprove">同意退款</view>
+      </view>
     </view>
   </view>
 </template>
 
 <script>
-import { saveOrderApi } from '@/api/orderWay/orderWay'
+import { saveOrderApi, bindQrApi, getBindQrApi } from '@/api/orderWay/orderWay'
 import customTop from './components/custom-top'
 import empty from './components/empty'
 import bindShop from './components/bindShop'
 import { PLATFORM_BTN_OPTIONS } from './constant'
 import itemView from './components/itemView'
+import AudioPlayer from './components/audio-player'
 
 const EXPAND_HEIGHT = 48
 const TAB_HEIGHT = 88
 const CLEAR_HEIGHT = 64
+const SHOW_HEIGHT = 90
+const HIDE_HEIGHT = 50
+const ORDER_REGEX = /^[A-Za-z0-9]{10,20}$/
 
 export default {
   components: {
     customTop,
     empty,
     bindShop,
-    itemView
+    itemView,
+    AudioPlayer
   },
   data() {
     return {
@@ -132,6 +136,9 @@ export default {
       TAB_HEIGHT,
       CLEAR_HEIGHT,
       PLATFORM_BTN_OPTIONS,
+      HIDE_HEIGHT,
+      SHOW_HEIGHT,
+      ORDER_REGEX,
       from: null,
       checkedAll: false,
       isBindShop: true,
@@ -149,15 +156,57 @@ export default {
       aftersaleId: '',
       curPlatform: 'all',
       bottom: '128rpx',
-      list: [],
+      list: [
+        {
+          platformId: '32321321',
+          platformName: 'dds',
+          data: [
+            {
+              id: 1,
+              checked: false,
+              platformId: 'taobao',
+              platformName: '淘宝',
+              aftersaleId: '78900048622680',
+              productName: '夏季圆领印花男装情侣装',
+              afterSaleNo: '29621204469',
+              status: '待商家确认收货',
+              amount: '￥9.00',
+              reason: '商品买贵了或降价',
+              platform: 'pdd',
+              isNew: true
+            },
+            {
+              id: 1,
+              checked: false,
+              platformId: 'taobao',
+              platformName: '淘宝',
+              aftersaleId: '78900048622680',
+              productName: '夏季圆领印花男装情侣装',
+              afterSaleNo: '29621204469',
+              status: '待商家确认收货',
+              amount: '￥9.00',
+              reason: '商品买贵了或降价',
+              platform: 'pdd',
+              isNew: true
+            }
+          ]
+        }
+      ],
       allList: [],
       touchStartY: 0, // 触摸起始Y坐标
       drawerPosition: 0, // 当前抽屉位置（0=收起状态，1=展开状态）
-      translateY: '50vh', // 当前Y轴位移
-      drawerHeight: 50 // 抽屉高度，单位vh
+      translateY: `${HIDE_HEIGHT}vh`, // 当前Y轴位移
+      drawerHeight: HIDE_HEIGHT, // 抽屉高度，单位vh
+      qrUrl: '',
+      scanUser: {}
     }
   },
   computed: {
+    //
+    // checkedAll() {
+    //   if (!this.returnList.length) return false
+    //   return this.returnList.every(item => item.checked)
+    // },
     checkedNum() {
       // 使用缓存优化计算性能
       if (!this.returnList || this.returnList.length === 0) return 0
@@ -179,6 +228,7 @@ export default {
       }
       return []
     },
+
     footerBtns() {
       const btns = this.PLATFORM_BTN_OPTIONS.find(item => item.platform === this.curPlatform)
       if (btns) {
@@ -196,7 +246,18 @@ export default {
   },
   onLoad(options) {
     // 启动时尝试加载缓存
-    this.queryBindShop()
+    if (getApp().globalData.scene == '1011') {
+      this.qrUrl = options.qrUrl
+      this.queryBindShop()
+    }
+    const innerAudioContext = uni.createInnerAudioContext()
+    innerAudioContext.autoplay = true
+    innerAudioContext.src = 'https://web-ext-storage.dcloud.net.cn/uni-app/ForElise.mp3'
+    innerAudioContext.onError(() => {
+      console.log('errrrr, 111')
+    })
+    innerAudioContext.play()
+
     const param = {
       id: 1,
       checked: false,
@@ -214,8 +275,11 @@ export default {
     this.addToList(param)
   },
   onShow() {
+    // 检查相机权限
     this.checkAuth()
+    /// mock
     this.getData()
+    this.queryBindShop()
   },
   onHide() {
     this.saveData()
@@ -226,8 +290,8 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
-    async queryData() {
-      const res = await saveOrderApi({})
+    async queryData(code) {
+      const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
       if (res && res.status) {
       }
       return {
@@ -245,34 +309,95 @@ export default {
         isNew: true
       }
     },
-    queryBindShop() {
-      this.isBindShop = true
-      if (!this.isBindShop) {
-        this.handleOPenview()
+    // 获取绑定
+    async queryBindShop() {
+      const res1 = await getBindQrApi({})
+      if (res1 && res1.status) {
+        this.isBindShop = !!res1.result
+        if (!res1.result) {
+          const res2 = await bindQrApi({ qrUrl: this.qrUrl })
+          if (res2 && res2.status && res2.result) {
+            this.scanUser = res2.result.scanMan
+          }
+          return
+        }
+        this.scanUser = res1.result.scanMan
+      } else {
+        // 接口报错
+        uni.showToast({
+          title: res1.message,
+          icon: 'none'
+        })
       }
+    },
+    //  清空
+
+    // 批量同意退款
+    batchApprove() {
+      const selectedItems = this.getSelectedList()
+      if (!selectedItems.length) return
+      uni.showModal({
+        title: '确认处理',
+        content: `确定要处理选中的${selectedItems.length}个退款单吗？`
+      })
+    },
+    handlePlay(scene) {
+      console.log('开始播放:', scene)
+    },
+    handleEnd(scene) {
+      console.log('播放结束:', scene)
     },
     expandModal() {
       this.translateY = '0vh'
       this.drawerPosition = 1
-      this.drawerHeight = 90
+      this.drawerHeight = this.SHOW_HEIGHT
     },
     closeModal() {
       // 下拉超过阈值，回到半屏状态
-      this.translateY = '50vh'
+      this.translateY = `${this.HIDE_HEIGHT}vh`
       this.drawerPosition = 0
-      //  this.drawerHeight = 50
+      this.drawerHeight = this.HIDE_HEIGHT
     },
-    countData() {
-      let total = []
-      for (let i = 0; i < this.list.length; i++) {
-        if (this.list[i] && this.list[i].data) {
-          total = [...total, ...this.list[i].data]
+
+    // 全选/反选方法
+    onCheckedAll() {
+      const isAllChecked = !this.checkedAll
+
+      // 根据当前平台模式处理数据
+      if (this.curPlatform === 'all') {
+        // 处理全部平台数据
+        this.allList = this.allList.map(item => ({
+          ...item,
+          isAllChecked,
+          checked: isAllChecked
+        }))
+      } else {
+        // 处理当前选中平台数据
+        const platformIndex = this.list.findIndex(item => item.platformId === this.curPlatform)
+        if (platformIndex !== -1) {
+          const newData = this.list[platformIndex].data.map(item => ({
+            ...item,
+            checked: isAllChecked
+          }))
+          this.$set(this.list, platformIndex, {
+            ...this.list[platformIndex],
+            isAllChecked,
+            data: newData
+          })
         }
       }
-      return total
+
+      // 更新全选状态
+      this.checkedAll = isAllChecked
+
+      // 同步全局数据
     },
-    onCheckedAll() {
-      this.checkedAll = !this.checkedAll
+
+    // 数据同步方法计算allList
+    syncAllListData() {
+      this.allList = this.list.reduce((acc, cur) => {
+        return [...acc, ...cur.data]
+      }, [])
     },
     checkedAllPlatData(data) {
       const selectedaftersaleIds = data.aftersaleId
@@ -308,19 +433,29 @@ export default {
 
       this.$set(currentPlatform, 'data', newData)
     },
+
+    // 获取选中数据方法
+    getSelectedList() {
+      // 1. 过滤出已选中的退货单
+      const selectedItems = this.returnList.filter(item => item.checked)
+
+      // 2. 有效性检查
+      if (selectedItems.length === 0) {
+        uni.showToast({
+          title: '请先选择要处理的退货单',
+          icon: 'none'
+        })
+        return []
+      }
+      console.log('选中的售后单数据==>', selectedItems)
+      // 3. 提取关键业务数据
+      return selectedItems
+    },
     scanSuccess() {
       this.isBindShop = true
       this.closeModal()
     },
 
-    // 批量同意退款
-    batchApprove() {
-      const selectedItems = this.returnList.filter(item => item.checked)
-      uni.showModal({
-        title: '确认处理',
-        content: `确定要处理选中的${selectedItems.length}个退款单吗？`
-      })
-    },
     // 添加数据到列表
     addToList(data) {
       const index = this.list.findIndex(item => item.platformId === data.platformId)
@@ -334,12 +469,11 @@ export default {
           data: [data]
         }
         this.list.push(newPlatfm)
-        this.allList.push(data)
       } else {
         const newList = [data, ...this.list[index].data]
-        this.allList.push(data)
         this.$set(this.list[index], 'data', newList)
       }
+      this.syncAllListData()
     },
 
     async onScanCode(e) {
@@ -353,9 +487,8 @@ export default {
 
       // 获取扫描结果
       const code = e.detail.result
-      if (!code) {
+      if (!code || !this.ORDER_REGEX.test(code)) {
         uni.showToast({ title: '未识别到有效条码', icon: 'none' })
-        return
       }
 
       try {
@@ -363,15 +496,19 @@ export default {
         this.isScanning = true
         this.lastScanTime = now
 
-        const data = this.queryData(code)
-        const returnList = this.list.map(item => item.platformId === data.platformId)
-        const isExist = returnList.some(item => item.aftersaleId === code)
+        const isExist = this.allList.find(item => item.returnBillCode === code)
         if (isExist) {
-          uni.showToast({ title: '运单已存在', icon: 'none' })
+          // 播报重复语音播报 repeat
+
           return
         }
-        // 显示模态框（带防抖）
-        await this.showScanResultModal(code)
+        const data = await this.queryData(code)
+        if (!data) {
+          // 播报未查询到售后单的提示音：未找到售后单 noFind
+        }
+        if (data.isNew) {
+          // 播报已登记；扫描失败提示音使用收件扫描的提示音
+        }
         this.addToList(data)
       } catch (err) {
         uni.showToast({ title: '扫码失败', icon: 'none' })
@@ -383,6 +520,7 @@ export default {
     // 切换tabtabtab----tab
     changePlatform(item) {
       this.curPlatform = item.platformId
+      this.checkedAll = false
     },
     clearList() {
       this.list = []
@@ -410,18 +548,24 @@ export default {
       //   list = uni.getStorageSync('tempList')
       // }
       // this.list = list || []
-      this.allList = this.countData()
+      this.syncAllListData()
     },
     calculateContentHeight() {
       const systemInfo = uni.getSystemInfoSync()
-      const windowHeight = systemInfo.windowHeight
-      uni
-        .createSelectorQuery()
-        .select('.custom-modal')
-        .boundingClientRect(headerRect => {
-          this.contentHeight = headerRect.height - (EXPAND_HEIGHT + TAB_HEIGHT + CLEAR_HEIGHT)
-        })
-        .exec()
+      const sHeight = systemInfo.screenHeight || 812
+      const clearBtn = this.footerBtns.includes('clear') ? CLEAR_HEIGHT : 0
+      const safeAreaHeight = systemInfo.safeAreaInsets.bottom
+      const percent = this.drawerPosition ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
+      this.contentHeight = sHeight * percent - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn)
+      console.log(this.contentHeight, 'systemInfo=====')
+      //   uni
+      //     .createSelectorQuery()
+      //     .select('.custom-modal')
+      //     .boundingClientRect(headerRect => {
+      //       const clearBtn = this.footerBtns.includes('clear') ? CLEAR_HEIGHT : 0
+      //       this.contentHeight = headerRect.height - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn + safeAreaHeight + 120)
+      //     })
+      //     .exec()
     },
     handleOPenview() {
       if (this.drawerPosition === 0) {
@@ -583,7 +727,7 @@ export default {
 }
 .list-container {
   height: 400rpx;
-  margin-bottom: 88rpx;
+  margin-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
 
   .card-view {
     background-color: #ffffff;
@@ -655,13 +799,20 @@ export default {
   padding-bottom: constant(safe-area-inset-bottom); /* 兼容 iOS < 11.2 */
   padding-bottom: env(safe-area-inset-bottom);
 
+  .btn-container {
+    display: flex;
+    flex-direction: row;
+  }
   .btn {
-    padding: 25rpx 36rpx;
+    height: 88rpx;
+    padding: 0rpx 36rpx;
     border-radius: 50rpx;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 32rpx;
+    border: 2rpx solid #e0e1e3;
+    box-sizing: border-box;
 
     // 点击态效果
     &:active {
@@ -673,11 +824,21 @@ export default {
     border: 2rpx solid #e0e1e3; // 浅灰边框
     background: #ffffff;
     color: #1f2835;
+    margin-right: 32rpx;
   }
 
   .refund-btn {
     background: #006aff; // 品牌蓝色
     color: #ffffff;
+    border: none;
+  }
+
+  .toOperate-btn {
+    width: 208rpx;
+    color: #ff9900;
+    font-size: 20rpx;
+    text-align: center;
+    margin-right: 32rpx;
   }
 
   .checked-all {

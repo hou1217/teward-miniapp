@@ -29,3 +29,13 @@ export const baiDuDirectionApi = params => {
 export const saveOrderApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/saveOrder`, { data: params }, '1')
 }
+
+// 绑定扫描二维码接口
+export const bindQrApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/bindQr`, { data: params }, '1')
+}
+
+// 获取绑定扫描二维码接口
+export const getBindQrApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/getBindQr`, { data: params }, '1')
+}
