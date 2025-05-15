@@ -476,22 +476,27 @@ export default {
       }
       return 0
     },
+    isSiteRechargeMode() {
+      const { mulSheetCheckedAccountArr } = this
+      const firstSheet = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
+      return !!firstSheet.siteRechargeMode
+    },
     showWhichRechangeMode() {
-      const { mulPayPriceSite } = this
-      const payPriceSite = mulPayPriceSite && mulPayPriceSite.length ? mulPayPriceSite[0] : {}
-      if (payPriceSite.siteRechargeMode === 2) {
-        if (payPriceSite.supportHeadquartersRecharge) {
-          return { mode: 1 }
+      const { mulSheetCheckedAccountArr, isSiteRechargeMode, isOverdraftSiteAmount } = this
+      const isFlag = mulSheetCheckedAccountArr.find(el => !el.supportHeadquartersRecharge)
+      if (isSiteRechargeMode === 2) {
+        if (isFlag) {
+          return { mode: 2 }
         }
-        return { mode: 2 }
+        return { mode: 1 }
       }
-      if (payPriceSite.siteRechargeMode === 1) {
-        if (payPriceSite.supportHeadquartersRecharge) {
-          return { mode: 3 }
+      if (isSiteRechargeMode === 1) {
+        if (isFlag) {
+          return { mode: 4 }
         }
-        return { mode: 4 }
+        return { mode: 3 }
       }
-      if (payPriceSite.overdraftSiteAmount) {
+      if (isSiteRechargeMode === -1 && isOverdraftSiteAmount) {
         return { mode: 5 }
       }
       return { mode: 6 }
@@ -877,12 +882,12 @@ export default {
       }
     },
     setErrorTip(el) {
-      const { isSiteAmountNotEnough, isProxy, isSettlementMode, isEleLoopEmptyCount, showWhichRechangeMode } = this
+      const { isSiteAmountNotEnough, isProxy, isSettlementMode, isEleLoopEmptyCount } = this
       if (isSiteAmountNotEnough) {
         this.$nextTick(() => {
           this.offLinePayTyper = ''
         })
-        if (PAY_TYPE.SPOT && !isSettlementMode && [1, 3, 5].includes(showWhichRechangeMode.mode)) {
+        if (PAY_TYPE.SPOT && !isSettlementMode && [1, 3, 5].includes(this.showWhichRechangeModeMethod(el).mode)) {
           el.errorTips = isProxy
             ? ''
             : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
@@ -1900,6 +1905,25 @@ export default {
         }
         this.orderNo = undefined
       })
+    },
+    showWhichRechangeModeMethod(sheetItem) {
+      const sheet = JSON.parse(JSON.stringify(sheetItem))
+      if (sheet.siteRechargeMode === 2) {
+        if (sheet.supportHeadquartersRecharge) {
+          return { mode: 1 }
+        }
+        return { mode: 2 }
+      }
+      if (sheet.siteRechargeMode === 1) {
+        if (sheet.supportHeadquartersRecharge) {
+          return { mode: 3 }
+        }
+        return { mode: 4 }
+      }
+      if (sheet.siteRechargeMode === -1 && sheet.overdraftSiteAmount) {
+        return { mode: 5 }
+      }
+      return { mode: 6 }
     }
   }
 }
