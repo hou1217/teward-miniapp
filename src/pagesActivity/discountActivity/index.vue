@@ -18,8 +18,10 @@
         />
         暂不参与</view
       >
-      <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>
-      <view v-if="!inDiscountBillActivity" class="applybtn" type="primary" @click="onApplication">立即参与</view>
+      <!--      <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>-->
+      <view v-if="!inDiscountBillActivity" class="applybtn only-btn" type="primary" @click="onApplication"
+        >立即参与</view
+      >
 
       <view
         v-if="inDiscountBillActivity"
@@ -119,6 +121,7 @@ export default {
     applyDiscountBillActivity() {
       applyDiscountBillActivityApi({}).then(res => {
         if (res.status) {
+          getApp().globalData.zcatTrack(`参与此次活动成功`)
           uni.showToast({
             title: '提交成功',
             icon: 'success',
@@ -131,6 +134,7 @@ export default {
             url: '/pagesActivity/freightRecharge/index?from=apply'
           })
         } else {
+          getApp().globalData.zcatTrack(`参与此次活动失败`, res.message)
           this.show(res.message, 'error')
         }
       })
@@ -139,6 +143,7 @@ export default {
       try {
         const res = await cancelDiscountBillActivityApi({})
         if (res.status) {
+          getApp().globalData.zcatTrack(`取消参与该活动`)
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
           }, 500)
@@ -159,6 +164,7 @@ export default {
         confirmColor: '#3B95FA',
         success(res) {
           if (res.confirm) {
+            getApp().globalData.zcatTrack(`参与此次活动`)
             that.applyDiscountBillActivity()
           }
         }
@@ -284,6 +290,9 @@ export default {
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
       &.small {
         width: 270rpx;
+      }
+      &.only-btn {
+        width: 686rpx;
       }
     }
   }
