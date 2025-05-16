@@ -18,8 +18,13 @@
         />
         暂不参与</view
       >
-      <!--      <view v-if="!inDiscountBillActivity" class="lookPrice" plain @click="onViewPrice">查看报价</view>-->
-      <view v-if="!inDiscountBillActivity" class="applybtn only-btn" type="primary" @click="onApplication"
+      <view v-if="!inDiscountBillActivity && hasPermission" class="lookPrice" plain @click="onViewPrice">查看报价</view>
+      <view
+        v-if="!inDiscountBillActivity"
+        class="applybtn"
+        :class="hasPermission ? '' : 'only-btn'"
+        type="primary"
+        @click="onApplication"
         >立即参与</view
       >
 
@@ -55,7 +60,7 @@ import { mapGetters, mapActions } from 'vuex'
 import dayjs from 'dayjs'
 import { dto } from '@/utils/userDto.js'
 import {
-  getDiscountBillActivityApi,
+  getHeadquarterPermissionApi,
   applyDiscountBillActivityApi,
   cancelDiscountBillActivityApi
 } from '@/api/discountApi'
@@ -68,7 +73,8 @@ export default {
       visible: false,
       message: '',
       type: 'info', // 支持 success/error/warning/info
-      icon: ''
+      icon: '',
+      hasPermission: false
       // inDiscountBillActivity: false
     }
   },
@@ -93,11 +99,21 @@ export default {
         getApp().globalData.zcatTrack(openid, mobile, curDate)
 
         this.initDiscountBillActivityInfo()
+        this.getPermission()
       }
     })
   },
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
+    getPermission() {
+      getHeadquarterPermissionApi({}).then(res => {
+        if (res.status) {
+          this.hasPermission = res.result || false
+        } else {
+          this.hasPermission = false
+        }
+      })
+    },
     show(message, type = 'info', duration = 2000) {
       this.message = message
       this.type = type
@@ -146,6 +162,7 @@ export default {
           getApp().globalData.zcatTrack(`取消参与该活动`)
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
+            this.getPermission()
           }, 500)
           uni.showToast({
             title: '已取消参与该活动',
@@ -209,7 +226,7 @@ export default {
   width: 100%;
   min-height: 100vh;
   flex: 1;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fd497c06cebd46019e77ec0933ffd690.jpg');
+  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:9a4f78e82ad1466daf2fd2839ddc5279.png');
 
   background-position: top center;
   background-repeat: no-repeat;
