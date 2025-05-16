@@ -1,14 +1,14 @@
 <template>
   <!-- 安全区域适配 -->
-  <view class="custom-navbar" :style="navbarStyle">
+  <cover-view class="custom-navbar" :style="navbarStyle">
     <!-- 状态栏占位 -->
-    <view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
+    <cover-view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></cover-view>
 
     <!-- 导航内容区域 -->
-    <view class="nav-content" :style="{ height: capsuleInfo.height || 44 + 'px' }">
+    <cover-view class="nav-content" :style="{ height: capsuleInfo.height || 44 + 'px' }">
       <!-- 左侧操作 -->
-      <view class="nav-left" :class="firstPage ? 'isHome' : ''" @click="handleNavigation">
-        <image
+      <cover-view class="nav-left" :class="firstPage ? 'isHome' : ''" @click="handleNavigation">
+        <cover-image
           class="nav-icon"
           :src="
             firstPage
@@ -17,19 +17,19 @@
           "
           mode="aspectFit"
         />
-      </view>
+      </cover-view>
 
       <!-- 标题区域 -->
-      <view class="nav-title" :style="titleStyle">
+      <cover-view class="nav-title" :style="titleStyle">
         {{ title }}
-      </view>
+      </cover-view>
 
       <!-- 右侧操作 -->
-      <view class="nav-right">
+      <cover-view class="nav-right">
         <text v-if="showShare" class="share-btn" @click="handleShare">分享</text>
-      </view>
-    </view>
-  </view>
+      </cover-view>
+    </cover-view>
+  </cover-view>
 
   <!-- 占位块 -->
 </template>

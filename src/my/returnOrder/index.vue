@@ -15,7 +15,7 @@
         @scancode="onScanCode"
       ></camera>
       <!-- cover-view覆盖层 -->
-      <cover-view v-if="!isScanning" class="cover-container">
+      <cover-view v-if="!drawerPosition" class="cover-container">
         <!-- 提示消息框 -->
         <cover-view class="message-box">
           <cover-view class="message-content">扫描过程中请勿退出小程序，以免数据丢失</cover-view>
@@ -68,7 +68,7 @@
               src="https://fscdn.zto.com/cloudm/ztdchntwy3vxqdrs5kuzmjgg/1f4b97c507c04d81846712eb1a329c8d.png"
               class="platformLogo"
             />
-            <text>{{ item.platformName }}</text>
+            <text>{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
           </view>
         </scroll-view>
 
@@ -81,13 +81,19 @@
               :item="item"
               :curPlatform="curPlatform"
               @onChecked="onCheckboxChange"
+              @onClickRefund="onClickRefund"
+              @onClickReject="onClickReject"
             ></item-view>
           </view>
         </scroll-view>
         <!-- 底部操作 -->
-        <view v-if="footerBtns.includes('clear')" class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
+        <view
+          v-if="footerBtns.includes('clear') && !!list.length"
+          class="bottom-action-bar"
+          :style="{ height: CLEAR_HEIGHT + 'rpx' }"
+        >
           <!-- 扫描状态文字 -->
-          <text class="scan-text">正在扫描125****3453账号下的退货单</text>
+          <text class="scan-text">正在扫描{{ scanUser || '' }}账号下的退货单</text>
 
           <!-- 清空按钮 -->
           <view class="clear-btn" @click="handleClearAllData">
@@ -109,7 +115,7 @@
             <view v-if="footerBtns.includes('toOperate')" class="btn toOperate-btn"
               >因平台功能限制 请前往商家后台退款</view
             >
-            <view v-if="footerBtns.includes('remark')" class="btn remark-btn">入库备注</view>
+            <view v-if="footerBtns.includes('remark')" class="btn remark-btn" @click="batchRemark">入库备注</view>
             <view v-if="footerBtns.includes('refund')" class="btn refund-btn" @click="batchApprove">同意退款</view>
           </view>
         </view>
@@ -130,7 +136,7 @@
 </template>
 
 <script>
-import { saveOrderApi, bindQrApi, getBindQrApi } from '@/api/orderWay/orderWay'
+import { saveOrderApi, bindQrApi, getBindQrApi, approveRefundApi, rejectRefundApi } from '@/api/orderWay/orderWay'
 import customTop from './components/custom-top'
 import empty from './components/empty'
 import bindShop from './components/bindShop'
@@ -148,6 +154,7 @@ const CLEAR_HEIGHT = 64
 const SHOW_HEIGHT = 90
 const HIDE_HEIGHT = 50
 const ORDER_REGEX = /^[A-Za-z0-9]{10,20}$/
+const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
 
 export default {
   components: {
@@ -170,10 +177,15 @@ export default {
       HIDE_HEIGHT,
       SHOW_HEIGHT,
       ORDER_REGEX,
+      QRURL,
       from: null,
       stopScan: false,
+      isLogin: false,
       searchModalVisible: false,
       goodModalVisible: false,
+      rejectModalVisible: false,
+      refundModalVisible: false,
+      remarkModalVisible: false,
       checkedAll: false,
       isBindShop: true,
       contentHeight: 400,
@@ -191,85 +203,17 @@ export default {
       aftersaleId: '',
       curPlatform: 'all',
       bottom: '128rpx',
-      list: [
-        {
-          platformId: 'KuaiShou',
-          platformName: '快手',
-          data: [
-            {
-              id: 1,
-              checked: false,
-              platformId: 'KuaiShou',
-              platformName: '淘宝',
-              aftersaleId: '78900048622680',
-              productName: '夏季圆领印花男装情侣装',
-              afterSaleNo: '29621204469',
-              status: '待商家确认收货',
-              amount: '￥9.00',
-              reason: '商品买贵了或降价',
-              platform: 'pdd',
-              isNew: true
-            },
-            {
-              id: 1,
-              checked: false,
-              platformId: 'KuaiShou',
-              platformName: '淘宝',
-              aftersaleId: '78900048622680',
-              productName: '夏季圆领印花男装情侣装',
-              afterSaleNo: '29621204469',
-              status: '待商家确认收货',
-              amount: '￥9.00',
-              reason: '商品买贵了或降价',
-              platform: 'pdd',
-              isNew: true
-            }
-          ]
-        },
-        {
-          platformId: '32321321',
-          platformName: 'dds',
-          data: [
-            {
-              id: 1,
-              checked: false,
-              rsOrderId: 1,
-              platformId: 'taobao',
-              platformName: '淘宝',
-              aftersaleId: '78900048622680',
-              productName: '夏季圆领印花男装情侣装',
-              afterSaleNo: '29621204469',
-              status: '待商家确认收货',
-              amount: '￥9.00',
-              reason: '商品买贵了或降价',
-              platform: 'pdd',
-              isNew: true
-            },
-            {
-              id: 1,
-              checked: false,
-              rsOrderId: 2,
-              platformId: 'taobao',
-              platformName: '淘宝',
-              aftersaleId: '78900048622680',
-              productName: '夏季圆领印花男装情侣装',
-              afterSaleNo: '29621204469',
-              status: '待商家确认收货',
-              amount: '￥9.00',
-              reason: '商品买贵了或降价',
-              platform: 'pdd',
-              isNew: true
-            }
-          ]
-        }
-      ],
+      list: [],
       allList: [],
+      rejectList: [], // 拒绝列表
+      refundList: [], // 同意列表
+      remarkList: [], // 备注列表
       touchStartY: 0, // 触摸起始Y坐标
       drawerPosition: 0, // 当前抽屉位置（0=收起状态，1=展开状态）
       translateY: `${HIDE_HEIGHT}vh`, // 当前Y轴位移
       drawerHeight: HIDE_HEIGHT, // 抽屉高度，单位vh
       qrUrl: '',
-      scanUser: {}
+      scanUser: ''
     }
   },
   computed: {
@@ -311,18 +255,16 @@ export default {
   watch: {
     searchModalVisible(val) {
       if (val) {
-        this.stopRecord()
         this.stopScan = true
       } else {
         this.stopScan = false
-        this.startRecord()
       }
     },
     drawerPosition(val) {
       if (val == 0) {
-        this.stopScan = true
-      } else {
         this.stopScan = false
+      } else {
+        this.stopScan = true
       }
     },
     list: {
@@ -346,34 +288,29 @@ export default {
     // 启动时尝试加载缓存
     console.log(options, '=退货扫描========')
     if (getApp().globalData.scene == '1011') {
-      this.qrUrl = options.qrUrl
+      const query = options || {}
+      let str = '?'
+      for (const i in query) {
+        str += `${i}=${query[i]}&`
+      }
+      this.qrUrl = `${this.QRURL}${str.length > 1 ? str : ''}`
+      console.log(this.qrUrl, this.QRURL, '=========')
     }
 
-    const param = {
-      id: 1,
-      checked: false,
-      platformId: 'TaoBao',
-      platformName: '淘宝',
-      aftersaleId: '78900048622680',
-      productName: '夏季圆领印花男装情侣装',
-      afterSaleNo: '29621204469',
-      status: '待商家确认收货',
-      amount: '￥9.00',
-      reason: '商品买贵了或降价',
-      platform: 'pdd',
-      isNew: true
-    }
-    this.addToList(param)
+    this.$handleUserLogin(false).then(res => {
+      this.isLogin = !!res
+      if (this.isLogin) {
+        this.queryBindShop()
+      }
+    })
   },
-  async onShow() {
+  onShow() {
     // 检查相机权限
     this.checkAuth()
     /// mock
     this.getCacheData()
-    const res = await this.$handleUserLogin(false)
-    this.isLogin = !!res
     if (this.isLogin) {
-      // this.queryBindShop()
+      this.queryBindShop()
     }
   },
   onHide() {
@@ -387,30 +324,26 @@ export default {
   methods: {
     async queryData(code) {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
-      console.log('接口saveOrderApi==》', res)
+      console.log('退货单号', code, '接口saveOrderApi==》', res)
       if (res && res.status) {
         // isNew if (data.isNew) {
-        const scene = res.result.isNew ? 'success' : 'registered'
-        this.onAudioPlay(scene)
-        // 播报已登记；扫描失败提示音使用收件扫描的提示音 registered
+        const list = res.result && res.result.length > 0 ? res.result : null
+        console.log(list, 'data=========')
+        list.forEach(data => {
+          if (data) {
+            const scene = data.isNew ? 'success' : 'registered'
+            this.onAudioPlay(scene)
+            // 播报已登记；扫描失败提示音使用收件扫描的提示音 registered
+
+            this.addToList(data)
+            if (data.platformId !== this.curPlatform) {
+              this.changePlatform({ platformId: 'all' })
+            }
+          }
+        })
       } else {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
-      }
-      return {
-        id: 1,
-        checked: false,
-        rsOrderId: 3,
-        platformId: 'taobao',
-        platformName: '淘宝',
-        aftersaleId: '78900048622680',
-        productName: '夏季圆领印花男装情侣装',
-        afterSaleNo: '29621204469',
-        status: '待商家确认收货',
-        amount: '￥9.00',
-        reason: '商品买贵了或降价',
-        platform: 'pdd',
-        isNew: true
       }
     },
     // 获取绑定
@@ -439,6 +372,21 @@ export default {
         })
       }
     },
+    // 点击拒绝退款--->打开弹窗
+    onClickReject(list) {
+      this.rejectModalVisible = true
+      this.rejectList = list
+    },
+    // 点击同意退款---打开弹窗
+    onClickRefund(list) {
+      this.refundList = list
+      this.refundModalVisible = true
+    },
+    // 点击备注操作---打开弹窗
+    onClickRemark(list) {
+      this.remarkList = list
+      this.remarkModalVisible = true
+    },
     //  清空
     handleClearAllData() {
       const that = this
@@ -452,6 +400,12 @@ export default {
           }
         }
       })
+    },
+    // 批量备注
+    batchRemark() {
+      const selectedItems = this.getSelectedList()
+      if (!selectedItems.length) return
+      this.onClickRemark(selectedItems)
     },
     // 批量同意退款
     batchApprove() {
@@ -495,11 +449,12 @@ export default {
         success(res) {
           if (res.confirm) {
             // 弹出批量同意退款弹窗
+            this.onClickRefund(selectedItemsNew)
           }
         }
       })
     },
-
+    // 根据rsOrderId 移除数据
     removeItemsByRsOrderId(ids) {
       // 1. 将目标ID数组转为Set提高查询效率
       const targetIds = new Set(ids)
@@ -655,11 +610,25 @@ export default {
       }
       this.syncAllListData()
     },
-
+    isExistFn(code) {
+      const isExist = this.allList.find(item => item.returnBillCode === code)
+      if (isExist) {
+        // 播报重复语音播报 repeat
+        this.onAudioPlay('repeat')
+        return true
+      }
+      return false
+    },
     async onScanCode(e) {
-      console.log(e, '扫码======')
+      console.log(this.stopScan, this.drawerPosition, this.isLogin, '===')
+      if (!this.isLogin) {
+        const isLogin = await this.$handleUserLogin(false)
+        if (!isLogin) return
+        this.isLogin = isLogin
+      }
       if (this.stopScan) return
       if (this.drawerPosition === 1) return
+      if (!this.isLogin) return
       // 防抖判断（3秒内不重复处理）
       const now = Date.now()
       if (this.isScanning || now - this.lastScanTime < this.scanInterval) {
@@ -676,32 +645,10 @@ export default {
         // 上锁防止重复处理
         this.isScanning = true
         this.lastScanTime = now
-
-        const isExist = this.allList.find(item => item.returnBillCode === code)
-        if (isExist) {
-          // 播报重复语音播报 repeat
-          this.onAudioPlay('repeat')
-          return
-        }
-        const data = await this.queryData(code)
-        if (!data) {
-          // 播报未查询到售后单的提示音：未找到售后单 noFind
-          this.onAudioPlay('noFind')
-          uni.showModal({
-            title: '未查询到关联的售后单',
-            content: '请核对退货快递单号或买家核对',
-            showCancel: false,
-            confirmText: '我知道了',
-            success() {}
-          })
-          return
-        }
-
-        this.addToList(data)
-        if (data.platformId !== this.curPlatform) {
-          this.changePlatform('all')
-        }
+        if (this.isExistFn(code)) return
+        this.queryData(code)
       } catch (err) {
+        console.log(err, '失败')
         uni.showToast({ title: '扫码失败', icon: 'none' })
       } finally {
         // 处理完成解锁
@@ -715,7 +662,7 @@ export default {
     },
     destoryList() {
       this.list = []
-
+      this.allList = []
       uni.removeStorageSync('tempList')
       uni.removeStorageSync('checkedPlatform')
     },
@@ -849,16 +796,6 @@ export default {
       })
     },
 
-    // 停止扫码
-    stopScan() {
-      this.isScanning = false
-      // 停止扫码监听
-      this.cameraContext.stopScan({
-        success: () => console.log('扫码已停止'),
-        fail: err => console.error('停止失败:', err)
-      })
-    },
-
     // 封装带防抖的弹窗方法
     showScanResultModal(code) {
       return new Promise((resolve, reject) => {
@@ -874,14 +811,14 @@ export default {
 
     // 手动输入防抖
     onsearchConfirm(orderCode) {
-      if (!this.orderCode) return
-
+      if (!orderCode) return
+      if (this.isExistFn(orderCode)) return
       // 复用扫码防抖逻辑
       if (this.isScanning) return
       this.isScanning = true
 
       this.queryData(orderCode)
-
+      this.searchModalVisible = false
       setTimeout(() => {
         this.isScanning = false
       }, 1000)
@@ -1117,11 +1054,10 @@ export default {
   height: 48rpx;
 }
 .tab-container {
-  width: 100vw;
+  width: 100%;
   height: 80rpx;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
+  white-space: nowrap;
   padding: 0 24rpx;
   .tab-view {
     height: 64rpx;

@@ -39,3 +39,13 @@ export const bindQrApi = params => {
 export const getBindQrApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/getBindQr`, { data: params }, '1')
 }
+
+// 同意退款
+export const approveRefundApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/approveRefund`, { data: params }, '1')
+}
+
+// 拒绝退款
+export const rejectRefundApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/rejectRefund`, { data: params }, '1')
+}

@@ -23,35 +23,38 @@
           "
         />
       </view>
-      <text class="status-tag orange">待商家确认</text>
+      <text v-if="item.aftersaleStatusDesc" class="status-tag orange">{{ item.aftersaleStatusDesc }}</text>
     </view>
 
     <!-- 商品信息区 -->
     <view class="product-info">
       <!-- 商品图片 -->
       <image
-        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png"
+        :src="
+          item.shopLogo ||
+            'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+        "
         class="product-thumb"
         mode="aspectFill"
       />
 
       <!-- 文字信息 -->
       <view class="text-info">
-        <text class="product-name">百诺恩儿童学生牙刷软毛宽头全覆盖...</text>
+        <text class="product-name">{{ item.shopName }}</text>
         <view class="meta-info">
-          <text class="after-sale-no">售后编号：7534574656546</text>
+          <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
-        <view class="remark-tag">已备注</view>
+        <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
       </view>
     </view>
 
     <!-- 底部操作栏 -->
     <view class="action-bar">
-      <text class="refund-amount">退款金额：￥322.34</text>
-      <view v-if="btns.includes('agree') && item.aftersaleStatus == 5" class="refuse-btn" @click="handleRefuse">
+      <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
+      <view v-if="btns.includes('agree') && item.aftersaleStatus == 5" class="refuse-btn" @click="onApproveRefund">
         <text class="btn-text">同意退款</text>
       </view>
-      <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="handleRefuse">
+      <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="onRejectRefund">
         <text class="btn-text">拒绝退款</text>
       </view>
     </view>
@@ -91,10 +94,10 @@ export default {
           suffix: ''
         }
       }
-      const splitIndex = this.item.aftersaleId.length - splitFromEnd
+      const splitIndex = this.item.returnBillCode.length - splitFromEnd
 
-      const firstPart = this.item.aftersaleId.slice(0, splitIndex) // "321432"
-      const lastFour = this.item.aftersaleId.slice(splitIndex)
+      const firstPart = this.item.returnBillCode.slice(0, splitIndex) // "321432"
+      const lastFour = this.item.returnBillCode.slice(splitIndex)
 
       return {
         prefix: firstPart || '',
@@ -105,6 +108,12 @@ export default {
   methods: {
     onChecked() {
       this.$emit('onChecked', this.item)
+    },
+    onApproveRefund() {
+      this.$emit('onClickRefund', [this.item])
+    },
+    onRejectRefund() {
+      this.$emit('onClickReject', [this.item])
     }
   }
 }
@@ -187,7 +196,8 @@ export default {
       border-radius: 20rpx;
       .product-name {
         font-size: 28rpx;
-        color: #333;
+        font-weight: bold;
+        color: #1f2835;
         line-height: 1.4;
         display: -webkit-box;
         -webkit-box-orient: vertical;

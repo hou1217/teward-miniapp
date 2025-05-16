@@ -14,7 +14,6 @@
           placeholder="手输运单号"
           placeholder-class="placeholder-style"
           type="number"
-          @input="handleInput"
         />
         <view v-if="showClear" class="clear-icon" @click="clearInput">×</view>
       </view>
@@ -59,6 +58,8 @@ export default {
         this.$nextTick(() => {
           this.autoFocus = true
         })
+      } else {
+        this.trackingNumber = ''
       }
     }
   },
@@ -132,7 +133,7 @@ export default {
 
 .clear-icon {
   position: absolute;
-  right: 20rpx;
+  right: 47rpx;
   top: 50%;
   transform: translateY(-50%);
   font-size: 40rpx;
