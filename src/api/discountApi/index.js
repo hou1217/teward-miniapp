@@ -35,3 +35,8 @@ export const applyDiscountBillActivityApi = params => {
 export const cancelDiscountBillActivityApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/cancelDiscountBillActivity`, { data: params }, '1')
 }
+
+// 报价查看权限
+export const getHeadquarterPermissionApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/activity/getHeadquarterPermission`, { data: params }, '1')
+}
