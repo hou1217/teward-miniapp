@@ -66,13 +66,15 @@
 
         <!-- 退货单列表 -->
         <scroll-view scroll-y class="list-container" :style="{ height: contentHeight + 'px' }">
-          <item-view
-            v-for="(item, index) in returnList"
-            :key="index"
-            :item="item"
-            :curPlatform="curPlatform"
-            @onChecked="onCheckboxChange"
-          ></item-view>
+          <view style="padding-bottom: 180rpx">
+            <item-view
+              v-for="(item, index) in returnList"
+              :key="index"
+              :item="item"
+              :curPlatform="curPlatform"
+              @onChecked="onCheckboxChange"
+            ></item-view>
+          </view>
         </scroll-view>
       </view>
     </view>
@@ -112,7 +114,7 @@
     ></search-order-modal>
     <audio-player ref="AudioPlayer"></audio-player>
     <privacy-pop></privacy-pop>
-    <good-list-modal :visible="true"></good-list-modal>
+    <good-list-modal :visible="goodModalVisible"></good-list-modal>
   </view>
 </template>
 
@@ -160,6 +162,7 @@ export default {
       from: null,
       stopScan: false,
       searchModalVisible: false,
+      goodModalVisible: true,
       checkedAll: false,
       isBindShop: true,
       contentHeight: 400,
@@ -917,7 +920,7 @@ export default {
 }
 .list-container {
   height: 400rpx;
-  margin-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
 
   .card-view {
     background-color: #ffffff;

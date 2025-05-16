@@ -207,8 +207,8 @@ export default {
   border-top: 1rpx solid #eee;
 
   .btn {
-    height: 80rpx;
-    border-radius: 40rpx;
+    height: 88rpx;
+    border-radius: 44rpx;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -216,8 +216,10 @@ export default {
     padding: 0 40rpx;
 
     &.remark-btn {
+      width: 207rpx;
       background: #f8f8f8;
       color: #666;
+      border: 2rpx solid #e0e1e3;
     }
 
     &.refuse-btn {
