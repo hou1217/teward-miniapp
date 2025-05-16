@@ -85,13 +85,13 @@ export default {
       return []
     },
     splitNumber(splitFromEnd = 4) {
-      if (!this.item.aftersaleId) {
+      if (!this.item.returnBillCode) {
         return {
           prefix: '',
           suffix: ''
         }
       }
-      const splitIndex = this.item.aftersaleId.length - 4
+      const splitIndex = this.item.aftersaleId.length - splitFromEnd
 
       const firstPart = this.item.aftersaleId.slice(0, splitIndex) // "321432"
       const lastFour = this.item.aftersaleId.slice(splitIndex)

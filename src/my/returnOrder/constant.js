@@ -1,7 +1,7 @@
 export const PLATFORM_BTN_OPTIONS = [
   {
     platform: 'all',
-    footerBtns: ['remark', 'refund']
+    footerBtns: ['remark', 'refund', 'clear']
   },
   {
     platform: 'LuBan',

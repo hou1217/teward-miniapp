@@ -14,6 +14,14 @@
         @error="error"
         @scancode="onScanCode"
       ></camera>
+      <!-- cover-view覆盖层 -->
+      <cover-view v-if="!isScanning" class="cover-container">
+        <!-- 提示消息框 -->
+        <cover-view class="message-box">
+          <cover-view class="message-content">扫描过程中请勿退出小程序，以免数据丢失</cover-view>
+          <cover-view class="close-btn" @click="closeMessage">×</cover-view>
+        </cover-view>
+      </cover-view>
       <cover-view v-if="!searchModalVisible" class="action-buttons">
         <cover-view class="act-btn-view" @tap="searchModalVisible = true"
           ><cover-image
@@ -47,7 +55,7 @@
             class="tab-view"
             :class="curPlatform === 'all' ? 'active' : ''"
             @click="changePlatform({ platformId: 'all' })"
-            >全部({{ returnList.map(item => item.checked).length || 0 }})</text
+            >全部({{ allList.length || 0 }})</text
           >
           <view
             v-for="(item, index) in list"
@@ -76,35 +84,38 @@
             ></item-view>
           </view>
         </scroll-view>
-      </view>
-    </view>
-    <!-- 底部操作 -->
-    <view v-if="footerBtns.includes('clear')" class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
-      <!-- 扫描状态文字 -->
-      <text class="scan-text">正在扫描125****3453账号下的退货单</text>
+        <!-- 底部操作 -->
+        <view v-if="footerBtns.includes('clear')" class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
+          <!-- 扫描状态文字 -->
+          <text class="scan-text">正在扫描125****3453账号下的退货单</text>
 
-      <!-- 清空按钮 -->
-      <view class="clear-btn" @click="handleClearAllData">
-        <text>清空</text>
+          <!-- 清空按钮 -->
+          <view class="clear-btn" @click="handleClearAllData">
+            <text>清空</text>
+          </view>
+        </view>
+        <view v-if="list.length" class="footer">
+          <view class="checked-all" @click="onCheckedAll(item)">
+            <img
+              class="checked-icon"
+              :src="
+                checkedAll
+                  ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:30822eb4483b4dbeafe91a879051f8a7.png'
+                  : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
+              "
+            />全选({{ checkedNum }})
+          </view>
+          <view class="btn-container">
+            <view v-if="footerBtns.includes('toOperate')" class="btn toOperate-btn"
+              >因平台功能限制 请前往商家后台退款</view
+            >
+            <view v-if="footerBtns.includes('remark')" class="btn remark-btn">入库备注</view>
+            <view v-if="footerBtns.includes('refund')" class="btn refund-btn" @click="batchApprove">同意退款</view>
+          </view>
+        </view>
       </view>
     </view>
-    <view v-if="list.length" class="footer">
-      <view class="checked-all" @click="onCheckedAll(item)">
-        <img
-          class="checked-icon"
-          :src="
-            checkedAll
-              ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:30822eb4483b4dbeafe91a879051f8a7.png'
-              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
-          "
-        />全选({{ checkedNum }})
-      </view>
-      <view class="btn-container">
-        <view v-if="footerBtns.includes('toOperate')" class="btn toOperate-btn">因平台功能限制 请前往商家后台退款</view>
-        <view v-if="footerBtns.includes('remark')" class="btn remark-btn">入库备注</view>
-        <view v-if="footerBtns.includes('refund')" class="btn refund-btn" @click="batchApprove">同意退款</view>
-      </view>
-    </view>
+
     <cutom-modal ref="customModal" :modalContent="modalContent" @cancel="onCancel"></cutom-modal>
     <search-order-modal
       ref="searchOrderModal"
@@ -162,7 +173,7 @@ export default {
       from: null,
       stopScan: false,
       searchModalVisible: false,
-      goodModalVisible: true,
+      goodModalVisible: false,
       checkedAll: false,
       isBindShop: true,
       contentHeight: 400,
@@ -333,9 +344,9 @@ export default {
   },
   onLoad(options) {
     // 启动时尝试加载缓存
+    console.log(options, '=退货扫描========')
     if (getApp().globalData.scene == '1011') {
       this.qrUrl = options.qrUrl
-      this.queryBindShop()
     }
 
     const param = {
@@ -354,12 +365,16 @@ export default {
     }
     this.addToList(param)
   },
-  onShow() {
+  async onShow() {
     // 检查相机权限
     this.checkAuth()
     /// mock
-    this.getData()
-    this.queryBindShop()
+    this.getCacheData()
+    const res = await this.$handleUserLogin(false)
+    this.isLogin = !!res
+    if (this.isLogin) {
+      // this.queryBindShop()
+    }
   },
   onHide() {
     this.saveData()
@@ -400,15 +415,20 @@ export default {
     },
     // 获取绑定
     async queryBindShop() {
-      const res1 = await getBindQrApi({})
+      const res1 = await getBindQrApi({ searchType: 2 })
       if (res1 && res1.status) {
-        this.isBindShop = !!res1.result
-        if (!res1.result) {
+        this.isBindShop = !!res1.result && !!res1.result.scanMan
+        if (!this.isBindShop && this.qrUrl) {
           const res2 = await bindQrApi({ qrUrl: this.qrUrl })
-          if (res2 && res2.status && res2.result) {
+          if (res2 && res2.result && res2.result.scanMan) {
             this.scanUser = res2.result.scanMan
+            this.isBindShop = true
+            this.closeModal()
           }
           return
+        }
+        if (!this.isBindShop && !this.qrUrl) {
+          this.expandModal()
         }
         this.scanUser = res1.result.scanMan
       } else {
@@ -713,7 +733,7 @@ export default {
         uni.showToast({ title: '存储空间不足，数据可能会丢失', icon: 'none' })
       }
     },
-    getData() {
+    getCacheData() {
       // let list = getApp().globalData.tempList
       // this.curPlatform = getApp().globalData.checkedPlatform || uni.getStorageSync('checkedPlatform')
       // if (!list) {
@@ -1046,6 +1066,37 @@ export default {
 .scan-area {
   position: relative;
   z-index: 1;
+}
+
+.cover-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.message-box {
+  background-color: #e6f0ff;
+  border-radius: 40rpx;
+  padding: 8rpx 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 80%;
+  margin: 0 auto;
+  margin-top: 180rpx;
+}
+
+.message-content {
+  font-size: 28rpx;
+  color: #006aff;
+}
+
+.close-btn {
+  font-size: 40rpx;
+  color: #999;
+  padding: 5rpx;
 }
 
 .custom-modal {
