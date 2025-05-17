@@ -24,23 +24,39 @@
         />
       </view>
       <text v-if="item.aftersaleStatusDesc" class="status-tag orange">{{ item.aftersaleStatusDesc }}</text>
+      <text class="close-btn" @tap="onDelItem">×</text>
     </view>
 
     <!-- 商品信息区 -->
     <view class="product-info">
       <!-- 商品图片 -->
-      <image
-        :src="
-          item.shopLogo ||
-            'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
-        "
-        class="product-thumb"
-        mode="aspectFill"
-      />
+      <view class="picture-container">
+        <img
+          :src="
+            item.shopLogo ||
+              'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+          "
+          class="product-thumb"
+          mode="aspectFill"
+        />
+        <view
+          v-if="item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0"
+          class="product-count"
+          @click="handleProductList"
+        >
+          {{ item.aftersaleGoodsList.length }}个商品
+          <img
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:47d44085e8a7468dbce4d7e14e9e9c2a.png"
+            style="width: 24rpx;height: 24rpx;"
+          />
+        </view>
+      </view>
 
       <!-- 文字信息 -->
       <view class="text-info">
-        <text class="product-name">{{ item.shopName }}</text>
+        <view class="product-name">{{
+          item.shopName && item.shopName.length > 20 ? item.shopName.slice(0, 20) + '...' : item.shopName
+        }}</view>
         <view class="meta-info">
           <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
@@ -51,10 +67,10 @@
     <!-- 底部操作栏 -->
     <view class="action-bar">
       <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
-      <view v-if="btns.includes('agree') && item.aftersaleStatus == 5" class="refuse-btn" @click="onApproveRefund">
+      <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="onApproveRefund">
         <text class="btn-text">同意退款</text>
       </view>
-      <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="onRejectRefund">
+      <view v-if="btns.includes('reject') && item.aftersaleStatus == 5" class="refuse-btn" @click="onRejectRefund">
         <text class="btn-text">拒绝退款</text>
       </view>
     </view>
@@ -94,7 +110,7 @@ export default {
           suffix: ''
         }
       }
-      const splitIndex = this.item.returnBillCode.length - splitFromEnd
+      const splitIndex = this.item.returnBillCode.length - 4
 
       const firstPart = this.item.returnBillCode.slice(0, splitIndex) // "321432"
       const lastFour = this.item.returnBillCode.slice(splitIndex)
@@ -106,6 +122,12 @@ export default {
     }
   },
   methods: {
+    handleProductList() {
+      this.$emit('onOpenGoodListModal', this.item)
+    },
+    onDelItem() {
+      this.$emit('onDelete', [this.item])
+    },
     onChecked() {
       this.$emit('onChecked', this.item)
     },
@@ -129,9 +151,14 @@ export default {
   .card-header {
     display: flex;
     align-items: center;
-    margin-bottom: 24rpx;
+    margin-bottom: 16rpx;
     position: relative;
 
+    .close-btn {
+      position: absolute;
+      font-size: 50rpx;
+      right: 0;
+    }
     .serial-info {
       display: flex;
       align-items: center;
@@ -182,6 +209,31 @@ export default {
     display: flex;
     margin-bottom: 16rpx;
 
+    .picture-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .product-count {
+      height: 30rpx;
+
+      background: #007aff;
+      position: absolute;
+      bottom: 9rpx;
+      border-radius: 40rpx;
+      padding: 0rpx 6rpx;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      color: #fff;
+      font-size: 20rpx;
+
+      .arrow {
+        margin-left: 10rpx;
+        font-size: 24rpx;
+      }
+    }
+
     .product-thumb {
       width: 126rpx;
       height: 126rpx;
@@ -191,22 +243,27 @@ export default {
 
     .text-info {
       flex: 1;
+      height: 124rpx;
+      box-sizing: border-box;
       background-color: #f2f3f5;
       padding: 20rpx;
       border-radius: 20rpx;
+      position: relative;
       .product-name {
         font-size: 28rpx;
         font-weight: bold;
         color: #1f2835;
         line-height: 1.4;
         display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
+
         overflow: hidden;
+
+        white-space: nowrap; /* 禁止换行 */
+        text-overflow: ellipsis;
       }
 
       .meta-info {
-        margin-top: 16rpx;
+        margin-top: 10rpx;
         display: flex;
         align-items: center;
         .after-sale-no {
@@ -219,6 +276,9 @@ export default {
         color: #006aff;
         font-size: 24rpx;
         text-align: right;
+        position: absolute;
+        bottom: 20rpx;
+        right: 20rpx;
       }
     }
   }

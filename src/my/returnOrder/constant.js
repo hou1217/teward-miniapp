@@ -6,7 +6,7 @@ export const PLATFORM_BTN_OPTIONS = [
   {
     platform: 'LuBan',
     footerBtns: ['refund', 'remark', 'clear'],
-    btn: ['refund']
+    btn: ['reject']
   },
   {
     platform: 'TaoBao',
@@ -19,17 +19,17 @@ export const PLATFORM_BTN_OPTIONS = [
   {
     platform: 'KuaiShou',
     footerBtns: ['remark', 'clear'],
-    btn: ['refund', 'agree']
+    btn: ['reject', 'refund']
   },
   {
     platform: 'XiaoHongShu',
     footerBtns: ['refund', 'remark', 'clear'],
-    btn: ['refund']
+    btn: ['reject']
   },
   {
     platform: 'Vdian',
     footerBtns: ['refund', 'remark', 'clear'],
-    btn: ['refund']
+    btn: ['reject']
   },
   {
     platform: 'ALi1688',

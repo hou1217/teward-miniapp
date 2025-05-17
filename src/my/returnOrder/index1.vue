@@ -15,14 +15,14 @@
         @scancode="onScanCode"
       ></camera>
       <!-- cover-view覆盖层 -->
-      <cover-view v-if="!drawerPosition" class="cover-container">
+      <cover-view v-if="!drawerPosition && showTip" class="cover-container">
         <!-- 提示消息框 -->
         <cover-view class="message-box">
           <cover-view class="message-content">扫描过程中请勿退出小程序，以免数据丢失</cover-view>
-          <cover-view class="close-btn" @click="closeMessage">×</cover-view>
+          <cover-view class="close-btn" @click="showTip = false">×</cover-view>
         </cover-view>
       </cover-view>
-      <cover-view v-if="!searchModalVisible" class="action-buttons">
+      <cover-view v-if="showCoverView" class="action-buttons">
         <cover-view class="act-btn-view" @tap="searchModalVisible = true"
           ><cover-image
             class="act-btn"
@@ -46,7 +46,7 @@
         height: `${drawerHeight}vh` // 根据抽屉位置动态设置高度
       }"
     >
-      <empty v-if="isBindShop && list.length == 0"></empty>
+      <empty v-if="isBindShop && list.length == 0" :scanMan="scanUser"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
         <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="handleOPenview"></view>
@@ -83,6 +83,8 @@
               @onChecked="onCheckboxChange"
               @onClickRefund="onClickRefund"
               @onClickReject="onClickReject"
+              @onOpenGoodListModal="onOpenGoodListModal"
+              @onDelete="onDelete"
             ></item-view>
           </view>
         </scroll-view>
@@ -131,7 +133,14 @@
     ></search-order-modal>
     <audio-player ref="AudioPlayer"></audio-player>
     <privacy-pop></privacy-pop>
-    <good-list-modal :visible="goodModalVisible"></good-list-modal>
+    <good-list-modal
+      :visible="goodModalVisible"
+      :goods="goods"
+      @handlerRemark="onClickRemark"
+      @handleReject="onClickReject"
+      @handleRefund="onClickRefund"
+      @close="() => (goodModalVisible = false)"
+    ></good-list-modal>
   </view>
 </template>
 
@@ -179,6 +188,7 @@ export default {
       ORDER_REGEX,
       QRURL,
       from: null,
+      showTip: true,
       stopScan: false,
       isLogin: false,
       searchModalVisible: false,
@@ -203,6 +213,7 @@ export default {
       aftersaleId: '',
       curPlatform: 'all',
       bottom: '128rpx',
+      goods: {},
       list: [],
       allList: [],
       rejectList: [], // 拒绝列表
@@ -222,6 +233,19 @@ export default {
     //   if (!this.returnList.length) return false
     //   return this.returnList.every(item => item.checked)
     // },
+    showCoverView() {
+      if (
+        this.searchModalVisible ||
+        this.goodModalVisible ||
+        this.rejectModalVisible ||
+        this.refundModalVisible ||
+        this.remarkModalVisible ||
+        this.drawerPosition === 1
+      ) {
+        return false
+      }
+      return true
+    },
     checkedNum() {
       // 使用缓存优化计算性能
       if (!this.returnList || this.returnList.length === 0) return 0
@@ -354,6 +378,7 @@ export default {
     // 获取绑定
     async queryBindShop() {
       const res1 = await getBindQrApi({ searchType: 2 })
+      console.log('查询扫描人接口===》', res1)
       if (res1 && res1.status) {
         this.isBindShop = !!res1.result && !!res1.result.scanMan
         if (!this.isBindShop && this.qrUrl) {
@@ -377,11 +402,19 @@ export default {
         })
       }
     },
+    onOpenGoodListModal(order) {
+      this.goodModalVisible = true
+      this.goods = order || []
+    },
+    // 删除单个order
+    onDelete(list) {
+      this.removeItemsByRsOrderId(list)
+    },
     // 点击拒绝退款--->打开弹窗
     onClickReject(list) {
       this.rejectModalVisible = true
       this.rejectList = list
-      this.unDateItemsByRsOrderId(list)
+      this.removeItemsByRsOrderId(list)
       console.log('选中的拒绝退款==>', list)
     },
     // 点击同意退款---打开弹窗
@@ -396,7 +429,12 @@ export default {
       this.remarkList = list
       this.remarkModalVisible = true
       console.log('选中的备注==>', list)
-      this.unDateItemsByRsOrderId(list)
+      const newList = list.map(item => {
+        item.aftersaleRemark = 'cdsds'
+        return item
+      })
+
+      this.unDateItemsByRsOrderId(newList)
     },
     //  清空
     handleClearAllData() {
@@ -464,7 +502,7 @@ export default {
       })
     },
     // 根据rsOrderId 修改数据
-    unDateItemsByRsOrderId() {
+    unDateItemsByRsOrderId(newData) {
       if (!newData || newData.length === 0) {
         uni.showToast({
           title: '请选择数据',
@@ -645,12 +683,12 @@ export default {
             'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png',
           data: [data]
         }
-        this.list.push(newPlatfm)
+        this.list.unshift(newPlatfm)
       } else {
         const newList = [data, ...this.list[index].data]
         this.$set(this.list[index], 'data', newList)
       }
-      this.syncAllListData()
+      this.allList.unshift(data)
     },
     isExistFn(code) {
       const isExist = this.allList.find(item => item.returnBillCode === code)

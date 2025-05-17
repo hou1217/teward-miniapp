@@ -11,31 +11,34 @@
       <scroll-view scroll-y class="content-wrapper" style="height: 730rpx">
         <!-- 订单信息 -->
         <view class="info-group">
-          <view class="info-item">
-            <text class="label">运单号：</text>
-            <text class="value">73218310982301</text>
+          <view class="flexBetween">
+            <view class="info-item">
+              <text class="label boldTxt">运单号：</text>
+              <text class="value boldTxt">{{ goods.returnBillCode || '' }}</text>
+            </view>
+            <view class="info-item">
+              <text class="label boldTxt">退款金额</text>
+              <text class="price boldTxt">¥{{ goods.aftersaleAmount || '' }}</text>
+            </view>
           </view>
-          <view class="info-item">
-            <text class="label">退款金额</text>
-            <text class="price">¥322.34</text>
-          </view>
+
           <view class="info-item">
             <text class="label">售后状态：</text>
-            <text class="value">待商家确认</text>
+            <text class="value">{{ goods.aftersaleStatusDesc || '' }}</text>
           </view>
           <view class="info-item">
             <text class="label">售后编号：</text>
-            <text class="value">7534574656546</text>
+            <text class="value">{{ goods.aftersaleId || '' }}</text>
           </view>
         </view>
 
         <!-- 商品列表 -->
         <view class="goods-list">
-          <view v-for="(item, index) in goods" :key="index" class="goods-item">
-            <image :src="item.image" class="goods-image" mode="aspectFill" />
+          <view v-for="(item, index) in goods.aftersaleGoodsList" :key="index" class="goods-item">
+            <img :src="item.picPath" class="goods-image" mode="aspectFill" />
             <view class="goods-info">
-              <text class="goods-title">{{ item.name }}</text>
-              <text class="goods-quantity">×{{ item.quantity }}</text>
+              <text class="goods-title">{{ item.title }}</text>
+              <text class="goods-quantity">×{{ item.num }}</text>
             </view>
           </view>
         </view>
@@ -43,49 +46,66 @@
 
       <!-- 底部按钮 -->
       <view class="action-buttons">
-        <view class="btn remark-btn">入库备注</view>
-        <view class="btn refuse-btn">拒绝退款</view>
-        <view class="btn agree-btn">同意退款</view>
+        <view v-if="footerBtns.includes('remark')" class="btn remark-btn" @click="handlerRemark">入库备注</view>
+        <view v-if="btn.includes('reject') && goods.aftersaleStatus === 5" class="btn refuse-btn" @click="handleReject"
+          >拒绝退款</view
+        >
+        <view
+          v-if="footerBtns.includes('refund') && goods.aftersaleStatus == 5"
+          class="btn agree-btn"
+          @click="handleRefund"
+          >同意退款</view
+        >
       </view>
     </view>
   </view>
 </template>
 
 <script>
+import { PLATFORM_BTN_OPTIONS } from '../constant'
+
 export default {
   props: {
     visible: Boolean,
     goods: {
       // 商品数据
-      type: Array,
-      default: () => [
-        {
-          image: '/static/goods1.png',
-          name: '百诺恩儿童学生牙刷软毛宽头全覆盖宝宝家用牙刷4支装正品旗舰店',
-          quantity: 1
-        },
-        {
-          image: '/static/goods2.png',
-          name: '百诺恩316不锈钢儿童保温杯高颜值便携小巧直饮水杯',
-          quantity: 2
-        },
-        {
-          image: '/static/goods2.png',
-          name: '百诺恩316不锈钢儿童保温杯高颜值便携小巧直饮水杯',
-          quantity: 2
-        },
-        {
-          image: '/static/goods2.png',
-          name: '百诺恩316不锈钢儿童保温杯高颜值便携小巧直饮水杯',
-          quantity: 2
-        }
-      ]
+      type: Object,
+      default: {}
     }
   },
-
+  data() {
+    return {
+      PLATFORM_BTN_OPTIONS
+    }
+  },
+  computed: {
+    footerBtns() {
+      const btns = this.PLATFORM_BTN_OPTIONS.find(item => item.platform === this.goods.platformId)
+      if (btns) {
+        return btns.footerBtns
+      }
+      return []
+    },
+    btn() {
+      const btns = this.PLATFORM_BTN_OPTIONS.find(item => item.platform === this.goods.platformId)
+      if (btns) {
+        return btns.btn
+      }
+      return []
+    }
+  },
   methods: {
     handleClose() {
       this.$emit('close')
+    },
+    handlerRemark() {
+      this.$emit('handlerRemark', [this.goods])
+    },
+    handleReject() {
+      this.$emit('handleReject', [this.goods])
+    },
+    handleRefund() {
+      this.$emit('handleRefund', [this.goods])
     }
   }
 }
@@ -145,20 +165,29 @@ export default {
 .info-group {
   background: #ffffff;
   padding: 24rpx;
-  .info-item {
+  .flexBetween {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20rpx;
+    align-items: center;
+  }
+  .boldTxt {
     font-size: 28rpx;
+    font-weight: bold;
+    color: #1f2835;
+  }
+  .info-item {
+    display: flex;
+
+    margin-bottom: 20rpx;
+    font-size: 24rpx;
 
     .label {
-      color: #666;
+      color: #5c626c;
     }
     .value {
-      color: #333;
+      color: #5c626c;
     }
     .price {
-      color: #e64340;
       font-weight: bold;
     }
   }
@@ -168,15 +197,15 @@ export default {
   padding-bottom: 30rpx;
   .goods-item {
     display: flex;
-    padding: 20rpx;
+    padding: 16rpx;
     margin: 16rpx 24rpx;
     background: #ffffff;
     border-radius: 24rpx;
 
     .goods-image {
-      width: 120rpx;
-      height: 120rpx;
-      border-radius: 8rpx;
+      width: 124rpx;
+      height: 124rpx;
+      border-radius: 20rpx;
       margin-right: 20rpx;
     }
 
@@ -185,18 +214,23 @@ export default {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
     }
 
     .goods-title {
-      font-size: 26rpx;
-      color: #333;
+      font-size: 28rpx;
+      color: #1f2835;
+      font-weight: bold;
       line-height: 1.4;
+      margin-top: 6rpx;
     }
 
     .goods-quantity {
-      font-size: 24rpx;
-      color: #999;
+      font-size: 28rpx;
       align-self: flex-end;
+      color: #1f2835;
+      font-weight: bold;
+      position: absolute;
     }
   }
 }
@@ -216,8 +250,6 @@ export default {
     padding: 0 40rpx;
 
     &.remark-btn {
-      width: 207rpx;
-      background: #f8f8f8;
       color: #666;
       border: 2rpx solid #e0e1e3;
     }

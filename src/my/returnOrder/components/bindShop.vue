@@ -23,7 +23,7 @@
         >1、电脑端登录快递管家，找到并打开手机端扫描登记页面路径：电商版(新版)-店铺评分管理-退货包裹</view
       >
 
-      <image
+      <img
         src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:c647a87d328d46c3b65a5773db42ffa6.png"
         mode="widthFix"
         class="step-image"
