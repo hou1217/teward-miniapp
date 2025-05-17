@@ -341,9 +341,14 @@ export default {
             }
           }
         })
-      } else {
+      } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
+      } else {
+        uni.showToast({
+          title: res.message,
+          icon: 'none'
+        })
       }
     },
     // 获取绑定
@@ -376,16 +381,22 @@ export default {
     onClickReject(list) {
       this.rejectModalVisible = true
       this.rejectList = list
+      this.unDateItemsByRsOrderId(list)
+      console.log('选中的拒绝退款==>', list)
     },
     // 点击同意退款---打开弹窗
     onClickRefund(list) {
       this.refundList = list
       this.refundModalVisible = true
+      console.log('选中的同意退款==>', list)
+      this.removeItemsByRsOrderId(list)
     },
     // 点击备注操作---打开弹窗
     onClickRemark(list) {
       this.remarkList = list
       this.remarkModalVisible = true
+      console.log('选中的备注==>', list)
+      this.unDateItemsByRsOrderId(list)
     },
     //  清空
     handleClearAllData() {
@@ -411,22 +422,20 @@ export default {
     batchApprove() {
       const selectedItems = this.getSelectedList()
       if (!selectedItems.length) return
-      uni.showModal({
-        title: '确认处理',
-        content: `确定要处理选中的${selectedItems.length}个退款单吗？`
-      })
+      const that = this
+
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       const selectedItemsNew =
         selectedItems.filter(item => {
-          if (item.platformId && !filterPlat.includes(item.platformId) && item.aftersaleStatus == 5) {
+          if (item.platformId && !filterPlat.includes(item.platformId) && item.aftersaleStatus === 5) {
             return item
           }
         }) || []
 
-      if (filterPlat.includes(this.curPlatform) || selectedItems.length == selectedItemsNew.length) {
+      if (filterPlat.includes(this.curPlatform) || selectedItemsNew.length === 0) {
         uni.showModal({
           title: '提示',
-          constnet: '当前勾选的订单来自淘宝、1688、快手或不符合退款条件，暂不支持批量同意退款操作',
+          content: '当前勾选的订单来自淘宝、1688、快手或不符合退款条件，暂不支持批量同意退款操作',
           confirmText: '我知道了',
           showCancel: false,
           success(res) {}
@@ -442,38 +451,71 @@ export default {
       }
       uni.showModal({
         title: '提示',
-        constnet: `系统已过滤淘宝、1688、快手平台以及售后状态不支持同意退款售后单，已剔除${selectedItems.length -
+        content: `系统已过滤淘宝、1688、快手平台以及售后状态不支持同意退款售后单，已剔除${selectedItems.length -
           selectedItemsNew.length}单，剩余${selectedItemsNew.length}单`,
         cancelText: '取消',
         confirmText: '继续处理',
         success(res) {
           if (res.confirm) {
             // 弹出批量同意退款弹窗
-            this.onClickRefund(selectedItemsNew)
+            that.onClickRefund(selectedItemsNew)
           }
         }
       })
     },
-    // 根据rsOrderId 移除数据
-    removeItemsByRsOrderId(ids) {
-      // 1. 将目标ID数组转为Set提高查询效率
-      const targetIds = new Set(ids)
+    // 根据rsOrderId 修改数据
+    unDateItemsByRsOrderId() {
+      if (!newData || newData.length === 0) {
+        uni.showToast({
+          title: '请选择数据',
+          icon: 'none'
+        })
+        return
+      }
 
-      // 2. 创建新数组避免直接修改原数据
-      this.list.forEach(platform => {
+      // 2. 创建新数组避免直接修改原数r
+      this.list.forEach((platform, listIndex) => {
         // 3. 过滤当前平台的数据
-        const filteredData = platform.data.filter(item => {
-          // 4. 只处理包含rsOrderId的项
-          if ('rsOrderId' in item) {
-            return !targetIds.has(item.rsOrderId)
+
+        const filteredData = platform.data.map(item => {
+          const findData = newData.find(n => n.rsOrderId === item.rsOrderId)
+          if (findData) {
+            return findData
           }
-          return true // 保留没有rsOrderId的项
+          return item
         })
 
-        // 5. 返回更新后的平台数据
-        this.$set(this.list, 'data', filteredData)
+        this.$set(platform, 'data', filteredData)
       })
+      this.syncAllListData()
+    },
+    // 根据rsOrderId 移除数据
+    removeItemsByRsOrderId(newData) {
+      // 1. 将目标ID数组转为Set提高查询效率
+      if (!newData || newData.length === 0) {
+        uni.showToast({
+          title: '请选择数据',
+          icon: 'none'
+        })
+        return
+      }
+      const targetIds = newData.map(item => item.rsOrderId)
 
+      // 2. 创建新数组避免直接修改原数据
+      this.list.forEach((platform, listIndex) => {
+        // 3. 过滤当前平台的数据
+
+        const filteredData = platform.data.filter(item => {
+          if (!targetIds.includes(item.rsOrderId)) return item
+        })
+
+        this.$set(platform, 'data', filteredData)
+        if (!filteredData.length) {
+          this.list.splice(listIndex, 1)
+          this.changePlatform({ platformId: 'all' })
+        }
+      })
+      this.syncAllListData()
       // return newList
     },
     handlePlay(scene) {
@@ -582,7 +624,7 @@ export default {
         })
         return []
       }
-      console.log('选中的售后单数据==>', selectedItems)
+
       // 3. 提取关键业务数据
       return selectedItems
     },
