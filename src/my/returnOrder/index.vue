@@ -64,10 +64,7 @@
             :class="item.platformId === curPlatform ? 'active' : ''"
             @click="changePlatform(item)"
           >
-            <img
-              src="https://fscdn.zto.com/cloudm/ztdchntwy3vxqdrs5kuzmjgg/1f4b97c507c04d81846712eb1a329c8d.png"
-              class="platformLogo"
-            />
+            <img :src="item.platformLogo" class="platformLogo" />
             <text>{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
           </view>
         </scroll-view>
@@ -149,7 +146,7 @@ import { saveOrderApi, bindQrApi, getBindQrApi, approveRefundApi, rejectRefundAp
 import customTop from './components/custom-top'
 import empty from './components/empty'
 import bindShop from './components/bindShop'
-import { PLATFORM_BTN_OPTIONS } from './constant'
+import { PLATFORM_BTN_OPTIONS, PLATFORM_LOGO_OPTIONS } from './constant'
 import itemView from './components/itemView'
 import audioPlayer from './components/audio-player'
 import cutomModal from './components/customModal.vue'
@@ -183,6 +180,7 @@ export default {
       TAB_HEIGHT,
       CLEAR_HEIGHT,
       PLATFORM_BTN_OPTIONS,
+      PLATFORM_LOGO_OPTIONS,
       HIDE_HEIGHT,
       SHOW_HEIGHT,
       ORDER_REGEX,
@@ -313,12 +311,8 @@ export default {
     console.log(options, '=退货扫描========')
     if (getApp().globalData.scene == '1011') {
       const query = options || {}
-      let str = '?'
-      for (const i in query) {
-        str += `${i}=${query[i]}&`
-      }
-      this.qrUrl = `${this.QRURL}${str.length > 1 ? str : ''}`
-      console.log(this.qrUrl, this.QRURL, '=========')
+
+      this.qrUrl = query.q ? decodeURIComponent(query.q) : ''
     }
 
     this.$handleUserLogin(false).then(res => {
@@ -329,6 +323,7 @@ export default {
     })
   },
   onShow() {
+    console.log('onShow======')
     // 检查相机权限
     this.checkAuth()
     /// mock
@@ -382,7 +377,10 @@ export default {
       if (res1 && res1.status) {
         this.isBindShop = !!res1.result && !!res1.result.scanMan
         if (!this.isBindShop && this.qrUrl) {
-          const res2 = await bindQrApi({ qrUrl: this.qrUrl })
+          const res2 = await bindQrApi({
+            qrUrl: this.qrUrl
+          })
+          console.log('绑定扫描人接口===》', res2)
           if (res2 && res2.result && res2.result.scanMan) {
             this.scanUser = res2.result.scanMan
             this.isBindShop = true
@@ -674,13 +672,15 @@ export default {
     // 添加数据到列表
     addToList(data) {
       const index = this.list.findIndex(item => item.platformId === data.platformId)
+      const platformLogo =
+        this.PLATFORM_LOGO_OPTIONS[data.platformId] ||
+        'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+      data.platformLogo = platformLogo
       if (index === -1) {
         const newPlatfm = {
           platformId: data.platformId,
           platformName: data.platformName,
-          platformLogo:
-            data.platformLogo ||
-            'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png',
+          platformLogo,
           data: [data]
         }
         this.list.unshift(newPlatfm)
@@ -1162,7 +1162,7 @@ export default {
       height: 34rpx;
       border-radius: 17rpx;
       margin-right: 4rpx;
-      transform: translate(0, 4rpx);
+      transform: translate(0, 6rpx);
     }
   }
 }

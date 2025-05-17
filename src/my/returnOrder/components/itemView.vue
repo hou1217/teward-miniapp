@@ -210,6 +210,8 @@ export default {
     margin-bottom: 16rpx;
 
     .picture-container {
+      width: 126rpx;
+      height: 126rpx;
       position: relative;
       display: flex;
       justify-content: center;
@@ -238,7 +240,6 @@ export default {
       width: 126rpx;
       height: 126rpx;
       border-radius: 20rpx;
-      margin-right: 24rpx;
     }
 
     .text-info {
