@@ -63,7 +63,7 @@
         @scrolltolower.stop="detailLower"
         @scrolltoupper.stop="hiddenMoreDetail"
       >
-        <view ref="expressInfoDetail" class="express-info-detail">
+        <view ref="expressInfoDetail" class="express-info-detail" style="background-color: red;">
           <view v-if="expressNull" class="express-info-detail-null">
             <image
               class="null-image"

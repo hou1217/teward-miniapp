@@ -37,19 +37,23 @@
       </cover-view>
     </view>
     <view
-      v-if="showOrderModal"
       class="custom-modal"
-      :style="{
-        transform: `translateY(${translateY})`,
-        transition: 'transform 0.3s ease',
-        top: drawerPosition ? marginTop + 'rpx' : 0,
-        height: `${drawerHeight}vh` // 根据抽屉位置动态设置高度
-      }"
+      :class="showOrderModal ? 'all' : ''"
+      :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
       <empty v-if="isBindShop && list.length == 0" :scanMan="scanUser"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
-        <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="handleOPenview"></view>
+        <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="onClickExpend">
+          <img
+            :src="
+              showOrderModal
+                ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/close-view.png'
+                : 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/open-view.png'
+            "
+            class="expend-icon"
+          />
+        </view>
         <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
           <text
             class="tab-view"
@@ -70,8 +74,8 @@
         </scroll-view>
 
         <!-- 退货单列表 -->
-        <scroll-view scroll-y class="list-container" :style="{ height: contentHeight + 'px' }">
-          <view style="padding-bottom: 180rpx">
+        <scroll-view scroll-y class="list-container" :style="{ height: showOrderModal ? '90vh' : '40vh' }">
+          <view style="padding-bottom: 420rpx" class="order-list-view">
             <item-view
               v-for="(item, index) in returnList"
               :key="index"
@@ -136,7 +140,7 @@
       @handlerRemark="onClickRemark"
       @handleReject="onClickReject"
       @handleRefund="onClickRefund"
-      @close="() => (goodModalVisible = false)"
+      @close="onCloseGoodModal"
     ></good-list-modal>
   </view>
 </template>
@@ -199,7 +203,7 @@ export default {
       contentHeight: 400,
       modalContent: '',
       cachedCheckedNum: 0,
-      showOrderModal: true,
+      showOrderModal: false,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
@@ -222,7 +226,8 @@ export default {
       translateY: `${HIDE_HEIGHT}vh`, // 当前Y轴位移
       drawerHeight: HIDE_HEIGHT, // 抽屉高度，单位vh
       qrUrl: '',
-      scanUser: ''
+      scanUser: '',
+      startY: ''
     }
   },
   computed: {
@@ -238,7 +243,7 @@ export default {
         this.rejectModalVisible ||
         this.refundModalVisible ||
         this.remarkModalVisible ||
-        this.drawerPosition === 1
+        this.showOrderModal
       ) {
         return false
       }
@@ -341,6 +346,45 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    touchmove(e) {},
+    detailScroll(e) {},
+    onClickExpend() {
+      this.showOrderModal = !this.showOrderModal
+    },
+    moveStart(e) {
+      this.startY = e.changedTouches[0].clientY
+    },
+    moveEnd(e) {
+      if (!this.list.length) return
+      if (this.startY - e.changedTouches[0].clientY > 20) {
+        //    this.showOrderModal = true
+      } else if (e.changedTouches[0].clientY - this.startY > 20) {
+        const systemInfo = uni.getSystemInfoSync()
+        const sHeight = systemInfo.screenHeight
+        uni
+          .createSelectorQuery()
+          .in(this)
+          .select('.custom-modal')
+          .boundingClientRect(data => {
+            console.log(`得到布局位置信息${JSON.stringify(data)}`, this.startY)
+            console.log(`节点离页面顶部的距离为${data.top}`, sHeight * 0.1)
+            if (data.top === this.marginTop / 2) {
+              //   this.showOrderModal = false
+            }
+          })
+          .exec()
+      }
+    },
+    detailLower(e) {
+      console.log('lower')
+      console.log(e)
+    },
+    hiddenMoreDetail(e) {
+      console.log('hidden')
+      console.log(e)
+      this.showOrderModal = false
+    },
+
     async queryData(code) {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
       console.log('退货单号', code, '接口saveOrderApi==》', res)
@@ -609,7 +653,7 @@ export default {
     // 数据同步方法计算allList
     syncAllListData() {
       this.allList = this.list.reduce((acc, cur) => {
-        return [...acc, ...cur.data]
+        return [...acc, ...cur.data].reverse()
       }, [])
     },
     checkedAllPlatData(data) {
@@ -683,7 +727,7 @@ export default {
           platformLogo,
           data: [data]
         }
-        this.list.unshift(newPlatfm)
+        this.list.push(newPlatfm)
       } else {
         const newList = [data, ...this.list[index].data]
         this.$set(this.list[index], 'data', newList)
@@ -737,9 +781,25 @@ export default {
     },
     // 切换tabtabtab----tab
     changePlatform(item) {
+      const platformIndex = this.list.findIndex(item => item.platformId === this.curPlatform)
+      if (platformIndex !== -1) {
+        const newData = this.list[platformIndex].data.map(item => ({
+          ...item,
+          checked: false
+        }))
+        this.$set(this.list, platformIndex, {
+          ...this.list[platformIndex],
+          isAllChecked: false,
+          data: newData
+        })
+      }
+      this.allList.forEach(item => {
+        item.checked = false
+      })
       this.curPlatform = item.platformId
       this.checkedAll = false
     },
+
     destoryList() {
       this.list = []
       this.allList = []
@@ -774,7 +834,7 @@ export default {
       const sHeight = systemInfo.screenHeight || 812
       const clearBtn = this.footerBtns.includes('clear') ? CLEAR_HEIGHT : 0
       const safeAreaHeight = systemInfo.safeAreaInsets.bottom
-      const percent = this.drawerPosition ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
+      const percent = this.showOrderModal ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
       this.contentHeight = sHeight * percent - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn)
       console.log(this.contentHeight, 'systemInfo=====')
       //   uni
@@ -795,6 +855,9 @@ export default {
       setTimeout(() => {
         this.calculateContentHeight()
       }, 0)
+    },
+    onCloseGoodModal() {
+      this.goodModalVisible = false
     },
     // 触摸开始
     handleTouchStart(e) {
@@ -833,9 +896,9 @@ export default {
               fail(err) {
                 console.log('fail,openSetting', err)
                 uni.showModal({
-                  title: '温馨提示',
-                  content: '相机权限被禁用，请到设置中开启',
-                  confirmText: '设置',
+                  title: '权限',
+                  content: '相机权限被禁用，请前往设置 → 微信 → 相机中开启',
+                  confirmText: '前往设置',
                   confirmColor: '#0659EE',
                   showCancel: false,
                   success(res) {
@@ -921,6 +984,7 @@ export default {
 .container {
   width: 100%;
   overflow: hidden;
+  position: fixed;
 }
 
 .header {
@@ -957,7 +1021,7 @@ export default {
 }
 .list-container {
   height: 400rpx;
-  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 300rpx);
 
   .card-view {
     background-color: #ffffff;
@@ -1117,14 +1181,24 @@ export default {
 }
 
 .custom-modal {
+  height: 90vh;
+  position: fixed;
+  top: 50%;
   width: 100%;
   background-color: #f2f3f5;
   border-top-left-radius: 24rpx;
   border-top-right-radius: 24rpx;
-  position: fixed;
+  transition: top 500ms ease-in-out;
+  z-index: 999;
+  &.all {
+    top: 10%;
+    left: 0;
+    width: 100%;
+  }
 
-  bottom: 0;
-  z-index: 2;
+  .list-container {
+    height: 100vh;
+  }
 }
 .modal-container {
   border-top-left-radius: 24rpx;
@@ -1132,6 +1206,13 @@ export default {
 }
 .expend-view {
   height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .expend-icon {
+    width: 128rpx;
+    height: 16rpx;
+  }
 }
 .tab-container {
   width: 100%;
