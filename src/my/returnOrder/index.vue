@@ -609,7 +609,13 @@ export default {
 
         this.$set(platform, 'data', filteredData)
       })
-      this.syncAllListData()
+      this.allList = this.allList.filter(item => {
+        const updateData = newData.find(obj => obj.rsOrderId === item.rsOrderId)
+        if (updateData) {
+          return updateData
+        }
+        return item
+      })
     },
     // 根据rsOrderId 移除数据
     removeItemsByRsOrderId(newData) {
@@ -637,7 +643,11 @@ export default {
           this.changePlatform({ platformId: 'all' })
         }
       })
-      this.syncAllListData()
+      this.allList = this.allList.filter(item => {
+        if (!targetIds.includes(item.rsOrderId)) {
+          return item
+        }
+      })
       // return newList
     },
     handlePlay(scene) {
@@ -694,7 +704,8 @@ export default {
 
     // 数据同步方法计算allList
     syncAllListData() {
-      this.allList = this.list.reduce((acc, cur) => {
+      const newList = this.list.length ? this.list.reverse() : []
+      this.allList = newList.reduce((acc, cur) => {
         return [...acc, ...cur.data].reverse()
       }, [])
     },
