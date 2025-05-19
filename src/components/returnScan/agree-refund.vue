@@ -357,11 +357,11 @@ export default {
     open() {
       console.log('this.refundData=======', this.refundData)
       this.$nextTick(() => {
-        // this.$refs.agreeRefund.open()
+        this.$refs.agreeRefund.open()
         if (this.isKuaiShou) {
           this.selectType = 1
         }
-        this.$refs.dialog.open()
+        // this.$refs.dialog.open()
       })
     },
     close() {
