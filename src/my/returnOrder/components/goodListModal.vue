@@ -1,10 +1,10 @@
 <template>
-  <view v-if="visible" class="modal-mask" @tap="handleClose">
-    <view class="modal-container" @tap.stop>
+  <view v-if="visible" class="modal-mask" @click="handleClose">
+    <view class="modal-container">
       <!-- 头部 -->
       <view class="modal-header">
         <text class="title">商品信息</text>
-        <text class="close-btn" @tap="handleClose">×</text>
+        <cover-view class="close-btn" @click="handleClose">×</cover-view>
       </view>
 
       <!-- 主体内容 -->
@@ -215,6 +215,7 @@ export default {
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      white-space: normal;
     }
 
     .goods-title {

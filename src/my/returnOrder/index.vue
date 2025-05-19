@@ -184,7 +184,7 @@ const TAB_HEIGHT = 88
 const CLEAR_HEIGHT = 64
 const SHOW_HEIGHT = 90
 const HIDE_HEIGHT = 50
-const ORDER_REGEX = /^[A-Za-z0-9]{10,20}$/
+const ORDER_REGEX = /^[a-zA-Z0-9]{10,20}$/
 const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
 
 export default {
@@ -500,11 +500,7 @@ export default {
       console.log('选中的同意退款==>', list)
     },
     refreshRemarkInfo(data) {
-      const newList = data.list.map(item => {
-        item.aftersaleRemark = data.remark
-        return item
-      })
-      this.unDateItemsByRsOrderId(newList)
+      this.unDateItemsByRsOrderId(data)
     },
     refreshRefundList(data) {
       this.rejectModalVisible = false
@@ -785,6 +781,13 @@ export default {
       }
       return false
     },
+    validateCode(code) {
+      if (!code || !this.ORDER_REGEX.test(code)) {
+        this.onAudioPlay('error')
+        return false
+      }
+      return true
+    },
     async onScanCode(e) {
       console.log(this.stopScan, this.drawerPosition, this.isLogin, '===')
       if (!this.isLogin) {
@@ -803,10 +806,7 @@ export default {
 
       // 获取扫描结果
       const code = e.detail.result
-      if (!code || !this.ORDER_REGEX.test(code)) {
-        uni.showToast({ title: '未识别到有效条码', icon: 'none' })
-      }
-
+      if (!this.validateCode(code)) return
       try {
         // 上锁防止重复处理
         this.isScanning = true
@@ -996,7 +996,7 @@ export default {
 
     // 手动输入防抖
     onsearchConfirm(orderCode) {
-      if (!orderCode) return
+      if (!this.validateCode(orderCode)) return
       if (this.isExistFn(orderCode)) return
       // 复用扫码防抖逻辑
       if (this.isScanning) return
