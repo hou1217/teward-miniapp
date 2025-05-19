@@ -167,7 +167,7 @@ export default {
           value: 2
         }
       ],
-      selectType: 1,
+      selectType: '',
       subForm: {
         fileName: [],
         fileNameUrl: [],
@@ -201,15 +201,15 @@ export default {
     },
     getTotalMoney() {
       if (this.selectType === 1) {
-        return this.refundData[0].aftersaleAmount
+        return this.refundData[0].aftersaleAmount + this.refundData[0].aftersaleFreightAmount
       }
       if (this.selectType === 2) {
-        return this.refundData[0].aftersaleAmount + this.refundData[0].aftersaleFreightAmount
+        return this.refundData[0].aftersaleAmount
       }
       return ''
     },
     sureRefund() {
-      if (!this.selectType) {
+      if (this.isKuaiShou && !this.selectType) {
         uni.showToast({
           title: '请选择退货运费类型',
           icon: 'none',
@@ -351,6 +351,9 @@ export default {
       console.log('this.refundData=======', this.refundData)
       this.$nextTick(() => {
         this.$refs.agreeRefund.open()
+        if (this.isKuaiShou) {
+          this.selectType = 1
+        }
         // this.$refs.dialog.open()
       })
     },
