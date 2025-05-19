@@ -363,7 +363,7 @@ export default {
     // 检查相机权限
     this.checkAuth()
     /// mock
-    this.getCacheData()
+    //   this.getCacheData()
     this.$handleUserLogin(false).then(async res => {
       this.isLogin = !!res
       if (this.isLogin) {
