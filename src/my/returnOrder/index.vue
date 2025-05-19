@@ -505,6 +505,8 @@ export default {
       console.log('选中的同意退款==>', list)
     },
     refreshRemarkInfo(data) {
+      console.log('refreshRemarkInfo====>', data)
+      this.remarkModalVisible = false
       this.unDateItemsByRsOrderId(data)
     },
     refreshRefundList(data) {
@@ -513,6 +515,7 @@ export default {
     },
     refreshAgreeRefundList(data) {
       this.refundModalVisible = false
+      console.log('refreshAgreeRefundList====>', data)
       this.removeItemsByRsOrderId(data)
     },
     // 点击备注操作---打开弹窗

@@ -73,7 +73,11 @@ export default {
             icon: 'none',
             mask: true
           })
-          this.$emit('confirm', { list: this.refundData, remark: this.subForm.remark })
+          const list = [...this.refundData]
+          list.forEach(i => {
+            this.$set(i, 'aftersaleRemark', this.subForm.remark)
+          })
+          this.$emit('confirm', list)
           // this.$emit('success', this.refundData)
         } else {
           uni.showToast({
