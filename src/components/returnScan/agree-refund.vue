@@ -118,7 +118,7 @@
           >单退款成功，<view class="failed-number">{{ failedList.length }}</view
           >单退款失败</view
         >
-        <view class="reason-list">
+        <scroll-view scroll-y="true" class="reason-list">
           <view v-for="(item, index) in failedList" :key="index" class="reason-col">
             <view class="id">售后编号：{{ item.aftersaleId }}</view>
             <view class="reason-text"> 失败原因：{{ item.resultMessage }}</view>
@@ -127,7 +127,7 @@
           <!--            <view class="id">售后编号：45365746545</view>-->
           <!--            <view class="reason-text"> 失败原因：电脑端已处理</view>-->
           <!--          </view>-->
-        </view>
+        </scroll-view>
         <view class="know-btn" @tap="closeFailList">我知道了</view>
       </view>
     </zto-dialog>
@@ -384,14 +384,15 @@ export default {
 }
 .reason-list {
   padding-top: 20rpx;
-  padding-left: 24rpx;
-  padding-right: 24rpx;
+  padding-bottom: 20rpx;
   height: 250rpx;
   overflow-y: auto;
   .reason-col {
     padding: 10rpx 20rpx;
     border-radius: 8px;
     margin-bottom: 20rpx;
+    margin-left: 24rpx;
+    margin-right: 24rpx;
     /* 背景色/常规容器背景 */
     background: #f2f3f5;
     .id {
