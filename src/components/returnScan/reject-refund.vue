@@ -30,7 +30,7 @@
             <view class="refund-col-2">
               <view class="refund-col-2-header"
                 >上传凭证<text v-if="selectReason && selectReason.requiredRejectImage" class="red-point">*</text
-                ><text class="header-sub">(最多上传5张，最大xx，支持格式xx)</text>
+                ><text class="header-sub">(最多上传5张，最大5M)</text>
               </view>
               <view class="image-wrap">
                 <view v-if="subForm.fileNameUrl.length < 5" class="image-value">
@@ -217,10 +217,19 @@ export default {
           console.log('接收的文件', res)
           if (res.tempFiles && res.tempFiles.length > 0) {
             const tempFilePath = res.tempFiles[0].tempFilePath
+            const size = res.tempFiles[0].size
             const ext = tempFilePath.split('.')[1].toLowerCase()
             if (!['bmp', 'jpg', 'jpeg', 'png', 'image'].includes(ext)) {
               uni.showToast({
                 title: '请上传bmp、jpg、jpeg、png格式的图片',
+                icon: 'none',
+                mask: true
+              })
+              return
+            }
+            if (size > 5 * 1024 * 1024) {
+              uni.showToast({
+                title: '仅支持5M以下的图片',
                 icon: 'none',
                 mask: true
               })

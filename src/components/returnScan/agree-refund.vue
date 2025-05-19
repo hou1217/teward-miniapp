@@ -30,11 +30,17 @@
               <view class="refund-col-left">退款金额</view>
               <view class="refund-col-right">¥{{ refundData[0].aftersaleAmount }}</view>
             </view>
-            <view class="refund-col">
+            <view
+              v-if="refundData[0].aftersaleFreightAmount && refundData[0].aftersaleFreightAmount > 0"
+              class="refund-col"
+            >
               <view class="refund-col-left">补偿买家退货运费金额</view>
-              <view class="refund-col-right">¥{{ refundData[0].aftersaleFreightAmount }}</view>
+              <view class="refund-col-right">¥{{ refundData[0].aftersaleFreightAmount || 0 }}</view>
             </view>
-            <view class="refund-col">
+            <view
+              v-if="refundData[0].aftersaleFreightAmount && refundData[0].aftersaleFreightAmount > 0"
+              class="refund-col"
+            >
               <view class="refund-col-left">退货运费<text class="red-point">*</text></view>
               <view class="refund-col-right">
                 <view class="radio-group">
@@ -161,7 +167,7 @@ export default {
           value: 2
         }
       ],
-      selectType: '',
+      selectType: 1,
       subForm: {
         fileName: [],
         fileNameUrl: [],
@@ -198,7 +204,7 @@ export default {
         return this.refundData[0].aftersaleAmount
       }
       if (this.selectType === 2) {
-        return this.refundData[0].aftersaleAmount - this.refundData[0].aftersaleFreightAmount
+        return this.refundData[0].aftersaleAmount + this.refundData[0].aftersaleFreightAmount
       }
       return ''
     },
@@ -293,10 +299,19 @@ export default {
           console.log('接收的文件', res)
           if (res.tempFiles && res.tempFiles.length > 0) {
             const tempFilePath = res.tempFiles[0].tempFilePath
+            const size = res.tempFiles[0].size
             const ext = tempFilePath.split('.')[1].toLowerCase()
             if (!['bmp', 'jpg', 'jpeg', 'png', 'image'].includes(ext)) {
               uni.showToast({
                 title: '请上传bmp、jpg、jpeg、png格式的图片',
+                icon: 'none',
+                mask: true
+              })
+              return
+            }
+            if (size > 5 * 1024 * 1024) {
+              uni.showToast({
+                title: '仅支持5M以下的图片',
                 icon: 'none',
                 mask: true
               })
