@@ -111,7 +111,7 @@
         </view>
       </template>
     </send-popup>
-    <zto-dialog ref="dialog" title="提示" :z-index="1500" :btn-list="btnList" @closed="closeFailList">
+    <zto-dialog ref="dialog" class="fail-dialog" title="提示" :z-index="1500" @closed="closeFailList">
       <view slot="content">
         <view class="result-text"
           ><view class="success-number">{{ successList.length }}</view
@@ -128,6 +128,7 @@
           <!--            <view class="reason-text"> 失败原因：电脑端已处理</view>-->
           <!--          </view>-->
         </view>
+        <view class="know-btn" @tap="closeFailList">我知道了</view>
       </view>
     </zto-dialog>
   </view>
@@ -356,11 +357,11 @@ export default {
     open() {
       console.log('this.refundData=======', this.refundData)
       this.$nextTick(() => {
-        this.$refs.agreeRefund.open()
+        // this.$refs.agreeRefund.open()
         if (this.isKuaiShou) {
           this.selectType = 1
         }
-        // this.$refs.dialog.open()
+        this.$refs.dialog.open()
       })
     },
     close() {
@@ -372,8 +373,17 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.know-btn {
+  font-size: 36rpx;
+  text-align: center;
+  padding: 24rpx 0;
+  color: #006aff;
+  border-top: 2rpx solid #e0e1e3;
+}
 .reason-list {
   padding-top: 20rpx;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
   height: 250rpx;
   overflow-y: auto;
   .reason-col {
@@ -396,6 +406,7 @@ export default {
   display: flex;
   align-items: center;
   font-size: 30rpx;
+  padding: 0 24rpx;
   color: #1f2835;
   .success-number {
     color: #006aff;
