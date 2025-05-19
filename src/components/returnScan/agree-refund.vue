@@ -1,116 +1,139 @@
 <template>
-  <send-popup
-    ref="agreeRefund"
-    class="agree-refund-pop"
-    title="拒绝退款"
-    :showClose="true"
-    :isSafeArea="true"
-    :isMh="true"
-    :zIndex="1120"
-    :hasTitleLine="true"
-    @close="close"
-  >
-    <template slot="content">
-      <view class="content">
-        <view v-if="showTips" class="tips">
-          <view>提示：请确保已验收退货商品，同意退款后不可更改</view>
-          <image
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/close-icon-yellow.png"
-            class="close-icon"
-            @tap="closeTips"
-          />
-        </view>
-        <view v-if="calIsBatch" class="batch-money">
-          <view class="order-info">共退款{{ refundData.length }}单，退款金额</view>
-          <view class="money">¥{{ calRefundMoney }}</view>
-        </view>
-        <scroll-view v-else scroll-y="true" class="scroll-class">
-          <view class="refund-col">
-            <view class="refund-col-left">退款金额</view>
-            <view class="refund-col-right">¥{{ refundData[0].aftersaleAmount }}</view>
+  <view>
+    <send-popup
+      ref="agreeRefund"
+      class="agree-refund-pop"
+      title="同意退款"
+      :showClose="true"
+      :isSafeArea="true"
+      :isMh="true"
+      :zIndex="1120"
+      :hasTitleLine="true"
+      @close="close"
+    >
+      <template slot="content">
+        <view class="content">
+          <view v-if="showTips" class="tips">
+            <view>提示：请确保已验收退货商品，同意退款后不可更改</view>
+            <image
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/close-icon-yellow.png"
+              class="close-icon"
+              @tap="closeTips"
+            />
           </view>
-          <view class="refund-col">
-            <view class="refund-col-left">补偿买家退货运费金额</view>
-            <view class="refund-col-right">¥{{ refundData[0].aftersaleFreightAmount }}</view>
+          <view v-if="calIsBatch" class="batch-money">
+            <view class="order-info">共退款{{ refundData.length }}单，退款金额</view>
+            <view class="money">¥{{ calRefundMoney }}</view>
           </view>
-          <view class="refund-col">
-            <view class="refund-col-left">退货运费<text class="red-point">*</text></view>
-            <view class="refund-col-right">
-              <view class="radio-group">
-                <view
-                  v-for="(item, index) in groupList"
-                  :key="index"
-                  class="group-radio-col"
-                  :class="selectType === item.value ? 'isChecked' : ''"
-                  @tap="selectRadioHandle(item)"
-                >
-                  <image
-                    :src="
-                      selectType === item.value
-                        ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/radio-checked.png'
-                        : 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/radio-unchecked.png'
-                    "
-                    class="radio-icon"
-                  />
-                  <view class="radio-text">{{ item.label }}</view>
+          <scroll-view v-else scroll-y="true" class="scroll-class">
+            <view class="refund-col">
+              <view class="refund-col-left">退款金额</view>
+              <view class="refund-col-right">¥{{ refundData[0].aftersaleAmount }}</view>
+            </view>
+            <view class="refund-col">
+              <view class="refund-col-left">补偿买家退货运费金额</view>
+              <view class="refund-col-right">¥{{ refundData[0].aftersaleFreightAmount }}</view>
+            </view>
+            <view class="refund-col">
+              <view class="refund-col-left">退货运费<text class="red-point">*</text></view>
+              <view class="refund-col-right">
+                <view class="radio-group">
+                  <view
+                    v-for="(item, index) in groupList"
+                    :key="index"
+                    class="group-radio-col"
+                    :class="selectType === item.value ? 'isChecked' : ''"
+                    @tap="selectRadioHandle(item)"
+                  >
+                    <image
+                      :src="
+                        selectType === item.value
+                          ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/radio-checked.png'
+                          : 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/radio-unchecked.png'
+                      "
+                      class="radio-icon"
+                    />
+                    <view class="radio-text">{{ item.label }}</view>
+                  </view>
                 </view>
               </view>
             </view>
-          </view>
-          <view v-if="selectType === 2" class="refund-col-2">
-            <view class="refund-col-2-header"
-              >上传凭证<text class="red-point">*</text><text class="header-sub">(最多上传5张)</text>
+            <view v-if="selectType === 2" class="refund-col-2">
+              <view class="refund-col-2-header"
+                >上传凭证<text class="red-point">*</text><text class="header-sub">(最多上传5张)</text>
+              </view>
+              <view class="image-wrap">
+                <view v-if="subForm.fileNameUrl.length < 5" class="image-value">
+                  <image
+                    class="img"
+                    src="https://fscdn.zto.com/fs8/M04/74/18/CgRUnWbNLueAFjDfAAAE9FmDTI0833.png"
+                    mode="aspectFit"
+                    @tap.stop.prevent="handleChooseImage"
+                  />
+                </view>
+                <view v-for="(item, index) in subForm.fileNameUrl" :key="index" class="image-value">
+                  <image
+                    class="close-img"
+                    src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
+                    @tap="onDeleteImage(index)"
+                  ></image>
+                  <image class="img" :src="item" mode="aspectFit" @tap="prevImages(0, [item])" />
+                </view>
+              </view>
             </view>
-            <view class="image-wrap">
-              <view v-if="subForm.fileNameUrl.length < 5" class="image-value">
-                <image
-                  class="img"
-                  src="https://fscdn.zto.com/fs8/M04/74/18/CgRUnWbNLueAFjDfAAAE9FmDTI0833.png"
-                  mode="aspectFit"
-                  @tap.stop.prevent="handleChooseImage"
+            <view v-if="selectType === 2" class="refund-col-2">
+              <view class="refund-col-2-header">原因描述 </view>
+              <view class="check-input">
+                <textarea
+                  v-model="subForm.rejectRemark"
+                  type="text"
+                  placeholder="请详细描述拒绝原因"
+                  placeholder-class="placeHolderclass"
+                  maxlength="200"
                 />
-              </view>
-              <view v-for="(item, index) in subForm.fileNameUrl" :key="index" class="image-value">
-                <image
-                  class="close-img"
-                  src="https://fscdn.zto.com/fs41/M07/40/4A/CgRReWbNhFqAbWxPAAADNQHeB4U768.png"
-                  @tap="onDeleteImage(index)"
-                ></image>
-                <image class="img" :src="item" mode="aspectFit" @tap="prevImages(0, [item])" />
+                <view class="length-label">{{ subForm.rejectRemark.length }}/200</view>
               </view>
             </view>
-          </view>
-          <view v-if="selectType === 2" class="refund-col-2">
-            <view class="refund-col-2-header">原因描述 </view>
-            <view class="check-input">
-              <textarea
-                v-model="subForm.rejectRemark"
-                type="text"
-                placeholder="请详细描述拒绝原因"
-                placeholder-class="placeHolderclass"
-                maxlength="200"
-              />
-              <view class="length-label">{{ subForm.rejectRemark.length }}/200</view>
+            <view class="refund-col">
+              <view class="refund-col-left">最终退款</view>
+              <view class="refund-col-right blue">¥{{ getTotalMoney() }}</view>
             </view>
+          </scroll-view>
+          <view class="btn-list">
+            <view class="cancel-btn" @tap="close">取消</view>
+            <view class="sure-btn" @tap="sureRefund">确认退款</view>
           </view>
-          <view class="refund-col">
-            <view class="refund-col-left">最终退款</view>
-            <view class="refund-col-right blue">¥337.34</view>
+        </view>
+      </template>
+    </send-popup>
+    <zto-dialog ref="dialog" title="提示" :btn-list="btnList" @closed="closeFailList">
+      <view slot="content">
+        <view class="result-text"
+          ><view class="success-number">{{ successList.length }}</view
+          >单退款成功，<view class="failed-number">{{ failedList.length }}</view
+          >单退款失败</view
+        >
+        <view class="reason-list">
+          <view v-for="(item, index) in failedList" :key="index" class="reason-col">
+            <view class="id">售后编号：{{ item.aftersaleId }}</view>
+            <view class="reason-text"> 失败原因：{{ item.resultMessage }}</view>
           </view>
-        </scroll-view>
-        <view class="btn-list">
-          <view class="cancel-btn" @tap="close">取消</view>
-          <view class="sure-btn" @tap="sureRefund">确认退款</view>
+          <!--          <view class="reason-col">-->
+          <!--            <view class="id">售后编号：45365746545</view>-->
+          <!--            <view class="reason-text"> 失败原因：电脑端已处理</view>-->
+          <!--          </view>-->
         </view>
       </view>
-    </template>
-  </send-popup>
+    </zto-dialog>
+  </view>
 </template>
 <script>
 import { kdgjUploadMixin } from '@/utils/mixins/kdgjUploadMixin'
 import { approveRefundApi } from '@/api/returnScan/returnScan'
+import ZtoDialog from '@/components/zto-dialog/zto-dialog.vue'
 
 export default {
+  components: { ZtoDialog },
   mixins: [kdgjUploadMixin],
   props: {
     refundData: {
@@ -120,6 +143,13 @@ export default {
   },
   data() {
     return {
+      btnList: [
+        {
+          text: '我知道了',
+          event: 'closed'
+        }
+      ],
+      failListVisible: true,
       showTips: true,
       groupList: [
         {
@@ -136,7 +166,10 @@ export default {
         fileName: [],
         fileNameUrl: [],
         rejectRemark: ''
-      }
+      },
+      totalMoney: '',
+      successList: [],
+      failedList: []
     }
   },
   computed: {
@@ -152,6 +185,19 @@ export default {
     this.open()
   },
   methods: {
+    closeFailList() {
+      this.$refs.dialog.close()
+      this.$emit('closed')
+    },
+    getTotalMoney() {
+      if (this.selectType === 1) {
+        return this.refundData[0].aftersaleAmount
+      }
+      if (this.selectType === 2) {
+        return this.refundData[0].aftersaleAmount - this.refundData[0].aftersaleFreightAmount
+      }
+      return ''
+    },
     sureRefund() {
       if (!this.selectType) {
         uni.showToast({
@@ -172,6 +218,7 @@ export default {
       // Todo 确认接口调用
       const rsOrderIdList = this.refundData.map(item => item.rsOrderId)
       approveRefundApi({
+        searchType: 2,
         returnFreight: this.selectType,
         rsOrderIdList,
         rejectPicList: this.subForm.fileNameUrl,
@@ -181,12 +228,22 @@ export default {
           noConflict: true
         })
         if (res.status) {
+          if (this.calIsBatch) {
+            this.failedList = (res.result || []).filter(item => !item.resultStatus)
+            this.successList = (res.result || []).filter(item => item.resultStatus)
+            if (this.failedList.length > 0) {
+              this.$refs.agreeRefund.close()
+              this.$refs.dialog.open()
+              this.$emit('success', res.result)
+              return
+            }
+          }
           uni.showToast({
             title: '同意退款成功',
             icon: 'none',
             mask: true
           })
-          this.$emit('success', this.refundData)
+          this.$emit('success', res.result)
         } else {
           uni.showToast({
             title: res.message,
@@ -275,6 +332,7 @@ export default {
       console.log('this.refundData=======', this.refundData)
       this.$nextTick(() => {
         this.$refs.agreeRefund.open()
+        // this.$refs.dialog.open()
       })
     },
     close() {
@@ -286,6 +344,38 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.reason-list {
+  padding-top: 20rpx;
+  height: 250rpx;
+  overflow-y: auto;
+  .reason-col {
+    padding: 10rpx 20rpx;
+    border-radius: 8px;
+    /* 背景色/常规容器背景 */
+    background: #f2f3f5;
+    .id {
+      font-size: 28rpx;
+      color: #1f2835;
+    }
+    .reason-text {
+      font-size: 28rpx;
+      color: #1f2835;
+      padding-top: 6rpx;
+    }
+  }
+}
+.result-text {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  color: #1f2835;
+  .success-number {
+    color: #006aff;
+  }
+  .failed-number {
+    color: #eb2a33;
+  }
+}
 .batch-money {
   padding: 58rpx 0;
   text-align: center;

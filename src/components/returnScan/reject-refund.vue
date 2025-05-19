@@ -122,9 +122,10 @@ export default {
       console.log('changeReasonHandle===>', e)
       this.selectIndex = e.index
       this.selectReason = e.data
-      this.subForm.rejectRemark = e.data.rejectReasonDefault
+      this.subForm.rejectRemark = e.data.rejectReasonDefault || ''
       this.subForm.rejectReasonCode = e.data.rejectReasonCode
       this.subForm.rejectReasonDesc = e.data.rejectReasonDesc
+      this.reasonListVisible = false
     },
     closeReasonList() {
       this.reasonListVisible = false
@@ -156,6 +157,7 @@ export default {
       // Todo 确认接口调用
       rejectRefundApi({
         rejectPicList: this.subForm.fileNameUrl || [],
+        searchType: 2,
         rejectRemark: this.subForm.rejectRemark,
         rejectReasonDesc: this.subForm.rejectReasonDesc,
         rejectReasonCode: this.subForm.rejectReasonCode,

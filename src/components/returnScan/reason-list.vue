@@ -65,20 +65,23 @@ export default {
       uni.showLoading()
       getRejectReasonApi({
         rsOrderId: this.rsOrderId
-      }).then(res => {
-        uni.hideLoading({
-          noConflict: true
-        })
-        if (res.status) {
-          this.reasonList = res.result || []
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        }
       })
+        .then(res => {
+          if (res.status) {
+            this.reasonList = res.result || []
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .finally(() => {
+          uni.hideLoading({
+            noConflict: true
+          })
+        })
     },
     open() {
       console.log('this.printData=======', this.reasonList)
