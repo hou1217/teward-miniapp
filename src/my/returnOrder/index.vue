@@ -1189,7 +1189,7 @@ export default {
   border-top-left-radius: 24rpx;
   border-top-right-radius: 24rpx;
   transition: top 500ms ease-in-out;
-  z-index: 999;
+  z-index: 888;
   &.all {
     top: 10%;
     left: 0;
