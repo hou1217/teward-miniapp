@@ -215,7 +215,7 @@ export default {
       QRURL,
       from: null,
       showTip: true,
-      stopScan: false,
+
       isLogin: false,
       searchModalVisible: false,
       goodModalVisible: false,
@@ -273,6 +273,19 @@ export default {
       }
       return true
     },
+    stopScan() {
+      if (
+        this.searchModalVisible ||
+        this.goodModalVisible ||
+        this.rejectModalVisible ||
+        this.refundModalVisible ||
+        this.remarkModalVisible ||
+        this.showOrderModal
+      ) {
+        return true
+      }
+      return false
+    },
     checkedNum() {
       // 使用缓存优化计算性能
       if (!this.returnList || this.returnList.length === 0) return 0
@@ -304,23 +317,10 @@ export default {
     }
   },
   watch: {
-    searchModalVisible(val) {
-      if (val) {
-        this.stopScan = true
-      } else {
-        this.stopScan = false
-      }
-    },
-    drawerPosition(val) {
-      if (val == 0) {
-        this.stopScan = false
-      } else {
-        this.stopScan = true
-      }
-    },
     list: {
       handler(val) {
         if (val.length === 0) {
+          this.showOrderModal = false
         }
       },
       immediate: true,
@@ -337,29 +337,31 @@ export default {
   },
   onLoad(options) {
     // 启动时尝试加载缓存
-    console.log(options, '=退货扫描========')
-    if (getApp().globalData.scene == '1011') {
-      const query = options || {}
+    console.log(options, getApp().globalData.scene, '=退货扫描========')
+    const query = options || {}
 
-      this.qrUrl = query.q ? decodeURIComponent(query.q) : ''
+    this.qrUrl = query.q ? decodeURIComponent(query.q) : ''
+    if (getApp().globalData.scene == '1011' && this.qrUrl) {
+      this.$handleUserLogin(false).then(res => {
+        this.isLogin = !!res
+        if (this.isLogin) {
+          this.bindQrCode()
+        }
+      })
     }
-
-    this.$handleUserLogin(false).then(res => {
-      this.isLogin = !!res
-      if (this.isLogin) {
-        this.queryBindShop()
-      }
-    })
   },
   onShow() {
-    console.log('onShow======')
+    console.log('onShow======', getApp().globalData.scene)
     // 检查相机权限
     this.checkAuth()
     /// mock
     this.getCacheData()
-    if (this.isLogin) {
-      this.queryBindShop()
-    }
+    this.$handleUserLogin(false).then(res => {
+      this.isLogin = !!res
+      if (this.isLogin && getApp().globalData && getApp().globalData.scene != 1011) {
+        this.queryBindShop()
+      }
+    })
   },
   onHide() {
     this.saveData()
@@ -449,32 +451,35 @@ export default {
         })
       }
     },
-    // 获取绑定
-    async queryBindShop() {
-      const res1 = await getBindQrApi({ searchType: 2 })
-      console.log('查询扫描人接口===》', res1)
-      if (res1 && res1.status) {
-        this.isBindShop = !!res1.result && !!res1.result.scanMan
-        if (!this.isBindShop && this.qrUrl) {
-          const res2 = await bindQrApi({
-            qrUrl: this.qrUrl
-          })
-          console.log('绑定扫描人接口===》', res2)
-          if (res2 && res2.result && res2.result.scanMan) {
-            this.scanUser = res2.result.scanMan
-            this.isBindShop = true
-            this.closeModal()
-          }
-          return
-        }
-        if (!this.isBindShop && !this.qrUrl) {
-          this.expandModal()
-        }
-        this.scanUser = res1.result.scanMan
+    // 绑定二维码
+    async bindQrCode() {
+      const res = await bindQrApi({
+        qrUrl: this.qrUrl
+      })
+      if (res && res.status && res.result.scanMan) {
+        this.scanUser = res.result.scanMan
+        this.isBindShop = true
+        this.queryBindShop()
       } else {
+        uni.showToast({
+          title: '绑定失败',
+          icon: 'none'
+        })
+      }
+      console.log('绑定扫描人接口===》', res)
+    },
+    // 获取绑定人
+    async queryBindShop() {
+      const res = await getBindQrApi({ searchType: 2 })
+      console.log('查询扫描人接口===》', res)
+      if (res && res.status && res.result.scanMan) {
+        this.isBindShop = true
+        this.scanUser = res.result.scanMan
+      } else {
+        this.showOrderModal = true
         // 接口报错
         uni.showToast({
-          title: res1.message,
+          title: res.message,
           icon: 'none'
         })
       }
@@ -888,16 +893,7 @@ export default {
       //     })
       //     .exec()
     },
-    handleOPenview() {
-      if (this.drawerPosition === 0) {
-        this.expandModal()
-      } else {
-        this.closeModal()
-      }
-      setTimeout(() => {
-        this.calculateContentHeight()
-      }, 0)
-    },
+
     onCloseGoodModal() {
       this.goodModalVisible = false
     },
