@@ -510,7 +510,6 @@ export default {
       this.removeItemsByRsOrderId(data)
     },
     refreshAgreeRefundList(data) {
-      this.refundModalVisible = false
       console.log('refreshAgreeRefundList====>', data)
       this.removeItemsByRsOrderId(data)
     },

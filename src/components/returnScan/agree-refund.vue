@@ -9,7 +9,6 @@
       :isMh="true"
       :zIndex="1120"
       :hasTitleLine="true"
-      @close="close"
     >
       <template slot="content">
         <view class="content">
@@ -112,7 +111,7 @@
         </view>
       </template>
     </send-popup>
-    <zto-dialog ref="dialog" title="提示" :btn-list="btnList" @closed="closeFailList">
+    <zto-dialog ref="dialog" title="提示" :z-index="1500" :btn-list="btnList" @closed="closeFailList">
       <view slot="content">
         <view class="result-text"
           ><view class="success-number">{{ successList.length }}</view
@@ -197,6 +196,7 @@ export default {
   methods: {
     closeFailList() {
       this.$refs.dialog.close()
+      console.log('closeFailList===>')
       this.$emit('closed')
     },
     getTotalMoney() {
@@ -243,6 +243,8 @@ export default {
           if (this.failedList.length > 0) {
             this.$refs.agreeRefund.close()
             this.$refs.dialog.open()
+            console.log('this.failedList', this.failedList)
+            console.log('this.successList', this.successList)
             const afterIds = this.successList.map(item => item.aftersaleId)
             const successList = this.refundData.filter(item => afterIds.includes(item.aftersaleId))
             if (this.successList.length > 0) {
@@ -256,6 +258,8 @@ export default {
             mask: true
           })
           this.$emit('success', this.refundData)
+          console.log('success====> closed')
+          this.$emit('closed')
         } else {
           uni.showToast({
             title: res.message,
