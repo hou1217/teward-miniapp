@@ -234,7 +234,7 @@ export default {
             if (this.failedList.length > 0) {
               this.$refs.agreeRefund.close()
               this.$refs.dialog.open()
-              this.$emit('success', res.result)
+              this.$emit('success', this.successList)
               return
             }
           }
