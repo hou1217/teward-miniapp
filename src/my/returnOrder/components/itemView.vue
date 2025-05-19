@@ -68,10 +68,10 @@
     <view class="action-bar">
       <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
       <view class="flexRow">
-        <view v-if="btns.includes('reject') && item.aftersaleStatus == 5" class="reject-btn" @click="onRejectRefund">
+        <view v-if="btns.includes('reject') && item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
           <text class="btn-text">拒绝退款</text>
         </view>
-        <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="onApproveRefund">
+        <view v-if="btns.includes('refund') && item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
           <text class="btn-text">同意退款</text>
         </view>
       </view>

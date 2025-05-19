@@ -223,7 +223,7 @@ export default {
       refundModalVisible: false,
       remarkModalVisible: false,
       checkedAll: false,
-      isBindShop: true,
+      isBindShop: false,
       contentHeight: 400,
       modalContent: '',
       cachedCheckedNum: 0,
@@ -231,7 +231,7 @@ export default {
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
-      scanInterval: 3000, // 设置3秒间隔
+      scanInterval: 2000, // 设置3秒间隔
       torchOn: false,
       marginTop: 128,
       cameraContext: null,
@@ -340,8 +340,8 @@ export default {
     console.log(options, getApp().globalData.scene, '=退货扫描========')
     const query = options || {}
 
-    this.qrUrl = query.q ? decodeURIComponent(query.q) : ''
-    if (getApp().globalData.scene == '1011' && this.qrUrl) {
+    this.qrUrl = query.q ? decodeURIComponent(query.q) : null
+    if (this.qrUrl) {
       this.$handleUserLogin(false).then(res => {
         this.isLogin = !!res
         if (this.isLogin) {
@@ -356,10 +356,11 @@ export default {
     this.checkAuth()
     /// mock
     this.getCacheData()
-    this.$handleUserLogin(false).then(res => {
+    this.$handleUserLogin(false).then(async res => {
       this.isLogin = !!res
-      if (this.isLogin && getApp().globalData && getApp().globalData.scene != 1011) {
-        this.queryBindShop()
+      if (this.isLogin) {
+        const success = await this.queryBindShop()
+        this.showOrderModal = !success
       }
     })
   },
@@ -429,18 +430,31 @@ export default {
         // isNew if (data.isNew) {
         const list = res.result && res.result.length > 0 ? res.result : null
         console.log(list, 'data=========')
+        let isExist = false
+        let isNew = false
+        let scene = 'success'
         list.forEach(data => {
           if (data) {
-            const scene = data.isNew ? 'success' : 'registered'
-            this.onAudioPlay(scene)
+            // 重复， 已登记， 成功
             // 播报已登记；扫描失败提示音使用收件扫描的提示音 registered
-
-            this.addToList(data)
+            if (!this.isExistFn(data.rsOrderId)) {
+              this.addToList(data)
+            } else {
+              isExist = true
+            }
+            isNew = data.isNew
             if (data.platformId !== this.curPlatform) {
               this.changePlatform({ platformId: 'all' })
             }
           }
         })
+        if (isExist) {
+          scene = isExist
+        } else {
+          scene = isNew ? 'success' : 'registered'
+        }
+        console.log(scene, '语音=========')
+        this.onAudioPlay(scene)
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
@@ -459,8 +473,16 @@ export default {
       if (res && res.status) {
         this.isBindShop = true
         const success = await this.queryBindShop()
+        if (success) {
+          uni.showToast({
+            title: '绑定成功',
+            icon: 'none'
+          })
+        }
         this.showOrderModal = !success
       } else {
+        const success = await this.queryBindShop()
+        this.showOrderModal = !success
         uni.showToast({
           title: '绑定失败',
           icon: 'none'
@@ -544,7 +566,6 @@ export default {
       const selectedItems = this.getSelectedList()
       if (!selectedItems.length) return
       const that = this
-
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       const selectedItemsNew =
         selectedItems.filter(item => {
@@ -633,15 +654,17 @@ export default {
         // 3. 过滤当前平台的数据
 
         const filteredData = platform.data.filter(item => {
-          if (!targetIds.includes(item.rsOrderId)) return item
+          if (!targetIds.find(i => i === item.rsOrderId)) {
+            return item
+          }
         })
-
+        console.log(platform.platformId, filteredData, '========ne')
         this.$set(platform, 'data', filteredData)
         if (!filteredData.length) {
-          this.list.splice(listIndex, 1)
           this.changePlatform({ platformId: 'all' })
         }
       })
+      this.list = this.list.filter(item => item.data.length > 0)
       this.allList = this.allList.filter(item => {
         if (!targetIds.includes(item.rsOrderId)) {
           return item
@@ -760,9 +783,9 @@ export default {
       // 3. 提取关键业务数据
       return selectedItems
     },
-    scanSuccess() {
-      this.isBindShop = true
-      this.closeModal()
+    scanSuccess(res) {
+      this.qrUrl = res
+      this.bindQrCode()
     },
 
     // 添加数据到列表
@@ -787,7 +810,7 @@ export default {
       this.allList.unshift(data)
     },
     isExistFn(code) {
-      const isExist = this.allList.find(item => item.returnBillCode === code)
+      const isExist = this.allList.find(item => item.rsOrderId === code)
       if (isExist) {
         // 播报重复语音播报 repeat
         this.onAudioPlay('repeat')
@@ -810,7 +833,6 @@ export default {
         this.isLogin = isLogin
       }
       if (this.stopScan) return
-      if (this.drawerPosition === 1) return
       if (!this.isLogin) return
       // 防抖判断（3秒内不重复处理）
       const now = Date.now()
@@ -825,7 +847,7 @@ export default {
         // 上锁防止重复处理
         this.isScanning = true
         this.lastScanTime = now
-        if (this.isExistFn(code)) return
+
         this.queryData(code)
       } catch (err) {
         console.log(err, '失败')
@@ -1002,7 +1024,6 @@ export default {
     // 手动输入防抖
     onsearchConfirm(orderCode) {
       if (!this.validateCode(orderCode)) return
-      if (this.isExistFn(orderCode)) return
       // 复用扫码防抖逻辑
       if (this.isScanning) return
       this.isScanning = true
