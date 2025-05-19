@@ -21,7 +21,7 @@
               @tap="closeTips"
             />
           </view>
-          <view v-if="calIsBatch" class="batch-money">
+          <view v-if="!isKuaiShou" class="batch-money">
             <view class="order-info">共退款{{ refundData.length }}单，退款金额</view>
             <view class="money">¥{{ calRefundMoney }}</view>
           </view>
@@ -173,11 +173,15 @@ export default {
     }
   },
   computed: {
+    isKuaiShou() {
+      const list = this.refundData.filter(item => item.platformId === 'KuaiShou')
+      return list.length > 0
+    },
     calIsBatch() {
       return this.refundData.length > 1
     },
     calRefundMoney() {
-      if (!this.refundData || this.refundData.length < 2) return
+      if (!this.refundData || this.refundData.length < 1) return
       return this.refundData.reduce((sum, e) => sum + Number(e.aftersaleAmount || 0), 0)
     }
   },
