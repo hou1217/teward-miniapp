@@ -179,8 +179,8 @@ import AgreeRefund from '@/components/returnScan/agree-refund.vue'
 import RemarkInfo from '@/components/returnScan/remark-info.vue'
 import RejectRefund from '@/components/returnScan/reject-refund.vue'
 
-const EXPAND_HEIGHT = 48
-const TAB_HEIGHT = 88
+const EXPAND_HEIGHT = 68
+const TAB_HEIGHT = 68
 const CLEAR_HEIGHT = 64
 const SHOW_HEIGHT = 90
 const HIDE_HEIGHT = 50
@@ -456,10 +456,10 @@ export default {
       const res = await bindQrApi({
         qrUrl: this.qrUrl
       })
-      if (res && res.status && res.result.scanMan) {
-        this.scanUser = res.result.scanMan
+      if (res && res.status) {
         this.isBindShop = true
-        this.queryBindShop()
+        const success = await this.queryBindShop()
+        this.showOrderModal = !success
       } else {
         uni.showToast({
           title: '绑定失败',
@@ -475,14 +475,10 @@ export default {
       if (res && res.status && res.result.scanMan) {
         this.isBindShop = true
         this.scanUser = res.result.scanMan
-      } else {
-        this.showOrderModal = true
-        // 接口报错
-        uni.showToast({
-          title: res.message,
-          icon: 'none'
-        })
+        return true
       }
+      return false
+      // 接口报错
     },
     onOpenGoodListModal(order) {
       this.goodModalVisible = true

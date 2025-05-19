@@ -67,11 +67,13 @@
     <!-- 底部操作栏 -->
     <view class="action-bar">
       <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
-      <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="onApproveRefund">
-        <text class="btn-text">同意退款</text>
-      </view>
-      <view v-if="btns.includes('reject') && item.aftersaleStatus == 5" class="refuse-btn" @click="onRejectRefund">
-        <text class="btn-text">拒绝退款</text>
+      <view class="flexRow">
+        <view v-if="btns.includes('reject') && item.aftersaleStatus == 5" class="reject-btn" @click="onRejectRefund">
+          <text class="btn-text">拒绝退款</text>
+        </view>
+        <view v-if="btns.includes('refund') && item.aftersaleStatus == 5" class="refuse-btn" @click="onApproveRefund">
+          <text class="btn-text">同意退款</text>
+        </view>
       </view>
     </view>
   </view>
@@ -156,7 +158,7 @@ export default {
 
     .close-btn {
       position: absolute;
-      font-size: 50rpx;
+      font-size: 60rpx;
       right: 0;
     }
     .serial-info {
@@ -240,6 +242,7 @@ export default {
       width: 126rpx;
       height: 126rpx;
       border-radius: 20rpx;
+      margin-right: 16rpx;
     }
 
     .text-info {
@@ -296,7 +299,11 @@ export default {
       font-size: 24rpx;
     }
 
-    .refuse-btn {
+    .flexRow {
+      display: flex;
+      flex-direction: row;
+    }
+    .reject-btn {
       /* 尺寸与形状 */
       width: 166rpx;
       height: 56rpx;
@@ -315,14 +322,32 @@ export default {
       transition: all 0.3s;
       box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08); /* 立体阴影 */
 
-      /* 点击态反馈 */
-      &:active {
-        background-color: #f5f5f5;
-        border-color: #bdbdbd;
-      }
-
       .btn-text {
         color: #1f2835;
+        font-size: 26rpx;
+      }
+    }
+    .refuse-btn {
+      /* 尺寸与形状 */
+      width: 166rpx;
+      height: 56rpx;
+      border-radius: 44rpx; /* 椭圆形参数 */
+
+      /* 边框与背景 */
+      border: 2rpx solid #006aff; /* 浅灰边框 */
+      background-color: #ffffff;
+      margin-left: 32rpx;
+      /* 文字样式 */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      /* 交互效果 */
+      transition: all 0.3s;
+      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08); /* 立体阴影 */
+
+      .btn-text {
+        color: #006aff;
         font-size: 26rpx;
       }
     }
