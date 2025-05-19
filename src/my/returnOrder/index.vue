@@ -179,8 +179,8 @@ import AgreeRefund from '@/components/returnScan/agree-refund.vue'
 import RemarkInfo from '@/components/returnScan/remark-info.vue'
 import RejectRefund from '@/components/returnScan/reject-refund.vue'
 
-const EXPAND_HEIGHT = 48
-const TAB_HEIGHT = 88
+const EXPAND_HEIGHT = 68
+const TAB_HEIGHT = 68
 const CLEAR_HEIGHT = 64
 const SHOW_HEIGHT = 90
 const HIDE_HEIGHT = 50
@@ -223,7 +223,7 @@ export default {
       refundModalVisible: false,
       remarkModalVisible: false,
       checkedAll: false,
-      isBindShop: true,
+      isBindShop: false,
       contentHeight: 400,
       modalContent: '',
       cachedCheckedNum: 0,
@@ -351,15 +351,16 @@ export default {
     }
   },
   onShow() {
-    console.log('onShow======', getApp().globalData.scene)
+    console.log('onShow======', getApp().globalData)
     // 检查相机权限
     this.checkAuth()
     /// mock
     this.getCacheData()
-    this.$handleUserLogin(false).then(res => {
+    this.$handleUserLogin(false).then(async res => {
       this.isLogin = !!res
       if (this.isLogin && getApp().globalData && getApp().globalData.scene != 1011) {
-        this.queryBindShop()
+        const success = await this.queryBindShop()
+        this.showOrderModal = !success
       }
     })
   },
@@ -456,10 +457,10 @@ export default {
       const res = await bindQrApi({
         qrUrl: this.qrUrl
       })
-      if (res && res.status && res.result.scanMan) {
-        this.scanUser = res.result.scanMan
+      if (res && res.status) {
         this.isBindShop = true
-        this.queryBindShop()
+        const success = await this.queryBindShop()
+        this.showOrderModal = !success
       } else {
         uni.showToast({
           title: '绑定失败',
@@ -475,14 +476,10 @@ export default {
       if (res && res.status && res.result.scanMan) {
         this.isBindShop = true
         this.scanUser = res.result.scanMan
-      } else {
-        this.showOrderModal = true
-        // 接口报错
-        uni.showToast({
-          title: res.message,
-          icon: 'none'
-        })
+        return true
       }
+      return false
+      // 接口报错
     },
     onOpenGoodListModal(order) {
       this.goodModalVisible = true
@@ -505,6 +502,7 @@ export default {
       console.log('选中的同意退款==>', list)
     },
     refreshRemarkInfo(data) {
+      this.remarkModalVisible = false
       this.unDateItemsByRsOrderId(data)
     },
     refreshRefundList(data) {
@@ -696,7 +694,10 @@ export default {
     // 数据同步方法计算allList
     syncAllListData() {
       this.allList = this.list.reduce((acc, cur) => {
-        return [...acc, ...cur.data].reverse()
+        if (this.curPlatform === 'all') {
+          return [...acc, ...cur.data].reverse()
+        }
+        return [...acc, ...cur.data]
       }, [])
     },
     checkedAllPlatData(data) {
@@ -751,9 +752,11 @@ export default {
       // 3. 提取关键业务数据
       return selectedItems
     },
-    scanSuccess() {
-      this.isBindShop = true
-      this.closeModal()
+    scanSuccess(res) {
+      this.qrUrl = res
+      if (res) {
+        this.bindQrCode()
+      }
     },
 
     // 添加数据到列表
