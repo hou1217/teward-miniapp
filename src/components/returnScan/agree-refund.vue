@@ -239,6 +239,7 @@ export default {
         uni.hideLoading({
           noConflict: true
         })
+        console.log('approveRefundApi===>', res)
         if (res.status) {
           this.failedList = (res.result || []).filter(item => !item.resultStatus)
           this.successList = (res.result || []).filter(item => item.resultStatus)
