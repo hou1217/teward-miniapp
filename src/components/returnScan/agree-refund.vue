@@ -188,7 +188,7 @@ export default {
     },
     calRefundMoney() {
       if (!this.refundData || this.refundData.length < 1) return
-      return this.refundData.reduce((sum, e) => sum + Number(e.aftersaleAmount || 0), 0)
+      return this.refundData.reduce((sum, e) => (sum * 100 + Number(e.aftersaleAmount || 0) * 100) / 100, 0)
     }
   },
   mounted() {
@@ -238,22 +238,24 @@ export default {
           noConflict: true
         })
         if (res.status) {
-          if (this.calIsBatch) {
-            this.failedList = (res.result || []).filter(item => !item.resultStatus)
-            this.successList = (res.result || []).filter(item => item.resultStatus)
-            if (this.failedList.length > 0) {
-              this.$refs.agreeRefund.close()
-              this.$refs.dialog.open()
-              this.$emit('success', this.successList)
-              return
+          this.failedList = (res.result || []).filter(item => !item.resultStatus)
+          this.successList = (res.result || []).filter(item => item.resultStatus)
+          if (this.failedList.length > 0) {
+            this.$refs.agreeRefund.close()
+            this.$refs.dialog.open()
+            const afterIds = this.successList.map(item => item.aftersaleId)
+            const successList = this.refundData.filter(item => afterIds.includes(item.aftersaleId))
+            if (this.successList.length > 0) {
+              this.$emit('success', successList)
             }
+            return
           }
           uni.showToast({
             title: '同意退款成功',
             icon: 'none',
             mask: true
           })
-          this.$emit('success', res.result)
+          this.$emit('success', this.refundData)
         } else {
           uni.showToast({
             title: res.message,
@@ -262,7 +264,7 @@ export default {
           })
         }
       })
-      this.$emit('confirm', this.refundData)
+      // this.$emit('confirm', this.refundData)
     },
     async upLoadImage(mediaUrl) {
       console.log('mediaUrl', mediaUrl)
