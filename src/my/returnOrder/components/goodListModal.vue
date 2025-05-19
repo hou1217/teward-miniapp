@@ -46,14 +46,10 @@
 
       <!-- 底部按钮 -->
       <view class="action-buttons">
-        <view v-if="footerBtns.includes('remark')" class="btn remark-btn" @click="handlerRemark">入库备注</view>
         <view v-if="btn.includes('reject') && goods.aftersaleStatus === 5" class="btn refuse-btn" @click="handleReject"
           >拒绝退款</view
         >
-        <view
-          v-if="footerBtns.includes('refund') && goods.aftersaleStatus == 5"
-          class="btn agree-btn"
-          @click="handleRefund"
+        <view v-if="btn.includes('refund') && goods.aftersaleStatus == 5" class="btn agree-btn" @click="handleRefund"
           >同意退款</view
         >
       </view>
@@ -239,6 +235,8 @@ export default {
 .action-buttons {
   display: flex;
   padding: 30rpx;
+  flex-direction: row;
+  justify-content: flex-end;
   border-top: 1rpx solid #eee;
 
   .btn {
@@ -249,6 +247,7 @@ export default {
     justify-content: center;
     font-size: 28rpx;
     padding: 0 40rpx;
+    margin-right: 32rpx;
 
     &.remark-btn {
       color: #666;
