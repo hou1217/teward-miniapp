@@ -142,6 +142,24 @@
       @handleRefund="onClickRefund"
       @close="onCloseGoodModal"
     ></good-list-modal>
+    <agree-refund
+      v-if="refundModalVisible"
+      :refundData="refundList"
+      @closed="closeAgreeRefund"
+      @success="refreshAgreeRefundList"
+    ></agree-refund>
+    <remark-info
+      v-if="remarkModalVisible"
+      :refund-data="remarkList"
+      @closed="closeRemarkInfo"
+      @confirm="refreshRemarkInfo"
+    />
+    <reject-refund
+      v-if="rejectModalVisible"
+      :refund-data="rejectList"
+      @closed="closeRejectRefund"
+      @success="refreshRefundList"
+    />
   </view>
 </template>
 
@@ -157,6 +175,9 @@ import cutomModal from './components/customModal.vue'
 import searchOrderModal from './components/searchOrderModal.vue'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import goodListModal from './components/goodListModal.vue'
+import AgreeRefund from '@/components/returnScan/agree-refund.vue'
+import RemarkInfo from '@/components/returnScan/remark-info.vue'
+import RejectRefund from '@/components/returnScan/reject-refund.vue'
 
 const EXPAND_HEIGHT = 48
 const TAB_HEIGHT = 88
@@ -168,6 +189,9 @@ const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
 
 export default {
   components: {
+    AgreeRefund,
+    RemarkInfo,
+    RejectRefund,
     customTop,
     empty,
     bindShop,
@@ -348,6 +372,17 @@ export default {
   methods: {
     touchmove(e) {},
     detailScroll(e) {},
+    closeRemarkInfo() {
+      this.remarkModalVisible = false
+    },
+    closeRejectRefund() {
+      this.rejectModalVisible = false
+      console.log('closeAgreeRefund ===>', this.rejectModalVisible)
+    },
+    closeAgreeRefund() {
+      this.refundModalVisible = false
+      console.log('closeAgreeRefund ===>', this.refundModalVisible)
+    },
     onClickExpend() {
       this.showOrderModal = !this.showOrderModal
     },
@@ -456,7 +491,6 @@ export default {
     onClickReject(list) {
       this.rejectModalVisible = true
       this.rejectList = list
-      this.removeItemsByRsOrderId(list)
       console.log('选中的拒绝退款==>', list)
     },
     // 点击同意退款---打开弹窗
@@ -464,19 +498,27 @@ export default {
       this.refundList = list
       this.refundModalVisible = true
       console.log('选中的同意退款==>', list)
-      this.removeItemsByRsOrderId(list)
+    },
+    refreshRemarkInfo(data) {
+      const newList = data.list.map(item => {
+        item.aftersaleRemark = data.remark
+        return item
+      })
+      this.unDateItemsByRsOrderId(newList)
+    },
+    refreshRefundList(data) {
+      this.rejectModalVisible = false
+      this.removeItemsByRsOrderId(data)
+    },
+    refreshAgreeRefundList(data) {
+      this.refundModalVisible = false
+      this.removeItemsByRsOrderId(data)
     },
     // 点击备注操作---打开弹窗
     onClickRemark(list) {
       this.remarkList = list
       this.remarkModalVisible = true
       console.log('选中的备注==>', list)
-      const newList = list.map(item => {
-        item.aftersaleRemark = 'cdsds'
-        return item
-      })
-
-      this.unDateItemsByRsOrderId(newList)
     },
     //  清空
     handleClearAllData() {

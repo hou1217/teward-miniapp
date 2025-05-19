@@ -21,17 +21,17 @@
           />
         </view>
         <view v-if="calIsBatch" class="batch-money">
-          <view class="order-info">共退款12单，退款金额</view>
-          <view class="money">¥322.34</view>
+          <view class="order-info">共退款{{ refundData.length }}单，退款金额</view>
+          <view class="money">¥{{ calRefundMoney }}</view>
         </view>
         <scroll-view v-else scroll-y="true" class="scroll-class">
           <view class="refund-col">
             <view class="refund-col-left">退款金额</view>
-            <view class="refund-col-right">¥322.34</view>
+            <view class="refund-col-right">¥{{ refundData[0].aftersaleAmount }}</view>
           </view>
           <view class="refund-col">
             <view class="refund-col-left">补偿买家退货运费金额</view>
-            <view class="refund-col-right">¥15.00</view>
+            <view class="refund-col-right">¥{{ refundData[0].aftersaleFreightAmount }}</view>
           </view>
           <view class="refund-col">
             <view class="refund-col-left">退货运费<text class="red-point">*</text></view>
@@ -145,7 +145,7 @@ export default {
     },
     calRefundMoney() {
       if (!this.refundData || this.refundData.length < 2) return
-      return this.refundData.reduce((sum, e) => sum + Number(e.refundMoney || 0), 0)
+      return this.refundData.reduce((sum, e) => sum + Number(e.aftersaleAmount || 0), 0)
     }
   },
   mounted() {
