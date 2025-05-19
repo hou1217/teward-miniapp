@@ -226,6 +226,7 @@ export default {
         })
         return
       }
+      uni.showLoading()
       // Todo 确认接口调用
       const rsOrderIdList = this.refundData.map(item => item.rsOrderId)
       approveRefundApi({
