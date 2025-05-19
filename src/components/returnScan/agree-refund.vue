@@ -391,6 +391,7 @@ export default {
   .reason-col {
     padding: 10rpx 20rpx;
     border-radius: 8px;
+    margin-bottom: 20rpx;
     /* 背景色/常规容器背景 */
     background: #f2f3f5;
     .id {
