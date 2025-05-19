@@ -28,10 +28,18 @@
             class="act-btn"
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
         /></cover-view>
-        <cover-view class="act-btn-view" @tap="toggleTorch">
+        <cover-view
+          class="act-btn-view"
+          :style="{ backgroundColor: flash === 'off' ? ' rgba(51, 51, 51, 1)' : '#ffffff' }"
+          @tap="toggleTorch"
+        >
           <cover-image
             class="act-btn"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:816e86b2a1eb4825acef21cd37ffcdd6.png"
+            :src="
+              flash == 'on'
+                ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0eab51a009cb4e598dce301494d5bde7.png'
+                : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:816e86b2a1eb4825acef21cd37ffcdd6.png'
+            "
           />
         </cover-view>
       </cover-view>
@@ -629,7 +637,7 @@ export default {
 
         this.$set(platform, 'data', filteredData)
       })
-      this.allList = this.allList.filter(item => {
+      this.allList = this.allList.map(item => {
         const updateData = newData.find(obj => obj.rsOrderId === item.rsOrderId)
         if (updateData) {
           return updateData
