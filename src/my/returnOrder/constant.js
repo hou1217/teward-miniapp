@@ -27,7 +27,7 @@ export const PLATFORM_BTN_OPTIONS = [
     btn: ['reject']
   },
   {
-    platform: 'Vdian',
+    platform: 'ShiPinHao',
     footerBtns: ['refund', 'remark', 'clear'],
     btn: ['reject']
   },
