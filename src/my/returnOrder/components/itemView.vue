@@ -161,8 +161,9 @@ export default {
 
     .close-btn {
       position: absolute;
-      font-size: 60rpx;
+      font-size: 56rpx;
       right: 0;
+      color: #999da3;
     }
     .serial-info {
       display: flex;

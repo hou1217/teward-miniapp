@@ -108,7 +108,7 @@
 
           <!-- 清空按钮 -->
           <view class="clear-btn" @click="handleClearAllData">
-            <text>清空</text>
+            <text>删除</text>
           </view>
         </view>
         <view v-if="list.length" class="footer">
@@ -554,13 +554,21 @@ export default {
     //  清空
     handleClearAllData() {
       const that = this
+      const selectList = this.getSelectedList()
+      if (!selectList.length) {
+        uni.showToast({
+          title: '请选择需要清空的记录',
+          icon: 'none'
+        })
+        return
+      }
       uni.showModal({
-        content: '清空全部退货单不可恢复，确认清空吗？',
+        content: '清空全部退货单不可恢复，确定清空吗？',
         cancelText: '取消',
         confirmText: '清空',
         success(res) {
           if (res.confirm) {
-            that.destoryList()
+            that.removeItemsByRsOrderId(selectList)
           }
         }
       })
@@ -668,7 +676,7 @@ export default {
             return item
           }
         })
-        console.log(platform.platformId, filteredData, '========ne')
+
         this.$set(platform, 'data', filteredData)
         if (!filteredData.length) {
           this.changePlatform({ platformId: 'all' })
@@ -948,6 +956,7 @@ export default {
     },
     onPageBack(cb) {
       const that = this
+      if (!this.list.length) return
       uni.showModal({
         title: '提示',
         content: '确定要退出吗？退出数据将被清空',
