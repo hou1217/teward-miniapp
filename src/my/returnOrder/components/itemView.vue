@@ -28,7 +28,7 @@
     </view>
 
     <!-- 商品信息区 -->
-    <view class="product-info">
+    <view class="product-info" @click="handleProductList">
       <!-- 商品图片 -->
       <view class="picture-container">
         <img
@@ -126,7 +126,9 @@ export default {
   },
   methods: {
     handleProductList() {
-      this.$emit('onOpenGoodListModal', this.item)
+      if (item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0) {
+        this.$emit('onOpenGoodListModal', this.item)
+      }
     },
     onDelItem() {
       this.$emit('onDelete', [this.item])
