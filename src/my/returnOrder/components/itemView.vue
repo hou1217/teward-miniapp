@@ -28,13 +28,14 @@
     </view>
 
     <!-- 商品信息区 -->
-    <view class="product-info">
+    <view class="product-info" @click="handleProductList">
       <!-- 商品图片 -->
       <view class="picture-container">
         <img
           :src="
-            item.shopLogo ||
-              'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+            item.aftersaleGoodsList.length > 0
+              ? item.aftersaleGoodsList[0].picPath
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
           "
           class="product-thumb"
           mode="aspectFill"
@@ -125,7 +126,9 @@ export default {
   },
   methods: {
     handleProductList() {
-      this.$emit('onOpenGoodListModal', this.item)
+      if (item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0) {
+        this.$emit('onOpenGoodListModal', this.item)
+      }
     },
     onDelItem() {
       this.$emit('onDelete', [this.item])
@@ -209,7 +212,7 @@ export default {
 
   .product-info {
     display: flex;
-    margin-bottom: 16rpx;
+    margin-bottom: 32rpx;
 
     .picture-container {
       width: 126rpx;
@@ -217,6 +220,7 @@ export default {
       position: relative;
       display: flex;
       justify-content: center;
+      margin-right: 16rpx;
     }
     .product-count {
       height: 30rpx;
@@ -242,7 +246,6 @@ export default {
       width: 126rpx;
       height: 126rpx;
       border-radius: 20rpx;
-      margin-right: 16rpx;
     }
 
     .text-info {
@@ -291,8 +294,6 @@ export default {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1rpx solid #eee;
-    padding-top: 24rpx;
 
     .refund-amount {
       color: #333333;

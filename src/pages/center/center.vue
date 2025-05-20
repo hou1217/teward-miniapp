@@ -146,9 +146,6 @@
         </view>
       </view>
       <view class="version"> 版本号 : {{ VERSION }} </view>
-      <view @tap="agreeRefundHandle">同意退款</view>
-      <view @tap="remarkInfoHandle">入库信息</view>
-      <view @tap="rejectRefundHandle">拒绝退款</view>
     </view>
 
     <!-- 二维码弹窗 -->
@@ -211,9 +208,6 @@
       </view>
     </zto-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
-    <agree-refund v-if="agreeRefundVisible" @closed="closeAgreeRefund" @success="refreshAgreeRefundList"></agree-refund>
-    <remark-info v-if="remarkInfoVisible" @closed="closeRemarkInfo" @confirm="refreshRemarkInfo" />
-    <reject-refund v-if="rejectRefundVisible" @closed="closeRejectRefund" @success="refreshRefundList" />
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -221,9 +215,6 @@
 import { mapState, mapActions, mapMutations } from 'vuex'
 import vanPopup from '@/components/popup/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import AgreeRefund from '@/components/returnScan/agree-refund.vue'
-import RemarkInfo from '@/components/returnScan/remark-info.vue'
-import RejectRefund from '@/components/returnScan/reject-refund.vue'
 
 import { wxGetUserInfo, login } from '@/utils/service'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
@@ -239,9 +230,6 @@ const app = getApp()
 
 export default {
   components: {
-    RejectRefund,
-    RemarkInfo,
-    AgreeRefund,
     vanPopup,
     PrivacyPop
   },
@@ -298,10 +286,7 @@ export default {
       openServiceFlag: false,
       tagValue: '',
       walletList: [],
-      btnList: [{ text: '我知道了', event: 'confirms' }],
-      agreeRefundVisible: false,
-      remarkInfoVisible: false,
-      rejectRefundVisible: false
+      btnList: [{ text: '我知道了', event: 'confirms' }]
     }
   },
   computed: {
@@ -389,40 +374,6 @@ export default {
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER', 'SET_BOUND_STORES']),
     ...mapActions(['GETBOUNDSTORE']),
-    refreshRemarkInfo(data) {
-      console.log('success ====>', data)
-      this.remarkInfoVisible = false
-    },
-    refreshAgreeRefundList(data) {
-      console.log('success ====>', data)
-      this.agreeRefundVisible = false
-    },
-    refreshRefundList(data) {
-      console.log('success ====>', data)
-      this.rejectRefundVisible = false
-    },
-    agreeRefundHandle() {
-      this.agreeRefundVisible = true
-      console.log('agreeRefundHandle ===>', this.agreeRefundVisible)
-    },
-    rejectRefundHandle() {
-      this.rejectRefundVisible = true
-      console.log('agreeRefundHandle ===>', this.rejectRefundVisible)
-    },
-    remarkInfoHandle() {
-      this.remarkInfoVisible = true
-    },
-    closeRemarkInfo() {
-      this.remarkInfoVisible = false
-    },
-    closeRejectRefund() {
-      this.rejectRefundVisible = false
-      console.log('closeAgreeRefund ===>', this.rejectRefundVisible)
-    },
-    closeAgreeRefund() {
-      this.agreeRefundVisible = false
-      console.log('closeAgreeRefund ===>', this.agreeRefundVisible)
-    },
     goKefu() {
       uni.navigateTo({
         url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${this.shareCode}`
