@@ -5,7 +5,7 @@
 
 <script>
 const audioMap = {
-  success: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Right.wav',
+  success: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/ 退货扫描/语音文件/登记成功.mp3',
   error: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Wrong.wav',
   repeat: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Repeat.wav',
   noFind: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/未找到售后单.mp3',
