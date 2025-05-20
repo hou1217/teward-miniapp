@@ -33,8 +33,9 @@
       <view class="picture-container">
         <img
           :src="
-            item.shopLogo ||
-              'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+            item.aftersaleGoodsList.length > 0
+              ? item.aftersaleGoodsList[0].picPath
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
           "
           class="product-thumb"
           mode="aspectFill"

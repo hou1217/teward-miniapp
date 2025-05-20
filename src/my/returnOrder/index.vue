@@ -133,7 +133,6 @@
       </view>
     </view>
 
-    <cutom-modal ref="customModal" :modalContent="modalContent" @cancel="onCancel"></cutom-modal>
     <search-order-modal
       ref="searchOrderModal"
       :visible="searchModalVisible"
@@ -347,7 +346,6 @@ export default {
     // 启动时尝试加载缓存
     console.log(options, getApp().globalData.scene, '=退货扫描========')
     const query = options || {}
-
     this.qrUrl = query.q ? decodeURIComponent(query.q) : null
     if (this.qrUrl) {
       this.$handleUserLogin(false).then(res => {
@@ -1064,7 +1062,8 @@ export default {
 .container {
   width: 100%;
   overflow: hidden;
-  position: fixed;
+  //  position: fixed;
+  z-index: 1;
 }
 
 .header {
