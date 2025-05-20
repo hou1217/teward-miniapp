@@ -35,7 +35,9 @@ export default {
   data() {
     return {
       innerAudio: null,
-      currentUrl: ''
+      currentUrl: '',
+      tempFilePathMap: null,
+      lowIos: false
     }
   },
 
@@ -49,12 +51,27 @@ export default {
   },
 
   beforeDestroy() {
-    this.destroy()
+    this.destroyAudio()
   },
-
+  created() {
+    const savedTempFiles = uni.getStorageSync('tempfileMap')
+    if (savedTempFiles) {
+      this.tempFilePathMap = savedTempFiles
+      this.lowIos = true
+    }
+  },
   methods: {
+    destroyAudio() {
+      if (this.innerAudio) {
+        this.innerAudio.stop()
+        this.innerAudio.destroy()
+        this.innerAudio = null
+      }
+    },
+
     // 初始化音频实例
     initAudio() {
+      this.destroyAudio()
       this.innerAudio = uni.createInnerAudioContext()
       this.innerAudio.loop = this.loop
 
@@ -68,7 +85,23 @@ export default {
       })
 
       this.innerAudio.onError(res => {
-        console.error('播放失败:', res)
+        console.error('播放失败:')
+        if (res.errCode === -1) {
+          this.lowIos = true
+          const sourceKey = Object.keys(audioMap)
+          const tempFilePathMap = {}
+          sourceKey.forEach(item => {
+            uni.downloadFile({
+              url: audioMap[item],
+              success: ({ tempFilePath }) => {
+                console.log('下载临时问价', tempFilePath)
+                tempFilePathMap[item] = tempFilePath
+              }
+            })
+          })
+          uni.setStorageSync('tempfileMap', tempFilePathMap)
+          this.tempFilePathMap = tempFilePathMap
+        }
         this.$emit('error', res)
       })
     },
@@ -79,8 +112,11 @@ export default {
         this.$emit('error', '未定义的音频场景')
         return
       }
-
-      this.currentUrl = audioMap[scene]
+      if (this.lowIos) {
+        this.currentUrl = this.tempFilePathMap[scene]
+      } else {
+        this.currentUrl = audioMap[scene]
+      }
       if (this.autoPlay) this.play()
     },
 
@@ -88,6 +124,7 @@ export default {
     play() {
       if (!this.innerAudio) this.initAudio()
       console.log(this.currentUrl, '音频资源')
+
       this.innerAudio.src = this.currentUrl
       this.innerAudio.play()
     },

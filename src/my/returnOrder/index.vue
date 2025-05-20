@@ -15,7 +15,7 @@
         @scancode="onScanCode"
       ></camera>
       <!-- cover-view覆盖层 -->
-      <cover-view v-if="!drawerPosition && showTip" class="cover-container">
+      <cover-view v-if="!showOrderModal && showTip" class="cover-container">
         <!-- 提示消息框 -->
         <cover-view class="message-box">
           <cover-view class="message-content">扫描过程中请勿退出小程序，以免数据丢失</cover-view>
