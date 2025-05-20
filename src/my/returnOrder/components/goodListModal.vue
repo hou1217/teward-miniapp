@@ -46,10 +46,10 @@
 
       <!-- 底部按钮 -->
       <view class="action-buttons">
-        <view v-if="btn.includes('reject') && goods.aftersaleStatus === 5" class="btn refuse-btn" @click="handleReject"
+        <view v-if="btn.includes('reject') && goods.isShowRejectRefundBtn" class="btn refuse-btn" @click="handleReject"
           >拒绝退款</view
         >
-        <view v-if="btn.includes('refund') && goods.aftersaleStatus == 5" class="btn agree-btn" @click="handleRefund"
+        <view v-if="btn.includes('refund') && goods.isShowApproveRefundBtn" class="btn agree-btn" @click="handleRefund"
           >同意退款</view
         >
       </view>
