@@ -15,7 +15,7 @@
         @scancode="onScanCode"
       ></camera>
       <!-- cover-view覆盖层 -->
-      <cover-view v-if="!drawerPosition && showTip" class="cover-container">
+      <cover-view v-if="!showOrderModal && showTip" class="cover-container">
         <!-- 提示消息框 -->
         <cover-view class="message-box">
           <cover-view class="message-content">扫描过程中请勿退出小程序，以免数据丢失</cover-view>
@@ -108,7 +108,7 @@
 
           <!-- 清空按钮 -->
           <view class="clear-btn" @click="handleClearAllData">
-            <text>清空</text>
+            <text>删除</text>
           </view>
         </view>
         <view v-if="list.length" class="footer">
@@ -554,13 +554,21 @@ export default {
     //  清空
     handleClearAllData() {
       const that = this
+      const selectList = this.getSelectedList()
+      if (!selectList.length) {
+        uni.showToast({
+          title: '请选择需要清空的记录',
+          icon: 'none'
+        })
+        return
+      }
       uni.showModal({
-        content: '清空全部退货单不可恢复，确认清空吗？',
+        content: '清空全部退货单不可恢复，确定清空吗？',
         cancelText: '取消',
         confirmText: '清空',
         success(res) {
           if (res.confirm) {
-            that.destoryList()
+            that.removeItemsByRsOrderId(selectList)
           }
         }
       })
@@ -668,7 +676,7 @@ export default {
             return item
           }
         })
-        console.log(platform.platformId, filteredData, '========ne')
+
         this.$set(platform, 'data', filteredData)
         if (!filteredData.length) {
           this.changePlatform({ platformId: 'all' })
@@ -948,9 +956,10 @@ export default {
     },
     onPageBack(cb) {
       const that = this
+      if (!this.list.length) return
       uni.showModal({
         title: '提示',
-        content: '确定要退出吗？退出数据将被清空',
+        content: '返回后将清空已扫描列表，确认返回吗？',
         cancelText: '取消',
         confirmText: '确定',
         success(res) {
@@ -1239,7 +1248,7 @@ export default {
 .message-box {
   background-color: #e6f0ff;
   border-radius: 40rpx;
-  padding: 8rpx 20rpx;
+  padding: 8rpx 30rpx;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1251,11 +1260,12 @@ export default {
 .message-content {
   font-size: 28rpx;
   color: #006aff;
+  flex: 1;
 }
 
 .close-btn {
   font-size: 40rpx;
-  color: #999;
+  color: #006aff;
   padding: 5rpx;
 }
 

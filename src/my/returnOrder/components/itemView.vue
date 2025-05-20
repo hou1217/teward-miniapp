@@ -126,7 +126,7 @@ export default {
   },
   methods: {
     handleProductList() {
-      if (item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0) {
+      if (this.item.aftersaleGoodsList && this.item.aftersaleGoodsList.length > 0) {
         this.$emit('onOpenGoodListModal', this.item)
       }
     },
@@ -161,8 +161,9 @@ export default {
 
     .close-btn {
       position: absolute;
-      font-size: 60rpx;
+      font-size: 56rpx;
       right: 0;
+      color: #999da3;
     }
     .serial-info {
       display: flex;
