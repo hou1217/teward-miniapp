@@ -959,7 +959,7 @@ export default {
       if (!this.list.length) return
       uni.showModal({
         title: '提示',
-        content: '确定要退出吗？退出数据将被清空',
+        content: '返回后将清空已扫描列表，确认返回吗？',
         cancelText: '取消',
         confirmText: '确定',
         success(res) {
