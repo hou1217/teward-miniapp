@@ -2,7 +2,9 @@
   <view class="loadingwrap">
     <view v-if="loginStauts" class="loading">
       <image src="https://fscdn.zto.com/fs41/M09/DC/A9/CgRRbWTLFqWAbCwkAAWzKcBVCr8244.gif" />
-      <view v-if="query && query.source === 'shenzhou' && showNotCommonAplayAccount" class="loadingtext"
+      <view
+        v-if="query && (query.source === 'shenzhou' || query.source === 'sms') && showNotCommonAplayAccount"
+        class="loadingtext"
         >当前支付宝账号与网点维护的支付宝收款账号不是同一个，请使用审核通过的的支付宝账号扫码开通钱包</view
       >
       <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
@@ -51,7 +53,7 @@ export default {
     console.log('------scanCode0:', query)
     console.log('------scanCode1:', app.globalData.qrCode)
     console.log('------scanCode2:', app.globalData.query)
-    console.log('------scanCode4:', app.globalData.query.source === 'shenzhou')
+    console.log('------scanCode4:', app.globalData.query.source === 'shenzhou' || app.globalData.query.source === 'sms')
     console.log('------scanCode5:', this.isAlipay)
     if (app.globalData.query && app.globalData.query.source === 'zzt' && app.globalData.query.token) {
       const token = decodeURIComponent(app.globalData.query.token || '')
@@ -63,14 +65,16 @@ export default {
     }
     if (
       app.globalData.query &&
-      app.globalData.query.source === 'shenzhou' &&
+      (app.globalData.query.source === 'shenzhou' || app.globalData.query.source === 'sms') &&
       app.globalData.query.custAccount &&
       app.globalData.query.siteCode
     ) {
+      // 外链接进来 其他小程序进来
       console.log('------scanCode3:', app.globalData.query)
       this.query = JSON.parse(JSON.stringify(app.globalData.query))
       console.log('------00:', this.query)
       app.globalData.query = {}
+      return
     }
     const qer = JSON.stringify(query)
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数', qer)
@@ -95,6 +99,17 @@ export default {
       app.globalData.zcatTrack('短链唤起支付宝小程序充值', '浏览')
       q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=null&sheetCode=${queryTest.sheetCode}`
       this.rechargeScene = 'sms'
+    } else if (
+      queryTest &&
+      (queryTest.source === 'shenzhou' || queryTest.source === 'sms') &&
+      queryTest.custAccount &&
+      queryTest.siteCode
+    ) {
+      // 外链接进来 其他小程序进来
+      console.log('------scanCode6:', queryTest)
+      this.query = JSON.parse(JSON.stringify(queryTest))
+      console.log('------0011:', this.query)
+      app.globalData.query = {}
     }
     // #endif
 
@@ -143,7 +158,7 @@ export default {
             return
           }
           this.handleZZKJump()
-        } else if (this.query && this.query.source === 'shenzhou') {
+        } else if (this.query && (this.query.source === 'shenzhou' || this.query.source === 'sms')) {
           console.log('------onShow11:')
           this.getAliWalletSignUrl()
         } else if (this.sheetCode) {
