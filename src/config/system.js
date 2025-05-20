@@ -17,6 +17,7 @@ export const ENV_CONFIG = {
       Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
       SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
       kdgjAppid: 'ztSOMbnydtXn-eXtVVpUy_eA',
+      kdgjPublicAppid: 'DFS1788403126613073921',
       HostName: 'https://fs.zto.com',
       printEnv: 'prod',
       isvCode: 'sjfwpt20220117085743742770'
@@ -41,6 +42,7 @@ export const ENV_CONFIG = {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
       kdgjAppid: 'DFS1434695468978962433',
+      kdgjPublicAppid: 'DFS1788402839873097729',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -66,6 +68,7 @@ export const ENV_CONFIG = {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
       kdgjAppid: 'DFS1434695468978962433',
+      kdgjPublicAppid: 'DFS1788402839873097729',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -91,6 +94,7 @@ export const ENV_CONFIG = {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
       kdgjAppid: 'DFS1434695468978962433',
+      kdgjPublicAppid: 'DFS1788402839873097729',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -115,6 +119,7 @@ export const ENV_CONFIG = {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
       kdgjAppid: 'DFS1434695468978962433',
+      kdgjPublicAppid: 'DFS1788402839873097729',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -139,6 +144,7 @@ export const ENV_CONFIG = {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
       kdgjAppid: 'DFS1434695468978962433',
+      kdgjPublicAppid: 'DFS1788402839873097729',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -163,6 +169,7 @@ export const ENV_CONFIG = {
       Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
       SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
       kdgjAppid: 'ztSOMbnydtXn-eXtVVpUy_eA',
+      kdgjPublicAppid: 'DFS1788403126613073921',
       HostName: 'https://fs.zto.com',
       printEnv: 'prod',
       isvCode: 'sjfwpt20220117085743742770'

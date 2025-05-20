@@ -185,10 +185,10 @@ export default {
     async upLoadImage(mediaUrl) {
       console.log('mediaUrl', mediaUrl)
       const that = this
-      const tokenRes = await that.getUploadToken()
+      const tokenRes = await that.getPublicUploadToken()
       if (tokenRes && tokenRes.status) {
         // const resp = await that.upLoadFile(tokenRes.result, mediaUrl)
-        const resp = await that.uploadPrivateFile(tokenRes.result, mediaUrl)
+        const resp = await that.uploadPublicFile(tokenRes.result, mediaUrl)
         if (resp.fileName) {
           that.subForm.fileName.push(resp.fileName)
           that.subForm.fileNameUrl.push(mediaUrl)
