@@ -19,7 +19,7 @@ export const PLATFORM_BTN_OPTIONS = [
   {
     platform: 'KuaiShou',
     footerBtns: ['remark', 'clear'],
-    btn: ['reject', 'refund']
+    btn: ['refund']
   },
   {
     platform: 'XiaoHongShu',
