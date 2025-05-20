@@ -4,7 +4,9 @@
       src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:9d26a50dde3e48aba6241e61d76b11ca.png"
       class="img"
     />
-    <text class="text">👆上面请对准包裹上的条形码扫描 扫描记录可在快递管家PC端【退货包裹】菜单中查看</text>
+    <text class="text">👆上面请对准包裹上的条形码扫描</text><br /><text class="text"
+      >扫描记录可在快递管家PC端【退货包裹】菜单中查看</text
+    >
     <text class="tip">正在扫描{{ scanMan || '' }}账号下的退货单</text>
   </view>
 </template>

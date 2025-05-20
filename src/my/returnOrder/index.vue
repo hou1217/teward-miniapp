@@ -1239,7 +1239,7 @@ export default {
 .message-box {
   background-color: #e6f0ff;
   border-radius: 40rpx;
-  padding: 8rpx 20rpx;
+  padding: 8rpx 30rpx;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1251,11 +1251,12 @@ export default {
 .message-content {
   font-size: 28rpx;
   color: #006aff;
+  flex: 1;
 }
 
 .close-btn {
   font-size: 40rpx;
-  color: #999;
+  color: #006aff;
   padding: 5rpx;
 }
 
