@@ -126,7 +126,7 @@ export default {
   },
   methods: {
     handleProductList() {
-      if (item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0) {
+      if (this.item.aftersaleGoodsList && this.item.aftersaleGoodsList.length > 0) {
         this.$emit('onOpenGoodListModal', this.item)
       }
     },

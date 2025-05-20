@@ -123,7 +123,6 @@ export default {
     // 公开控制方法
     play() {
       if (!this.innerAudio) this.initAudio()
-      console.log(this.currentUrl, '音频资源')
 
       this.innerAudio.src = this.currentUrl
       this.innerAudio.play()
