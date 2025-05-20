@@ -156,7 +156,14 @@ export default {
       })
     },
     onMakeMoney() {
-      showTip('功能开发中，提现请到电脑端vip.zto.com“快递管家-钱包”提现')
+      uni.showModal({
+        title: '',
+        content: '功能开发中，提现请到电脑端vip.zto.com“快递管家-钱包”提现',
+        showCancel: false,
+        cancelColor: '#333333',
+        confirmColor: '#0659EE'
+      })
+      // showTip('功能开发中，提现请到电脑端vip.zto.com“快递管家-钱包”提现')
     },
     onFreightRecharge() {
       uni.navigateTo({
