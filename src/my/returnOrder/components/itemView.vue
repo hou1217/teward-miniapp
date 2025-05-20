@@ -209,7 +209,7 @@ export default {
 
   .product-info {
     display: flex;
-    margin-bottom: 16rpx;
+    margin-bottom: 32rpx;
 
     .picture-container {
       width: 126rpx;
@@ -217,6 +217,7 @@ export default {
       position: relative;
       display: flex;
       justify-content: center;
+      margin-right: 16rpx;
     }
     .product-count {
       height: 30rpx;
@@ -242,7 +243,6 @@ export default {
       width: 126rpx;
       height: 126rpx;
       border-radius: 20rpx;
-      margin-right: 16rpx;
     }
 
     .text-info {
@@ -291,8 +291,6 @@ export default {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1rpx solid #eee;
-    padding-top: 24rpx;
 
     .refund-amount {
       color: #333333;

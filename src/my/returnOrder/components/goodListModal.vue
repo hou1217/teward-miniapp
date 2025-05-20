@@ -228,6 +228,7 @@ export default {
       color: #1f2835;
       font-weight: bold;
       position: absolute;
+      bottom: 0;
     }
   }
 }
