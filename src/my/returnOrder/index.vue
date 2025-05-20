@@ -466,6 +466,10 @@ export default {
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
+        uni.showToast({
+          title: '未匹配到售后单',
+          icon: 'none'
+        })
       } else {
         uni.showToast({
           title: res.message,
