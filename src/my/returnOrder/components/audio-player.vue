@@ -36,6 +36,7 @@ export default {
     return {
       innerAudio: null,
       currentUrl: '',
+      isPlaying: false,
       tempFilePathMap: null,
       lowIos: false
     }
@@ -45,28 +46,62 @@ export default {
     scene: {
       immediate: true,
       handler(newVal) {
-        this.loadAudio(newVal)
+        // this.loadAudio(newVal)
       }
     }
   },
 
   beforeDestroy() {
     this.destroyAudio()
+    uni.removeStorageSync('tempfileMap')
   },
   created() {
+    this.initAudio()
     const savedTempFiles = uni.getStorageSync('tempfileMap')
     if (savedTempFiles) {
       this.tempFilePathMap = savedTempFiles
       this.lowIos = true
+    } else {
+      this.downLoadFile()
     }
   },
   methods: {
+    downLoadFile() {
+      const sourceKey = Object.keys(audioMap)
+      const tempFilePathMap = {}
+      let isSaved = false
+      sourceKey.forEach(item => {
+        uni.downloadFile({
+          url: audioMap[item],
+          success: res => {
+            if (res.statusCode === 200) {
+              const tempFilePath = res.tempFilePath
+              // 将临时文件转存到应用持久化目录
+              uni.getFileSystemManager().saveFile({
+                tempFilePath,
+                success: savedRes => {
+                  const savedFilePath = savedRes.savedFilePath // 持久化路径
+                  isSaved = !!savedFilePath
+                  console.log('下载临时问价', savedFilePath)
+                  tempFilePathMap[item] = savedFilePath
+                }
+              })
+            }
+          }
+        })
+      })
+      if (!isSaved) return
+      uni.setStorageSync('tempfileMap', tempFilePathMap)
+      this.tempFilePathMap = tempFilePathMap
+    },
+
     destroyAudio() {
       if (this.innerAudio) {
         this.innerAudio.stop()
         this.innerAudio.destroy()
         this.innerAudio = null
       }
+      this.isPlaying = false
     },
 
     // 初始化音频实例
@@ -76,31 +111,26 @@ export default {
 
       // 事件监听
       this.innerAudio.onPlay(() => {
+        this.isPlaying = true
         this.$emit('play', this.scene)
       })
 
       this.innerAudio.onEnded(() => {
+        this.isPlaying = false
         this.$emit('end', this.scene)
+      })
+
+      this.innerAudio.onStop(() => {
+        this.isPlaying = false
+      })
+      this.innerAudio.onEnded(() => {
+        this.isPlaying = false
       })
 
       this.innerAudio.onError(res => {
         console.error('播放失败:', res)
-        if (res.errCode === -1) {
-          this.lowIos = true
-          const sourceKey = Object.keys(audioMap)
-          const tempFilePathMap = {}
-          sourceKey.forEach(item => {
-            uni.downloadFile({
-              url: audioMap[item],
-              success: ({ tempFilePath }) => {
-                console.log('下载临时问价', tempFilePath)
-                tempFilePathMap[item] = tempFilePath
-              }
-            })
-          })
-          uni.setStorageSync('tempfileMap', tempFilePathMap)
-          this.tempFilePathMap = tempFilePathMap
-        }
+        this.isPlaying = false
+
         this.$emit('error', res)
       })
     },
@@ -111,35 +141,44 @@ export default {
         this.$emit('error', '未定义的音频场景')
         return
       }
-      if (this.lowIos) {
-        this.currentUrl = this.tempFilePathMap[scene]
-      } else {
-        this.currentUrl = audioMap[scene]
-      }
-      if (this.autoPlay) this.play()
+
+      this.currentUrl = this.tempFilePathMap ? this.tempFilePathMap[scene] : audioMap[scene]
+
+      if (this.autoPlay && !!this.currentUrl) this.play()
     },
 
     // 公开控制方法
     play() {
       if (!this.innerAudio) this.initAudio()
-
       this.innerAudio.src = this.currentUrl
+
+      if (!this.innerAudio.paused || this.isPlaying) {
+        this.innerAudio.stop() // 停止播放
+        // 若需无缝重启，可先 seek(0) 再 play()
+        this.innerAudio.seek(0) // 定位到开头
+      }
       this.innerAudio.play()
     },
 
     pause() {
-      this.innerAudio?.pause()
+      if (this.innerAudio) {
+        this.innerAudio.pause()
+      }
     },
 
     stop() {
-      this.innerAudio?.stop()
-      this.destroy()
+      if (this.innerAudio) {
+        this.innerAudio.stop()
+        this.destroy()
+      }
     },
 
     // 释放资源
     destroy() {
-      this.innerAudio?.destroy()
-      this.innerAudio = null
+      if (this.innerAudio) {
+        this.innerAudio.destroy()
+        this.innerAudio = null
+      }
     }
   }
 }
