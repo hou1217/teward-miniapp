@@ -7,6 +7,11 @@
         class="loadingtext"
         >当前支付宝账号与网点维护的支付宝收款账号不是同一个，请使用审核通过的的支付宝账号扫码开通钱包</view
       >
+      <view
+        v-if="query && (query.source === 'shenzhou' || query.source === 'sms') && showSiteAplayAccountWalletOpen"
+        class="loadingtext"
+        >网点钱包开通成功，请至神州面单报价设置-收款账号设置页面，开启直链充值并设置充值模式</view
+      >
       <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
     </view>
     <view v-if="!loginStauts" class="login">
@@ -26,7 +31,7 @@ import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { qrcodeMixin } from '../mixins/qrcodeMixin'
 import { bindProxyEmpApi, getAliWalletSignUrlApi } from '@/api/buySheet/buySheet'
 import { wxLogin } from '@/utils/service'
-import { showTip } from '@/utils/util'
+import { showTip, parseUrlParams } from '@/utils/util'
 
 const app = getApp()
 export default {
@@ -46,7 +51,8 @@ export default {
       loginStauts: true, // 是否登录
       marketingSite: false, // 市场部扫码进来的如果true只允许支付宝扫码去充值页，其他留在当前页
       query: null,
-      showNotCommonAplayAccount: false
+      showNotCommonAplayAccount: false,
+      showSiteAplayAccountWalletOpen: false
     }
   },
   onLoad(query) {
@@ -92,6 +98,12 @@ export default {
       // 支付宝扫码而来
       q = app.globalData.qrCode
       app.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码进来总次数')
+      const qrQuery = parseUrlParams(q)
+      if (qrQuery && qrQuery.custAccount && qrQuery.siteCode && qrQuery.source) {
+        // 外链接进来 其他小程序进来
+        this.query = JSON.parse(JSON.stringify(qrQuery))
+        app.globalData.query = {}
+      }
     }
 
     const queryTest = my.getEnterOptionsSync()?.query
@@ -99,17 +111,6 @@ export default {
       app.globalData.zcatTrack('短链唤起支付宝小程序充值', '浏览')
       q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=null&sheetCode=${queryTest.sheetCode}`
       this.rechargeScene = 'sms'
-    } else if (
-      queryTest &&
-      (queryTest.source === 'shenzhou' || queryTest.source === 'sms') &&
-      queryTest.custAccount &&
-      queryTest.siteCode
-    ) {
-      // 外链接进来 其他小程序进来
-      console.log('------scanCode6:', queryTest)
-      this.query = JSON.parse(JSON.stringify(queryTest))
-      console.log('------0011:', this.query)
-      app.globalData.query = {}
     }
     // #endif
 
@@ -148,6 +149,7 @@ export default {
         //   showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
         //   return
         // }
+        console.log('------init123:', this.query)
         if (this.query && this.query.source === 'zzt') {
           if (this.query.sheetList && this.query.sheetList.length > 10) {
             showTip('最多支持10个面单账号批量充值')
@@ -467,6 +469,8 @@ export default {
     getAliWalletSignUrl() {
       console.log('-----getAliWalletSignUrl0')
       const that = this
+      that.showSiteAplayAccountWalletOpen = false
+      that.showNotCommonAplayAccount = false
       uni.showLoading()
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
@@ -485,12 +489,14 @@ export default {
             return
           }
           that.showNotCommonAplayAccount = false
+          that.showSiteAplayAccountWalletOpen = true
         } else {
-          if (walletRes.statusCode === 132 || walletRes.statusCode === '132') {
-            that.showNotCommonAplayAccount = true
-            return
-          }
-          that.showNotCommonAplayAccount = false
+          // if (walletRes.statusCode === 132 || walletRes.statusCode === '132') {
+          //   that.showNotCommonAplayAccount = true
+          //   return
+          // }
+          that.showNotCommonAplayAccount = true
+          that.showSiteAplayAccountWalletOpen = false
           showTip(walletRes.message || '网络错误，请刷新重试', '', 2000)
         }
       })
