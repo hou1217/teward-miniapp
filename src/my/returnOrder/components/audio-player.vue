@@ -71,7 +71,6 @@ export default {
 
     // 初始化音频实例
     initAudio() {
-      this.destroyAudio()
       this.innerAudio = uni.createInnerAudioContext()
       this.innerAudio.loop = this.loop
 
@@ -85,7 +84,7 @@ export default {
       })
 
       this.innerAudio.onError(res => {
-        console.error('播放失败:')
+        console.error('播放失败:', res)
         if (res.errCode === -1) {
           this.lowIos = true
           const sourceKey = Object.keys(audioMap)

@@ -956,19 +956,22 @@ export default {
     },
     onPageBack(cb) {
       const that = this
-      if (!this.list.length) return
-      uni.showModal({
-        title: '提示',
-        content: '返回后将清空已扫描列表，确认返回吗？',
-        cancelText: '取消',
-        confirmText: '确定',
-        success(res) {
-          if (res.confirm) {
-            that.destoryList()
-            cb(true)
+      if (this.list.length) {
+        uni.showModal({
+          title: '提示',
+          content: '返回后将清空已扫描列表，确认返回吗？',
+          cancelText: '取消',
+          confirmText: '确定',
+          success(res) {
+            if (res.confirm) {
+              that.destoryList()
+              cb(true)
+            }
           }
-        }
-      })
+        })
+      } else {
+        cb(true)
+      }
     },
     checkAuth() {
       const that = this
