@@ -634,7 +634,6 @@ export default {
     const loginRes = await this.$handleUserLogin(false)
     console.log('loginRes===>', loginRes)
     if (loginRes) {
-      this.getDiscountBillActivity()
       this.getEfaceList()
     }
     this.state = app.globalData.store.getters
