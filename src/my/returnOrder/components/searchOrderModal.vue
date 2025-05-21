@@ -1,6 +1,6 @@
 <!-- components/shipping-modal.vue -->
 <template>
-  <view v-if="visible" class="modal-mask" @touchmove.prevent @tap="onFocus">
+  <view v-if="visible" class="modal-mask" @tap="onFocus">
     <view class="modal-container">
       <!-- 标题 -->
       <view class="modal-title">运单号</view>
@@ -18,8 +18,8 @@
         />
         <cover-image
           v-if="showClear"
-          src="https://fscdn.zto.com/fs21/M03/F8/D3/CgRRhGHZQdiABW1qAAAFqea953Q217.png"
-          class="clear-icon"
+          src="https://fscdn.zto.com/fs21/M01/00/83/CgRRhGMIJVWAN_pbAAADQQ8diAM550.png"
+          class="clear-btn"
           @click="clearInput"
         />
       </view>
@@ -116,7 +116,7 @@ export default {
 .modal-container {
   width: 650rpx;
   height: 340rpx;
-  margin-top: 746rpx;
+  margin-top: 680rpx;
   background: #fff;
   border-radius: 16rpx;
   padding: 32rpx 0 0 0;
@@ -148,7 +148,7 @@ export default {
   color: #999;
 }
 
-.clear-icon {
+.clear-btn {
   width: 32rpx;
   height: 32rpx;
   position: absolute;

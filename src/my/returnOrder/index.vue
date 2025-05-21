@@ -381,10 +381,12 @@ export default {
     },
     closeRejectRefund() {
       this.rejectModalVisible = false
+      this.rejectList = []
       console.log('closeAgreeRefund ===>', this.rejectModalVisible)
     },
     closeAgreeRefund() {
       this.refundModalVisible = false
+      this.refundList = []
       console.log('closeAgreeRefund ===>', this.refundModalVisible)
     },
     onClickExpend() {
@@ -614,6 +616,9 @@ export default {
           if (res.confirm) {
             // 弹出批量同意退款弹窗
             that.onClickRefund(selectedItemsNew)
+          } else {
+            that.refundList = []
+            that.refundModalVisible = false
           }
         }
       })

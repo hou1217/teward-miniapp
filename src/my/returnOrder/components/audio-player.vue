@@ -37,8 +37,7 @@ export default {
       innerAudio: null,
       currentUrl: '',
       isPlaying: false,
-      tempFilePathMap: null,
-      lowIos: false
+      tempFilePathMap: null
     }
   },
 
@@ -57,22 +56,47 @@ export default {
   created() {
     this.initAudio()
     const savedTempFiles = uni.getStorageSync('tempfileMap')
+
     if (savedTempFiles && typeof savedTempFiles === 'object' && Object.keys(savedTempFiles).length != 0) {
-      this.tempFilePathMap = savedTempFiles
-      this.lowIos = true
+      if (this.getSavedFileSuccess()) {
+        this.tempFilePathMap = savedTempFiles
+      } else {
+        this.downLoadFile()
+      }
     } else {
       this.downLoadFile()
     }
   },
   methods: {
+    async getSavedFileSuccess() {
+      const sourceKey = Object.keys(audioMap)
+      let successNum = 0
+      for (const item of sourceKey) {
+        try {
+          // eslint-disable-next-line no-await-in-loop
+          const downRes = await new Promise((resolve, reject) => {
+            uni.getFileSystemManager().getFileInfo({
+              filePath: this.tempFilePathMap[item],
+              success: resolve,
+              fail: reject
+            })
+          })
+          if (downRes) {
+            successNum += 1
+          }
+          console.log(downRes, '查询保存')
+        } catch (error) {
+          console.error('下载或保存失败:', item)
+        }
+      }
+      return successNum === 5
+    },
     async downLoadFile() {
       const sourceKey = Object.keys(audioMap)
       const tempFilePathMap = {}
 
-      // 改造点1: 使用 for...of 替代 forEach，以便支持 await
       for (const item of sourceKey) {
         try {
-          // 改造点2: 将 uni.downloadFile 封装为 Promise
           // eslint-disable-next-line no-await-in-loop
           const downloadRes = await new Promise((resolve, reject) => {
             uni.downloadFile({
@@ -83,7 +107,6 @@ export default {
           })
 
           if (downloadRes.statusCode === 200) {
-            // 改造点3: 将 saveFile 封装为 Promise
             // eslint-disable-next-line no-await-in-loop
             const saveRes = await new Promise((resolve, reject) => {
               uni.getFileSystemManager().saveFile({
@@ -98,11 +121,9 @@ export default {
           }
         } catch (error) {
           console.error('下载或保存失败:', item, error)
-          // 可选：记录失败项，或跳过继续执行
         }
       }
 
-      // 改造点4: 所有操作完成后更新数据
       uni.setStorageSync('tempfileMap', tempFilePathMap)
       this.tempFilePathMap = tempFilePathMap
       console.log('所有文件保存完成:', this.tempFilePathMap)
@@ -155,7 +176,8 @@ export default {
         return
       }
 
-      this.currentUrl = this.tempFilePathMap ? this.tempFilePathMap[scene] : audioMap[scene]
+      this.currentUrl =
+        this.tempFilePathMap && this.tempFilePathMap[scene] ? this.tempFilePathMap[scene] : audioMap[scene]
 
       if (this.autoPlay && !!this.currentUrl) this.play()
     },
