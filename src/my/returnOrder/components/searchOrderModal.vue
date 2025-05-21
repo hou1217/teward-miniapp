@@ -1,13 +1,14 @@
 <!-- components/shipping-modal.vue -->
 <template>
-  <view v-if="visible" class="modal-mask" @touchmove.prevent>
+  <view v-if="visible" class="modal-mask" @touchmove.prevent @tap="onFocus">
     <view class="modal-container">
       <!-- 标题 -->
       <view class="modal-title">运单号</view>
 
       <!-- 输入区域 -->
-      <view class="input-wrapper">
+      <view class="input-wrapper" @tap="onFocus">
         <input
+          ref="input"
           v-model="trackingNumber"
           class="input-box"
           :focus="autoFocus"
@@ -15,7 +16,7 @@
           placeholder-class="placeholder-style"
           type="number"
         />
-        <view v-if="showClear" class="clear-icon" @click="clearInput">×</view>
+        <cover-view v-if="showClear" class="clear-icon" @click="clearInput">×</cover-view>
       </view>
       <!-- 操作按钮组 -->
       <view class="action-group">
@@ -79,6 +80,15 @@ export default {
 
     handleConfirm() {
       this.$emit('confirm', this.trackingNumber)
+    },
+
+    onFocus() {
+      this.$nextTick(() => {
+        this.autoFocus = true
+      })
+    },
+    onBlur() {
+      this.autoFocus = true
     }
   }
 }
@@ -94,12 +104,14 @@ export default {
   background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
-  align-items: center;
+
   z-index: 999;
 }
 
 .modal-container {
   width: 650rpx;
+  height: 340rpx;
+  margin-top: 746rpx;
   background: #fff;
   border-radius: 16rpx;
   padding: 32rpx 0 0 0;

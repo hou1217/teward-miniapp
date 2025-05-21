@@ -23,7 +23,7 @@
         </cover-view>
       </cover-view>
       <cover-view v-if="showCoverView" class="action-buttons">
-        <cover-view class="act-btn-view" @tap="searchModalVisible = true"
+        <cover-view class="act-btn-view" @click="() => (searchModalVisible = true)"
           ><cover-image
             class="act-btn"
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
@@ -1049,7 +1049,6 @@ export default {
       // 复用扫码防抖逻辑
       if (this.isScanning) return
       this.isScanning = true
-
       this.queryData(orderCode)
       this.searchModalVisible = false
       setTimeout(() => {
