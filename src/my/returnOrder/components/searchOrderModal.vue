@@ -12,11 +12,16 @@
           v-model="trackingNumber"
           class="input-box"
           :focus="autoFocus"
-          placeholder="手输运单号"
+          placeholder="请输入运单号"
           placeholder-class="placeholder-style"
           type="number"
         />
-        <cover-view v-if="showClear" class="clear-icon" @click="clearInput">×</cover-view>
+        <cover-image
+          v-if="showClear"
+          src="https://fscdn.zto.com/fs21/M03/F8/D3/CgRRhGHZQdiABW1qAAAFqea953Q217.png"
+          class="clear-icon"
+          @click="clearInput"
+        />
       </view>
       <!-- 操作按钮组 -->
       <view class="action-group">
@@ -144,11 +149,12 @@ export default {
 }
 
 .clear-icon {
+  width: 32rpx;
+  height: 32rpx;
   position: absolute;
   right: 47rpx;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 40rpx;
   color: #999;
   padding: 10rpx;
 }

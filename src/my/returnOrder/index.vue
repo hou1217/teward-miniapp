@@ -262,11 +262,6 @@ export default {
     }
   },
   computed: {
-    //
-    // checkedAll() {
-    //   if (!this.returnList.length) return false
-    //   return this.returnList.every(item => item.checked)
-    // },
     showCoverView() {
       if (
         this.searchModalVisible ||
@@ -660,7 +655,7 @@ export default {
       // 1. 将目标ID数组转为Set提高查询效率
       if (!newData || newData.length === 0) {
         uni.showToast({
-          title: '请选择数据',
+          title: '请先选择要处理的退货单',
           icon: 'none'
         })
         return
@@ -1104,6 +1099,7 @@ export default {
 .checked-icon {
   width: 40rpx;
   height: 40rpx;
+  margin-right: 12rpx;
 }
 
 .checkbox {
