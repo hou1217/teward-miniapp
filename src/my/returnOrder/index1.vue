@@ -15,7 +15,7 @@
         @scancode="onScanCode"
       ></camera>
       <!-- cover-view覆盖层 -->
-      <cover-view v-if="!drawerPosition && showTip" class="cover-container">
+      <cover-view v-if="!showOrderModal && showTip" class="cover-container">
         <!-- 提示消息框 -->
         <cover-view class="message-box">
           <cover-view class="message-content">扫描过程中请勿退出小程序，以免数据丢失</cover-view>
@@ -23,33 +23,45 @@
         </cover-view>
       </cover-view>
       <cover-view v-if="showCoverView" class="action-buttons">
-        <cover-view class="act-btn-view" @tap="searchModalVisible = true"
+        <cover-view class="act-btn-view" @click="() => (searchModalVisible = true)"
           ><cover-image
             class="act-btn"
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
         /></cover-view>
-        <cover-view class="act-btn-view" @tap="toggleTorch">
+        <cover-view
+          class="act-btn-view"
+          :style="{ backgroundColor: flash === 'off' ? ' rgba(51, 51, 51, 1)' : '#ffffff' }"
+          @tap="toggleTorch"
+        >
           <cover-image
             class="act-btn"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:816e86b2a1eb4825acef21cd37ffcdd6.png"
+            :src="
+              flash == 'on'
+                ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0eab51a009cb4e598dce301494d5bde7.png'
+                : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:816e86b2a1eb4825acef21cd37ffcdd6.png'
+            "
           />
         </cover-view>
       </cover-view>
     </view>
     <view
-      v-if="showOrderModal"
       class="custom-modal"
-      :style="{
-        transform: `translateY(${translateY})`,
-        transition: 'transform 0.3s ease',
-        top: drawerPosition ? marginTop + 'rpx' : 0,
-        height: `${drawerHeight}vh` // 根据抽屉位置动态设置高度
-      }"
+      :class="showOrderModal ? 'all' : ''"
+      :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
       <empty v-if="isBindShop && list.length == 0" :scanMan="scanUser"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
-        <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="handleOPenview"></view>
+        <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="onClickExpend">
+          <img
+            :src="
+              showOrderModal
+                ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/close-view.png'
+                : 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/open-view.png'
+            "
+            class="expend-icon"
+          />
+        </view>
         <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
           <text
             class="tab-view"
@@ -70,8 +82,8 @@
         </scroll-view>
 
         <!-- 退货单列表 -->
-        <scroll-view scroll-y class="list-container" :style="{ height: contentHeight + 'px' }">
-          <view style="padding-bottom: 180rpx">
+        <scroll-view scroll-y class="list-container" :style="{ height: showOrderModal ? '90vh' : '40vh' }">
+          <view style="padding-bottom: 420rpx" class="order-list-view">
             <item-view
               v-for="(item, index) in returnList"
               :key="index"
@@ -96,7 +108,7 @@
 
           <!-- 清空按钮 -->
           <view class="clear-btn" @click="handleClearAllData">
-            <text>清空</text>
+            <text>删除</text>
           </view>
         </view>
         <view v-if="list.length" class="footer">
@@ -121,7 +133,6 @@
       </view>
     </view>
 
-    <cutom-modal ref="customModal" :modalContent="modalContent" @cancel="onCancel"></cutom-modal>
     <search-order-modal
       ref="searchOrderModal"
       :visible="searchModalVisible"
@@ -136,8 +147,26 @@
       @handlerRemark="onClickRemark"
       @handleReject="onClickReject"
       @handleRefund="onClickRefund"
-      @close="() => (goodModalVisible = false)"
+      @close="onCloseGoodModal"
     ></good-list-modal>
+    <agree-refund
+      v-if="refundModalVisible"
+      :refundData="refundList"
+      @closed="closeAgreeRefund"
+      @success="refreshAgreeRefundList"
+    ></agree-refund>
+    <remark-info
+      v-if="remarkModalVisible"
+      :refund-data="remarkList"
+      @closed="closeRemarkInfo"
+      @confirm="refreshRemarkInfo"
+    />
+    <reject-refund
+      v-if="rejectModalVisible"
+      :refund-data="rejectList"
+      @closed="closeRejectRefund"
+      @success="refreshRefundList"
+    />
   </view>
 </template>
 
@@ -153,17 +182,23 @@ import cutomModal from './components/customModal.vue'
 import searchOrderModal from './components/searchOrderModal.vue'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import goodListModal from './components/goodListModal.vue'
+import AgreeRefund from '@/components/returnScan/agree-refund.vue'
+import RemarkInfo from '@/components/returnScan/remark-info.vue'
+import RejectRefund from '@/components/returnScan/reject-refund.vue'
 
-const EXPAND_HEIGHT = 48
-const TAB_HEIGHT = 88
+const EXPAND_HEIGHT = 68
+const TAB_HEIGHT = 68
 const CLEAR_HEIGHT = 64
 const SHOW_HEIGHT = 90
 const HIDE_HEIGHT = 50
-const ORDER_REGEX = /^[A-Za-z0-9]{10,20}$/
+const ORDER_REGEX = /^[a-zA-Z0-9]{10,20}$/
 const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
 
 export default {
   components: {
+    AgreeRefund,
+    RemarkInfo,
+    RejectRefund,
     customTop,
     empty,
     bindShop,
@@ -187,7 +222,7 @@ export default {
       QRURL,
       from: null,
       showTip: true,
-      stopScan: false,
+
       isLogin: false,
       searchModalVisible: false,
       goodModalVisible: false,
@@ -195,15 +230,15 @@ export default {
       refundModalVisible: false,
       remarkModalVisible: false,
       checkedAll: false,
-      isBindShop: true,
+      isBindShop: false,
       contentHeight: 400,
       modalContent: '',
       cachedCheckedNum: 0,
-      showOrderModal: true,
+      showOrderModal: false,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
-      scanInterval: 3000, // 设置3秒间隔
+      scanInterval: 2000, // 设置3秒间隔
       torchOn: false,
       marginTop: 128,
       cameraContext: null,
@@ -222,15 +257,11 @@ export default {
       translateY: `${HIDE_HEIGHT}vh`, // 当前Y轴位移
       drawerHeight: HIDE_HEIGHT, // 抽屉高度，单位vh
       qrUrl: '',
-      scanUser: ''
+      scanUser: '',
+      startY: ''
     }
   },
   computed: {
-    //
-    // checkedAll() {
-    //   if (!this.returnList.length) return false
-    //   return this.returnList.every(item => item.checked)
-    // },
     showCoverView() {
       if (
         this.searchModalVisible ||
@@ -238,11 +269,24 @@ export default {
         this.rejectModalVisible ||
         this.refundModalVisible ||
         this.remarkModalVisible ||
-        this.drawerPosition === 1
+        this.showOrderModal
       ) {
         return false
       }
       return true
+    },
+    stopScan() {
+      if (
+        this.searchModalVisible ||
+        this.goodModalVisible ||
+        this.rejectModalVisible ||
+        this.refundModalVisible ||
+        this.remarkModalVisible ||
+        this.showOrderModal
+      ) {
+        return true
+      }
+      return false
     },
     checkedNum() {
       // 使用缓存优化计算性能
@@ -275,23 +319,10 @@ export default {
     }
   },
   watch: {
-    searchModalVisible(val) {
-      if (val) {
-        this.stopScan = true
-      } else {
-        this.stopScan = false
-      }
-    },
-    drawerPosition(val) {
-      if (val == 0) {
-        this.stopScan = false
-      } else {
-        this.stopScan = true
-      }
-    },
     list: {
       handler(val) {
         if (val.length === 0) {
+          this.showOrderModal = false
         }
       },
       immediate: true,
@@ -308,29 +339,31 @@ export default {
   },
   onLoad(options) {
     // 启动时尝试加载缓存
-    console.log(options, '=退货扫描========')
-    if (getApp().globalData.scene == '1011') {
-      const query = options || {}
-
-      this.qrUrl = query.q ? decodeURIComponent(query.q) : ''
+    console.log(options, getApp().globalData.scene, '=退货扫描========')
+    const query = options || {}
+    this.qrUrl = query.q ? decodeURIComponent(query.q) : null
+    if (this.qrUrl) {
+      this.$handleUserLogin(false).then(res => {
+        this.isLogin = !!res
+        if (this.isLogin) {
+          this.bindQrCode()
+        }
+      })
     }
-
-    this.$handleUserLogin(false).then(res => {
-      this.isLogin = !!res
-      if (this.isLogin) {
-        this.queryBindShop()
-      }
-    })
   },
   onShow() {
-    console.log('onShow======')
+    console.log('onShow======', getApp().globalData.scene)
     // 检查相机权限
     this.checkAuth()
     /// mock
-    this.getCacheData()
-    if (this.isLogin) {
-      this.queryBindShop()
-    }
+    //   this.getCacheData()
+    this.$handleUserLogin(false).then(async res => {
+      this.isLogin = !!res
+      if (this.isLogin) {
+        const success = await this.queryBindShop()
+        this.showOrderModal = !success
+      }
+    })
   },
   onHide() {
     this.saveData()
@@ -341,6 +374,58 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    touchmove(e) {},
+    detailScroll(e) {},
+    closeRemarkInfo() {
+      this.remarkModalVisible = false
+    },
+    closeRejectRefund() {
+      this.rejectModalVisible = false
+      this.rejectList = []
+      console.log('closeAgreeRefund ===>', this.rejectModalVisible)
+    },
+    closeAgreeRefund() {
+      this.refundModalVisible = false
+      this.refundList = []
+      console.log('closeAgreeRefund ===>', this.refundModalVisible)
+    },
+    onClickExpend() {
+      this.showOrderModal = !this.showOrderModal
+    },
+    moveStart(e) {
+      this.startY = e.changedTouches[0].clientY
+    },
+    moveEnd(e) {
+      if (!this.list.length) return
+      if (this.startY - e.changedTouches[0].clientY > 20) {
+        //    this.showOrderModal = true
+      } else if (e.changedTouches[0].clientY - this.startY > 20) {
+        const systemInfo = uni.getSystemInfoSync()
+        const sHeight = systemInfo.screenHeight
+        uni
+          .createSelectorQuery()
+          .in(this)
+          .select('.custom-modal')
+          .boundingClientRect(data => {
+            console.log(`得到布局位置信息${JSON.stringify(data)}`, this.startY)
+            console.log(`节点离页面顶部的距离为${data.top}`, sHeight * 0.1)
+            if (data.top === this.marginTop / 2) {
+              //   this.showOrderModal = false
+            }
+          })
+          .exec()
+      }
+    },
+    detailLower(e) {
+      console.log('lower')
+      console.log(e)
+    },
+    hiddenMoreDetail(e) {
+      console.log('hidden')
+      console.log(e)
+      this.showOrderModal = false
+    },
+
     async queryData(code) {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
       console.log('退货单号', code, '接口saveOrderApi==》', res)
@@ -348,21 +433,38 @@ export default {
         // isNew if (data.isNew) {
         const list = res.result && res.result.length > 0 ? res.result : null
         console.log(list, 'data=========')
+        let isExist = false
+        let isNew = false
+        let scene = 'success'
         list.forEach(data => {
           if (data) {
-            const scene = data.isNew ? 'success' : 'registered'
-            this.onAudioPlay(scene)
+            // 重复， 已登记， 成功
             // 播报已登记；扫描失败提示音使用收件扫描的提示音 registered
-
-            this.addToList(data)
+            if (!this.isExistFn(data.rsOrderId)) {
+              this.addToList(data)
+            } else {
+              isExist = true
+            }
+            isNew = data.isNew
             if (data.platformId !== this.curPlatform) {
               this.changePlatform({ platformId: 'all' })
             }
           }
         })
+        if (isExist) {
+          scene = isExist
+        } else {
+          scene = isNew ? 'success' : 'registered'
+        }
+        console.log(scene, '语音=========')
+        this.onAudioPlay(scene)
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
+        uni.showToast({
+          title: '未匹配到售后单',
+          icon: 'none'
+        })
       } else {
         uni.showToast({
           title: res.message,
@@ -370,35 +472,42 @@ export default {
         })
       }
     },
-    // 获取绑定
-    async queryBindShop() {
-      const res1 = await getBindQrApi({ searchType: 2 })
-      console.log('查询扫描人接口===》', res1)
-      if (res1 && res1.status) {
-        this.isBindShop = !!res1.result && !!res1.result.scanMan
-        if (!this.isBindShop && this.qrUrl) {
-          const res2 = await bindQrApi({
-            qrUrl: this.qrUrl
+    // 绑定二维码
+    async bindQrCode() {
+      const res = await bindQrApi({
+        qrUrl: this.qrUrl
+      })
+      if (res && res.status) {
+        this.isBindShop = true
+        const success = await this.queryBindShop()
+        if (success) {
+          uni.showToast({
+            title: '绑定成功',
+            icon: 'none'
           })
-          console.log('绑定扫描人接口===》', res2)
-          if (res2 && res2.result && res2.result.scanMan) {
-            this.scanUser = res2.result.scanMan
-            this.isBindShop = true
-            this.closeModal()
-          }
-          return
         }
-        if (!this.isBindShop && !this.qrUrl) {
-          this.expandModal()
-        }
-        this.scanUser = res1.result.scanMan
+        this.showOrderModal = !success
       } else {
-        // 接口报错
+        const success = await this.queryBindShop()
+        this.showOrderModal = !success
         uni.showToast({
-          title: res1.message,
+          title: '绑定失败',
           icon: 'none'
         })
       }
+      console.log('绑定扫描人接口===》', res)
+    },
+    // 获取绑定人
+    async queryBindShop() {
+      const res = await getBindQrApi({ searchType: 2 })
+      console.log('查询扫描人接口===》', res)
+      if (res && res.status && res.result.scanMan) {
+        this.isBindShop = true
+        this.scanUser = res.result.scanMan
+        return true
+      }
+      return false
+      // 接口报错
     },
     onOpenGoodListModal(order) {
       this.goodModalVisible = true
@@ -412,7 +521,6 @@ export default {
     onClickReject(list) {
       this.rejectModalVisible = true
       this.rejectList = list
-      this.removeItemsByRsOrderId(list)
       console.log('选中的拒绝退款==>', list)
     },
     // 点击同意退款---打开弹窗
@@ -420,30 +528,44 @@ export default {
       this.refundList = list
       this.refundModalVisible = true
       console.log('选中的同意退款==>', list)
-      this.removeItemsByRsOrderId(list)
+    },
+    refreshRemarkInfo(data) {
+      console.log('refreshRemarkInfo====>', data)
+      this.remarkModalVisible = false
+      this.unDateItemsByRsOrderId(data)
+    },
+    refreshRefundList(data) {
+      this.rejectModalVisible = false
+      this.removeItemsByRsOrderId(data)
+    },
+    refreshAgreeRefundList(data) {
+      console.log('refreshAgreeRefundList====>', data)
+      this.removeItemsByRsOrderId(data)
     },
     // 点击备注操作---打开弹窗
     onClickRemark(list) {
       this.remarkList = list
       this.remarkModalVisible = true
       console.log('选中的备注==>', list)
-      const newList = list.map(item => {
-        item.aftersaleRemark = 'cdsds'
-        return item
-      })
-
-      this.unDateItemsByRsOrderId(newList)
     },
     //  清空
     handleClearAllData() {
       const that = this
+      const selectList = this.getSelectedList()
+      if (!selectList.length) {
+        uni.showToast({
+          title: '请选择需要清空的记录',
+          icon: 'none'
+        })
+        return
+      }
       uni.showModal({
-        content: '清空全部退货单不可恢复，确认清空吗？',
+        content: '清空全部退货单不可恢复，确定清空吗？',
         cancelText: '取消',
         confirmText: '清空',
         success(res) {
           if (res.confirm) {
-            that.destoryList()
+            that.removeItemsByRsOrderId(selectList)
           }
         }
       })
@@ -459,7 +581,6 @@ export default {
       const selectedItems = this.getSelectedList()
       if (!selectedItems.length) return
       const that = this
-
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       const selectedItemsNew =
         selectedItems.filter(item => {
@@ -495,6 +616,9 @@ export default {
           if (res.confirm) {
             // 弹出批量同意退款弹窗
             that.onClickRefund(selectedItemsNew)
+          } else {
+            that.refundList = []
+            that.refundModalVisible = false
           }
         }
       })
@@ -523,14 +647,20 @@ export default {
 
         this.$set(platform, 'data', filteredData)
       })
-      this.syncAllListData()
+      this.allList = this.allList.map(item => {
+        const updateData = newData.find(obj => obj.rsOrderId === item.rsOrderId)
+        if (updateData) {
+          return updateData
+        }
+        return item
+      })
     },
     // 根据rsOrderId 移除数据
     removeItemsByRsOrderId(newData) {
       // 1. 将目标ID数组转为Set提高查询效率
       if (!newData || newData.length === 0) {
         uni.showToast({
-          title: '请选择数据',
+          title: '请先选择要处理的退货单',
           icon: 'none'
         })
         return
@@ -542,16 +672,22 @@ export default {
         // 3. 过滤当前平台的数据
 
         const filteredData = platform.data.filter(item => {
-          if (!targetIds.includes(item.rsOrderId)) return item
+          if (!targetIds.find(i => i === item.rsOrderId)) {
+            return item
+          }
         })
 
         this.$set(platform, 'data', filteredData)
         if (!filteredData.length) {
-          this.list.splice(listIndex, 1)
           this.changePlatform({ platformId: 'all' })
         }
       })
-      this.syncAllListData()
+      this.list = this.list.filter(item => item.data.length > 0)
+      this.allList = this.allList.filter(item => {
+        if (!targetIds.includes(item.rsOrderId)) {
+          return item
+        }
+      })
       // return newList
     },
     handlePlay(scene) {
@@ -608,8 +744,9 @@ export default {
 
     // 数据同步方法计算allList
     syncAllListData() {
-      this.allList = this.list.reduce((acc, cur) => {
-        return [...acc, ...cur.data]
+      const newList = this.list.length ? this.list.reverse() : []
+      this.allList = newList.reduce((acc, cur) => {
+        return [...acc, ...cur.data].reverse()
       }, [])
     },
     checkedAllPlatData(data) {
@@ -664,9 +801,9 @@ export default {
       // 3. 提取关键业务数据
       return selectedItems
     },
-    scanSuccess() {
-      this.isBindShop = true
-      this.closeModal()
+    scanSuccess(res) {
+      this.qrUrl = res
+      this.bindQrCode()
     },
 
     // 添加数据到列表
@@ -683,7 +820,7 @@ export default {
           platformLogo,
           data: [data]
         }
-        this.list.unshift(newPlatfm)
+        this.list.push(newPlatfm)
       } else {
         const newList = [data, ...this.list[index].data]
         this.$set(this.list[index], 'data', newList)
@@ -691,13 +828,20 @@ export default {
       this.allList.unshift(data)
     },
     isExistFn(code) {
-      const isExist = this.allList.find(item => item.returnBillCode === code)
+      const isExist = this.allList.find(item => item.rsOrderId === code)
       if (isExist) {
         // 播报重复语音播报 repeat
         this.onAudioPlay('repeat')
         return true
       }
       return false
+    },
+    validateCode(code) {
+      if (!code || !this.ORDER_REGEX.test(code)) {
+        this.onAudioPlay('error')
+        return false
+      }
+      return true
     },
     async onScanCode(e) {
       console.log(this.stopScan, this.drawerPosition, this.isLogin, '===')
@@ -707,7 +851,6 @@ export default {
         this.isLogin = isLogin
       }
       if (this.stopScan) return
-      if (this.drawerPosition === 1) return
       if (!this.isLogin) return
       // 防抖判断（3秒内不重复处理）
       const now = Date.now()
@@ -717,15 +860,12 @@ export default {
 
       // 获取扫描结果
       const code = e.detail.result
-      if (!code || !this.ORDER_REGEX.test(code)) {
-        uni.showToast({ title: '未识别到有效条码', icon: 'none' })
-      }
-
+      if (!this.validateCode(code)) return
       try {
         // 上锁防止重复处理
         this.isScanning = true
         this.lastScanTime = now
-        if (this.isExistFn(code)) return
+
         this.queryData(code)
       } catch (err) {
         console.log(err, '失败')
@@ -737,9 +877,25 @@ export default {
     },
     // 切换tabtabtab----tab
     changePlatform(item) {
+      const platformIndex = this.list.findIndex(item => item.platformId === this.curPlatform)
+      if (platformIndex !== -1) {
+        const newData = this.list[platformIndex].data.map(item => ({
+          ...item,
+          checked: false
+        }))
+        this.$set(this.list, platformIndex, {
+          ...this.list[platformIndex],
+          isAllChecked: false,
+          data: newData
+        })
+      }
+      this.allList.forEach(item => {
+        item.checked = false
+      })
       this.curPlatform = item.platformId
       this.checkedAll = false
     },
+
     destoryList() {
       this.list = []
       this.allList = []
@@ -774,7 +930,7 @@ export default {
       const sHeight = systemInfo.screenHeight || 812
       const clearBtn = this.footerBtns.includes('clear') ? CLEAR_HEIGHT : 0
       const safeAreaHeight = systemInfo.safeAreaInsets.bottom
-      const percent = this.drawerPosition ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
+      const percent = this.showOrderModal ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
       this.contentHeight = sHeight * percent - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn)
       console.log(this.contentHeight, 'systemInfo=====')
       //   uni
@@ -786,15 +942,9 @@ export default {
       //     })
       //     .exec()
     },
-    handleOPenview() {
-      if (this.drawerPosition === 0) {
-        this.expandModal()
-      } else {
-        this.closeModal()
-      }
-      setTimeout(() => {
-        this.calculateContentHeight()
-      }, 0)
+
+    onCloseGoodModal() {
+      this.goodModalVisible = false
     },
     // 触摸开始
     handleTouchStart(e) {
@@ -806,18 +956,22 @@ export default {
     },
     onPageBack(cb) {
       const that = this
-      uni.showModal({
-        title: '提示',
-        content: '确定要退出吗？退出数据将被清空',
-        cancelText: '取消',
-        confirmText: '确定',
-        success(res) {
-          if (res.confirm) {
-            that.destoryList()
-            cb(true)
+      if (this.list.length) {
+        uni.showModal({
+          title: '提示',
+          content: '返回后将清空已扫描列表，确认返回吗？',
+          cancelText: '取消',
+          confirmText: '确定',
+          success(res) {
+            if (res.confirm) {
+              that.destoryList()
+              cb(true)
+            }
           }
-        }
-      })
+        })
+      } else {
+        cb(true)
+      }
     },
     checkAuth() {
       const that = this
@@ -833,9 +987,9 @@ export default {
               fail(err) {
                 console.log('fail,openSetting', err)
                 uni.showModal({
-                  title: '温馨提示',
-                  content: '相机权限被禁用，请到设置中开启',
-                  confirmText: '设置',
+                  title: '权限',
+                  content: '相机权限被禁用，请前往设置 → 微信 → 相机中开启',
+                  confirmText: '前往设置',
                   confirmColor: '#0659EE',
                   showCancel: false,
                   success(res) {
@@ -891,12 +1045,10 @@ export default {
 
     // 手动输入防抖
     onsearchConfirm(orderCode) {
-      if (!orderCode) return
-      if (this.isExistFn(orderCode)) return
+      if (!this.validateCode(orderCode)) return
       // 复用扫码防抖逻辑
       if (this.isScanning) return
       this.isScanning = true
-
       this.queryData(orderCode)
       this.searchModalVisible = false
       setTimeout(() => {
@@ -921,6 +1073,8 @@ export default {
 .container {
   width: 100%;
   overflow: hidden;
+  //  position: fixed;
+  z-index: 1;
 }
 
 .header {
@@ -950,6 +1104,7 @@ export default {
 .checked-icon {
   width: 40rpx;
   height: 40rpx;
+  margin-right: 12rpx;
 }
 
 .checkbox {
@@ -957,7 +1112,7 @@ export default {
 }
 .list-container {
   height: 400rpx;
-  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 300rpx);
 
   .card-view {
     background-color: #ffffff;
@@ -1096,7 +1251,7 @@ export default {
 .message-box {
   background-color: #e6f0ff;
   border-radius: 40rpx;
-  padding: 8rpx 20rpx;
+  padding: 8rpx 30rpx;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1108,23 +1263,34 @@ export default {
 .message-content {
   font-size: 28rpx;
   color: #006aff;
+  flex: 1;
 }
 
 .close-btn {
   font-size: 40rpx;
-  color: #999;
+  color: #006aff;
   padding: 5rpx;
 }
 
 .custom-modal {
+  height: 90vh;
+  position: fixed;
+  top: 50%;
   width: 100%;
   background-color: #f2f3f5;
   border-top-left-radius: 24rpx;
   border-top-right-radius: 24rpx;
-  position: fixed;
+  transition: top 500ms ease-in-out;
+  z-index: 888;
+  &.all {
+    top: 10%;
+    left: 0;
+    width: 100%;
+  }
 
-  bottom: 0;
-  z-index: 2;
+  .list-container {
+    height: 100vh;
+  }
 }
 .modal-container {
   border-top-left-radius: 24rpx;
@@ -1132,6 +1298,13 @@ export default {
 }
 .expend-view {
   height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .expend-icon {
+    width: 128rpx;
+    height: 16rpx;
+  }
 }
 .tab-container {
   width: 100%;
