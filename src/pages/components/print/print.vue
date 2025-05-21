@@ -100,7 +100,7 @@
             <view v-if="item.downOrderType === 1" class="down-order-type-info"
               >中通优惠寄 | {{ item.pickupTimeTypeDesc }}({{ item.takeParcelTime }})
             </view>
-            <view v-else class="down-order-type-info-offline">
+            <view v-else-if="inDiscountBillActivity && item.downOrderType === 2" class="down-order-type-info-offline">
               网点线下
             </view>
           </view>
@@ -327,6 +327,7 @@ import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
 import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import printOrder from '@/service/print'
+import { getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
 const app = getApp()
@@ -339,6 +340,7 @@ export default {
   mixins: [safeStateMixin, printOrder],
   data() {
     return {
+      inDiscountBillActivity: false,
       canBatchPreBill:
         (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchPreTakeBillGray) || false,
       isShopVersionOrder: false,
@@ -631,12 +633,28 @@ export default {
   async mounted() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes) {
+      this.getDiscountBillActivity()
       this.getEfaceList()
     }
     this.state = app.globalData.store.getters
     this.showYayun()
   },
   methods: {
+    getDiscountBillActivity() {
+      getDiscountBillActivityApi({}).then(res => {
+        console.log('getDiscountBillActivityApi ===>', res)
+        if (res.status) {
+          this.inDiscountBillActivity = !!res.result
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+          this.inDiscountBillActivity = false
+        }
+      })
+    },
     showYayun(value) {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.printTips'
