@@ -53,12 +53,11 @@ export default {
 
   beforeDestroy() {
     this.destroyAudio()
-    uni.removeStorageSync('tempfileMap')
   },
   created() {
     this.initAudio()
     const savedTempFiles = uni.getStorageSync('tempfileMap')
-    if (savedTempFiles) {
+    if (savedTempFiles && typeof savedTempFiles === 'object' && Object.keys(savedTempFiles).length != 0) {
       this.tempFilePathMap = savedTempFiles
       this.lowIos = true
     } else {
@@ -66,33 +65,47 @@ export default {
     }
   },
   methods: {
-    downLoadFile() {
+    async downLoadFile() {
       const sourceKey = Object.keys(audioMap)
       const tempFilePathMap = {}
-      let isSaved = false
-      sourceKey.forEach(item => {
-        uni.downloadFile({
-          url: audioMap[item],
-          success: res => {
-            if (res.statusCode === 200) {
-              const tempFilePath = res.tempFilePath
-              // 将临时文件转存到应用持久化目录
+
+      // 改造点1: 使用 for...of 替代 forEach，以便支持 await
+      for (const item of sourceKey) {
+        try {
+          // 改造点2: 将 uni.downloadFile 封装为 Promise
+          // eslint-disable-next-line no-await-in-loop
+          const downloadRes = await new Promise((resolve, reject) => {
+            uni.downloadFile({
+              url: audioMap[item],
+              success: resolve,
+              fail: reject
+            })
+          })
+
+          if (downloadRes.statusCode === 200) {
+            // 改造点3: 将 saveFile 封装为 Promise
+            // eslint-disable-next-line no-await-in-loop
+            const saveRes = await new Promise((resolve, reject) => {
               uni.getFileSystemManager().saveFile({
-                tempFilePath,
-                success: savedRes => {
-                  const savedFilePath = savedRes.savedFilePath // 持久化路径
-                  isSaved = !!savedFilePath
-                  console.log('下载临时问价', savedFilePath)
-                  tempFilePathMap[item] = savedFilePath
-                }
+                tempFilePath: downloadRes.tempFilePath,
+                success: resolve,
+                fail: reject
               })
-            }
+            })
+
+            tempFilePathMap[item] = saveRes.savedFilePath
+            console.log('文件已保存:', saveRes.savedFilePath)
           }
-        })
-      })
-      if (!isSaved) return
+        } catch (error) {
+          console.error('下载或保存失败:', item, error)
+          // 可选：记录失败项，或跳过继续执行
+        }
+      }
+
+      // 改造点4: 所有操作完成后更新数据
       uni.setStorageSync('tempfileMap', tempFilePathMap)
       this.tempFilePathMap = tempFilePathMap
+      console.log('所有文件保存完成:', this.tempFilePathMap)
     },
 
     destroyAudio() {
