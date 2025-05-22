@@ -354,15 +354,15 @@ export default {
     console.log(options, getApp().globalData.scene, '=退货扫描========')
     const query = options || {}
     this.qrUrl = query.q ? decodeURIComponent(query.q) : null
-    if (this.qrUrl) {
-      this.$handleUserLogin(false).then(res => {
-        this.isLogin = !!res
-        console.log('11111111', this.isLogin)
-        if (this.isLogin) {
-          this.bindQrCode()
-        }
-      })
-    }
+    // if (this.qrUrl) {
+    //   this.$handleUserLogin(false).then(res => {
+    //     this.isLogin = !!res
+    //     console.log('11111111', this.isLogin)
+    //     if (this.isLogin) {
+    //       this.bindQrCode()
+    //     }
+    //   })
+    // }
   },
   onShow() {
     console.log('onShow======', getApp().globalData.scene)
@@ -373,6 +373,11 @@ export default {
     this.$handleUserLogin(false).then(async res => {
       this.isLogin = !!res
       if (this.isLogin) {
+        console.log('11111111', this.isLogin)
+        if (this.qrUrl) {
+          this.bindQrCode()
+          return
+        }
         const success = await this.queryBindShop()
         this.showOrderModal = !success
       }
