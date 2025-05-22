@@ -1,6 +1,6 @@
 import { CON_ENV, env } from '@/config/env'
 // 小程序版本号
-export const VERSION = 'V3.1161.0'
+export const VERSION = 'V3.1172.0'
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv311610dev'
 export const ENV_CONFIG = {
   [CON_ENV.PRO]: {
