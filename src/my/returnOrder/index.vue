@@ -368,11 +368,15 @@ export default {
     console.log('onShow======', getApp().globalData.scene)
     // 检查相机权限
     this.checkAuth()
-    /// mock
-    //   this.getCacheData()
+
     const loginRes = await this.$handleUserLogin(false)
     console.log('login res', loginRes)
     this.isLogin = !!loginRes
+    if (!loginRes) {
+      uni.navigateTo({
+        url: '/pages/authorization/authorization'
+      })
+    }
     if (this.isLogin) {
       console.log('11111111', this.isLogin)
       if (this.qrUrl) {
