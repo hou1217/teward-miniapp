@@ -2,7 +2,17 @@
   <view class="loadingwrap">
     <view v-if="loginStauts" class="loading">
       <image src="https://fscdn.zto.com/fs41/M09/DC/A9/CgRRbWTLFqWAbCwkAAWzKcBVCr8244.gif" />
-      <view class="loadingtext">随充随用，面单余额实时到账</view>
+      <view
+        v-if="query && (query.source === 'shenzhou' || query.source === 'sms') && showNotCommonAplayAccount"
+        class="loadingtext"
+        >当前支付宝账号与网点维护的支付宝收款账号不是同一个，请使用审核通过的的支付宝账号扫码开通钱包</view
+      >
+      <view
+        v-if="query && (query.source === 'shenzhou' || query.source === 'sms') && showSiteAplayAccountWalletOpen"
+        class="loadingtext"
+        >网点钱包开通成功，请至神州面单报价设置-收款账号设置页面，开启直链充值并设置充值模式</view
+      >
+      <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
     </view>
     <view v-if="!loginStauts" class="login">
       <image class="login-img" src="https://fscdn.zto.com/fs41/M08/E8/D3/CgRRbWVXDo-AFo0KAABRSkspoPg508.png" />
@@ -15,12 +25,13 @@
 
 <script>
 import { mapMutations } from 'vuex'
+import { SceneWallet } from 'ep-open-tool-mini'
 import { getPlatform } from '@/utils/compatible'
 import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { qrcodeMixin } from '../mixins/qrcodeMixin'
-import { bindProxyEmpApi } from '@/api/buySheet/buySheet'
-
-import { showTip } from '@/utils/util'
+import { bindProxyEmpApi, getAliWalletSignUrlApi } from '@/api/buySheet/buySheet'
+import { wxLogin } from '@/utils/service'
+import { showTip, parseUrlParams } from '@/utils/util'
 
 const app = getApp()
 export default {
@@ -39,21 +50,34 @@ export default {
       rechargeScene: 'qrCode', // qrCode 二维码充值，sms 短信充值
       loginStauts: true, // 是否登录
       marketingSite: false, // 市场部扫码进来的如果true只允许支付宝扫码去充值页，其他留在当前页
-      query: null
+      query: null,
+      showNotCommonAplayAccount: false,
+      showSiteAplayAccountWalletOpen: false
     }
   },
   onLoad(query) {
     console.log('------scanCode0:', query)
     console.log('------scanCode1:', app.globalData.qrCode)
     console.log('------scanCode2:', app.globalData.query)
-    console.log('------scanCode4:', app.globalData.query.source === 'zzt')
+    console.log('------scanCode4:', app.globalData.query.source === 'shenzhou' || app.globalData.query.source === 'sms')
     console.log('------scanCode5:', this.isAlipay)
     if (app.globalData.query && app.globalData.query.source === 'zzt' && app.globalData.query.token) {
       const token = decodeURIComponent(app.globalData.query.token || '')
       app.globalData.query.token = token
-      console.log('------scanCode3:', app.globalData.query)
       this.query = JSON.parse(JSON.stringify(app.globalData.query))
       this.query.sheetList = JSON.parse(app.globalData.query.sheetList || [])
+      app.globalData.query = {}
+      return
+    }
+    if (
+      app.globalData.query &&
+      (app.globalData.query.source === 'shenzhou' || app.globalData.query.source === 'sms') &&
+      app.globalData.query.custAccount &&
+      app.globalData.query.siteCode
+    ) {
+      // 外链接进来 其他小程序进来
+      console.log('------scanCode3:', app.globalData.query)
+      this.query = JSON.parse(JSON.stringify(app.globalData.query))
       console.log('------00:', this.query)
       app.globalData.query = {}
       return
@@ -74,6 +98,12 @@ export default {
       // 支付宝扫码而来
       q = app.globalData.qrCode
       app.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码进来总次数')
+      const qrQuery = parseUrlParams(q)
+      if (qrQuery && qrQuery.custAccount && qrQuery.siteCode && qrQuery.source) {
+        // 外链接进来 其他小程序进来
+        this.query = JSON.parse(JSON.stringify(qrQuery))
+        app.globalData.query = {}
+      }
     }
 
     const queryTest = my.getEnterOptionsSync()?.query
@@ -119,8 +149,8 @@ export default {
         //   showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
         //   return
         // }
+        console.log('------init123:', this.query)
         if (this.query && this.query.source === 'zzt') {
-          console.log('------11:')
           if (this.query.sheetList && this.query.sheetList.length > 10) {
             showTip('最多支持10个面单账号批量充值')
             return
@@ -130,18 +160,19 @@ export default {
             return
           }
           this.handleZZKJump()
+        } else if (this.query && (this.query.source === 'shenzhou' || this.query.source === 'sms')) {
+          console.log('------onShow11:')
+          this.getAliWalletSignUrl()
+        } else if (this.sheetCode) {
+          try {
+            await this.checkSheetCode()
+            await this.getPrice()
+          } catch (error) {}
         } else {
-          if (this.sheetCode) {
-            try {
-              await this.checkSheetCode()
-              await this.getPrice()
-            } catch (error) {}
-          } else {
-            app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
-            uni.redirectTo({
-              url: `/pages/buySheet/buySheet?from=scanCode&customer=2&rechargeScene=${this.rechargeScene}`
-            })
-          }
+          app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
+          uni.redirectTo({
+            url: `/pages/buySheet/buySheet?from=scanCode&customer=2&rechargeScene=${this.rechargeScene}`
+          })
         }
       } else {
         uni.showModal({
@@ -260,7 +291,7 @@ export default {
                 }
                 console.log('-----338:')
 
-                let mulPayPrice = []
+                const mulPayPrice = []
                 for (let index = 0; index < that.query.priceArr.length; index++) {
                   const itemsd = that.query.priceArr[index]
 
@@ -269,6 +300,7 @@ export default {
                     isEnable = false
                     that.showFailTip()
                     break
+                    // eslint-disable-next-line
                     return
                   }
                   // 批量选择面单时，需要校验下面单是否有支付宝进件信息
@@ -285,6 +317,7 @@ export default {
                       isEnable = false
                       that.showFailTip()
                       break
+                      // eslint-disable-next-line
                       return
                     }
                   }
@@ -305,6 +338,7 @@ export default {
                         that.showFailTip()
                         break
                       }
+                      // eslint-disable-next-line
                       return
                     }
                   } else {
@@ -376,8 +410,9 @@ export default {
       })
       let flag = true
       for (let index = 0; index < sheetList.length; index++) {
-        let element = sheetList[index]
+        const element = sheetList[index]
         try {
+          // eslint-disable-next-line
           const result = await that.getElectronicAccountDetail(element)
           Object.assign(element, {
             ...element,
@@ -430,6 +465,93 @@ export default {
           url: `/pages/buySheet/buySheet?from=scanCode&tabIndex=2`
         })
       }, 2000)
+    },
+    getAliWalletSignUrl() {
+      console.log('-----getAliWalletSignUrl0')
+      const that = this
+      that.showSiteAplayAccountWalletOpen = false
+      that.showNotCommonAplayAccount = false
+      uni.showLoading()
+      // 判断是否开通钱包和代扣
+      wxLogin().then(async res => {
+        const walletRes = await getAliWalletSignUrlApi({
+          siteCode: that.query.siteCode,
+          custAccount: that.query.custAccount,
+          authCode: res.authCode
+        })
+        uni.hideLoading()
+        if (walletRes.result) {
+          // this.authCode = res.authCode
+          const checked = await that.walletCheck(walletRes)
+          if (!checked) {
+            that.showNotCommonAplayAccount = false
+            uni.hideLoading()
+            return
+          }
+          that.showNotCommonAplayAccount = false
+          that.showSiteAplayAccountWalletOpen = true
+        } else {
+          // if (walletRes.statusCode === 132 || walletRes.statusCode === '132') {
+          //   that.showNotCommonAplayAccount = true
+          //   return
+          // }
+          that.showNotCommonAplayAccount = true
+          that.showSiteAplayAccountWalletOpen = false
+          showTip(walletRes.message || '网络错误，请刷新重试', '', 2000)
+        }
+      })
+    },
+    // 验证支付宝钱包和代扣状态，并跳转
+    walletCheck(walletRes) {
+      let checked = true
+      // 未开通钱包 && 未开通代扣
+      if (!walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
+        checked = false
+        this.toSceneWallet(walletRes)
+      }
+      // 未开通钱包 &&  已开通代扣（非常规场景）
+      if (!walletRes.result.walletStatusOpened && walletRes.result.withHoldStatusOpened) {
+        checked = false
+        this.toSceneWallet(walletRes)
+      }
+      // 已开通钱包 && 未开通代扣
+      if (walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
+        checked = false
+        this.toPaySignCenter(walletRes)
+      }
+      return checked
+    },
+    // 跳转场景钱包端签约页面
+    toSceneWallet(walletRes) {
+      console.log('-----toSceneWallet:', walletRes.result.walletBindToken)
+      // returnUrl: walletRes.result.withHoldSignUrl
+      // 跳转场景钱包端签约页面
+      SceneWallet.goToSign({
+        bizScene: 'INNER_SCENE_WALLET',
+        bindToken: walletRes.result.walletBindToken
+      })
+    },
+    // 跳转代扣签约页面
+    toPaySignCenter(walletRes) {
+      console.log('----toPaySignCenter:', walletRes)
+      my.paySignCenter({
+        signStr: walletRes.result.withHoldSignUrl,
+        success: result => {
+          switch (result.resultStatus) {
+            case '7000':
+              showTip('开通成功！', '', 2000)
+              break
+            case '6001':
+            case '6002':
+            case '7002':
+              showTip('开通失败，请重试！', '', 2000)
+              break
+          }
+        },
+        fail: () => {
+          showTip('开通失败，请重试！', '', 2000)
+        }
+      })
     }
   }
 }
@@ -450,11 +572,13 @@ export default {
       margin: 0 auto;
     }
     .loadingtext {
+      width: 686rpx;
       font-size: 28rpx;
       font-weight: normal;
       line-height: 46rpx;
       text-align: center;
       color: #1f2835;
+      margin: 0 auto;
     }
   }
   .login {
