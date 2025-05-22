@@ -185,7 +185,7 @@
                   hidden:
                     item.status === 'enable' &&
                     !!item.siteAmountsNotEnough &&
-                    ((!isSettlementMode && [2, 4, 6].includes(showWhichRechangeMode.mode)) || isSettlementMode)
+                    ((!isSettlementMode && isStraightChainOrNotOpenWalletOrNotCondition) || isSettlementMode)
                 }"
               >
                 {{ subitem }}
@@ -201,6 +201,18 @@
                 "
                 class="tag-item"
                 >不支持</span
+              >
+              <span
+                v-else-if="
+                  item.status === 'enable' &&
+                    !!item.siteAmountsNotEnough &&
+                    [1, 3].includes(showWhichRechangeMode.mode) &&
+                    item.payType === PAY_TYPE_CHANNEL.ALIPAY &&
+                    !isSiteWalletOpen &&
+                    !isSettlementMode
+                "
+                class="tag-item"
+                >网点未开通钱包</span
               >
               <span
                 v-else-if="
@@ -479,11 +491,47 @@ export default {
     isSiteRechargeMode() {
       const { mulSheetCheckedAccountArr } = this
       const firstSheet = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
-      return !!firstSheet.siteRechargeMode
+      return firstSheet.siteRechargeMode
+    },
+    isSiteWalletOpen() {
+      const { mulPayPriceSite } = this
+      const payPriceSiteArr = mulPayPriceSite && mulPayPriceSite.length > 0 ? mulPayPriceSite : []
+      const flag = payPriceSiteArr.find(el =>
+        (el.payTypeList || []).find(
+          ins => ins.payType === PAY_TYPE_CHANNEL.ALIPAY && ins?.extend?.aliPayHeadquartersWalletOpen
+        )
+      )
+      return !!flag
+    },
+    isHasAliPayPayType() {
+      const { mulPayPriceSite } = this
+      const payPriceSite = mulPayPriceSite && mulPayPriceSite.length > 0 ? mulPayPriceSite[0] : {}
+      const payTypeList = payPriceSite.payTypeList || []
+      return !!payTypeList.find(el => el.payType === PAY_TYPE_CHANNEL.ALIPAY)
+    },
+    // 符合直链条件下 网点面单绑定的收款账户 开通钱包 支付宝 微信 是否拦截
+    isStraightChainOpenWalletCondition() {
+      const { isHasAliPayPayType, isSiteWalletOpen, showWhichRechangeMode } = this
+      return (
+        (isHasAliPayPayType &&
+          (([1, 3].includes(showWhichRechangeMode.mode) && isSiteWalletOpen) ||
+            [5].includes(showWhichRechangeMode.mode))) ||
+        (!isHasAliPayPayType && [1, 3, 5].includes(showWhichRechangeMode.mode))
+      )
+    },
+    isStraightChainOrNotOpenWalletOrNotCondition() {
+      const { isHasAliPayPayType, isSiteWalletOpen, showWhichRechangeMode } = this
+      return !!(
+        (isHasAliPayPayType &&
+          ([2, 4, 6].includes(showWhichRechangeMode.mode) ||
+            ([1, 3].includes(showWhichRechangeMode.mode) && !isSiteWalletOpen))) ||
+        (!isHasAliPayPayType && [2, 4, 6].includes(showWhichRechangeMode.mode))
+      )
     },
     showWhichRechangeMode() {
       const { mulSheetCheckedAccountArr, isSiteRechargeMode, isOverdraftSiteAmount } = this
       const isFlag = mulSheetCheckedAccountArr.find(el => !el.supportHeadquartersRecharge)
+      const isFlagTwo = mulSheetCheckedAccountArr.find(el => !el.isOverdraftSiteAmount)
       if (isSiteRechargeMode === 2) {
         if (isFlag) {
           return { mode: 2 }
@@ -496,7 +544,10 @@ export default {
         }
         return { mode: 3 }
       }
-      if (isSiteRechargeMode === -1 && isOverdraftSiteAmount) {
+      if (isSiteRechargeMode === -1) {
+        if (isFlagTwo) {
+          return { mode: 6 }
+        }
         return { mode: 5 }
       }
       return { mode: 6 }
@@ -1031,7 +1082,7 @@ export default {
     },
     // 判断item.status === 'enable'时 是否网点余额不足，走逻辑判断支付方式是否可用
     getSiteAmountNotEnoughPayTypeStatus(item) {
-      const { isSiteAmountNotEnough, isOverdraftSiteAmount, showWhichRechangeMode } = this
+      const { isSiteAmountNotEnough, isOverdraftSiteAmount, showWhichRechangeMode, isSiteWalletOpen } = this
       if (!isSiteAmountNotEnough) return false
       if (
         isSiteAmountNotEnough &&
@@ -1044,9 +1095,11 @@ export default {
 
       if (
         isSiteAmountNotEnough &&
-        [1, 3, 5].includes(showWhichRechangeMode.mode) &&
         !this.isSettlementMode &&
-        (item.payType === PAY_TYPE_CHANNEL.ALIPAY || item.payType === PAY_TYPE_CHANNEL.WEIXIN)
+        ((item.payType === PAY_TYPE_CHANNEL.ALIPAY &&
+          (([1, 3].includes(showWhichRechangeMode.mode) && isSiteWalletOpen) ||
+            [5].includes(showWhichRechangeMode.mode))) ||
+          (item.payType === PAY_TYPE_CHANNEL.WEIXIN && [1, 3, 5].includes(showWhichRechangeMode.mode)))
       ) {
         return false
       }
@@ -1821,6 +1874,23 @@ export default {
         tipsTwo = '网点面单余额不足时，不支持用管家钱包支付'
         flagTwo = false
       }
+      if (
+        item.status === 'enable' &&
+        this.isSiteAmountNotEnough &&
+        item.payType === PAY_TYPE_CHANNEL.ALIPAY &&
+        !this.isSettlementMode &&
+        [1, 3].includes(this.showWhichRechangeMode.mode) &&
+        !this.isSiteWalletOpen
+      ) {
+        // 网点的面单对应的收款账号未开通钱包
+        const mulSheetCheckedAccountArr = JSON.parse(JSON.stringify(this.mulSheetCheckedAccountArr))
+        const sheetItem = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
+        sheetItem.statusCode = 10004
+        this.openDialog(10004, sheetItem, true)
+        // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
+        return
+      }
+
       if (
         item.status === 'enable' &&
         this.isSiteAmountNotEnough &&
