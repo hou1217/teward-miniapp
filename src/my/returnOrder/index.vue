@@ -342,7 +342,7 @@ export default {
     }
   },
   mounted() {
-    this.initCamera()
+    // this.initCamera()
     console.log(this.cameraContext, '====')
     this.calculateContentHeight()
     if (this.$refs.customNavBar) {
@@ -357,6 +357,7 @@ export default {
     if (this.qrUrl) {
       this.$handleUserLogin(false).then(res => {
         this.isLogin = !!res
+        console.log('11111111', this.isLogin)
         if (this.isLogin) {
           this.bindQrCode()
         }
