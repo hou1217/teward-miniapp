@@ -374,7 +374,7 @@ export default {
     this.isLogin = !!loginRes
     if (!loginRes) {
       uni.navigateTo({
-        url: '/pages/authorization/authorization'
+        url: `/pages/authorization/authorization${this.qrUrl}` ? `?${this.qrUrl}` : ''
       })
     }
     if (this.isLogin) {
@@ -486,9 +486,13 @@ export default {
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
-        uni.showToast({
-          title: '未匹配到售后单',
-          icon: 'none'
+        uni.showModal({
+          title: '未查询到关联的售后单',
+          content: '请核对退货快递单号或买家核对',
+          showCancel: false,
+          confirmColor: '#0659EE',
+          confirmText: '我知道了',
+          success() {}
         })
       } else {
         uni.showToast({
