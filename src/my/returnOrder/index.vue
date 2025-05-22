@@ -248,7 +248,7 @@ export default {
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
-      scanInterval: 2000, // 设置3秒间隔
+      scanInterval: 1800, // 设置3秒间隔
       torchOn: false,
       marginTop: 128,
       cameraContext: null,
@@ -354,15 +354,6 @@ export default {
     console.log(options, getApp().globalData.scene, '=退货扫描========')
     const query = options || {}
     this.qrUrl = query.q
-    // if (this.qrUrl) {
-    //   this.$handleUserLogin(false).then(res => {
-    //     this.isLogin = !!res
-    //     console.log('11111111', this.isLogin)
-    //     if (this.isLogin) {
-    //       this.bindQrCode()
-    //     }
-    //   })
-    // }
   },
   async onShow() {
     console.log('onShow======', getApp().globalData.query)
@@ -378,7 +369,6 @@ export default {
       })
     }
     if (this.isLogin) {
-      console.log('11111111', this.isLogin)
       if (this.qrUrl) {
         this.bindQrCode()
         return
