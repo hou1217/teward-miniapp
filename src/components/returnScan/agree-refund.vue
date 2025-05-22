@@ -112,26 +112,6 @@
         </view>
       </template>
     </send-popup>
-    <zto-dialog ref="dialog" class="fail-dialog" title="提示" :z-index="1500" @closed="closeFailList">
-      <view slot="content">
-        <view class="result-text"
-          ><view class="success-number">{{ successList.length }}</view
-          >单退款成功，<view class="failed-number">{{ failedList.length }}</view
-          >单退款失败</view
-        >
-        <scroll-view scroll-y="true" class="reason-list">
-          <view v-for="(item, index) in failedList" :key="index" class="reason-col">
-            <view class="id">售后编号：{{ item.aftersaleId }}</view>
-            <view class="reason-text"> 失败原因：{{ item.resultMessage }}</view>
-          </view>
-          <!--          <view class="reason-col">-->
-          <!--            <view class="id">售后编号：45365746545</view>-->
-          <!--            <view class="reason-text"> 失败原因：电脑端已处理</view>-->
-          <!--          </view>-->
-        </scroll-view>
-        <view class="know-btn" @tap="closeFailList">我知道了</view>
-      </view>
-    </zto-dialog>
   </view>
 </template>
 <script>
@@ -196,11 +176,6 @@ export default {
     this.open()
   },
   methods: {
-    closeFailList() {
-      this.$refs.dialog.close()
-      console.log('closeFailList===>')
-      this.$emit('closed')
-    },
     getTotalMoney() {
       if (this.selectType === 1) {
         return this.refundData[0].aftersaleAmount + this.refundData[0].aftersaleFreightAmount
@@ -246,9 +221,13 @@ export default {
           this.successList = (res.result || []).filter(item => item.resultStatus)
           if (this.failedList.length > 0) {
             this.$refs.agreeRefund.close()
-            this.$refs.dialog.open()
+            // this.$refs.dialog.open()
             console.log('this.failedList', this.failedList)
             console.log('this.successList', this.successList)
+            this.$emit('showFailed', {
+              successList: this.successList,
+              failedList: this.failedList
+            })
             const afterIds = this.successList.map(item => item.aftersaleId)
             const successList = this.refundData.filter(item => afterIds.includes(item.aftersaleId))
             if (this.successList.length > 0) {
@@ -376,50 +355,6 @@ export default {
 }
 </script>
 <style scoped lang="scss">
-.know-btn {
-  font-size: 36rpx;
-  text-align: center;
-  padding: 24rpx 0;
-  color: #006aff;
-  border-top: 2rpx solid #e0e1e3;
-}
-.reason-list {
-  padding-top: 20rpx;
-  padding-bottom: 20rpx;
-  height: 250rpx;
-  overflow-y: auto;
-  .reason-col {
-    padding: 10rpx 20rpx;
-    border-radius: 8px;
-    margin-bottom: 20rpx;
-    margin-left: 24rpx;
-    margin-right: 24rpx;
-    /* 背景色/常规容器背景 */
-    background: #f2f3f5;
-    .id {
-      font-size: 28rpx;
-      color: #1f2835;
-    }
-    .reason-text {
-      font-size: 28rpx;
-      color: #1f2835;
-      padding-top: 6rpx;
-    }
-  }
-}
-.result-text {
-  display: flex;
-  align-items: center;
-  font-size: 30rpx;
-  padding: 0 24rpx;
-  color: #1f2835;
-  .success-number {
-    color: #006aff;
-  }
-  .failed-number {
-    color: #eb2a33;
-  }
-}
 .batch-money {
   padding: 58rpx 0;
   text-align: center;
