@@ -1,7 +1,7 @@
 import CryptoJS from 'crypto-js'
 import { getToken } from '@/utils/service.js'
 import { ENV_CONFIG } from '@/config/system'
-import { getUploadTokenApi } from '@/api/upload/index'
+import { getPublicUploadTokenApi, getUploadTokenApi } from '@/api/upload/index'
 import { showTip, UUID, picRandomName } from '@/utils/util.js'
 
 export const kdgjUploadMixin = {
@@ -26,6 +26,17 @@ export const kdgjUploadMixin = {
           })
       })
     },
+    getPublicUploadToken() {
+      return new Promise((resolve, reject) => {
+        getPublicUploadTokenApi({ appId: ENV_CONFIG.ZFSPARAMS.kdgjPublicAppid })
+          .then(res => {
+            resolve(res)
+          })
+          .catch(() => {
+            resolve(false)
+          })
+      })
+    },
     uploadPublicFile(token, imgUrl) {
       // const that = this
       // eslint-disable-next-line
@@ -34,7 +45,7 @@ export const kdgjUploadMixin = {
           title: '上传中'
         })
         let ext = ''
-        const appid = ENV_CONFIG.ZFSPARAMS.kdgjAppid
+        const appid = ENV_CONFIG.ZFSPARAMS.kdgjPublicAppid
         const idx = imgUrl.lastIndexOf('.')
         if (idx !== -1 && idx < imgUrl.length - 1) {
           ext = imgUrl.substring(idx + 1, imgUrl.length)
