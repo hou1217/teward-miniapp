@@ -154,6 +154,7 @@
       :refundData="refundList"
       @closed="closeAgreeRefund"
       @success="refreshAgreeRefundList"
+      @showFailed="showFailedList"
     ></agree-refund>
     <remark-info
       v-if="remarkModalVisible"
@@ -166,6 +167,12 @@
       :refund-data="rejectList"
       @closed="closeRejectRefund"
       @success="refreshRefundList"
+    />
+    <failed-list
+      v-if="failedListVisible"
+      :success-list="successList"
+      :failed-list="failedList"
+      @closed="closeFailedList"
     />
   </view>
 </template>
@@ -185,6 +192,7 @@ import goodListModal from './components/goodListModal.vue'
 import AgreeRefund from '@/components/returnScan/agree-refund.vue'
 import RemarkInfo from '@/components/returnScan/remark-info.vue'
 import RejectRefund from '@/components/returnScan/reject-refund.vue'
+import FailedList from '@/components/returnScan/failed-list.vue'
 
 const EXPAND_HEIGHT = 68
 const TAB_HEIGHT = 68
@@ -196,6 +204,7 @@ const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
 
 export default {
   components: {
+    FailedList,
     AgreeRefund,
     RemarkInfo,
     RejectRefund,
@@ -229,6 +238,7 @@ export default {
       rejectModalVisible: false,
       refundModalVisible: false,
       remarkModalVisible: false,
+      failedListVisible: false,
       checkedAll: false,
       isBindShop: false,
       contentHeight: 400,
@@ -258,7 +268,9 @@ export default {
       drawerHeight: HIDE_HEIGHT, // 抽屉高度，单位vh
       qrUrl: '',
       scanUser: '',
-      startY: ''
+      startY: '',
+      successList: [],
+      failedList: []
     }
   },
   computed: {
@@ -378,6 +390,9 @@ export default {
     detailScroll(e) {},
     closeRemarkInfo() {
       this.remarkModalVisible = false
+    },
+    closeFailedList() {
+      this.failedListVisible = false
     },
     closeRejectRefund() {
       this.rejectModalVisible = false
@@ -516,6 +531,12 @@ export default {
     // 删除单个order
     onDelete(list) {
       this.removeItemsByRsOrderId(list)
+    },
+    showFailedList(e) {
+      console.log(e)
+      this.successList = e.successList
+      this.failedList = e.failedList
+      this.failedListVisible = true
     },
     // 点击拒绝退款--->打开弹窗
     onClickReject(list) {
