@@ -374,7 +374,7 @@ export default {
     this.isLogin = !!loginRes
     if (!loginRes) {
       uni.navigateTo({
-        url: `/pages/authorization/authorization${this.qrUrl}` ? `?q=${this.qrUrl}` : ''
+        url: `/pages/authorization/authorization${this.qrUrl ? `?q=${this.qrUrl}` : ''}`
       })
     }
     if (this.isLogin) {
