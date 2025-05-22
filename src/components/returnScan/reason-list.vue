@@ -17,7 +17,7 @@
               <view v-for="(item, index) in reasonList" :key="index" class="item">
                 <view class="courier-column" @tap="radioChange(index, item)">
                   <view class="courier-column-left">
-                    <view>{{ item.rejectReasonDesc }}</view>
+                    <view class="reason-text">{{ item.rejectReasonDesc }}</view>
                   </view>
                   <view class="courier-column-right">
                     <radio
@@ -151,6 +151,17 @@ export default {
     border-bottom: 1rpx solid #ebeced;
     .courier-column-left {
       flex: 1;
+      max-width: 600rpx;
+      .reason-text {
+        word-break: break-all;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        display: -webkit-box;
+        /* autoprefixer: ignore next */
+        -webkit-box-orient: vertical;
+      }
       .courier-column-left-name {
         width: 100%;
         height: 30rpx;
