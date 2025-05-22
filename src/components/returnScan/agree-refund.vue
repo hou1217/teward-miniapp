@@ -9,6 +9,7 @@
       :isMh="true"
       :zIndex="1120"
       :hasTitleLine="true"
+      @close="close"
     >
       <template slot="content">
         <view class="content">

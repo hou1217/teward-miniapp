@@ -23,7 +23,7 @@
         </cover-view>
       </cover-view>
       <cover-view v-if="showCoverView" class="action-buttons">
-        <cover-view class="act-btn-view" @tap="searchModalVisible = true"
+        <cover-view class="act-btn-view" @click="() => (searchModalVisible = true)"
           ><cover-image
             class="act-btn"
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
@@ -262,11 +262,6 @@ export default {
     }
   },
   computed: {
-    //
-    // checkedAll() {
-    //   if (!this.returnList.length) return false
-    //   return this.returnList.every(item => item.checked)
-    // },
     showCoverView() {
       if (
         this.searchModalVisible ||
@@ -386,10 +381,12 @@ export default {
     },
     closeRejectRefund() {
       this.rejectModalVisible = false
+      this.rejectList = []
       console.log('closeAgreeRefund ===>', this.rejectModalVisible)
     },
     closeAgreeRefund() {
       this.refundModalVisible = false
+      this.refundList = []
       console.log('closeAgreeRefund ===>', this.refundModalVisible)
     },
     onClickExpend() {
@@ -619,6 +616,9 @@ export default {
           if (res.confirm) {
             // 弹出批量同意退款弹窗
             that.onClickRefund(selectedItemsNew)
+          } else {
+            that.refundList = []
+            that.refundModalVisible = false
           }
         }
       })
@@ -660,7 +660,7 @@ export default {
       // 1. 将目标ID数组转为Set提高查询效率
       if (!newData || newData.length === 0) {
         uni.showToast({
-          title: '请选择数据',
+          title: '请先选择要处理的退货单',
           icon: 'none'
         })
         return
@@ -956,19 +956,22 @@ export default {
     },
     onPageBack(cb) {
       const that = this
-      if (!this.list.length) return
-      uni.showModal({
-        title: '提示',
-        content: '返回后将清空已扫描列表，确认返回吗？',
-        cancelText: '取消',
-        confirmText: '确定',
-        success(res) {
-          if (res.confirm) {
-            that.destoryList()
-            cb(true)
+      if (this.list.length) {
+        uni.showModal({
+          title: '提示',
+          content: '返回后将清空已扫描列表，确认返回吗？',
+          cancelText: '取消',
+          confirmText: '确定',
+          success(res) {
+            if (res.confirm) {
+              that.destoryList()
+              cb(true)
+            }
           }
-        }
-      })
+        })
+      } else {
+        cb(true)
+      }
     },
     checkAuth() {
       const that = this
@@ -1046,7 +1049,6 @@ export default {
       // 复用扫码防抖逻辑
       if (this.isScanning) return
       this.isScanning = true
-
       this.queryData(orderCode)
       this.searchModalVisible = false
       setTimeout(() => {
@@ -1102,6 +1104,7 @@ export default {
 .checked-icon {
   width: 40rpx;
   height: 40rpx;
+  margin-right: 12rpx;
 }
 
 .checkbox {

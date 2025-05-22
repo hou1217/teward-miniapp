@@ -1,21 +1,27 @@
 <!-- components/shipping-modal.vue -->
 <template>
-  <view v-if="visible" class="modal-mask" @touchmove.prevent>
+  <view v-if="visible" class="modal-mask" @tap="onFocus">
     <view class="modal-container">
       <!-- 标题 -->
       <view class="modal-title">运单号</view>
 
       <!-- 输入区域 -->
-      <view class="input-wrapper">
+      <view class="input-wrapper" @tap="onFocus">
         <input
+          ref="input"
           v-model="trackingNumber"
           class="input-box"
           :focus="autoFocus"
-          placeholder="手输运单号"
+          placeholder="请输入运单号"
           placeholder-class="placeholder-style"
           type="number"
         />
-        <view v-if="showClear" class="clear-icon" @click="clearInput">×</view>
+        <cover-image
+          v-if="showClear"
+          src="https://fscdn.zto.com/fs21/M01/00/83/CgRRhGMIJVWAN_pbAAADQQ8diAM550.png"
+          class="clear-btn"
+          @click="clearInput"
+        />
       </view>
       <!-- 操作按钮组 -->
       <view class="action-group">
@@ -79,6 +85,15 @@ export default {
 
     handleConfirm() {
       this.$emit('confirm', this.trackingNumber)
+    },
+
+    onFocus() {
+      this.$nextTick(() => {
+        this.autoFocus = true
+      })
+    },
+    onBlur() {
+      this.autoFocus = true
     }
   }
 }
@@ -94,12 +109,14 @@ export default {
   background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
-  align-items: center;
+
   z-index: 999;
 }
 
 .modal-container {
   width: 650rpx;
+  height: 340rpx;
+  margin-top: 680rpx;
   background: #fff;
   border-radius: 16rpx;
   padding: 32rpx 0 0 0;
@@ -131,12 +148,13 @@ export default {
   color: #999;
 }
 
-.clear-icon {
+.clear-btn {
+  width: 32rpx;
+  height: 32rpx;
   position: absolute;
   right: 47rpx;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 40rpx;
   color: #999;
   padding: 10rpx;
 }
