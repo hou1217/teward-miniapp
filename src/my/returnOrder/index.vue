@@ -353,7 +353,7 @@ export default {
     // 启动时尝试加载缓存
     console.log(options, getApp().globalData.scene, '=退货扫描========')
     const query = options || {}
-    this.qrUrl = query.q ? decodeURIComponent(query.q) : null
+    this.qrUrl = query.q
     // if (this.qrUrl) {
     //   this.$handleUserLogin(false).then(res => {
     //     this.isLogin = !!res
@@ -365,7 +365,7 @@ export default {
     // }
   },
   async onShow() {
-    console.log('onShow======', getApp().globalData.scene)
+    console.log('onShow======', getApp().globalData.query)
     // 检查相机权限
     this.checkAuth()
 
@@ -374,7 +374,7 @@ export default {
     this.isLogin = !!loginRes
     if (!loginRes) {
       uni.navigateTo({
-        url: `/pages/authorization/authorization${this.qrUrl}` ? `?${this.qrUrl}` : ''
+        url: `/pages/authorization/authorization${this.qrUrl}` ? `?q=${this.qrUrl}` : ''
       })
     }
     if (this.isLogin) {
@@ -503,8 +503,9 @@ export default {
     },
     // 绑定二维码
     async bindQrCode() {
+      const url = this.qrUrl ? decodeURIComponent(this.qrUrl) : ''
       const res = await bindQrApi({
-        qrUrl: this.qrUrl
+        qrUrl: url
       })
       if (res && res.status) {
         this.isBindShop = true

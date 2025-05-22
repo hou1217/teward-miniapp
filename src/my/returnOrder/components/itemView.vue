@@ -41,7 +41,7 @@
           mode="aspectFill"
         />
         <view
-          v-if="item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0"
+          v-if="item.aftersaleGoodsList && item.aftersaleGoodsList.length > 1"
           class="product-count"
           @click="handleProductList"
         >
@@ -126,7 +126,7 @@ export default {
   },
   methods: {
     handleProductList() {
-      if (this.item.aftersaleGoodsList && this.item.aftersaleGoodsList.length > 0) {
+      if (this.item.aftersaleGoodsList && this.item.aftersaleGoodsList.length > 1) {
         this.$emit('onOpenGoodListModal', this.item)
       }
     },
