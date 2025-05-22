@@ -248,7 +248,7 @@ export default {
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
-      scanInterval: 2000, // 设置3秒间隔
+      scanInterval: 1800, // 设置3秒间隔
       torchOn: false,
       marginTop: 128,
       cameraContext: null,
@@ -342,7 +342,7 @@ export default {
     }
   },
   mounted() {
-    this.initCamera()
+    // this.initCamera()
     console.log(this.cameraContext, '====')
     this.calculateContentHeight()
     if (this.$refs.customNavBar) {
@@ -353,29 +353,29 @@ export default {
     // 启动时尝试加载缓存
     console.log(options, getApp().globalData.scene, '=退货扫描========')
     const query = options || {}
-    this.qrUrl = query.q ? decodeURIComponent(query.q) : null
-    if (this.qrUrl) {
-      this.$handleUserLogin(false).then(res => {
-        this.isLogin = !!res
-        if (this.isLogin) {
-          this.bindQrCode()
-        }
-      })
-    }
+    this.qrUrl = query.q
   },
-  onShow() {
-    console.log('onShow======', getApp().globalData.scene)
+  async onShow() {
+    console.log('onShow======', getApp().globalData.query)
     // 检查相机权限
     this.checkAuth()
-    /// mock
-    //   this.getCacheData()
-    this.$handleUserLogin(false).then(async res => {
-      this.isLogin = !!res
-      if (this.isLogin) {
-        const success = await this.queryBindShop()
-        this.showOrderModal = !success
+
+    const loginRes = await this.$handleUserLogin(false)
+    console.log('login res', loginRes)
+    this.isLogin = !!loginRes
+    if (!loginRes) {
+      uni.navigateTo({
+        url: `/pages/authorization/authorization${this.qrUrl ? `?q=${this.qrUrl}` : ''}`
+      })
+    }
+    if (this.isLogin) {
+      if (this.qrUrl) {
+        this.bindQrCode()
+        return
       }
-    })
+      const success = await this.queryBindShop()
+      this.showOrderModal = !success
+    }
   },
   onHide() {
     this.saveData()
@@ -476,9 +476,13 @@ export default {
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
-        uni.showToast({
-          title: '未匹配到售后单',
-          icon: 'none'
+        uni.showModal({
+          title: '未查询到关联的售后单',
+          content: '请核对退货快递单号或买家核对',
+          showCancel: false,
+          confirmColor: '#0659EE',
+          confirmText: '我知道了',
+          success() {}
         })
       } else {
         uni.showToast({
@@ -489,13 +493,15 @@ export default {
     },
     // 绑定二维码
     async bindQrCode() {
+      const url = this.qrUrl ? decodeURIComponent(this.qrUrl) : ''
       const res = await bindQrApi({
-        qrUrl: this.qrUrl
+        qrUrl: url
       })
       if (res && res.status) {
         this.isBindShop = true
         const success = await this.queryBindShop()
         if (success) {
+          this.qrUrl = null
           uni.showToast({
             title: '绑定成功',
             icon: 'none'

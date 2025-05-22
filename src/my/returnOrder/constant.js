@@ -38,7 +38,7 @@ export const PLATFORM_BTN_OPTIONS = [
 ]
 
 export const PLATFORM_LOGO_OPTIONS = {
-  Vdian: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/platform/Vdian2.png',
+  ShiPinHao: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/platform/ShiPinHao2.png',
   LuBan: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/platform/Douyin2.png',
   TaoBao: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/platform/TaoBao2.png',
   Pdd: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/platform/Pdd2.png',

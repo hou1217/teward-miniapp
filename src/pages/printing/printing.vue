@@ -225,7 +225,7 @@ export default {
     if (!app.globalData.store.getters.mobile) {
       return
     }
-
+    this.printing.getDiscountBillActivity()
     this.printing.onPullDownRefreshEvent()
   },
   /**
@@ -537,7 +537,7 @@ export default {
         isLogin: !app.globalData.store.getters.mobile,
         refreshFlag: false
       })
-
+      this.printing.getDiscountBillActivity()
       app.globalData.tabbarIndex = 1
       this.queryEaccountBindGuide()
     },

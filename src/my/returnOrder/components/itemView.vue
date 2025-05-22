@@ -41,7 +41,7 @@
           mode="aspectFill"
         />
         <view
-          v-if="item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0"
+          v-if="item.aftersaleGoodsList && item.aftersaleGoodsList.length > 1"
           class="product-count"
           @click="handleProductList"
         >
@@ -56,7 +56,9 @@
       <!-- 文字信息 -->
       <view class="text-info">
         <view class="product-name">{{
-          item.shopName && item.shopName.length > 20 ? item.shopName.slice(0, 20) + '...' : item.shopName
+          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 20
+            ? item.aftersaleGoodsList[0].title.slice(0, 20) + '...'
+            : item.aftersaleGoodsList[0].title
         }}</view>
         <view class="meta-info">
           <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
@@ -69,10 +71,10 @@
     <view class="action-bar">
       <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
       <view class="flexRow">
-        <view v-if="btns.includes('reject') && item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
+        <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
           <text class="btn-text">拒绝退款</text>
         </view>
-        <view v-if="btns.includes('refund') && item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
+        <view v-if="item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
           <text class="btn-text">同意退款</text>
         </view>
       </view>
@@ -99,13 +101,6 @@ export default {
     }
   },
   computed: {
-    btns() {
-      const btns = this.PLATFORM_BTN_OPTIONS.find(item => item.platform === this.item.platformId)
-      if (btns && btns.btn) {
-        return btns.btn
-      }
-      return []
-    },
     splitNumber(splitFromEnd = 4) {
       if (!this.item.returnBillCode) {
         return {
@@ -126,7 +121,7 @@ export default {
   },
   methods: {
     handleProductList() {
-      if (this.item.aftersaleGoodsList && this.item.aftersaleGoodsList.length > 0) {
+      if (this.item.aftersaleGoodsList && this.item.aftersaleGoodsList.length > 1) {
         this.$emit('onOpenGoodListModal', this.item)
       }
     },
