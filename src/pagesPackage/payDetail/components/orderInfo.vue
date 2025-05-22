@@ -1,6 +1,7 @@
 <template>
   <view class="panel">
     <view class="box">
+      <view class="payable-tip">预计5分钟到账，到账成功会短信通知您</view>
       <view
         class="payable-right"
         :class="{ active: obj && obj.status === 1 }"
@@ -239,6 +240,20 @@ export default {
       background: #fdeaeb;
     }
   }
+  .payable-tip {
+    position: absolute;
+    width: 570rpx;
+    height: 20rpx;
+    line-height: 20rpx;
+    left: 32rpx;
+    top: 20rpx;
+    background: #fff;
+    color: #999;
+    text-align: center;
+    font-size: 26rpx;
+    color: #ff9900;
+    text-align: left;
+  }
   .topsf {
     // border-bottom: 1rpx dashed #ededed;
     position: relative;
@@ -264,7 +279,7 @@ export default {
       font-size: 28rpx;
       font-family: PingFangSC-Regular, PingFang SC;
       font-weight: 400;
-      margin-top: 8rpx;
+      margin-top: 12rpx;
       .payable-left {
         color: #999;
         font-size: 26rpx;
