@@ -501,6 +501,7 @@ export default {
         this.isBindShop = true
         const success = await this.queryBindShop()
         if (success) {
+          this.qrUrl = null
           uni.showToast({
             title: '绑定成功',
             icon: 'none'

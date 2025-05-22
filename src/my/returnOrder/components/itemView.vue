@@ -56,7 +56,9 @@
       <!-- 文字信息 -->
       <view class="text-info">
         <view class="product-name">{{
-          item.shopName && item.shopName.length > 20 ? item.shopName.slice(0, 20) + '...' : item.shopName
+          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 20
+            ? item.aftersaleGoodsList[0].title.slice(0, 20) + '...'
+            : item.aftersaleGoodsList[0].title
         }}</view>
         <view class="meta-info">
           <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
