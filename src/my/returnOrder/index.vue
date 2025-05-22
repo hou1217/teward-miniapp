@@ -364,24 +364,24 @@ export default {
     //   })
     // }
   },
-  onShow() {
+  async onShow() {
     console.log('onShow======', getApp().globalData.scene)
     // 检查相机权限
     this.checkAuth()
     /// mock
     //   this.getCacheData()
-    this.$handleUserLogin(false).then(async res => {
-      this.isLogin = !!res
-      if (this.isLogin) {
-        console.log('11111111', this.isLogin)
-        if (this.qrUrl) {
-          this.bindQrCode()
-          return
-        }
-        const success = await this.queryBindShop()
-        this.showOrderModal = !success
+    const loginRes = await this.$handleUserLogin(false)
+    console.log('login res', loginRes)
+    this.isLogin = !!loginRes
+    if (this.isLogin) {
+      console.log('11111111', this.isLogin)
+      if (this.qrUrl) {
+        this.bindQrCode()
+        return
       }
-    })
+      const success = await this.queryBindShop()
+      this.showOrderModal = !success
+    }
   },
   onHide() {
     this.saveData()
