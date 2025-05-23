@@ -247,6 +247,7 @@ export default {
       refundModalVisible: false,
       remarkModalVisible: false,
       failedListVisible: false,
+      showUniModal: false,
       checkedAll: false,
       isBindShop: false,
       contentHeight: 400,
@@ -296,19 +297,25 @@ export default {
       }
       return true
     },
-    stopScan() {
-      if (
-        this.searchModalVisible ||
-        this.goodModalVisible ||
-        this.rejectModalVisible ||
-        this.refundModalVisible ||
-        this.remarkModalVisible ||
-        this.showOrderModal ||
-        this.failedListVisible
-      ) {
-        return true
+    stopScan: {
+      get() {
+        if (
+          this.searchModalVisible ||
+          this.goodModalVisible ||
+          this.rejectModalVisible ||
+          this.refundModalVisible ||
+          this.remarkModalVisible ||
+          this.showOrderModal ||
+          this.failedListVisible ||
+          this.showUniModal
+        ) {
+          return true
+        }
+        return false
+      },
+      set(newVal) {
+        return newVal
       }
-      return false
     },
     checkedNum() {
       // 使用缓存优化计算性能
@@ -489,13 +496,20 @@ export default {
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
+        const that = this
+        this.showUniModal = true
         uni.showModal({
           title: '未查询到关联的售后单',
           content: '请核对退货单号或买家核对',
           showCancel: false,
           confirmColor: '#0659EE',
           confirmText: '我知道了',
-          success() {}
+          success() {
+            that.showUniModal = false
+          },
+          complete() {
+            that.showUniModal = false
+          }
         })
       } else {
         uni.showToast({
@@ -599,6 +613,7 @@ export default {
         })
         return
       }
+      this.showUniModal = true
       uni.showModal({
         content: '删除不可恢复，不可删除吗？',
         cancelText: '取消',
@@ -608,6 +623,7 @@ export default {
           if (res.confirm) {
             that.removeItemsByRsOrderId(selectList)
           }
+          that.showUniModal = false
         }
       })
     },
@@ -621,6 +637,7 @@ export default {
     batchApprove() {
       const selectedItems = this.getSelectedList()
       if (!selectedItems.length) return
+
       const that = this
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       const selectedItemsNew =
@@ -629,14 +646,16 @@ export default {
             return item
           }
         }) || []
-
+      this.showUniModal = true
       if (filterPlat.includes(this.curPlatform) || selectedItemsNew.length === 0) {
         uni.showModal({
           title: '提示',
           content: '当前勾选的订单来自淘宝、1688、快手或不符合退款条件，暂不支持批量同意退款操作',
           confirmText: '我知道了',
           showCancel: false,
-          success(res) {}
+          success(res) {
+            that.showUniModal = false
+          }
         })
         return
       }
@@ -645,6 +664,7 @@ export default {
           title: '批量同意退款最多支持20单',
           icon: 'none'
         })
+        that.showUniModal = false
         return
       }
       uni.showModal({
@@ -661,6 +681,7 @@ export default {
             that.refundList = []
             that.refundModalVisible = false
           }
+          that.showUniModal = false
         }
       })
     },
@@ -1075,19 +1096,6 @@ export default {
       })
     },
 
-    // 封装带防抖的弹窗方法
-    showScanResultModal(code) {
-      return new Promise((resolve, reject) => {
-        uni.showModal({
-          showCancel: false,
-          title: '扫描成功',
-          content: `运单号：${code}\n请检查设备状态...`,
-          success: () => resolve(),
-          fail: () => reject()
-        })
-      })
-    },
-
     // 手动输入防抖
     onsearchConfirm(orderCode) {
       if (!this.validateCode(orderCode)) return
@@ -1227,10 +1235,9 @@ export default {
   right: 0;
   display: flex;
   justify-content: space-between;
-  padding: 20rpx;
+  padding: 20rpx 20rpx 20rpx 44rpx;
   box-sizing: border-box;
   background: white;
-  border-top: 1px solid #eee;
   z-index: 3;
   padding-bottom: constant(safe-area-inset-bottom); /* 兼容 iOS < 11.2 */
   padding-bottom: env(safe-area-inset-bottom);
