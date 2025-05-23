@@ -235,7 +235,7 @@ export default {
 
       isLogin: false,
       searchModalVisible: false,
-      goodModalVisible: true,
+      goodModalVisible: false,
       rejectModalVisible: false,
       refundModalVisible: false,
       remarkModalVisible: false,
