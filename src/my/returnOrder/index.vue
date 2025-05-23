@@ -524,7 +524,7 @@ export default {
           icon: 'none'
         })
       }
-      console.log('绑定扫描人接口===》', res)
+      console.log('绑定扫描人接口===》', res, url)
     },
     // 获取绑定人
     async queryBindShop() {
