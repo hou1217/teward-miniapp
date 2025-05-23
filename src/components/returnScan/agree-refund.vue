@@ -282,9 +282,10 @@ export default {
     },
     handleChooseImage() {
       const that = this
+      const count = 5 - that.subForm.fileNameUrl.length || 0
       console.log('handleChooseImage==============')
       uni.chooseMedia({
-        count: 1, // 默认9
+        count, // 默认9
         sizeType: ['original', 'compressed'],
         mediaType: ['image'],
         // 可以指定是原图还是压缩图，默认二者都有
@@ -294,26 +295,28 @@ export default {
           // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
           console.log('接收的文件', res)
           if (res.tempFiles && res.tempFiles.length > 0) {
-            const tempFilePath = res.tempFiles[0].tempFilePath
-            const size = res.tempFiles[0].size
-            const ext = tempFilePath.split('.')[1].toLowerCase()
-            if (!['bmp', 'jpg', 'jpeg', 'png', 'image'].includes(ext)) {
-              uni.showToast({
-                title: '请上传bmp、jpg、jpeg、png格式的图片',
-                icon: 'none',
-                mask: true
-              })
-              return
+            for (let i = 0; i < count; i++) {
+              const tempFilePath = res.tempFiles[i].tempFilePath
+              const size = res.tempFiles[i].size
+              const ext = tempFilePath.split('.')[1].toLowerCase()
+              if (!['bmp', 'jpg', 'jpeg', 'png', 'image'].includes(ext)) {
+                uni.showToast({
+                  title: '请上传bmp、jpg、jpeg、png格式的图片',
+                  icon: 'none',
+                  mask: true
+                })
+                return
+              }
+              if (size > 5 * 1024 * 1024) {
+                uni.showToast({
+                  title: '仅支持5M以下的图片',
+                  icon: 'none',
+                  mask: true
+                })
+                return
+              }
+              that.upLoadImage(tempFilePath)
             }
-            if (size > 5 * 1024 * 1024) {
-              uni.showToast({
-                title: '仅支持5M以下的图片',
-                icon: 'none',
-                mask: true
-              })
-              return
-            }
-            that.upLoadImage(tempFilePath)
           } else {
             uni.showToast({
               title: '选择图片失败，请稍后重试',
@@ -380,12 +383,13 @@ export default {
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  flex-wrap: wrap;
   width: 100%;
 }
 .image-value {
   position: relative;
-  width: 156rpx;
-  height: 156rpx;
+  width: 154rpx;
+  height: 154rpx;
   margin-right: 20rpx;
   margin-top: 20rpx;
   .img {
