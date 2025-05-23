@@ -35,7 +35,7 @@
         <cover-view class="action-btn-container">
           <cover-view
             class="act-btn-view"
-            :style="{ backgroundColor: flash === 'off' ? ' rgba(51, 51, 51, 1)' : '#ffffff' }"
+            :style="{ backgroundColor: flash === 'off' ? ' rgba(0, 0, 0, 0.5)' : '#ffffff' }"
             @tap="toggleTorch"
           >
             <cover-image
@@ -70,11 +70,11 @@
           />
         </view>
         <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
-          <text
+          <view
             class="tab-view"
             :class="curPlatform === 'all' ? 'active' : ''"
             @click="changePlatform({ platformId: 'all' })"
-            >全部({{ allList.length || 0 }})</text
+            >全部({{ allList.length || 0 }})</view
           >
           <view
             v-for="(item, index) in list"
@@ -84,7 +84,7 @@
             @click="changePlatform(item)"
           >
             <img :src="item.platformLogo" class="platformLogo" />
-            <text>{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
+            <text class="tab-text">{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
           </view>
         </scroll-view>
         <view class="tip">退货包裹已登记，可处理退款或备注</view>
@@ -524,7 +524,7 @@ export default {
           icon: 'none'
         })
       }
-      console.log('绑定扫描人接口===》', res)
+      console.log('绑定扫描人接口===》', res, url)
     },
     // 获取绑定人
     async queryBindShop() {
@@ -1359,9 +1359,8 @@ export default {
   padding: 0 24rpx;
   .tab-view {
     height: 64rpx;
-    line-height: 42rpx;
-    padding: 2rpx 28rpx;
-    display: inline;
+    padding: 0rpx 28rpx;
+    display: inline-flex;
     flex-direction: row;
     align-items: center;
     margin-right: 10rpx;
@@ -1370,6 +1369,7 @@ export default {
     border-radius: 32rpx;
     border: 2rpx solid #e0e1e3;
     position: relative;
+    box-sizing: border-box;
 
     &.active {
       border: 2rpx solid #006aff;
@@ -1380,8 +1380,12 @@ export default {
       height: 34rpx;
       border-radius: 17rpx;
       margin-right: 4rpx;
-      transform: translate(0, 6rpx);
+      position: absolute;
+      transform: translate(0, 0rpx);
     }
+  }
+  .tab-text {
+    margin-left: 41rpx;
   }
 }
 .action-btn-container {
@@ -1393,9 +1397,9 @@ export default {
 
 .act-btn-view {
   z-index: 4;
-  padding: 4rpx;
-  border-radius: 28rpx;
-  background-color: rgba(51, 51, 51, 1);
+  padding: 8rpx;
+  border-radius: 38rpx;
+  background-color: rgb(0, 0, 0, 0.5);
 }
 .action-text {
   color: #ffffff;
@@ -1406,7 +1410,7 @@ export default {
   width: 48rpx;
   height: 48rpx;
 
-  line-height: 48rpx;
+  line-height: 78rpx;
   text-align: center;
   background-repeat: no-repeat;
   background-position: center;

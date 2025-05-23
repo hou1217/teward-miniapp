@@ -36,7 +36,6 @@
     <view class="footer-btn">
       <button class="scan-btn" :style="{ backgroundColor: btnColor }" :disabled="scanning" @click="handleScan">
         {{ scanning ? '扫描中...' : '扫码绑定' }}
-        <uni-icons v-if="!scanning" type="scan" size="18" color="#fff" />
       </button>
     </view>
   </view>
