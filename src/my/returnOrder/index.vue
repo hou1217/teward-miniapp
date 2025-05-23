@@ -23,24 +23,31 @@
         </cover-view>
       </cover-view>
       <cover-view v-if="showCoverView" class="action-buttons">
-        <cover-view class="act-btn-view" @click="() => (searchModalVisible = true)"
-          ><cover-image
-            class="act-btn"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
-        /></cover-view>
-        <cover-view
-          class="act-btn-view"
-          :style="{ backgroundColor: flash === 'off' ? ' rgba(51, 51, 51, 1)' : '#ffffff' }"
-          @tap="toggleTorch"
-        >
-          <cover-image
-            class="act-btn"
-            :src="
-              flash == 'on'
-                ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0eab51a009cb4e598dce301494d5bde7.png'
-                : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:816e86b2a1eb4825acef21cd37ffcdd6.png'
-            "
-          />
+        <cover-view class="action-btn-container">
+          <cover-view class="act-btn-view" @click="() => (searchModalVisible = true)"
+            ><cover-image
+              class="act-btn"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
+            />
+          </cover-view>
+          <conver-view class="action-text">手输运单</conver-view>
+        </cover-view>
+        <cover-view class="action-btn-container">
+          <cover-view
+            class="act-btn-view"
+            :style="{ backgroundColor: flash === 'off' ? ' rgba(51, 51, 51, 1)' : '#ffffff' }"
+            @tap="toggleTorch"
+          >
+            <cover-image
+              class="act-btn"
+              :src="
+                flash == 'on'
+                  ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:0eab51a009cb4e598dce301494d5bde7.png'
+                  : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:816e86b2a1eb4825acef21cd37ffcdd6.png'
+              "
+            />
+          </cover-view>
+          <conver-view class="action-text">手电筒</conver-view>
         </cover-view>
       </cover-view>
     </view>
@@ -1120,7 +1127,7 @@ export default {
   justify-content: space-between;
   position: absolute;
   padding: 0 30rpx;
-  bottom: 5vh;
+  bottom: 24rpx;
   box-sizing: border-box;
 }
 .action-btn {
@@ -1377,12 +1384,23 @@ export default {
     }
   }
 }
+.action-btn-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 
 .act-btn-view {
   z-index: 4;
   padding: 4rpx;
   border-radius: 28rpx;
   background-color: rgba(51, 51, 51, 1);
+}
+.action-text {
+  color: #ffffff;
+  font-size: 24rpx;
+  margin-top: 8rpx;
 }
 .act-btn {
   width: 48rpx;
