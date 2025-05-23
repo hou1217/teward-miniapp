@@ -245,7 +245,7 @@ export default {
       contentHeight: 400,
       modalContent: '',
       cachedCheckedNum: 0,
-      showOrderModal: false,
+      showOrderModal: true,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
@@ -867,6 +867,10 @@ export default {
     validateCode(code) {
       if (!code || !this.ORDER_REGEX.test(code)) {
         this.onAudioPlay('error')
+        uni.showToast({
+          title: '运单有误,请检查',
+          icon: 'none'
+        })
         return false
       }
       return true

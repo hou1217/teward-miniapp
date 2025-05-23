@@ -62,9 +62,7 @@ export default {
       }
     }
   },
-  mounted() {
-    this.open()
-  },
+  mounted() {},
   methods: {
     sureRemark() {
       if (!this.subForm.remark) {
