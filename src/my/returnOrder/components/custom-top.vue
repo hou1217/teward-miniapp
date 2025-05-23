@@ -13,7 +13,7 @@
           :src="
             firstPage
               ? 'https://fscdn.zto.com/fs21/M03/D0/F0/CgRRhGKUXrqAUVFEAAAJmDu12aY031.png'
-              : 'https://fscdn.zto.com/fs41/M01/2E/F9/CgRReWPkwb-ACpwyAAAG7YzkkLY433.png'
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/路径@3x.png'
           "
           mode="aspectFit"
         />
@@ -163,7 +163,7 @@ export default {
   left: 0;
   right: 0;
   z-index: 9999;
-  background: transparent;
+  background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .nav-content {
@@ -200,6 +200,7 @@ export default {
   overflow: hidden;
   text-overflow: ellipsis;
   left: 50%;
+  color: #ffffff;
 }
 
 /* 安全区域适配 */
