@@ -10,6 +10,7 @@
       <cover-view class="nav-left" :class="firstPage ? 'isHome' : ''" @click="handleNavigation">
         <cover-image
           class="nav-icon"
+          :class="!firstPage ? 'back' : ''"
           :src="
             firstPage
               ? 'https://fscdn.zto.com/fs21/M03/D0/F0/CgRRhGKUXrqAUVFEAAAJmDu12aY031.png'
@@ -176,6 +177,11 @@ export default {
 .nav-icon {
   width: 40rpx;
   height: 40rpx;
+  &.back {
+    width: 12rpx;
+    height: 25rpx;
+    margin-left: 21rpx;
+  }
 }
 .isHome {
   width: 60rpx;
