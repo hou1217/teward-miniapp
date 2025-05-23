@@ -262,7 +262,7 @@ export default {
         const resp = await that.uploadPublicFile(tokenRes.result, mediaUrl)
         if (resp.fileName) {
           that.subForm.fileName.push(resp.fileName)
-          that.subForm.fileNameUrl.push(mediaUrl)
+          that.subForm.fileNameUrl.push(resp.url)
           console.log('resp.fileName=======', resp.fileName)
         } else {
           uni.showToast({

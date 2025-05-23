@@ -189,9 +189,10 @@ export default {
       if (tokenRes && tokenRes.status) {
         // const resp = await that.upLoadFile(tokenRes.result, mediaUrl)
         const resp = await that.uploadPublicFile(tokenRes.result, mediaUrl)
+        console.log('upLoadImage====>', resp)
         if (resp.fileName) {
           that.subForm.fileName.push(resp.fileName)
-          that.subForm.fileNameUrl.push(mediaUrl)
+          that.subForm.fileNameUrl.push(resp.url)
           console.log('resp.fileName=======', resp.fileName)
         } else {
           uni.showToast({
