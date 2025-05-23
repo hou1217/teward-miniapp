@@ -244,11 +244,18 @@ export default {
           console.log('success====> closed')
           this.$emit('closed')
         } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
+          uni.showModal({
+            title: '',
+            content: res.message,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
           })
+          // uni.showToast({
+          //   title: res.message,
+          //   icon: 'none',
+          //   mask: true
+          // })
         }
       })
       // this.$emit('confirm', this.refundData)
