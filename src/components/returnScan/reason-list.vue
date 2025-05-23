@@ -133,7 +133,7 @@ export default {
   font-size: 24rpx;
 }
 .scroll-class {
-  height: 50vh;
+  height: 40vh;
 }
 .courier-list {
   .item:nth-child(1) {
