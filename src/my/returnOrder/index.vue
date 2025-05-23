@@ -396,7 +396,9 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
-    error(err) {},
+    error(err) {
+      console.log('相机调用失败', err)
+    },
     touchmove(e) {},
     detailScroll(e) {},
     closeRemarkInfo() {
