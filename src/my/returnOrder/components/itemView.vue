@@ -4,7 +4,7 @@
     <!-- 头部信息 -->
     <view class="card-header">
       <view class="serial-info" @click="onChecked">
-        <img
+        <image
           class="checked-icon"
           :src="
             item.checked
@@ -15,7 +15,7 @@
         <text class="serial-number"
           >{{ splitNumber.prefix }}<text class="boldTxt">{{ splitNumber.suffix }}</text></text
         >
-        <img
+        <image
           class="plat-logo"
           :src="
             item.platformLogo ||
@@ -31,7 +31,7 @@
     <view class="product-info" @click="handleProductList">
       <!-- 商品图片 -->
       <view class="picture-container">
-        <img
+        <image
           :src="
             item.aftersaleGoodsList.length > 0
               ? item.aftersaleGoodsList[0].picPath
@@ -46,7 +46,7 @@
           @click="handleProductList"
         >
           {{ item.aftersaleGoodsList.length }}个商品
-          <img
+          <image
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:47d44085e8a7468dbce4d7e14e9e9c2a.png"
             style="width: 24rpx;height: 24rpx;"
           />
@@ -56,8 +56,8 @@
       <!-- 文字信息 -->
       <view class="text-info">
         <view class="product-name">{{
-          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 20
-            ? item.aftersaleGoodsList[0].title.slice(0, 20) + '...'
+          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 14
+            ? item.aftersaleGoodsList[0].title.slice(0, 14) + '...'
             : item.aftersaleGoodsList[0].title
         }}</view>
         <view class="meta-info">
@@ -258,11 +258,6 @@ export default {
         color: #1f2835;
         line-height: 1.4;
         display: -webkit-box;
-
-        overflow: hidden;
-
-        white-space: nowrap; /* 禁止换行 */
-        text-overflow: ellipsis;
       }
 
       .meta-info {

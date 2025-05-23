@@ -39,6 +39,10 @@ export default {
     refundData: {
       type: Array,
       default: () => []
+    },
+    visible: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -49,6 +53,15 @@ export default {
     }
   },
   computed: {},
+  watch: {
+    visible(val) {
+      if (val) {
+        this.open()
+      } else {
+        this.$refs.remarkInfo.close()
+      }
+    }
+  },
   mounted() {
     this.open()
   },

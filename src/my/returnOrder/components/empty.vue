@@ -32,7 +32,7 @@ export default {
 <style scoped lang="scss">
 .empty-view {
   height: 100%;
-  padding: 30rpx;
+
   padding-top: 82rpx;
   display: flex;
   flex-direction: column;
@@ -47,11 +47,16 @@ export default {
     color: rgba(0, 0, 0, 0.64);
   }
   .tip {
-    color: #999da3;
+    width: 100%;
+    height: 64rpx;
+    line-height: 64rpx;
+    color: #1f2835;
     font-size: 24rpx;
     position: absolute;
+    background-color: #fff5e6;
     top: 42vh;
-    left: 30rpx;
+    font-weight: 500;
+    padding-left: 24rpx;
   }
 }
 </style>

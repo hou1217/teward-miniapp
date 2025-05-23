@@ -331,7 +331,7 @@ export default {
   }
 }
 .scroll-class {
-  height: 50vh;
+  height: 36vh;
   .refund-col-2 {
     padding: 38rpx 32rpx;
     border-bottom: 1rpx solid #f5f5f6;

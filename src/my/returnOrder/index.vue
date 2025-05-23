@@ -80,7 +80,7 @@
             <text>{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
           </view>
         </scroll-view>
-
+        <view class="tip">退货包裹已登记，可处理退款或备注</view>
         <!-- 退货单列表 -->
         <scroll-view scroll-y class="list-container" :style="{ height: showOrderModal ? '90vh' : '40vh' }">
           <view style="padding-bottom: 420rpx" class="order-list-view">
@@ -157,7 +157,8 @@
       @showFailed="showFailedList"
     ></agree-refund>
     <remark-info
-      v-if="remarkModalVisible"
+      ref="remarkModal"
+      :visible="remarkModalVisible"
       :refund-data="remarkList"
       @closed="closeRemarkInfo"
       @confirm="refreshRemarkInfo"
@@ -478,7 +479,7 @@ export default {
         this.onAudioPlay('noFind')
         uni.showModal({
           title: '未查询到关联的售后单',
-          content: '请核对退货快递单号或买家核对',
+          content: '请核对退货单号或买家核对',
           showCancel: false,
           confirmColor: '#0659EE',
           confirmText: '我知道了',
@@ -1137,6 +1138,12 @@ export default {
 .checkbox {
   margin-right: 20rpx;
 }
+.tip {
+  color: #1f2835;
+  font-size: 24rpx;
+  height: 40rpx;
+  padding-left: 24rpx;
+}
 .list-container {
   height: 400rpx;
   padding-bottom: calc(env(safe-area-inset-bottom) + 300rpx);
@@ -1166,13 +1173,13 @@ export default {
   padding: 0rpx 48rpx;
 
   /* 视觉样式 */
-  background: #ffffff;
+  background: #fff5e6;
   box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
 
   /* 文字样式 */
   .scan-text {
     font-size: 24rpx;
-    color: #999da3;
+    color: #1f2835;
   }
 
   /* 清空按钮 */
