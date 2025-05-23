@@ -9,18 +9,17 @@
     <view class="wrapper">
       <!-- 寄 -->
       <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook" />
-
-      <!-- 已添加收件人数显示（大于1个才显示） -->
-      <view v-if="isReceiveOne" class="receive-bar">
-        <text class="receive-logo">收</text>
-        <text class="count-tip">
-          已添加
-          <text style="color: #ff8a00">{{ receive.length }}</text>
-          个收件人
-        </text>
-        <view class="vertical-line-short"></view>
-        <view class="address-book" @tap="toReceiveAddressBook">
-          <text>地址簿</text>
+      <!-- 寄推荐 -->
+      <view v-if="newSenderVisible" class="recommand-sender">
+        <view class="recommand-sender-wrap" @tap="chooseNewSender">
+          <view class="recommand-tips">检测到有新增/编辑的地址，点击使用</view>
+          <view class="recommand-sender-info">张思源 15000590493</view>
+          <view class="recommand-sender-address">上海市青浦区华新镇华南某某某小区555号B栋</view>
+          <image
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/close-text.png"
+            class="recommand-close-image"
+            @tap.stop.prevent="closeNewSender"
+          ></image>
         </view>
       </view>
       <view class="order-type-col">
@@ -32,6 +31,19 @@
           <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"
             >网点线下</view
           >
+        </view>
+      </view>
+      <!-- 已添加收件人数显示（大于1个才显示） -->
+      <view v-if="isReceiveOne" class="receive-bar">
+        <text class="receive-logo">收</text>
+        <text class="count-tip">
+          已添加
+          <text style="color: #ff8a00">{{ receive.length }}</text>
+          个收件人
+        </text>
+        <view class="vertical-line-short"></view>
+        <view class="address-book" @tap="toReceiveAddressBook">
+          <text>地址簿</text>
         </view>
       </view>
       <!-- 收 -->
@@ -52,6 +64,7 @@
           @showGoods="goObjectInfo"
         ></i-address-card>
       </block>
+
       <view v-if="downOrderType === 1" class="range-type-wrap">
         <text class="label">取件类型</text>
         <view class="range-type-list">
@@ -393,6 +406,7 @@ export default {
   mixins: [safeStateMixin],
   data() {
     return {
+      newSenderVisible: false,
       timePickerVisible: false,
       inDiscountBillActivity: false,
       isShopeVersionUser: false,
@@ -412,7 +426,7 @@ export default {
       isBatchPrint: false,
       efaceTipsVisible: false,
       send: {},
-
+      newSend: {},
       // 寄件信息
       receive: [
         {
@@ -698,6 +712,13 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    chooseNewSender() {
+      this.send = this.newSend
+      this.newSenderVisible = false
+    },
+    closeNewSender() {
+      this.newSenderVisible = false
+    },
     getTimeText() {
       console.log('getTimeText====>', this.timeList)
       console.log('getTimeText====>', this.defaultTime)
@@ -3039,6 +3060,9 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.position-relative {
+  position: relative;
+}
 .range-type-wrap {
   padding: 30rpx;
   border-radius: 20rpx;
@@ -3269,6 +3293,46 @@ export default {
   align-items: center;
   position: relative;
   z-index: 10;
+  .recommand-sender {
+    position: absolute;
+    right: 20rpx;
+    top: 150rpx;
+    z-index: 60;
+    border-radius: 16rpx;
+    background: #ffffff;
+    box-sizing: border-box;
+    /* 蓝色/B60-主色、常规、链接、按钮 */
+    border: 2rpx solid #006aff;
+    /* 投影/中 */
+    box-shadow: 0px 8rpx 24rpx 0px rgba(0, 10, 25, 0.12);
+    padding: 24rpx;
+    width: 630rpx;
+    .recommand-sender-wrap {
+      position: relative;
+      .recommand-close-image {
+        position: absolute;
+        top: -25rpx;
+        width: 95rpx;
+        right: -25rpx;
+        height: 53rpx;
+      }
+    }
+    .recommand-tips {
+      font-size: 24rpx;
+      color: #999da3;
+    }
+    .recommand-sender-info {
+      font-size: 28rpx;
+      font-weight: 500;
+      padding-top: 12rpx;
+      color: #333333;
+    }
+    .recommand-sender-address {
+      font-size: 26rpx;
+      padding-top: 10rpx;
+      color: #333333;
+    }
+  }
 }
 
 .popup {

@@ -198,7 +198,9 @@ export default {
     }&phone=${this.orderInfo.sendMobile || this.orderInfo.recMobile}`
     // url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode;
     return {
-      title: this.orderInfo.billCode ? `运单号：${this.orderInfo.billCode}` : '中通快递管家',
+      title: `运单号：${this.orderInfo.billCode || '暂无'} 【${this.orderInfo.sendProvince} ${this.maskedName(
+        this.orderInfo.sendMan
+      )}】寄给【${this.orderInfo.recProvince} ${this.maskedName(this.orderInfo.recMan)}】`,
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       success(res) {
@@ -224,6 +226,12 @@ export default {
     this.selectIncrement = uni.getStorageSync('selectIncrement') || []
   },
   methods: {
+    maskedName(data) {
+      if (!data) return ''
+      const length = data.length
+      if (length <= 1) return data // 如果名字长度小于等于2，则直接返回
+      return data.substring(0, 1) + '*'.repeat(length - 1) // 返回前两个字符和后面用*替换的部分
+    },
     closePrintPop() {
       this.printPopVisible = false
     },
