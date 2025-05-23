@@ -56,8 +56,8 @@
       <!-- 文字信息 -->
       <view class="text-info">
         <view class="product-name">{{
-          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 14
-            ? item.aftersaleGoodsList[0].title.slice(0, 14) + '...'
+          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 17
+            ? item.aftersaleGoodsList[0].title.slice(0, 17) + '...'
             : item.aftersaleGoodsList[0].title
         }}</view>
         <view class="meta-info">
@@ -246,7 +246,6 @@ export default {
 
     .text-info {
       flex: 1;
-      height: 124rpx;
       box-sizing: border-box;
       background-color: #f2f3f5;
       padding: 20rpx;

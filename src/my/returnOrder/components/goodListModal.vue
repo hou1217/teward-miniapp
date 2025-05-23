@@ -8,7 +8,7 @@
       </view>
 
       <!-- 主体内容 -->
-      <scroll-view scroll-y class="content-wrapper" style="height: 730rpx">
+      <view class="content-wrapper">
         <!-- 订单信息 -->
         <view class="info-group">
           <view class="flexBetween">
@@ -33,16 +33,18 @@
         </view>
 
         <!-- 商品列表 -->
-        <view class="goods-list">
-          <view v-for="(item, index) in goods.aftersaleGoodsList" :key="index" class="goods-item">
-            <img :src="item.picPath" class="goods-image" mode="aspectFill" />
-            <view class="goods-info">
-              <text class="goods-title">{{ item.title }}</text>
-              <text class="goods-quantity">×{{ item.num }}</text>
+        <scroll-view scroll-y class="goods-list">
+          <view style="padding-bottom: 100rpx;">
+            <view v-for="(item, index) in goods.aftersaleGoodsList" :key="index" class="goods-item">
+              <img :src="item.picPath" class="goods-image" mode="aspectFill" />
+              <view class="goods-info">
+                <text class="goods-title">{{ item.title }}</text>
+                <text class="goods-quantity">×{{ item.num }}</text>
+              </view>
             </view>
           </view>
-        </view>
-      </scroll-view>
+        </scroll-view>
+      </view>
 
       <!-- 底部按钮 -->
       <view class="action-buttons">
@@ -154,7 +156,6 @@ export default {
 }
 
 .content-wrapper {
-  max-height: 60vh;
   background: #f2f3f5;
 }
 
@@ -190,7 +191,8 @@ export default {
 }
 
 .goods-list {
-  padding-bottom: 30rpx;
+  height: 36vh;
+
   .goods-item {
     display: flex;
     padding: 16rpx;
@@ -238,7 +240,6 @@ export default {
   padding: 30rpx;
   flex-direction: row;
   justify-content: flex-end;
-  border-top: 1rpx solid #eee;
 
   .btn {
     height: 88rpx;
