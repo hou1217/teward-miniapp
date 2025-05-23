@@ -209,7 +209,7 @@ export default {
         searchType: 2,
         returnFreight: this.selectType,
         rsOrderIdList,
-        rejectPicList: this.subForm.fileNameUrl,
+        rejectPicList: this.selectType === 2 ? this.subForm.fileNameUrl : [],
         rejectRemark: this.subForm.rejectRemark
       }).then(res => {
         uni.hideLoading({
@@ -437,7 +437,7 @@ export default {
 .batch-money {
 }
 .scroll-class {
-  height: 35vh;
+  height: 26vh;
   .refund-col-2 {
     padding: 38rpx 32rpx;
     border-bottom: 1rpx solid #f5f5f6;
