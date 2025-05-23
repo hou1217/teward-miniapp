@@ -157,8 +157,8 @@
       @showFailed="showFailedList"
     ></agree-refund>
     <remark-info
+      v-if="remarkModalVisible"
       ref="remarkModal"
-      :visible="remarkModalVisible"
       :refund-data="remarkList"
       @closed="closeRemarkInfo"
       @confirm="refreshRemarkInfo"
