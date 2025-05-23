@@ -289,7 +289,8 @@ export default {
         this.rejectModalVisible ||
         this.refundModalVisible ||
         this.remarkModalVisible ||
-        this.showOrderModal
+        this.showOrderModal ||
+        this.failedListVisible
       ) {
         return false
       }
@@ -302,7 +303,8 @@ export default {
         this.rejectModalVisible ||
         this.refundModalVisible ||
         this.remarkModalVisible ||
-        this.showOrderModal
+        this.showOrderModal ||
+        this.failedListVisible
       ) {
         return true
       }
@@ -394,6 +396,7 @@ export default {
     console.log('页面卸载，已清空数据')
   },
   methods: {
+    error(err) {},
     touchmove(e) {},
     detailScroll(e) {},
     closeRemarkInfo() {
@@ -595,9 +598,10 @@ export default {
         return
       }
       uni.showModal({
-        content: '清空全部退货单不可恢复，确定清空吗？',
+        content: '删除不可恢复，不可删除吗？',
         cancelText: '取消',
-        confirmText: '清空',
+        confirmText: '删除',
+        confirmColor: '#006AFF',
         success(res) {
           if (res.confirm) {
             that.removeItemsByRsOrderId(selectList)
@@ -1152,8 +1156,8 @@ export default {
 .tip {
   color: #1f2835;
   font-size: 24rpx;
-  height: 40rpx;
   padding-left: 24rpx;
+  margin-top: 24rpx;
 }
 .list-container {
   height: 400rpx;
@@ -1181,7 +1185,7 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0rpx 48rpx;
+  padding: 0rpx 24rpx;
 
   /* 视觉样式 */
   background: #fff5e6;
@@ -1335,6 +1339,7 @@ export default {
 
   .list-container {
     height: 100vh;
+    margin-top: 16rpx;
   }
 }
 .modal-container {

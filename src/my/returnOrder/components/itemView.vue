@@ -174,7 +174,7 @@ export default {
       }
 
       .serial-number {
-        color: 000a19;
+        color: #666;
         font-size: 28rpx;
         margin-left: 10rpx;
       }
@@ -270,12 +270,17 @@ export default {
         }
       }
       .remark-tag {
+        width: 96rpx;
+        height: 40rpx;
         color: #006aff;
         font-size: 24rpx;
         text-align: right;
         position: absolute;
-        bottom: 20rpx;
-        right: 20rpx;
+        bottom: 0rpx;
+        right: 0rpx;
+        border-radius: 20px 0px 20px 0px;
+        /* 蓝色/B10-浅色、白底悬浮、tag */
+        background: #e6f0ff;
       }
     }
   }
