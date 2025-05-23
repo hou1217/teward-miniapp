@@ -246,7 +246,6 @@ export default {
 
     .text-info {
       flex: 1;
-      height: 124rpx;
       box-sizing: border-box;
       background-color: #f2f3f5;
       padding: 20rpx;
