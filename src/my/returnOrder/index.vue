@@ -546,7 +546,7 @@ export default {
           confirmText: '我知道了',
           success(res) {
             if (res.confirm) {
-              uni.redirectTo({
+              uni.switchTab({
                 url: '/pages/index/index'
               })
             }
