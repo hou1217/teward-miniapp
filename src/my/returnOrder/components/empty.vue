@@ -48,15 +48,15 @@ export default {
   }
   .tip {
     width: 100%;
-    height: 64rpx;
-    line-height: 64rpx;
     color: #1f2835;
     font-size: 24rpx;
     position: absolute;
     background-color: #fff5e6;
-    top: 42vh;
+    bottom: 50vh;
     font-weight: 500;
-    padding-left: 24rpx;
+    white-space: wrap;
+    padding: 15rpx 24rpx;
+    box-sizing: border-box;
   }
 }
 </style>
