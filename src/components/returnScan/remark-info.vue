@@ -17,12 +17,14 @@
             <textarea
               v-model="subForm.remark"
               type="text"
+              :focus="autoFocus"
               placeholder="请输入入库备注信息"
               placeholder-class="placeHolderclass"
               maxlength="500"
             />
             <view class="length-label">{{ subForm.remark.length }}/500</view>
           </view>
+          <view v-if="showTip" class="redTip">请填写备注信息</view>
         </view>
         <view class="btn-list">
           <view class="sure-btn" @tap="sureRemark">提 交</view>
@@ -43,24 +45,28 @@ export default {
   },
   data() {
     return {
+      showTip: false,
+      autoFocus: false,
       subForm: {
         remark: ''
       }
     }
   },
   computed: {},
-
+  watch: {
+    'subForm.remark': function(val) {
+      if (val) {
+        this.showTip = false
+      }
+    }
+  },
   mounted() {
     this.open()
   },
   methods: {
     sureRemark() {
       if (!this.subForm.remark) {
-        uni.showToast({
-          title: '请输入入库备注信息',
-          icon: 'none',
-          mask: true
-        })
+        this.showTip = true
         return
       }
       const rsOrderIdList = this.refundData.map(item => item.rsOrderId)
@@ -97,10 +103,12 @@ export default {
       }
       this.$nextTick(() => {
         this.$refs.remarkInfo.open()
+        this.autoFocus = true
       })
     },
     close() {
       this.$nextTick(() => {
+        this.autoFocus = false
         this.$emit('closed')
       })
     }
@@ -115,7 +123,7 @@ export default {
   border-top: 1rpx solid rgba(0, 0, 0, 0.08);
   .sure-btn {
     width: 686rpx;
-    border-radius: 44rpx;
+    border-radius: 66rpx;
     box-sizing: border-box;
     font-size: 32rpx;
     color: #ffffff;
@@ -124,8 +132,12 @@ export default {
     background-color: #006aff;
   }
 }
-
+.redTip {
+  font-size: 28rpx;
+  color: #eb2a33;
+}
 .refund-col-2 {
+  height: 350rpx;
   padding: 38rpx 32rpx;
   .check-input {
     width: 100%;
