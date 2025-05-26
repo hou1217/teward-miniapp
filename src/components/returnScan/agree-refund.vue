@@ -180,13 +180,13 @@ export default {
       if (this.selectType === 1) {
         return this.refundData[0].aftersaleAmount + this.refundData[0].aftersaleFreightAmount
       }
-      if (this.selectType === 2) {
+      if (this.selectType === 2 || this.selectType === '') {
         return this.refundData[0].aftersaleAmount
       }
       return ''
     },
     sureRefund() {
-      if (this.isKuaiShou && !this.selectType) {
+      if (this.isKuaiShou && !this.selectType && !this.refundData[0].aftersaleAmount) {
         uni.showToast({
           title: '请选择退货运费类型',
           icon: 'none',
@@ -350,7 +350,11 @@ export default {
       console.log('this.refundData=======', this.refundData)
       this.$nextTick(() => {
         this.$refs.agreeRefund.open()
-        if (this.isKuaiShou) {
+        if (
+          this.isKuaiShou &&
+          this.refundData[0].aftersaleFreightAmount &&
+          this.refundData[0].aftersaleFreightAmount > 0
+        ) {
           this.selectType = 1
         }
         // this.$refs.dialog.open()

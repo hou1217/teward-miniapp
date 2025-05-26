@@ -134,6 +134,14 @@ export default {
       this.reasonListVisible = true
     },
     sureSubmit() {
+      if (!this.selectReason) {
+        uni.showToast({
+          title: '请选择拒绝理由',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       if (!this.subForm.rejectRemark && this.selectReason.requiredRejectRemark) {
         uni.showToast({
           title: '请输入拒绝原因描述',
