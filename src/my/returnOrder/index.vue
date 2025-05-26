@@ -30,7 +30,7 @@
               src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
             />
           </cover-view>
-          <conver-view class="action-text">手输运单</conver-view>
+          <cover-view class="action-text">手输运单</cover-view>
         </cover-view>
         <cover-view class="action-btn-container">
           <cover-view
@@ -47,7 +47,7 @@
               "
             />
           </cover-view>
-          <conver-view class="action-text">手电筒</conver-view>
+          <cover-view class="action-text">手电筒</cover-view>
         </cover-view>
       </cover-view>
     </view>
@@ -667,23 +667,27 @@ export default {
         that.showUniModal = false
         return
       }
-      uni.showModal({
-        title: '提示',
-        content: `系统已过滤淘宝、1688、快手平台以及售后状态不支持同意退款售后单，已剔除${selectedItems.length -
-          selectedItemsNew.length}单，剩余${selectedItemsNew.length}单`,
-        cancelText: '取消',
-        confirmText: '继续处理',
-        success(res) {
-          if (res.confirm) {
-            // 弹出批量同意退款弹窗
-            that.onClickRefund(selectedItemsNew)
-          } else {
-            that.refundList = []
-            that.refundModalVisible = false
+      if (selectedItems.length > selectedItemsNew.length) {
+        uni.showModal({
+          title: '提示',
+          content: `系统已过滤淘宝、1688、快手平台以及售后状态不支持同意退款售后单，已剔除${selectedItems.length -
+            selectedItemsNew.length}单，剩余${selectedItemsNew.length}单`,
+          cancelText: '取消',
+          confirmText: '继续处理',
+          success(res) {
+            if (res.confirm) {
+              // 弹出批量同意退款弹窗
+              that.onClickRefund(selectedItemsNew)
+            } else {
+              that.refundList = []
+              that.refundModalVisible = false
+            }
+            that.showUniModal = false
           }
-          that.showUniModal = false
-        }
-      })
+        })
+      } else {
+        this.onClickRefund(selectedItemsNew)
+      }
     },
     // 根据rsOrderId 修改数据
     unDateItemsByRsOrderId(newData) {
@@ -1212,6 +1216,7 @@ export default {
     padding: 8rpx 16rpx;
     border-radius: 24rpx;
     transition: all 0.3s;
+    white-space: nowrap;
 
     text {
       font-size: 24rpx;

@@ -223,7 +223,7 @@ export const normal = {
     mtjkey: 'tuihuosaomiao',
     mustLogin: true,
     checkNetwork: false,
-    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/退货扫描@3x.png',
+    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/退货扫描@3x.png',
     title: '退货扫描',
     detail: '',
     url: '/my/returnOrder/index',

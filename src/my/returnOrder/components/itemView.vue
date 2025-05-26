@@ -276,6 +276,7 @@ export default {
         font-size: 24rpx;
         text-align: right;
         position: absolute;
+        text-align: center;
         bottom: 0rpx;
         right: 0rpx;
         border-radius: 20px 0px 20px 0px;
