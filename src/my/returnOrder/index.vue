@@ -1414,6 +1414,7 @@ export default {
     &.active {
       border: 2rpx solid #006aff;
       color: #006aff;
+      background-color: #e6f0ff;
     }
     .platformLogo {
       width: 34rpx;
