@@ -27,7 +27,7 @@
                 ></image>
               </view>
             </view>
-            <view class="refund-col-2">
+            <view v-if="selectReason && selectReason.rejectImageType !== 0" class="refund-col-2">
               <view class="refund-col-2-header"
                 >上传凭证<text v-if="selectReason && selectReason.requiredRejectImage" class="red-point">*</text
                 ><text class="header-sub">(最多上传5张，最大5M)</text>
@@ -51,7 +51,7 @@
                 </view>
               </view>
             </view>
-            <view class="refund-col-2">
+            <view v-if="selectReason && selectReason.rejectRemarkType !== 0" class="refund-col-2">
               <view class="refund-col-2-header"
                 >原因描述<text v-if="selectReason && selectReason.requiredRejectRemark" class="red-point">*</text></view
               >
