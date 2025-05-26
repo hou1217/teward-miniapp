@@ -60,7 +60,7 @@
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
         <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="onClickExpend">
-          <img
+          <image
             :src="
               showOrderModal
                 ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/close-view.png'
@@ -83,7 +83,7 @@
             :class="item.platformId === curPlatform ? 'active' : ''"
             @click="changePlatform(item)"
           >
-            <img :src="item.platformLogo" class="platformLogo" />
+            <image :src="item.platformLogo" class="platformLogo" />
             <text class="tab-text">{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
           </view>
         </scroll-view>
@@ -111,7 +111,10 @@
           :style="{ height: CLEAR_HEIGHT + 'rpx' }"
         >
           <!-- 扫描状态文字 -->
-          <text class="scan-text">正在扫描{{ scanUser || '' }}账号下的退货单</text>
+          <text class="scan-text"
+            >正在扫描<text style="font-weight: 600;">{{ scanUser || '' }}</text
+            >账号下的退货单</text
+          >
 
           <!-- 清空按钮 -->
           <view class="clear-btn" @click="handleClearAllData">
@@ -120,7 +123,7 @@
         </view>
         <view v-if="list.length" class="footer">
           <view class="checked-all" @click="onCheckedAll(item)">
-            <img
+            <image
               class="checked-icon"
               :src="
                 checkedAll
@@ -563,7 +566,16 @@ export default {
     },
     // 删除单个order
     onDelete(list) {
-      this.removeItemsByRsOrderId(list)
+      const that = this
+      uni.showModal({
+        content: '删除不可恢复, 确认删除吗？',
+        confirmText: '删除',
+        success(res) {
+          if (res.confirm) {
+            that.removeItemsByRsOrderId(list)
+          }
+        }
+      })
     },
     showFailedList(e) {
       console.log(e)

@@ -4,7 +4,11 @@
       <!-- 头部 -->
       <view class="modal-header">
         <text class="title">商品信息</text>
-        <cover-view class="close-btn" @click="handleClose">×</cover-view>
+        <cover-image
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/删除@3x.png"
+          class="del-icon"
+          @click="handleClose"
+        />
       </view>
 
       <!-- 主体内容 -->
@@ -36,7 +40,7 @@
         <scroll-view scroll-y class="goods-list">
           <view style="padding-bottom: 100rpx;">
             <view v-for="(item, index) in goods.aftersaleGoodsList" :key="index" class="goods-item">
-              <img :src="item.picPath" class="goods-image" mode="aspectFill" />
+              <image :src="item.picPath" class="goods-image" mode="aspectFill" />
               <view class="goods-info">
                 <text class="goods-title">{{ item.title }}</text>
                 <text class="goods-quantity">×{{ item.num }}</text>
@@ -145,9 +149,8 @@ export default {
   .close-btn {
     position: absolute;
     right: 30rpx;
-    font-size: 40rpx;
-    color: #999;
-    padding: 20rpx;
+    width: 28rpx;
+    height: 28rpx;
   }
 }
 
