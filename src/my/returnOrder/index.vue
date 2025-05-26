@@ -655,10 +655,10 @@ export default {
       this.onClickRemark(selectedItems)
     },
     // 批量同意退款
-    batchApprove() {
+    async batchApprove() {
       const selectedItems = this.getSelectedList()
 
-      if (!selectedAllItems.length) return
+      if (!selectedItems.length) return
 
       const that = this
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
@@ -681,12 +681,20 @@ export default {
         })
         return
       }
+      let showFlag = true
+
       if (selectedItemsNew.length > this.defaultLimit) {
-        uni.showToast({
-          title: `批量同意退款最多支持${this.defaultLimit}单，且默认选中前${this.defaultLimit}单，超出部分不选中`,
-          icon: 'none'
+        showFlag = await uni.showModal({
+          title: '提示',
+          content: `批量同意退款最多支持${this.defaultLimit}单，且默认选中前${this.defaultLimit}单，超出部分不选中`,
+          confirmText: '继续'
         })
         selectedItemsNew = selectedItemsNew.slice(0, this.defaultLimit)
+        showFlag = showFlag[1].confirm
+      }
+      if (!showFlag) {
+        this.showUniModal = false
+        return
       }
       if (selectedItems.length > selectedItemsNew.length) {
         uni.showModal({
