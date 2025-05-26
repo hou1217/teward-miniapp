@@ -25,7 +25,7 @@
       </view>
       <text v-if="item.aftersaleStatusDesc" class="status-tag orange">{{ item.aftersaleStatusDesc }}</text>
       <image
-        src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/删除@3x.png"
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:cfb224b0962449d68ead5487f7cf5bb1.png"
         class="del-icon"
         @tap="onDelItem"
       />

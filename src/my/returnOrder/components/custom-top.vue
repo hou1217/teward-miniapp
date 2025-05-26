@@ -14,7 +14,7 @@
           :src="
             firstPage
               ? 'https://fscdn.zto.com/fs21/M03/D0/F0/CgRRhGKUXrqAUVFEAAAJmDu12aY031.png'
-              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/路径@3x.png'
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:e5c5ac4668094410b47a3541262a5f80.png'
           "
           mode="aspectFit"
         />

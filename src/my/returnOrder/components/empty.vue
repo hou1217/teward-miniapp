@@ -7,7 +7,7 @@
     <text class="text">👆上面请对准包裹上的条形码扫描</text><br /><text class="text"
       >扫描记录可在快递管家PC端【退货包裹】菜单中查看</text
     >
-    <text class="tip">正在扫描{{ scanMan || '' }}账号下的退货单</text>
+    <text class="tip">绑定扫描人：{{ scanMan || '' }}</text>
   </view>
 </template>
 
