@@ -203,6 +203,7 @@ import AgreeRefund from '@/components/returnScan/agree-refund.vue'
 import RemarkInfo from '@/components/returnScan/remark-info.vue'
 import RejectRefund from '@/components/returnScan/reject-refund.vue'
 import FailedList from '@/components/returnScan/failed-list.vue'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
 const EXPAND_HEIGHT = 68
 const TAB_HEIGHT = 68
@@ -374,6 +375,7 @@ export default {
     console.log(options, getApp().globalData.scene, '=退货扫描========')
     const query = options || {}
     this.qrUrl = query.q
+    this.getProperties()
   },
   async onShow() {
     console.log('onShow======', getApp().globalData.query)
@@ -408,6 +410,15 @@ export default {
   methods: {
     error(err) {
       console.log('相机调用失败', err)
+    },
+    getProperties() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.approveMaxCountApolloKey'
+      }).then(res => {
+        if (res.status) {
+          this.defaultLimit = res.result ? Number(res.result) : 50
+        }
+      })
     },
     touchmove(e) {},
     detailScroll(e) {},
