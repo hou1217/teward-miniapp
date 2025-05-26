@@ -230,7 +230,8 @@ export default {
       if (!data) return ''
       const length = data.length
       if (length <= 1) return data // 如果名字长度小于等于2，则直接返回
-      return data.substring(0, 1) + '*'.repeat(length - 1) // 返回前两个字符和后面用*替换的部分
+      if (length === 2) return `${data.substring(0, 1)}*`
+      return `${data.substring(0, 1)}*${data.substring(length - 1)}` // 返回前两个字符和后面用*替换的部分
     },
     closePrintPop() {
       this.printPopVisible = false

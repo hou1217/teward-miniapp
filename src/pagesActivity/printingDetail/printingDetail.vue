@@ -208,6 +208,7 @@ export default {
       this.orderInfo.expressNo
     }&phone=${this.orderInfo.sendMobile || this.orderInfo.recMobile}`
     // url = '/pages/index/index?billCode=' + this.orderInfo.billCode;
+    console.log(this.maskedName(this.orderInfo.sendMan))
     return {
       title: `运单号：${this.orderInfo.billCode || '暂无'} 【${this.orderInfo.sendProvince} ${this.maskedName(
         this.orderInfo.sendMan
@@ -244,7 +245,8 @@ export default {
       if (!data) return ''
       const length = data.length
       if (length <= 1) return data // 如果名字长度小于等于2，则直接返回
-      return data.substring(0, 1) + '*'.repeat(length - 1) // 返回前两个字符和后面用*替换的部分
+      if (length === 2) return `${data.substring(0, 1)}*`
+      return `${data.substring(0, 1)}*${data.substring(length - 1)}` // 返回前两个字符和后面用*替换的部分
     },
     showEmptyDialog() {
       this.printPopVisible = false
