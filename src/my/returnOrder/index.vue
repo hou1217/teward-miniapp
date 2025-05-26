@@ -727,6 +727,7 @@ export default {
         })
       } else {
         this.onClickRefund(selectedItemsNew)
+        this.showUniModal = false
       }
     },
     // 根据rsOrderId 修改数据
