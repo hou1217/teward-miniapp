@@ -321,11 +321,9 @@ export default {
             }
             return
           }
-        } else {
-          if ([10, 11, 12, 14].includes(payType)) {
-            this.queryToAppPay(payType)
-            return
-          }
+        } else if ([10, 11, 12, 14].includes(payType)) {
+          this.queryToAppPay(payType)
+          return
         }
         // 微信端
         const result = await this.onCharge(orderNo, 2)

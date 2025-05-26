@@ -3,12 +3,12 @@
     <view v-if="loginStauts" class="loading">
       <image src="https://fscdn.zto.com/fs41/M09/DC/A9/CgRRbWTLFqWAbCwkAAWzKcBVCr8244.gif" />
       <view
-        v-if="query && (query.source === 'shenzhou' || query.source === 'sms') && showNotCommonAplayAccount"
+        v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showNotCommonAplayAccount"
         class="loadingtext"
         >当前支付宝账号与网点维护的支付宝收款账号不是同一个，请使用审核通过的的支付宝账号扫码开通钱包</view
       >
       <view
-        v-if="query && (query.source === 'shenzhou' || query.source === 'sms') && showSiteAplayAccountWalletOpen"
+        v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpen"
         class="loadingtext"
         >网点钱包开通成功，请至神州面单报价设置-收款账号设置页面，开启直链充值并设置充值模式</view
       >
@@ -59,7 +59,7 @@ export default {
     console.log('------scanCode0:', query)
     console.log('------scanCode1:', app.globalData.qrCode)
     console.log('------scanCode2:', app.globalData.query)
-    console.log('------scanCode4:', app.globalData.query.source === 'shenzhou' || app.globalData.query.source === 'sms')
+    console.log('------scanCode4:', ['shenzhou', 'sms', 'userRemindSms'].includes(app.globalData.query.source))
     console.log('------scanCode5:', this.isAlipay)
     if (app.globalData.query && app.globalData.query.source === 'zzt' && app.globalData.query.token) {
       const token = decodeURIComponent(app.globalData.query.token || '')
@@ -71,7 +71,7 @@ export default {
     }
     if (
       app.globalData.query &&
-      (app.globalData.query.source === 'shenzhou' || app.globalData.query.source === 'sms') &&
+      ['shenzhou', 'sms', 'userRemindSms'].includes(app.globalData.query.source) &&
       app.globalData.query.custAccount &&
       app.globalData.query.siteCode
     ) {
@@ -160,7 +160,7 @@ export default {
             return
           }
           this.handleZZKJump()
-        } else if (this.query && (this.query.source === 'shenzhou' || this.query.source === 'sms')) {
+        } else if (this.query && ['shenzhou', 'sms', 'userRemindSms'].includes(this.query.source)) {
           console.log('------onShow11:')
           this.getAliWalletSignUrl()
         } else if (this.sheetCode) {
