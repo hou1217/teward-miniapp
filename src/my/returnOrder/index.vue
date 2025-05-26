@@ -281,7 +281,8 @@ export default {
       scanUser: '',
       startY: '',
       successList: [],
-      failedList: []
+      failedList: [],
+      defaultLimit: 50
     }
   },
   computed: {
@@ -538,11 +539,18 @@ export default {
         }
         this.showOrderModal = !success
       } else {
-        const success = await this.queryBindShop()
-        this.showOrderModal = !success
-        uni.showToast({
-          title: '绑定失败',
-          icon: 'none'
+        uni.showModal({
+          title: '提示',
+          content: res.message || '绑定失败',
+          showCancel: false,
+          confirmText: '我知道了',
+          success(res) {
+            if (res.confirm) {
+              uni.redirectTo({
+                url: '/pages/index/index'
+              })
+            }
+          }
         })
       }
       console.log('绑定扫描人接口===》', res, url)
@@ -566,6 +574,7 @@ export default {
     // 删除单个order
     onDelete(list) {
       const that = this
+      this.showUniModal = true
       uni.showModal({
         content: '删除不可恢复, 确认删除吗？',
         confirmText: '删除',
@@ -573,6 +582,7 @@ export default {
           if (res.confirm) {
             that.removeItemsByRsOrderId(list)
           }
+          that.showUniModal = false
         }
       })
     },
@@ -626,7 +636,7 @@ export default {
       }
       this.showUniModal = true
       uni.showModal({
-        content: '删除不可恢复，不可删除吗？',
+        content: '删除不可恢复，  确认删除吗？',
         cancelText: '取消',
         confirmText: '删除',
         confirmColor: '#006AFF',
@@ -645,20 +655,14 @@ export default {
       this.onClickRemark(selectedItems)
     },
     // 批量同意退款
-    batchApprove() {
+    async batchApprove() {
       const selectedItems = this.getSelectedList()
+
       if (!selectedItems.length) return
-      if (selectedItems.length > 50) {
-        uni.showToast({
-          title: '批量同意退款最多支持50单',
-          icon: 'none'
-        })
-        this.showUniModal = false
-        return
-      }
+
       const that = this
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
-      const selectedItemsNew =
+      let selectedItemsNew =
         selectedItems.filter(item => {
           if (item.platformId && !filterPlat.includes(item.platformId) && item.aftersaleStatus === 5) {
             return item
@@ -677,7 +681,21 @@ export default {
         })
         return
       }
+      let showFlag = true
 
+      if (selectedItemsNew.length > this.defaultLimit) {
+        showFlag = await uni.showModal({
+          title: '提示',
+          content: `批量同意退款最多支持${this.defaultLimit}单，且默认选中前${this.defaultLimit}单，超出部分不选中`,
+          confirmText: '继续'
+        })
+        selectedItemsNew = selectedItemsNew.slice(0, this.defaultLimit)
+        showFlag = showFlag[1].confirm
+      }
+      if (!showFlag) {
+        this.showUniModal = false
+        return
+      }
       if (selectedItems.length > selectedItemsNew.length) {
         uni.showModal({
           title: '提示',
@@ -1404,6 +1422,7 @@ export default {
     &.active {
       border: 2rpx solid #006aff;
       color: #006aff;
+      background-color: #e6f0ff;
     }
     .platformLogo {
       width: 34rpx;

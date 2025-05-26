@@ -558,6 +558,7 @@ export default [
     path: 'returnOrder/index',
     style: {
       enablePullDownRefresh: false,
+      disableScroll: true,
       navigationBarBackgroundColor: '#FFF',
       navigationBarTextStyle: 'black',
       navigationStyle: 'custom' // 关键配置

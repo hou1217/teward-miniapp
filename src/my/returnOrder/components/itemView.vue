@@ -280,8 +280,9 @@ export default {
         }
       }
       .remark-tag {
-        width: 96rpx;
-        height: 40rpx;
+        width: 100rpx;
+        height: 50rpx;
+        line-height: 50rpx;
         color: #006aff;
         font-size: 24rpx;
         text-align: right;
