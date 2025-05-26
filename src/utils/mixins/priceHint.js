@@ -160,6 +160,7 @@ export default {
         const res = await this.newConnectSitePhone(this.hintSheetItem)
         this.hintSheetItem.reminded = res.reminded
         this.hintSheetItem.siteFillAmountReminded = res.siteFillAmountReminded || false
+        this.hintSheetItem.siteOpenHeadquartersAliWalletReminded = res.siteOpenHeadquartersAliWalletReminded || false
 
         const itemList = [
           {
@@ -170,7 +171,8 @@ export default {
         ]
         if (
           (statusCode !== 10003 && this.hintSheetItem.reminded) ||
-          (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded)
+          (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded) ||
+          (statusCode === 10004 && this.hintSheetItem.siteOpenHeadquartersAliWalletReminded)
         ) {
           itemList.unshift({
             text: '已提醒网点，预计24小时回复',
@@ -576,7 +578,7 @@ export default {
             if (this.hintSheetItem.siteFillAmountReminded) {
               that.closeActionSheet()
             } else {
-              that.newReminderSite(3)
+              that.newReminderSite(5)
             }
           } else if (index === 1) {
             that.closeActionSheet()
