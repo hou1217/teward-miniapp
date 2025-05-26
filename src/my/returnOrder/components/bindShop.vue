@@ -7,21 +7,21 @@
 
     <!-- 电脑端操作指引 -->
     <view class="computer-steps">
-      <img
+      <image
         src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6eb76739c0274bfbb49fd8992c68d7bf.png"
         class="title-img"
       />
       <view class="text" style="margin-bottom: 32rpx;"
         >退货单扫描功能可帮助您快速登记退货快递信息，自动关联识别对应售后单，提升退货处理效率</view
       >
-      <img
+      <image
         src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:754444c36463432c9fe698b3149d4965.png"
         class="title-img"
         @click="previewImage"
       />
       <view class="text">1、电脑端登录快递管家，找到并打开手机端扫描页面路径：电商版(新版)-店铺评分提升-退货包裹</view>
 
-      <img
+      <image
         src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:c647a87d328d46c3b65a5773db42ffa6.png"
         mode="widthFix"
         class="step-image"

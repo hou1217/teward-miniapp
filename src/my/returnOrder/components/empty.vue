@@ -1,6 +1,6 @@
 <template>
   <view class="empty-view">
-    <img
+    <image
       src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:9d26a50dde3e48aba6241e61d76b11ca.png"
       class="img"
     />

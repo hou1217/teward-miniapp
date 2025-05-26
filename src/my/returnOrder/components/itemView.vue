@@ -24,7 +24,11 @@
         />
       </view>
       <text v-if="item.aftersaleStatusDesc" class="status-tag orange">{{ item.aftersaleStatusDesc }}</text>
-      <text class="close-btn" @tap="onDelItem">×</text>
+      <image
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/删除@3x.png"
+        class="del-icon"
+        @tap="onDelItem"
+      />
     </view>
 
     <!-- 商品信息区 -->
@@ -203,6 +207,12 @@ export default {
         color: #d74f00;
         background: #fbede6;
       }
+    }
+    .del-icon {
+      width: 28rpx;
+      height: 28rpx;
+      position: absolute;
+      right: 0;
     }
   }
 
