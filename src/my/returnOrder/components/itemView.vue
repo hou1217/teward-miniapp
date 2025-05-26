@@ -49,7 +49,7 @@
           class="product-count"
           @click="handleProductList"
         >
-          {{ item.aftersaleGoodsList.length }}个商品
+          {{ item.aftersaleGoodsList.length }}种商品
           <image
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:47d44085e8a7468dbce4d7e14e9e9c2a.png"
             style="width: 24rpx;height: 24rpx;"

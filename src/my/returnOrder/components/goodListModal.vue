@@ -37,8 +37,14 @@
         </view>
 
         <!-- 商品列表 -->
-        <scroll-view scroll-y class="goods-list">
-          <view style="padding-bottom: 100rpx;">
+        <scroll-view
+          scroll-y
+          class="goods-list"
+          :style="{
+            height: goods.isShowRejectRefundBtn || goods.isShowApproveRefundBtn ? '36vh' : '900rpx'
+          }"
+        >
+          <view class="good-list-container">
             <view v-for="(item, index) in goods.aftersaleGoodsList" :key="index" class="goods-item">
               <image :src="item.picPath" class="goods-image" mode="aspectFill" />
               <view class="goods-info">
@@ -146,7 +152,7 @@ export default {
     font-weight: 500;
   }
 
-  .close-btn {
+  .del-icon {
     position: absolute;
     right: 30rpx;
     width: 28rpx;
@@ -155,6 +161,7 @@ export default {
 }
 
 .content-wrapper {
+  height: calc(950rpx - env(safe-area-inset-bottom));
   background: #f2f3f5;
 }
 
@@ -174,14 +181,14 @@ export default {
   .info-item {
     display: flex;
 
-    margin-bottom: 20rpx;
+    margin-bottom: 4rpx;
     font-size: 24rpx;
 
     .label {
-      color: #5c626c;
+      color: #1f2835;
     }
     .value {
-      color: #5c626c;
+      color: #1f2835;
     }
     .price {
       font-weight: bold;
@@ -190,8 +197,9 @@ export default {
 }
 
 .goods-list {
-  height: 36vh;
-
+  .good-list-container {
+    padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+  }
   .goods-item {
     display: flex;
     padding: 16rpx;
