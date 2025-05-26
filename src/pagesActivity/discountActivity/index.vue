@@ -74,17 +74,21 @@ export default {
       message: '',
       type: 'info', // 支持 success/error/warning/info
       icon: '',
-      hasPermission: false
+      hasPermission: false,
+      options: {}
       // inDiscountBillActivity: false
     }
   },
   computed: {
     ...mapGetters(['inDiscountBillActivity'])
   },
-  onLoad() {
+  onLoad(options) {
+    this.options = options
     this.currentScene = getApp().globalData.scene
     let openid = ''
-
+    console.log('options===>', options)
+    console.log('options===>', options.channel)
+    getApp().globalData.zcatTrack('统计活动页面渠道', options.channel || '')
     this.$nextTick(() => {
       this.handleSceneLogic()
     })
@@ -96,6 +100,8 @@ export default {
         }
         const mobile = getApp().globalData.store.getters.mobile
         const curDate = dayjs().format('YYYY-MM-DD')
+        console.log('统计活动页面详情', mobile, options.channel)
+        getApp().globalData.zcatTrack('统计活动页面详情', mobile, options.channel)
         getApp().globalData.zcatTrack(openid, mobile, curDate)
 
         this.initDiscountBillActivityInfo()
@@ -137,7 +143,7 @@ export default {
     applyDiscountBillActivity() {
       applyDiscountBillActivityApi({}).then(res => {
         if (res.status) {
-          getApp().globalData.zcatTrack(`参与此次活动成功`)
+          getApp().globalData.zcatTrack(`参与此次活动成功`, this.options.channel || '')
           uni.showToast({
             title: '提交成功',
             icon: 'success',
@@ -150,7 +156,7 @@ export default {
             url: '/pagesActivity/freightRecharge/index?from=apply'
           })
         } else {
-          getApp().globalData.zcatTrack(`参与此次活动失败`, res.message)
+          getApp().globalData.zcatTrack(`参与此次活动失败`, this.options.channel || '', res.message)
           this.show(res.message, 'error')
         }
       })
@@ -159,7 +165,7 @@ export default {
       try {
         const res = await cancelDiscountBillActivityApi({})
         if (res.status) {
-          getApp().globalData.zcatTrack(`取消参与该活动`)
+          getApp().globalData.zcatTrack(`取消参与该活动`, this.options.channel || '')
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
             this.getPermission()
@@ -181,7 +187,7 @@ export default {
         confirmColor: '#3B95FA',
         success(res) {
           if (res.confirm) {
-            getApp().globalData.zcatTrack(`参与此次活动`)
+            getApp().globalData.zcatTrack(`参与此次活动`, that.options.channel || '')
             that.applyDiscountBillActivity()
           }
         }
