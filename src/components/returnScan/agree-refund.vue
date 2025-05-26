@@ -383,6 +383,9 @@ export default {
     color: #000a19;
   }
 }
+::v-deep .popup-title {
+  border-bottom: none;
+}
 .image-wrap {
   display: flex;
   justify-content: flex-start;
@@ -416,7 +419,7 @@ export default {
   justify-content: space-between;
   border-top: 1rpx solid rgba(0, 0, 0, 0.08);
   .cancel-btn {
-    border-radius: 44rpx;
+    border-radius: 66rpx;
     box-sizing: border-box;
     border: 2rpx solid #e0e1e3;
     font-size: 32rpx;
@@ -427,7 +430,7 @@ export default {
   }
   .sure-btn {
     width: 327rpx;
-    border-radius: 44rpx;
+    border-radius: 66rpx;
     box-sizing: border-box;
     font-size: 32rpx;
     color: #ffffff;

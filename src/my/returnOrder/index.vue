@@ -112,8 +112,7 @@
         >
           <!-- 扫描状态文字 -->
           <text class="scan-text"
-            >正在扫描<text style="font-weight: 600;">{{ scanUser || '' }}</text
-            >账号下的退货单</text
+            >绑定扫描人：<text style="font-weight: 600;">{{ scanUser || '' }}</text></text
           >
 
           <!-- 清空按钮 -->
@@ -649,7 +648,14 @@ export default {
     batchApprove() {
       const selectedItems = this.getSelectedList()
       if (!selectedItems.length) return
-
+      if (selectedItems.length > 50) {
+        uni.showToast({
+          title: '批量同意退款最多支持50单',
+          icon: 'none'
+        })
+        this.showUniModal = false
+        return
+      }
       const that = this
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       const selectedItemsNew =
@@ -671,14 +677,7 @@ export default {
         })
         return
       }
-      if (selectedItemsNew.length > 20) {
-        uni.showToast({
-          title: '批量同意退款最多支持20单',
-          icon: 'none'
-        })
-        that.showUniModal = false
-        return
-      }
+
       if (selectedItems.length > selectedItemsNew.length) {
         uni.showModal({
           title: '提示',

@@ -91,6 +91,10 @@ export default {
     },
     open() {
       console.log('this.refundData=======', this.refundData)
+      if (this.refundData.length === 1) {
+        const remark = this.refundData[0].aftersaleRemark
+        this.subForm.remark = remark
+      }
       this.$nextTick(() => {
         this.$refs.remarkInfo.open()
       })
