@@ -504,38 +504,34 @@ export default {
     // 验证支付宝钱包和代扣状态，并跳转
     walletCheck(walletRes) {
       let checked = true
-      // 未开通钱包 && 未开通代扣
-      if (!walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
+      if (!walletRes.result.walletStatusOpened) {
         checked = false
-        this.toSceneWallet(walletRes)
-      }
-      // 未开通钱包 &&  已开通代扣（非常规场景）
-      if (!walletRes.result.walletStatusOpened && walletRes.result.withHoldStatusOpened) {
-        checked = false
-        this.toSceneWallet(walletRes)
-      }
-      // 已开通钱包 && 未开通代扣
-      if (walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
-        checked = false
-        this.toPaySignCenter(walletRes)
+        if (walletRes.result.walletStatus === '01') {
+          // 未开通钱包 && 未开通代扣
+          this.toSceneWallet(walletRes)
+        } else if (walletRes.result.walletStatus === '02') {
+          // 已开通钱包 && 未开通代扣、 未开通钱包 &&  已开通代扣（非常规场景）
+          this.toPaySignCenter(walletRes)
+        }
       }
       return checked
     },
     // 跳转场景钱包端签约页面
     toSceneWallet(walletRes) {
-      console.log('-----toSceneWallet:', walletRes.result.walletBindToken)
-      // returnUrl: walletRes.result.withHoldSignUrl
+      console.log('-----toSceneWallet:', walletRes.result.walletSignUrl)
+      // returnUrl: walletRes.result.walletBindToken
       // 跳转场景钱包端签约页面
       SceneWallet.goToSign({
         bizScene: 'INNER_SCENE_WALLET',
-        bindToken: walletRes.result.walletBindToken
+        bindToken: walletRes.result.walletSignUrl
       })
     },
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
+      // returnUrl: walletRes.result.withHoldSignUrl
       console.log('----toPaySignCenter:', walletRes)
       my.paySignCenter({
-        signStr: walletRes.result.withHoldSignUrl,
+        signStr: walletRes.result.walletSignUrl,
         success: result => {
           switch (result.resultStatus) {
             case '7000':
