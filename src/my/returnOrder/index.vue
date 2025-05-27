@@ -260,7 +260,7 @@ export default {
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
-      scanInterval: 1800, // 设置3秒间隔
+      scanInterval: 1000, // 设置1.8秒间隔
       torchOn: false,
       marginTop: 128,
       cameraContext: null,
@@ -352,6 +352,10 @@ export default {
     }
   },
   watch: {
+    returnList(val) {
+      const checkedList = val.filter(item => item.checked === true)
+      this.checkedAll = checkedList.length === val.length
+    },
     list: {
       handler(val) {
         if (val.length === 0) {
@@ -587,7 +591,7 @@ export default {
       const that = this
       this.showUniModal = true
       uni.showModal({
-        content: '删除不可恢复, 确认删除吗？',
+        content: '删除不可恢复，确认删除吗？',
         confirmText: '删除',
         success(res) {
           if (res.confirm) {
@@ -647,7 +651,7 @@ export default {
       }
       this.showUniModal = true
       uni.showModal({
-        content: '删除不可恢复，  确认删除吗？',
+        content: '删除不可恢复，确认删除吗？',
         cancelText: '取消',
         confirmText: '删除',
         confirmColor: '#006AFF',
@@ -968,15 +972,13 @@ export default {
       if (this.isScanning || now - this.lastScanTime < this.scanInterval) {
         return
       }
-
-      // 获取扫描结果
-      const code = e.detail.result
-      if (!this.validateCode(code)) return
+      // 上锁防止重复处理
+      this.isScanning = true
+      this.lastScanTime = now
       try {
-        // 上锁防止重复处理
-        this.isScanning = true
-        this.lastScanTime = now
-
+        // 获取扫描结果
+        const code = e.detail.result
+        if (!this.validateCode(code)) return
         this.queryData(code)
       } catch (err) {
         console.log(err, '失败')
