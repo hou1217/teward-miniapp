@@ -1,7 +1,7 @@
 <template>
   <view class="panel">
     <view class="box">
-      <view class="payable-tip">预计5分钟到账，到账成功会短信通知您</view>
+      <view v-if="obj && obj.status === 2" class="payable-tip">预计5分钟到账，到账成功会短信通知您</view>
       <view
         class="payable-right"
         :class="{ active: obj && obj.status === 1 }"

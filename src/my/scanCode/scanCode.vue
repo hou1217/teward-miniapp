@@ -481,13 +481,16 @@ export default {
         })
         uni.hideLoading()
         if (walletRes.result) {
+          console.log('---getAliWalletSignUrl1')
           // this.authCode = res.authCode
           const checked = await that.walletCheck(walletRes)
           if (!checked) {
+            console.log('---getAliWalletSignUrl6')
             that.showNotCommonAplayAccount = false
             uni.hideLoading()
             return
           }
+          console.log('---getAliWalletSignUrl7')
           that.showNotCommonAplayAccount = false
           that.showSiteAplayAccountWalletOpen = true
         } else {
@@ -505,6 +508,7 @@ export default {
     walletCheck(walletRes) {
       let checked = true
       if (!walletRes.result.walletStatusOpened) {
+        console.log('---getAliWalletSignUrl3', walletRes)
         checked = false
         if (walletRes.result.walletStatus === '01') {
           // 未开通钱包 && 未开通代扣
@@ -533,6 +537,10 @@ export default {
       my.paySignCenter({
         signStr: walletRes.result.walletSignUrl,
         success: result => {
+          my.alert({
+            title: 'success',
+            content: JSON.stringify(result)
+          })
           switch (result.resultStatus) {
             case '7000':
               showTip('开通成功！', '', 2000)
@@ -544,7 +552,11 @@ export default {
               break
           }
         },
-        fail: () => {
+        fail: err => {
+          my.alert({
+            title: 'failed',
+            content: JSON.stringify(err)
+          })
           showTip('开通失败，请重试！', '', 2000)
         }
       })
