@@ -397,7 +397,8 @@ export default {
         normal.zhangdan,
         normal.chakuaidi,
         normal.moban,
-        normal.tifa
+        normal.tifa,
+        normal.tuihuosaomiao
       ]
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
