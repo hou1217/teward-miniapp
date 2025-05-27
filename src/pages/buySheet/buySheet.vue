@@ -457,8 +457,8 @@ export default {
               // result.payTypeList[0].extend = { aliPayHeadquartersWalletOpen: true }
               // result.siteRechargeMode = 1
               // // result.maxBuyCount = 8010
-              // // result.maxBuyCount = 50
-              // result.supportHeadquartersRecharge = false
+              // result.siteAmount = 50
+              // result.supportHeadquartersRecharge = true
               // result.overdraftSiteAmount = false
               // 储存报价数据
               this.SET_PAY_PRICE_SITE(result)

@@ -197,7 +197,7 @@
                   ((([2, 4, 6].includes(showWhichRechangeMode.mode) ||
                     ([1, 3].includes(showWhichRechangeMode.mode) &&
                       !isSiteWalletOpen &&
-                      item.payType === PAY_TYPE_CHANNEL.WEIXIN)) &&
+                      item.payType === PAY_TYPE_CHANNEL.ALIPAY)) &&
                     payPriceSite.settlementMode === PAY_TYPE.SPOT) ||
                     payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY)
               "
