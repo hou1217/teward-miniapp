@@ -21,7 +21,11 @@
     }
   }
 }
-
+.fail-dialog {
+  .content {
+    padding: 0 !important;
+  }
+}
 
 .cus-btn-press.hover {
   &::before {
