@@ -30,9 +30,8 @@
               <view class="record-item-name">
                 <view class="record-item-name-header">
                   <view class="flex-c titles"
-                    ><text
-                      >{{ item.flowTypeDesc }} <text v-if="item.note">（{{ item.note || '' }}）</text></text
-                    >
+                    ><text>{{ item.flowTypeDesc }}</text>
+                    <text class="pickUp fail"> 提现中</text>
                     <image
                       v-if="item.flowType === 6 && item.isShowDetail"
                       class="more-detail-icon"
@@ -40,7 +39,7 @@
                       @tap="lookDetail(item)"
                     ></image
                   ></view>
-                  <view class="moneywraper">
+                  <view class="moneywraper" :class="item.inexTypeFlag === '+' && 'add'">
                     <text>{{ item.inexTypeFlag }} </text>
                     <text>{{ item.changeMoney }}</text>
                   </view>
@@ -55,6 +54,7 @@
                   </view>
                   <view>{{ item.statusDesc || '' }}</view>
                 </view>
+                <view class="failReason">dsfdsfds</view>
               </view>
             </view>
           </view>
