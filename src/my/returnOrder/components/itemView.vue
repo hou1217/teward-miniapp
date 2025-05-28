@@ -59,12 +59,8 @@
 
       <!-- 文字信息 -->
       <view class="text-info">
-        <view class="product-name">{{
-          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 17
-            ? item.aftersaleGoodsList[0].title.slice(0, 17) + '...'
-            : item.aftersaleGoodsList[0].title
-        }}</view>
-        <view class="meta-info">
+        <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
+        <view v-if="item.aftersaleGoodsList.length" class="meta-info">
           <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
@@ -72,7 +68,7 @@
     </view>
 
     <!-- 底部操作栏 -->
-    <view class="action-bar">
+    <view v-if="item.aftersaleId" class="action-bar">
       <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
       <view class="flexRow">
         <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
@@ -89,6 +85,14 @@
 import { PLATFORM_BTN_OPTIONS } from '../constant'
 
 export default {
+  filters: {
+    goodName(val) {
+      if (val.length) {
+        return val && val[0].title && val[0].title.length > 17 ? `${val[0].title.slice(0, 17)}...` : val[0].title
+      }
+      return '未知商品'
+    }
+  },
   props: {
     item: {
       type: Object,

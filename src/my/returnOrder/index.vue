@@ -265,7 +265,7 @@ export default {
       marginTop: 128,
       cameraContext: null,
       flash: 'off',
-      aftersaleId: '',
+      rsOrderId: '',
       curPlatform: 'all',
       bottom: '128rpx',
       goods: {},
@@ -424,8 +424,6 @@ export default {
         }
       })
     },
-    touchmove(e) {},
-    detailScroll(e) {},
     closeRemarkInfo() {
       this.remarkModalVisible = false
     },
@@ -799,7 +797,6 @@ export default {
           return item
         }
       })
-      // return newList
     },
     handlePlay(scene) {
       console.log('开始播放:', scene)
@@ -853,21 +850,14 @@ export default {
       // 同步全局数据
     },
 
-    // 数据同步方法计算allList
-    syncAllListData() {
-      const newList = this.list.length ? this.list.reverse() : []
-      this.allList = newList.reduce((acc, cur) => {
-        return [...acc, ...cur.data].reverse()
-      }, [])
-    },
     checkedAllPlatData(data) {
-      const selectedaftersaleIds = data.aftersaleId
+      const selectedrsOrderIds = data.rsOrderId
       const newData = this.allList.map(item => {
         return {
           ...item,
 
           // 3. 根据是否在选中数组中更新checked状态
-          checked: selectedaftersaleIds === item.aftersaleId ? !item.checked : item.checked
+          checked: selectedrsOrderIds === item.rsOrderId ? !item.checked : item.checked
         }
       })
       this.allList = newData
@@ -878,7 +868,7 @@ export default {
         this.checkedAllPlatData(data)
         return
       }
-      const selectedaftersaleIds = data.aftersaleId
+      const selectedrsOrderIds = data.rsOrderId
       const currentPlatform = this.list.find(item => item.platformId === this.curPlatform)
 
       if (!currentPlatform) return
@@ -887,7 +877,7 @@ export default {
           ...item,
 
           // 3. 根据是否在选中数组中更新checked状态
-          checked: selectedaftersaleIds === item.aftersaleId ? !item.checked : item.checked
+          checked: selectedrsOrderIds === item.rsOrderId ? !item.checked : item.checked
         }
       })
       // 4. 使用Vue.set确保响应式更新
@@ -924,19 +914,23 @@ export default {
         this.PLATFORM_LOGO_OPTIONS[data.platformId] ||
         'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
       data.platformLogo = platformLogo
-      if (index === -1) {
-        const newPlatfm = {
-          platformId: data.platformId,
-          platformName: data.platformName,
-          platformLogo,
-          data: [data]
+      if (data.platformId) {
+        if (index === -1) {
+          const newPlatfm = {
+            platformId: data.platformId,
+            platformName: data.platformName,
+            platformLogo,
+            data: [data]
+          }
+          this.list.push(newPlatfm)
+        } else {
+          const newList = [data, ...this.list[index].data]
+          this.$set(this.list[index], 'data', newList)
         }
-        this.list.push(newPlatfm)
+        this.allList.unshift(data)
       } else {
-        const newList = [data, ...this.list[index].data]
-        this.$set(this.list[index], 'data', newList)
+        this.allList.unshift(data)
       }
-      this.allList.unshift(data)
     },
     isExistFn(code) {
       const isExist = this.allList.find(item => item.rsOrderId === code)
@@ -1036,7 +1030,6 @@ export default {
       //   list = uni.getStorageSync('tempList')
       // }
       // this.list = list || []
-      this.syncAllListData()
     },
     calculateContentHeight() {
       const systemInfo = uni.getSystemInfoSync()
