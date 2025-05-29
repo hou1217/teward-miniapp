@@ -3,15 +3,23 @@
     <view v-if="loginStauts" class="loading">
       <image src="https://fscdn.zto.com/fs41/M09/DC/A9/CgRRbWTLFqWAbCwkAAWzKcBVCr8244.gif" />
       <view
-        v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showNotCommonAplayAccount"
+        v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpened"
         class="loadingtext"
-        >当前支付宝账号与网点维护的支付宝收款账号不是同一个，请使用审核通过的的支付宝账号扫码开通钱包</view
+        >当前支付宝账号已开通过钱包，请勿重复开通</view
       >
       <view
-        v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpen"
+        v-else-if="
+          query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpen
+        "
         class="loadingtext"
         >网点钱包开通成功，请至神州面单报价设置-收款账号设置页面，开启直链充值并设置充值模式</view
       >
+      <view
+        v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showNotCommonAplayAccount"
+        class="loadingtext"
+        >当前支付宝账号与网点维护的支付宝收款账号不同，请使用审核通过的的支付宝账号扫码开通钱包</view
+      >
+      <view v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)" class="loadingtext"></view>
       <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
     </view>
     <view v-if="!loginStauts" class="login">
@@ -52,7 +60,9 @@ export default {
       marketingSite: false, // 市场部扫码进来的如果true只允许支付宝扫码去充值页，其他留在当前页
       query: null,
       showNotCommonAplayAccount: false,
-      showSiteAplayAccountWalletOpen: false
+      showSiteAplayAccountWalletOpen: false,
+      showSiteAplayAccountWalletOpened: false,
+      isHasOpen: true
     }
   },
   onLoad(query) {
@@ -75,6 +85,9 @@ export default {
       app.globalData.query.custAccount &&
       app.globalData.query.siteCode
     ) {
+      uni.setNavigationBarTitle({
+        title: '开通钱包'
+      })
       // 外链接进来 其他小程序进来
       console.log('------scanCode3:', app.globalData.query)
       this.query = JSON.parse(JSON.stringify(app.globalData.query))
@@ -100,6 +113,9 @@ export default {
       app.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码进来总次数')
       const qrQuery = parseUrlParams(q)
       if (qrQuery && qrQuery.custAccount && qrQuery.siteCode && qrQuery.source) {
+        uni.setNavigationBarTitle({
+          title: '开通钱包'
+        })
         // 外链接进来 其他小程序进来
         this.query = JSON.parse(JSON.stringify(qrQuery))
         app.globalData.query = {}
@@ -469,6 +485,7 @@ export default {
     getAliWalletSignUrl() {
       console.log('-----getAliWalletSignUrl0')
       const that = this
+      that.showSiteAplayAccountWalletOpened = false
       that.showSiteAplayAccountWalletOpen = false
       that.showNotCommonAplayAccount = false
       uni.showLoading()
@@ -480,6 +497,7 @@ export default {
           authCode: res.authCode
         })
         uni.hideLoading()
+        console.log('---getAliWalletSignUrl11:', walletRes)
         if (walletRes.result) {
           console.log('---getAliWalletSignUrl1')
           // this.authCode = res.authCode
@@ -487,19 +505,28 @@ export default {
           if (!checked) {
             console.log('---getAliWalletSignUrl6')
             that.showNotCommonAplayAccount = false
+            that.isHasOpen = false
             uni.hideLoading()
             return
           }
           console.log('---getAliWalletSignUrl7')
           that.showNotCommonAplayAccount = false
-          that.showSiteAplayAccountWalletOpen = true
+          if (that.isHasOpen) {
+            that.showSiteAplayAccountWalletOpened = true
+            that.showSiteAplayAccountWalletOpen = false
+          } else {
+            that.showSiteAplayAccountWalletOpened = false
+            that.showSiteAplayAccountWalletOpen = true
+          }
         } else {
           // if (walletRes.statusCode === 132 || walletRes.statusCode === '132') {
           //   that.showNotCommonAplayAccount = true
           //   return
           // }
-          that.showNotCommonAplayAccount = true
+
           that.showSiteAplayAccountWalletOpen = false
+          that.showSiteAplayAccountWalletOpened = false
+          that.showNotCommonAplayAccount = true
           showTip(walletRes.message || '网络错误，请刷新重试', '', 2000)
         }
       })
@@ -537,10 +564,10 @@ export default {
       my.paySignCenter({
         signStr: walletRes.result.walletSignUrl,
         success: result => {
-          my.alert({
-            title: 'success',
-            content: JSON.stringify(result)
-          })
+          // my.alert({
+          //   title: 'success',
+          //   content: JSON.stringify(result)
+          // })
           switch (result.resultStatus) {
             case '7000':
               showTip('开通成功！', '', 2000)
@@ -553,10 +580,10 @@ export default {
           }
         },
         fail: err => {
-          my.alert({
-            title: 'failed',
-            content: JSON.stringify(err)
-          })
+          // my.alert({
+          //   title: 'failed',
+          //   content: JSON.stringify(err)
+          // })
           showTip('开通失败，请重试！', '', 2000)
         }
       })
