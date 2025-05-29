@@ -553,5 +553,15 @@ export default [
       navigationBarTitleText: '服务条款及隐私政策',
       enablePullDownRefresh: false
     }
+  },
+  {
+    path: 'returnOrder/index',
+    style: {
+      enablePullDownRefresh: false,
+      disableScroll: true,
+      navigationBarBackgroundColor: '#FFF',
+      navigationBarTextStyle: 'black',
+      navigationStyle: 'custom' // 关键配置
+    }
   }
 ]
