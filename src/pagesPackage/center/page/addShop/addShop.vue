@@ -3,14 +3,19 @@
     <view class="bg-view"></view>
     <view class="content">
       <view class="info">
-        <view>中通快递管家支持十几家电商平台，店铺授权后自动同步订单，打单更高效！我们支持：多店合并打单、批量打印发货、智能拆合单、面单共享、分销代发、高效筛单、物流预警、快递对账、退款提醒、自主充单号、自动售后等功能，助您高效打单发货，提升店铺运营效率！快来试试吧</view>
+        <view
+          >中通快递管家支持十几家电商平台，店铺授权后自动同步订单，打单更高效！我们支持：多店合并打单、批量打印发货、智能拆合单、面单共享、分销代发、高效筛单、物流预警、快递对账、退款提醒、自主充单号、自动售后等功能，助您高效打单发货，提升店铺运营效率！快来试试吧</view
+        >
       </view>
       <view v-for="(item, index) in extendShop" :key="index" class="center2-content" @tap="shopInstruction(item)">
         <view class="shopInfo">
           <image class="shopLogo" :src="item.shopLogoForApp"></image>
           <view class="shopDetail">
             <view class="shopName">{{ item.paltformName }}</view>
-            <view><text class="tag red" v-if="!!item.renewDiscountDesc">{{ item.renewDiscountDesc }}</text><text class="tag yellow" v-if="!!item.subscriptionDesc">{{ item.subscriptionDesc }}</text></view>
+            <view
+              ><text v-if="!!item.renewDiscountDesc" class="tag red">{{ item.renewDiscountDesc }}</text
+              ><text v-if="!!item.subscriptionDesc" class="tag yellow">{{ item.subscriptionDesc }}</text></view
+            >
           </view>
         </view>
 
@@ -19,17 +24,30 @@
           <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
         </view>
       </view>
-      <view class="expand-arrow" v-if="hideShop.length" @tap="handlerExpandShop">更多平台 <image src="https://fscdn.zto.com/fs41/M01/A8/64/CgRReWc9nHmAcTSNAAABVzU4zcA189.png" :class="['arrow',show ? 'transform' : '']"/></view>
+      <view v-if="hideShop.length" class="expand-arrow" @tap="handlerExpandShop"
+        >更多平台
+        <image
+          src="https://fscdn.zto.com/fs41/M01/A8/64/CgRReWc9nHmAcTSNAAABVzU4zcA189.png"
+          :class="['arrow', show ? 'transform' : '']"
+      /></view>
       <view v-if="!show" class="hideShopLogo" @tap="handlerExpandShop">
-        <image class="shopLogo" v-for="(item, index) in hideShop" :key="index" :src="item.shopLogoForApp"></image>
+        <image v-for="(item, index) in hideShop" :key="index" class="shopLogo" :src="item.shopLogoForApp"></image>
       </view>
       <view v-if="show">
-        <view v-for="(item, index) in hideShop" :key="index" class="center2-content" @tap="shopInstruction(item)" >
+        <view v-for="(item, index) in hideShop" :key="index" class="center2-content" @tap="shopInstruction(item)">
           <view class="shopInfo">
             <image class="shopLogo" :src="item.shopLogoForApp"></image>
             <view class="shopDetail">
               <view class="shopName">{{ item.paltformName }}</view>
-              <view><text class="tag red" v-if="!!item.renewDiscountDesc">{{ item.renewDiscountDesc }}</text><text class="tag yellow" v-if="!!item.subscriptionDesc">{{ item.subscriptionDesc }}</text><text :class="['tag', item.paltformId === 'TaoBaoAgent' ? 'yellow' : 'blue']" v-if="!!item.freeDesc && (item.freeDesc.length <= 2 || item.paltformId === 'TaoBaoAgent')">{{ item.freeDesc }}</text></view>
+              <view
+                ><text v-if="!!item.renewDiscountDesc" class="tag red">{{ item.renewDiscountDesc }}</text
+                ><text v-if="!!item.subscriptionDesc" class="tag yellow">{{ item.subscriptionDesc }}</text
+                ><text
+                  v-if="!!item.freeDesc && (item.freeDesc.length <= 2 || item.paltformId === 'TaoBaoAgent')"
+                  :class="['tag', item.paltformId === 'TaoBaoAgent' ? 'yellow' : 'blue']"
+                  >{{ item.freeDesc }}</text
+                ></view
+              >
             </view>
           </view>
 
@@ -48,6 +66,7 @@
 // pagesPackage/center/page/addShop/addShop.js
 import { getShopsBaseInfoApi } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+
 const EXPANDED_SHOP = ['TaoBao', 'Pdd', 'LuBan', 'Jd', 'KuaiShou', 'ShiPinHao', 'YouZan', 'ALi1688']
 const app = getApp()
 
@@ -151,8 +170,8 @@ export default {
    * 生命周期函数--监听页面加载
    */
   async onLoad(options) {
-    console.log("添加店铺onLoad======", options)
-   
+    console.log('添加店铺onLoad======', options)
+
     this.getShopList()
     if (options && options.scene === 'shortLink') {
       this.$nextTick(() => {
@@ -169,16 +188,16 @@ export default {
         if (res.status) {
           this.shopList = res.result
           if (res.result && res.result.length) {
-          this.extendShop = []
-          this.hideShop = []
-          res.result.forEach(item => {
-            if (EXPANDED_SHOP.find(i => i === item.paltformId)) {
-              this.extendShop.push(item)
-            } else {
-              this.hideShop.push(item)
-            }
-          })
-        }
+            this.extendShop = []
+            this.hideShop = []
+            res.result.forEach(item => {
+              if (EXPANDED_SHOP.find(i => i === item.paltformId)) {
+                this.extendShop.push(item)
+              } else {
+                this.hideShop.push(item)
+              }
+            })
+          }
         } else {
           uni.showToast({
             title: res.message,
@@ -217,7 +236,7 @@ export default {
 
 .bg-view {
   height: 631rpx;
-  background: linear-gradient(248deg, #F8ECEC 0%, #E9F8FF 67%);
+  background: linear-gradient(248deg, #f8ecec 0%, #e9f8ff 67%);
 }
 
 .container {
@@ -257,18 +276,18 @@ export default {
   margin-right: 15rpx;
 
   &.red {
-    background-color: #FDEAEB;
-    color: #EB2A33;
+    background-color: #fdeaeb;
+    color: #eb2a33;
   }
 
   &.yellow {
-    background-color: #FFF5E6;
-    color: #FF9900;
+    background-color: #fff5e6;
+    color: #ff9900;
   }
 
   &.blue {
-    background-color: #E6F0FF;
-    color: #006AFF;
+    background-color: #e6f0ff;
+    color: #006aff;
   }
 }
 
@@ -284,7 +303,7 @@ export default {
 .shopName {
   font-size: 28rpx;
   color: #333;
-  
+
   font-weight: 500;
 }
 
@@ -308,7 +327,7 @@ export default {
 
 .info {
   padding: 20rpx;
-  color: #232B3A;
+  color: #232b3a;
   font-size: 28rpx;
   line-height: 33rpx;
   background-color: #ffffff;
@@ -325,8 +344,8 @@ export default {
   margin: 32rpx 0;
 
   .transform {
-    -webkit-transform: rotate(180deg);  /* Safari/旧版Chrome */
-    -ms-transform: rotate(180deg);      /* IE9 */
+    -webkit-transform: rotate(180deg); /* Safari/旧版Chrome */
+    -ms-transform: rotate(180deg); /* IE9 */
     transform: rotate(180deg);
   }
 }
