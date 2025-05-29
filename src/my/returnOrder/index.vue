@@ -56,7 +56,7 @@
       :class="showOrderModal ? 'all' : ''"
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
-      <empty v-if="isBindShop && list.length == 0" :scanMan="scanUser"></empty>
+      <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
         <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="onClickExpend">
@@ -93,7 +93,7 @@
           <view style="padding-bottom: 420rpx" class="order-list-view">
             <item-view
               v-for="(item, index) in returnList"
-              :key="index"
+              :key="item.rsOrderId"
               :item="item"
               :curPlatform="curPlatform"
               @onChecked="onCheckboxChange"
@@ -106,7 +106,7 @@
         </scroll-view>
         <!-- 底部操作 -->
         <view
-          v-if="footerBtns.includes('clear') && !!list.length"
+          v-if="footerBtns.includes('clear') && !!allList.length"
           class="bottom-action-bar"
           :style="{ height: CLEAR_HEIGHT + 'rpx' }"
         >
@@ -120,7 +120,7 @@
             <text>删除</text>
           </view>
         </view>
-        <view v-if="list.length" class="footer">
+        <view v-if="allList.length" class="footer">
           <view class="checked-all" @click="onCheckedAll(item)">
             <image
               class="checked-icon"
@@ -188,14 +188,13 @@
 </template>
 
 <script>
-import { saveOrderApi, bindQrApi, getBindQrApi, approveRefundApi, rejectRefundApi } from '@/api/orderWay/orderWay'
+import { saveOrderApi, bindQrApi, getBindQrApi } from '@/api/orderWay/orderWay'
 import customTop from './components/custom-top'
 import empty from './components/empty'
 import bindShop from './components/bindShop'
 import { PLATFORM_BTN_OPTIONS, PLATFORM_LOGO_OPTIONS } from './constant'
 import itemView from './components/itemView'
 import audioPlayer from './components/audio-player'
-import cutomModal from './components/customModal.vue'
 import searchOrderModal from './components/searchOrderModal.vue'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import goodListModal from './components/goodListModal.vue'
@@ -224,7 +223,6 @@ export default {
     bindShop,
     itemView,
     audioPlayer,
-    cutomModal,
     searchOrderModal,
     PrivacyPop,
     goodListModal
@@ -260,12 +258,12 @@ export default {
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
-      scanInterval: 1800, // 设置3秒间隔
+      scanInterval: 1000, // 设置1.8秒间隔
       torchOn: false,
       marginTop: 128,
       cameraContext: null,
       flash: 'off',
-      aftersaleId: '',
+      rsOrderId: '',
       curPlatform: 'all',
       bottom: '128rpx',
       goods: {},
@@ -352,6 +350,10 @@ export default {
     }
   },
   watch: {
+    returnList(val) {
+      const checkedList = val.filter(item => item.checked === true)
+      this.checkedAll = checkedList.length === val.length
+    },
     list: {
       handler(val) {
         if (val.length === 0) {
@@ -400,7 +402,7 @@ export default {
     }
   },
   onHide() {
-    this.saveData()
+    // this.saveData()
   },
   onUnload() {
     // 页面卸载时清空数据
@@ -420,8 +422,6 @@ export default {
         }
       })
     },
-    touchmove(e) {},
-    detailScroll(e) {},
     closeRemarkInfo() {
       this.remarkModalVisible = false
     },
@@ -440,39 +440,6 @@ export default {
     },
     onClickExpend() {
       this.showOrderModal = !this.showOrderModal
-    },
-    moveStart(e) {
-      this.startY = e.changedTouches[0].clientY
-    },
-    moveEnd(e) {
-      if (!this.list.length) return
-      if (this.startY - e.changedTouches[0].clientY > 20) {
-        //    this.showOrderModal = true
-      } else if (e.changedTouches[0].clientY - this.startY > 20) {
-        const systemInfo = uni.getSystemInfoSync()
-        const sHeight = systemInfo.screenHeight
-        uni
-          .createSelectorQuery()
-          .in(this)
-          .select('.custom-modal')
-          .boundingClientRect(data => {
-            console.log(`得到布局位置信息${JSON.stringify(data)}`, this.startY)
-            console.log(`节点离页面顶部的距离为${data.top}`, sHeight * 0.1)
-            if (data.top === this.marginTop / 2) {
-              //   this.showOrderModal = false
-            }
-          })
-          .exec()
-      }
-    },
-    detailLower(e) {
-      console.log('lower')
-      console.log(e)
-    },
-    hiddenMoreDetail(e) {
-      console.log('hidden')
-      console.log(e)
-      this.showOrderModal = false
     },
 
     async queryData(code) {
@@ -587,7 +554,7 @@ export default {
       const that = this
       this.showUniModal = true
       uni.showModal({
-        content: '删除不可恢复, 确认删除吗？',
+        content: '删除不可恢复，确认删除吗？',
         confirmText: '删除',
         success(res) {
           if (res.confirm) {
@@ -647,7 +614,7 @@ export default {
       }
       this.showUniModal = true
       uni.showModal({
-        content: '删除不可恢复，  确认删除吗？',
+        content: '删除不可恢复，确认删除吗？',
         cancelText: '取消',
         confirmText: '删除',
         confirmColor: '#006AFF',
@@ -708,23 +675,20 @@ export default {
         return
       }
       if (selectedItems.length > selectedItemsNew.length) {
-        uni.showModal({
+        const modalRes = await uni.showModal({
           title: '提示',
           content: `系统已过滤淘宝、1688、快手平台以及售后状态不支持同意退款售后单，已剔除${selectedItems.length -
             selectedItemsNew.length}单，剩余${selectedItemsNew.length}单`,
           cancelText: '取消',
-          confirmText: '继续处理',
-          success(res) {
-            if (res.confirm) {
-              // 弹出批量同意退款弹窗
-              that.onClickRefund(selectedItemsNew)
-            } else {
-              that.refundList = []
-              that.refundModalVisible = false
-            }
-            that.showUniModal = false
-          }
+          confirmText: '继续处理'
         })
+        if (modalRes && modalRes[1] && modalRes[1].confirm) {
+          this.onClickRefund(selectedItemsNew)
+        } else {
+          this.refundList = []
+          this.refundModalVisible = false
+        }
+        this.showUniModal = false
       } else {
         this.onClickRefund(selectedItemsNew)
         this.showUniModal = false
@@ -795,7 +759,6 @@ export default {
           return item
         }
       })
-      // return newList
     },
     handlePlay(scene) {
       console.log('开始播放:', scene)
@@ -849,21 +812,14 @@ export default {
       // 同步全局数据
     },
 
-    // 数据同步方法计算allList
-    syncAllListData() {
-      const newList = this.list.length ? this.list.reverse() : []
-      this.allList = newList.reduce((acc, cur) => {
-        return [...acc, ...cur.data].reverse()
-      }, [])
-    },
     checkedAllPlatData(data) {
-      const selectedaftersaleIds = data.aftersaleId
+      const selectedrsOrderIds = data.rsOrderId
       const newData = this.allList.map(item => {
         return {
           ...item,
 
           // 3. 根据是否在选中数组中更新checked状态
-          checked: selectedaftersaleIds === item.aftersaleId ? !item.checked : item.checked
+          checked: selectedrsOrderIds === item.rsOrderId ? !item.checked : item.checked
         }
       })
       this.allList = newData
@@ -874,7 +830,7 @@ export default {
         this.checkedAllPlatData(data)
         return
       }
-      const selectedaftersaleIds = data.aftersaleId
+      const selectedrsOrderIds = data.rsOrderId
       const currentPlatform = this.list.find(item => item.platformId === this.curPlatform)
 
       if (!currentPlatform) return
@@ -883,7 +839,7 @@ export default {
           ...item,
 
           // 3. 根据是否在选中数组中更新checked状态
-          checked: selectedaftersaleIds === item.aftersaleId ? !item.checked : item.checked
+          checked: selectedrsOrderIds === item.rsOrderId ? !item.checked : item.checked
         }
       })
       // 4. 使用Vue.set确保响应式更新
@@ -920,19 +876,24 @@ export default {
         this.PLATFORM_LOGO_OPTIONS[data.platformId] ||
         'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
       data.platformLogo = platformLogo
-      if (index === -1) {
-        const newPlatfm = {
-          platformId: data.platformId,
-          platformName: data.platformName,
-          platformLogo,
-          data: [data]
+      if (data.platformId) {
+        if (index === -1) {
+          const newPlatfm = {
+            platformId: data.platformId,
+            platformName: data.platformName,
+            platformLogo,
+            data: [data]
+          }
+          this.list.push(newPlatfm)
+        } else {
+          const newList = [data, ...this.list[index].data]
+          this.$set(this.list[index], 'data', newList)
         }
-        this.list.push(newPlatfm)
+        this.allList.unshift(data)
       } else {
-        const newList = [data, ...this.list[index].data]
-        this.$set(this.list[index], 'data', newList)
+        this.changePlatform({ platformId: 'all' })
+        this.allList.unshift(data)
       }
-      this.allList.unshift(data)
     },
     isExistFn(code) {
       const isExist = this.allList.find(item => item.rsOrderId === code)
@@ -968,15 +929,13 @@ export default {
       if (this.isScanning || now - this.lastScanTime < this.scanInterval) {
         return
       }
-
-      // 获取扫描结果
-      const code = e.detail.result
-      if (!this.validateCode(code)) return
+      // 上锁防止重复处理
+      this.isScanning = true
+      this.lastScanTime = now
       try {
-        // 上锁防止重复处理
-        this.isScanning = true
-        this.lastScanTime = now
-
+        // 获取扫描结果
+        const code = e.detail.result
+        if (!this.validateCode(code)) return
         this.queryData(code)
       } catch (err) {
         console.log(err, '失败')
@@ -1034,7 +993,6 @@ export default {
       //   list = uni.getStorageSync('tempList')
       // }
       // this.list = list || []
-      this.syncAllListData()
     },
     calculateContentHeight() {
       const systemInfo = uni.getSystemInfoSync()
@@ -1044,14 +1002,6 @@ export default {
       const percent = this.showOrderModal ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
       this.contentHeight = sHeight * percent - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn)
       console.log(this.contentHeight, 'systemInfo=====')
-      //   uni
-      //     .createSelectorQuery()
-      //     .select('.custom-modal')
-      //     .boundingClientRect(headerRect => {
-      //       const clearBtn = this.footerBtns.includes('clear') ? CLEAR_HEIGHT : 0
-      //       this.contentHeight = headerRect.height - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn + safeAreaHeight + 120)
-      //     })
-      //     .exec()
     },
 
     onCloseGoodModal() {
@@ -1067,7 +1017,7 @@ export default {
     },
     onPageBack(cb) {
       const that = this
-      if (this.list.length) {
+      if (this.allList.length) {
         uni.showModal({
           title: '提示',
           content: '返回后将清空已扫描列表，确认返回吗？',
@@ -1129,16 +1079,6 @@ export default {
     },
     initCamera() {
       this.cameraContext = uni.createCameraContext(this)
-    },
-    // 开始扫码
-    startScan() {
-      this.isScanning = true
-      // 启动扫码监听
-      this.cameraContext.startScan({
-        onlyFromCamera: true, // 仅相机扫码
-        success: () => console.log('扫码已启动'),
-        fail: err => console.error('启动失败:', err)
-      })
     },
 
     // 手动输入防抖
