@@ -188,14 +188,13 @@
 </template>
 
 <script>
-import { saveOrderApi, bindQrApi, getBindQrApi, approveRefundApi, rejectRefundApi } from '@/api/orderWay/orderWay'
+import { saveOrderApi, bindQrApi, getBindQrApi } from '@/api/orderWay/orderWay'
 import customTop from './components/custom-top'
 import empty from './components/empty'
 import bindShop from './components/bindShop'
 import { PLATFORM_BTN_OPTIONS, PLATFORM_LOGO_OPTIONS } from './constant'
 import itemView from './components/itemView'
 import audioPlayer from './components/audio-player'
-import cutomModal from './components/customModal.vue'
 import searchOrderModal from './components/searchOrderModal.vue'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import goodListModal from './components/goodListModal.vue'
@@ -224,7 +223,6 @@ export default {
     bindShop,
     itemView,
     audioPlayer,
-    cutomModal,
     searchOrderModal,
     PrivacyPop,
     goodListModal
@@ -404,7 +402,7 @@ export default {
     }
   },
   onHide() {
-    this.saveData()
+    // this.saveData()
   },
   onUnload() {
     // 页面卸载时清空数据
@@ -442,39 +440,6 @@ export default {
     },
     onClickExpend() {
       this.showOrderModal = !this.showOrderModal
-    },
-    moveStart(e) {
-      this.startY = e.changedTouches[0].clientY
-    },
-    moveEnd(e) {
-      if (!this.list.length) return
-      if (this.startY - e.changedTouches[0].clientY > 20) {
-        //    this.showOrderModal = true
-      } else if (e.changedTouches[0].clientY - this.startY > 20) {
-        const systemInfo = uni.getSystemInfoSync()
-        const sHeight = systemInfo.screenHeight
-        uni
-          .createSelectorQuery()
-          .in(this)
-          .select('.custom-modal')
-          .boundingClientRect(data => {
-            console.log(`得到布局位置信息${JSON.stringify(data)}`, this.startY)
-            console.log(`节点离页面顶部的距离为${data.top}`, sHeight * 0.1)
-            if (data.top === this.marginTop / 2) {
-              //   this.showOrderModal = false
-            }
-          })
-          .exec()
-      }
-    },
-    detailLower(e) {
-      console.log('lower')
-      console.log(e)
-    },
-    hiddenMoreDetail(e) {
-      console.log('hidden')
-      console.log(e)
-      this.showOrderModal = false
     },
 
     async queryData(code) {
@@ -1039,14 +1004,6 @@ export default {
       const percent = this.showOrderModal ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
       this.contentHeight = sHeight * percent - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn)
       console.log(this.contentHeight, 'systemInfo=====')
-      //   uni
-      //     .createSelectorQuery()
-      //     .select('.custom-modal')
-      //     .boundingClientRect(headerRect => {
-      //       const clearBtn = this.footerBtns.includes('clear') ? CLEAR_HEIGHT : 0
-      //       this.contentHeight = headerRect.height - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn + safeAreaHeight + 120)
-      //     })
-      //     .exec()
     },
 
     onCloseGoodModal() {
@@ -1124,16 +1081,6 @@ export default {
     },
     initCamera() {
       this.cameraContext = uni.createCameraContext(this)
-    },
-    // 开始扫码
-    startScan() {
-      this.isScanning = true
-      // 启动扫码监听
-      this.cameraContext.startScan({
-        onlyFromCamera: true, // 仅相机扫码
-        success: () => console.log('扫码已启动'),
-        fail: err => console.error('启动失败:', err)
-      })
     },
 
     // 手动输入防抖
