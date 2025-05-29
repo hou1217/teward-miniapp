@@ -15,13 +15,7 @@
         <text class="serial-number"
           >{{ splitNumber.prefix }}<text class="boldTxt">{{ splitNumber.suffix }}</text></text
         >
-        <image
-          class="plat-logo"
-          :src="
-            item.platformLogo ||
-              'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
-          "
-        />
+        <image v-if="item.platformLogo" class="plat-logo" :src="item.platformLogo" />
       </view>
       <text v-if="item.aftersaleStatusDesc" class="status-tag orange">{{ item.aftersaleStatusDesc }}</text>
       <image
@@ -39,7 +33,7 @@
           :src="
             item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
               ? item.aftersaleGoodsList[0].picPath
-              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6c3d4036f98f4c149ae371e860b9702d.png'
           "
           class="product-thumb"
           mode="aspectFill"
