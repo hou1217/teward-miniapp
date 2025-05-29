@@ -37,7 +37,7 @@
       <view class="picture-container">
         <image
           :src="
-            item.aftersaleGoodsList.length > 0
+            item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
               ? item.aftersaleGoodsList[0].picPath
               : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
           "
@@ -60,7 +60,7 @@
       <!-- 文字信息 -->
       <view class="text-info">
         <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
-        <view v-if="item.aftersaleGoodsList.length" class="meta-info">
+        <view v-if="item.aftersaleGoodsList" class="meta-info">
           <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
@@ -87,7 +87,7 @@ import { PLATFORM_BTN_OPTIONS } from '../constant'
 export default {
   filters: {
     goodName(val) {
-      if (val.length) {
+      if (val && val.length) {
         return val && val[0].title && val[0].title.length > 17 ? `${val[0].title.slice(0, 17)}...` : val[0].title
       }
       return '未知商品'

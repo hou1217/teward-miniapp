@@ -56,7 +56,7 @@
       :class="showOrderModal ? 'all' : ''"
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
-      <empty v-if="isBindShop && list.length == 0" :scanMan="scanUser"></empty>
+      <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
         <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="onClickExpend">
@@ -93,7 +93,7 @@
           <view style="padding-bottom: 420rpx" class="order-list-view">
             <item-view
               v-for="(item, index) in returnList"
-              :key="index"
+              :key="item.rsOrderId"
               :item="item"
               :curPlatform="curPlatform"
               @onChecked="onCheckboxChange"
@@ -106,7 +106,7 @@
         </scroll-view>
         <!-- 底部操作 -->
         <view
-          v-if="footerBtns.includes('clear') && !!list.length"
+          v-if="footerBtns.includes('clear') && !!allList.length"
           class="bottom-action-bar"
           :style="{ height: CLEAR_HEIGHT + 'rpx' }"
         >
@@ -120,7 +120,7 @@
             <text>删除</text>
           </view>
         </view>
-        <view v-if="list.length" class="footer">
+        <view v-if="allList.length" class="footer">
           <view class="checked-all" @click="onCheckedAll(item)">
             <image
               class="checked-icon"
@@ -675,23 +675,20 @@ export default {
         return
       }
       if (selectedItems.length > selectedItemsNew.length) {
-        uni.showModal({
+        const modalRes = await uni.showModal({
           title: '提示',
           content: `系统已过滤淘宝、1688、快手平台以及售后状态不支持同意退款售后单，已剔除${selectedItems.length -
             selectedItemsNew.length}单，剩余${selectedItemsNew.length}单`,
           cancelText: '取消',
-          confirmText: '继续处理',
-          success(res) {
-            if (res.confirm) {
-              // 弹出批量同意退款弹窗
-              that.onClickRefund(selectedItemsNew)
-            } else {
-              that.refundList = []
-              that.refundModalVisible = false
-            }
-            that.showUniModal = false
-          }
+          confirmText: '继续处理'
         })
+        if (modalRes && modalRes[1] && modalRes[1].confirm) {
+          this.onClickRefund(selectedItemsNew)
+        } else {
+          this.refundList = []
+          this.refundModalVisible = false
+        }
+        this.showUniModal = false
       } else {
         this.onClickRefund(selectedItemsNew)
         this.showUniModal = false
@@ -894,6 +891,7 @@ export default {
         }
         this.allList.unshift(data)
       } else {
+        this.changePlatform({ platformId: 'all' })
         this.allList.unshift(data)
       }
     },
@@ -1019,7 +1017,7 @@ export default {
     },
     onPageBack(cb) {
       const that = this
-      if (this.list.length) {
+      if (this.allList.length) {
         uni.showModal({
           title: '提示',
           content: '返回后将清空已扫描列表，确认返回吗？',
