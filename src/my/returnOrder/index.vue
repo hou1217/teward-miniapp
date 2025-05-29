@@ -872,9 +872,7 @@ export default {
     // 添加数据到列表
     addToList(data) {
       const index = this.list.findIndex(item => item.platformId === data.platformId)
-      const platformLogo =
-        this.PLATFORM_LOGO_OPTIONS[data.platformId] ||
-        'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+      const platformLogo = this.PLATFORM_LOGO_OPTIONS[data.platformId]
       data.platformLogo = platformLogo
       if (data.platformId) {
         if (index === -1) {
