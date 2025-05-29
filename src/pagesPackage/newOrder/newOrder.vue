@@ -14,7 +14,9 @@
         <view class="recommand-sender-wrap" @tap="chooseNewSender">
           <view class="recommand-tips">检测到有新增/编辑的地址，点击使用</view>
           <view class="recommand-sender-info">{{ newSend.name }} {{ newSend.phone }}</view>
-          <view class="recommand-sender-address">{{ newSend.address }}</view>
+          <view class="recommand-sender-address"
+            >{{ newSend.province }}{{ newSend.city }}{{ newSend.district }}{{ newSend.address }}</view
+          >
           <image
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/close-text.png"
             class="recommand-close-image"
