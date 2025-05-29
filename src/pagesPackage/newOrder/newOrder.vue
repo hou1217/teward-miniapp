@@ -13,8 +13,8 @@
       <view v-if="newSenderVisible" class="recommand-sender">
         <view class="recommand-sender-wrap" @tap="chooseNewSender">
           <view class="recommand-tips">检测到有新增/编辑的地址，点击使用</view>
-          <view class="recommand-sender-info">张思源 15000590493</view>
-          <view class="recommand-sender-address">上海市青浦区华新镇华南某某某小区555号B栋</view>
+          <view class="recommand-sender-info">{{ newSend.name }} {{ newSend.phone }}</view>
+          <view class="recommand-sender-address">{{ newSend.address }}</view>
           <image
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/close-text.png"
             class="recommand-close-image"
@@ -353,7 +353,7 @@ import {
   getEorderSetting,
   cloudPrintScan
 } from '@/utils/service'
-import { addOrderMiniNew, selectOrderInfoV2, queryEleNoForPrintApi } from '@/api/print/print'
+import { addOrderMiniNew, selectOrderInfoV2, queryEleNoForPrintApi, senderAddressMatchApi } from '@/api/print/print'
 import { getCustomerUserInfo } from '@/api/userInfo'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
@@ -654,6 +654,7 @@ export default {
         // 获取默认寄件人
         this.getDefaultSendAddress()
       }
+      this.getSenderAddressMatch()
     }
   },
   /**
@@ -712,6 +713,20 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    getSenderAddressMatch() {
+      senderAddressMatchApi({}).then(res => {
+        if (res.status) {
+          if (res.result && res.result.id) {
+            this.newSend = res.result
+            this.newSenderVisible = true
+          } else {
+            this.newSenderVisible = false
+          }
+        } else {
+          this.newSenderVisible = false
+        }
+      })
+    },
     chooseNewSender() {
       this.send = this.newSend
       this.newSenderVisible = false
