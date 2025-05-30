@@ -207,11 +207,13 @@ export default {
         // 转发结束之后的回调（转发成不成功都会执行）
       }
     } // 来自页面内的按钮的转发
-
     if (options.from == 'button') {
       var data = options.target.dataset.text // 上方data-id=shareBtn设置的值
       // 此处可以修改 shareObj 中的内容
-      shareObj.title = data.billCode ? `运单号：${data.billCode}` : '中通快递管家'
+      shareObj.title = `运单号：${data.billCode || '暂无'} 【${data.sender.sendProvince} ${this.maskedName(
+        data.sender.sendMan
+      )}】寄给【${data.receiver.recProvince} ${this.maskedName(data.receiver.recMan)}】`
+      // data.billCode ? `运单号：${data.billCode}` : '中通快递管家'
       shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode}&expressNo=${
         data.expressNo
       }&phone=${data.sendMobile || data.recMobile}`
@@ -229,6 +231,13 @@ export default {
     }
   },
   methods: {
+    maskedName(data) {
+      if (!data) return ''
+      const length = data.length
+      if (length <= 1) return data // 如果名字长度小于等于2，则直接返回
+      if (length === 2) return `${data.substring(0, 1)}*`
+      return `${data.substring(0, 1)}*${data.substring(length - 1)}` // 返回前两个字符和后面用*替换的部分
+    },
     refreshIncrement() {
       this.selectIncrement = uni.getStorageSync('selectIncrement') || []
     },
