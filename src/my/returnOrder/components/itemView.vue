@@ -15,13 +15,7 @@
         <text class="serial-number"
           >{{ splitNumber.prefix }}<text class="boldTxt">{{ splitNumber.suffix }}</text></text
         >
-        <image
-          class="plat-logo"
-          :src="
-            item.platformLogo ||
-              'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
-          "
-        />
+        <image v-if="item.platformLogo" class="plat-logo" :src="item.platformLogo" />
       </view>
       <text v-if="item.aftersaleStatusDesc" class="status-tag orange">{{ item.aftersaleStatusDesc }}</text>
       <image
@@ -37,9 +31,9 @@
       <view class="picture-container">
         <image
           :src="
-            item.aftersaleGoodsList.length > 0
+            item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
               ? item.aftersaleGoodsList[0].picPath
-              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d4cd107c24b94a829a53277fac252679.png'
+              : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6c3d4036f98f4c149ae371e860b9702d.png'
           "
           class="product-thumb"
           mode="aspectFill"
@@ -59,12 +53,8 @@
 
       <!-- 文字信息 -->
       <view class="text-info">
-        <view class="product-name">{{
-          item.aftersaleGoodsList && item.aftersaleGoodsList[0].title && item.aftersaleGoodsList[0].title.length > 17
-            ? item.aftersaleGoodsList[0].title.slice(0, 17) + '...'
-            : item.aftersaleGoodsList[0].title
-        }}</view>
-        <view class="meta-info">
+        <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
+        <view v-if="item.aftersaleGoodsList" class="meta-info">
           <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
@@ -72,7 +62,7 @@
     </view>
 
     <!-- 底部操作栏 -->
-    <view class="action-bar">
+    <view v-if="item.aftersaleId" class="action-bar">
       <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
       <view class="flexRow">
         <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
@@ -89,6 +79,14 @@
 import { PLATFORM_BTN_OPTIONS } from '../constant'
 
 export default {
+  filters: {
+    goodName(val) {
+      if (val && val.length) {
+        return val && val[0].title && val[0].title.length > 17 ? `${val[0].title.slice(0, 17)}...` : val[0].title
+      }
+      return '未知商品'
+    }
+  },
   props: {
     item: {
       type: Object,
