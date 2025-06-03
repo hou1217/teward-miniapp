@@ -2,7 +2,10 @@
   <view class="container">
     <view class="queryOrderNum">
       <view class="radiusContainer">
-        <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
+        <image
+          class="searchImage"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/eda51f4b59a54865a19ccf25c16f9d48.png"
+        ></image>
         <input
           v-model.trim="inputValue"
           type="text"
@@ -32,7 +35,11 @@
       <view class="history-list">
         <view v-for="(item, index) in historyList" :key="index" class="scrollItem" @tap="selectCurrent(item)">
           <view class="history-num">{{ item.text }}</view>
-          <image class="delete-icon" src="/static/pages/images/cancel.png" @tap.stop="deleteHistory(index)"></image>
+          <image
+            class="delete-icon"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5ba793d2efae473ea5f162da968e311a.png"
+            @tap.stop="deleteHistory(index)"
+          ></image>
         </view>
       </view>
     </view>

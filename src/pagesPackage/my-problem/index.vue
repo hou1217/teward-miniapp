@@ -27,7 +27,7 @@
             <view class="title">
               {{ item.billCode }}
               <image
-                src="/static/images/express/copy.png"
+                src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c989ce1215da45f392a05e8f358c1f78.png"
                 :data-content="item.billCode"
                 class="copyimg"
                 @tap.stop.prevent="copyBillCode"
@@ -58,7 +58,7 @@
               {{ item.billCode }}
               <image
                 :data-content="item.billCode"
-                src="/static/images/express/copy.png"
+                src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c989ce1215da45f392a05e8f358c1f78.png"
                 class="copyimg"
                 @tap.stop.prevent="copyBillCode"
               />

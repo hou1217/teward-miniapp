@@ -68,7 +68,10 @@
         >
       </view>
       <view class="content-box" :data-ind="index" @tap.stop.prevent="onDetail">
-        <image class="rec_img" src="/static/pages/images/shou.png"></image>
+        <image
+          class="rec_img"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/710feeb0539e4838b73b08b519f2748e.png"
+        ></image>
         <view style="padding-left: 20rpx;width: calc(100% - 60rpx);">
           <view class="rec_name">
             <text class="text">{{ !item.receiver.recMan ? '' : item.receiver.recMan }}</text>
@@ -217,7 +220,10 @@
       <view class="hobby">
         <view @tap="openHobby" class="hobbyBox">
           <text>打印设置</text>
-          <image class="image" src="/static/pages/images/arrow-top.png"></image>
+          <image
+            class="image"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a1dc7fff75ec4b039035f35fa73d79d8.png"
+          ></image>
         </view>
       </view>
 
@@ -345,8 +351,8 @@ export default {
         (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchPreTakeBillGray) || false,
       isShopVersionOrder: false,
       empty: 'https://fscdn.zto.com/fs1/M03/F8/64/wKhBFV3TgvWAfBTQAAA_DHcZ_gU690.png',
-      printImg: '/static/pages/images/print.png',
-      time: '/static/pages/images/time.png',
+      printImg: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/891c715a07b0473b9ae9e6ee9042ce94.png',
+      time: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0421130d20284639acdea6b254a3c06b.png',
       circle: '/static/pages/components/images/info_circle.png',
       isTime: false,
       isPrint: false,
@@ -558,18 +564,18 @@ export default {
       efaceTipsVisible: false,
       noClick: true,
       expressList: {
-        ZTO: '/static/images/com/icon_zt@2x.png',
-        YD: '/static/images/com/icon_yd@2x.png',
-        YUNDA: '/static/images/com/icon_yd@2x.png',
-        ST: '/static/images/com/icon_st@2x.png',
-        STO: '/static/images/com/icon_st@2x.png',
-        SF: '/static/images/com/icon_sf@2x.png',
-        ZJS: '/static/images/com/icon_zjs@2x.png',
-        BEST: '/static/images/com/icon_bsht@2x.png',
-        HTKY: '/static/images/com/icon_bsht@2x.png',
-        EMS: '/static/images/com/icon_ems@2x.png',
-        YT: '/static/images/com/icon_yt@2x.png',
-        YTO: '/static/images/com/icon_yt@2x.png',
+        ZTO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7202f4d7445b4a7795f8cc57a681255c.png',
+        YD: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/65f7e9e43b5e4a01ad67ea30c7bd5a93.png',
+        YUNDA: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/65f7e9e43b5e4a01ad67ea30c7bd5a93.png',
+        ST: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/9569770825504f45bae7548839155786.png',
+        STO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/9569770825504f45bae7548839155786.png',
+        SF: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5eae728ee0df4a1d88d2b863512ef7fd.png',
+        ZJS: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/6fb66ec075814cc7b722a6b9af862840.png',
+        BEST: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/faa186c98afd450691370b25e13693ec.png',
+        HTKY: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/faa186c98afd450691370b25e13693ec.png',
+        EMS: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c2a24197533c43deb55911daedccd4d8.png',
+        YT: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/ba3a81db1c2643e7b87a6c320d3125af.png',
+        YTO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/ba3a81db1c2643e7b87a6c320d3125af.png',
         JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
         JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
         TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',

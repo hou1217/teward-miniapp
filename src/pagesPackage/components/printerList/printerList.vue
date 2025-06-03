@@ -14,7 +14,7 @@
     </view>
 
     <view v-if="devices.length == 0 && isSearch" class="loading">
-      <image src="/static/pages/images/loading.gif" />
+      <image src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/f9da8b48807e47489d9c77b3558f909a.gif" />
       <view>搜索中</view>
     </view>
 

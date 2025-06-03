@@ -90,7 +90,11 @@
                   :value="region"
                   @tap.stop.prevent="selectRegion"
                 />
-                <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="location" />
+                <image
+                  class="location"
+                  src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/f63206c47bf54075bb9c68032aecf5f7.png"
+                  @tap.stop.prevent="location"
+                />
               </view>
             </view>
           </view>
@@ -143,7 +147,11 @@
                   :value="companyRegion"
                   @tap.stop.prevent="selectCompanyRegion"
                 />
-                <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="companyLocation" />
+                <image
+                  class="location"
+                  src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/f63206c47bf54075bb9c68032aecf5f7.png"
+                  @tap.stop.prevent="companyLocation"
+                />
               </view>
             </view>
           </view>
@@ -181,7 +189,9 @@
       <!-- 申请成功 -->
       <view v-if="isSuccess">
         <view class="applySuccess">
-          <image src="/static/images/express/success.png"></image>
+          <image
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/60b7491873ac40ff8714400822d93bd7.png"
+          ></image>
           <view class="successText">{{ isEdit ? '修改成功' : '申请成功' }}</view>
           <view v-if="!isEdit" class="successPrompt wordWrap">
             <text>恭喜您，代理关系已合作，您可以将订单提交给供货商</text>
