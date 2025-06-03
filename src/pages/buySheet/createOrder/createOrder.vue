@@ -1599,6 +1599,7 @@ export default {
             signType: payRes.result.signType,
             paySign: payRes.result.paySign,
             success(res) {
+              console.log('requestPayment-success:', res)
               that.paySwitch = true
               uni.hideLoading()
               // 支付成功后清空页面数据
@@ -1609,6 +1610,7 @@ export default {
               that.toBuySheetHistory()
             },
             fail(err) {
+              console.log('requestPayment-err:', err)
               that.paySwitch = true
               uni.hideLoading()
               setTimeout(() => {
