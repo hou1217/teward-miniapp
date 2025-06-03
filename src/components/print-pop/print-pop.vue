@@ -1129,6 +1129,7 @@ export default {
       this.onBatSubmitCourier(appreciationList, orderIds)
     },
     onBatSubmitCourier(appreciationList, orderIds) {
+      const that = this
       // 生成掌中通运单
       zztOrderNumberBat({
         appreciationParmInfos: JSON.stringify(appreciationList),
@@ -1208,7 +1209,7 @@ export default {
                 confirmText: '去实名',
                 cancelColor: '#333333',
                 confirmColor: '#0659EE',
-                success(res) {
+                success: res => {
                   uni.hideLoading()
 
                   if (res.confirm) {
@@ -1218,7 +1219,7 @@ export default {
                       Promise.all([
                         getStaffInfoByCode({
                           request: JSON.stringify({
-                            staffCode: arr[0].empCode
+                            staffCode: that.selectSheet.electronicAccount
                           })
                         }),
                         getCustomerUserInfo()
@@ -1226,7 +1227,7 @@ export default {
                     )
                     app.globalData.query = {}
                     uni.navigateTo({
-                      url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${this.selectSheet.electronicAccount}&from=realName`
+                      url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${that.selectSheet.electronicAccount}&from=realName`
                     })
                   }
                 }
@@ -1796,7 +1797,7 @@ export default {
             confirmText: '去实名',
             cancelColor: '#333333',
             confirmColor: '#0659EE',
-            success(res) {
+            success: res => {
               if (res.confirm) {
                 app.globalData.putPreloadData(
                   'apply',
@@ -1953,7 +1954,7 @@ export default {
               confirmText: '去实名',
               cancelColor: '#333333',
               confirmColor: '#0659EE',
-              success(res) {
+              success: res => {
                 if (res.confirm) {
                   app.globalData.putPreloadData(
                     'apply',
@@ -2009,7 +2010,7 @@ export default {
             confirmText: '去实名',
             cancelColor: '#333333',
             confirmColor: '#0659EE',
-            success(res) {
+            success: res => {
               if (res.confirm) {
                 app.globalData.putPreloadData(
                   'apply',

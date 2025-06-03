@@ -266,6 +266,7 @@ import {
   getDefaultAddressForMini
 } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
 import { showTip, isMobileOrTel } from '@/utils/util.js'
+import { env } from '@/config/env'
 
 const CRE_TYPES = {
   // 个人
@@ -299,6 +300,7 @@ export default {
   mixins: [commonMixin, imageRecognitionMixin],
   data() {
     return {
+      applyAppId: env.env === 'pro' || env.env === 'pre' ? 'DFS1561905123336474625' : 'DFS1440605128109637633',
       regionVisible: false,
       CRE_TYPES,
       formModel: {
@@ -482,7 +484,7 @@ export default {
           city,
           prov,
           goodsType: goodsTypeList,
-          appId: this.appId,
+          appId: this.applyAppId,
           ...rest
         }
       } else {
@@ -502,7 +504,7 @@ export default {
           city,
           prov,
           goodsType: goodsTypeList,
-          appId: this.appId,
+          appId: this.applyAppId,
           ...rest
         }
       }
@@ -714,7 +716,7 @@ export default {
           businessLicenseUrl: allKeys?.businessLicense,
           goodsTypeList: allKeys?.goodsType || []
         }
-        if (this.appId !== allKeys.appId) {
+        if (this.applyAppId !== allKeys.appId) {
           this.formModel.front = undefined
           this.formModel.back = undefined
           this.formModel.businessLicense = undefined
