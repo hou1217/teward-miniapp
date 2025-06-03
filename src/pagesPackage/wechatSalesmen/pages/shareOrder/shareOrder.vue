@@ -49,11 +49,17 @@
         type="primary"
         @tap.stop.prevent="shareFunc"
       >
-        <image class="share" src="/static/pages/images/share2.png"></image>
+        <image
+          class="share"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5f5f21d9c1994284bfc6aab87af5705b.png"
+        ></image>
         确认分享
       </button>
       <button v-else class="btn50" type="primary" open-type="share">
-        <image class="share" src="/static/pages/images/share2.png"></image>
+        <image
+          class="share"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5f5f21d9c1994284bfc6aab87af5705b.png"
+        ></image>
         确认分享
       </button>
     </view>

@@ -2,7 +2,10 @@
   <view class="searchNetwrap">
     <view class="searchheader">
       <view class="search-inner">
-        <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
+        <image
+          class="searchImage"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/eda51f4b59a54865a19ccf25c16f9d48.png"
+        ></image>
         <input
           v-model.trim="searchKeyword"
           type="text"

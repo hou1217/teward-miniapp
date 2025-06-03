@@ -93,7 +93,11 @@
                 :value="item.region"
               />
             </view>
-            <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="location(index)" />
+            <image
+              class="location"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/f63206c47bf54075bb9c68032aecf5f7.png"
+              @tap.stop.prevent="location(index)"
+            />
           </view>
           <view v-else class="cell click">
             <view class="field">

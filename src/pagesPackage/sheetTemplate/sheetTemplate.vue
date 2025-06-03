@@ -50,7 +50,7 @@
 						</view>
 					</view>
 					<view class="template-list-column-right">
-						<image class="template-image" src="/pagesPackage/static/image/bianji.png"></image>
+						<image class="template-image" src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0535d9b7e7404ee295506a4c12fdca20.png"></image>
 					</view>
 				</view> -->
       </view>
