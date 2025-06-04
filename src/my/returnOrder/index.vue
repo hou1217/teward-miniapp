@@ -184,6 +184,7 @@
       :failed-list="failedList"
       @closed="closeFailedList"
     />
+    <operate-pop v-if="showOperatVisible"></operate-pop>
   </view>
 </template>
 
@@ -202,6 +203,7 @@ import AgreeRefund from '@/components/returnScan/agree-refund.vue'
 import RemarkInfo from '@/components/returnScan/remark-info.vue'
 import RejectRefund from '@/components/returnScan/reject-refund.vue'
 import FailedList from '@/components/returnScan/failed-list.vue'
+import OperatePop from './components/operate-pop.vue'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
 const EXPAND_HEIGHT = 68
@@ -225,7 +227,8 @@ export default {
     audioPlayer,
     searchOrderModal,
     PrivacyPop,
-    goodListModal
+    goodListModal,
+    OperatePop
   },
   data() {
     return {
@@ -240,7 +243,7 @@ export default {
       QRURL,
       from: null,
       showTip: true,
-
+      showOperatVisible: true,
       isLogin: false,
       searchModalVisible: false,
       goodModalVisible: false,
