@@ -30,7 +30,12 @@
               <view class="record-item-name">
                 <view class="record-item-name-header">
                   <view class="flex-c titles"
-                    ><text>{{ item.flowTypeDesc }}</text>
+                    ><text
+                      >{{ item.flowTypeDesc
+                      }}{{
+                        item.flowType != 5 && item.flowType != 11 && !!item.note ? '(' + item.note + ')' : ''
+                      }}</text
+                    >
                     <text v-if="item.systemNote" class="pickUp fail">提现失败</text>
                     <image
                       v-if="item.flowType === 6 && item.isShowDetail"
