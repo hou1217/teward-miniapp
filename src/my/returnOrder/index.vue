@@ -116,9 +116,9 @@
           >
 
           <!-- 清空按钮 -->
-          <view class="clear-btn" @click="handleClearAllData">
+          <!-- <view class="clear-btn" @click="handleClearAllData">
             <text>删除</text>
-          </view>
+          </view> -->
         </view>
         <view v-if="allList.length" class="footer">
           <view class="checked-all" @click="onCheckedAll(item)">
@@ -132,11 +132,7 @@
             />全选({{ checkedNum }})
           </view>
           <view class="btn-container">
-            <view v-if="footerBtns.includes('toOperate')" class="btn toOperate-btn"
-              >因平台功能限制 请前往商家后台退款</view
-            >
-            <view v-if="footerBtns.includes('remark')" class="btn remark-btn" @click="batchRemark">入库备注</view>
-            <view v-if="footerBtns.includes('refund')" class="btn refund-btn" @click="batchApprove">同意退款</view>
+            <view class="btn remark-btn" @click="showOperatePop">批量处理</view>
           </view>
         </view>
       </view>
@@ -184,7 +180,14 @@
       :failed-list="failedList"
       @closed="closeFailedList"
     />
-    <operate-pop v-if="showOperatVisible"></operate-pop>
+    <operate-pop
+      v-if="showOperatVisible"
+      :btns="footerBtns"
+      @onClear="handleClearAllData"
+      @onRemark="batchRemark"
+      @closed="showOperatVisible = false"
+      @onApprove="batchApprove"
+    ></operate-pop>
   </view>
 </template>
 
@@ -243,7 +246,7 @@ export default {
       QRURL,
       from: null,
       showTip: true,
-      showOperatVisible: true,
+      showOperatVisible: false,
       isLogin: false,
       searchModalVisible: false,
       goodModalVisible: false,
@@ -312,6 +315,7 @@ export default {
           this.remarkModalVisible ||
           this.showOrderModal ||
           this.failedListVisible ||
+          this.showOperatVisible ||
           this.showUniModal
         ) {
           return true
@@ -443,6 +447,17 @@ export default {
     },
     onClickExpend() {
       this.showOrderModal = !this.showOrderModal
+    },
+    showOperatePop() {
+      const selectList = this.getSelectedList()
+      if (!selectList.length) {
+        uni.showToast({
+          title: '请先选择要处理的退货单',
+          icon: 'none'
+        })
+        return
+      }
+      this.showOperatVisible = true
     },
 
     async queryData(code) {
@@ -615,6 +630,7 @@ export default {
         })
         return
       }
+      this.showOperatVisible = false
       this.showUniModal = true
       uni.showModal({
         content: '删除不可恢复，确认删除吗？',
@@ -633,6 +649,7 @@ export default {
     batchRemark() {
       const selectedItems = this.getSelectedList()
       if (!selectedItems.length) return
+      this.showOperatVisible = false
       this.onClickRemark(selectedItems)
     },
     // 批量同意退款
@@ -640,7 +657,7 @@ export default {
       const selectedItems = this.getSelectedList()
 
       if (!selectedItems.length) return
-
+      this.showOperatVisible = false
       const that = this
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       let selectedItemsNew =
