@@ -58,7 +58,6 @@
                     <text>{{ item.totalMoney || '-' }}</text>
                     <text>{{ item.latestRefundTime }}</text>
                   </view>
-                  <view>{{ item.statusDesc || '' }}</view>
                 </view>
                 <view v-if="(item.flowType === 5 || item.flowType === 11) && item.systemNote" class="failReason">{{
                   item.systemNote
