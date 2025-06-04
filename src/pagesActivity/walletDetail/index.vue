@@ -36,7 +36,9 @@
                         item.flowType != 5 && item.flowType != 11 && !!item.note ? '(' + item.note + ')' : ''
                       }}</text
                     >
-                    <text v-if="item.systemNote" class="pickUp fail">提现失败</text>
+                    <text v-if="(item.flowType === 5 || item.flowType === 11) && item.systemNote" class="pickUp fail"
+                      >提现失败</text
+                    >
                     <image
                       v-if="item.flowType === 6 && item.isShowDetail"
                       class="more-detail-icon"
@@ -58,7 +60,9 @@
                   </view>
                   <view>{{ item.statusDesc || '' }}</view>
                 </view>
-                <view v-if="item.systemNote" class="failReason">{{ item.systemNote }}</view>
+                <view v-if="(item.flowType === 5 || item.flowType === 11) && item.systemNote" class="failReason">{{
+                  item.systemNote
+                }}</view>
               </view>
             </view>
           </view>
