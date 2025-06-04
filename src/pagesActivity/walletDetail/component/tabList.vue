@@ -165,8 +165,8 @@ export default {
         { label: 2, name: '购买面单' },
         { label: 8, name: '预充运费' },
         { label: 9, name: '提现手续费' },
-        { label: 11, name: '运费余额提现' },
-        { label: 10, name: '运费扣款' }
+        { label: 10, name: '运费扣款' },
+        { label: 11, name: '运费余额提现' }
 
         // { name: '返款解冻', label: '8' },
         // { name: '终止返款红冲', label: '9' }
