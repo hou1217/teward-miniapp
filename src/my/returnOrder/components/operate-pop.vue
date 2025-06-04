@@ -14,7 +14,7 @@
         <view v-if="btns.includes('clear')" class="item-view" @click="onClear">清空</view>
         <view v-if="btns.includes('remark')" class="item-view" @click="onRemark">入库备注</view>
         <view v-if="btns.includes('refund')" class="item-view" @click="onApprove">同意退款</view>
-        <view v-if="btns.includes('toOperate')" class="item-view" @click="close"
+        <view v-if="btns.includes('toOperate')" class="item-view yellow" @click="close"
           >因平台功能限制 请前往商家后台退款</view
         >
       </view>
@@ -69,6 +69,10 @@ export default {
     align-items: center;
     justify-content: center;
     border-bottom: 1rpx solid #ebeced;
+
+    &.yellow {
+      color: #ff9900;
+    }
   }
   .pop-bottom {
     border-bottom: none;
