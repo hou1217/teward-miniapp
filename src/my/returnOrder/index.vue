@@ -87,7 +87,7 @@
             <text class="tab-text">{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
           </view>
         </scroll-view>
-        <view class="tip">退货包裹已登记，可处理退款或备注</view>
+
         <!-- 退货单列表 -->
         <scroll-view scroll-y class="list-container" :style="{ height: showOrderModal ? '90vh' : '40vh' }">
           <view style="padding-bottom: 420rpx" class="order-list-view">
@@ -132,7 +132,18 @@
             />全选({{ checkedNum }})
           </view>
           <view class="btn-container">
-            <view class="btn remark-btn" @click="showOperatePop">批量处理</view>
+            <view style="display:flex;flex-direction: row;">
+              <view class="" @click="showOperatePop">批量处理</view>
+              <image
+                :src="
+                  !showOperatVisible
+                    ? 'https://fscdn.zto.com/fs1/M00/0E/1A/wKhBFl4C0BGAVvl6AAANkUOpLa4812.png'
+                    : 'https://fscdn.zto.com/fs1/M02/0E/1A/wKhBFl4C0BGAK_eQAAACyMRz-EA371.png'
+                "
+                class="arrow"
+              />
+            </view>
+            <view class="warn">退货包裹已登记，可处理退款或备注</view>
           </view>
         </view>
       </view>
@@ -1248,7 +1259,16 @@ export default {
 
   .btn-container {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    align-items: flex-end;
+    .arrow {
+      width: 30rpx;
+      height: 20rpx;
+      margin-left: 10rpx;
+    }
+  }
+  .warn {
+    font-size: 24rpx;
   }
   .btn {
     height: 88rpx;
