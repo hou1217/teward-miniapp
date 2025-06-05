@@ -126,6 +126,7 @@
           &.fail {
              color: #EB2A33;
             border: 1rpx solid #EB2A33;
+            flex-shrink: 0;
           }
         }
         .flex-c {
