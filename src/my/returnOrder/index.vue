@@ -69,6 +69,14 @@
             class="expend-icon"
           />
         </view>
+        <view v-if="!!allList.length" class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
+          <!-- 扫描状态文字 -->
+          <text class="scan-text"
+            >绑定扫描人：<text style="font-weight: 600;">{{ scanUser || '' }}</text></text
+          >
+
+          <text class="scan-tip">(以下包裹已登记)</text>
+        </view>
         <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
           <view
             class="tab-view"
@@ -96,6 +104,7 @@
               :key="item.rsOrderId"
               :item="item"
               :curPlatform="curPlatform"
+              :showOperatBtn="showOperatBtn"
               @onChecked="onCheckboxChange"
               @onClickRefund="onClickRefund"
               @onClickReject="onClickReject"
@@ -105,23 +114,9 @@
           </view>
         </scroll-view>
         <!-- 底部操作 -->
-        <view
-          v-if="footerBtns.includes('clear') && !!allList.length"
-          class="bottom-action-bar"
-          :style="{ height: CLEAR_HEIGHT + 'rpx' }"
-        >
-          <!-- 扫描状态文字 -->
-          <text class="scan-text"
-            >绑定扫描人：<text style="font-weight: 600;">{{ scanUser || '' }}</text></text
-          >
 
-          <!-- 清空按钮 -->
-          <!-- <view class="clear-btn" @click="handleClearAllData">
-            <text>删除</text>
-          </view> -->
-        </view>
         <view v-if="allList.length" class="footer">
-          <view class="checked-all" @click="onCheckedAll(item)">
+          <view v-if="showOperatBtn" class="checked-all" @click="onCheckedAll(item)">
             <image
               class="checked-icon"
               :src="
@@ -131,19 +126,45 @@
               "
             />全选({{ checkedNum }})
           </view>
-          <view class="btn-container">
-            <view style="display:flex;flex-direction: row;">
-              <view class="" @click="showOperatePop">批量处理</view>
+          <view v-else class="scan-tip-small">
+            <view>以上包裹已登记，</view>
+            <view>如有需要可继续处理退款或备注</view>
+          </view>
+          <view v-if="showOperatBtn" class="btn-container">
+            <view class="flexCol" @click="onHidOperatBtn">
               <image
-                :src="
-                  !showOperatVisible
-                    ? 'https://fscdn.zto.com/fs1/M00/0E/1A/wKhBFl4C0BGAVvl6AAANkUOpLa4812.png'
-                    : 'https://fscdn.zto.com/fs1/M02/0E/1A/wKhBFl4C0BGAK_eQAAACyMRz-EA371.png'
-                "
-                class="arrow"
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fde0013317c8471e923bc8476a7d64e4.png"
+                class="icon"
+              />
+              <text>返回</text>
+            </view>
+            <view class="flexCol" @click="handleClearAllData">
+              <image
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:4b443edc26bd4474a0f35e682cecadaf.png"
+                class="icon"
+              />
+              <text>删除</text>
+            </view>
+            <view class="flexCol" @click="batchRemark">
+              <image
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:004c7c46f95e49049c3da02d5ebb1d0a.png"
+                class="icon"
+              />
+              <text>入库备注</text>
+            </view>
+            <view v-if="footerBtns.includes('refund')" class="btn remark-btn" @click="batchApprove">同意退款</view>
+            <view v-if="footerBtns.includes('toOperate')" class="btn toOperate-btn"
+              >因平台功能限制 请前往商家后台退款</view
+            >
+          </view>
+          <view v-else class="btn-empty-container">
+            <view style="display:flex;flex-direction: row;align-items: center;">
+              <view class="" @click="onClickShowBtn">去处理</view>
+              <image
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:dd06f19cd39741a49f7b8e84cc443393.png"
+                class="toExpand-icon"
               />
             </view>
-            <view class="warn">退货包裹已登记，可处理退款或备注</view>
           </view>
         </view>
       </view>
@@ -191,14 +212,6 @@
       :failed-list="failedList"
       @closed="closeFailedList"
     />
-    <operate-pop
-      v-if="showOperatVisible"
-      :btns="footerBtns"
-      @onClear="handleClearAllData"
-      @onRemark="batchRemark"
-      @closed="showOperatVisible = false"
-      @onApprove="batchApprove"
-    ></operate-pop>
   </view>
 </template>
 
@@ -257,7 +270,6 @@ export default {
       QRURL,
       from: null,
       showTip: true,
-      showOperatVisible: false,
       isLogin: false,
       searchModalVisible: false,
       goodModalVisible: false,
@@ -272,6 +284,7 @@ export default {
       modalContent: '',
       cachedCheckedNum: 0,
       showOrderModal: true,
+      showOperatBtn: false,
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
@@ -326,7 +339,6 @@ export default {
           this.remarkModalVisible ||
           this.showOrderModal ||
           this.failedListVisible ||
-          this.showOperatVisible ||
           this.showUniModal
         ) {
           return true
@@ -384,8 +396,7 @@ export default {
   },
   mounted() {
     // this.initCamera()
-    console.log(this.cameraContext, '====')
-    this.calculateContentHeight()
+
     if (this.$refs.customNavBar) {
       this.marginTop = this.$refs.customNavBar.totalNavHeight || 128
     }
@@ -459,18 +470,9 @@ export default {
     onClickExpend() {
       this.showOrderModal = !this.showOrderModal
     },
-    showOperatePop() {
-      const selectList = this.getSelectedList()
-      if (!selectList.length) {
-        uni.showToast({
-          title: '请先选择要处理的退货单',
-          icon: 'none'
-        })
-        return
-      }
-      this.showOperatVisible = true
+    onClickShowBtn() {
+      this.showOperatBtn = true
     },
-
     async queryData(code) {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
       console.log('退货单号', code, '接口saveOrderApi==》', res)
@@ -630,6 +632,10 @@ export default {
       this.remarkModalVisible = true
       console.log('选中的备注==>', list)
     },
+    onHidOperatBtn() {
+      this.showOperatBtn = false
+      this.changePlatform({ platformId: 'all' })
+    },
     //  清空
     handleClearAllData() {
       const that = this
@@ -641,7 +647,7 @@ export default {
         })
         return
       }
-      this.showOperatVisible = false
+
       this.showUniModal = true
       uni.showModal({
         content: '删除不可恢复，确认删除吗？',
@@ -660,7 +666,7 @@ export default {
     batchRemark() {
       const selectedItems = this.getSelectedList()
       if (!selectedItems.length) return
-      this.showOperatVisible = false
+
       this.onClickRemark(selectedItems)
     },
     // 批量同意退款
@@ -668,7 +674,7 @@ export default {
       const selectedItems = this.getSelectedList()
 
       if (!selectedItems.length) return
-      this.showOperatVisible = false
+
       const that = this
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       let selectedItemsNew =
@@ -1023,15 +1029,6 @@ export default {
       // }
       // this.list = list || []
     },
-    calculateContentHeight() {
-      const systemInfo = uni.getSystemInfoSync()
-      const sHeight = systemInfo.screenHeight || 812
-      const clearBtn = this.footerBtns.includes('clear') ? CLEAR_HEIGHT : 0
-      const safeAreaHeight = systemInfo.safeAreaInsets.bottom
-      const percent = this.showOrderModal ? this.SHOW_HEIGHT / 100 : this.HIDE_HEIGHT / 100
-      this.contentHeight = sHeight * percent - (EXPAND_HEIGHT + TAB_HEIGHT + clearBtn)
-      console.log(this.contentHeight, 'systemInfo=====')
-    },
 
     onCloseGoodModal() {
       this.goodModalVisible = false
@@ -1199,9 +1196,9 @@ export default {
 .bottom-action-bar {
   /* 固定定位 */
   height: 64rpx;
-  position: fixed;
+
   z-index: 999;
-  bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+
   left: 0;
   right: 0;
 
@@ -1212,8 +1209,6 @@ export default {
   padding: 0rpx 24rpx;
 
   /* 视觉样式 */
-  background: #fff5e6;
-  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
 
   /* 文字样式 */
   .scan-text {
@@ -1221,23 +1216,9 @@ export default {
     color: #1f2835;
   }
 
-  /* 清空按钮 */
-  .clear-btn {
-    padding: 8rpx 16rpx;
-    border-radius: 24rpx;
-    transition: all 0.3s;
-    white-space: nowrap;
-
-    text {
-      font-size: 24rpx;
-      color: #1f2835;
-    }
-
-    /* 点击反馈 */
-    &:active {
-      background: #f5f5f5;
-      opacity: 0.8;
-    }
+  .scan-tip {
+    font-size: 24rpx;
+    color: #ff9900;
   }
 }
 
@@ -1250,21 +1231,52 @@ export default {
   right: 0;
   display: flex;
   justify-content: space-between;
-  padding: 20rpx 20rpx 20rpx 44rpx;
+  padding: 20rpx 32rpx 20rpx 32rpx;
   box-sizing: border-box;
   background: white;
   z-index: 3;
   padding-bottom: constant(safe-area-inset-bottom); /* 兼容 iOS < 11.2 */
   padding-bottom: env(safe-area-inset-bottom);
-
-  .btn-container {
+  .scan-tip-small {
+    color: #ff9900;
+    font-size: 22rpx;
+  }
+  .btn-empty-container {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    color: #5c626c;
+    font-size: 32rpx;
     .arrow {
       width: 30rpx;
       height: 20rpx;
       margin-left: 10rpx;
+    }
+    .toExpand-icon {
+      width: 32rpx;
+      height: 32rpx;
+      margin-left: 12rpx;
+    }
+  }
+  .btn-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    .flexCol {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-right: 22rpx;
+
+      .icon {
+        width: 36rpx;
+        height: 36rpx;
+      }
+      text {
+        font-size: 24rpx;
+        color: #1f2835;
+      }
     }
   }
   .warn {
@@ -1291,7 +1303,6 @@ export default {
     border: 2rpx solid #e0e1e3; // 浅灰边框
     background: #ffffff;
     color: #1f2835;
-    margin-right: 32rpx;
   }
 
   .refund-btn {
@@ -1305,7 +1316,6 @@ export default {
     color: #ff9900;
     font-size: 20rpx;
     text-align: center;
-    margin-right: 32rpx;
   }
 
   .checked-all {
