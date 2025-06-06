@@ -18,6 +18,7 @@
           >因平台功能限制 请前往商家后台退款</view
         >
       </view>
+      <view class="gray-bg"></view>
       <view class="item-view pop-bottom" @click="close">取消</view>
     </template>
   </send-popup>
@@ -73,6 +74,11 @@ export default {
     &.yellow {
       color: #ff9900;
     }
+  }
+  .gray-bg {
+    width: 100%;
+    background-color: #f5f8fc;
+    height: 20rpx;
   }
   .pop-bottom {
     border-bottom: none;
