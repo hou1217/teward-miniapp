@@ -69,10 +69,10 @@
             class="expend-icon"
           />
         </view>
-        <view v-if="!!allList.length" class="bottom-action-bar" :style="{ height: CLEAR_HEIGHT + 'rpx' }">
+        <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
           <!-- 扫描状态文字 -->
           <text class="scan-text"
-            >绑定扫描人：<text style="font-weight: 600;">{{ scanUser || '' }}</text></text
+            >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length <= 20 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
           >
 
           <text class="scan-tip">(以下包裹已登记)</text>
@@ -98,7 +98,7 @@
 
         <!-- 退货单列表 -->
         <scroll-view scroll-y class="list-container" :style="{ height: showOrderModal ? '90vh' : '40vh' }">
-          <view style="padding-bottom: 420rpx" class="order-list-view">
+          <view style="padding-bottom: 430rpx" class="order-list-view">
             <item-view
               v-for="(item, index) in returnList"
               :key="item.rsOrderId"
@@ -1193,7 +1193,7 @@ export default {
 }
 .bottom-action-bar {
   /* 固定定位 */
-  height: 64rpx;
+  min-height: 64rpx;
 
   z-index: 999;
 
@@ -1217,6 +1217,7 @@ export default {
   .scan-tip {
     font-size: 24rpx;
     color: #ff9900;
+    white-space: nowrap;
   }
 }
 
