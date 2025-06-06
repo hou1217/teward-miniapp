@@ -131,6 +131,7 @@
             <view>如有需要可继续处理退款或备注</view>
           </view>
           <view v-if="showOperatBtn" class="btn-container">
+            <view v-if="footerBtns.includes('toOperate')" class="toOperate-btn">因平台功能限制</br>请前往商家后台退款</view>
             <view class="flexCol" @click="onHidOperatBtn">
               <image
                 src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fde0013317c8471e923bc8476a7d64e4.png"
@@ -153,9 +154,6 @@
               <text>入库备注</text>
             </view>
             <view v-if="footerBtns.includes('refund')" class="btn remark-btn" @click="batchApprove">同意退款</view>
-            <view v-if="footerBtns.includes('toOperate')" class="btn toOperate-btn"
-              >因平台功能限制 请前往商家后台退款</view
-            >
           </view>
           <view v-else class="btn-empty-container">
             <view style="display:flex;flex-direction: row;align-items: center;">
@@ -1312,10 +1310,11 @@ export default {
   }
 
   .toOperate-btn {
-    width: 208rpx;
+    width: 198rpx;
     color: #ff9900;
     font-size: 20rpx;
     text-align: center;
+    margin-right: 22rpx;
   }
 
   .checked-all {
