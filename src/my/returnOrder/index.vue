@@ -145,7 +145,7 @@
               />
               <text>删除</text>
             </view>
-            <view class="flexCol" @click="batchRemark">
+            <view v-if="footerBtns.includes('remark')" class="flexCol" @click="batchRemark">
               <image
                 src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:004c7c46f95e49049c3da02d5ebb1d0a.png"
                 class="icon"
