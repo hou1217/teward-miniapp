@@ -75,7 +75,7 @@
             >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length <= 20 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
           >
 
-         
+          <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text>
         </view>
         <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
           <view
