@@ -75,7 +75,7 @@
             >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length <= 20 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
           >
 
-          <text class="scan-tip">(以下包裹已登记)</text>
+         
         </view>
         <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
           <view
@@ -132,6 +132,7 @@
           </view>
           <view v-if="showOperatBtn" class="btn-container">
             <view v-if="footerBtns.includes('toOperate')" class="toOperate-btn">因平台功能限制</br>请前往商家后台退款</view>
+            <view v-if="footerBtns.includes('toOperate2')" class="toOperate-btn">因平台功能限制</br>不支持批量退款</view>
             <view class="flexCol" @click="onHidOperatBtn">
               <image
                 src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fde0013317c8471e923bc8476a7d64e4.png"
@@ -470,6 +471,7 @@ export default {
     },
     onClickShowBtn() {
       this.showOperatBtn = true
+      this.showOrderModal = true
     },
     async queryData(code) {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
@@ -632,6 +634,7 @@ export default {
     },
     onHidOperatBtn() {
       this.showOperatBtn = false
+      this.showOrderModal = false
       this.changePlatform({ platformId: 'all' })
     },
     //  清空
