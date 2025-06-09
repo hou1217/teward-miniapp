@@ -51,7 +51,7 @@ export default {
     color: #1f2835;
     font-size: 24rpx;
     position: absolute;
-    background-color: #fff5e6;
+  
     top: 40rpx;
     font-weight: 500;
     white-space: wrap;
