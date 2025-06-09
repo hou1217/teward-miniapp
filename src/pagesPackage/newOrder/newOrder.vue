@@ -1,5 +1,5 @@
 <template>
-  <block>
+  <view @tap="closeNewSender">
     <view class="back-image">
       <image class="header-image" src="https://fscdn.zto.com/fs41/M08/0E/06/CgRRbWZrrA6AaVDLAABQJhdARCA747.png"></image>
     </view>
@@ -329,7 +329,7 @@
       @timeSelect="timeSelect"
       @close="closeTimePicker"
     ></zto-time-picker>
-  </block>
+  </view>
 </template>
 
 <script>
@@ -735,6 +735,7 @@ export default {
     },
     closeNewSender() {
       this.newSenderVisible = false
+      console.log('closeNewSender===>', this.newSenderVisible)
     },
     getTimeText() {
       console.log('getTimeText====>', this.timeList)
@@ -1014,6 +1015,7 @@ export default {
      */
     toEditSendInfo() {
       console.log(this.send)
+      this.closeNewSender()
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
       })
@@ -1023,6 +1025,7 @@ export default {
      * 跳转到寄件人地址簿页面
      */
     async toSendAddressBook() {
+      this.closeNewSender()
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) {
         return
@@ -1330,6 +1333,7 @@ export default {
      * 删除当前收件人
      */
     deleteReceive(e) {
+      this.closeNewSender()
       const receive = [...this.receive]
       receive.splice(e.index, 1)
       this.setData({
@@ -1369,6 +1373,7 @@ export default {
      * 选择物品信息
      */
     chooseGoodsInfo(e) {
+      this.closeNewSender()
       const rec = [...this.receive]
       this.setData({
         receive: []
@@ -2933,6 +2938,7 @@ export default {
      * 跳转到编辑收件人信息页面
      */
     toEditReceiveInfo(e) {
+      this.closeNewSender()
       const index = e.index
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
@@ -2963,6 +2969,7 @@ export default {
      * 跳转到收件人地址簿页面
      */
     async toReceiveAddressBook() {
+      this.closeNewSender()
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) {
         return
