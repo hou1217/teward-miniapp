@@ -36,7 +36,7 @@
                         item.flowType != 5 && item.flowType != 11 && !!item.note ? '(' + item.note + ')' : ''
                       }}</text
                     >
-                    <text v-if="(item.flowType === 5 || item.flowType === 11) && item.systemNote" class="pickUp fail"
+                    <text v-if="(item.flowType === 5 || item.flowType === 11) && (item.systemNote || item.inexType === 0)" class="pickUp fail"
                       >提现失败</text
                     >
                     <image
