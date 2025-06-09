@@ -299,13 +299,12 @@ export default {
     this.getTrace()
   },
   onShareAppMessage(ops) {
-    const url = `/pagesPackage/orderWay/index?billCode=${this.options.billCode}&expressNo=${this.options.expressNo}&phone=${this.options.phone}`
+    const url = `/pagesPackage/orderWay/index?billCode=${this.options.billCode || ''}&expressNo=${this.options
+      .expressNo || ''}&phone=${this.options.phone || ''}`
     return {
-      title: `运单号：${this.options.billCode || '暂无'} 【${this.expressInfo.senderAddress.prov} ${this.maskedName(
-        this.expressInfo.senderAddress.linkman
-      )}】寄给【${this.expressInfo.receiverAddress.prov} ${this.maskedName(
-        this.expressInfo.receiverAddress.linkman
-      )}】`,
+      title: `运单号：${this.options.billCode || '暂无'} 【${this.expressInfo.senderAddress.prov ||
+        ''} ${this.maskedName(this.expressInfo.senderAddress.linkman)}】寄给【${this.expressInfo.receiverAddress.prov ||
+        ''} ${this.maskedName(this.expressInfo.receiverAddress.linkman)}】`,
       // `运单号：${this.options.billCode}`,
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs8/M01/65/A7/CgRUnWOX7fOAUDk-AAoVvl2Kyn8844.png',

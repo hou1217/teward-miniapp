@@ -210,13 +210,12 @@ export default {
     if (options.from == 'button') {
       var data = options.target.dataset.text // 上方data-id=shareBtn设置的值
       // 此处可以修改 shareObj 中的内容
-      shareObj.title = `运单号：${data.billCode || '暂无'} 【${data.sender.sendProvince} ${this.maskedName(
+      shareObj.title = `运单号：${data.billCode || '暂无'} 【${data.sender.sendProvince || ''} ${this.maskedName(
         data.sender.sendMan
-      )}】寄给【${data.receiver.recProvince} ${this.maskedName(data.receiver.recMan)}】`
+      )}】寄给【${data.receiver.recProvince || ''} ${this.maskedName(data.receiver.recMan)}】`
       // data.billCode ? `运单号：${data.billCode}` : '中通快递管家'
-      shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode}&expressNo=${
-        data.expressNo
-      }&phone=${data.sendMobile || data.recMobile}`
+      shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode || ''}&expressNo=${data.expressNo ||
+        ''}&phone=${data.sendMobile || data.recMobile || ''}`
     } else {
       shareObj.path = '/pages/printed/printed'
     }
