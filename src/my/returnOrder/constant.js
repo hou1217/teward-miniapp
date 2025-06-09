@@ -18,7 +18,7 @@ export const PLATFORM_BTN_OPTIONS = [
   },
   {
     platform: 'KuaiShou',
-    footerBtns: ['remark', 'clear'],
+    footerBtns: ['remark', 'clear', 'toOperate2'],
     btn: ['refund']
   },
   {
