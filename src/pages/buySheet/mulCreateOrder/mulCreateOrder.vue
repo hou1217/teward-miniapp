@@ -311,7 +311,7 @@
       :mask-closable="maskClosable"
       :color="color"
       :size="size"
-      :concelTxt="'关闭'"
+      :concelTxt="concelTxt"
       :is-cancel="isCancel"
       @click="itemPayTypeClick"
       @cancel="closeActionSheet"
