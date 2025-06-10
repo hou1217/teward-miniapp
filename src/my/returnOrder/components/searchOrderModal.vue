@@ -115,7 +115,7 @@ export default {
 .modal-container {
   width: 650rpx;
   height: 340rpx;
-  margin-top: 680rpx;
+  margin-top: 580rpx;
   background: #fff;
   border-radius: 16rpx;
   padding: 32rpx 0 0 0;
