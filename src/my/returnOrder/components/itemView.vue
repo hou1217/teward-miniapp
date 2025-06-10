@@ -5,6 +5,7 @@
     <view class="card-header">
       <view class="serial-info" @click="onChecked">
         <image
+          v-if="showOperatBtn"
           class="checked-icon"
           :src="
             item.checked
@@ -19,6 +20,7 @@
       </view>
       <text v-if="item.aftersaleStatusDesc" class="status-tag orange">{{ item.aftersaleStatusDesc }}</text>
       <image
+        v-if="showOperatBtn"
         src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:cfb224b0962449d68ead5487f7cf5bb1.png"
         class="del-icon"
         @tap="onDelItem"
@@ -64,7 +66,7 @@
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
       <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
-      <view class="flexRow">
+      <view v-if="showOperatBtn" class="flexRow">
         <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
           <text class="btn-text">拒绝退款</text>
         </view>
@@ -95,6 +97,10 @@ export default {
     curPlatform: {
       type: String,
       default: ''
+    },
+    showOperatBtn: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
