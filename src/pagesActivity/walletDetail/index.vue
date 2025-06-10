@@ -31,7 +31,13 @@
                 <view class="record-item-name-header">
                   <view class="flex-c titles"
                     ><text
-                      >{{ item.flowTypeDesc }} <text v-if="item.note">（{{ item.note || '' }}）</text></text
+                      >{{ item.flowTypeDesc
+                      }}{{
+                        item.flowType != 5 && item.flowType != 11 && !!item.note ? '(' + item.note + ')' : ''
+                      }}</text
+                    >
+                    <text v-if="(item.flowType === 5 || item.flowType === 11) && (item.systemNote || item.inexType === 0)" class="pickUp fail"
+                      >提现失败</text
                     >
                     <image
                       v-if="item.flowType === 6 && item.isShowDetail"
@@ -40,21 +46,22 @@
                       @tap="lookDetail(item)"
                     ></image
                   ></view>
-                  <view class="moneywraper">
+                  <view class="moneywraper" :class="item.inexTypeFlag === '+' && 'add'">
                     <text>{{ item.inexTypeFlag }} </text>
                     <text>{{ item.changeMoney }}</text>
                   </view>
                 </view>
 
                 <!-- <view v-if="item.note" class="note">{{ item.note }}</view> -->
-                <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
                   <view class="recordwraoer">
                     <text>{{ item.totalMoney || '-' }}</text>
                     <text>{{ item.latestRefundTime }}</text>
                   </view>
-                  <view>{{ item.statusDesc || '' }}</view>
                 </view>
+                <view v-if="(item.flowType === 5 || item.flowType === 11) && item.systemNote" class="failReason">{{
+                  item.systemNote
+                }}</view>
               </view>
             </view>
           </view>

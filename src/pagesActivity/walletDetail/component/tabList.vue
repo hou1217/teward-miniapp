@@ -155,17 +155,19 @@ export default {
         { name: '解冻', label: '1' }
       ],
       saleTypeList: [
-        { name: '全部', label: '' },
-        { name: '订购返款', label: '1' },
-        { name: '大客户补贴', label: '6' },
-        { name: '大客户快递费', label: '7' },
-        { name: '标快返款', label: '3' },
-        { name: '商家节奖品', label: '4' },
-        { name: '提现', label: '5' },
-        { name: '购买面单', label: '2' },
-        { name: '预充运费', label: '8' },
-        { name: '提现手续费', label: '9' },
-        { name: '运费扣款', label: '10' }
+        { label: '', name: '全部' },
+        { label: 1, name: '订购返款' },
+        { label: 6, name: '大客户补贴' },
+        { label: 7, name: '大客户快递费' },
+        { label: 3, name: '标快返款' },
+        { label: 4, name: '商家节奖品' },
+        { label: 5, name: '余额提现' },
+        { label: 2, name: '购买面单' },
+        { label: 8, name: '预充运费' },
+        { label: 9, name: '提现手续费' },
+        { label: 10, name: '运费扣款' },
+        { label: 11, name: '运费余额提现' }
+
         // { name: '返款解冻', label: '8' },
         // { name: '终止返款红冲', label: '9' }
       ],
