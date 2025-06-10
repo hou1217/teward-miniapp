@@ -33,7 +33,7 @@ export default {
 .empty-view {
   height: 100%;
 
-  padding-top: 82rpx;
+  padding-top: 120rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,8 +51,8 @@ export default {
     color: #1f2835;
     font-size: 24rpx;
     position: absolute;
-    background-color: #fff5e6;
-    bottom: 50vh;
+  
+    top: 40rpx;
     font-weight: 500;
     white-space: wrap;
     padding: 15rpx 24rpx;
