@@ -14,7 +14,6 @@
           :focus="autoFocus"
           placeholder="请输入运单号"
           placeholder-class="placeholder-style"
-          type="number"
         />
         <cover-image
           v-if="showClear"
