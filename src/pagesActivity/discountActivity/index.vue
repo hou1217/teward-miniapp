@@ -3,6 +3,7 @@
     <view class="page-content">
       <image
         mode="widthFix"
+        :show-menu-by-longpress="true"
         src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2cf3ef8f524b4c84bf5bd25a4a5cea4f.png"
         class="activity-rule-img"
       />
