@@ -531,7 +531,7 @@ export default {
     showWhichRechangeMode() {
       const { mulSheetCheckedAccountArr, isSiteRechargeMode, isOverdraftSiteAmount } = this
       const isFlag = mulSheetCheckedAccountArr.find(el => !el.supportHeadquartersRecharge)
-      const isFlagTwo = mulSheetCheckedAccountArr.find(el => !el.isOverdraftSiteAmount)
+      const isFlagTwo = mulSheetCheckedAccountArr.find(el => !el.overdraftSiteAmount)
       if (isSiteRechargeMode === 2) {
         if (isFlag) {
           return { mode: 2 }
