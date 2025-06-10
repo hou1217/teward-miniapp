@@ -6,12 +6,12 @@
         src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2cf3ef8f524b4c84bf5bd25a4a5cea4f.png"
         class="activity-rule-img"
       />
-      <img
+      <image
         mode="widthFix"
         src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2245794a2c2848d282b89e811917f9ac.png"
         class="activity-rule-img"
       />
-      <img
+      <image
         mode="widthFix"
         src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/cb3afe1c2a724c44a946f9d8bde89306.png"
         class="activity-info-img"
