@@ -757,61 +757,62 @@ export default {
       // #ifdef  MP-ALIPAY
       this.isInputFocus = false
       // #endif
-
+      this.getSiteAmountNotEnough()
       if (index === 10) {
-        const { isError, isErrorTwo, tempItem } = this.checkErrorTip()
-        if (isErrorTwo) {
-          // const sheetItem = JSON.parse(JSON.stringify(tempItem))
-          // sheetItem.statusCode = 10003
-          // this.openDialog(10003, sheetItem, true)
-          // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
-        }
-        this.getAmount()
-      } else {
-        let errorTips = ''
-        let numText = ''
-        let color = ''
-        const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
-        const item = mulSheetCheckedAccountArr[index]
-        if (item.numText) {
-          let sheetAmount = item.sheetAmount
-          if (item.sheetAmount === '--' || (!item.sheetAmount && item.sheetAmount !== 0)) {
-            sheetAmount = 0
-          }
-          if (parseInt(item.numText) < item.minBuyCount) {
-            errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
-            numText = parseInt(item.numText)
-            color = '#F5242D'
-          } else if (parseInt(item.numText) > item.maxBuyCount) {
-            errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
-            numText = parseInt(item.numText)
-            color = '#F5242D'
-          } else if (
-            parseInt(item.maxAvailableStock) &&
-            parseInt(item.numText) + parseInt(sheetAmount) > item.maxAvailableStock
-          ) {
-            errorTips = `网点设置的最大可用库存余额上限是${item.maxAvailableStock}，请调整充值数量`
-            numText = parseInt(item.numText)
-            color = '#F5242D'
-          }
-          numText = parseInt(item.numText)
-        } else {
-          errorTips = ''
-        }
-        item.numText = numText
-        item.errorTips = errorTips
-        item.color = color
-        this.setErrorTip(item)
-        // if (item.isSiteCanPay === false && !this.isHasAlertIng) {
-        // const sheetItem = JSON.parse(JSON.stringify(item))
+        this.checkErrorTip()
+        // if (isErrorTwo) {
+        // const sheetItem = JSON.parse(JSON.stringify(tempItem))
         // sheetItem.statusCode = 10003
         // this.openDialog(10003, sheetItem, true)
-        // this.isHasAlertIng = true
         // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
         // }
-        const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
-        this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
-        this.getSiteAmountNotEnough()
+        this.getAmount()
+      } else {
+        // let errorTips = ''
+        // let numText = ''
+        // let color = ''
+        // const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+        // const item = mulSheetCheckedAccountArr[index]
+        // if (item.numText) {
+        //   let sheetAmount = item.sheetAmount
+        //   if (item.sheetAmount === '--' || (!item.sheetAmount && item.sheetAmount !== 0)) {
+        //     sheetAmount = 0
+        //   }
+        //   if (parseInt(item.numText) < item.minBuyCount) {
+        //     errorTips = `购买数量不能低于${item.minBuyCount}个，如需调整请联系网点处理`
+        //     numText = parseInt(item.numText)
+        //     color = '#F5242D'
+        //   } else if (parseInt(item.numText) > item.maxBuyCount) {
+        //     errorTips = `今日购买额度剩余${item.maxBuyCount}单，如需提高购买额度请联系网点处理`
+        //     numText = parseInt(item.numText)
+        //     color = '#F5242D'
+        //   } else if (
+        //     parseInt(item.maxAvailableStock) &&
+        //     parseInt(item.numText) + parseInt(sheetAmount) > item.maxAvailableStock
+        //   ) {
+        //     errorTips = `网点设置的最大可用库存余额上限是${item.maxAvailableStock}，请调整充值数量`
+        //     numText = parseInt(item.numText)
+        //     color = '#F5242D'
+        //   }
+        //   numText = parseInt(item.numText)
+        // } else {
+        //   errorTips = ''
+        // }
+        // item.numText = numText
+        // item.errorTips = errorTips
+        // item.color = color
+        // this.setErrorTip(item)
+        // // if (item.isSiteCanPay === false && !this.isHasAlertIng) {
+        // // const sheetItem = JSON.parse(JSON.stringify(item))
+        // // sheetItem.statusCode = 10003
+        // // this.openDialog(10003, sheetItem, true)
+        // // this.isHasAlertIng = true
+        // // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
+        // // }
+        // const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+        // this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+        // this.getSiteAmountNotEnough()
+        this.checkErrorTip()
         this.getAmount()
       }
     },
@@ -929,15 +930,14 @@ export default {
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
         this.getSiteAmountNotEnough()
+        this.checkErrorTip()
         this.getAmount()
       }
     },
     setErrorTip(el) {
       const { isSiteAmountNotEnough, isProxy, isSettlementMode, isEleLoopEmptyCount } = this
       if (isSiteAmountNotEnough) {
-        this.$nextTick(() => {
-          this.offLinePayTyper = ''
-        })
+        this.offLinePayTyper = ''
         if (PAY_TYPE.SPOT && !isSettlementMode && [1, 3, 5].includes(this.showWhichRechangeModeMethod(el).mode)) {
           el.errorTips = isProxy
             ? ''
@@ -968,9 +968,7 @@ export default {
           }
         }
       } else {
-        this.$nextTick(() => {
-          this.offLinePayTyper = 1
-        })
+        this.offLinePayTyper = 1
         if (!Number.isNaN(el.numText) && (el.numText || parseInt(el.numText) === 0)) {
           let sheetAmount = el.sheetAmount
           if (el.sheetAmount === '--' || (!el.sheetAmount && el.sheetAmount !== 0)) {
@@ -1288,6 +1286,7 @@ export default {
           that.validatePayType(that.payTypeList)
         }, 400)
       } else {
+        that.checkErrorTip()
         that.getAmount()
       }
 
