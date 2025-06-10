@@ -22,7 +22,10 @@
       catchtouchmove="true"
       @touchmove.stop.prevent
     >
-      <view class="popup-title" :class="{ 'popup-title-mh': isMh, 'popup-title-bl': hasTitleLine }">
+      <view
+        class="popup-title"
+        :class="{ 'popup-title-mh': isMh, 'popup-title-bl': hasTitleLine, 'no-header': noHeader }"
+      >
         <view v-if="title" class="title">{{ title }}</view>
         <slot v-else name="title"></slot>
         <view v-if="showClose" class="btn-close-wrap" @tap="handleClickClose">
@@ -77,6 +80,10 @@ export default {
     maskClick: {
       type: Boolean,
       default: true
+    },
+    noHeader: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -212,6 +219,9 @@ export default {
     }
     &.popup-title-bl {
       border-bottom: 2rpx solid #e4e7ed;
+    }
+    &.no-header {
+      height: 0;
     }
     .title {
       display: flex;
