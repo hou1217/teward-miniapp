@@ -6,7 +6,7 @@
       <view class="modal-title">运单号</view>
 
       <!-- 输入区域 -->
-      <view class="input-wrapper" @tap="onFocus">
+      <view class="input-wrapper" @tap="onFocus" >
         <input
           ref="input"
           v-model="trackingNumber"
@@ -115,7 +115,7 @@ export default {
 .modal-container {
   width: 650rpx;
   height: 340rpx;
-  margin-top: 580rpx;
+  margin-top: 700rpx;
   background: #fff;
   border-radius: 16rpx;
   padding: 32rpx 0 0 0;
@@ -141,6 +141,7 @@ export default {
   border: 2rpx solid #ddd;
   border-radius: 8rpx;
   font-size: 32rpx;
+  z-index: 111;
 }
 
 .placeholder-style {
