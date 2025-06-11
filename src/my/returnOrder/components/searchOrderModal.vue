@@ -14,7 +14,6 @@
           :focus="autoFocus"
           placeholder="请输入运单号"
           placeholder-class="placeholder-style"
-          type="number"
         />
         <cover-image
           v-if="showClear"
@@ -116,7 +115,7 @@ export default {
 .modal-container {
   width: 650rpx;
   height: 340rpx;
-  margin-top: 680rpx;
+  margin-top: 580rpx;
   background: #fff;
   border-radius: 16rpx;
   padding: 32rpx 0 0 0;

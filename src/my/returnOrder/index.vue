@@ -53,7 +53,8 @@
     </view>
     <view
       class="custom-modal"
-      :class="showOrderModal ? 'all' : ''"
+      v-if="!isFirstLoad"
+     
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
       <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser"></empty>
@@ -310,7 +311,8 @@ export default {
       startY: '',
       successList: [],
       failedList: [],
-      defaultLimit: 50
+      defaultLimit: 50,
+      isFirstLoad: true,
     }
   },
   computed: {
@@ -383,9 +385,9 @@ export default {
       const checkedList = val.filter(item => item.checked === true)
       this.checkedAll = checkedList.length === val.length
     },
-    list: {
+    allList: {
       handler(val) {
-        if (val.length === 0) {
+        if (val.length === 0 && !this.isFirstLoad) {
           this.showOrderModal = false
         }
       },
@@ -427,6 +429,7 @@ export default {
       }
       const success = await this.queryBindShop()
       this.showOrderModal = !success
+      this.isFirstLoad = false
     }
   },
   onHide() {
@@ -1370,12 +1373,12 @@ export default {
 .custom-modal {
   height: 90vh;
   position: fixed;
-  top: 50%;
+  top: 10%;
   width: 100%;
   background-color: #f2f3f5;
   border-top-left-radius: 24rpx;
   border-top-right-radius: 24rpx;
-  transition: top 500ms ease-in-out;
+  transition: top 200ms ease-in-out;
   z-index: 888;
   &.all {
     top: 10%;
