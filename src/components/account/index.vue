@@ -309,7 +309,9 @@ export default {
         verificationCode: captchaCode,
         verificationId: captchaCodeId
       })
-
+      uni.hideLoading({
+        noConflict: true
+      })
       if (res.status) {
         let time = 59
         this.setData({
@@ -317,7 +319,7 @@ export default {
           clock: time,
           captcha: ''
         })
-        uni.hideLoading()
+
         var interval = setInterval(() => {
           this.setData({
             clock: --time
