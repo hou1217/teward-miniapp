@@ -428,9 +428,9 @@ export default {
         return
       }
       const success = await this.queryBindShop()
-      this.showOrderModal = !success
-      this.isFirstLoad = false
+      this.showOrderModal = !success  
     }
+    this.isFirstLoad = false
   },
   onHide() {
     // this.saveData()
