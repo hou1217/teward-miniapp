@@ -53,6 +53,7 @@
     </view>
     <view
       class="custom-modal"
+      v-if="!isFirstLoad"
      
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
@@ -429,6 +430,7 @@ export default {
       }
       const success = await this.queryBindShop()
       this.showOrderModal = !success
+      this.isFirstLoad = false
     }
   },
   onHide() {
@@ -1377,7 +1379,7 @@ export default {
   background-color: #f2f3f5;
   border-top-left-radius: 24rpx;
   border-top-right-radius: 24rpx;
-  transition: top 500ms ease-in-out;
+  transition: top 200ms ease-in-out;
   z-index: 888;
   &.all {
     top: 10%;
