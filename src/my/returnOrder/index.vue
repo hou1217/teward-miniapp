@@ -53,6 +53,7 @@
     </view>
     <view
       class="custom-modal"
+      v-if="!isFirstLoad"
       :class="showOrderModal ? 'all' : ''"
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
@@ -310,7 +311,8 @@ export default {
       startY: '',
       successList: [],
       failedList: [],
-      defaultLimit: 50
+      defaultLimit: 50,
+      isFirstLoad: true
     }
   },
   computed: {
@@ -427,6 +429,7 @@ export default {
       }
       const success = await this.queryBindShop()
       this.showOrderModal = !success
+      this.isFirstLoad = false
     }
   },
   onHide() {
