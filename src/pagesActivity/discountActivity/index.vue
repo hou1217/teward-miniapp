@@ -1,12 +1,20 @@
 <template>
   <view class="discount-activity">
     <view class="page-content">
-      <img
-        src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:9adc6542bc924fcaadaf5a0431e9667a.png"
+      <image
+        mode="widthFix"
+        :show-menu-by-longpress="true"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2cf3ef8f524b4c84bf5bd25a4a5cea4f.png"
         class="activity-rule-img"
       />
-      <img
-        src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/商家营销管理/服务说明-移动端.png"
+      <image
+        mode="widthFix"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2245794a2c2848d282b89e811917f9ac.png"
+        class="activity-rule-img"
+      />
+      <image
+        mode="widthFix"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/cb3afe1c2a724c44a946f9d8bde89306.png"
         class="activity-info-img"
       />
     </view>
@@ -93,7 +101,7 @@ export default {
       this.handleSceneLogic()
     })
 
-    this.$handleUserLogin(false).then(res => {
+    this.$handleUserLogin(true).then(res => {
       if (res) {
         if (dto && dto.userDto && dto.userDto.openid) {
           openid = dto.userDto.openid
@@ -178,7 +186,11 @@ export default {
         }
       } catch (error) {}
     },
-    onApplication() {
+    async onApplication() {
+      // 查询登陆情况
+      const res = await this.$handleUserLogin()
+      if (!res) return
+
       const that = this
       uni.showModal({
         title: '提示',
@@ -231,14 +243,6 @@ export default {
 .discount-activity {
   width: 100%;
   min-height: 100vh;
-  flex: 1;
-  background-image: url('https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:9a4f78e82ad1466daf2fd2839ddc5279.png');
-
-  background-position: top center;
-  background-repeat: no-repeat;
-  background-size: 110%;
-  margin-bottom: 180rpx;
-
   .page-content {
     display: flex;
     flex-direction: column;
@@ -246,18 +250,15 @@ export default {
 
     .activity-rule-img {
       width: 100%;
-      height: 1200rpx;
-      background-size: 100%;
-      background-position: center;
-      margin-top: 718rpx;
+      height: auto;
     }
 
     .activity-info-img {
       width: 100%;
-      height: 2200rpx;
       background-size: 100%;
       background-position: center;
       margin-bottom: 200rpx;
+      margin-top: 20rpx;
     }
   }
 
