@@ -54,7 +54,7 @@
     <view
       class="custom-modal"
       v-if="!isFirstLoad"
-      :class="showOrderModal ? 'all' : ''"
+     
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
       <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser"></empty>
@@ -1373,12 +1373,12 @@ export default {
 .custom-modal {
   height: 90vh;
   position: fixed;
-  top: 50%;
+ // top: 50%;
   width: 100%;
   background-color: #f2f3f5;
   border-top-left-radius: 24rpx;
   border-top-right-radius: 24rpx;
-  transition: top 500ms ease-in-out;
+  transition: top 200ms ease-in-out;
   z-index: 888;
   &.all {
     top: 10%;
