@@ -408,7 +408,6 @@ export default {
     const query = options || {}
     this.qrUrl = query.q
     this.getProperties()
-    this.isFirstLoad = false
   },
   async onShow() {
     console.log('onShow======', getApp().globalData.query)
