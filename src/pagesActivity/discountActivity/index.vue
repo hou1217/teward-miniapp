@@ -101,7 +101,7 @@ export default {
       this.handleSceneLogic()
     })
 
-    this.$handleUserLogin(false).then(res => {
+    this.$handleUserLogin(true).then(res => {
       if (res) {
         if (dto && dto.userDto && dto.userDto.openid) {
           openid = dto.userDto.openid
@@ -186,7 +186,11 @@ export default {
         }
       } catch (error) {}
     },
-    onApplication() {
+    async onApplication() {
+      // 查询登陆情况
+      const res = await this.$handleUserLogin()
+      if (!res) return
+
       const that = this
       uni.showModal({
         title: '提示',
