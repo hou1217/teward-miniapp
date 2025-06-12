@@ -1,5 +1,5 @@
 <template>
-  <block>
+  <view @tap="closeNewSender">
     <view class="back-image">
       <image class="header-image" src="https://fscdn.zto.com/fs41/M08/0E/06/CgRRbWZrrA6AaVDLAABQJhdARCA747.png"></image>
     </view>
@@ -9,18 +9,19 @@
     <view class="wrapper">
       <!-- 寄 -->
       <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook" />
-
-      <!-- 已添加收件人数显示（大于1个才显示） -->
-      <view v-if="isReceiveOne" class="receive-bar">
-        <text class="receive-logo">收</text>
-        <text class="count-tip">
-          已添加
-          <text style="color: #ff8a00">{{ receive.length }}</text>
-          个收件人
-        </text>
-        <view class="vertical-line-short"></view>
-        <view class="address-book" @tap="toReceiveAddressBook">
-          <text>地址簿</text>
+      <!-- 寄推荐 -->
+      <view v-if="newSenderVisible" class="recommand-sender">
+        <view class="recommand-sender-wrap" @tap="chooseNewSender">
+          <view class="recommand-tips">检测到有新增/编辑的地址，点击使用</view>
+          <view class="recommand-sender-info">{{ newSend.name }} {{ newSend.phone }}</view>
+          <view class="recommand-sender-address"
+            >{{ newSend.province }}{{ newSend.city }}{{ newSend.district }}{{ newSend.address }}</view
+          >
+          <image
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/close-text.png"
+            class="recommand-close-image"
+            @tap.stop.prevent="closeNewSender"
+          ></image>
         </view>
       </view>
       <view class="order-type-col">
@@ -32,6 +33,19 @@
           <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"
             >网点线下</view
           >
+        </view>
+      </view>
+      <!-- 已添加收件人数显示（大于1个才显示） -->
+      <view v-if="isReceiveOne" class="receive-bar">
+        <text class="receive-logo">收</text>
+        <text class="count-tip">
+          已添加
+          <text style="color: #ff8a00">{{ receive.length }}</text>
+          个收件人
+        </text>
+        <view class="vertical-line-short"></view>
+        <view class="address-book" @tap="toReceiveAddressBook">
+          <text>地址簿</text>
         </view>
       </view>
       <!-- 收 -->
@@ -52,6 +66,7 @@
           @showGoods="goObjectInfo"
         ></i-address-card>
       </block>
+
       <view v-if="downOrderType === 1" class="range-type-wrap">
         <text class="label">取件类型</text>
         <view class="range-type-list">
@@ -317,7 +332,7 @@
       @timeSelect="timeSelect"
       @close="closeTimePicker"
     ></zto-time-picker>
-  </block>
+  </view>
 </template>
 
 <script>
@@ -343,7 +358,7 @@ import {
   getEorderSetting,
   cloudPrintScan
 } from '@/utils/service'
-import { addOrderMiniNew, selectOrderInfoV2, queryEleNoForPrintApi } from '@/api/print/print'
+import { addOrderMiniNew, selectOrderInfoV2, queryEleNoForPrintApi, senderAddressMatchApi } from '@/api/print/print'
 import { getCustomerUserInfo } from '@/api/userInfo'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
@@ -396,6 +411,7 @@ export default {
   mixins: [safeStateMixin],
   data() {
     return {
+      newSenderVisible: false,
       timePickerVisible: false,
       inDiscountBillActivity: false,
       isShopeVersionUser: false,
@@ -415,7 +431,7 @@ export default {
       isBatchPrint: false,
       efaceTipsVisible: false,
       send: {},
-
+      newSend: {},
       // 寄件信息
       receive: [
         {
@@ -643,6 +659,7 @@ export default {
         // 获取默认寄件人
         this.getDefaultSendAddress()
       }
+      this.getSenderAddressMatch()
     }
   },
   /**
@@ -701,6 +718,28 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    getSenderAddressMatch() {
+      senderAddressMatchApi({}).then(res => {
+        if (res.status) {
+          if (res.result && res.result.id) {
+            this.newSend = res.result
+            this.newSenderVisible = true
+          } else {
+            this.newSenderVisible = false
+          }
+        } else {
+          this.newSenderVisible = false
+        }
+      })
+    },
+    chooseNewSender() {
+      this.send = this.newSend
+      this.newSenderVisible = false
+    },
+    closeNewSender() {
+      this.newSenderVisible = false
+      console.log('closeNewSender===>', this.newSenderVisible)
+    },
     getTimeText() {
       console.log('getTimeText====>', this.timeList)
       console.log('getTimeText====>', this.defaultTime)
@@ -979,6 +1018,7 @@ export default {
      */
     toEditSendInfo() {
       console.log(this.send)
+      this.closeNewSender()
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
       })
@@ -988,6 +1028,7 @@ export default {
      * 跳转到寄件人地址簿页面
      */
     async toSendAddressBook() {
+      this.closeNewSender()
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) {
         return
@@ -1295,6 +1336,7 @@ export default {
      * 删除当前收件人
      */
     deleteReceive(e) {
+      this.closeNewSender()
       const receive = [...this.receive]
       receive.splice(e.index, 1)
       this.setData({
@@ -1334,6 +1376,7 @@ export default {
      * 选择物品信息
      */
     chooseGoodsInfo(e) {
+      this.closeNewSender()
       const rec = [...this.receive]
       this.setData({
         receive: []
@@ -2898,6 +2941,7 @@ export default {
      * 跳转到编辑收件人信息页面
      */
     toEditReceiveInfo(e) {
+      this.closeNewSender()
       const index = e.index
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
@@ -2928,6 +2972,7 @@ export default {
      * 跳转到收件人地址簿页面
      */
     async toReceiveAddressBook() {
+      this.closeNewSender()
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) {
         return
@@ -3042,6 +3087,9 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.position-relative {
+  position: relative;
+}
 .range-type-wrap {
   padding: 30rpx;
   border-radius: 20rpx;
@@ -3272,6 +3320,46 @@ export default {
   align-items: center;
   position: relative;
   z-index: 10;
+  .recommand-sender {
+    position: absolute;
+    right: 20rpx;
+    top: 150rpx;
+    z-index: 60;
+    border-radius: 16rpx;
+    background: #ffffff;
+    box-sizing: border-box;
+    /* 蓝色/B60-主色、常规、链接、按钮 */
+    border: 2rpx solid #006aff;
+    /* 投影/中 */
+    box-shadow: 0px 8rpx 24rpx 0px rgba(0, 10, 25, 0.12);
+    padding: 24rpx;
+    width: 630rpx;
+    .recommand-sender-wrap {
+      position: relative;
+      .recommand-close-image {
+        position: absolute;
+        top: -25rpx;
+        width: 95rpx;
+        right: -25rpx;
+        height: 53rpx;
+      }
+    }
+    .recommand-tips {
+      font-size: 24rpx;
+      color: #999da3;
+    }
+    .recommand-sender-info {
+      font-size: 28rpx;
+      font-weight: 500;
+      padding-top: 12rpx;
+      color: #333333;
+    }
+    .recommand-sender-address {
+      font-size: 26rpx;
+      padding-top: 10rpx;
+      color: #333333;
+    }
+  }
 }
 
 .popup {
