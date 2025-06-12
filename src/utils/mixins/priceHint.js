@@ -372,6 +372,7 @@ export default {
         this.closeActionSheet()
         let tips = `已提醒网点配置，网点联系电话${this.siteManagerMobile}`
         if (remindType === 2) tips = `已提醒业务员配置，业务员联系电话${this.salesmanMobile}`
+        if (remindType === 5) tips = `已提醒网点开通，网点联系电话${this.siteManagerMobile}`
         showTip(tips, '', 2000)
       } else {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
