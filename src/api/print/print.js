@@ -182,3 +182,7 @@ export const getJdSignForMiniApp = params => {
 export const printSendCodeOrdersApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/printSendCodeOrders`, { data: params }, '1')
 }
+// 获取推荐寄件地址
+export const senderAddressMatchApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/storeAddress/senderAddressMatch`, { data: params }, '1')
+}
