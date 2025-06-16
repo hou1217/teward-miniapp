@@ -157,6 +157,10 @@
         <text v-if="orderInfo.orderChannel == 3" class="addr">微商订单</text>
         <text v-else class="addr">{{ orderInfo.platformId }}</text>
       </view>
+      <view v-if="orderInfo.assignEmpName">
+        <text class="label">取件快递员：</text>
+        <text class="addr">{{ orderInfo.assignEmpName }} {{ orderInfo.assignEmpMobile }}</text>
+      </view>
     </view>
     <view v-if="buttonShow">
       <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">

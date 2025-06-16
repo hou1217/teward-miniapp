@@ -4,13 +4,19 @@
       <view class="topView-left">
         <view class="item">
           <view class="item-txt">
-            <view class="item-txt-code">{{ item.billCode ? item.billCode : '-' }}</view>
-            <view class="copy" @tap.stop="copyCode(item.billCode)">
-              <image
-                class="copy-info"
-                src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
-              ></image>
+            <view class="item-txt-wrap">
+              <view class="item-txt-code">{{ item.billCode ? item.billCode : '-' }}</view>
+              <view class="copy" @tap.stop="copyCode(item.billCode)">
+                <image
+                  class="copy-info"
+                  src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+                ></image>
+              </view>
             </view>
+            <view v-if="item.cancelStatus === 2" class="order-tag cancel">已取消</view>
+            <view v-if="item.cancelStatus !== 2 && item.logistics && item.logistics.billStatusDesc" class="order-tag">{{
+              item.logistics.billStatusDesc
+            }}</view>
           </view>
           <view class="moneynum">{{ item.settlementWeight }}</view>
           <view class="moneynum">{{ item.settlementAmount }}</view>
@@ -23,7 +29,11 @@
             hasOver: item.settlementStatus === 1,
             noOver: item.settlementStatus === 0 || item.settlementStatus === 2
           }"
-          >{{ item.settlementStatus | settlementStatusFilter }}</view
+        >
+          <view>{{ item.settlementStatus | settlementStatusFilter }}</view>
+          <view v-if="item.cancelStatus === 2" class="frozen-tag">{{
+            item.frozenStatus === 2 ? '已解冻' : '未解冻'
+          }}</view></view
         >
         <view class="topView-right-arrow"></view>
       </view>
