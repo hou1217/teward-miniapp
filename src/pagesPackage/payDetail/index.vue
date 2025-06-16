@@ -439,7 +439,7 @@ export default {
     async confirmGetCash() {
       try {
         const res = await confirmReceiptRefundApi({
-          orderNo: this.orderDetail.orderNo
+          subOrderNo: this.subOrderNo
         })
         if (res.status) {
           showTip('操作成功', '', 2000)
