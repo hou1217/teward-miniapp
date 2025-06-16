@@ -235,7 +235,7 @@ export const quickList = {
   quickSend: {
     key: 'quickSend',
     title: '快速寄件',
-    mustLogin: true,
+    mustLogin: false,
     detail: '',
     url: '/pagesPackage/newOrder/newOrder',
     imageUrl: 'https://fscdn.zto.com/fs41/M00/14/9E/CgRRbWTtP0yADDTqAAAMCpJv3lI380.png',
