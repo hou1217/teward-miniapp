@@ -2,10 +2,26 @@
   <view class="panel">
     <view class="box">
       <view v-if="obj && obj.status === 2" class="payable-tip">预计5分钟到账，到账成功会短信通知您</view>
-      <view v-if="obj && obj.status === 10" class="payable-tip"
+      <view
+        v-if="obj && obj.status === 4 && obj.payStatus === 8"
+        class="payable-tip"
+        style="height: 56rpx;line-height: 28rpx;"
         >单号发放失败，资金已结算给网点，请联系网点线下退款</view
       >
       <view
+        v-if="obj && obj.status === 4 && obj.payStatus == 8"
+        class="payable-right"
+        style="background:#F1AEB8;color:#f5242d;"
+        >退款中</view
+      >
+      <view
+        v-if="obj && obj.status === 4 && obj.payStatus == 9"
+        class="payable-right"
+        style="background:#F2F3F5;color:#999;"
+        >已退款</view
+      >
+      <view
+        v-else
         class="payable-right"
         :class="{ active: obj && obj.status === 1 }"
         :style="{ background: obj.bgColor, color: obj.statusColor }"
@@ -13,7 +29,7 @@
       >
       <!-- totalFee -->
       <view class="topsf">
-        <view class="payable">
+        <view class="payable" :class="obj && obj.status === 4 && obj.payStatus == 8 ? 'payable-tops' : ''">
           <text class="payable-left">充值数量</text>
         </view>
         <view class="payStatus">
@@ -283,6 +299,9 @@ export default {
       font-family: PingFangSC-Regular, PingFang SC;
       font-weight: 400;
       margin-top: 12rpx;
+      &.payable-tops {
+        margin-top: 44rpx !important;
+      }
       .payable-left {
         color: #999;
         font-size: 26rpx;

@@ -1,7 +1,7 @@
 <template>
   <block>
     <view class="send-footer-submit" catchtouchmove="true">
-      <view v-if="status === 1" class="submit-box">
+      <view v-if="detail.status === 1" class="submit-box">
         <view class="left-container" @click.stop="concelOrders">
           <text>取消订单</text>
         </view>
@@ -9,8 +9,8 @@
           <text>立即支付</text>
         </view>
       </view>
-      <view v-if="status === 10" class="submit-box">
-        <view class="right-container" :class="submitDisable ? 'disabled' : ''" @click.stop="orderPay">
+      <view v-if="detail.status === 4 && detail.payStatus === 8" class="submit-box">
+        <view class="right-container" style="width: 686rpx;" @click.stop="confirmReceiveCash">
           <text>确认收到退款</text>
         </view>
       </view>
@@ -38,16 +38,28 @@ export default {
       type: Boolean,
       default: false
     },
-    status: {
-      type: Number,
-      default: -1
+    orderDetail: {
+      type: Object,
+      default() {
+        return {}
+      }
     }
   },
   data() {
-    return {}
+    return {
+      detail: {}
+    }
   },
   computed: {},
-
+  watch: {
+    orderDetail: {
+      handler(val) {
+        this.detail = val || {}
+      },
+      immediate: true,
+      deep: true
+    }
+  },
   mounted() {
     // console.log('---submitDisable:', this.submitDisable)
   },
@@ -57,6 +69,9 @@ export default {
     },
     orderPay() {
       this.$emit('orderPay')
+    },
+    confirmReceiveCash() {
+      this.$emit('confirmReceiveCash')
     }
   }
 }
