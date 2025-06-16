@@ -6,6 +6,7 @@
     </view>
     <order-footer-submit
       v-if="orderDetail && orderDetail.status === 1"
+      :status="orderDetail.status"
       :submitDisable="!orderDetail.showPay"
       @concelOrders="concelOrders"
       @orderPay="pay"
