@@ -768,7 +768,7 @@ export default {
     },
     choiceOrderType(index) {
       if (this.downOrderType === index) return
-      if (!this.inDiscountBillActivity) {
+      if (!this.inDiscountBillActivity && index === 1) {
         uni.navigateTo({
           url: `/pagesActivity/discountActivity/index`
         })
@@ -1001,9 +1001,9 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShowClone3389() {
-      if (!app.globalData.store.getters.mobile) {
-        return
-      }
+      // if (!app.globalData.store.getters.mobile) {
+      //   return
+      // }
       this.state = this.$store.getters
       this.selectIncrement = uni.getStorageSync('selectIncrement') || []
       console.log('this.selectIncrement====================', this.selectIncrement)
@@ -2139,6 +2139,8 @@ export default {
       })
     },
     async saveOrder(type) {
+      const loginResult = await this.$handleUserLogin()
+      if (!loginResult) return
       if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
         uni.showToast({
           title: '"中通优惠寄"订单请选择取件类型',
@@ -2953,7 +2955,11 @@ export default {
     /**
      * 跳转到添加收件人页面
      */
-    toAddReceiveInfo(e) {
+    async toAddReceiveInfo(e) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
+        return
+      }
       uni.navigateTo({
         url: '/pagesActivity/newAddress/newAddress?mode=3'
       })

@@ -668,6 +668,8 @@ export default {
             })
           }
         }
+      } else {
+        that.handleSXCode(url)
       }
     },
     handleSXCode(url) {
@@ -882,12 +884,12 @@ export default {
      * 快递单号查询假搜索框被点击
      */
     async onCodeSearch() {
-      const res = await this.$handleUserLogin()
-      if (res) {
-        uni.navigateTo({
-          url: '/pagesPackage/queryOrderNum/queryOrderNum'
-        })
-      }
+      // const res = await this.$handleUserLogin()
+      // if (res) {
+      uni.navigateTo({
+        url: '/pagesPackage/queryOrderNum/queryOrderNum'
+      })
+      // }
     },
     getProperties() {
       getPropertiesFromApollo({
@@ -911,64 +913,64 @@ export default {
      * 扫一扫
      */
     async onCodeScan() {
-      const resp = await this.$handleUserLogin()
-      if (resp) {
-        uni.scanCode({
-          fail: err => {
-            console.log('err: ', err)
-          },
-          success: res => {
-            if (res.errMsg != 'scanCode:ok') {
-              return
-            }
-            console.log('res: ', res)
-            const url = res.path || res.result
-            const scene = getQueryVariable(decodeURIComponent(url), 'scene')
-            if (url.indexOf('staffCode') != -1) {
-              getApp().globalData.isScan = true
-              this.jumpByStaffCode(getQueryVariable(url, 'staffCode'))
-            } else if (url.indexOf('expressmanCode') != -1) {
-              // 扫描协议快递员
-              getApp().globalData.isScan = true // 通过快递员账号获取该快递员的账号状态
-
-              this.jumpByStaffCode(getQueryVariable(url, 'expressmanCode'))
-            } else if (scene) {
-              // 扫（寄件码）的二维码
-              // 扫描共享面单账号和协议快递员的二维码
-              this.handleOptionsScene(scene)
-            } else if (this.validateCloudPrinterUrl(url)) {
-              // 扫描云打印机的二维码
-              this.addCloudPrint(res)
-            } else if (url && isNumber(url)) {
-              // 扫描运单条形码，跳转到物流详情页面
-              uni.navigateTo({
-                url: `/pagesPackage/queryOrderNum/queryOrderNum?billCode=${url}`
-              })
-            } else if (url.indexOf('toMiniApp') != -1) {
-              // 扫普通二维码进来识别->跳转中间页做校验
-              uni.navigateTo({
-                url: `/my/scanCode/scanCode?q=${encodeURIComponent(res.result)}`
-              })
-            } else {
-              uni.showModal({
-                title: '提示',
-                content: `无法识别扫描内容`,
-                cancelText: '取消',
-                confirmText: '查看介绍',
-                cancelColor: '#333333',
-                confirmColor: '#0659EE',
-                success(res) {
-                  if (res.confirm) {
-                    uni.navigateTo({
-                      url: '/pages/index/page/scanPrompt/scanPrompt'
-                    })
-                  }
-                }
-              })
-            }
+      // const resp = await this.$handleUserLogin()
+      // if (resp) {
+      uni.scanCode({
+        fail: err => {
+          console.log('err: ', err)
+        },
+        success: res => {
+          if (res.errMsg != 'scanCode:ok') {
+            return
           }
-        })
-      }
+          console.log('res: ', res)
+          const url = res.path || res.result
+          const scene = getQueryVariable(decodeURIComponent(url), 'scene')
+          if (url.indexOf('staffCode') != -1) {
+            getApp().globalData.isScan = true
+            this.jumpByStaffCode(getQueryVariable(url, 'staffCode'))
+          } else if (url.indexOf('expressmanCode') != -1) {
+            // 扫描协议快递员
+            getApp().globalData.isScan = true // 通过快递员账号获取该快递员的账号状态
+
+            this.jumpByStaffCode(getQueryVariable(url, 'expressmanCode'))
+          } else if (scene) {
+            // 扫（寄件码）的二维码
+            // 扫描共享面单账号和协议快递员的二维码
+            this.handleOptionsScene(scene)
+          } else if (this.validateCloudPrinterUrl(url)) {
+            // 扫描云打印机的二维码
+            this.addCloudPrint(res)
+          } else if (url && isNumber(url)) {
+            // 扫描运单条形码，跳转到物流详情页面
+            uni.navigateTo({
+              url: `/pagesPackage/queryOrderNum/queryOrderNum?billCode=${url}`
+            })
+          } else if (url.indexOf('toMiniApp') != -1) {
+            // 扫普通二维码进来识别->跳转中间页做校验
+            uni.navigateTo({
+              url: `/my/scanCode/scanCode?q=${encodeURIComponent(res.result)}`
+            })
+          } else {
+            uni.showModal({
+              title: '提示',
+              content: `无法识别扫描内容`,
+              cancelText: '取消',
+              confirmText: '查看介绍',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success(res) {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: '/pages/index/page/scanPrompt/scanPrompt'
+                  })
+                }
+              }
+            })
+          }
+        }
+      })
+      // }
     },
 
     // 判断二维码是否是云打印机

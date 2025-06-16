@@ -210,6 +210,8 @@ export default {
      * 搜索
      */
     async imediateOrder() {
+      const res = await this.$handleUserLogin()
+      if (!res) return
       // 将当前搜索记录存入缓存
       const self = this // 校验运单号是否符合规则
       const reg = /^[A-Za-z0-9]+$/
@@ -349,8 +351,10 @@ export default {
     /**
      * 通过扫一扫获取运单号
      */
-    getOrderNumByCode() {
+    async getOrderNumByCode() {
       this.focusInput = false
+      const res = await this.$handleUserLogin()
+      if (!res) return
       const self = this
       uni.scanCode({
         success(res) {
