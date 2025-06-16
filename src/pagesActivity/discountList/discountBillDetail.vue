@@ -46,6 +46,9 @@
             src="https://fscdn.zto.com/fs41/M0B/D9/A4/CgRRbWbX_G-ANtqQAAADvfDZrgM053.png"
             style="width: 30rpx; height: 30rpx;margin-left: 10rpx"
         /></span>
+        <view v-if="billData.cancelStatus === 2" class="frozen-tag">{{
+          billData.frozenStatus === 2 ? '已解冻' : '未解冻'
+        }}</view>
       </view>
     </view>
     <view class="page-bill-info">
@@ -117,6 +120,14 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.frozen-tag {
+  border-radius: 4rpx;
+  background: #f1ebff;
+  color: #7433ff;
+  padding: 4rpx 10rpx;
+  margin-left: 6rpx;
+  font-size: 24rpx;
+}
 .discountBillDetail {
   padding: 31rpx 24rpx;
   background-color: #f5f8fc;

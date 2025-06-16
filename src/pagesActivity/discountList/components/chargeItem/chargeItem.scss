@@ -26,7 +26,7 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        height: 34rpx;
+        height: 90rpx;
         .item-name {
           margin-right: 10rpx;
         }
@@ -36,8 +36,27 @@
         }
         .item-txt {
           width: 300rpx;
-          display: flex;
-          align-items: center;
+          .item-txt-wrap {
+            display: flex;
+            align-items: center;
+          }
+          .order-tag {
+            text-align: center;
+            border-radius: 4rpx;
+            background: #f1ebff;
+            color: #7433ff;
+            font-size: 24rpx;
+            padding: 4rpx 10rpx;
+            margin-top: 6rpx;
+            cursor: pointer;
+            width: 80rpx;
+            &.cancel {
+              background: #fdeaeb;
+              text-align: center;
+              font-size: 24rpx;
+              color: #eb2a33;
+            }
+          }
           .logistics-status-name {
             background-color: #EBF4FF;
             color: #2373ff;
@@ -160,9 +179,9 @@
     }
     .topView-right {
       position: absolute;
-      height: 34rpx;
+      height: 90rpx;
       right: 32rpx;
-      top: 28rpx;
+      top: 0;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -174,6 +193,13 @@
         }
         &.noOver {
           color: #EB2A33;
+        }
+        .frozen-tag {
+          border-radius: 4rpx;
+          background: #f1ebff;
+          color: #7433ff;
+          padding: 4rpx 10rpx;
+          margin-top: 6rpx;
         }
       }
       .topView-right-arrow {
