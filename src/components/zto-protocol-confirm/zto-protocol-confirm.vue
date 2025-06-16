@@ -65,7 +65,7 @@ import { mapState } from 'vuex'
 import { ENV_CONFIG } from '@/config/system'
 import { getPlatform } from '@/utils/compatible'
 
-const tabBarPages = ['home','center','printed','printing']
+const tabBarPages = ['home', 'center', 'printed', 'printing']
 
 export default {
   props: {
@@ -112,7 +112,6 @@ export default {
       handler(val) {
         if (val && val.isAgree) {
           this.$refs.updateConfirmDialog.close()
-          uni.setStorageSync('isAgreeProtocolConfirm', true)
           const PROTOCOL_VERSION = uni.getStorageSync('serverProtocolVersion')
           uni.setStorageSync('agreeProtocolVersion', PROTOCOL_VERSION)
           if (tabBarPages.includes(this.pre)) {
@@ -124,11 +123,9 @@ export default {
   },
   methods: {
     initData() {
-      const isAgree = uni.getStorageSync('isAgreeProtocolConfirm')
-      if (isAgree) {
-        const oldVersion = uni.getStorageSync('agreeProtocolVersion')
+      const oldVersion = uni.getStorageSync('agreeProtocolVersion')
+      if (oldVersion) {
         const PROTOCOL_VERSION = uni.getStorageSync('serverProtocolVersion')
-
         if (PROTOCOL_VERSION !== oldVersion) {
           if (tabBarPages.includes(this.pre)) {
             uni.hideTabBar()
@@ -158,7 +155,6 @@ export default {
     },
     handleFirstAgreeConfirm() {
       this.$refs.firstConfirmPopup.close()
-      uni.setStorageSync('isAgreeProtocolConfirm', true)
       const PROTOCOL_VERSION = uni.getStorageSync('serverProtocolVersion')
       uni.setStorageSync('agreeProtocolVersion', PROTOCOL_VERSION)
       if (tabBarPages.includes(this.pre)) {

@@ -52,6 +52,7 @@ import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'
 import PrivacyPop from '@/components/privacyPop/privacyPopup'
 import { ENV_CONFIG } from '@/config/system'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
 const utils = require('../../utils/util')
 
@@ -215,6 +216,7 @@ export default {
             console.warn('获取微信手机号出错')
             uni.hideLoading()
           })
+        this.getOpenPrivacyService()
       } else {
         uni.hideLoading()
         console.log('用户拒绝授权')
@@ -239,6 +241,7 @@ export default {
             that.loginWithAlipay(e)
           })
         }
+        this.getOpenPrivacyService()
       } else {
         uni.hideLoading()
       }
@@ -340,6 +343,15 @@ export default {
         fail: res => {
           uni.setStorageSync('shareUserInfo', null)
           console.log(res)
+        }
+      })
+    },
+    getOpenPrivacyService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.privacy.policy.version'
+      }).then(res => {
+        if (res.status && res.result) {
+          uni.setStorageSync('agreeProtocolVersion', res.result)
         }
       })
     }
