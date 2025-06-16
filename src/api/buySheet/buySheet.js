@@ -177,3 +177,8 @@ export const queryTotalMoneyByUserApi = params => {
 export const getAliWalletSignUrlApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/getAliWalletSignUrl`, { data: params }, '1')
 }
+
+// 确认收到退款
+export const confirmReceiptRefundApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/electronicRecharge/confirmReceiptRefund`, { data: params }, '1')
+}
