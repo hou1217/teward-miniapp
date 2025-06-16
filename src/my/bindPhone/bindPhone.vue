@@ -99,7 +99,6 @@ export default {
                   ? { scene: this.options.scene }
                   : { ...this.options }
               )
-
             } else {
               uni.reLaunch({
                 url: '/pages/index/index'
