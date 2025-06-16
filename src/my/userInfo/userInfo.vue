@@ -290,10 +290,12 @@ export default {
           let history = uni.getStorageSync('historyList')
           let region = uni.getStorageSync('region')
           let hkActivityPop = uni.getStorageSync('hkActivityPop')
+          let tempfileMap = uni.getStorageSync('tempfileMap')
           uni.clearStorageSync()
           uni.setStorageSync('historyList', history)
           uni.setStorageSync('region', region)
           uni.setStorageSync('hkActivityPop', hkActivityPop)
+          tempfileMap && uni.setStorageSync('tempfileMap', tempfileMap)
           console.log(uni.getStorageSync('historyList'))
           event.trigger('RESETFILTER')
           // app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
