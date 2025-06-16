@@ -450,6 +450,10 @@ export default {
         }
       } catch (err) {
         showTip(err.message || '网络异常，请稍后重试', '', 2000)
+      } finally {
+        setTimeout(() => {
+          uni.hideLoading()
+        }, 3000)
       }
     },
     confirmReceiveCash() {
@@ -460,6 +464,7 @@ export default {
         cancelText: '取消',
         success: res => {
           if (res.confirm) {
+            uni.showLoading()
             this.confirmGetCash()
           }
         }
