@@ -487,7 +487,7 @@ export default {
       } catch {}
     },
 
-    onShowLoad() {
+    async onShowLoad() {
       const isLogin = !app.globalData.store.getters.mobile
 
       if (this.isLogin != isLogin) {
@@ -521,7 +521,7 @@ export default {
           this.printing.onPullDownRefreshEvent()
         }
       }
-      const loginRes = this.$handleUserLogin(false)
+      const loginRes = await this.$handleUserLogin(false)
       if (!loginRes) return
       getUserHobby({
         mode: '0'
