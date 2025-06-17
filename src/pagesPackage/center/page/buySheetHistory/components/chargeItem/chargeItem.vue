@@ -24,7 +24,7 @@
         <view v-if="item.status === 4 && item.payStatus === 8" class="status"
           ><text v-if="item.quantity" class="quantity">{{ item.quantity }}单</text>退款中</view
         >
-        <view v-if="item.status === 4 && item.payStatus === 9" class="status"
+        <view v-else-if="item.status === 4 && item.payStatus === 9" class="status"
           ><text v-if="item.quantity" class="quantity">{{ item.quantity }}单</text>已退款</view
         >
         <view v-else class="status" :class="{ active: item && item.status === 1 }"
