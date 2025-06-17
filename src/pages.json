@@ -40,6 +40,21 @@
       }
     },
     {
+      "path": "pages/buySheet/buySheet",
+      "style": {
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值",
+        "enablePullDownRefresh": false,
+        "allowsBounceVertical": "NO",
+        "mp-alipay": {
+          "allowsBounceVertical": "NO"
+        },
+        "backgroundColorTop": "#fff",
+        "backgroundColorBottom": "#FFFFFF"
+      }
+    },
+    {
       "path": "pages/buySheet/createOrder/createOrder",
       "style": {
         "enablePullDownRefresh": false,

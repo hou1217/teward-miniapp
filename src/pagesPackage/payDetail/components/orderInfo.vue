@@ -8,7 +8,9 @@
         style="height: 56rpx;line-height: 28rpx;color:#f5242d;"
         >单号发放失败，资金已结算给网点，请联系网点线下退款</view
       >
-      <view v-if="obj && obj.status === 4" class="payable-right active">退款中</view>
+      <view v-if="obj && obj.status === 4 && obj.payStatus === 8" class="payable-right active payableTuiZh"
+        >退款中</view
+      >
       <view
         v-else
         class="payable-right"
@@ -247,14 +249,17 @@ export default {
       color: #f5242d;
       background: #fdeaeb;
     }
+    &.payableTuiZh {
+      top: 40rpx !important;
+    }
   }
   .payable-tip {
     position: absolute;
-    width: 570rpx;
+    width: 686rpx;
     height: 20rpx;
     line-height: 20rpx;
     left: 32rpx;
-    top: 20rpx;
+    top: 0rpx;
     background: #fff;
     color: #999;
     text-align: center;
