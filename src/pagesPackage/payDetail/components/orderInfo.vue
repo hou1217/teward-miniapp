@@ -256,10 +256,10 @@ export default {
   .payable-tip {
     position: absolute;
     width: 686rpx;
-    height: 20rpx;
-    line-height: 20rpx;
+    height: 22rpx;
+    line-height: 22rpx;
     left: 32rpx;
-    top: 0rpx;
+    top: 5rpx;
     background: #fff;
     color: #999;
     text-align: center;
