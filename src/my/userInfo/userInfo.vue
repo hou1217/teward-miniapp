@@ -291,11 +291,13 @@ export default {
           let region = uni.getStorageSync('region')
           let hkActivityPop = uni.getStorageSync('hkActivityPop')
           const agreeProtocolVersion = uni.getStorageSync('agreeProtocolVersion')
+          let tempfileMap = uni.getStorageSync('tempfileMap')
           uni.clearStorageSync()
           uni.setStorageSync('historyList', history)
           uni.setStorageSync('region', region)
           uni.setStorageSync('hkActivityPop', hkActivityPop)
           uni.setStorageSync('agreeProtocolVersion', agreeProtocolVersion)
+          tempfileMap && uni.setStorageSync('tempfileMap', tempfileMap)
           console.log(uni.getStorageSync('historyList'))
           event.trigger('RESETFILTER')
           // app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
