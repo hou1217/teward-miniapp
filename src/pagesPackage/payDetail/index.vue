@@ -442,10 +442,12 @@ export default {
           subOrderNo: this.subOrderNo
         })
         if (res.status) {
+          getApp().globalData.zcatTrack('支付详情页', '确认收到退款', '成功')
           showTip('操作成功', '', 2000)
           // 刷新详情
           this.detail()
         } else {
+          getApp().globalData.zcatTrack('支付详情页', '确认收到退款', '失败')
           showTip(res.message || '网络异常，请稍后重试', '', 2000)
         }
       } catch (err) {
@@ -457,18 +459,43 @@ export default {
       }
     },
     confirmReceiveCash() {
+      getApp().globalData.zcatTrack('支付详情页', '确认收到退款')
+      // #ifndef MP-ALIPAY
       uni.showModal({
         title: '确认收到退款',
         content: '确认收到退款后，订单即完成并关闭，请确保已收到网点退款再操作',
         confirmText: '确定',
         cancelText: '取消',
+        confirmColor: '#006aff',
+        cancelColor: '#999999',
         success: res => {
           if (res.confirm) {
             uni.showLoading()
             this.confirmGetCash()
+          } else {
+            getApp().globalData.zcatTrack('支付详情页', '确认收到退款', '取消')
           }
         }
       })
+      // #endif
+      // #ifdef MP-ALIPAY
+      my.showModal({
+        title: '确认收到退款',
+        content: '确认收到退款后，订单即完成并关闭，请确保已收到网点退款再操作',
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        confirmColor: '#006aff', // 确认按钮颜色
+        cancelColor: '#999999', // 取消按钮颜色 - 确保格式正确
+        success: res => {
+          if (res.confirm) {
+            uni.showLoading()
+            this.confirmGetCash()
+          } else {
+            getApp().globalData.zcatTrack('支付详情页', '确认收到退款', '取消')
+          }
+        }
+      })
+      // #endif
     }
   }
 }
