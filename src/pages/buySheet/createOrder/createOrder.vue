@@ -725,7 +725,7 @@ export default {
         }
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && !!item.balanceIsNotEnough) {
         console.log('----onChangePayType1:')
-        tips = '当前管家钱包余额不足'
+        tips = '管家钱包余额不足'
         flag = false
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && !!item.balanceIsNotEnough) {
         tips = '当前预付款钱包余额不足，请充值后使用'
