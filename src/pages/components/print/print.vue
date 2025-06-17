@@ -108,6 +108,9 @@
             </view>
           </view>
           <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
+          <view v-if="item.assignEmpName" class="pickup-code"
+            >取件快递员：{{ item.assignEmpName }} {{ item.assignEmpMobile }}</view
+          >
         </view>
         <!-- 已打印 -->
         <!-- 				<block v-if="!print">
