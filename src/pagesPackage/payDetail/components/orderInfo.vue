@@ -8,13 +8,7 @@
         style="height: 56rpx;line-height: 28rpx;color:#f5242d;"
         >单号发放失败，资金已结算给网点，请联系网点线下退款</view
       >
-      <view v-if="obj && obj.status === 4 && obj.payStatus == 8" class="payable-right active">退款中</view>
-      <view
-        v-else-if="obj && obj.status === 4 && obj.payStatus == 9"
-        class="payable-right"
-        style="background:#F2F3F5;color:#999;"
-        >已退款</view
-      >
+      <view v-if="obj && obj.status === 4" class="payable-right active">退款中</view>
       <view
         v-else
         class="payable-right"
