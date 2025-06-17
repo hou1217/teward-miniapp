@@ -1,5 +1,6 @@
 {
   "pages": [
+    // #ifdef MP-ALIPAY
     {
       "path": "pages/buySheet/buySheet",
       "style": {
@@ -15,6 +16,7 @@
         "backgroundColorBottom": "#FFFFFF"
       }
     },
+    // #endif
     {
       "path": "pages/index/index",
       "style": {
