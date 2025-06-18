@@ -576,7 +576,7 @@ export default {
           }
         } else if (this.hintSheetItem.statusCode === 10004) {
           if (index === 0) {
-            if (this.hintSheetItem.siteFillAmountReminded) {
+            if (this.hintSheetItem.siteOpenHeadquartersAliWalletReminded) {
               that.closeActionSheet()
             } else {
               that.newReminderSite(5)
