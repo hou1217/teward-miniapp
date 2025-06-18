@@ -445,7 +445,7 @@ export default {
     },
     async pageQueryStraightChainReconciliation() {
       const loginRes = await this.$handleUserLogin(false)
-      if(!loginRes) return
+      if (!loginRes) return
       const orderEndDate = dayjs(new Date()).format('YYYY-MM-DD 23:59:59')
       const orderStartDate = dayjs(new Date())
         .add(-6, 'day')
