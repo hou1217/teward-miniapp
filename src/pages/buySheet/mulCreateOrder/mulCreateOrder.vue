@@ -496,12 +496,13 @@ export default {
     isSiteWalletOpen() {
       const { mulPayPriceSite } = this
       const payPriceSiteArr = mulPayPriceSite && mulPayPriceSite.length > 0 ? mulPayPriceSite : []
-      const flag = payPriceSiteArr.find(el =>
-        (el.payTypeList || []).find(
-          ins => ins.payType === PAY_TYPE_CHANNEL.ALIPAY && ins?.extend?.aliPayHeadquartersWalletOpen
-        )
-      )
-      return !!flag
+      const flag =
+        payPriceSiteArr.filter(el =>
+          (el.payTypeList || []).find(
+            ins => ins.payType === PAY_TYPE_CHANNEL.ALIPAY && ins?.extend?.aliPayHeadquartersWalletOpen
+          )
+        ) || []
+      return !!(flag.length === payPriceSiteArr.length)
     },
     isHasAliPayPayType() {
       const { mulPayPriceSite } = this
@@ -1883,7 +1884,16 @@ export default {
       ) {
         // 网点的面单对应的收款账号未开通钱包
         const mulSheetCheckedAccountArr = JSON.parse(JSON.stringify(this.mulSheetCheckedAccountArr))
-        const sheetItem = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
+        let sheetItem = mulSheetCheckedAccountArr.length ? mulSheetCheckedAccountArr[0] : {}
+        const walletSheet = mulSheetCheckedAccountArr.find(el =>
+          (el.payTypeList || []).find(
+            ins => ins.payType === PAY_TYPE_CHANNEL.ALIPAY && !ins?.extend?.aliPayHeadquartersWalletOpen
+          )
+        )
+        if (walletSheet) {
+          sheetItem = walletSheet
+        }
+        console.log('------sheetItemsheetItem:', sheetItem)
         sheetItem.statusCode = 10004
         this.openDialog(10004, sheetItem, true)
         // this.showMsgAlert('网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值')
