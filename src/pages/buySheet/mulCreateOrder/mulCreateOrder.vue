@@ -482,6 +482,7 @@ export default {
         el =>
           el.errorTips.indexOf('购买数量不能低于') !== -1 ||
           el.errorTips.indexOf('购买数量不能高于') !== -1 ||
+          el.errorTips.indexOf('今日购买额度剩余') !== -1 ||
           el.errorTips.indexOf('网点设置的最大可用库存余额上限') !== -1
       )
       return !!item
