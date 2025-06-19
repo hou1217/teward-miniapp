@@ -50,7 +50,6 @@ export default {
     },
     handleUpdateConfirm() {
       console.log('----handleUpdateConfirm')
-      uni.setStorageSync('isAgreeProtocolConfirm', true)
       const PROTOCOL_VERSION = uni.getStorageSync('serverProtocolVersion')
       uni.setStorageSync('agreeProtocolVersion', PROTOCOL_VERSION)
       uni.navigateBack({

@@ -224,7 +224,7 @@ export default {
     }
   },
   onLoad() {
-    this.$handleUserLogin(false).then(res => {
+    this.$handleUserLogin(true).then(res => {
       this.initDiscountBillActivityInfo()
       // this.getTableData()
     })
@@ -289,7 +289,10 @@ export default {
         }
       })
     },
-    onopenModal() {
+    async onopenModal() {
+      // 查询登陆情况
+      const res = await this.$handleUserLogin()
+      if (!res) return
       if (!this.inDiscountBillActivity) {
         this.onApplication()
         return
@@ -298,7 +301,10 @@ export default {
         url: '/pagesActivity/discountList/index'
       })
     },
-    onChooseRegion() {
+    async onChooseRegion() {
+      // 查询登陆情况
+      const res = await this.$handleUserLogin()
+      if (!res) return
       this.$refs.choiceAddress.open()
     },
     selectHotCity(e) {

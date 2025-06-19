@@ -4,17 +4,17 @@
       <image
         mode="widthFix"
         :show-menu-by-longpress="true"
-        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2cf3ef8f524b4c84bf5bd25a4a5cea4f.png"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/b719b3bb14e342ffa0fc85cadd52d8d7.png"
         class="activity-rule-img"
       />
       <image
         mode="widthFix"
-        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2245794a2c2848d282b89e811917f9ac.png"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/665c06abc7044d3d89b43107541c80c4.png"
         class="activity-rule-img"
       />
       <image
         mode="widthFix"
-        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/cb3afe1c2a724c44a946f9d8bde89306.png"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/48cdfdeeee7d4a08a6c9bd17ddcd83c5.png"
         class="activity-info-img"
       />
     </view>
