@@ -949,7 +949,7 @@ export default {
         if (PAY_TYPE.SPOT && !isSettlementMode && [1, 3, 5].includes(this.showWhichRechangeModeMethod(el).mode)) {
           el.errorTips = isProxy
             ? ''
-            : `网点面单余额不足，只支持使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
+            : `网点面单余额不足，继续充值只能使用${this.platfrom === 'alipay' ? '支付宝支付' : '微信支付'}`
           el.color = isProxy ? '' : '#FF9900'
         } else {
           el.errorTips = '网点面单余额不足，无法充值'
