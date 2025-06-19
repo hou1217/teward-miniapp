@@ -107,7 +107,7 @@
           </view>
         </view>
         <view v-if="showNumTipsOne" class="num-tips"
-          >网点面单余额不足，继续充值只能使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}</view
+          >网点面单余额不足，只支持使用{{ platfrom === 'alipay' ? '支付宝支付' : '微信支付' }}</view
         >
         <view v-if="showNumTipsError" class="num-tips num-tips-error">网点面单余额不足，无法充值</view>
       </view>
