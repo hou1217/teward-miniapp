@@ -630,6 +630,13 @@ export default {
     this.from = options.from || 'center'
     app.globalData.zcatTrack('批量充值下单页', '面单充值')
     this.options = options
+    let title = '面单充值'
+    if (this.isProxy) {
+      title = '代客充值'
+    }
+    uni.setNavigationBarTitle({
+      title
+    })
   },
   onReady() {
     if (this.isProxy) {
