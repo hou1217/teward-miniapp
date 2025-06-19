@@ -28,7 +28,10 @@
       </view>
       <view class="item-view">
         <view class="label">发件人地址：</view>
-        <span class="value">{{ billData.recProvince }} {{ billData.sendAddress }}</span>
+        <span class="value"
+          >{{ billData.sendProvince || '' }} {{ billData.sendCity || '' }} {{ billData.sendCounty || '' }}
+          {{ billData.sendAddress || '' }}</span
+        >
       </view>
       <view class="item-view">
         <view class="label">下单时间：</view>
