@@ -443,7 +443,9 @@ export default {
       //   this.moreOperations.onPrinterLink(e)
       // }
     },
-    pageQueryStraightChainReconciliation() {
+    async pageQueryStraightChainReconciliation() {
+      const loginRes = await this.$handleUserLogin(false)
+      if (!loginRes) return
       const orderEndDate = dayjs(new Date()).format('YYYY-MM-DD 23:59:59')
       const orderStartDate = dayjs(new Date())
         .add(-6, 'day')
@@ -487,9 +489,8 @@ export default {
       } catch {}
     },
 
-    onShowLoad() {
+    async onShowLoad() {
       const isLogin = !app.globalData.store.getters.mobile
-
       if (this.isLogin != isLogin) {
         this.pageQueryStraightChainReconciliation()
         this.refreshEvent()
@@ -521,7 +522,7 @@ export default {
           this.printing.onPullDownRefreshEvent()
         }
       }
-      const loginRes = this.$handleUserLogin(false)
+      const loginRes = await this.$handleUserLogin(false)
       if (!loginRes) return
       getUserHobby({
         mode: '0'

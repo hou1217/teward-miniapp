@@ -425,6 +425,7 @@ export default {
     if (this.isLogin) {
       if (this.qrUrl) {
         this.bindQrCode()
+        this.isFirstLoad = false
         return
       }
       const success = await this.queryBindShop()
