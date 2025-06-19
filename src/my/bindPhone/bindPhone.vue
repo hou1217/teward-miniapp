@@ -7,6 +7,7 @@
 <script>
 import iAccount from '@/components/account/index'
 import { saveUserMiniApp, wechatAuthBind } from '@/utils/service'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
 const utils = require('@/utils/util')
 
@@ -166,6 +167,7 @@ export default {
                     url: '/pages/index/index'
                   })
                 }
+                this.getOpenPrivacyService()
               } else {
                 uni.showToast({
                   title: '手机号或者验证码不正确',
@@ -180,6 +182,15 @@ export default {
         },
         fail: res => {
           console.log(res)
+        }
+      })
+    },
+    getOpenPrivacyService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.privacy.policy.version'
+      }).then(res => {
+        if (res.status && res.result) {
+          uni.setStorageSync('agreeProtocolVersion', res.result)
         }
       })
     }
