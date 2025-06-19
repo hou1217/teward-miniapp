@@ -139,6 +139,7 @@
           :class="
             item.status !== 'enable' ||
             (item.status === 'enable' &&
+              !showNumTipsError &&
               (getSiteAmountNotEnoughPayTypeStatus(item) ||
                 getPayTypeStatus(item) ||
                 (item.payType === PAY_TYPE_CHANNEL.WALLET && isSalesmanNamePriceArr.length)))
@@ -153,6 +154,7 @@
               PAY_TYPE_CHANNEL_OBJ[item.payType].logo +
                 (item.status !== 'enable' ||
                 (item.status === 'enable' &&
+                  !showNumTipsError &&
                   (getSiteAmountNotEnoughPayTypeStatus(item) ||
                     !!item.balanceIsNotEnough ||
                     (item.payType === PAY_TYPE_CHANNEL.WALLET && isSalesmanNamePriceArr.length)))
@@ -185,6 +187,7 @@
                   hidden:
                     item.status === 'enable' &&
                     !!item.siteAmountsNotEnough &&
+                    !showNumTipsError &&
                     ((!isSettlementMode && isStraightChainOrNotOpenWalletOrNotCondition) || isSettlementMode)
                 }"
               >
@@ -205,6 +208,7 @@
               <span
                 v-else-if="
                   item.status === 'enable' &&
+                    !showNumTipsError &&
                     !!item.siteAmountsNotEnough &&
                     [1, 3].includes(showWhichRechangeMode.mode) &&
                     item.payType === PAY_TYPE_CHANNEL.ALIPAY &&
@@ -217,6 +221,7 @@
               <span
                 v-else-if="
                   item.status === 'enable' &&
+                    !showNumTipsError &&
                     !!item.siteAmountsNotEnough &&
                     ((!isSettlementMode && [2, 4, 6].includes(showWhichRechangeMode.mode)) || isSettlementMode)
                 "
@@ -472,12 +477,12 @@ export default {
       return !!item
     },
     showNumTipsError() {
-      const { mulSheetCheckedAccountArr, isSettlementMode, isSalesmanNamePriceArr, isSiteAmountNotEnough } = this
-      if (isSalesmanNamePriceArr && isSalesmanNamePriceArr.length) {
-        return false
-      }
+      const { mulSheetCheckedAccountArr } = this
       const item = mulSheetCheckedAccountArr.find(
-        el => isSiteAmountNotEnough && !(el.overdraftSiteAmount && !isSettlementMode)
+        el =>
+          el.errorTips.indexOf('购买数量不能低于') !== -1 ||
+          el.errorTips.indexOf('购买数量不能高于') !== -1 ||
+          el.errorTips.indexOf('网点设置的最大可用库存余额上限') !== -1
       )
       return !!item
     },
