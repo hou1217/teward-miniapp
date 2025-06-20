@@ -103,6 +103,7 @@
           <save-or-clear
             ref="saveOrClear"
             :mode="mode"
+            :action="action"
             :isFirst="isFirst"
             :isSender="isSender"
             :isClear="isClear"
@@ -225,7 +226,8 @@ export default {
       saveAddress: false, // 寄件码下单地址类型 1 是添加寄件地址 2 是编辑寄件地址 3是添加收件地址 4是编辑收件地址
       addressType: null,
       isLogin: false,
-      isFirstSure: true
+      isFirstSure: true,
+      action: undefined // c_port： C端打开的寄件码下单
       // 姓名错误提示
       // nameErrorTip: null,
       // 手机号错误提示
@@ -284,6 +286,9 @@ export default {
     }
   },
   onLoad(options) {
+    if (options.action) {
+      this.action = options.action
+    }
     this.geOptions()
     this.platform = getPlatform()
     this.mode = parseInt(options.mode)

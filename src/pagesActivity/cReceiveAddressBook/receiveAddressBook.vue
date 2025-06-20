@@ -57,12 +57,6 @@
         <view class="loginText">请登录后查看详情</view>
         <button class="btn240" type="primary" @tap="handleUserAuth">登录</button>
       </view>
-
-      <!-- 同步中通快递公众号地址簿 -->
-      <view class="sync-address" @tap.stop.prevent="syncAddress">
-        <i-icon type="refresh" :size="46" color="#0659EE" />
-        <text>同步中通快递公众号地址簿</text>
-      </view>
     </view>
 
     <!-- 如果用户是第一次勾选收件人项，则显示该提示信息 -->
@@ -70,59 +64,11 @@
 
     <!-- 底部功能按钮 -->
     <view v-if="mode != 8 && mode != 9 && mode != 10" class="new">
-      <!-- 如果没有勾选的收件人地址，则显示“新建收件人地址”按钮 -->
-      <view v-if="checkedAddressList.length <= 0" class="btn new-btn" @tap="newAddress">新建收件人地址</view>
       <!-- 如果有勾选的收件人地址。则显示“确定”按钮 -->
-      <view v-else class="btn confirm-btn" @tap="onConfirm">确定（{{ checkedAddressList.length }}）</view>
+      <view v-if="checkedAddressList.length > 0" class="btn confirm-btn" @tap="onConfirm"
+        >确定（{{ checkedAddressList.length }}）</view
+      >
     </view>
-
-    <!-- 同步地址薄验证弹框 -->
-    <van-popup :show="syncAddressVisible" customClass="sync-popup" custom-class="sync-popup">
-      <view class="sync-popup-content">
-        <text class="title">同步地址簿</text>
-        <view class="cell">
-          <image src="/static/pages/images/mobile.png" />
-          <input
-            v-model="mobile"
-            type="number"
-            placeholder="请输入手机号"
-            placeholder-style="color: #999; font-size: 30rpx;"
-          />
-          <i-icon v-if="mobile" type="delete_fill" :size="46" color="#d9d9d9" @tap.native.stop.prevent="onClear" />
-        </view>
-        <view class="cell">
-          <image src="/static/pages/images/captcha.png" />
-          <input
-            v-model="captchaCode"
-            maxlength="6"
-            placeholder="请输入图片验证码"
-            placeholder-style="color: #999; font-size: 30rpx;"
-          />
-          <image :src="codeImage" class="codeImage" @tap="changeCodeImage"></image>
-        </view>
-        <view class="cell">
-          <image src="/static/pages/images/captcha.png" />
-          <input
-            v-model="captcha"
-            type="number"
-            maxlength="6"
-            placeholder="请输入验证码"
-            placeholder-style="color: #999; font-size: 30rpx;"
-          />
-          <view v-if="canGetCaptcha" class="captcha" @tap.stop.prevent="getCaptcha">获取验证码</view>
-          <view v-else class="captcha disable">{{ clock }}s</view>
-        </view>
-        <view class="opt">
-          <button type="default" @tap.stop.prevent="closeSyncAddress">取消</button>
-          <button v-if="!synching" type="default" style="color: #0659EE" @tap.stop.prevent="confirmSyncAddress">
-            确认
-          </button>
-          <button v-else>
-            <image style="width: 30rpx; height: 30rpx" src="/static/pages/images/loading.gif" />
-          </button>
-        </view>
-      </view>
-    </van-popup>
 
     <!-- 获取用户信息（微信接口）授权引导弹窗 -->
     <van-popup
@@ -148,14 +94,11 @@
 <script>
 import emptyAddress from '../components/emptyAddressBook/emptyAddressBook'
 import searchBar from '../components/search/search'
-import iAddress from '../../components/address/address'
+import iAddress from '../../components/address/cAddress'
 import iIcon from '../../components/icon/index'
 import vanPopup from '@/components/popup/index'
 import {
-  getReceiverAddess,
-  deleteReceiverAddess,
   sendLoginOrRegisterSmsVerifyCode,
-  loginOrRegisterBySmsVerifyCode,
   syncWeChatAddress,
   getCaptchaImage,
   wxGetUserInfo,

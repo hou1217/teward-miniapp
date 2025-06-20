@@ -59,10 +59,6 @@
       <button class="btn240" type="primary" @tap="handleUserAuth">登录</button>
     </view>
 
-    <view class="new">
-      <view class="btn" @tap="newAddress">新建寄件人地址</view>
-    </view>
-
     <!-- 授权弹窗 -->
     <van-popup
       :show="authVisible"
@@ -87,7 +83,7 @@
 <script>
 import emptyAddress from '../components/emptyAddressBook/emptyAddressBook'
 import searchBar from '../components/search/search'
-import iAddress from '../../components/address/address'
+import iAddress from '../../components/address/cAddress'
 import vanPopup from '@/components/popup/index'
 import { getSenderAddess, addOrUpdateSenderAddess, wxGetUserInfo, login } from '../../utils/service'
 import { deleteAddressList } from '@/api/address'

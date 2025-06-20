@@ -1272,8 +1272,9 @@ export default {
         })
         return
       }
+      const action = this.action
       uni.navigateTo({
-        url: '/pagesActivity/newAddress/newAddress?mode=3'
+        url: `/pagesActivity/newAddress/newAddress?mode=3&action=${action}`
       })
     },
 
@@ -1289,8 +1290,9 @@ export default {
         })
         return
       }
+      const action = this.action
       uni.navigateTo({
-        url: '/my/addressAnalysis/addressAnalysis'
+        url: `/my/addressAnalysis/addressAnalysis?action=${action}`
       })
     },
 
@@ -1298,8 +1300,9 @@ export default {
      * 添加收件地址
      */
     addReceiveAddress() {
+      const action = this.action
       uni.navigateTo({
-        url: '/pagesActivity/newAddress/newAddress?mode=3&addressType=3'
+        url: `/pagesActivity/newAddress/newAddress?mode=3&addressType=3&action=${action}`
       })
     },
 
