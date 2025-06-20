@@ -1390,7 +1390,7 @@ export default {
         if (item && item.balanceIsNotEnough) {
           tips =
             this.payTyper === PAY_TYPE_CHANNEL.WALLET
-              ? '当前管家钱包余额不足，请充值后使用'
+              ? '管家钱包余额不足，请充值后使用'
               : '当前预付款钱包余额不足，请充值后使用'
           flagIsNotEnough = false
         }
