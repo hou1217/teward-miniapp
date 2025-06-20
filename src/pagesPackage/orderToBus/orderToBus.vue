@@ -292,7 +292,8 @@ export default {
         goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
       }, // 模板中的物品信息
       isLogin: false,
-      businessUserId: ''
+      businessUserId: '',
+      action: undefined // action:c_port C端打开的
     }
   },
   computed: {
@@ -303,12 +304,14 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
-    const { sendingCodeId, sendCodeType } = { ...options }
+  async onLoad(options) {
+    const { sendingCodeId, sendCodeType, action } = { ...options }
     console.log(options, '寄件码options')
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
-    if (sendingCodeId) {
+    this.action = action
+    const res = await this.$handleUserLogin()
+    if (sendingCodeId && res) {
       this.getSendingCodeInfo(sendingCodeId)
     }
   },
@@ -695,9 +698,15 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
-      uni.navigateTo({
-        url: '/pagesActivity/sendAddressBook/sendAddressBook?mode=8'
-      })
+      if (this.action === 'c_port') {
+        uni.navigateTo({
+          url: '/pagesActivity/cSendAddressBook/sendAddressBook?mode=8'
+        })
+      } else {
+        uni.navigateTo({
+          url: '/pagesActivity/sendAddressBook/sendAddressBook?mode=8'
+        })
+      }
     },
 
     /**
@@ -707,9 +716,15 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
-      uni.navigateTo({
-        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
-      })
+      if (this.action === 'c_port') {
+        uni.navigateTo({
+          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=1'
+        })
+      } else {
+        uni.navigateTo({
+          url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
+        })
+      }
     },
 
     /**

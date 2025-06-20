@@ -118,6 +118,24 @@ export default [
     }
   },
   {
+    path: 'cReceiveAddressBook/receiveAddressBook',
+    style: {
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black',
+      navigationBarTitleText: '收件人地址簿',
+      enablePullDownRefresh: true
+    }
+  },
+  {
+    path: 'cSendAddressBook/sendAddressBook',
+    style: {
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black',
+      navigationBarTitleText: '寄件人地址簿',
+      enablePullDownRefresh: true
+    }
+  },
+  {
     path: 'newAddress/newAddress',
     style: {
       enablePullDownRefresh: false,

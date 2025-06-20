@@ -1,4 +1,5 @@
 <script>
+import { dto } from '@/utils/userDto.js'
 // #ifdef H5
 import { initUserInfoFromApp } from '@/utils/userLogin'
 // #endif
@@ -46,6 +47,16 @@ export default {
     // #ifdef H5
     initUserInfoFromApp()
     // #endif
+
+    // 被C端半屏打开传递来的token
+    if (obj.extraData) {
+      console.log('obj.extraData', obj.extraData)
+      const userDto = dto.getUserDto || {}
+      dto.setUserDto = {
+        ...userDto,
+        xToken: obj.extraData.token
+      }
+    }
   },
   onShow(options) {
     if (options && options.query) {
