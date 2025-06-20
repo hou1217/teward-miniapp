@@ -812,6 +812,9 @@ export default {
           })
           return
         }
+        if (res.statusCode === 'S208' || res.statusCode === 'S209') {
+          return
+        }
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
       }
     },
