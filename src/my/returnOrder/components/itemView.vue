@@ -14,6 +14,7 @@
           "
         />
         <text class="serial-number"
+        v-if="item.returnBillCode"
           >{{ splitNumber.prefix }}<text class="boldTxt">{{ splitNumber.suffix }}</text></text
         >
         <image v-if="item.platformLogo" class="plat-logo" :src="item.platformLogo" />
@@ -57,7 +58,7 @@
       <view class="text-info">
         <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
         <view v-if="item.aftersaleGoodsList" class="meta-info">
-          <text class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
+          <text class="after-sale-no" v-if="item.aftersaleId">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
       </view>
