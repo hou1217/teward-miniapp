@@ -414,7 +414,7 @@ export default {
     // 检查相机权限
     this.checkAuth()
 
-    const loginRes = await this.$handleUserLogin(true)
+    const loginRes = await this.$handleUserLogin(false)
     console.log('login res', loginRes)
     this.isLogin = !!loginRes
     if (!loginRes) {
