@@ -35,6 +35,7 @@
           <text>{{ item.senderNickName }}</text>
         </view>
         <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
+        <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/wait.png" class="wait-image" />
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
       </view>
       <view
@@ -131,6 +132,15 @@
             src="https://fscdn.zto.com/fs41/M01/12/BF/CgRRbWTsKayAFszYAAABbZqJufE412.png"
           ></image>
         </view>
+        <view class="orderItemOperation">
+          <button class="hobbyOperationBtn" @tap="showGetEface(item, index)">
+            取消订单
+          </button>
+          <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
+            确认下单
+          </button>
+        </view>
+
         <view class="orderItemOperation">
           <button
             class="hobbyOperationBtn"
@@ -643,6 +653,10 @@ export default {
     this.showYayun()
   },
   methods: {
+    sureOrder(item) {
+      console.log('sureOrder====>', item)
+      this.$emit('sureOrder', item)
+    },
     getDiscountBillActivity() {
       getDiscountBillActivityApi({}).then(res => {
         console.log('getDiscountBillActivityApi ===>', res)
@@ -2031,6 +2045,13 @@ export default {
   padding: 0 30rpx 0 90rpx;
   box-sizing: border-box;
   border-bottom: 1rpx solid #e6e6e6;
+}
+.wait-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 92rpx;
+  height: 40rpx;
 }
 
 .print_send_box {

@@ -1,7 +1,7 @@
 import { CON_ENV, env } from '@/config/env'
 // 小程序版本号
-export const VERSION = 'V3.1204.0'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv312040dev'
+export const VERSION = 'V3.1225.0'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv312250dev'
 export const ENV_CONFIG = {
   [CON_ENV.PRO]: {
     baseUrl: 'https://yddapp.zto.com',
@@ -22,6 +22,7 @@ export const ENV_CONFIG = {
       printEnv: 'prod',
       isvCode: 'sjfwpt20220117085743742770'
     },
+    ztoOpenId: '',
     pcHost: 'https://yundadan.zto.com',
     yearShareUrl: 'https://yundadan-im-extend.zto.com/business-festival/index',
     pageUrl: 'https://vip.zto.com',

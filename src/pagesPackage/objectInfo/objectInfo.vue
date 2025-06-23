@@ -609,7 +609,7 @@ export default {
           lastPage && lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'returnOrder') {
           const address = {
-            weight: weight,
+            weight,
             daishouMoney: this.daishouMoney,
             baojiaMoney: this.baojiaMoney,
             daofuMoney: this.daofuMoney,

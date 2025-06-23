@@ -27,7 +27,7 @@
               src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/rectangle.png"
               class="rectangle-icon"
             />
-            <view class="address-book-btn">地址簿</view>
+            <view class="address-book-btn" @tap="goSendBook">地址簿</view>
           </view>
         </view>
         <view class="receive-wrap">
@@ -93,7 +93,21 @@ export default {
       remark: ''
     }
   },
+  async onLoad(options) {
+    await this.$handleUserLogin()
+  },
   methods: {
+    getSenderInfo(item) {
+      this.$nextTick(() => {
+        this.send = item
+      })
+    },
+    goSendBook() {
+      console.log('goSendBook')
+      uni.navigateTo({
+        url: '/pagesActivity/cSendAddressBook/sendAddressBook?mode=1'
+      })
+    },
     getObjectInfo(obj) {
       console.log('getObjectInfo====>', obj)
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = obj

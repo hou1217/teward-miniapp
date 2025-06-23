@@ -31,10 +31,10 @@ export default {
       }
       uni.navigateToMiniProgram({
         appId: 'wxfc9b372e215fef80',
-        path: 'pages/index/index',
+        path: 'send/invite/inviteFirends/index',
         extraData: {
-          from: 'kdgj',
-          id: '1231231'
+          mode: 'invitation',
+          inviteId: this.options.shevlesCode
         }
       })
     }
