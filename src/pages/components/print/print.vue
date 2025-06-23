@@ -143,7 +143,7 @@
           ></image>
         </view>
         <view v-if="item.confirmStatus === 0" class="orderItemOperation">
-          <button class="hobbyOperationBtn" @tap="showGetEface(item, index)">
+          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)">
             取消订单
           </button>
           <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
@@ -344,7 +344,7 @@ import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
 import { wxGetUserInfo, login, sumbitProxyOrder } from '@/utils/service'
-import { getUserElectrialInfoMini } from '@/api/print/print'
+import { deleteOrderAndRecycleBillCodeApi, getUserElectrialInfoMini } from '@/api/print/print'
 import { pageAddress } from '@/api/address'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
@@ -663,6 +663,35 @@ export default {
     this.showYayun()
   },
   methods: {
+    cancelAndRecycleBillCode(item) {
+      uni.showModal({
+        title: '提示',
+        content: '是否确认取消该订单?',
+        success: async res => {
+          if (res.confirm) {
+            deleteOrderAndRecycleBillCodeApi({
+              kdgjOrderIdList: [item.kdgjOrderId],
+              platformId: 'LocalStore'
+            }).then(res => {
+              if (res.status) {
+                uni.showToast({
+                  title: '取消订单成功',
+                  icon: 'none',
+                  mask: true
+                })
+                this.$emit('refresh')
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
+            })
+          }
+        }
+      })
+    },
     sureOrder(item) {
       console.log('sureOrder====>', item)
       this.$emit('sureOrder', item)
