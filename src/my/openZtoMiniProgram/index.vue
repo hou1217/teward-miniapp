@@ -11,32 +11,87 @@
   </view>
 </template>
 <script>
+import { env } from '@/config/env'
+import { searchShevlesNew } from '@/utils/service'
+
+const app = getApp()
 export default {
   name: 'index',
   data() {
     return {
-      options: {}
+      options: {},
+      inviteId: '',
+      grayForCMiniOrder: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder,
+      downOrderType: '',
+      schedulePickUpTimeRangeType: '',
+      res: ''
     }
   },
-  async onLoad(options) {
+  onLoad(options) {
     console.log('options===>', options)
     this.options = options
-    await this.$handleUserLogin()
+  },
+  async onShow() {
+    const res = await this.$handleUserLogin()
+    if (!res) return
+    this.getInviteId()
   },
   methods: {
+    getInviteId() {
+      searchShevlesNew({
+        shevlesCode: this.options.shevlesCode
+      }).then(res => {
+        if (!res.status) {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
+        if (this.grayForCMiniOrder && (!res.result || !res.result.inviteId)) {
+          uni.showToast({
+            title: '未查询到相关邀请码信息',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
+        const result = res.result || {}
+        this.downOrderType = result?.orderType
+        this.schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
+        this.res = res
+        this.inviteId = res.result.inviteId
+      })
+    },
     async onNavigatevigateZtoMini() {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) {
         return
       }
-      uni.navigateToMiniProgram({
-        appId: 'wxfc9b372e215fef80',
-        path: 'send/invite/inviteFirends/index',
-        extraData: {
-          mode: 'invitation',
-          inviteId: this.options.shevlesCode
-        }
-      })
+      if (this.grayForCMiniOrder) {
+        uni.navigateToMiniProgram({
+          appId: 'wx7ddec43d9d27276a',
+          path: 'send/invite/inviteFirends/index',
+          envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
+          extraData: {
+            mode: 'invitation',
+            inviteId: this.inviteId
+          }
+        })
+      } else {
+        app.globalData.putPreloadData('share', Promise.resolve(this.res))
+        app.globalData.query = {}
+        uni.navigateTo({
+          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${
+            this.options.shevlesCode
+          }&businessUserId=${this.res?.result?.createUserId}${
+            this.downOrderType
+              ? `&downOrderType=${this.downOrderType}&schedulePickUpTimeRangeType=${this.schedulePickUpTimeRangeType}`
+              : ''
+          }`
+        })
+      }
     }
   }
 }

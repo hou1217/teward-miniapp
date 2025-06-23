@@ -3,13 +3,12 @@
     <scroll-view scroll-y="true" class="return-wrap">
       <view class="return-area">
         <view class="return-header">
-          <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/photo.png" class="photo-image" />
-          <view class="return-header-text">【葵花旗舰店】邀请您填写退货信息</view>
+          <view class="return-header-text">【商家】邀请您填写退货信息</view>
         </view>
         <view class="input-wrap">
           <view class="input-area">
             <input v-model="id" class="id-input" placeholder="填写原购物订单号或运单号，可快速识别退货" />
-            <view class="search-btn">确定</view>
+            <view class="search-btn" @tap="getOrderDetail">确定</view>
           </view>
         </view>
         <view class="send-wrap">
@@ -18,10 +17,10 @@
             <view v-if="!send" class="no-send-text">请填写上门取件地址<text class="important">*</text></view>
             <view v-else class="has-send">
               <view class="send-info">
-                <view class="send-name">退货仓</view>
-                <view class="send-mobile">186****1756</view>
+                <view class="send-name">{{ send.name }}</view>
+                <view class="send-mobile">{{ send.phone }}</view>
               </view>
-              <view class="send-address">上海市青浦区华新镇华南路555号B栋</view>
+              <view class="send-address">{{ send.province + send.city + send.district + send.address }}</view>
             </view>
             <image
               src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/rectangle.png"
@@ -38,10 +37,10 @@
             />
             <view class="has-receive">
               <view class="receive-info">
-                <view class="receive-name">退货仓</view>
-                <view class="receive-mobile">186****1756</view>
+                <view class="receive-name">{{ recMan }}</view>
+                <view class="receive-mobile">{{ recPhone || recMobile }}</view>
               </view>
-              <view class="receive-address">上海市青浦区华新镇华南路555号B栋</view>
+              <view class="receive-address">{{ recProvince }}{{ recCity }}{{ recCounty }}{{ recAddress }}</view>
             </view>
           </view>
         </view>
@@ -71,32 +70,266 @@
     </scroll-view>
     <view class="bottom">
       <view class="submit-box">
-        <view class="primary-btn">立即下单</view>
+        <view class="primary-btn" @tap="confirmOrder(true)">立即下单</view>
       </view>
     </view>
   </view>
 </template>
 <script>
+import {
+  getProxyCustomerOrderQRCodeInfoApi,
+  proxyCustomerCreateOrderAndTakeBillApi,
+  queryRecInfoByBillCodeOrOrderIdApi
+} from '@/api/returnOrder/returnOrder'
+import { env } from '@/config/env'
+
 export default {
   name: 'index',
   data() {
     return {
       id: '',
-      send: {},
+      send: null,
       goods: {
         goodsType: '生活用品',
         // 物品类型
         packageCount: 1,
         // 数量
-        weight: 1
+        weight: 1,
+        detail: '',
+        picUrl: ''
       },
-      remark: ''
+      recAddress: '',
+      recCity: '',
+      recCounty: '',
+      recMan: '',
+      recMobile: '',
+      recPhone: '',
+      recProvince: '',
+      remark: '',
+      options: '',
+      forwardPlatformId: '',
+      forwardWeight: '',
+      forwardShopId: '',
+      forwardBillCode: '',
+      forwardPlatformOrderId: '',
+      company: '',
+      autoPassAudit: false
     }
   },
   async onLoad(options) {
-    await this.$handleUserLogin()
+    this.options = options
+    const res = await this.$handleUserLogin()
+    if (!res) return
+    this.getCodeDetail()
   },
+  onShow() {},
   methods: {
+    composeReceiverInfoForSaveOrder() {
+      const receiver = {
+        name: this.recMan,
+        phone: this.recPhone || this.recMobile,
+        province: this.recProvince,
+        city: this.recCity,
+        district: this.recCounty,
+        address: this.recAddress,
+        company: this.company // 收件人单位
+      }
+      return {
+        receiver,
+        remark: this.remark,
+        weight: this.goods.weight,
+        goodsList: [
+          {
+            name: this.goods.goodsType,
+            detail: this.goods.detail,
+            num: this.goods.packageCount,
+            picUrl: this.goods.picUrl
+          }
+        ],
+        count: 1
+      }
+    },
+    confirmOrder(validateForwardInfo) {
+      if (!this.id) {
+        uni.showToast({
+          title: '请输入运单号或者订单号',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (!this.send) {
+        uni.showToast({
+          title: '请填入寄件地址',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (!this.recMan) {
+        uni.showToast({
+          title: '请填入收件地址',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      uni.showLoading()
+      proxyCustomerCreateOrderAndTakeBillApi({
+        receive: this.composeReceiverInfoForSaveOrder(),
+        sender: this.send,
+        validateForwardInfo,
+        forwardPlatformId: this.forwardPlatformId,
+        forwardWeight: this.forwardWeight,
+        forwardShopId: this.forwardShopId,
+        forwardBillCode: this.forwardBillCode,
+        forwardPlatformOrderId: this.forwardPlatformOrderId
+      }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        if (res.status) {
+          uni.showToast({
+            title: '下单成功',
+            icon: 'none',
+            mask: true
+          })
+          if (this.autoPassAudit) {
+            uni.openEmbeddedMiniProgram({
+              appId: 'wx7ddec43d9d27276a',
+              path: 'pages/index/index',
+              envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
+              extraData: {
+                from: 'kdgj'
+              }
+            })
+          } else {
+            uni.navigateTo({
+              url: '/my/returnToOrderResult/index'
+            })
+          }
+        } else {
+          if (res.statusCode === 802 || res.statusCode === '802') {
+            uni.showModal({
+              title: '“管家钱包-预充运费”余额不足',
+              content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+              cancelText: '取消',
+              confirmText: '立即充值',
+              cancelColor: '#999DA3',
+              confirmColor: '#006AFF',
+              success: res => {
+                if (res.confirm) {
+                  // 跳转充值
+                  uni.navigateTo({
+                    url: '/pagesActivity/freightRecharge/index'
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+          }
+
+          if (res.statusCode === 901 || res.statusCode === '901') {
+            uni.showModal({
+              title: '提示',
+              content: '检测到有重复订单退回，是否继续下单?',
+              cancelText: '取消',
+              confirmText: '确定',
+              cancelColor: '#999DA3',
+              confirmColor: '#006AFF',
+              success: res => {
+                if (res.confirm) {
+                  this.confirmOrder(false)
+                } else if (res.cancel) {
+                }
+              }
+            })
+          }
+        }
+      })
+    },
+    getOrderDetail() {
+      if (!this.id) {
+        uni.showToast({
+          title: '请输入运单号或者订单号',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      queryRecInfoByBillCodeOrOrderIdApi({
+        keyword: this.id
+      }).then(res => {
+        if (res.status) {
+          const { recMan, recPhone, recAddress, recMobile } = res.result
+          const phone = recPhone || recMobile
+          if (
+            (recMan && recMan.includes('*')) ||
+            (phone && phone.includes('*')) ||
+            (recAddress && recAddress.includes('*'))
+          ) {
+            uni.showModal({
+              title: '',
+              content: '已为您带入原订单地址及商品信息，部分信息因平台加密限制，请核对是否正确并调整',
+              showCancel: false,
+              cancelColor: '#333333',
+              confirmColor: '#0659EE'
+            })
+          } else {
+            uni.showToast({
+              title: '已为您对调带入原订单的收寄件人及商品信息，请核对是否正确',
+              icon: 'none',
+              mask: true
+            })
+          }
+          this.remark = res.result.remark
+          this.recAddress = res.result.recAddress
+          this.recCity = res.result.recCity
+          this.recCounty = res.result.recCounty
+          this.recMan = res.result.recMan
+          this.recMobile = res.result.recMobile
+          this.recPhone = res.result.recPhone
+          this.recProvince = res.result.recProvince
+          if (res.result.goodInfos && res.result.goodInfos.length > 0) {
+            this.goods.goodsType = res.result.goodInfos[0].title
+            this.goods.packageCount = res.result.goodInfos[0].num
+            this.goods.weight = res.result.goodInfos[0].weight
+            this.goods.detail = res.result.goodInfos[0].skuPropertiesName
+            this.goods.picUrl = res.result.goodInfos[0].picPath
+          }
+          this.forwardPlatformId = res.result.platformId
+          this.forwardWeight = res.result.weight
+          this.forwardShopId = res.result.shopId
+          this.forwardBillCode = res.result.billCode
+          this.forwardPlatformOrderId = res.result.platformOrderId
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
+    getCodeDetail() {
+      uni.showLoading()
+      getProxyCustomerOrderQRCodeInfoApi({
+        id: this.options.id
+      }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        if (!res.status) {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
+        this.autoPassAudit = res.result?.autoPassAudit || false
+      })
+    },
     getSenderInfo(item) {
       this.$nextTick(() => {
         this.send = item
@@ -130,7 +363,7 @@ export default {
       address.baojiaMoney = e.baojiaMoney
       address.daofuMoney = e.daofuMoney
       this.$nextTick(() => {
-        this.goods = address
+        this.goods = { ...this.goods, ...address }
         console.log('this.goods===>', this.goods)
         this.$forceUpdate()
       })
@@ -263,6 +496,10 @@ export default {
             font-size: 24rpx;
             padding-top: 6rpx;
             color: #808080;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 450rpx;
           }
           .receive-info {
             display: flex;
@@ -271,6 +508,10 @@ export default {
               font-size: 34rpx;
               font-weight: 600;
               color: #00162e;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              max-width: 300rpx;
             }
             .receive-mobile {
               font-size: 24rpx;
@@ -307,6 +548,10 @@ export default {
             font-size: 24rpx;
             padding-top: 6rpx;
             color: #808080;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 450rpx;
           }
           .send-info {
             display: flex;
@@ -315,6 +560,10 @@ export default {
               font-size: 34rpx;
               font-weight: 600;
               color: #00162e;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              max-width: 300rpx;
             }
             .send-mobile {
               font-size: 24rpx;

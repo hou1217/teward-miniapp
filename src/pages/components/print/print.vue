@@ -35,7 +35,11 @@
           <text>{{ item.senderNickName }}</text>
         </view>
         <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
-        <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/wait.png" class="wait-image" />
+        <image
+          v-if="item.confirmStatus === 0"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/wait.png"
+          class="wait-image"
+        />
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
       </view>
       <view
@@ -123,7 +127,13 @@
       </view>
 
       <view class="orderItemBottom">
-        <view v-if="print || (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))" class="rec_more">
+        <view
+          v-if="
+            (print && item.confirmStatus !== 0) ||
+              (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))
+          "
+          class="rec_more"
+        >
           <image
             class="rec_more_image"
             :data-ind="index"
@@ -132,7 +142,7 @@
             src="https://fscdn.zto.com/fs41/M01/12/BF/CgRRbWTsKayAFszYAAABbZqJufE412.png"
           ></image>
         </view>
-        <view class="orderItemOperation">
+        <view v-if="item.confirmStatus === 0" class="orderItemOperation">
           <button class="hobbyOperationBtn" @tap="showGetEface(item, index)">
             取消订单
           </button>
@@ -141,7 +151,7 @@
           </button>
         </view>
 
-        <view class="orderItemOperation">
+        <view v-else class="orderItemOperation">
           <button
             class="hobbyOperationBtn"
             v-if="

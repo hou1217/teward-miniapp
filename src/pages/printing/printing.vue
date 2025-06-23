@@ -67,6 +67,7 @@
       v-if="timePickerVisible"
       :order-info="orderInfo"
       @close="closeTimePicker"
+      @refresh="refreshEvent"
     ></zto-reset-time-picker>
   </view>
 

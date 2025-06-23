@@ -12,17 +12,18 @@
   </view>
 </template>
 <script>
+import { env } from '@/config/env'
+
 export default {
   name: 'index',
   methods: {
     onNavigatevigateZtoMini() {
-      uni.navigateToMiniProgram({
-        appId: 'wxfc9b372e215fef80',
+      uni.openEmbeddedMiniProgram({
+        appId: 'wx7ddec43d9d27276a',
         path: 'pages/index/index',
-        envVersion: 'trial',
+        envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
         extraData: {
-          from: 'kdgj',
-          id: '1231231'
+          from: 'kdgj'
         }
       })
     }

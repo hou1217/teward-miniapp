@@ -170,6 +170,7 @@ export default {
             icon: 'none',
             mask: true
           })
+          this.$emit('refresh')
           this.close()
         } else {
           uni.showToast({
