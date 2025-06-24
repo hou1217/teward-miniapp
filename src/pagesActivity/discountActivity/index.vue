@@ -4,7 +4,7 @@
       <image
         mode="widthFix"
         :show-menu-by-longpress="true"
-        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/b719b3bb14e342ffa0fc85cadd52d8d7.png"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/c24ec28154234cd0a499f2e84680baf2.png"
         class="activity-rule-img"
       />
       <image
