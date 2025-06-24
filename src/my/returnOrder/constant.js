@@ -46,3 +46,10 @@ export const PLATFORM_LOGO_OPTIONS = {
   XiaoHongShu: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/platform/XiaoHongShu.png',
   ALi1688: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/platform/ALi1688.png'
 }
+
+export const BILL_TYPE_OPTIONS = {
+  1: '发货',
+  2: '退货',
+  3: '换货',
+  4: '补寄'
+}
