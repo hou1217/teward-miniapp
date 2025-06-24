@@ -60,6 +60,7 @@
           <view class="right-info" @tap="goObjectInfo">
             <view class="goods-text"> {{ getObjectInfo(goods) }}</view>
             <image
+              v-if="!this.isSearch"
               src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-icon.png"
               class="right-icon"
           /></view>
@@ -127,7 +128,8 @@ export default {
       forwardBillCode: '',
       forwardPlatformOrderId: '',
       company: '',
-      autoPassAudit: false
+      autoPassAudit: false,
+      isSearch: false
     }
   },
   async onLoad(options) {
@@ -257,7 +259,7 @@ export default {
             })
           } else {
             uni.navigateTo({
-              url: '/my/returnToOrderResult/index'
+              url: '/pagesActivity/returnToOrderResult/index'
             })
           }
         } else {
@@ -334,6 +336,7 @@ export default {
               mask: true
             })
           }
+          this.isSearch = true
           this.remark = res.result.remark
           this.recAddress = res.result.recAddress
           this.recCity = res.result.recCity
@@ -424,6 +427,7 @@ export default {
     },
     goObjectInfo(e) {
       // 进入物品信息
+      if (this.isSearch) return
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=returnOrder&address=${encodeURIComponent(
           JSON.stringify(this.goods)

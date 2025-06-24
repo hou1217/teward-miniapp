@@ -23,7 +23,7 @@
           <zto-weight-input
             ref="orders"
             v-model="currentPackageCount"
-            :max="10"
+            :max="from === 'returnOrder' ? 1 : 10"
             :types="'order'"
             @input="handleInput($event, 'order')"
           ></zto-weight-input>
@@ -222,7 +222,6 @@ export default {
       }
       console.log('isShowAddValue===>', this.downOrderType)
       if (
-        from === 'returnOrder' ||
         from === 'editExpress' ||
         from === 'newOrder' ||
         from === 'viewShare' ||
@@ -231,6 +230,7 @@ export default {
       ) {
         return this.downOrderType !== 1 && this.downOrderType !== '1'
       }
+      if (from === 'returnOrder') return false
       return true
     },
     isShowDaiItem() {
@@ -310,9 +310,6 @@ export default {
       this.address = address
       this.currentPackageCount = this.address.packageCount || 1
       this.currentWeight = this.address.weight || 1
-      this.daishouMoney = this.address.daishouMoney || ''
-      this.daofuMoney = this.address.daofuMoney || ''
-      this.baojiaMoney = this.address.baojiaMoney || ''
     } else if (this.from === 'modifyModel' || this.from === 'orderToBus' || this.from === 'viewShare') {
       // 寄件码模版新增编辑页OR寄件码下单页进来
       const address = options.goodsInfo ? JSON.parse(decodeURIComponent(options.goodsInfo)) : {}
@@ -610,9 +607,6 @@ export default {
         } else if (this.from === 'returnOrder') {
           const address = {
             weight,
-            daishouMoney: this.daishouMoney,
-            baojiaMoney: this.baojiaMoney,
-            daofuMoney: this.daofuMoney,
             goodsType:
               goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
             packageCount

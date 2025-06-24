@@ -445,7 +445,7 @@ export default {
     return {
       title: `${this.userInfo.nickName} 邀请您下单`,
       imageUrl: 'https://fscdn.zto.com/fs21/M02/73/11/CgRRhWOX5qiAfoomABJjCoYhLys099.png',
-      path: `/my/openZtoMiniProgram/index?shevlesCode=${this.shevlesCode}`
+      path: `/pagesActivity/openZtoMiniProgram/index?shevlesCode=${this.shevlesCode}`
     }
   },
   methods: {
