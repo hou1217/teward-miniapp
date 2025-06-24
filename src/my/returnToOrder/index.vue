@@ -229,6 +229,7 @@ export default {
           receiveList: this.composeReceiverInfoForSaveOrder(),
           sender: this.send,
           validateForwardInfo,
+          shelvesCode: this.options.id,
           forwardPlatformId: this.forwardPlatformId,
           forwardWeight: this.forwardWeight,
           forwardShopId: this.forwardShopId,
