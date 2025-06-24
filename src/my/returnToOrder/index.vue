@@ -7,8 +7,17 @@
         </view>
         <view class="input-wrap">
           <view class="input-area">
-            <input v-model="id" class="id-input" placeholder="填写原购物订单号或运单号，可快速识别退货" />
-            <view class="search-btn" @tap="getOrderDetail">确定</view>
+            <view class="order-number" :class="id ? '' : 'placeholder'">{{
+              id ? id : '扫描原包裹号带入地址信息'
+            }}</view>
+            <!--            <input v-model="id" class="id-input" placeholder="填写原购物订单号或运单号，可快速识别退货" />-->
+            <view class="search-btn" @tap="onCodeScan">
+              <image
+                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-scan.png"
+                class="scan-icon"
+              />
+              <view>扫描原包裹号</view></view
+            >
           </view>
         </view>
         <view class="send-wrap">
@@ -70,7 +79,7 @@
     </scroll-view>
     <view class="bottom">
       <view class="submit-box">
-        <view class="primary-btn" @tap="confirmOrder(true)">立即下单</view>
+        <view class="primary-btn" @tap="confirmOrder(true)">提交给商家</view>
       </view>
     </view>
   </view>
@@ -78,7 +87,7 @@
 <script>
 import {
   getProxyCustomerOrderQRCodeInfoApi,
-  proxyCustomerCreateOrderAndTakeBillApi,
+  returnShipmentCreateOrderApi,
   queryRecInfoByBillCodeOrOrderIdApi
 } from '@/api/returnOrder/returnOrder'
 import { env } from '@/config/env'
@@ -96,7 +105,10 @@ export default {
         // 数量
         weight: 1,
         detail: '',
-        picUrl: ''
+        picUrl: '',
+        daishouMoney: '',
+        baojiaMoney: '',
+        daofuMoney: ''
       },
       recAddress: '',
       recCity: '',
@@ -124,6 +136,27 @@ export default {
   },
   onShow() {},
   methods: {
+    /**
+     * 扫一扫
+     */
+    onCodeScan() {
+      // const resp = await this.$handleUserLogin()
+      // if (resp) {
+      uni.scanCode({
+        fail: err => {
+          console.log('err: ', err)
+        },
+        success: res => {
+          if (res.errMsg !== 'scanCode:ok') {
+            return
+          }
+          console.log('res: ', res)
+          this.id = res.path || res.result
+          this.getOrderDetail()
+        }
+      })
+      // }
+    },
     composeReceiverInfoForSaveOrder() {
       const receiver = {
         name: this.recMan,
@@ -146,7 +179,12 @@ export default {
             picUrl: this.goods.picUrl
           }
         ],
-        count: 1
+        count: 1,
+        increment: {
+          collectionMoney: this.goods.daishouMoney || '',
+          topayMoney: this.goods.daofuMoney || '',
+          freightMoney: this.goods.baojiaMoney || ''
+        }
       }
     },
     confirmOrder(validateForwardInfo) {
@@ -175,16 +213,18 @@ export default {
         return
       }
       uni.showLoading()
-      proxyCustomerCreateOrderAndTakeBillApi({
-        receive: this.composeReceiverInfoForSaveOrder(),
-        sender: this.send,
-        validateForwardInfo,
-        forwardPlatformId: this.forwardPlatformId,
-        forwardWeight: this.forwardWeight,
-        forwardShopId: this.forwardShopId,
-        forwardBillCode: this.forwardBillCode,
-        forwardPlatformOrderId: this.forwardPlatformOrderId
-      }).then(res => {
+      returnShipmentCreateOrderApi([
+        {
+          receiveList: this.composeReceiverInfoForSaveOrder(),
+          sender: this.send,
+          validateForwardInfo,
+          forwardPlatformId: this.forwardPlatformId,
+          forwardWeight: this.forwardWeight,
+          forwardShopId: this.forwardShopId,
+          forwardBillCode: this.forwardBillCode,
+          forwardPlatformOrderId: this.forwardPlatformOrderId
+        }
+      ]).then(res => {
         uni.hideLoading({
           noConflict: true
         })
@@ -251,7 +291,7 @@ export default {
     getOrderDetail() {
       if (!this.id) {
         uni.showToast({
-          title: '请输入运单号或者订单号',
+          title: '未识别到正确信息',
           icon: 'none',
           mask: true
         })
@@ -314,7 +354,8 @@ export default {
     getCodeDetail() {
       uni.showLoading()
       getProxyCustomerOrderQRCodeInfoApi({
-        id: this.options.id
+        latestFlag: false,
+        encryptId: this.options.id
       }).then(res => {
         uni.hideLoading({
           noConflict: true
@@ -603,14 +644,32 @@ export default {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        .order-number {
+          font-size: 32rpx;
+          font-weight: 600;
+          color: #00162e;
+          flex: 1;
+          &.placeholder {
+            font-size: 28rpx;
+            font-weight: normal;
+            color: #b3bac1;
+          }
+        }
         .id-input {
           flex: 1;
           font-size: 24rpx;
         }
         .search-btn {
-          font-size: 26rpx;
+          font-size: 28rpx;
           color: #006aff;
-          padding-left: 32rpx;
+          padding-left: 12rpx;
+          display: flex;
+          align-items: center;
+          .scan-icon {
+            width: 44rpx;
+            height: 44rpx;
+            padding-right: 12rpx;
+          }
         }
       }
     }

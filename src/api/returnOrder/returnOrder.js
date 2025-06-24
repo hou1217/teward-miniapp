@@ -23,3 +23,10 @@ export const queryRecInfoByBillCodeOrOrderIdApi = params => {
 export const proxyCustomerCreateOrderAndTakeBillApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/proxyCustomerCreateOrderAndTakeBill`, { data: params }, '1')
 }
+/**
+ * 寄件退回
+ * @returns {Promise<unknown>}
+ */
+export const returnShipmentCreateOrderApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/cTerminal/returnShipmentCreateOrder`, { data: params }, '1')
+}
