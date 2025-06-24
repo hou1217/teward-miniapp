@@ -453,6 +453,13 @@ export default {
             ) {
               // 储存选中面单
               this.SET_SHEET_CHECKED_ACCOUNT(item)
+              // mock
+              // result.payTypeList[0].extend = { aliPayHeadquartersWalletOpen: true }
+              // result.siteRechargeMode = 1
+              // // result.maxBuyCount = 8010
+              // result.siteAmount = 50
+              // result.supportHeadquartersRecharge = true
+              // result.overdraftSiteAmount = false
               // 储存报价数据
               this.SET_PAY_PRICE_SITE(result)
               uni.navigateTo({
@@ -625,7 +632,23 @@ export default {
       result.siteCode = item.siteCode
       result.eleNo = item.eleNo
       result.shopName = item.shopName
-
+      // mock
+      // if (index === 0) {
+      //   result.payTypeList[0].extend = { aliPayHeadquartersWalletOpen: true }
+      //   result.siteRechargeMode = 2
+      //   result.supportHeadquartersRecharge = true
+      //   result.overdraftSiteAmount = false
+      // } else if (index === 1) {
+      //   result.payTypeList[0].extend = { aliPayHeadquartersWalletOpen: true }
+      //   result.siteRechargeMode = 1
+      //   result.supportHeadquartersRecharge = true
+      //   result.overdraftSiteAmount = false
+      // } else if (index === 2) {
+      //   result.payTypeList[0].extend = { aliPayHeadquartersWalletOpen: true }
+      //   result.siteRechargeMode = -1
+      //   result.supportHeadquartersRecharge = true
+      //   result.overdraftSiteAmount = false
+      // }
       // 未选中的面单点击储存报价数据
       const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
       if (idex < 0) {
@@ -644,7 +667,9 @@ export default {
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,
             errorTips: '',
-            maxAvailableStock: result.maxAvailableStock
+            maxAvailableStock: result.maxAvailableStock,
+            siteRechargeMode: result.siteRechargeMode,
+            supportHeadquartersRecharge: result.supportHeadquartersRecharge
           })
         }
       })
@@ -785,6 +810,9 @@ export default {
           that.$nextTick(() => {
             that.$refs.mobilePopup.open()
           })
+          return
+        }
+        if (res.statusCode === 'S208' || res.statusCode === 'S209') {
           return
         }
         showTip(res.message || '网络异常，请稍后重试', '', 2000)

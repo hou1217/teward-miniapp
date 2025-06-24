@@ -522,7 +522,9 @@ export default {
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,
             errorTips: '',
-            maxAvailableStock: result.maxAvailableStock
+            maxAvailableStock: result.maxAvailableStock,
+            siteRechargeMode: result.siteRechargeMode,
+            supportHeadquartersRecharge: result.supportHeadquartersRecharge
           })
         }
       })

@@ -133,7 +133,7 @@ export default {
         // Yhd: 'https://fscdn.zto.com/fs41/M07/83/4F/CgRReWTtSpaAP9UsAAAHRFDRDiI428.png',
         // JuanPi: 'https://fscdn.zto.com/fs8/M04/1F/3C/CgRfYWOGx0WAOQ15AAAszEFt-6I059.png',
         // MoGuJie: 'https://fscdn.zto.com/fs41/M01/14/AD/CgRRbWTtRsSAM7TqAAAI8UKMJuM960.png',
-        // MeiLiShuo: '/static/pages/images/meilishuo-shop.png',
+        // MeiLiShuo: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/333d2dd9d3504723ac4c4e7d0e43790b.png',
         // YouLiang: 'https://fscdn.zto.com/fs41/M01/14/B6/CgRRbWTtSryAJoN8AAAJwjXGEp0418.png',
         // Zhe800: 'https://fscdn.zto.com/fs41/M09/83/50/CgRReWTtSvuAXqryAAAJ85jGbAY654.png',
         // BeiBei: 'https://fscdn.zto.com/fs21/M00/AC/8C/CgRRhWOGx0WASNEgAAA0VtrR5Z8381.png',

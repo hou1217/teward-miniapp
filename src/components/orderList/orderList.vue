@@ -26,7 +26,7 @@
 												<view class="billCode flexBetween" @tap.stop.prevent="copyValue(item.billCode)">
 													<image class="ztoLogo" :src="getExpressImage(item.expressNo)"></image>
 													<text class="billCode-num">{{ item.billCode }}</text>
-													<image class="copy" src="/static/images/express/copy.png"></image>
+													<image class="copy" src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c989ce1215da45f392a05e8f358c1f78.png"></image>
 												</view>
 												<view class="state">{{ item.statusName }}</view>
 											</view>
@@ -195,14 +195,14 @@ export default {
         }
       ],
       expressList: {
-        ZTO: '/static/images/com/icon_zt@2x.png',
-        YD: '/static/images/com/icon_yd@2x.png',
-        ST: '/static/images/com/icon_st@2x.png',
-        SF: '/static/images/com/icon_sf@2x.png',
-        ZJS: '/static/images/com/icon_zjs@2x.png',
-        BEST: '/static/images/com/icon_bsht@2x.png',
-        EMS: '/static/images/com/icon_ems@2x.png',
-        YT: '/static/images/com/icon_yt@2x.png',
+        ZTO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7202f4d7445b4a7795f8cc57a681255c.png',
+        YD: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/65f7e9e43b5e4a01ad67ea30c7bd5a93.png',
+        ST: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/9569770825504f45bae7548839155786.png',
+        SF: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5eae728ee0df4a1d88d2b863512ef7fd.png',
+        ZJS: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/6fb66ec075814cc7b722a6b9af862840.png',
+        BEST: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/faa186c98afd450691370b25e13693ec.png',
+        EMS: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c2a24197533c43deb55911daedccd4d8.png',
+        YT: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/ba3a81db1c2643e7b87a6c320d3125af.png',
         JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
         JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
         TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',

@@ -52,7 +52,7 @@ export default {
   data() {
     return {
       dot1: 'https://fscdn.zto.com/fs41/M04/83/3D/CgRReWTtQiuAN46uAAAGDqoA2tY400.png',
-      dot2: '/static/pages/images/dot2.png',
+      dot2: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a8cff6d2099f43978921948ef4306613.png',
       logo1: 'https://fscdn.zto.com/fs41/M0A/14/AA/CgRRbWTtRZmAOVQJAAAGEyen5m0488.png',
       logo2: 'https://fscdn.zto.com/fs41/M0A/83/45/CgRReWTtRcqAQaMOAAAICqohV6g962.png',
       logo3: 'https://fscdn.zto.com/fs41/M07/14/AB/CgRRbWTtRduADRtlAAAIyamx6CA777.png',

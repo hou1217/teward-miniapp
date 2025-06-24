@@ -1,40 +1,40 @@
 export const expressList = {
-  ZTO: '/static/images/com/icon_zt@2x.png', // 中通快递
-  ZTOLL: '/static/images/com/icon_zt@2x.png', // 中通冷链
+  ZTO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7202f4d7445b4a7795f8cc57a681255c.png', // 中通快递
+  ZTOLL: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7202f4d7445b4a7795f8cc57a681255c.png', // 中通冷链
 
-  YD: '/static/images/com/icon_yd@2x.png', // 韵达快递
-  YUNDA: '/statics/image/com/icon_yd@2x.png', // 韵达快递
+  YD: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/65f7e9e43b5e4a01ad67ea30c7bd5a93.png', // 韵达快递
+  YUNDA: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/65f7e9e43b5e4a01ad67ea30c7bd5a93.png', // 韵达快递
 
-  ST: '/static/images/com/icon_st@2x.png', // 申通快递
-  STO: '/static/images/com/icon_st@2x.png', // 申通快递
+  ST: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/9569770825504f45bae7548839155786.png', // 申通快递
+  STO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/9569770825504f45bae7548839155786.png', // 申通快递
 
-  SF: '/static/images/com/icon_sf@2x.png', // 顺丰快递
-  ZJS: '/static/images/com/icon_zjs@2x.png', // 宅急送
-  BEST: '/static/images/com/icon_bsht@2x.png', // 百世汇通
-  HTKY: '/static/images/com/icon_bsht@2x.png', // 百世汇通
-  EMS: '/static/images/com/icon_ems@2x.png', // EMS
-  YZKDBG: '/static/images/com/icon_ems@2x.png', // 邮政包裹 ok
-  POSTB: '/static/images/com/icon_ems@2x.png', // 邮政小包 ok
-  YZPY: '/static/images/com/icon_ems@2x.png', // 邮政包裹
+  SF: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5eae728ee0df4a1d88d2b863512ef7fd.png', // 顺丰快递
+  ZJS: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/6fb66ec075814cc7b722a6b9af862840.png', // 宅急送
+  BEST: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/faa186c98afd450691370b25e13693ec.png', // 百世汇通
+  HTKY: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/faa186c98afd450691370b25e13693ec.png', // 百世汇通
+  EMS: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c2a24197533c43deb55911daedccd4d8.png', // EMS
+  YZKDBG: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c2a24197533c43deb55911daedccd4d8.png', // 邮政包裹 ok
+  POSTB: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c2a24197533c43deb55911daedccd4d8.png', // 邮政小包 ok
+  YZPY: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c2a24197533c43deb55911daedccd4d8.png', // 邮政包裹
 
-  YT: '/static/images/com/icon_yt@2x.png', // 圆通快递
-  YTO: '/static/images/com/icon_yt@2x.png', // 圆通快递
+  YT: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/ba3a81db1c2643e7b87a6c320d3125af.png', // 圆通快递
+  YTO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/ba3a81db1c2643e7b87a6c320d3125af.png', // 圆通快递
 
-  TT: '/static/images/com/icon_tt@2x.png', // 天天快递
-  QFKD: '/static/images/com/icon_qf@2x.png', // 全峰快递
-  GTO: '/static/images/com/icon_gt@2x.png', // 国通快递
-  JT: '/static/images/com/icon_jt@2x.png', // 极兔速递
-  YSKD: '/static/images/com/icon_uc@2x.png', // 优速快递
-  JD: '/static/images/com/icon_jd@2x.png', // 京东快递
-  DBWL: '/static/images/com/icon_db@2x.png', // 德邦快递
-  KYSY: '/static/images/com/icon_ky@2x.png', // 跨越速运
-  FWSY: '/static/images/com/icon_fw@2x.png', // 丰网速运
-  SURE: '/static/images/com/icon_se@2x.png', // 速尔快递
-  DNWL: '/static/images/com/icon_dn@2x.png', // 丹鸟物流
-  SNWL: '/static/images/com/icon_sn@2x.png', // 苏宁物流
-  ZYKD: '/static/images/com/icon_zy@2x.png', // 众邮快递
-  YCKY: '/static/images/com/icon_yc@2x.png', // 远成快运
-  XFWL: '/static/images/com/icon_xf@2x.png' // 信丰物流
+  TT: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7ee068d46f644ed884d113c89f851a75.png', // 天天快递
+  QFKD: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/8521fe53bc2e4a708b3a08880b46db6a.png', // 全峰快递
+  GTO: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c9b37d2bb0384d499034847a125eb428.png', // 国通快递
+  JT: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/068c5d0dc7234261860651a6271fa136.png', // 极兔速递
+  YSKD: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2357d5acff164c8b9c8aa84b0dd65364.png', // 优速快递
+  JD: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7c882d4d213d4ed1877c21e34f1e8df4.png', // 京东快递
+  DBWL: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/95c1a17687274bc78a9d4ebeae43c9fd.png', // 德邦快递
+  KYSY: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/e26dceadfceb403bb29f75ce93fcd43c.png', // 跨越速运
+  FWSY: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0410109818fc46fc9e6e7dcd6ee3ea71.png', // 丰网速运
+  SURE: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5f129ec2e49c457aa75314d883395333.png', // 速尔快递
+  DNWL: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/85cce6122c3644fa9dcd340283b9232c.png', // 丹鸟物流
+  SNWL: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a2b005b740854bbfaf191780c3cce36c.png', // 苏宁物流
+  ZYKD: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/fec5ab731327403796888e51ae9ec533.png', // 众邮快递
+  YCKY: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2098eec5b6e446f7bf285d5c368fe582.png', // 远成快运
+  XFWL: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/3fd778d7d7dd414b96f064f22a8684cc.png' // 信丰物流
 }
 
 export const AFTERSALESTYPES = [

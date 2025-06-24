@@ -72,9 +72,7 @@ import order from '@/components/orderList/orderList'
 import vanPopup from '@/components/popup/index'
 import empty from '@/components/empty/empty'
 import { wxGetUserInfo, login } from '@/utils/service'
-import {
-  searchMini
-} from '@/api/print/print'
+import { searchMini } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
@@ -88,9 +86,9 @@ export default {
   },
   data() {
     return {
-      time: '/static/pages/images/time.png',
-      arrow: '/static/pages/images/arrow-b.png',
-      print: '/static/pages/images/print.png',
+      time: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0421130d20284639acdea6b254a3c06b.png',
+      arrow: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7549f16aaf1b4342abcd4c7c86769b69.png',
+      print: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/891c715a07b0473b9ae9e6ee9042ce94.png',
       circle: '/static/pages/images/info_circle.png',
       normal: '请输入单号',
       isTime: false,

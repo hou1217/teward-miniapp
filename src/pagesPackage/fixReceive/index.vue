@@ -67,7 +67,11 @@
                 >{{ regionText }}</view
               >
             </view>
-            <image class="gps" src="/static/pages/images/position.png" @tap="locationAddress" />
+            <image
+              class="gps"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/f63206c47bf54075bb9c68032aecf5f7.png"
+              @tap="locationAddress"
+            />
           </view>
           <!-- 详细地址 -->
           <view class="receiveAddressBox">
@@ -91,7 +95,10 @@
         <view class="intelligent-fill">
           <view class="block">
             <view v-if="!intellAddress" class="photoUpdateBox" @tap="photoUpload">
-              <image class="photoUpdate" src="/static/pages/images/photoUpdate.png"></image>
+              <image
+                class="photoUpdate"
+                src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/e51187ea367b458dbadffc7ed266503d.png"
+              ></image>
               <view>图片解析</view>
             </view>
             <textarea
@@ -109,7 +116,11 @@
           </view>
           <block v-if="intellAddress">
             <view class="jieXiBottom">
-              <image class="photoUpdate" src="/static/pages/images/photoUpdate.png" @tap="photoUpload"></image>
+              <image
+                class="photoUpdate"
+                src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/e51187ea367b458dbadffc7ed266503d.png"
+                @tap="photoUpload"
+              ></image>
               <view>
                 <text class="clear" @tap="clearIntellAddress">清空</text>
                 <view class="jieXiBtn" @tap="intellAnalysis">解析</view>
@@ -153,11 +164,16 @@
             <view class="title">
               <view class="billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue(item.billCode)">
                 <text>{{ item.billCode }}</text>
-                <image class="copy" src="/static/images/express/copy.png"></image>
+                <image
+                  class="copy"
+                  src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c989ce1215da45f392a05e8f358c1f78.png"
+                ></image>
               </view>
               <view class="lookLogistics" :data-item="item" @tap="lookLogistics(item)">
                 <text>查看物流</text>
-                <image src="/static/pages/images/left-arrow.png"></image>
+                <image
+                  src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/221290f9ae1b4f80877e9af5713506fd.png"
+                ></image>
               </view>
             </view>
 
@@ -208,7 +224,11 @@
     >
       <view class="explain-popup">
         <text class="title">地址识别说明和示例</text>
-        <image src="/static/pages/images/close1.png" class="close" @tap="closeExplain" />
+        <image
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/1c7be6ce0bbc424f8fbb3a1af6ac8d23.png"
+          class="close"
+          @tap="closeExplain"
+        />
         <view class="explain-info">
           <text class="label">1</text>
           <text class="text">复制地址信息到系统粘贴板中</text>

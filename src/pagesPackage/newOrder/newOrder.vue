@@ -132,7 +132,10 @@
       <view class="submit-bar">
         <view class="submit-bar-config" @tap="handlePrintConfig">
           <text>更多操作</text>
-          <image class="image" src="/static/pages/images/arrow-top.png"></image>
+          <image
+            class="image"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a1dc7fff75ec4b039035f35fa73d79d8.png"
+          ></image>
         </view>
         <view class="submit-bar-btn">
           <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>

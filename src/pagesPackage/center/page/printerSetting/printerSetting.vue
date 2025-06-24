@@ -11,7 +11,11 @@
               userLastPrinter.flag == 0 ? (userLastPrinter.deviceMac ? '(' + userLastPrinter.deviceMac + ')' : '') : ''
             }}
           </text>
-          <image class="edit-icon" src="/static/pages/images/bianji@3x.png" @tap="editPrinterName"></image>
+          <image
+            class="edit-icon"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/c0a900d3baec40c88e38cd957b87d4d6.png"
+            @tap="editPrinterName"
+          ></image>
         </view>
       </view>
 

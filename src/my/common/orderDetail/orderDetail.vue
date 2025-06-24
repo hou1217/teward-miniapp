@@ -218,9 +218,9 @@ export default {
   components: { PrivacyPop },
   data() {
     return {
-      reel: '/static/pages/images/reel.png',
+      reel: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/eeb6da65302544329317838a29b2fadb.png',
       foot: 'https://fscdn.zto.com/fs41/M02/14/A4/CgRRbWTtQpaAc3JhAAALWxojkmo628.jpg',
-      edit: '/static/pages/images/edit.png',
+      edit: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/036510c77e154f4498ba0533318e77ad.png',
       isPrint: false,
       isStay: false,
       isProblem: false,
