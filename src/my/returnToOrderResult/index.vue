@@ -20,7 +20,7 @@ export default {
     onNavigatevigateZtoMini() {
       uni.openEmbeddedMiniProgram({
         appId: 'wx7ddec43d9d27276a',
-        path: 'pages/index/index',
+        path: 'pages/check/check',
         envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
         extraData: {
           from: 'kdgj'
