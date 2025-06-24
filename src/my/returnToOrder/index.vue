@@ -10,6 +10,12 @@
             <view class="order-number" :class="id ? '' : 'placeholder'">{{
               id ? id : '扫描原包裹号带入地址信息'
             }}</view>
+            <image
+              v-if="id"
+              class="clear-icon"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:bd27a20c0e1149999bd2112b73c7e4da.png"
+              @tap="clearSearch"
+            />
             <!--            <input v-model="id" class="id-input" placeholder="填写原购物订单号或运单号，可快速识别退货" />-->
             <view class="search-btn" @tap="onCodeScan">
               <image
@@ -60,7 +66,7 @@
           <view class="right-info" @tap="goObjectInfo">
             <view class="goods-text"> {{ getObjectInfo(goods) }}</view>
             <image
-              v-if="!this.isSearch"
+              v-if="!isSearch"
               src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-icon.png"
               class="right-icon"
           /></view>
@@ -140,6 +146,24 @@ export default {
   },
   onShow() {},
   methods: {
+    clearSearch() {
+      this.isSearch = false
+      this.id = ''
+      this.send = null
+      this.goods = {
+        goodsType: '生活用品',
+        // 物品类型
+        packageCount: 1,
+        // 数量
+        weight: 1,
+        detail: '',
+        picUrl: '',
+        daishouMoney: '',
+        baojiaMoney: '',
+        daofuMoney: ''
+      }
+      this.remark = ''
+    },
     goEditAddress() {
       uni.navigateTo({
         url: this.send
@@ -259,7 +283,7 @@ export default {
             })
           } else {
             uni.navigateTo({
-              url: '/pagesActivity/returnToOrderResult/index'
+              url: '/my/returnToOrderResult/index'
             })
           }
         } else {
@@ -416,9 +440,6 @@ export default {
       address.weight = e.weight
       address.goodsType = e.goodsType
       address.packageCount = e.packageCount
-      address.daishouMoney = e.daishouMoney
-      address.baojiaMoney = e.baojiaMoney
-      address.daofuMoney = e.daofuMoney
       this.$nextTick(() => {
         this.goods = { ...this.goods, ...address }
         console.log('this.goods===>', this.goods)
@@ -675,6 +696,10 @@ export default {
         .id-input {
           flex: 1;
           font-size: 24rpx;
+        }
+        .clear-icon {
+          width: 32rpx;
+          height: 32rpx;
         }
         .search-btn {
           font-size: 28rpx;

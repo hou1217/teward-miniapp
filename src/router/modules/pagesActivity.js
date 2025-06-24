@@ -1,32 +1,5 @@
 export default [
   {
-    path: 'returnToOrderResult/index',
-    style: {
-      navigationBarTextStyle: 'black',
-      navigationBarBackgroundColor: '#FFF',
-      enablePullDownRefresh: false,
-      navigationBarTitleText: '退货下单'
-    }
-  },
-  {
-    path: 'returnToOrder/index',
-    style: {
-      navigationBarTextStyle: 'black',
-      navigationBarBackgroundColor: '#FFF',
-      enablePullDownRefresh: false,
-      navigationBarTitleText: '退货下单'
-    }
-  },
-  {
-    path: 'openZtoMiniProgram/index',
-    style: {
-      navigationBarTextStyle: 'black',
-      navigationBarBackgroundColor: '#FFF',
-      enablePullDownRefresh: false,
-      navigationBarTitleText: '邀请下单'
-    }
-  },
-  {
     path: 'owenSearch/index',
     style: {
       navigationBarTitleText: '客户自助查件',
