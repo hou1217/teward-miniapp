@@ -230,6 +230,7 @@
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
 import { addSendingCodeOrder, getSendingCodeInfo, getStaffInfoByCode, login } from '../../utils/service'
+import { shippingCodeCreateOrderApi } from '@/api/optimize/optimize.js'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import iIcon from '@/components/icon/index'
 import { BleUtil } from '@/service/blePrinter'
@@ -292,7 +293,8 @@ export default {
         goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
       }, // 模板中的物品信息
       isLogin: false,
-      businessUserId: ''
+      businessUserId: '',
+      action: undefined // action:c_port C端打开的
     }
   },
   computed: {
@@ -303,12 +305,14 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
-    const { sendingCodeId, sendCodeType } = { ...options }
+  async onLoad(options) {
+    const { sendingCodeId, sendCodeType, action } = { ...options }
     console.log(options, '寄件码options')
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
-    if (sendingCodeId) {
+    this.action = action
+    const res = await this.$handleUserLogin()
+    if (sendingCodeId && res) {
       this.getSendingCodeInfo(sendingCodeId)
     }
   },
@@ -695,9 +699,15 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
-      uni.navigateTo({
-        url: '/pagesActivity/sendAddressBook/sendAddressBook?mode=8'
-      })
+      if (this.action === 'c_port') {
+        uni.navigateTo({
+          url: '/pagesActivity/cSendAddressBook/sendAddressBook?mode=8'
+        })
+      } else {
+        uni.navigateTo({
+          url: '/pagesActivity/sendAddressBook/sendAddressBook?mode=8'
+        })
+      }
     },
 
     /**
@@ -707,9 +717,15 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
-      uni.navigateTo({
-        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
-      })
+      if (this.action === 'c_port') {
+        uni.navigateTo({
+          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=1'
+        })
+      } else {
+        uni.navigateTo({
+          url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
+        })
+      }
     },
 
     /**
@@ -957,103 +973,203 @@ export default {
 
       uni.hideLoading()
     },
+    // 下单
     sureOrder(toPrint) {
       const params = this.hasAddressMes()
       if (!params) {
       } else {
-        uni.showLoading({
-          title: '下单中',
-          mask: true
-        })
-        const { avatarUrl, nickName } = { ...this.wxUser }
-        params.headAddress = avatarUrl
-        params.nickName = nickName
-        params.downOrderType = this.downOrderType
-        params.pickupOptionDateType = this.downOrderType === 1 ? this.pickupOptionDateType : ''
-        params.schedulePickUpTimeRangeType = this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
-        addSendingCodeOrder(params)
-          .then(async res => {
-            console.log(res)
-
-            if (res.status) {
-              let fail = false
-              if (this.downOrderType == 1) {
-                try {
-                  const orderList = res.result && res.result.inviteOrders ? res.result.inviteOrders : []
-                  const result = await this.batchPreTakeBill(orderList)
-                  console.log('result', result)
-                  if (!result) {
-                    uni.showModal({
-                      title: '取号失败',
-                      content: `成功0条, 失败${orderList.length}条,${
-                        isFlag ? '管家钱包-预充运费余额不足，' : ''
-                      }订单已下单未打印，请联系店家打单`,
-                      confirmText: '知道了',
-                      showCancel: false,
-                      success: res => {}
-                    })
-                    fail = true
-                  }
-                  const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
-                  const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
-                  if (result.errorList && result.errorList.length > 0) {
-                    uni.showModal({
-                      title: '取号失败',
-                      content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
-                        result.errorList ? result.errorList.length : 0
-                      }条。订单已下单未打印，请联系店家打单。\n失败原因：\n ${
-                        failReason.length > 0 ? `${failReason.join('\n')}` : ''
-                      }`,
-                      confirmText: '知道了',
-                      showCancel: false,
-                      richText: true,
-                      success: res => {}
-                    })
-                    fail = true
-                  }
-                } catch (err) {
-                  fail = true
+        this.addOrder(toPrint)
+      }
+    },
+    // 管家侧下单
+    addOrder(toPrint) {
+      const params = this.hasAddressMes()
+      uni.showLoading({
+        title: '下单中',
+        mask: true
+      })
+      const { avatarUrl, nickName } = { ...this.wxUser }
+      params.headAddress = avatarUrl
+      params.nickName = nickName
+      params.downOrderType = this.downOrderType
+      params.pickupOptionDateType = this.downOrderType === 1 ? this.pickupOptionDateType : ''
+      params.schedulePickUpTimeRangeType = this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
+      addSendingCodeOrder(params)
+        .then(async res => {
+          console.log(res)
+          if (res.status) {
+            let fail = false
+            if (this.downOrderType == 1) {
+              try {
+                const orderList = res.result && res.result.inviteOrders ? res.result.inviteOrders : []
+                const result = await this.batchPreTakeBill(orderList)
+                console.log('result', result)
+                if (!result) {
                   uni.showModal({
-                    title: '提示',
-                    content: '订单已下单未打印，请联系店家打单',
+                    title: '取号失败',
+                    content: `成功0条, 失败${orderList.length}条,${
+                      isFlag ? '管家钱包-预充运费余额不足，' : ''
+                    }订单已下单未打印，请联系店家打单`,
                     confirmText: '知道了',
                     showCancel: false,
                     success: res => {}
                   })
-                } finally {
-                  uni.hideLoading({
-                    noConflict: true
-                  })
+                  fail = true
                 }
+                const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+                const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
+                if (result.errorList && result.errorList.length > 0) {
+                  uni.showModal({
+                    title: '取号失败',
+                    content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
+                      result.errorList ? result.errorList.length : 0
+                    }条。订单已下单未打印，请联系店家打单。\n失败原因：\n ${
+                      failReason.length > 0 ? `${failReason.join('\n')}` : ''
+                    }`,
+                    confirmText: '知道了',
+                    showCancel: false,
+                    richText: true,
+                    success: res => {}
+                  })
+                  fail = true
+                }
+              } catch (err) {
+                fail = true
+                uni.showModal({
+                  title: '提示',
+                  content: '订单已下单未打印，请联系店家打单',
+                  confirmText: '知道了',
+                  showCancel: false,
+                  success: res => {}
+                })
+              } finally {
+                uni.hideLoading({
+                  noConflict: true
+                })
               }
-              uni.hideLoading({
-                noConflict: true
-              })
-              if (fail) return
-              if (toPrint) {
-                const ids = res.result?.inviteOrders?.map(item => item.id)
-                this.printOrder(ids)
-                return
-              }
-              uni.navigateTo({
-                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}&msg=${
-                  this.isSetPrint ? encodeURIComponent('订单已下单但未打印，请联系店家打单') : ''
-                }`
-              })
-            } else {
-              uni.showToast({
-                title: res.message,
-                icon: 'none'
-              })
             }
-          })
-          .catch(err => {
             uni.hideLoading({
               noConflict: true
             })
-            console.error(err)
+            if (fail) return
+            if (toPrint) {
+              const ids = res.result?.inviteOrders?.map(item => item.id)
+              this.printOrder(ids)
+              return
+            }
+            uni.navigateTo({
+              url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}&msg=${
+                this.isSetPrint ? encodeURIComponent('订单已下单但未打印，请联系店家打单') : ''
+              }`
+            })
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none'
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading({
+            noConflict: true
           })
-      }
+          console.error(err)
+        })
+    },
+    // 下单到C端
+    addOrderToC() {
+      const params = this.hasAddressMesForCport()
+      uni.showLoading({
+        title: '下单中',
+        mask: true
+      })
+      const { avatarUrl, nickName } = { ...this.wxUser }
+      params.headAddress = avatarUrl
+      params.nickName = nickName
+      params.downOrderType = this.downOrderType
+      params.pickupOptionDateType = this.downOrderType === 1 ? this.pickupOptionDateType : ''
+      params.schedulePickUpTimeRangeType = this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
+      shippingCodeCreateOrderApi(params)
+        .then(async res => {
+          console.log(res)
+          if (res.status) {
+            let fail = false
+            if (this.downOrderType == 1) {
+              try {
+                const orderList = res.result && res.result.inviteOrders ? res.result.inviteOrders : []
+                const result = await this.batchPreTakeBill(orderList)
+                console.log('result', result)
+                if (!result) {
+                  uni.showModal({
+                    title: '取号失败',
+                    content: `成功0条, 失败${orderList.length}条,${
+                      isFlag ? '管家钱包-预充运费余额不足，' : ''
+                    }订单已下单未打印，请联系店家打单`,
+                    confirmText: '知道了',
+                    showCancel: false,
+                    success: res => {}
+                  })
+                  fail = true
+                }
+                const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+                const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
+                if (result.errorList && result.errorList.length > 0) {
+                  uni.showModal({
+                    title: '取号失败',
+                    content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
+                      result.errorList ? result.errorList.length : 0
+                    }条。订单已下单未打印，请联系店家打单。\n失败原因：\n ${
+                      failReason.length > 0 ? `${failReason.join('\n')}` : ''
+                    }`,
+                    confirmText: '知道了',
+                    showCancel: false,
+                    richText: true,
+                    success: res => {}
+                  })
+                  fail = true
+                }
+              } catch (err) {
+                fail = true
+                uni.showModal({
+                  title: '提示',
+                  content: '订单已下单未打印，请联系店家打单',
+                  confirmText: '知道了',
+                  showCancel: false,
+                  success: res => {}
+                })
+              } finally {
+                uni.hideLoading({
+                  noConflict: true
+                })
+              }
+            }
+            uni.hideLoading({
+              noConflict: true
+            })
+            if (fail) return
+            if (toPrint) {
+              const ids = res.result?.inviteOrders?.map(item => item.id)
+              this.printOrder(ids)
+              return
+            }
+            uni.navigateTo({
+              url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}&msg=${
+                this.isSetPrint ? encodeURIComponent('订单已下单但未打印，请联系店家打单') : ''
+              }`
+            })
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none'
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading({
+            noConflict: true
+          })
+          console.error(err)
+        })
     },
     hasAddressMes() {
       const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
@@ -1117,7 +1233,70 @@ export default {
 
       return params
     },
+    hasAddressMesForCport() {
+      const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
+      const { sendingCodeId } = { ...this }
 
+      if (this.receive.length <= 0) {
+        uni.showToast({
+          title: '请填写收件人信息',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+      const recieveAddresses = this.receive.map(ele => {
+        const { goodsInfo, address, city, district, name, phone, province, remark } = ele
+        const goods = goodsInfo
+        return {
+          receiver: {
+            name,
+            phone,
+            province,
+            city,
+            district,
+            address
+          },
+          remark,
+          parcelNumber: goods.packageCount,
+          parcelWeight: goods.weight,
+          goodsList: [
+            {
+              name: goods.goodsType,
+              num: goods.packageCount,
+              weight: goods.weight
+            }
+          ],
+          increment: {
+            collectionMoney: goods.daishouMoney || null,
+            freightMoney: goods.baojiaMoney || null,
+            topayMoney: goods.daofuMoney || null
+          }
+        }
+      })
+
+      if (!sendProv || !sendCity || !sendCountry || !sendAddress || !sendName || !sendMobile) {
+        uni.showToast({
+          title: '请填写寄件人信息',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+
+      const params = {
+        receiveList: recieveAddresses,
+        sendingCodeId,
+        sendProv,
+        sendCity,
+        sendCountry,
+        sendAddress,
+        sendName,
+        sendMobile
+      }
+
+      return params
+    },
     /**
      * 根据 寄件码id获取寄件信息
      * @param sendingCodeId
@@ -1257,8 +1436,9 @@ export default {
         })
         return
       }
+      const action = this.action
       uni.navigateTo({
-        url: '/pagesActivity/newAddress/newAddress?mode=3'
+        url: `/pagesActivity/newAddress/newAddress?mode=3&action=${action}`
       })
     },
 
@@ -1274,8 +1454,9 @@ export default {
         })
         return
       }
+      const action = this.action
       uni.navigateTo({
-        url: '/my/addressAnalysis/addressAnalysis'
+        url: `/my/addressAnalysis/addressAnalysis?action=${action}`
       })
     },
 
@@ -1283,8 +1464,9 @@ export default {
      * 添加收件地址
      */
     addReceiveAddress() {
+      const action = this.action
       uni.navigateTo({
-        url: '/pagesActivity/newAddress/newAddress?mode=3&addressType=3'
+        url: `/pagesActivity/newAddress/newAddress?mode=3&addressType=3&action=${action}`
       })
     },
 

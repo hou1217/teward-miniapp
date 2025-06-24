@@ -381,6 +381,13 @@
           }
         },
         {
+          "path": "setSendCode/setSendCodeCport",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
           "path": "setSendCode/page/setSendCodeHelp/setSendCodeHelp",
           "style": {
             "navigationBarTitleText": "寄件码帮助",
@@ -898,6 +905,24 @@
           }
         },
         {
+          "path": "cReceiveAddressBook/receiveAddressBook",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "收件人地址簿",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
+          "path": "cSendAddressBook/sendAddressBook",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "寄件人地址簿",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
           "path": "newAddress/newAddress",
           "style": {
             "enablePullDownRefresh": false,
@@ -1012,6 +1037,33 @@
     {
       "root": "my",
       "pages": [
+        {
+          "path": "returnToOrderResult/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "退货下单"
+          }
+        },
+        {
+          "path": "returnToOrder/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "退货下单"
+          }
+        },
+        {
+          "path": "openZtoMiniProgram/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "邀请下单"
+          }
+        },
         {
           "path": "shareDetail/shareDetail",
           "style": {

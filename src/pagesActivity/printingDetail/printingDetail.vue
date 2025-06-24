@@ -32,6 +32,7 @@
       @printer="printerEvent"
       @hasBillPrint="hasBillPrintEvent"
       @cancelProxyOrder="cancelProxyOrder"
+      @sureOrder="sureOrder"
     ></printDetail>
     <!-- 更多操作 -->
     <moreOperations
@@ -57,6 +58,12 @@
     <privacy-pop></privacy-pop>
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
+    <zto-reset-time-picker
+      v-if="timePickerVisible"
+      :order-info="orderDetailInfo"
+      @close="closeTimePicker"
+      @refresh="refreshEvent"
+    ></zto-reset-time-picker>
   </view>
 </template>
 
@@ -70,12 +77,14 @@ import { event } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import printPop from '@/components/print-pop/print-pop.vue'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
+import print from '@/pages/components/print/print.vue'
 
 const utils = require('@/utils/util')
 
 const app = getApp()
 export default {
   components: {
+    print,
     printPop,
     PrivacyPop,
     moreOperations,
@@ -83,6 +92,8 @@ export default {
   },
   data() {
     return {
+      timePickerVisible: false,
+      orderDetailInfo: {},
       isCourier: false,
       btnList: [
         {
@@ -240,6 +251,13 @@ export default {
     this.get_page_data()
   },
   methods: {
+    closeTimePicker() {
+      this.timePickerVisible = false
+    },
+    sureOrder(item) {
+      this.orderDetailInfo = item
+      this.timePickerVisible = true
+    },
     maskedName(data) {
       if (!data) return ''
       const length = data.length
