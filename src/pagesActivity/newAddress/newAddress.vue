@@ -264,9 +264,8 @@ export default {
       return true
     },
     isShowBook() {
-      const { mode } = this
-
-      return mode !== 5 && mode !== 7 && mode !== 4 && mode !== 6
+      const { mode, action } = this
+      return mode !== 5 && mode !== 7 && mode !== 4 && mode !== 6 && action !== 'c_port'
     }
   },
   watch: {

@@ -1,13 +1,13 @@
 <template>
   <block>
     <!-- 顶部搜索栏 -->
-    <search-bar
+    <!-- <search-bar
       id="search-bar"
       class="search-bar"
       :value="nameOrMobileOrAddress"
       @search="searchAddressBook"
       @cancel="searchAddressBook"
-    />
+    /> -->
 
     <view class="container pb100">
       <!-- 空白展示视图 -->
@@ -41,8 +41,6 @@
             :line="index < addressList.length - 1"
             :data-item="item"
             @check="checkAddress(item, $event)"
-            @delete="deleteAddress(item)"
-            @edit="editAddress(item)"
           />
         </view>
         <!-- 地址列表 -->
@@ -97,14 +95,8 @@ import searchBar from '../components/search/search'
 import iAddress from '../../components/address/cAddress'
 import iIcon from '../../components/icon/index'
 import vanPopup from '@/components/popup/index'
-import {
-  sendLoginOrRegisterSmsVerifyCode,
-  syncWeChatAddress,
-  getCaptchaImage,
-  wxGetUserInfo,
-  login
-} from '../../utils/service.js'
-import { pageAddress, deleteAddressList } from '@/api/address'
+import { wxGetUserInfo, login } from '../../utils/service.js'
+import { pageTocAddressApi } from '@/api/cPortApi'
 import { isBlank, isMobile, isMobileOrTelAndVirtualTel, changeTel } from '../../utils/util'
 
 const app = getApp()
@@ -200,17 +192,12 @@ export default {
       mode: options.mode ? parseInt(options.mode) : 2,
       mobile: app.globalData.mobile ? app.globalData.mobile : ''
     })
-
-    if (!app.globalData.store.getters.mobile) {
-    }
-
-    // this.changeCodeImage()
   },
   /**
    * 监听页面显示
    */
   onShow() {
-    this.onShowClone3389()
+    this.onShowClone()
   },
   /**
    * 监听用户下拉动作
@@ -222,7 +209,7 @@ export default {
       return
     }
 
-    this.onShowClone3389({})
+    this.onShowClone({})
   },
   /**
    * 页面触底处理事件
@@ -242,7 +229,7 @@ export default {
     /**
      * 监听页面显示
      */
-    onShowClone3389() {
+    onShowClone() {
       // 初始化查询条件
       this.setData(
         {
@@ -295,11 +282,12 @@ export default {
         title: '加载中',
         mask: true
       })
-      pageAddress({
+      pageTocAddressApi({
         type: 2,
         keyword: this.nameOrMobileOrAddress,
         pageSize: this.pageSize,
-        current: this.pageNumber
+        current: this.pageNumber,
+        addressType: 2
       })
         .then(res => {
           if (res.status) {
@@ -308,13 +296,13 @@ export default {
                 addressList: this.addressList.concat(
                   res.list.map(item => {
                     return {
-                      id: item.id,
-                      name: item.name,
-                      phone: item.mobile || item.phone,
-                      province: item.province,
+                      id: item.id || '',
+                      name: item.linkman,
+                      phone: item.telnumber,
+                      province: item.prov,
                       city: item.city,
-                      district: item.country,
-                      address: item.detail
+                      district: item.area,
+                      address: item.address
                     }
                   })
                 ),
@@ -393,18 +381,6 @@ export default {
       })
     },
 
-    /**
-     * 新建收件人地址
-     */
-    async newAddress() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
-
-      uni.navigateTo({
-        url: `/pagesActivity/newAddress/newAddress?mode=5`
-      })
-    },
-
     // 判断登录授权
     async handleUserAuth() {
       const loginRes = await this.$handleUserLogin()
@@ -421,7 +397,7 @@ export default {
 
       login().then(() => {
         wxGetUserInfo().then(() => {
-          this.onShowClone3389({})
+          this.onShowClone({})
         })
         this.closeAuthPopup()
       })
@@ -435,92 +411,35 @@ export default {
     },
 
     /**
-     * 编辑收件人地址
-     */
-    async editAddress(item) {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
-
-      // const item = e.currentTarget.dataset.item;
-      uni.navigateTo({
-        url: `/pagesActivity/newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
-      })
-    },
-
-    /**
      * 选中一个收件人地址
      */
     async checkAddress(item, e) {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
-
-      if (this.mode == 2) {
-        this.editAddress(item)
-        return
-      }
-
       uni.setStorageSync('firstReceiveAddressBook', 'not')
       const checked = e.detail.checked
-      // const item = e.currentTarget.dataset.item;
       const checkedAddressList = this.checkedAddressList
-
-      if (this.mode === 8) {
-        const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-        const receiveAddress = {
-          receiveProv: item.province,
-          receiveCity: item.city,
-          receiveCountry: item.district,
-          receiveAddress: item.address,
-          receiveName: item.name,
-          receiveMobile:
-            app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
-              ? changeTel(item.phone)
-              : item.phone
-        }
-        lastPage.setData({
-          receiveAddress,
-          hasReceiveAddress: true
-        })
-        uni.navigateBack({
-          delta: 1
-        })
-        return
-      }
-      if (this.mode === 9) {
+      if (this.mode == 2) {
         const lastPage = getCurrentPages()[getCurrentPages().length - 2]
         lastPage.setData({
-          'address.recMan': item.name,
-          'address.recMobile':
-            app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
-              ? changeTel(item.phone)
-              : item.phone,
-          'address.recProvince': item.province,
-          'address.recCity': item.city,
-          'address.recCounty': item.district,
-          'address.recAddress': item.address
+          hasSendAddress: true,
+          sendAddress: {
+            sendProv: item.province,
+            sendCity: item.city,
+            sendCountry: item.district,
+            sendAddress: item.address,
+            sendName: item.name,
+            sendMobile:
+              app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
+                ? changeTel(item.phone)
+                : item.phone
+          }
         })
         uni.navigateBack({
           delta: 1
         })
         return
       }
-      if (this.mode === 10) {
-        const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-        const address = {
-          name: item.name,
-          phone: item.phone,
-          province: item.province,
-          city: item.city,
-          district: item.district,
-          address: item.address
-        }
-        lastPage.$vm.getReceiverInfo(address)
-        uni.navigateBack({
-          delta: 1
-        })
-        return
-      }
-
       if (checked) {
         checkedAddressList.push(item)
       } else {
@@ -531,40 +450,10 @@ export default {
           }
         }
       }
-
       this.setData({
         checkedAddressList
       })
     },
-
-    /**
-     * 删除收件人地址
-     */
-    async deleteAddress(item) {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
-
-      // const item = e.currentTarget.dataset.item; // 删除
-
-      deleteAddressList({
-        type: 2,
-        list: [item.id]
-      })
-        .then(res => {
-          if (res.status) {
-            this.onShowClone3389({})
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none'
-            })
-          }
-        })
-        .catch(e => {
-          console.warn(`删除收件人地址失败：${e}`)
-        })
-    },
-
     /**
      * 确认选中的收件人地址
      */
@@ -642,48 +531,6 @@ export default {
           })
         }
       }
-
-      // else if (this.mode === 10) {
-      //   const pages = getCurrentPages()
-      //   const prevPage = pages[pages.length - 2]
-      //   var address = {}
-      //   if (prevPage && prevPage.$vm && prevPage.$vm.address) {
-      //     address = {
-      //       ...prevPage.$vm.address
-      //     }
-      //   }
-      //   const checkedAddressList = this.checkedAddressList // 如果已有收件只有一个并且存在无效信息，那么替换信息为当前选中的第一个地址的信息
-      //   if (address && !this.validateAddress(address)) {
-      //     const temp = {
-      //       ...checkedAddressList[0],
-      //       goodsType: address.goodsType,
-      //       weight: address.weight,
-      //       packageCount: address.packageCount,
-      //       cod: address.cod,
-      //       remark: address.remark,
-      //       daishouMoney: address.daishouMoney,
-      //       baojiaMoney: address.baojiaMoney,
-      //       daofuMoney: address.daofuMoney
-      //     }
-
-      //     prevPage.setData({
-      //       address: temp
-      //     })
-      //     uni.navigateBack({
-      //       delta: 1
-      //     })
-      //   } else {
-      //     const temp = {
-      //       ...checkedAddressList[0]
-      //     }
-      //     prevPage.setData({
-      //       address: temp
-      //     })
-      //     uni.navigateBack({
-      //       delta: 1
-      //     })
-      //   }
-      // }
     },
 
     /**
@@ -695,343 +542,6 @@ export default {
       })
     },
     spreadS() {},
-    /**
-     * 点击同步地址簿
-     */
-    syncAddress() {
-      // this.setData({
-      //   syncAddressVisible: true,
-      //   captcha: ''
-      // })
-      this.confirmSyncAddress()
-    },
-
-    /**
-     * 监听手机号的输入
-     */
-    onMobileInput(e) {
-      this.setData({
-        mobile: e.detail.value
-      })
-    },
-
-    /**
-     * 监听验证码的输入
-     */
-    onCaptchaInput(e) {
-      this.setData({
-        captcha: e.detail.value
-      })
-    },
-
-    /**
-     * 监听图片验证码的输入
-     */
-    onCaptchaCodeInput(e) {
-      this.setData({
-        captchaCode: e.detail.value
-      })
-    },
-
-    // 点击更换图片验证码图片
-    async changeCodeImage() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
-
-      getCaptchaImage().then(res => {
-        if (res.status) {
-          this.setData({
-            codeImage: res.result.image,
-            captchaCodeId: res.result.id
-          })
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      })
-    },
-
-    /**
-     * 获取验证码
-     */
-    async getCaptcha() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
-
-      const mobile = this.mobile
-      const captchaCode = this.captchaCode
-      const captchaCodeId = this.captchaCodeId
-
-      if (isBlank(mobile)) {
-        uni.showToast({
-          title: '请输入手机号',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-
-      if (!isMobile(mobile)) {
-        uni.showToast({
-          title: '手机号格式有误',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-
-      if (isBlank(captchaCode)) {
-        uni.showToast({
-          title: '请输入图片验证码',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-
-      sendLoginOrRegisterSmsVerifyCode(mobile, captchaCodeId, captchaCode)
-        .then(res => {
-          if (res.status) {
-            let time = 59
-            this.setData({
-              canGetCaptcha: false,
-              clock: time,
-              captcha: ''
-            })
-            var interval = setInterval(() => {
-              this.setData({
-                clock: --time
-              })
-
-              if (this.clock === 0) {
-                clearInterval(interval)
-                this.setData({
-                  canGetCaptcha: true
-                })
-              }
-            }, 1000)
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          console.warn('获取手机验证码失败：', err)
-        })
-    },
-
-    /**
-     * 确认开始同步地址簿
-     */
-    async confirmSyncAddress() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
-
-      const mobile = this.mobile // 短信验证码
-
-      const captcha = this.captcha
-
-      // if (isBlank(mobile)) {
-      //   uni.showToast({
-      //     title: '请输入手机号',
-      //     icon: 'none',
-      //     mask: true
-      //   })
-      //   return
-      // }
-
-      // if (!isMobile(mobile)) {
-      //   uni.showToast({
-      //     title: '手机号格式有误',
-      //     icon: 'none',
-      //     mask: true
-      //   })
-      //   return
-      // }
-
-      // if (isBlank(captcha)) {
-      //   uni.showToast({
-      //     title: '请输入验证码',
-      //     icon: 'none',
-      //     mask: true
-      //   })
-      //   return
-      // }
-
-      // loginOrRegisterBySmsVerifyCode(mobile, captcha)
-      //   .then(res => {
-      //     if (res.status) {
-      //       this.setData({
-      //         synching: true
-      //       }) // 同步地址簿
-
-      //       syncWeChatAddress({
-      //         request: JSON.stringify({
-      //           token: res.result.token
-      //         })
-      //       })
-      //         .then(res => {
-      //           if (res.status) {
-      //             uni.showModal({
-      //               title: '提示',
-      //               content: `成功同步 ${res.result} 条地址！`,
-      //               showCancel: false,
-      //               cancelColor: '#333333',
-      //               confirmColor: '#0659EE'
-      //             }) // 初始化查询条件
-
-      //             this.changeCodeImage()
-      //             this.setData(
-      //               {
-      //                 nameOrMobileOrAddress: '',
-      //                 pageNumber: 1,
-      //                 pageCount: 1,
-      //                 pageSize: 30,
-      //                 checkedAddressList: [],
-      //                 addressList: [],
-      //                 syncAddressVisible: false,
-      //                 synching: false,
-      //                 captchaCode: '',
-      //                 // 图片验证码
-      //                 captchaCodeId: '',
-      //                 // 图片验证码的id
-      //                 captcha: '',
-      //                 mobile: ''
-      //               },
-      //               () => {
-      //                 // 获取收件人地址簿
-      //                 this.getReceiveAddress()
-      //               }
-      //             )
-      //           } else {
-      //             uni.showToast({
-      //               title: res.message,
-      //               icon: 'none',
-      //               mask: true
-      //             })
-      //             this.setData({
-      //               synching: false
-      //             })
-      //           }
-      //         })
-      //         .catch(err => {
-      //           this.changeCodeImage()
-      //           this.setData({
-      //             captchaCode: '',
-      //             // 图片验证码
-      //             captchaCodeId: '',
-      //             // 图片验证码的id
-      //             captcha: '',
-      //             mobile: ''
-      //           })
-      //           console.warn('同步地址簿出错', err)
-      //         })
-      //     } else {
-      //       uni.showToast({
-      //         title: res.message,
-      //         icon: 'none',
-      //         mask: true
-      //       })
-      //     }
-      //   })
-      //   .catch(err => {
-      //     console.warn('登录 C 端失败', err)
-      //   })
-      syncWeChatAddress({
-        request: JSON.stringify({ token: '123456' })
-      })
-        .then(res => {
-          if (res.status) {
-            uni.showModal({
-              title: '提示',
-              content: `成功同步 ${res.result} 条地址！`,
-              showCancel: false,
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
-            }) // 初始化查询条件
-
-            // this.changeCodeImage()
-            this.setData(
-              {
-                nameOrMobileOrAddress: '',
-                pageNumber: 1,
-                pageCount: 1,
-                pageSize: 30,
-                checkedAddressList: [],
-                addressList: [],
-                syncAddressVisible: false,
-                synching: false,
-                captchaCode: '',
-                // 图片验证码
-                captchaCodeId: '',
-                // 图片验证码的id
-                captcha: '',
-                mobile: ''
-              },
-              () => {
-                // 获取收件人地址簿
-                this.getReceiveAddress()
-              }
-            )
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-            this.setData({
-              synching: false
-            })
-          }
-        })
-        .catch(err => {
-          // this.changeCodeImage()
-          this.setData({
-            captchaCode: '',
-            // 图片验证码
-            captchaCodeId: '',
-            // 图片验证码的id
-            captcha: '',
-            mobile: ''
-          })
-          console.warn('同步地址簿出错', err)
-        })
-    },
-
-    /**
-     * 关闭同步地址簿弹框
-     */
-    closeSyncAddress() {
-      this.setData({
-        syncAddressVisible: false,
-        captchaCode: '',
-        // 图片验证码
-        captchaCodeId: '',
-        // 图片验证码的id
-        captcha: '',
-        mobile: ''
-      })
-
-      if (!app.globalData.store.getters.mobile) {
-      }
-
-      // this.changeCodeImage()
-    },
-
-    /**
-     * 清空手机号
-     */
-    onClear() {
-      this.setData({
-        mobile: ''
-      })
-    },
 
     /**
      * 校验地址信息

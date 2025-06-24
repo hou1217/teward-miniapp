@@ -258,8 +258,7 @@ export default {
           console.log('result', result)
           this.currentModel = result
           const params = {
-            info: result.templateInfo,
-            wechatCode: result.wechatCode
+            wechatCode: result
           }
           this.dealwithCodeImg(params)
           this.codeSendState = result.status === 1
@@ -581,43 +580,6 @@ export default {
      * 设置寄件信息
      */
     setSendPersonMes() {
-      // const current = Date.now()
-      // const self = this
-      // if (current - timeCompute < 60000) {
-      //   uni.showToast({
-      //     title: '请一分钟后再修改寄件信息',
-      //     icon: 'none',
-      //     duration: 1500
-      //   })
-      // } else {
-      //   uni.showActionSheet({
-      //     itemList: ['更改寄件信息', '清空寄件信息'],
-      //     itemColor: '#333',
-      //     success(res) {
-      //       timeCompute = Date.now()
-      //       if (res.tapIndex === 0) {
-      //         self.setSendMes()
-      //       }
-      //       if (res.tapIndex === 1) {
-      //         self.setData({
-      //           detailAddress: '',
-      //           sendAddressMes: {
-      //             province: null,
-      //             city: null,
-      //             district: null,
-      //             address: null,
-      //             name: null,
-      //             phone: null
-      //           }
-      //         })
-      //         const { avatarUrl, nickName } = { ...self.wxUer }
-      //         uni.showLoading()
-      //         self.updateCodeStatus({ province: '', city: '', district: '', address: '', name: '', phone: '' })
-      //         uni.hideLoading()
-      //       }
-      //     }
-      //   })
-      // }
       this.setSendMes()
     },
 
@@ -625,17 +587,10 @@ export default {
      * 获取二维码数据后处理
      */
     dealwithCodeImg(data) {
-      const that = this
-      const base64Data = `data:image/png;base64,${data.wechatCode}`
+      const base64Data = `${data.wechatCode}`
       const codeImg = base64Data.replace(/[\r\n]/g, '')
-      const sendCodeId = data.info.split(';')[0].split(':')[1]
-      const sendCodeType = data.info.split(';')[1].split(':')[1]
-      this.info = data.info
-      console.log('this.info===================', this.info)
       this.setData({
-        codeImg,
-        sendCodeType,
-        sendCodeId
+        codeImg
       })
       uni.hideLoading()
     },

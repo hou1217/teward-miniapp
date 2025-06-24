@@ -664,7 +664,7 @@ export default {
             console.log('url====>', url)
             let loadUrl = url
             // C端的二维码页面
-            if (!(app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder)) {
+            if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) {
               loadUrl = '/pagesPackage/setSendCode/setSendCodeCport'
             }
             that.handleSXCode(loadUrl)

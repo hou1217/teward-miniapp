@@ -230,7 +230,7 @@
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
 import { addSendingCodeOrder, getSendingCodeInfo, getStaffInfoByCode, login } from '../../utils/service'
-import { shippingCodeCreateOrderApi } from '@/api/optimize/optimize.js'
+import { shippingCodeCreateOrderApi } from '@/api/cPortApi'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import iIcon from '@/components/icon/index'
 import { BleUtil } from '@/service/blePrinter'
@@ -701,7 +701,7 @@ export default {
 
       if (this.action === 'c_port') {
         uni.navigateTo({
-          url: '/pagesActivity/cSendAddressBook/sendAddressBook?mode=8'
+          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2'
         })
       } else {
         uni.navigateTo({
@@ -977,6 +977,8 @@ export default {
     sureOrder(toPrint) {
       const params = this.hasAddressMes()
       if (!params) {
+      } else if (this.action === 'c_port') {
+        this.addOrderToC(toPrint)
       } else {
         this.addOrder(toPrint)
       }
@@ -1077,7 +1079,7 @@ export default {
         })
     },
     // 下单到C端
-    addOrderToC() {
+    addOrderToC(toPrint) {
       const params = this.hasAddressMesForCport()
       uni.showLoading({
         title: '下单中',
@@ -1260,6 +1262,7 @@ export default {
           remark,
           parcelNumber: goods.packageCount,
           parcelWeight: goods.weight,
+          weight: 1,
           goodsList: [
             {
               name: goods.goodsType,
@@ -1286,13 +1289,15 @@ export default {
 
       const params = {
         receiveList: recieveAddresses,
-        sendingCodeId,
-        sendProv,
-        sendCity,
-        sendCountry,
-        sendAddress,
-        sendName,
-        sendMobile
+        shippingCodeId: sendingCodeId,
+        sender: {
+          name: sendName,
+          phone: sendMobile,
+          province: sendProv,
+          city: sendCity,
+          district: sendCountry,
+          address: sendAddress
+        }
       }
 
       return params

@@ -68,12 +68,3 @@ export const changeSendingCodePrintStatusApi = params => {
 export const generateSendingCodeByTemplateApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/generateSendingCodeByTemplate`, { data: params }, '1')
 }
-
-/**
- * 根据模板生成寄件码-C端
- * @returns {Promise<unknown>}
- *
- */
-export const shippingCodeCreateOrderApi = params => {
-  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/shippingCodeCreateOrder`, { data: params }, '1')
-}

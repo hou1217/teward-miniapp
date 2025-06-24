@@ -127,15 +127,6 @@ export default [
     }
   },
   {
-    path: 'cSendAddressBook/sendAddressBook',
-    style: {
-      navigationBarBackgroundColor: '#fff',
-      navigationBarTextStyle: 'black',
-      navigationBarTitleText: '寄件人地址簿',
-      enablePullDownRefresh: true
-    }
-  },
-  {
     path: 'newAddress/newAddress',
     style: {
       enablePullDownRefresh: false,
