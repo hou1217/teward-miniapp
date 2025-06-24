@@ -13,6 +13,7 @@
               : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
           "
         />
+        <text class="billType" v-if="item.billType && [1,2,3,4].includes(item.billType)">{{BILL_TYPE_OPTIONS[item.billType]}}</text>
         <text class="serial-number"
         v-if="item.returnBillCode"
           >{{ splitNumber.prefix }}<text class="boldTxt">{{ splitNumber.suffix }}</text></text
@@ -79,7 +80,7 @@
   </view>
 </template>
 <script>
-import { PLATFORM_BTN_OPTIONS } from '../constant'
+import { PLATFORM_BTN_OPTIONS, BILL_TYPE_OPTIONS } from '../constant'
 
 export default {
   filters: {
@@ -106,7 +107,8 @@ export default {
   },
   data() {
     return {
-      PLATFORM_BTN_OPTIONS
+      PLATFORM_BTN_OPTIONS,
+      BILL_TYPE_OPTIONS
     }
   },
   computed: {
@@ -186,6 +188,9 @@ export default {
         color: #666;
         font-size: 28rpx;
         margin-left: 10rpx;
+      }
+      .billType {
+        font-size: 26rpx;
       }
       .boldTxt {
         font-weight: bold;
