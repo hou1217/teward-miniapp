@@ -258,7 +258,8 @@ export default {
           console.log('result', result)
           this.currentModel = result
           const params = {
-            wechatCode: result
+            info: result.templateInfo,
+            wechatCode: result.wechatCode
           }
           this.dealwithCodeImg(params)
           this.codeSendState = result.status === 1
