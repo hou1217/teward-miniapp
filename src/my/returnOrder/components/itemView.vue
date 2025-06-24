@@ -67,7 +67,7 @@
 
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
-      <text class="refund-amount">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
+      <text class="refund-amount" v-if="item.aftersaleAmount != null">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
       <view v-if="showOperatBtn" class="flexRow">
         <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
           <text class="btn-text">拒绝退款</text>
