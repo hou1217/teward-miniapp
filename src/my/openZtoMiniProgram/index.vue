@@ -21,7 +21,7 @@ export default {
     return {
       options: {},
       inviteId: '',
-      grayForCMiniOrder: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder,
+      grayForCMiniOrder: false,
       downOrderType: '',
       schedulePickUpTimeRangeType: '',
       res: ''
@@ -69,7 +69,8 @@ export default {
       if (!loginRes) {
         return
       }
-      if (this.grayForCMiniOrder) {
+      console.log('this.grayForCMiniOrder===>', app.globalData.store.getters.grayMap)
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) {
         uni.navigateToMiniProgram({
           appId: 'wx7ddec43d9d27276a',
           path: 'send/invite/inviteFirends/index',

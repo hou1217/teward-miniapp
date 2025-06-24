@@ -727,6 +727,27 @@ export default {
         })
         return
       }
+      if (this.send.name.length > 16) {
+        uni.showToast({
+          title: '姓名最多16个字',
+          icon: 'none'
+        })
+        return
+      }
+      if (this.send.phone.length > 16) {
+        uni.showToast({
+          title: '电话最多16个字',
+          icon: 'none'
+        })
+        return
+      }
+      if (this.send.address.length > 128) {
+        uni.showToast({
+          title: '详细地址最多128个字',
+          icon: 'none'
+        })
+        return
+      }
       if (!this.userInfo) {
         // uni.navigateTo({
         // 	url: '/pagesPackage/center/page/nickAndPhoto/index'
