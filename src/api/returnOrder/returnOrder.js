@@ -30,3 +30,10 @@ export const proxyCustomerCreateOrderAndTakeBillApi = params => {
 export const returnShipmentCreateOrderApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/cTerminal/returnShipmentCreateOrder`, { data: params }, '1')
 }
+/**
+ * 获取收/寄件人地址详情
+ * @returns {Promise<unknown>}
+ */
+export const getAddressDetailApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/storeAddress/getAddressDetail`, { data: params }, '1')
+}

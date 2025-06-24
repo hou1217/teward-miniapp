@@ -54,10 +54,12 @@
             />
             <view class="has-receive">
               <view class="receive-info">
-                <view class="receive-name">{{ recMan }}</view>
-                <view class="receive-mobile">{{ recPhone || recMobile }}</view>
+                <view class="receive-name">{{ recieve.name }}</view>
+                <view class="receive-mobile">{{ recieve.phone }}</view>
               </view>
-              <view class="receive-address">{{ recProvince }}{{ recCity }}{{ recCounty }}{{ recAddress }}</view>
+              <view class="receive-address"
+                >{{ recieve.province }}{{ recieve.city }}{{ recieve.district }}{{ recieve.address }}</view
+              >
             </view>
           </view>
         </view>
@@ -97,7 +99,8 @@
 import {
   getProxyCustomerOrderQRCodeInfoApi,
   returnShipmentCreateOrderApi,
-  queryRecInfoByBillCodeOrOrderIdApi
+  queryRecInfoByBillCodeOrOrderIdApi,
+  getAddressDetailApi
 } from '@/api/returnOrder/returnOrder'
 import { env } from '@/config/env'
 
@@ -119,13 +122,7 @@ export default {
         baojiaMoney: '',
         daofuMoney: ''
       },
-      recAddress: '',
-      recCity: '',
-      recCounty: '',
-      recMan: '',
-      recMobile: '',
-      recPhone: '',
-      recProvince: '',
+      recieve: {},
       remark: '',
       options: '',
       forwardPlatformId: '',
@@ -195,17 +192,8 @@ export default {
       // }
     },
     composeReceiverInfoForSaveOrder() {
-      const receiver = {
-        name: this.recMan,
-        phone: this.recPhone || this.recMobile,
-        province: this.recProvince,
-        city: this.recCity,
-        district: this.recCounty,
-        address: this.recAddress,
-        company: this.company // 收件人单位
-      }
       return {
-        receiver,
+        receiver: this.recieve,
         remark: this.remark,
         weight: this.goods.weight,
         goodsList: [
@@ -241,7 +229,7 @@ export default {
         })
         return
       }
-      if (!this.recMan) {
+      if (!this.recieve.name || !this.recieve.phone) {
         uni.showToast({
           title: '请填入收件地址',
           icon: 'none',
@@ -362,13 +350,6 @@ export default {
           }
           this.isSearch = true
           this.remark = res.result.remark
-          this.recAddress = res.result.recAddress
-          this.recCity = res.result.recCity
-          this.recCounty = res.result.recCounty
-          this.recMan = res.result.recMan
-          this.recMobile = res.result.recMobile
-          this.recPhone = res.result.recPhone
-          this.recProvince = res.result.recProvince
           if (res.result.goodInfos && res.result.goodInfos.length > 0) {
             this.goods.goodsType = res.result.goodInfos[0].title
             this.goods.packageCount = res.result.goodInfos[0].num
@@ -408,6 +389,14 @@ export default {
           return
         }
         this.autoPassAudit = res.result?.autoPassAudit || false
+        getAddressDetailApi({
+          type: 0,
+          addressId: res.result?.sendAddressId
+        }).then(resAddress => {
+          if (resAddress.status) {
+            this.recieve = resAddress.result
+          }
+        })
       })
     },
     getSenderInfo(item) {
