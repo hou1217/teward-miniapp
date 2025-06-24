@@ -384,6 +384,12 @@ export default {
             title: '编辑寄件人地址'
           })
           break
+        case 12:
+          uni.setNavigationBarTitle({
+            title: '填写寄件人'
+          })
+          this.saveAddress = false
+          break
         default:
           break
       }
@@ -935,6 +941,9 @@ export default {
           case 10:
             this.mode10()
             break
+          case 12:
+            this.mode12()
+            break
           default:
             break
         }
@@ -987,7 +996,24 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 编辑寄件人
+    },
+    // 编辑退货寄件人
+    async mode12() {
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
+      if (this.address.id) {
+        delete this.address.id
+      }
+      if (lastPage) {
+        lastPage.$vm.getSenderInfo(this.address)
+      }
+      uni.navigateBack({
+        delta: 1
+      })
+    },
+
+    // 编辑寄件人
     async mode1() {
       const pages = getCurrentPages()
       const lastPage = pages[pages.length - 2]

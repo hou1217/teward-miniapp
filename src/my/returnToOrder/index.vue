@@ -23,8 +23,10 @@
         <view class="send-wrap">
           <view class="send-area">
             <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send.png" class="send-icon" />
-            <view v-if="!send" class="no-send-text">请填写上门取件地址<text class="important">*</text></view>
-            <view v-else class="has-send">
+            <view v-if="!send" class="no-send-text" @tap="goEditAddress"
+              >请填写上门取件地址<text class="important">*</text></view
+            >
+            <view v-else class="has-send" @tap="goEditAddress">
               <view class="send-info">
                 <view class="send-name">{{ send.name }}</view>
                 <view class="send-mobile">{{ send.phone }}</view>
@@ -136,6 +138,15 @@ export default {
   },
   onShow() {},
   methods: {
+    goEditAddress() {
+      uni.navigateTo({
+        url: this.send
+          ? `/pagesActivity/newAddress/newAddress?mode=12&action=c_port&address=${encodeURIComponent(
+              JSON.stringify(this.send)
+            )}`
+          : `/pagesActivity/newAddress/newAddress?mode=12&action=c_port`
+      })
+    },
     /**
      * 扫一扫
      */
@@ -372,6 +383,7 @@ export default {
       })
     },
     getSenderInfo(item) {
+      console.log('getSenderInfo===>', item)
       this.$nextTick(() => {
         this.send = item
       })
