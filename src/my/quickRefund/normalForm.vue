@@ -50,13 +50,17 @@
       <view class="checktitler">证明材料<text>（价值证明；快件破损、短少图片；丢失证明）</text></view>
       <view class="imagewrap">
         <view v-for="(image, index) in refundObj.imageArray" :key="index" class="imagevalue">
-          <image class="closeImg" src="/static/pages/images/cancel.png" @tap="onDeleteImage(index)"></image>
+          <image
+            class="closeImg"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5ba793d2efae473ea5f162da968e311a.png"
+            @tap="onDeleteImage(index)"
+          ></image>
           <image class="img" :src="image.tempPath" mode="aspectFit" />
         </view>
         <view v-if="refundObj.imageArray && refundObj.imageArray.length < 4" class="imagevalue">
           <image
             class="img"
-            src="/static/pages/images/add_photo.png"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/8f3edabae79b4d77a77f2acae707aedc.png"
             mode="aspectFit"
             @tap.stop.prevent="handleChooseImage"
           />

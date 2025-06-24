@@ -172,3 +172,13 @@ export const pageBranchCustomerApi = params => {
 export const queryTotalMoneyByUserApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/refundDetails/queryTotalMoneyByUser`, { data: params }, '1')
 }
+
+// 查询正在返款的详情
+export const getAliWalletSignUrlApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/getAliWalletSignUrl`, { data: params }, '1')
+}
+
+// 确认收到退款
+export const confirmReceiptRefundApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/electronicRecharge/confirmReceiptRefund`, { data: params }, '1')
+}

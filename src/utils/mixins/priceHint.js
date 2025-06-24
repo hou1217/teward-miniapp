@@ -88,7 +88,7 @@ export default {
     openDialog(statusCode, sheet, isNewReminderSite = false, errorMesg = '') {
       this.hintSheetItem = sheet
       this.isNewReminderSite = isNewReminderSite
-      this.concelTxt = statusCode === 10003 ? '我知道了' : '关闭'
+      this.concelTxt = [10003, 10004].includes(statusCode) ? '我知道了' : '关闭'
       switch (statusCode) {
         case 110:
         case 111:
@@ -125,6 +125,7 @@ export default {
           this.showReminderSaleman(214)
           break
         case 10003:
+        case 10004:
           this.showReminderSite(statusCode)
           break
         default:
@@ -159,6 +160,7 @@ export default {
         const res = await this.newConnectSitePhone(this.hintSheetItem)
         this.hintSheetItem.reminded = res.reminded
         this.hintSheetItem.siteFillAmountReminded = res.siteFillAmountReminded || false
+        this.hintSheetItem.siteOpenHeadquartersAliWalletReminded = res.siteOpenHeadquartersAliWalletReminded || false
 
         const itemList = [
           {
@@ -169,7 +171,8 @@ export default {
         ]
         if (
           (statusCode !== 10003 && this.hintSheetItem.reminded) ||
-          (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded)
+          (statusCode === 10003 && this.hintSheetItem.siteFillAmountReminded) ||
+          (statusCode === 10004 && this.hintSheetItem.siteOpenHeadquartersAliWalletReminded)
         ) {
           itemList.unshift({
             text: '已提醒网点，预计24小时回复',
@@ -179,6 +182,12 @@ export default {
         } else if (statusCode === 10003) {
           itemList.unshift({
             text: '提醒网点补充库存',
+            color: '#006aff',
+            fontWeight: 600
+          })
+        } else if (statusCode === 10004) {
+          itemList.unshift({
+            text: '提醒网点开通',
             color: '#006aff',
             fontWeight: 600
           })
@@ -200,6 +209,8 @@ export default {
         }
         if (statusCode === 10003) {
           tips = '网点面单余额不足，无法充值，请调整充值数量或联系网点补充库存后再充值'
+        } else if (statusCode === 10004) {
+          tips = '所选面单收款账号未开通钱包，当前支付方式不可用，请联系网点配置后使用'
         }
 
         const color = '#1F2835'
@@ -361,6 +372,7 @@ export default {
         this.closeActionSheet()
         let tips = `已提醒网点配置，网点联系电话${this.siteManagerMobile}`
         if (remindType === 2) tips = `已提醒业务员配置，业务员联系电话${this.salesmanMobile}`
+        if (remindType === 5) tips = `已提醒网点开通，网点联系电话${this.siteManagerMobile}`
         showTip(tips, '', 2000)
       } else {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
@@ -557,6 +569,17 @@ export default {
               that.closeActionSheet()
             } else {
               that.newReminderSite(3)
+            }
+          } else if (index === 1) {
+            that.closeActionSheet()
+            that.contactSite()
+          }
+        } else if (this.hintSheetItem.statusCode === 10004) {
+          if (index === 0) {
+            if (this.hintSheetItem.siteOpenHeadquartersAliWalletReminded) {
+              that.closeActionSheet()
+            } else {
+              that.newReminderSite(5)
             }
           } else if (index === 1) {
             that.closeActionSheet()

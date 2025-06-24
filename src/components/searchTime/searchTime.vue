@@ -3,7 +3,10 @@
     <view class="container">
       <view v-if="search" class="search-zone">
         <view class="search-inner" :class="searchValue ? 'hasInput' : ''">
-          <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
+          <image
+            class="searchImage"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/eda51f4b59a54865a19ccf25c16f9d48.png"
+          ></image>
           <input
             v-model.trim="searchValue"
             type="text"
@@ -20,7 +23,7 @@
       </view>
       <view v-if="!focus" class="box1">
         <!--                <view class="search_box" v-if="search" @tap="onSearch">
-                    <image class="search" src="/static/pages/images/search2.png"></image>
+                    <image class="search" src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/08a729f21d8f4bf386d434018efd155b.png"></image>
                 </view> -->
         <view v-if="curr !== -1 && hidden_time" class="select-btn-list search-header">
           <!-- <button catchtap="searchBlock" class="day _day {{curr === index ? 'curr' : ''}} {{index === timeBlock.length -1 ? 'last' : ''}}" wx:for="{{timeBlock}}" wx:key="{{index}}" data-ind="{{index}}">{{item}}</button> -->
@@ -43,7 +46,11 @@
           <view class="image_text">筛选</view>
           <image
             class="image_arrow"
-            :src="hidden ? '/static/pages/images/arrow_top.png' : '/static/pages/images/arrow_down.png'"
+            :src="
+              hidden
+                ? 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/8325dbe7a61644a4b2587af62548e60e.png'
+                : 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/2344b78f93fc4b259f05badc55a70ee3.png'
+            "
           ></image>
         </button>
       </view>
@@ -219,14 +226,23 @@
           <scroll-view :scroll-y="true" class="months_box">
             <view class="month">
               <view class="left" @tap.stop.prevent="onLeft">
-                <image class="arrow_l" src="/static/pages/images/larrow.png"></image>
+                <image
+                  class="arrow_l"
+                  src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/28aa00421c094c9785f6456dea975567.png"
+                ></image>
               </view>
               {{ year }}年{{ month }}月
               <view v-if="year === curr_year && month === curr_month" class="right">
-                <image class="arrow_r" src="/static/pages/images/left-arrow.png"></image>
+                <image
+                  class="arrow_r"
+                  src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/221290f9ae1b4f80877e9af5713506fd.png"
+                ></image>
               </view>
               <view v-else class="right" @tap.stop.prevent="onRight">
-                <image class="arrow_r" src="/static/pages/images/larrow.png"></image>
+                <image
+                  class="arrow_r"
+                  src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/28aa00421c094c9785f6456dea975567.png"
+                ></image>
               </view>
             </view>
             <block v-for="(item, index) in months" :key="index">

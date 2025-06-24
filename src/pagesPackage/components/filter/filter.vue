@@ -2,7 +2,10 @@
   <view class="container">
     <view v-if="!onlySearch" :class="'box1 ' + (search ? '_box1' : '')" :animation="animation.a">
       <view v-if="search" class="search_box" @tap="onSearch">
-        <image class="search" src="/static/pages/images/search2.png"></image>
+        <image
+          class="search"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/08a729f21d8f4bf386d434018efd155b.png"
+        ></image>
       </view>
       <button
         v-for="(item, index) in timeBlock"
@@ -14,7 +17,10 @@
         {{ item }}
       </button>
       <button class="image" @tap.stop.prevent="onTime">
-        <image class="time" src="/static/pages/images/time.png"></image>
+        <image
+          class="time"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0421130d20284639acdea6b254a3c06b.png"
+        ></image>
       </button>
     </view>
 
@@ -109,7 +115,7 @@ export default {
       curr: 1,
       isTime: false,
       timeBlock: ['昨天', '今天', '近7天', '近1个月'],
-      arrow: '/static/pages/images/arrow-b.png',
+      arrow: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7549f16aaf1b4342abcd4c7c86769b69.png',
       date: {
         before: '2016-09-01',
         after: '2017-12-20'

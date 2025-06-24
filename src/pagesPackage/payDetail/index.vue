@@ -5,10 +5,12 @@
       <order-info :obj="orderDetail"></order-info>
     </view>
     <order-footer-submit
-      v-if="orderDetail && orderDetail.status === 1"
+      v-if="orderDetail && (orderDetail.status === 1 || (orderDetail.status === 4 && orderDetail.payStatus === 8))"
+      :orderDetail="orderDetail"
       :submitDisable="!orderDetail.showPay"
       @concelOrders="concelOrders"
       @orderPay="pay"
+      @confirmReceiveCash="confirmReceiveCash"
     ></order-footer-submit>
 
     <zto-dialog
@@ -29,7 +31,12 @@ import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import { cancelTradeOrderApi, electronicRechargeOrderDetailApi, toAppPay } from '@/api/buySheet/buySheet'
+import {
+  cancelTradeOrderApi,
+  electronicRechargeOrderDetailApi,
+  toAppPay,
+  confirmReceiptRefundApi
+} from '@/api/buySheet/buySheet'
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
@@ -321,11 +328,9 @@ export default {
             }
             return
           }
-        } else {
-          if ([10, 11, 12, 14].includes(payType)) {
-            this.queryToAppPay(payType)
-            return
-          }
+        } else if ([10, 11, 12, 14].includes(payType)) {
+          this.queryToAppPay(payType)
+          return
         }
         // 微信端
         const result = await this.onCharge(orderNo, 2)
@@ -429,6 +434,52 @@ export default {
         }
         this.detail()
         this.orderNoCall = undefined
+      })
+    },
+    async confirmGetCash() {
+      try {
+        const res = await confirmReceiptRefundApi({
+          subOrderNo: this.subOrderNo
+        })
+        if (res.status) {
+          getApp().globalData.zcatTrack('支付详情页', '确认收到退款', '成功')
+          showTip('操作成功', '', 2000)
+          // 刷新详情
+          this.detail()
+        } else {
+          getApp().globalData.zcatTrack('支付详情页', '确认收到退款', '失败')
+          showTip(res.message || '网络异常，请稍后重试', '', 2000)
+        }
+      } catch (err) {
+        showTip(err.message || '网络异常，请稍后重试', '', 2000)
+      } finally {
+        setTimeout(() => {
+          uni.hideLoading()
+        }, 3000)
+      }
+    },
+    confirmReceiveCash() {
+      getApp().globalData.zcatTrack('支付详情页', '确认收到退款')
+      // #ifndef MP-ALIPAY
+      // #endif
+      // #ifdef MP-ALIPAY
+      // #endif
+
+      uni.showModal({
+        title: '确认收到退款',
+        content: '确认收到退款后，订单即完成并关闭，请确保已收到网点退款再操作',
+        confirmText: '确定',
+        cancelText: '取消',
+        confirmColor: '#006aff',
+        cancelColor: '#999999',
+        success: res => {
+          if (res.confirm) {
+            uni.showLoading()
+            this.confirmGetCash()
+          } else {
+            getApp().globalData.zcatTrack('支付详情页', '确认收到退款', '取消')
+          }
+        }
       })
     }
   }

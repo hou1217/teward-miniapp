@@ -143,7 +143,7 @@ export default {
         {
           name: '美丽说',
           paltformId: 'MeiLiShuo',
-          src: '../../../images/meilishuo-shop.png',
+          src: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/333d2dd9d3504723ac4c4e7d0e43790b.png',
           remark: '免费'
         },
         {

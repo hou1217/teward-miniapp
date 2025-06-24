@@ -21,7 +21,10 @@
             <view class="line">{{ item.province }}{{ item.city }}{{ item.district }}</view>
             <view class="line">{{ item.address }}</view>
           </view>
-          <image src="/static/pages/images/left-arrow.png" class="arrow" />
+          <image
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/221290f9ae1b4f80877e9af5713506fd.png"
+            class="arrow"
+          />
         </view>
 
         <view class="x-line"></view>
@@ -39,7 +42,12 @@
             <icon v-else type="circle" size="15"></icon>
             <text>保存到地址簿</text>
           </view>
-          <image src="/static/pages/images/delete1.png" class="delete" :data-index="index" @tap="onDelete" />
+          <image
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/b7a97cf3c77e4ba48c8c4712f206b2f8.png"
+            class="delete"
+            :data-index="index"
+            @tap="onDelete"
+          />
         </view>
       </view>
     </view>

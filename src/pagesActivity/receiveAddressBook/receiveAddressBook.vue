@@ -25,7 +25,7 @@
             }}</text>
           </view>
           <image
-            src="/static/pages/images/arrow-b.png"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7549f16aaf1b4342abcd4c7c86769b69.png"
             class="arrow"
             :style="spread ? 'transform:rotate(180deg);' : ''"
             @tap="spreadS"
@@ -81,7 +81,7 @@
       <view class="sync-popup-content">
         <text class="title">同步地址簿</text>
         <view class="cell">
-          <image src="/static/pages/images/mobile.png" />
+          <image src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/20ce8083e7154a7cbbe0eb6eb06fd0b7.png" />
           <input
             v-model="mobile"
             type="number"
@@ -91,7 +91,7 @@
           <i-icon v-if="mobile" type="delete_fill" :size="46" color="#d9d9d9" @tap.native.stop.prevent="onClear" />
         </view>
         <view class="cell">
-          <image src="/static/pages/images/captcha.png" />
+          <image src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0008ce6b75ab45fda2fa808455e90f9c.png" />
           <input
             v-model="captchaCode"
             maxlength="6"
@@ -101,7 +101,7 @@
           <image :src="codeImage" class="codeImage" @tap="changeCodeImage"></image>
         </view>
         <view class="cell">
-          <image src="/static/pages/images/captcha.png" />
+          <image src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0008ce6b75ab45fda2fa808455e90f9c.png" />
           <input
             v-model="captcha"
             type="number"
@@ -118,7 +118,10 @@
             确认
           </button>
           <button v-else>
-            <image style="width: 30rpx; height: 30rpx" src="/static/pages/images/loading.gif" />
+            <image
+              style="width: 30rpx; height: 30rpx"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/f9da8b48807e47489d9c77b3558f909a.gif"
+            />
           </button>
         </view>
       </view>

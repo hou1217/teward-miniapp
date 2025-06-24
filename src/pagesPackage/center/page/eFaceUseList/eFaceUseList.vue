@@ -3,13 +3,18 @@
   <view class="eFaceUseList">
     <view v-if="showViewPrompt" class="viewPrompt">
       <text>面单使用记录仅保留近3个月的数据</text>
-      <image src="/static/pages/images/close-ico.png" @tap="closeViewPrompt"></image>
+      <image
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/550a9ab7c5334a609d19e5c376695f95.png"
+        @tap="closeViewPrompt"
+      ></image>
     </view>
     <view class="searchBox">
       <picker mode="date" :value="date" fields="month" class="datePicker" @change="bindDateChange">
         <view>
           <text>{{ date }}</text>
-          <image src="/static/pages/images/arrow-b.png"></image>
+          <image
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7549f16aaf1b4342abcd4c7c86769b69.png"
+          ></image>
         </view>
       </picker>
       <view>累计使用数量{{ useCount }}</view>
@@ -25,7 +30,10 @@
 
         <view>
           <text>{{ item.shareSheetRecordNum || '--' }}</text>
-          <image v-if="item.shareSheetRecordNum" src="/static/pages/images/left-arrow.png"></image>
+          <image
+            v-if="item.shareSheetRecordNum"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/221290f9ae1b4f80877e9af5713506fd.png"
+          ></image>
         </view>
       </view>
     </view>
