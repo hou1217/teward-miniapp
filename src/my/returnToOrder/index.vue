@@ -252,7 +252,7 @@ export default {
           })
           if (this.autoPassAudit) {
             uni.openEmbeddedMiniProgram({
-              appId: 'wx7ddec43d9d27276a',
+              appId: env.env !== 'pro' && env.env !== 'pre' ? 'wx2c0544a2707d8550' : 'wx7ddec43d9d27276a',
               path: 'pages/check/check',
               envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
               extraData: {
