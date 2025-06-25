@@ -130,14 +130,9 @@
       </view>
 
       <view class="orderItemBottom">
-        <view
-          v-if="
-            (print && item.confirmStatus !== 0) ||
-              (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))
-          "
-          class="rec_more"
-        >
+        <view v-if="print || (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))" class="rec_more">
           <image
+            v-if="item.confirmStatus !== 0"
             class="rec_more_image"
             :data-ind="index"
             :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
