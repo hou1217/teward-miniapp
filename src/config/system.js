@@ -22,7 +22,6 @@ export const ENV_CONFIG = {
       printEnv: 'prod',
       isvCode: 'sjfwpt20220117085743742770'
     },
-    ztoOpenId: '',
     pcHost: 'https://yundadan.zto.com',
     yearShareUrl: 'https://yundadan-im-extend.zto.com/business-festival/index',
     pageUrl: 'https://vip.zto.com',

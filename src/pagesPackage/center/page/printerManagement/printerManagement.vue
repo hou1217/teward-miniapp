@@ -71,7 +71,7 @@
       </view>
 
       <view v-if="isSearch" class="loading">
-        <image src="/static/pages/images/loading.gif" />
+        <image src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/f9da8b48807e47489d9c77b3558f909a.gif" />
         <text>搜索中</text>
       </view>
 
@@ -89,7 +89,10 @@
 
       <!-- 云打印机说明 -->
       <view class="instructions" @tap.stop.prevent="jump">
-        <image class="feedback" src="/static/pages/images/feedback.png"></image>
+        <image
+          class="feedback"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/1faffc389fa64140a18019fd0993bcd8.png"
+        ></image>
         <text>云打印机说明</text>
       </view>
 

@@ -684,7 +684,7 @@ const isHasInfo = val => {
   return res
 }
 
-const  LatOrLongToFixed = (point, length) => {
+const LatOrLongToFixed = (point, length) => {
   if (point.latitude && point.longitude) {
     point.latitude = Number(Number(point.latitude).toFixed(length))
     point.longitude = Number(Number(point.longitude).toFixed(length))
@@ -697,6 +697,25 @@ const  LatOrLongToFixed = (point, length) => {
     point.districtLatitude = Number(point.districtLatitude.toFixed(length))
     point.districtLongitude = Number(point.districtLongitude.toFixed(length))
   }
+}
+
+const parseUrlParams = url => {
+  const params = {}
+  const urlParts = url.split('?')
+
+  if (urlParts.length > 1) {
+    const queryString = urlParts[1]
+    const pairs = queryString.split('&')
+
+    for (let i = 0; i < pairs.length; i++) {
+      const pair = pairs[i].split('=')
+      const key = decodeURIComponent(pair[0])
+      const value = pair.length > 1 ? decodeURIComponent(pair[1]) : ''
+      params[key] = value
+    }
+  }
+
+  return params
 }
 
 const helpUrl =
@@ -752,5 +771,6 @@ module.exports = {
   checkProvinceGangAoTai,
   isHasInfo,
   LatOrLongToFixed,
+  parseUrlParams,
   helpUrl
 }

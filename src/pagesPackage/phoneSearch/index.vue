@@ -4,7 +4,7 @@
     <view class="phoneSearch">
       <!--           <view class="pagePrompt flexBetween" v-if="isShowPrompt">
                 <view>以快递发货时间，查询当前登录手机号寄出或者收到的快递</view>
-                <image src="/static/pages/images/close1.png" class="closeIcon" @tap="closePrompt"></image>
+                <image src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/1c7be6ce0bbc424f8fbb3a1af6ac8d23.png" class="closeIcon" @tap="closePrompt"></image>
             </view>
 
             <view class="nav flexBetween">
@@ -15,7 +15,10 @@
       <view class="search-area">
         <view class="search-zone">
           <view class="search-inner">
-            <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
+            <image
+              class="searchImage"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/eda51f4b59a54865a19ccf25c16f9d48.png"
+            ></image>
             <input
               v-model.trim="inputValue"
               type="text"
@@ -94,7 +97,7 @@
       ></uni-calendar>
       <!-- 			<view class="searchBox flexBetween">
 				<view class="billCodeBox flexBetween" v-if="isSearch">
-					<image class="searchIco" src="/static/pages/images/search.png"></image>
+					<image class="searchIco" src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7d51d82024f74d3b8e958ca5d62e3c01.png"></image>
 					<input type="text" class="billCodeInput" confirm-type="search" placeholder="请输入运单号快速查找" @blur="billCodeBlur" v-model.trim="billCode" />
 				</view>
 				<view class="searchType" v-if="!isSearch">

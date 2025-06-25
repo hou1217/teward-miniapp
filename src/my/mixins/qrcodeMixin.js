@@ -17,11 +17,7 @@ export const qrcodeMixin = {
   },
   onLoad() {},
   methods: {
-    ...mapMutations([
-      'SET_PAY_PRICE_SITE',
-      'SET_MUL_SHEET_CHECKED_ACCOUNT',
-      'SET_MUL_PAY_PRICE_SITE'
-    ]),
+    ...mapMutations(['SET_PAY_PRICE_SITE', 'SET_MUL_SHEET_CHECKED_ACCOUNT', 'SET_MUL_PAY_PRICE_SITE']),
     // 获取报价 返回110、111、112未配置报价；113：未实名，116未认证
     async getPrice() {
       const params = {
@@ -148,12 +144,13 @@ export const qrcodeMixin = {
     async queryMulPrice() {
       console.log('-----332:')
       const that = this
-      let tempSheetList = this.query.tempSheetList || []
-      let priceArr = []
+      const tempSheetList = this.query.tempSheetList || []
+      const priceArr = []
       let flag = true
       for (let index = 0; index < tempSheetList.length; index++) {
-        let element = tempSheetList[index]
+        const element = tempSheetList[index]
         try {
+          // eslint-disable-next-line no-await-in-loop
           const result = await that.getPriceTwo(element)
           result.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
           result.eleNo = element.eleNo
@@ -205,8 +202,8 @@ export const qrcodeMixin = {
       return new Promise((resolve, reject) => {
         getPayPriceApi(params)
           .then(res => {
-            console.log('-------getPriceTwo-eleNo:',sheet.eleNo)
-            console.log('-------getPriceTwo:',res)
+            console.log('-------getPriceTwo-eleNo:', sheet.eleNo)
+            console.log('-------getPriceTwo:', res)
             if (res && res.status && res.result) {
               resolve(res.result)
               return

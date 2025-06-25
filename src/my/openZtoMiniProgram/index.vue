@@ -73,12 +73,9 @@ export default {
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) {
         uni.navigateToMiniProgram({
           appId: 'wx7ddec43d9d27276a',
-          path: 'send/invite/inviteFirends/index',
+          path: `send/invite/inviteFirends/index?mode=invitation&inviteId=${this.inviteId}`,
           envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
-          extraData: {
-            mode: 'invitation',
-            inviteId: this.inviteId
-          }
+          extraData: {}
         })
       } else {
         app.globalData.putPreloadData('share', Promise.resolve(this.res))

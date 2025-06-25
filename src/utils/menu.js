@@ -372,6 +372,10 @@ export const menuList = [
     name: '我的/面单充值/购买面单'
   },
   {
+    url: 'pages/buySheet/mulCreateOrder/mulCreateOrder',
+    name: '我的/面单充值/批量购买面单'
+  },
+  {
     url: 'pages/buySheet/proxyCustomer/proxyCustomer',
     name: '我的/面单充值/购买面单/代客充值列表'
   },

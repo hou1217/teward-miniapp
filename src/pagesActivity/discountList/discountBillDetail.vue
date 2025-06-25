@@ -77,6 +77,7 @@
         <span class="value redTxt">¥{{ billData.settlementAmount }}</span>
       </view>
     </view>
+    <custom-toast ref="customRef"></custom-toast>
   </view>
 </template>
 
@@ -84,10 +85,13 @@
 // 逻辑代码
 import { pageQueryStraightChainReconciliationApi } from '@/api/discountApi'
 import { settlementStatusArray } from './emnu'
+import { customToast } from './components/customToast.vue'
 
 const app = getApp()
 export default {
-  components: {},
+  components: {
+    customToast
+  },
   filters: {
     settlementStatusFilter(val) {
       const settlementStatus = settlementStatusArray.find(ele => ele.channel === val)
@@ -112,11 +116,12 @@ export default {
   },
   methods: {
     showDetail() {
-      uni.showToast({
-        title: '根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补',
-        icon: 'none',
-        mask: true
-      })
+      this.$refs.customRef.show('根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补')
+      // uni.showToast({
+      //   title: '根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补',
+      //   icon: 'none',
+      //   mask: true
+      // })
     }
   }
 }

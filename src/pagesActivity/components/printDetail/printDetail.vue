@@ -4,7 +4,10 @@
       v-if="!(print && (lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))"
       class="content_box"
     >
-      <image class="img" src="/static/pages/images/ji.png"></image>
+      <image
+        class="img"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0535d9b7e7404ee295506a4c12fdca20.png"
+      ></image>
       <view class="content">
         <text class="name">{{ orderInfo.sendMan }}</text>
         <text class="mobile">{{ orderInfo.sendMobile ? orderInfo.sendMobile : orderInfo.sendPhone }}</text>
@@ -15,7 +18,10 @@
       </view>
     </view>
     <view class="content_box">
-      <image class="img" src="/static/pages/images/shou.png"></image>
+      <image
+        class="img"
+        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/710feeb0539e4838b73b08b519f2748e.png"
+      ></image>
       <view class="content">
         <text class="name">{{ orderInfo.recMan }}</text>
         <text class="mobile">{{ orderInfo.recMobile ? orderInfo.recMobile : orderInfo.recPhone }}</text>

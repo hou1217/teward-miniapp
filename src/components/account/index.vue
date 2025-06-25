@@ -11,7 +11,10 @@
     <view class="content">
       <view class="cell">
         <view class="left fc-333 fs-30">
-          <image class="img" src="/static/pages/images/mobile.png" />
+          <image
+            class="img"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/20ce8083e7154a7cbbe0eb6eb06fd0b7.png"
+          />
           <input
             placeholder="请输入手机号"
             placeholder-class="fc-999 fs-30"
@@ -44,7 +47,10 @@
       <view class="x-line"></view>
       <view class="cell">
         <view class="left fc-333 fs-30">
-          <image class="img" src="/static/pages/images/captcha.png" />
+          <image
+            class="img"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0008ce6b75ab45fda2fa808455e90f9c.png"
+          />
           <input
             maxlength="4"
             placeholder="请输入图片验证码"
@@ -59,7 +65,10 @@
       <view class="x-line"></view>
       <view class="cell">
         <view class="left fc-333 fs-30">
-          <image class="img" src="/static/pages/images/captcha.png" />
+          <image
+            class="img"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0008ce6b75ab45fda2fa808455e90f9c.png"
+          />
           <input
             type="number"
             maxlength="6"
