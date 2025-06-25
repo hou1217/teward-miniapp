@@ -72,7 +72,7 @@ export default {
       console.log('this.grayForCMiniOrder===>', app.globalData.store.getters.grayMap)
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) {
         uni.navigateToMiniProgram({
-          appId: 'wx7ddec43d9d27276a',
+          appId: env.env !== 'pro' && env.env !== 'pre' ? 'wx2c0544a2707d8550' : 'wx7ddec43d9d27276a',
           path: `send/invite/inviteFirends/index?mode=invitation&inviteId=${this.inviteId}`,
           envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
           extraData: {}

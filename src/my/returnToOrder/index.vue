@@ -193,21 +193,23 @@ export default {
       // }
     },
     composeReceiverInfoForSaveOrder() {
-      return {
-        receiver: this.recieve,
-        remark: this.remark,
-        weight: this.goods.weight,
-        goodsList: [
-          {
-            name: this.goods.goodsType,
-            detail: this.goods.detail,
-            num: this.goods.packageCount,
-            picUrl: this.goods.picUrl
-          }
-        ],
-        count: 1,
-        increment: null
-      }
+      return [
+        {
+          receiver: this.recieve,
+          remark: this.remark,
+          weight: this.goods.weight,
+          goodsList: [
+            {
+              name: this.goods.goodsType,
+              detail: this.goods.detail,
+              num: this.goods.packageCount,
+              picUrl: this.goods.picUrl
+            }
+          ],
+          count: 1,
+          increment: null
+        }
+      ]
     },
     confirmOrder(validateForwardInfo) {
       if (!this.send) {
@@ -234,7 +236,7 @@ export default {
         orderChannel: '11',
         shelvesCode: this.options.id,
         forwardPlatformId: this.forwardPlatformId,
-        forwardWeight: this.forwardWeight,
+        forwardWeight: this.forwardWeight || null,
         forwardShopId: this.forwardShopId,
         forwardBillCode: this.forwardBillCode,
         forwardPlatformOrderId: this.forwardPlatformOrderId
