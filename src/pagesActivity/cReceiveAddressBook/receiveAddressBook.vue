@@ -635,10 +635,6 @@ export default {
   margin-right: 20rpx;
 }
 
-.container {
-  padding-top: 88rpx;
-}
-
 .pb100 {
   padding-bottom: 190rpx;
 }
