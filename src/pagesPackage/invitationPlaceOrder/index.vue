@@ -564,7 +564,7 @@ export default {
       })
         .then(shevlesRes => {
           if (shevlesRes.status) {
-            const base64Data = `data:image/png;base64,${shevlesRes.result}`
+            const base64Data = `${shevlesRes.result}`
             base64src(base64Data, filePath => {
               console.log(shopList)
               const obj = {
