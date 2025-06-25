@@ -865,10 +865,16 @@ export default {
               realName.push(item)
             })
             const msg = `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。订单已下单未打印，请联系店家打单`
+            let path = `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+              orderIds.length
+            }&msg=${encodeURIComponent(msg) || ''}`
+            if (this.action === 'c_port') {
+              path = `/pagesActivity/cOrderSuccess/cOrderSuccess?submitNum=${orderIds.length}&msg=${encodeURIComponent(
+                msg
+              ) || ''}`
+            }
             uni.navigateTo({
-              url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-                orderIds.length
-              }&msg=${encodeURIComponent(msg) || ''}`
+              url: path
             })
             uni.hideLoading()
             return
@@ -945,10 +951,16 @@ export default {
             msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条${errMsg}。`
           }
           uni.hideLoading()
+          let path = `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
+            orderIds.length
+          }&msg=${encodeURIComponent(msg) || ''}`
+          if (this.action === 'c_port') {
+            path = `/pagesActivity/cOrderSuccess/cOrderSuccess?submitNum=${orderIds.length}&msg=${encodeURIComponent(
+              msg
+            ) || ''}`
+          }
           uni.navigateTo({
-            url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
-              orderIds.length
-            }&msg=${encodeURIComponent(msg) || ''}`
+            url: path
           })
           // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
           setTimeout(() => {
@@ -1086,6 +1098,7 @@ export default {
         mask: true
       })
       const { avatarUrl, nickName } = { ...this.wxUser }
+      params.orderChannel = 10
       params.headAddress = avatarUrl
       params.nickName = nickName
       params.downOrderType = this.downOrderType
@@ -1095,67 +1108,16 @@ export default {
         .then(async res => {
           console.log(res)
           if (res.status) {
-            let fail = false
-            if (this.downOrderType == 1) {
-              try {
-                const orderList = res.result && res.result.inviteOrders ? res.result.inviteOrders : []
-                const result = await this.batchPreTakeBill(orderList)
-                console.log('result', result)
-                if (!result) {
-                  uni.showModal({
-                    title: '取号失败',
-                    content: `成功0条, 失败${orderList.length}条,${
-                      isFlag ? '管家钱包-预充运费余额不足，' : ''
-                    }订单已下单未打印，请联系店家打单`,
-                    confirmText: '知道了',
-                    showCancel: false,
-                    success: res => {}
-                  })
-                  fail = true
-                }
-                const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
-                const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
-                if (result.errorList && result.errorList.length > 0) {
-                  uni.showModal({
-                    title: '取号失败',
-                    content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
-                      result.errorList ? result.errorList.length : 0
-                    }条。订单已下单未打印，请联系店家打单。\n失败原因：\n ${
-                      failReason.length > 0 ? `${failReason.join('\n')}` : ''
-                    }`,
-                    confirmText: '知道了',
-                    showCancel: false,
-                    richText: true,
-                    success: res => {}
-                  })
-                  fail = true
-                }
-              } catch (err) {
-                fail = true
-                uni.showModal({
-                  title: '提示',
-                  content: '订单已下单未打印，请联系店家打单',
-                  confirmText: '知道了',
-                  showCancel: false,
-                  success: res => {}
-                })
-              } finally {
-                uni.hideLoading({
-                  noConflict: true
-                })
-              }
-            }
             uni.hideLoading({
               noConflict: true
             })
-            if (fail) return
             if (toPrint) {
-              const ids = res.result?.inviteOrders?.map(item => item.id)
+              const ids = res.result?.orderList?.map(item => item.kdgjOrderId)
               this.printOrder(ids)
               return
             }
             uni.navigateTo({
-              url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.orderNum}&msg=${
+              url: `/pagesActivity/cOrderSuccess/cOrderSuccess?submitNum=${this.orderNum}&msg=${
                 this.isSetPrint ? encodeURIComponent('订单已下单但未打印，请联系店家打单') : ''
               }`
             })

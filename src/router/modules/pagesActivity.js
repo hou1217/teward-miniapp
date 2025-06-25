@@ -242,5 +242,13 @@ export default [
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }
+  },
+  {
+    path: 'cOrderSuccess/cOrderSuccess',
+    style: {
+      navigationBarTitleText: '寄件码下单',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
   }
 ]
