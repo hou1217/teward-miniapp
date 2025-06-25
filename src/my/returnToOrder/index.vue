@@ -137,6 +137,7 @@ export default {
   },
   async onLoad(options) {
     this.options = options
+    console.log('this.options====>', options)
     const res = await this.$handleUserLogin()
     if (!res) return
     this.getCodeDetail()
@@ -205,22 +206,10 @@ export default {
           }
         ],
         count: 1,
-        increment: {
-          collectionMoney: this.goods.daishouMoney || '',
-          topayMoney: this.goods.daofuMoney || '',
-          freightMoney: this.goods.baojiaMoney || ''
-        }
+        increment: null
       }
     },
     confirmOrder(validateForwardInfo) {
-      if (!this.id) {
-        uni.showToast({
-          title: '请输入运单号或者订单号',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
       if (!this.send) {
         uni.showToast({
           title: '请填入寄件地址',
@@ -238,19 +227,18 @@ export default {
         return
       }
       uni.showLoading()
-      returnShipmentCreateOrderApi([
-        {
-          receiveList: this.composeReceiverInfoForSaveOrder(),
-          sender: this.send,
-          validateForwardInfo,
-          shelvesCode: this.options.id,
-          forwardPlatformId: this.forwardPlatformId,
-          forwardWeight: this.forwardWeight,
-          forwardShopId: this.forwardShopId,
-          forwardBillCode: this.forwardBillCode,
-          forwardPlatformOrderId: this.forwardPlatformOrderId
-        }
-      ]).then(res => {
+      returnShipmentCreateOrderApi({
+        receiveList: this.composeReceiverInfoForSaveOrder(),
+        sender: this.send,
+        validateForwardInfo,
+        orderChannel: '11',
+        shelvesCode: this.options.id,
+        forwardPlatformId: this.forwardPlatformId,
+        forwardWeight: this.forwardWeight,
+        forwardShopId: this.forwardShopId,
+        forwardBillCode: this.forwardBillCode,
+        forwardPlatformOrderId: this.forwardPlatformOrderId
+      }).then(res => {
         uni.hideLoading({
           noConflict: true
         })
@@ -293,6 +281,7 @@ export default {
                 }
               }
             })
+            return
           }
 
           if (res.statusCode === 901 || res.statusCode === '901') {
@@ -310,7 +299,13 @@ export default {
                 }
               }
             })
+            return
           }
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
       })
     },
@@ -390,8 +385,9 @@ export default {
         }
         this.autoPassAudit = res.result?.autoPassAudit || false
         getAddressDetailApi({
-          type: 0,
-          addressId: res.result?.sendAddressId
+          type: 1,
+          addressId: res.result?.sendAddressId,
+          encryptId: this.options.id
         }).then(resAddress => {
           if (resAddress.status) {
             this.recieve = resAddress.result
@@ -408,7 +404,7 @@ export default {
     goSendBook() {
       console.log('goSendBook')
       uni.navigateTo({
-        url: '/pagesActivity/cSendAddressBook/sendAddressBook?mode=1'
+        url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2'
       })
     },
     getObjectInfo(obj) {
@@ -659,6 +655,8 @@ export default {
           font-weight: 600;
           padding-left: 24rpx;
           color: #00162e;
+          padding-top: 20rpx;
+          padding-bottom: 20rpx;
         }
       }
     }

@@ -421,6 +421,7 @@ export default {
       const checkedAddressList = this.checkedAddressList
       if (this.mode == 2) {
         const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+        lastPage.$vm.getSenderInfo && lastPage.$vm.getSenderInfo(item)
         lastPage.setData({
           hasSendAddress: true,
           sendAddress: {
