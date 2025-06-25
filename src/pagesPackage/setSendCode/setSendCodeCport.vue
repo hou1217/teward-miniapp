@@ -88,10 +88,8 @@
         <text class="ico"></text>
       </view>
       <view class="btnBox" :class="isHightScreen ? 'fixbtoom' : ''">
-        <button class="btn saveImage" type="primary" plain="true" @tap="saveImage">保存</button>
-
-        <button v-if="wxUer" class="btn saveImage" type="primary" plain="true" open-type="share">分享</button>
-        <button v-else class="btn saveImage" type="primary" plain="true" @click="getShareUserInfo">分享</button>
+        <button class="btn saveImage" type="primary" plain="true" @tap="saveImage('save')">保存</button>
+        <button class="btn saveImage" type="primary" plain="true" @click="saveImage('share')">分享</button>
         <button class="btn shareDimensionCode" type="primary" @click="showPrint">打印</button>
       </view>
     </view>
@@ -131,7 +129,7 @@ const bleUtil = new BleUtil()
 const app = getApp()
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=2&sn=1b170ca2b9e7298ea0a9dcaf7b88398b&chksm=ebe5da24dc9253325ab774f0fd26f240c33ea030da107b928da5e3b4536f72a9fe7c2f8bc0f4&token=274227264&lang=zh_CN#rd'
-const timeCompute = 0
+
 export default {
   components: {
     PrivacyPop,
@@ -176,7 +174,8 @@ export default {
       modelList: [],
       currentModel: {},
       showPrintSet: false,
-      printPrintOption: null
+      printPrintOption: null,
+      saveType: 'save' // save:保存，share:分享给好友
     }
   },
   /**
@@ -192,40 +191,18 @@ export default {
       }
     })
     this.isBackCheck = false
+    wx.hideShareMenu()
   },
   /**
    * 生命周期函数--监听页面显示
    */
-  async onShow() {
+  onShow() {
     this.wxUer = uni.getStorageSync('shareUserInfo')
-    // const pages = getCurrentPages()
-    // const currPage = pages[pages.length - 1]
-    // const { sendAddressMes, setStatus } = currPage.data
-    // console.log('------sendAddressMes:', JSON.parse(JSON.stringify(sendAddressMes)))
-    // if (sendAddressMes?.province && setStatus) {
-    //   this.sendAddressMes = sendAddressMes
-    //   this.setStatus = setStatus
-    //   this.isNeedCheckAdress = false
-    //   await this.updateCodeAdress()
-    //   this.quertModelDetail(this.currentModel.encryptId)
-    //   return
-    // }
     this.isBackCheck = true
     this.queryModelList()
   },
   onUnload() {
     this.isNeedCheckAdress = true
-  },
-  /**
-   * 分享寄件码 - 链接
-   * @returns {{path: string, imageUrl: string, title: string}}
-   */
-  onShareAppMessage() {
-    return {
-      title: `${this.wxUer.nickName} 邀请您下单`,
-      imageUrl: 'https://fscdn.zto.com/fs8/M00/E9/0D/CgRfYWOYEpCAc-fUAAU0wXdjtMU108.png',
-      path: `/pages/index/index?scene=id:${encodeURIComponent(this.sendCodeId)};type:${this.sendCodeType}`
-    }
   },
   computed: {
     state() {
@@ -310,7 +287,6 @@ export default {
           success(res) {
             if (res.cancel) {
               // 选择暂不设置 生成一个不包含 寄件信息的二维码
-              const { avatarUrl, nickName } = self.wxUer
               uni.showLoading()
               self.isNeedCheckAdress = false
             }
@@ -464,19 +440,7 @@ export default {
         }
       } catch (error) {}
     },
-    getShareUserInfo() {
-      uni.getUserProfile({
-        desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-        success: res => {
-          console.log(res)
-          this.wxUer = res.userInfo
-          uni.setStorageSync('shareUserInfo', res.userInfo)
-        },
-        fail: res => {
-          console.log(res)
-        }
-      })
-    },
+    getShareUserInfo() {},
     /**
      * 选完寄件人地址并保存模板
      */
@@ -484,7 +448,6 @@ export default {
       if (this.setStatus) {
         uni.showLoading()
         const { province, city, district, address, name, phone } = { ...this.sendAddressMes }
-        const { avatarUrl, nickName } = { ...this.wxUer }
         this.detailAddress = `${province}${city}${district}${address}`
         this.setStatus = false
         this.updateCodeStatus({ province, city, district, address, name, phone })
@@ -526,9 +489,9 @@ export default {
     /**
      * custom--保存二维码图片到本地
      */
-    saveImage() {
+    saveImage(type) {
       const that = this // base64src(this.base64Data, filePath => {
-
+      this.saveType = type
       uni.showLoading()
       base64src(this.codeImg, filePath => {
         const obj = {
@@ -590,8 +553,13 @@ export default {
     dealwithCodeImg(data) {
       const base64Data = `${data.wechatCode}`
       const codeImg = base64Data.replace(/[\r\n]/g, '')
+      const sendCodeId = data.info.split(';')[0].split(':')[1]
+      const sendCodeType = data.info.split(';')[1].split(':')[1]
+      this.info = data.info
       this.setData({
-        codeImg
+        codeImg,
+        sendCodeType,
+        sendCodeId
       })
       uni.hideLoading()
     },
@@ -616,22 +584,29 @@ export default {
       const cardImageUrl = url.detail.tempFilePath
       const that = this
       if (cardImageUrl) {
-        uni.saveImageToPhotosAlbum({
-          filePath: cardImageUrl,
+        if (this.saveType === 'save') {
+          uni.saveImageToPhotosAlbum({
+            filePath: cardImageUrl,
 
-          success(res) {
-            that.setData({
-              cardImageUrl,
-              painting: {}
-            })
-            uni.hideLoading()
-            uni.showToast({
-              title: '成功',
-              icon: 'success',
-              duration: 2000
-            })
-          }
-        })
+            success(res) {
+              that.setData({
+                cardImageUrl,
+                painting: {}
+              })
+              uni.hideLoading()
+              uni.showToast({
+                title: '成功',
+                icon: 'success',
+                duration: 2000
+              })
+            }
+          })
+        } else if (this.saveType === 'share') {
+          wx.showShareImageMenu({
+            path: cardImageUrl
+          })
+        }
+
         uni.hideLoading()
       }
     },
