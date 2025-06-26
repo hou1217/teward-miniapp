@@ -69,6 +69,15 @@ export default {
       console.log('----onShow:', options)
       this.globalData.query = options.query
     }
+    console.log('----options:', options)
+    console.log('----this.globalData.cToken:', this.globalData.cToken)
+    if(options?.referrerInfo?.extraData?.token  && this.globalData.cToken !== options.referrerInfo.extraData.token) {
+      this.$nextTick(() => {
+        console.log('准备刷token')
+        this.handleRefreshToken()
+      })
+    }
+    
     // #ifdef  MP-WEIXIN
     this.loadSkinData()
     // #endif
