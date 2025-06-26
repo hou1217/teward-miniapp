@@ -21,7 +21,7 @@ export default {
   data() {
     return {}
   },
-  onLaunch(obj) {
+  async onLaunch(obj) {
     console.log('onLaunch0:', obj)
     this.$zcat.trackEvent('冷启动')
     this.globalData.update()
@@ -56,6 +56,7 @@ export default {
         ...userDto,
         xToken: obj.referrerInfo.extraData.token
       }
+      await this.$handleUserLogin(false)
     }
   },
   onShow(options) {
