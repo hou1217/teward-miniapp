@@ -189,8 +189,8 @@ export default {
       }).then(res => {
         uni.hideLoading({ noConflict: true })
         if (res.status) {
-          this.isOutTime = res.result.isOutSchedulePickUp
-          this.takeParcelTime = res.result.outDayPickUpLastTime
+          this.isOutTime = res.result.outSchedulePickUp
+          this.takeParcelTime = `${dayjs(res.result.outDayPickUpLastTime).format('YYYY-MM-DD HH:mm')}前`
           this.open()
         } else {
           uni.showToast({
