@@ -374,10 +374,11 @@ export default {
     if (currPage.data.receive?.length >= 0) {
       this.receive = currPage.data.receive
     }
-    console.log('this.state', this.state)
     this.wxUser = uni.getStorageSync('shareUserInfo')
-    console.log('this.printerInfo', this.printerInfo)
-    this.getOrderNum()
+    this.$nextTick(() => {
+      this.getOrderNum()
+    })
+
     uni.hideLoading()
   },
   onShareAppMessage() {
@@ -391,6 +392,7 @@ export default {
     getOrderNum() {
       let num = 0
       console.log('this.receive========', this.receive)
+      console.log('this.receive.length', this.receive.length)
       if (this.receive && this.receive.length > 0) {
         this.receive.forEach(item => {
           console.log('item.goodsInfo.packageCount===', item.goodsInfo.packageCount)

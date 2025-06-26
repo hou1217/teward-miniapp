@@ -49,12 +49,12 @@ export default {
     // #endif
 
     // 被C端半屏打开传递来的token
-    if (obj.extraData) {
-      console.log('obj.extraData', obj.extraData)
+    if (obj.referrerInfo && obj.referrerInfo.extraData) {
+      console.log('obj.extraData', obj.referrerInfo.extraData)
       const userDto = dto.getUserDto || {}
       dto.setUserDto = {
         ...userDto,
-        xToken: obj.extraData.token
+        xToken: obj.referrerInfo.extraData.token
       }
     }
   },
