@@ -13,9 +13,10 @@
               : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
           "
         />
-        <text class="billType" v-if="item.billType && [1,2,3,4].includes(item.billType)">{{BILL_TYPE_OPTIONS[item.billType]}}</text>
-        <text class="serial-number"
-        v-if="item.returnBillCode"
+        <text v-if="item.billType && [1, 2, 3, 4].includes(item.billType)" class="billType">{{
+          BILL_TYPE_OPTIONS[item.billType]
+        }}</text>
+        <text v-if="item.returnBillCode" class="serial-number"
           >{{ splitNumber.prefix }}<text class="boldTxt">{{ splitNumber.suffix }}</text></text
         >
         <image v-if="item.platformLogo" class="plat-logo" :src="item.platformLogo" />
@@ -59,7 +60,7 @@
       <view class="text-info">
         <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
         <view v-if="item.aftersaleGoodsList" class="meta-info">
-          <text class="after-sale-no" v-if="item.aftersaleId">售后编号：{{ item.aftersaleId || '' }}</text>
+          <text v-if="item.aftersaleId" class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
       </view>
@@ -67,7 +68,9 @@
 
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
-      <text class="refund-amount" v-if="item.aftersaleAmount != null">退款金额：￥{{ item.aftersaleAmount || '' }}</text>
+      <text v-if="item.aftersaleAmount != null" class="refund-amount"
+        >退款金额：￥{{ item.aftersaleAmount || '' }}</text
+      >
       <view v-if="showOperatBtn" class="flexRow">
         <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
           <text class="btn-text">拒绝退款</text>

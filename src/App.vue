@@ -1,4 +1,5 @@
 <script>
+import { dto } from '@/utils/userDto.js'
 // #ifdef H5
 import { initUserInfoFromApp } from '@/utils/userLogin'
 // #endif
@@ -20,7 +21,7 @@ export default {
   data() {
     return {}
   },
-  onLaunch(obj) {
+  async onLaunch(obj) {
     console.log('onLaunch0:', obj)
     this.$zcat.trackEvent('冷启动')
     this.globalData.update()
@@ -46,6 +47,17 @@ export default {
     // #ifdef H5
     initUserInfoFromApp()
     // #endif
+
+    // 被C端半屏打开传递来的token
+    if (obj.referrerInfo && obj.referrerInfo.extraData) {
+      console.log('obj.extraData', obj.referrerInfo.extraData)
+      const userDto = dto.getUserDto || {}
+      dto.setUserDto = {
+        ...userDto,
+        xToken: obj.referrerInfo.extraData.token
+      }
+      await this.$handleUserLogin(false)
+    }
   },
   onShow(options) {
     if (options && options.query) {

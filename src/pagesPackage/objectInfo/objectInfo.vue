@@ -23,7 +23,7 @@
           <zto-weight-input
             ref="orders"
             v-model="currentPackageCount"
-            :max="10"
+            :max="from === 'returnOrder' ? 1 : 10"
             :types="'order'"
             @input="handleInput($event, 'order')"
           ></zto-weight-input>
@@ -230,7 +230,7 @@ export default {
       ) {
         return this.downOrderType !== 1 && this.downOrderType !== '1'
       }
-
+      if (from === 'returnOrder') return false
       return true
     },
     isShowDaiItem() {
@@ -305,6 +305,11 @@ export default {
       this.baojiaMoney = this.address.baojiaMoney || ''
       this.packageCartonId = this.address.packageCartonId || ''
       this.downOrderType = options.downOrderType || ''
+    } else if (this.from === 'returnOrder') {
+      const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
+      this.address = address
+      this.currentPackageCount = this.address.packageCount || 1
+      this.currentWeight = this.address.weight || 1
     } else if (this.from === 'modifyModel' || this.from === 'orderToBus' || this.from === 'viewShare') {
       // 寄件码模版新增编辑页OR寄件码下单页进来
       const address = options.goodsInfo ? JSON.parse(decodeURIComponent(options.goodsInfo)) : {}
@@ -597,6 +602,14 @@ export default {
             packageCount,
             packageCartonId,
             packageCartonTxt
+          }
+          lastPage && lastPage.$vm.chooseGoodsInfo(address)
+        } else if (this.from === 'returnOrder') {
+          const address = {
+            weight,
+            goodsType:
+              goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
+            packageCount
           }
           lastPage && lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'newOrder') {

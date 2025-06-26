@@ -183,7 +183,15 @@
         >
           <image class="moreImage" src="/static/images/more_point.png"></image>
         </view>
-        <view class="bottomRight">
+        <view v-if="orderInfo.confirmStatus === 0" class="bottomRight">
+          <view class="white" @tap.stop.prevent="onDelete">
+            取消订单
+          </view>
+          <view class="primary" @tap.stop.prevent="sureOrder">
+            确认下单
+          </view>
+        </view>
+        <view v-else class="bottomRight">
           <view
             v-if="
               lists[0].platformId !== 'TaoBao' &&
@@ -406,6 +414,10 @@ export default {
   mounted: () => {},
 
   methods: {
+    sureOrder() {
+      console.log('sureOrder====>', this.orderInfo)
+      this.$emit('sureOrder', this.orderInfo)
+    },
     // 取消订单
     onDelete() {
       const that = this

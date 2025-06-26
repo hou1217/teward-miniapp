@@ -29,6 +29,7 @@
       :isSave="isSave"
       :before="before"
       :textareaValue="textareaValue"
+      :action="action"
       @onSave="onSave"
       @onEmpty="onEmpty"
       @intellAnalysis="intellAnalysis"
@@ -94,7 +95,8 @@ export default {
           event: 'confirm',
           active: true
         }
-      ]
+      ],
+      action: '' // c_port: C端解析地址
     }
   },
   /**

@@ -35,6 +35,11 @@
           <text>{{ item.senderNickName }}</text>
         </view>
         <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
+        <image
+          v-if="item.confirmStatus === 0"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/wait.png"
+          class="wait-image"
+        />
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
       </view>
       <view
@@ -127,6 +132,7 @@
       <view class="orderItemBottom">
         <view v-if="print || (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))" class="rec_more">
           <image
+            v-if="item.confirmStatus !== 0"
             class="rec_more_image"
             :data-ind="index"
             :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
@@ -134,7 +140,16 @@
             src="https://fscdn.zto.com/fs41/M01/12/BF/CgRRbWTsKayAFszYAAABbZqJufE412.png"
           ></image>
         </view>
-        <view class="orderItemOperation">
+        <view v-if="item.confirmStatus === 0" class="orderItemOperation">
+          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)">
+            取消订单
+          </button>
+          <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
+            确认下单
+          </button>
+        </view>
+
+        <view v-else class="orderItemOperation">
           <button
             class="hobbyOperationBtn"
             v-if="
@@ -330,7 +345,7 @@ import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
 import { wxGetUserInfo, login, sumbitProxyOrder } from '@/utils/service'
-import { getUserElectrialInfoMini } from '@/api/print/print'
+import { deleteOrderAndRecycleBillCodeApi, getUserElectrialInfoMini } from '@/api/print/print'
 import { pageAddress } from '@/api/address'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
@@ -649,6 +664,39 @@ export default {
     this.showYayun()
   },
   methods: {
+    cancelAndRecycleBillCode(item) {
+      uni.showModal({
+        title: '提示',
+        content: '是否确认取消该订单?',
+        success: async res => {
+          if (res.confirm) {
+            deleteOrderAndRecycleBillCodeApi({
+              kdgjOrderIdList: [item.kdgjOrderId],
+              platformId: 'LocalStore'
+            }).then(res => {
+              if (res.status) {
+                uni.showToast({
+                  title: '取消订单成功',
+                  icon: 'none',
+                  mask: true
+                })
+                this.$emit('refresh')
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
+            })
+          }
+        }
+      })
+    },
+    sureOrder(item) {
+      console.log('sureOrder====>', item)
+      this.$emit('sureOrder', item)
+    },
     getDiscountBillActivity() {
       getDiscountBillActivityApi({}).then(res => {
         console.log('getDiscountBillActivityApi ===>', res)
@@ -2037,6 +2085,13 @@ export default {
   padding: 0 30rpx 0 90rpx;
   box-sizing: border-box;
   border-bottom: 1rpx solid #e6e6e6;
+}
+.wait-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 92rpx;
+  height: 40rpx;
 }
 
 .print_send_box {

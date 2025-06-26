@@ -103,6 +103,7 @@
           <save-or-clear
             ref="saveOrClear"
             :mode="mode"
+            :action="action"
             :isFirst="isFirst"
             :isSender="isSender"
             :isClear="isClear"
@@ -225,7 +226,8 @@ export default {
       saveAddress: false, // 寄件码下单地址类型 1 是添加寄件地址 2 是编辑寄件地址 3是添加收件地址 4是编辑收件地址
       addressType: null,
       isLogin: false,
-      isFirstSure: true
+      isFirstSure: true,
+      action: undefined // c_port： C端打开的寄件码下单
       // 姓名错误提示
       // nameErrorTip: null,
       // 手机号错误提示
@@ -262,9 +264,8 @@ export default {
       return true
     },
     isShowBook() {
-      const { mode } = this
-
-      return mode !== 5 && mode !== 7 && mode !== 4 && mode !== 6
+      const { mode, action } = this
+      return mode !== 5 && mode !== 7 && mode !== 4 && mode !== 6 && action !== 'c_port'
     }
   },
   watch: {
@@ -284,6 +285,9 @@ export default {
     }
   },
   onLoad(options) {
+    if (options.action) {
+      this.action = options.action
+    }
     this.geOptions()
     this.platform = getPlatform()
     this.mode = parseInt(options.mode)
@@ -378,6 +382,12 @@ export default {
           uni.setNavigationBarTitle({
             title: '编辑寄件人地址'
           })
+          break
+        case 12:
+          uni.setNavigationBarTitle({
+            title: '填写寄件人'
+          })
+          this.saveAddress = false
           break
         default:
           break
@@ -930,6 +940,9 @@ export default {
           case 10:
             this.mode10()
             break
+          case 12:
+            this.mode12()
+            break
           default:
             break
         }
@@ -982,7 +995,24 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 编辑寄件人
+    },
+    // 编辑退货寄件人
+    async mode12() {
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
+      if (this.address.id) {
+        delete this.address.id
+      }
+      if (lastPage) {
+        lastPage.$vm.getSenderInfo(this.address)
+      }
+      uni.navigateBack({
+        delta: 1
+      })
+    },
+
+    // 编辑寄件人
     async mode1() {
       const pages = getCurrentPages()
       const lastPage = pages[pages.length - 2]
