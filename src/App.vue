@@ -9,6 +9,7 @@ import { defaultSkinData } from '@/config/defaultSkin'
 import { MUTATION_TYPES } from '@/store/basic_modules/basicInfo'
 import store from './store/store.js'
 import { formatName } from './utils/menu'
+import { refreshToken } from './utils/service.js'
 
 const { zcat } = require('./utils/zcat.uni.min.js')
 // const query = {
@@ -56,7 +57,8 @@ export default {
         ...userDto,
         xToken: obj.referrerInfo.extraData.token
       }
-      await this.$handleUserLogin(false)
+      this.globalData.cToken = obj.referrerInfo.extraData.token
+      await refreshToken()
     }
   },
   onShow(options) {
@@ -215,6 +217,7 @@ export default {
 
     store,
     pagePreLoad: new Map(),
+    cToken: null, // c端token
 
     // 检查是否有新版本
     update() {

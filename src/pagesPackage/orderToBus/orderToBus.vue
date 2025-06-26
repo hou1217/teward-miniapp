@@ -312,7 +312,6 @@ export default {
     this.action = action
     const res = await this.$handleUserLogin()
     console.log(options, '寄件码options', res)
-    console.log(options, 'res')
     if (sendingCodeId && res) {
       this.getSendingCodeInfo(sendingCodeId)
     }

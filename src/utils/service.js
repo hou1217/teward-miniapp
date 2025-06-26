@@ -105,6 +105,7 @@ function invokeAsync(url, params) {
  */
 export const refreshToken = () => {
   const userDto = dto.getUserDto
+  console.log('刷token', userDto)
   const params = {
     data: {
       token: userDto.xToken,
@@ -124,8 +125,9 @@ export const invokeAuthenticate = (url, params, version) => {
   params.method = 'POST'
 
   // #ifdef MP-WEIXIN
-  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
-    params.data.openid = userDto.openid
+  const cToken = getApp().globalData.cToken
+  if (cToken || (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined')) {
+    params.data.openid = userDto.openid || ''
     // #endif
     params.header = {
       'content-type': CONTENT_TYPE,
@@ -186,8 +188,9 @@ export const invokeAuthenticateMore = (url, params, version) => {
   params.method = 'POST'
 
   // #ifdef MP-WEIXIN
-  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
-    params.data.openid = userDto.openid
+  const cToken = getApp().globalData.cToken
+  if (cToken || (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined')) {
+    params.data.openid = userDto.openid || ''
     // #endif
     params.header = {
       'content-type': 'application/json;charset=UTF-8',
