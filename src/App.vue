@@ -58,9 +58,9 @@ export default {
         xToken: obj.referrerInfo.extraData.token
       }
       this.globalData.cToken = obj.referrerInfo.extraData.token
-      this.$nextTick(async () => {
+      this.$nextTick(() => {
         console.log('准备刷token')
-       await this.handleRefreshToken()
+        this.handleRefreshToken()
       })
     }
   },

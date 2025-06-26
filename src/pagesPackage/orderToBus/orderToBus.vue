@@ -311,14 +311,19 @@ export default {
     this.sendCodeType = sendCodeType
     this.action = action
     console.log(options, '寄件码options')
-    const res = await this.$handleUserLogin()
+    let res = true
+    if(action !== 'c_port') {
+      res = await this.$handleUserLogin()
+    }
     if (sendingCodeId && res) {
       this.getSendingCodeInfo(sendingCodeId)
     }
   },
   async onReady() {
-    const res = await this.$handleUserLogin(false)
-    this.isLogin = !!res
+    if(this.action !== 'c_port') {
+     const res = await this.$handleUserLogin(false)
+     this.isLogin = !!res
+    }
   },
   /**
    * 生命周期函数--监听页面卸载
