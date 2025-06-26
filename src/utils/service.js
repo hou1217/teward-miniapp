@@ -104,11 +104,11 @@ function invokeAsync(url, params) {
  * @param params
  * @return {Promise<unknown>}
  */
-export const refreshToken = token => {
-  console.log('token', token)
+export const refreshToken = () => {
   const userDto = dto.getUserDto
   let xToken = userDto.xToken
-  if (token) xToken = token
+  const cToken = getApp().globalData.cToken
+  if(cToken) xToken = cToken
   console.log('刷token', xToken)
   const params = {
     data: {

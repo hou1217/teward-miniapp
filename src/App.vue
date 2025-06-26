@@ -58,7 +58,7 @@ export default {
         xToken: obj.referrerInfo.extraData.token
       }
       this.globalData.cToken = obj.referrerInfo.extraData.token
-      this.handleRefreshToken(obj.referrerInfo.extraData.token)
+      await this.handleRefreshToken()
     }
   },
   onShow(options) {
@@ -72,8 +72,8 @@ export default {
     this.$zcat.trackEvent('热启动')
   },
   methods: {
-    async handleRefreshToken(token) {
-      refreshToken(token).then(res => {
+    async handleRefreshToken() {
+      refreshToken().then(res => {
         if (!res.status || !res.success) {
           // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
           console.log("token刷新失败")
