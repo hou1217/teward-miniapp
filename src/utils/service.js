@@ -103,12 +103,15 @@ function invokeAsync(url, params) {
  * @param params
  * @return {Promise<unknown>}
  */
-export const refreshToken = () => {
+export const refreshToken = (token) => {
+  console.log('token', token)
   const userDto = dto.getUserDto
-  console.log('刷token', userDto)
+  let xToken = userDto.xToken
+  if(token) xToken = token
+  console.log('刷token', xToken)
   const params = {
     data: {
-      token: userDto.xToken,
+      token: xToken,
       refreshChannel: 'MiniApp'
     }
   }

@@ -58,7 +58,7 @@ export default {
         xToken: obj.referrerInfo.extraData.token
       }
       this.globalData.cToken = obj.referrerInfo.extraData.token
-      await refreshToken()
+      this.handleRefreshToken(obj.referrerInfo.extraData.token)
     }
   },
   onShow(options) {
@@ -72,6 +72,31 @@ export default {
     this.$zcat.trackEvent('热启动')
   },
   methods: {
+    async handleRefreshToken(token) {
+      refreshToken(token).then(res => {
+        if (!res.status || !res.success) {
+          // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
+          console.log("token刷新失败")
+        } else {
+          const result = res.result || {}
+          const userDto = dto.getUserDto || {}
+          dto.setUserDto = {
+              ...userDto,
+              userId: result.userId,
+              xToken: result.token,
+              mobile: result.mobile,
+              openId: result.openId || '',
+              username: result.username
+            }
+         this.globalData.store.dispatch('setState', {
+              userId: result.userId,
+              xToken: result.token,
+              mobile: result.mobile,
+              openID: result.openId
+            })
+        }
+      })
+    },
     loadSkinData() {
       const curSkinData = uni.getStorageSync(STORAGE_KEY.SKIN_DATA)
       const cloneSkinData = JSON.parse(JSON.stringify(defaultSkinData))
