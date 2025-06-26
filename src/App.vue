@@ -143,7 +143,7 @@ export default {
     /**
      * 当前支持的打印机类型
      */
-    supportPrinters: [],
+    supportPrinters: ["JLP352","ZTO588","ZTO688","XT423","QR380A","QR-380A","QR386A","QR-386A","HM-A320","MobilePrinter","QR-365","HM-A310","HM-A300","HM-A320","N31BT","HM-A300E","QR-368BT","CX-PP805"],
 
     /**
      * 保存打开蓝牙搜索到的蓝牙打印机列表
