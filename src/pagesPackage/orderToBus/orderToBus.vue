@@ -307,11 +307,12 @@ export default {
    */
   async onLoad(options) {
     const { sendingCodeId, sendCodeType, action } = { ...options }
-    console.log(options, '寄件码options')
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
     this.action = action
     const res = await this.$handleUserLogin()
+    console.log(options, '寄件码options', res)
+    console.log(options, 'res')
     if (sendingCodeId && res) {
       this.getSendingCodeInfo(sendingCodeId)
     }
