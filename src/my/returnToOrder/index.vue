@@ -234,7 +234,9 @@ export default {
         sender: this.send,
         validateForwardInfo,
         orderChannel: '11',
-        shelvesCode: this.options.id,
+        // 测试用
+        shelvesCode: '153',
+        // shelvesCode: this.options.id,
         forwardPlatformId: this.forwardPlatformId,
         forwardWeight: this.forwardWeight || null,
         forwardShopId: this.forwardShopId,
@@ -372,7 +374,9 @@ export default {
       uni.showLoading()
       getProxyCustomerOrderQRCodeInfoApi({
         latestFlag: false,
-        encryptId: this.options.id
+        // 测试用
+        encryptId: '153'
+        // encryptId: this.options.id
       }).then(res => {
         uni.hideLoading({
           noConflict: true
