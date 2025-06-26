@@ -24,7 +24,20 @@ export default {
   },
   async onLaunch(obj1) {
     console.log('onLaunch0:', obj1)
-    const obj = {"path": "pagesPackage/orderToBus/orderToBus", "query": {"sendingCodeId": "PJrdnl1704", "action": "c_port"}, "scene": 1037, "referrerInfo": {"appId": "wx2c0544a2707d8550", "extraData": {"token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyMTE4NCIsInRvY1VzZXJJZCI6IjEwMzAwNiIsImlzcyI6Im1pbmlBcHAiLCJtb2JpbGUiOiIxODIxNzU1Mzg5OCIsInRvY09wZW5JZCI6Im9weUttNU5GQmVXNXJHR3R0TllNVWVsV0xpSzAiLCJleHAiOjE3NTA5NDc0MTYsInVzZXJOYW1lIjoiMTgyMTc1NTM4OTgiLCJpYXQiOjE3NTA5MzMwMTYsInVzZXJJZCI6IjIxMTg0IiwianRpIjoiYWYzMzRhOTItYmUwMC00N2FjLWJkNGYtZmJlNmU2ZjM4ODk4In0.YObgm-2z6cLCofR80ueQ4mxSDKATUjVXumAQJq2TswRxIsPBdMh5T68JlEwd48aHd7M-I3Z09k6dzih3MoCN0hMWI3CwOrahtU6X_3TuzKcBnSL_H-ctcybxu21SIe-y8ALF7q12Ot7nWzhH_8HTietqM6lwtrLYK3kB2ZdNoHU"}}, "mode": "embedded", "apiCategory": "embedded"}
+    const obj = {
+      path: 'pagesPackage/orderToBus/orderToBus',
+      query: { sendingCodeId: 'PJrdnl1704', action: 'c_port' },
+      scene: 1037,
+      referrerInfo: {
+        appId: 'wx2c0544a2707d8550',
+        extraData: {
+          token:
+            'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyMTE4NCIsInRvY1VzZXJJZCI6IjEwMzAwNiIsImlzcyI6Im1pbmlBcHAiLCJtb2JpbGUiOiIxODIxNzU1Mzg5OCIsInRvY09wZW5JZCI6Im9weUttNU5GQmVXNXJHR3R0TllNVWVsV0xpSzAiLCJleHAiOjE3NTA5NDc0MTYsInVzZXJOYW1lIjoiMTgyMTc1NTM4OTgiLCJpYXQiOjE3NTA5MzMwMTYsInVzZXJJZCI6IjIxMTg0IiwianRpIjoiYWYzMzRhOTItYmUwMC00N2FjLWJkNGYtZmJlNmU2ZjM4ODk4In0.YObgm-2z6cLCofR80ueQ4mxSDKATUjVXumAQJq2TswRxIsPBdMh5T68JlEwd48aHd7M-I3Z09k6dzih3MoCN0hMWI3CwOrahtU6X_3TuzKcBnSL_H-ctcybxu21SIe-y8ALF7q12Ot7nWzhH_8HTietqM6lwtrLYK3kB2ZdNoHU'
+        }
+      },
+      mode: 'embedded',
+      apiCategory: 'embedded'
+    }
     this.$zcat.trackEvent('冷启动')
     this.globalData.update()
     if (obj && obj.query) {
@@ -59,14 +72,12 @@ export default {
         xToken: obj.referrerInfo.extraData.token
       }
       this.globalData.cToken = obj.referrerInfo.extraData.token
+      this.$nextTick(async () => {
+       await this.handleRefreshToken()
+      })
     }
   },
   onShow(options) {
-    this.$nextTick(async () => {
-      if (this.globalData.cToken) {
-        await this.handleRefreshToken()
-      }
-    })
     if (options && options.query) {
       console.log('----onShow:', options)
       this.globalData.query = options.query
@@ -81,25 +92,24 @@ export default {
       refreshToken({ cToken: this.globalData.cToken }).then(res => {
         if (!res.status || !res.success) {
           // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
-          console.log("token刷新失败")
+          console.log('token刷新失败')
         } else {
           const result = res.result || {}
           const userDto = dto.getUserDto || {}
           dto.setUserDto = {
-              ...userDto,
-              userId: result.userId,
-              xToken: result.token,
-              mobile: result.mobile,
-              openId: result.openId || '',
-              username: result.username
-            }
-         store.dispatch('setState', {
-              userId: result.userId,
-              xToken: result.token,
-              mobile: result.mobile,
-              openID: result.openId,
-              username: result.username
-            })
+            ...userDto,
+            userId: result.userId,
+            xToken: result.token,
+            mobile: result.mobile,
+            openId: result.openId || '',
+            username: result.username
+          }
+          store.dispatch('setState', {
+            userId: result.userId,
+            xToken: result.token,
+            mobile: result.mobile,
+            openID: result.openId
+          })
         }
       })
     },
