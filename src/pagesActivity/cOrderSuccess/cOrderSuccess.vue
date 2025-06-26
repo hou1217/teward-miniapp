@@ -61,7 +61,7 @@ export default {
     // 生产环境：中通快递  appid: wx7ddec43d9d27276a
     onViewOrder() {
       let appId = 'wx7ddec43d9d27276a'
-      if(env === 'test') appId = 'wx2c0544a2707d8550'
+      if(env.env === 'test') appId = 'wx2c0544a2707d8550'
       wx.navigateToMiniProgram({
         appId,
         path: 'pages/check/check',
