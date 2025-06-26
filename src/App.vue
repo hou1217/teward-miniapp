@@ -22,22 +22,8 @@ export default {
   data() {
     return {}
   },
-  async onLaunch(obj1) {
-    console.log('onLaunch0:', obj1)
-    const obj = {
-      path: 'pagesPackage/orderToBus/orderToBus',
-      query: { sendingCodeId: 'PJrdnl1704', action: 'c_port' },
-      scene: 1037,
-      referrerInfo: {
-        appId: 'wx2c0544a2707d8550',
-        extraData: {
-          token:
-            'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyMTE4NCIsInRvY1VzZXJJZCI6IjEwMzAwNiIsImlzcyI6Im1pbmlBcHAiLCJtb2JpbGUiOiIxODIxNzU1Mzg5OCIsInRvY09wZW5JZCI6Im9weUttNU5GQmVXNXJHR3R0TllNVWVsV0xpSzAiLCJleHAiOjE3NTA5NDc0MTYsInVzZXJOYW1lIjoiMTgyMTc1NTM4OTgiLCJpYXQiOjE3NTA5MzMwMTYsInVzZXJJZCI6IjIxMTg0IiwianRpIjoiYWYzMzRhOTItYmUwMC00N2FjLWJkNGYtZmJlNmU2ZjM4ODk4In0.YObgm-2z6cLCofR80ueQ4mxSDKATUjVXumAQJq2TswRxIsPBdMh5T68JlEwd48aHd7M-I3Z09k6dzih3MoCN0hMWI3CwOrahtU6X_3TuzKcBnSL_H-ctcybxu21SIe-y8ALF7q12Ot7nWzhH_8HTietqM6lwtrLYK3kB2ZdNoHU'
-        }
-      },
-      mode: 'embedded',
-      apiCategory: 'embedded'
-    }
+  async onLaunch(obj) {
+    console.log('onLaunch0:', obj)
     this.$zcat.trackEvent('冷启动')
     this.globalData.update()
     if (obj && obj.query) {
@@ -73,6 +59,7 @@ export default {
       }
       this.globalData.cToken = obj.referrerInfo.extraData.token
       this.$nextTick(async () => {
+        console.log('准备刷token')
        await this.handleRefreshToken()
       })
     }
