@@ -396,6 +396,7 @@ export default {
           addressId: res.result?.sendAddressId,
           encryptId: this.options.id
         }).then(resAddress => {
+          console.log('getAddressDetailApi===>', resAddress)
           if (resAddress.status) {
             this.recieve = resAddress.result
           }
