@@ -41,6 +41,7 @@ export default {
       searchShevlesNew({
         shevlesCode: this.options.shevlesCode
       }).then(res => {
+        console.log('searchShevlesNew====>', res)
         if (!res.status) {
           uni.showToast({
             title: res.message,
@@ -57,6 +58,7 @@ export default {
           })
           return
         }
+
         const result = res.result || {}
         this.downOrderType = result?.orderType
         this.schedulePickUpTimeRangeType = result?.schedulePickUpTimeRangeType
