@@ -378,6 +378,7 @@ export default {
         encryptId: '153'
         // encryptId: this.options.id
       }).then(res => {
+        console.log('getCodeDetail====>', res)
         uni.hideLoading({
           noConflict: true
         })

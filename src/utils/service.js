@@ -18,7 +18,8 @@ function invokeAsync(url, params) {
         const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
         const questToken = (params.header || {})['X-Token']
         const userDto = dto.getUserDto // 本地Xtoken
-
+        console.log('userDto====>', userDto)
+        console.log('err====>', err)
         if ((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
           // 当前请求token和本地存储的token不一致时，说明是token已经刷新过了，可直接再次补发请求
           if (questToken !== userDto.xToken) {
@@ -103,11 +104,11 @@ function invokeAsync(url, params) {
  * @param params
  * @return {Promise<unknown>}
  */
-export const refreshToken = (token) => {
+export const refreshToken = token => {
   console.log('token', token)
   const userDto = dto.getUserDto
   let xToken = userDto.xToken
-  if(token) xToken = token
+  if (token) xToken = token
   console.log('刷token', xToken)
   const params = {
     data: {
@@ -253,7 +254,7 @@ function invokePermit(url, params, version) {
   return invokeAsync(url, params)
 }
 
-export const  invokePermitNoOpenid = (url, params, _rm, version) => {
+export const invokePermitNoOpenid = (url, params, _rm, version) => {
   params.method = _rm ? 'GET' : 'POST'
   params.header = {
     'content-type': CONTENT_TYPE,
@@ -272,7 +273,6 @@ export const  invokePermitNoOpenid = (url, params, _rm, version) => {
   console.log(url, '3')
   return invokeAsync(url, params)
 } // 获取级联数据
-
 
 export const getToken = (url, params) => {
   const userDto = dto.getUserDto
@@ -312,7 +312,7 @@ export const base64src = function(base64data, cb) {
   const filePath = `${wx.env.USER_DATA_PATH}/${FILE_BASE_NAME}${Math.random()}.${format}` // 字符串转字节流
 
   const buffer = uni.base64ToArrayBuffer(bodyData) // 写入磁盘
-  
+
   fsm.writeFile({
     filePath,
     data: buffer,
@@ -335,7 +335,7 @@ export const queryAnsicodeUrl = params => {
 
 export const queryUnicodeUrl = params => {
   return invokeAsync(`${ENV_CONFIG.baseUrl}/queryUnicodeUrl`, { data: params })
-} 
+}
 // 获取各订单状态总数
 
 export const queryOrderStatusTotal = params => {
@@ -788,10 +788,11 @@ export const wxLogin = () => {
  * @param {Promise} req 请求方法, 不传时请求后台接口获取用户信息
  */
 
-export const miniappLogin = (params, req= undefined) => {
+export const miniappLogin = (params, req = undefined) => {
   return new Promise((resolve, reject) => {
     if (!req) req = invokePermitNoOpenid(`${ENV_CONFIG.baseUrl}/miniappLogin`, { data: params }, '', '3')
-    req.then(async res => {
+    req
+      .then(async res => {
         console.log(res, '微信用户信息')
         if (res.status) {
           zcat.setUserInfo({
@@ -983,8 +984,8 @@ export const login = () => {
       })
     // #endif
   })
-} 
- // ---------------------------------------------------- 登录模块 end -----------------------------------------------------------
+}
+// ---------------------------------------------------- 登录模块 end -----------------------------------------------------------
 // 绑定的电子面单和协议快递员列表查询接口
 
 export const getProtocolSatffElectronicInfo = params => {
@@ -1370,7 +1371,11 @@ export const updateSupplierAgentRelationship = params => {
 } // 新增代理关系接口
 
 export const addSupplierAgentRelationship = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/supplierAgentRelationship/addSupplierAgentRelationship`, { data: params }, '1')
+  return invokeAuthenticate(
+    `${ENV_CONFIG.baseUrl}/supplierAgentRelationship/addSupplierAgentRelationship`,
+    { data: params },
+    '1'
+  )
 } // 提交代理订单
 
 export const sumbitProxyOrder = params => {
@@ -1447,7 +1452,7 @@ export const grayApi = param => {
   pargams.header = { 'x-zop-ns': 'ad-putting' }
   pargams.data = param
   return invokeAsync(`${ENV_CONFIG.baseUrl}/kdgjxcx/decision`, pargams)
-} 
+}
 
 // 小程序端：拼多多平台订单收件人姓名解密
 export const pddReceiverName = param => {
