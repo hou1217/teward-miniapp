@@ -106,6 +106,9 @@
             <view v-else-if="inDiscountBillActivity && item.downOrderType === 2" class="down-order-type-info-offline">
               网点线下
             </view>
+            <view v-if="!(item.billInfo && item.billInfo.billCode) && item.downOrderType === 1" class="tips-other"
+              >未提交给快递员，钱包余额不足，请充值后“取号”或“打印”，才能提交给快递员</view
+            >
           </view>
           <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
           <view v-if="item.assignEmpName" class="pickup-code"
@@ -1646,6 +1649,11 @@ export default {
 }
 .scroll-class {
   height: 700rpx;
+}
+.tips-other {
+  font-size: 24rpx !important;
+  font-weight: 400 !important;
+  color: #f5242d !important;
 }
 @media only screen and (min-width: 700px) {
   .scroll-class {
