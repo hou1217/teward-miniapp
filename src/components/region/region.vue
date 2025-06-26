@@ -278,7 +278,7 @@ export default {
   width: 100%;
   position: absolute;
   left: 0;
-  top: 100%;
+  top: 50% !important;
   right: 0;
   bottom: 0;
   background: #fff;

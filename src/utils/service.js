@@ -104,7 +104,7 @@ function invokeAsync(url, params) {
  * @param params
  * @return {Promise<unknown>}
  */
-export const refreshToken = () => {
+export const refreshToken = (version = '1') => {
   const userDto = dto.getUserDto
   let xToken = userDto.xToken
   const cToken = getApp().globalData.cToken
@@ -119,7 +119,7 @@ export const refreshToken = () => {
   // #ifdef MP-ALIPAY
   params.data.refreshChannel = 'ALIPAY'
   // #endif
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/refreshTokenNew`, params, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/refreshTokenNew`, params, version)
 }
 export const invokeAuthenticate = (url, params, version) => {
   const userDto = dto.getUserDto
