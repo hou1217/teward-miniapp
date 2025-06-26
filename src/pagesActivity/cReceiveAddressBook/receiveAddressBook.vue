@@ -190,7 +190,8 @@ export default {
       isLogin: !app.globalData.store.getters.mobile,
       isFirst: !uni.getStorageSync('firstReceiveAddressBook'),
       mode: options.mode ? parseInt(options.mode) : 2,
-      mobile: app.globalData.mobile ? app.globalData.mobile : ''
+      mobile: app.globalData.mobile ? app.globalData.mobile : '',
+      addressType: options.addressType ? parseInt(options.addressType) : 2
     })
   },
   /**

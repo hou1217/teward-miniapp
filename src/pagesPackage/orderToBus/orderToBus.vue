@@ -701,7 +701,7 @@ export default {
 
       if (this.action === 'c_port') {
         uni.navigateTo({
-          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2'
+          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2&addressType=1'
         })
       } else {
         uni.navigateTo({
@@ -719,7 +719,7 @@ export default {
 
       if (this.action === 'c_port') {
         uni.navigateTo({
-          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=1'
+          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=1&addressType=2'
         })
       } else {
         uni.navigateTo({
