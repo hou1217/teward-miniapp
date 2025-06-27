@@ -173,6 +173,27 @@ export default {
           this.$emit('refresh')
           this.close()
         } else {
+          if (res.statusCode === 802 || res.statusCode === '802') {
+            uni.showModal({
+              title: '“管家钱包-预充运费”余额不足',
+              content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+              cancelText: '取消',
+              confirmText: '立即充值',
+              cancelColor: '#999DA3',
+              confirmColor: '#006AFF',
+              success: res => {
+                if (res.confirm) {
+                  // 跳转充值
+                  uni.navigateTo({
+                    url: '/pagesActivity/freightRecharge/index'
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+            this.close()
+            return
+          }
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -190,7 +211,9 @@ export default {
         uni.hideLoading({ noConflict: true })
         if (res.status) {
           this.isOutTime = res.result.outSchedulePickUp
-          this.takeParcelTime = `${dayjs(res.result.outDayPickUpLastTime).format('YYYY-MM-DD HH:mm')}前`
+          this.takeParcelTime = res.result.outDayPickUp
+            ? `${dayjs(res.result.outDayPickUpLastTime).format('YYYY-MM-DD HH:mm')}前`
+            : this.orderInfo.takeParcelTime
           this.open()
         } else {
           uni.showToast({
