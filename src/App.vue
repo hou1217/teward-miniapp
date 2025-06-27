@@ -58,9 +58,9 @@ export default {
         xToken: obj.referrerInfo.extraData.token
       }
       this.globalData.cToken = obj.referrerInfo.extraData.token
-      this.$nextTick(async () => {
+      this.$nextTick(() => {
         console.log('准备刷token')
-       await this.handleRefreshToken()
+        this.handleRefreshToken()
       })
     }
   },
@@ -69,6 +69,16 @@ export default {
       console.log('----onShow:', options)
       this.globalData.query = options.query
     }
+    console.log('----options:', options)
+    console.log('----this.globalData.cToken:', this.globalData.cToken)
+    if(options?.referrerInfo?.extraData?.token  && this.globalData.cToken !== options.referrerInfo.extraData.token) {
+      this.$nextTick(() => {
+        console.log('准备刷token')
+        this.globalData.cToken = options.referrerInfo.extraData.token
+        this.handleRefreshToken()
+      })
+    }
+    
     // #ifdef  MP-WEIXIN
     this.loadSkinData()
     // #endif
@@ -76,7 +86,7 @@ export default {
   },
   methods: {
     async handleRefreshToken() {
-      refreshToken({ cToken: this.globalData.cToken }).then(res => {
+      refreshToken('2').then(res => {
         if (!res.status || !res.success) {
           // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
           console.log('token刷新失败')
@@ -143,7 +153,7 @@ export default {
     /**
      * 当前支持的打印机类型
      */
-    supportPrinters: [],
+    supportPrinters: ["JLP352","ZTO588","ZTO688","XT423","QR380A","QR-380A","QR386A","QR-386A","HM-A320","MobilePrinter","QR-365","HM-A310","HM-A300","HM-A320","N31BT","HM-A300E","QR-368BT","CX-PP805"],
 
     /**
      * 保存打开蓝牙搜索到的蓝牙打印机列表

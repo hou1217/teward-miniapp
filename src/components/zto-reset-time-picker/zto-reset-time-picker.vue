@@ -341,7 +341,7 @@ export default {
 }
 .content {
   .tips {
-    margin: 32rpx 32rpx 0 32rpx;
+    margin: 32rpx;
     padding: 24rpx 32rpx;
     font-size: 28rpx;
     font-weight: 600;
