@@ -1,22 +1,5 @@
 {
   "pages": [
-    // #ifdef MP-ALIPAY
-    {
-      "path": "pages/buySheet/buySheet",
-      "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值",
-        "enablePullDownRefresh": false,
-        "allowsBounceVertical": "NO",
-        "mp-alipay": {
-          "allowsBounceVertical": "NO"
-        },
-        "backgroundColorTop": "#fff",
-        "backgroundColorBottom": "#FFFFFF"
-      }
-    },
-    // #endif
     {
       "path": "pages/index/index",
       "style": {
@@ -69,7 +52,7 @@
         "enablePullDownRefresh": false,
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black",
-        "navigationBarTitleText": ""
+        "navigationBarTitleText": "面单充值"
       }
     },
     {
