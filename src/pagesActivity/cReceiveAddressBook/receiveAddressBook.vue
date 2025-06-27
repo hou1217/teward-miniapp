@@ -178,7 +178,8 @@ export default {
       authVisible: false,
       receiveAddress: '',
       hasReceiveAddress: false,
-      receive: ''
+      receive: '',
+      addressType: 2
     }
   },
   /**
@@ -288,7 +289,7 @@ export default {
         keyword: this.nameOrMobileOrAddress,
         pageSize: this.pageSize,
         current: this.pageNumber,
-        addressType: 2
+        addressType: this.addressType
       })
         .then(res => {
           if (res.status) {
