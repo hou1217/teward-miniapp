@@ -38,6 +38,7 @@ export default {
   },
   methods: {
     getInviteId() {
+      console.log('options===>', this.options)
       searchShevlesNew({
         shevlesCode: this.options.shevlesCode
       }).then(res => {
