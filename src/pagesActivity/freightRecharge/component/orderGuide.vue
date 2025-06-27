@@ -15,20 +15,20 @@
       <view class="guideone">
         <view class="onetext">
           <view class="dato"></view>
-          <text>线下订单可在PC端下单、打单</text>
+          <text>线下订单可在电脑端下单、打单</text>
         </view>
         <view class="jumpurl" @tap="onCopyCode">
-          <text>复制PC链接</text>
+          <text>复制链接</text>
           <view class="topView-right-arrow"></view>
         </view>
       </view>
       <view class="guideone">
         <view class="onetext">
           <view class="dato"></view>
-          <text>电商平台订单需在PC端打单发货</text>
+          <text>电商平台订单需在电脑端打单发货</text>
         </view>
         <view class="jumpurl" @tap="onCopyCodeShop">
-          <text>复制PC链接</text>
+          <text>复制链接</text>
           <view class="topView-right-arrow"></view>
         </view>
       </view>

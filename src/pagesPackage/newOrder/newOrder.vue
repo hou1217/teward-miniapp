@@ -34,6 +34,7 @@
             >网点线下</view
           >
         </view>
+        <view class="tips">“中通优惠寄”模式，需先充值；“网点线下”模式，可直接下单</view>
       </view>
       <!-- 已添加收件人数显示（大于1个才显示） -->
       <view v-if="isReceiveOne" class="receive-bar">
@@ -3159,12 +3160,20 @@ export default {
   justify-content: space-between;
   width: 650rpx;
   margin: 0 0 20rpx 0;
-  padding: 30rpx;
+  padding: 20rpx 30rpx 50rpx;
   border-radius: 20rpx;
   background: #ffffff;
+  position: relative;
   .label {
     color: #333;
     font-size: 28rpx;
+  }
+  .tips {
+    position: absolute;
+    bottom: 10rpx;
+    left: 22rpx;
+    color: #ff9900;
+    font-size: 22rpx;
   }
 }
 .btn-list {
