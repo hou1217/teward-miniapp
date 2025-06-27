@@ -135,11 +135,9 @@ export default {
       isSearch: false
     }
   },
-  async onLoad(options) {
+  onLoad(options) {
     this.options = options
     console.log('this.options====>', options)
-    const res = await this.$handleUserLogin()
-    if (!res) return
     this.getCodeDetail()
   },
   onShow() {},
