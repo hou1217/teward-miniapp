@@ -3160,7 +3160,7 @@ export default {
   justify-content: space-between;
   width: 650rpx;
   margin: 0 0 20rpx 0;
-  padding: 30rpx;
+  padding: 20rpx 30rpx 50rpx;
   border-radius: 20rpx;
   background: #ffffff;
   position: relative;
@@ -3170,7 +3170,7 @@ export default {
   }
   .tips {
     position: absolute;
-    bottom: 0;
+    bottom: 10rpx;
     left: 22rpx;
     color: #ff9900;
     font-size: 22rpx;
