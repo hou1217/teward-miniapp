@@ -194,7 +194,7 @@ export default {
       return [
         {
           receiver: this.recieve,
-          remark: this.remark,
+          buyerMessage: this.remark,
           weight: this.goods.weight,
           goodsList: [
             {
@@ -346,7 +346,6 @@ export default {
             })
           }
           this.isSearch = true
-          this.remark = res.result.remark
           if (res.result.goodInfos && res.result.goodInfos.length > 0) {
             this.goods.goodsType = res.result.goodInfos[0].title
             this.goods.packageCount = res.result.goodInfos[0].num

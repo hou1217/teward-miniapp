@@ -193,6 +193,7 @@ export default {
                     }, 2000)
                   }
                 })
+                if (this.options.mode && this.options.mode === 'handleAlertLogin') return
                 const lastPage = getCurrentPages()[getCurrentPages().length - 2]
                 if (lastPage) {
                   lastPage.onLoad(

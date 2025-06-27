@@ -18,7 +18,7 @@ export const handleAlertLogin = (cancelUrl = null) => {
       handleFlag = true
       if (res.confirm) {
         uni.navigateTo({
-          url: '/pages/authorization/authorization'
+          url: '/pages/authorization/authorization?mode=handleAlertLogin'
         })
       } else if (res.cancel) {
         if (cancelUrl)
