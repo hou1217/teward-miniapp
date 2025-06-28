@@ -132,7 +132,8 @@ export default {
       forwardPlatformOrderId: '',
       company: '',
       autoPassAudit: false,
-      isSearch: false
+      isSearch: false,
+      sellerMessage: ''
     }
   },
   onLoad(options) {
@@ -159,6 +160,7 @@ export default {
         daofuMoney: ''
       }
       this.remark = ''
+      this.sellerMessage = ''
     },
     goEditAddress() {
       uni.navigateTo({
@@ -195,6 +197,7 @@ export default {
         {
           receiver: this.recieve,
           buyerMessage: this.remark,
+          remark: this.sellerMessage,
           weight: this.goods.weight,
           goodsList: [
             {
@@ -353,6 +356,7 @@ export default {
             this.goods.detail = res.result.goodInfos[0].skuPropertiesName
             this.goods.picUrl = res.result.goodInfos[0].picPath
           }
+          this.sellerMessage = res.result.remark
           this.forwardPlatformId = res.result.platformId
           this.forwardWeight = res.result.weight
           this.forwardShopId = res.result.shopId
