@@ -312,7 +312,7 @@ export default {
     this.action = action
     console.log(options, '寄件码options')
     let res = true
-    if(action !== 'c_port') {
+    if (action !== 'c_port') {
       res = await this.$handleUserLogin()
     }
     if (sendingCodeId && res) {
@@ -320,9 +320,9 @@ export default {
     }
   },
   async onReady() {
-    if(this.action !== 'c_port') {
-     const res = await this.$handleUserLogin(false)
-     this.isLogin = !!res
+    if (this.action !== 'c_port') {
+      const res = await this.$handleUserLogin(false)
+      this.isLogin = !!res
     }
   },
   /**
@@ -1103,6 +1103,7 @@ export default {
         mask: true
       })
       const { avatarUrl, nickName } = { ...this.wxUser }
+      params.operateOrderType = toPrint ? 2 : 1
       params.orderChannel = 10
       params.headAddress = avatarUrl
       params.nickName = nickName
