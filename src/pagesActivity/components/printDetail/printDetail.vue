@@ -416,7 +416,18 @@ export default {
   methods: {
     sureOrder() {
       console.log('sureOrder====>', this.orderInfo)
-      this.$emit('sureOrder', this.orderInfo)
+      this.$emit('sureOrder', {
+        ...this.orderInfo,
+        kdgjOrderId: this.orderInfo.id,
+        sender: {
+          sendAddress: this.orderInfo.sendAddress,
+          sendCity: this.orderInfo.sendCity,
+          sendCounty: this.orderInfo.sendCounty,
+          sendMan: this.orderInfo.sendMan,
+          sendMobile: this.orderInfo.sendPhone || this.orderInfo.sendMobile,
+          sendProvince: this.orderInfo.sendProvince
+        }
+      })
     },
     // 取消订单
     onDelete() {
