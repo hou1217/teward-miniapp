@@ -111,7 +111,9 @@
             <view v-else-if="inDiscountBillActivity && item.downOrderType === 2" class="down-order-type-info-offline">
               网点线下
             </view>
-            <view v-if="!(item.billInfo && item.billInfo.billCode) && item.downOrderType === 1" class="tips-other"
+            <view
+              v-if="!(item.billInfo && item.billInfo.billCode) && item.downOrderType === 1 && item.confirmStatus !== 0"
+              class="tips-other"
               >订单未提交给快递员，因钱包余额不足，请充值后“取号”或“打印”，才能提交给快递员</view
             >
           </view>
