@@ -1,8 +1,6 @@
 <script>
 import { dto } from '@/utils/userDto.js'
-// #ifdef H5
-import { initUserInfoFromApp } from '@/utils/userLogin'
-// #endif
+import { initUserInfoFromApp, handleUserLogin } from '@/utils/userLogin'
 import { loadSystemInfo, loadRegionData } from '@/api/address'
 import STORAGE_KEY from '@/constants/storageKey'
 import { defaultSkinData } from '@/config/defaultSkin'
@@ -64,15 +62,25 @@ export default {
       })
     }
   },
-  onShow(options) {
+  async onShow(options) {
     if (options && options.query) {
       console.log('----onShow:', options)
       this.globalData.query = options.query
     }
     console.log('----options:', options)
     console.log('----this.globalData.cToken:', this.globalData.cToken)
-    // 热启动，不是C端打开需要清除cToken
-    if (!options?.referrerInfo?.extraData?.token) this.globalData.cToken = null
+    // 热启动，不是C端打开需要清除cToken,且去除手机号信息，再来一个次静默登录
+    if (!options?.referrerInfo?.extraData?.token && this.globalData.cToken) {
+      this.globalData.cToken = null
+      store.dispatch('setState', {
+        userId: null,
+        xToken: null,
+        mobile: null
+      })
+      const loginRes = await handleUserLogin(false)
+      console.log('apploginRes', loginRes)
+    }
+
     if (options?.referrerInfo?.extraData?.token && this.globalData.cToken !== options.referrerInfo.extraData.token) {
       this.$nextTick(() => {
         console.log('准备刷token')
