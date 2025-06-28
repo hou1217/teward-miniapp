@@ -156,7 +156,7 @@
           </view>
         </view>
         <view class="bottom-list">
-          <text class="myOrder" @click="onGoMyOrder">我的订单</text>
+          <text v-if="action !== 'c_port'" class="myOrder" @click="onGoMyOrder">我的订单</text>
           <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
             立即下单 （{{ orderNum }}）
           </button>
@@ -229,12 +229,12 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
-import { addSendingCodeOrder, getSendingCodeInfo, getStaffInfoByCode, login } from '../../utils/service'
+import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
 import { shippingCodeCreateOrderApi } from '@/api/cPortApi'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import iIcon from '@/components/icon/index'
 import { BleUtil } from '@/service/blePrinter'
-import { printSendCodeOrdersApi, cloudPrintApi, cloudPrintRePrintApi } from '@/api/print/print'
+import { printSendCodeOrdersApi } from '@/api/print/print'
 import utils from '@/utils/util'
 import { batchPreTakeBillApi, batchPreTakeBillResultApi } from '@/api/billActivity/activityApi'
 
@@ -310,16 +310,20 @@ export default {
     this.sendingCodeId = sendingCodeId
     this.sendCodeType = sendCodeType
     this.action = action
-    const res = await this.$handleUserLogin()
-    console.log(options, '寄件码options', res)
-    console.log(options, 'res')
+    console.log(options, '寄件码options')
+    let res = true
+    if(action !== 'c_port') {
+      res = await this.$handleUserLogin()
+    }
     if (sendingCodeId && res) {
       this.getSendingCodeInfo(sendingCodeId)
     }
   },
   async onReady() {
-    const res = await this.$handleUserLogin(false)
-    this.isLogin = !!res
+    if(this.action !== 'c_port') {
+     const res = await this.$handleUserLogin(false)
+     this.isLogin = !!res
+    }
   },
   /**
    * 生命周期函数--监听页面卸载
@@ -672,8 +676,6 @@ export default {
     },
     // 判断用户授权
     getUserInfo(e) {
-      const that = this
-
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         console.log('用户拒绝授权')
         return
@@ -704,7 +706,7 @@ export default {
 
       if (this.action === 'c_port') {
         uni.navigateTo({
-          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2'
+          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2&addressType=1'
         })
       } else {
         uni.navigateTo({
@@ -722,7 +724,7 @@ export default {
 
       if (this.action === 'c_port') {
         uni.navigateTo({
-          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=1'
+          url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=1&addressType=2'
         })
       } else {
         uni.navigateTo({
@@ -1033,7 +1035,7 @@ export default {
                   })
                   fail = true
                 }
-                const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+                // const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
                 const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
                 if (result.errorList && result.errorList.length > 0) {
                   uni.showModal({
@@ -1108,7 +1110,7 @@ export default {
       params.pickupOptionDateType = this.downOrderType === 1 ? this.pickupOptionDateType : ''
       params.schedulePickUpTimeRangeType = this.downOrderType === 1 ? this.schedulePickUpTimeRangeType : ''
       shippingCodeCreateOrderApi(params)
-        .then(async res => {
+        .then(res => {
           console.log(res)
           if (res.status) {
             uni.hideLoading({
@@ -1288,7 +1290,6 @@ export default {
               creatorNickName,
               creatorHeadAddress,
               goodsTitle,
-              quantity,
               weight,
               topayMoney,
               collectionMoney,

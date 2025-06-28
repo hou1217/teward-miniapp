@@ -1,7 +1,8 @@
 <template>
   <view class="activityQuoteList">
     <view class="warnTip"
-      >根据您每日同一地址+取件类型产生的寄件数量（以当天业务员实际揽收的包裹数量为准），匹配对应单量梯队价格</view
+      ><p>根据您每日同一地址+取件类型产生的寄件数量（以当天业务员实际揽收的包裹数量为准），匹配对应单量梯队价格</p>
+      <p>首重、续重均为1公斤</p></view
     >
     <view :class="['page-container', !inDiscountBillActivity && 'paddingBottom']">
       <view class="city-select" @click="onChooseRegion"

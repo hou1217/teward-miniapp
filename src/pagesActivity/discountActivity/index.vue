@@ -36,29 +36,27 @@
         >立即参与</view
       >
 
-      <view
-        v-if="inDiscountBillActivity"
-        class="lookPrice small {
-        width: 270rpx;
-      }"
-        plain
-        @click="onViewOrder"
-        >查看账单</view
-      >
-      <view
-        v-if="inDiscountBillActivity"
-        class="applybtn small {
-        width: 270rpx;
-      }"
-        type="primary"
-        @click="onViewPrice"
-        >查看报价</view
-      >
+      <view v-if="inDiscountBillActivity" class="lookPrice small" plain @click="onViewOrder">查看账单</view>
+      <view v-if="inDiscountBillActivity" class="applybtn small" type="primary" @click="onViewPrice">查看报价</view>
+      <view v-if="inDiscountBillActivity" class="goOrder small" type="primary" @click="onGoOrder">去下单</view>
     </view>
     <view v-if="visible" class="custom-toast" :class="type">
       <image v-if="icon" :src="icon" class="toast-icon" />
       <text class="toast-text">{{ message }}</text>
     </view>
+    <!-- 去下单弹窗 -->
+
+    <zto-dialog
+      ref="dialogOrderGuide"
+      :maskClick="true"
+      :isShowTitle="false"
+      :btnList="btnList"
+      @confirm="confirmOrderGuide"
+    >
+      <view slot="content" class="info">
+        <order-guide></order-guide>
+      </view>
+    </zto-dialog>
   </view>
 </template>
 
@@ -67,6 +65,7 @@
 import { mapGetters, mapActions } from 'vuex'
 import dayjs from 'dayjs'
 import { dto } from '@/utils/userDto.js'
+import orderGuide from '../freightRecharge/component/orderGuide.vue'
 import {
   getHeadquarterPermissionApi,
   applyDiscountBillActivityApi,
@@ -74,7 +73,7 @@ import {
 } from '@/api/discountApi'
 
 export default {
-  components: {},
+  components: { orderGuide },
   data() {
     return {
       currentScene: null,
@@ -83,7 +82,9 @@ export default {
       type: 'info', // 支持 success/error/warning/info
       icon: '',
       hasPermission: false,
-      options: {}
+      options: {},
+      isShowOrderGuide: false,
+      btnList: [{ text: '我知道了', event: 'confirm' }]
       // inDiscountBillActivity: false
     }
   },
@@ -214,6 +215,12 @@ export default {
       uni.navigateTo({
         url: '/pagesActivity/activityQuoteList/index'
       })
+    },
+    confirmOrderGuide() {
+      this.$refs.dialogOrderGuide.close()
+    },
+    onGoOrder() {
+      this.$refs.dialogOrderGuide.open()
     }
 
     // initDiscountBillActivityInfo() {
@@ -297,7 +304,7 @@ export default {
       color: #006aff;
 
       &.small {
-        width: 270rpx;
+        width: 170rpx;
       }
     }
     .applybtn {
@@ -313,10 +320,27 @@ export default {
       background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
       &.small {
-        width: 270rpx;
+        width: 170rpx;
       }
       &.only-btn {
         width: 686rpx;
+      }
+    }
+
+    .goOrder {
+      width: 170rpx;
+      height: 88rpx;
+      line-height: 88rpx;
+      text-align: center;
+      border-radius: 44rpx;
+      border: 0;
+      font-size: 32rpx;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
+      box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
+      &.small {
+        width: 170rpx;
       }
     }
   }
@@ -338,5 +362,15 @@ export default {
   width: 40rpx;
   height: 40rpx;
   margin-right: 16rpx;
+}
+
+.info {
+  ::v-deep {
+    .guidewrap {
+      background: #fff !important;
+      border-image: none !important;
+      padding: 0 !important;
+    }
+  }
 }
 </style>

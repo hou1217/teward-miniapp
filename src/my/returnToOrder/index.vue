@@ -135,11 +135,9 @@ export default {
       isSearch: false
     }
   },
-  async onLoad(options) {
+  onLoad(options) {
     this.options = options
     console.log('this.options====>', options)
-    const res = await this.$handleUserLogin()
-    if (!res) return
     this.getCodeDetail()
   },
   onShow() {},
@@ -196,7 +194,7 @@ export default {
       return [
         {
           receiver: this.recieve,
-          remark: this.remark,
+          buyerMessage: this.remark,
           weight: this.goods.weight,
           goodsList: [
             {
@@ -234,6 +232,8 @@ export default {
         sender: this.send,
         validateForwardInfo,
         orderChannel: '11',
+        // 测试用
+        // shelvesCode: '153',
         shelvesCode: this.options.id,
         forwardPlatformId: this.forwardPlatformId,
         forwardWeight: this.forwardWeight || null,
@@ -346,7 +346,6 @@ export default {
             })
           }
           this.isSearch = true
-          this.remark = res.result.remark
           if (res.result.goodInfos && res.result.goodInfos.length > 0) {
             this.goods.goodsType = res.result.goodInfos[0].title
             this.goods.packageCount = res.result.goodInfos[0].num
@@ -372,8 +371,11 @@ export default {
       uni.showLoading()
       getProxyCustomerOrderQRCodeInfoApi({
         latestFlag: false,
+        // 测试用
+        // encryptId: '153'
         encryptId: this.options.id
       }).then(res => {
+        console.log('getCodeDetail====>', res)
         uni.hideLoading({
           noConflict: true
         })
@@ -391,6 +393,7 @@ export default {
           addressId: res.result?.sendAddressId,
           encryptId: this.options.id
         }).then(resAddress => {
+          console.log('getAddressDetailApi===>', resAddress)
           if (resAddress.status) {
             this.recieve = resAddress.result
           }
