@@ -951,9 +951,9 @@ export default {
 
             // printSuccess = Number(orderIds.length) - Number(errorCount)
             if (errMsg) {
-              errMsg = `\n原因:${errMsg}。订单已下单未打印，请联系店家打单`
+              errMsg = `订单已下单未打印，请联系店家打单`
             }
-            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条${errMsg}。`
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条，${errMsg}。`
           }
           uni.hideLoading()
           let path = `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
@@ -1042,9 +1042,7 @@ export default {
                     title: '取号失败',
                     content: `打印成功${result.successList ? result.successList.length : 0}条,失败${
                       result.errorList ? result.errorList.length : 0
-                    }条。订单已下单未打印，请联系店家打单。\n失败原因：\n ${
-                      failReason.length > 0 ? `${failReason.join('\n')}` : ''
-                    }`,
+                    }条。订单已下单未打印，请联系店家打单`,
                     confirmText: '知道了',
                     showCancel: false,
                     richText: true,
