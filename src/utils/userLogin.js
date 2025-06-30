@@ -126,6 +126,7 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
   handleFlag = false
   const app = getApp()
   const loginInfos = uni.getStorageSync('loginInfos')
+  console.log('handleUserLogin1 globalData====>', app.globalData)
   if (!app.globalData.store.getters.mobile) {
     if (showAlert) {
       if (loginInfos) {

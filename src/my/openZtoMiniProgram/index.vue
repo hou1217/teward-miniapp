@@ -32,6 +32,7 @@ export default {
     this.options = options
   },
   async onShow() {
+    console.log('openZto onShow', app.globalData)
     const res = await this.$handleUserLogin()
     if (!res) return
     this.getInviteId()
