@@ -51,7 +51,8 @@ export default {
     onAddAgain() {
       let lastPage = getCurrentPages()[getCurrentPages().length - 2]
       lastPage.setData({
-        receive: []
+        receive: [],
+        action: 'c_port'
       })
       uni.navigateBack({
         delta: 1

@@ -3,7 +3,7 @@
     <view class="send-footer-submit" catchtouchmove="true">
       <view class="submit-box">
         <!-- (isSave ? '_default' : '') -->
-        <view v-if="action === 'c_port'" :class="'default '" @tap="onSave">
+        <view v-if="action !== 'c_port'" :class="'default '" @tap="onSave">
           <zto-radio :checked="isSave" />
           <view class="default-text">
             <text>保存到地址簿</text>

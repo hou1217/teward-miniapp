@@ -102,7 +102,11 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {},
+  onLoad(options) {
+    if(options.action){
+      this.action = options.action
+    }
+  },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
@@ -218,17 +222,18 @@ export default {
               after
             })
             uni.hideLoading()
+            const action = this.action
             if (this.before.length === 1) {
               uni.redirectTo({
                 url: `/pagesActivity/newAddress/newAddress?mode=3&address=${encodeURIComponent(
                   JSON.stringify(this.after[0])
-                )}&intellAddress=${encodeURIComponent(JSON.stringify(this.before[0]))}`
+                )}&intellAddress=${encodeURIComponent(JSON.stringify(this.before[0]))}&action=${action}`
               })
             } else {
               uni.navigateTo({
                 url: `/my/analysisCheck/analysisCheck?before=${encodeURIComponent(
                   JSON.stringify(this.before)
-                )}&after=${encodeURIComponent(JSON.stringify(this.after))}`
+                )}&after=${encodeURIComponent(JSON.stringify(this.after))}&action=${action}`
               })
             }
 
