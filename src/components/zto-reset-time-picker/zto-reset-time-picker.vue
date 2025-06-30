@@ -58,7 +58,7 @@
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sure-order.png"
           class="order-image"
         />
-        <view class="content-text">消费者下单取回，请确认</view>
+        <view class="content-text">商家邀请消费者下单，请确认</view>
         <view class="content-text"> 是否允许下单</view>
         <view class="content-text-sub"
           >当前订单的上门揽收时间为 <text class="content-time">{{ takeParcelTime }}</text></view
