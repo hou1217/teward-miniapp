@@ -1371,8 +1371,9 @@ export default {
      */
     addSendAddress() {
       if (this.downOrderType === 1) return
+      const action = this.action
       uni.navigateTo({
-        url: '/pagesActivity/newAddress/newAddress?mode=1&addressType=1'
+        url: `/pagesActivity/newAddress/newAddress?mode=1&addressType=1&action=${action}`
       })
     },
 
@@ -1390,10 +1391,11 @@ export default {
         name: sendName,
         phone: sendMobile
       }
+      const action = this.action
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(
           JSON.stringify(address)
-        )}`
+        )}&action=${action}`
       })
     },
     /**
@@ -1456,10 +1458,11 @@ export default {
         phone,
         index
       }
+      const action = this.action
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=2&addressType=5&address=${encodeURIComponent(
           JSON.stringify(addresser)
-        )}`
+        )}&action=${action}`
       })
     },
 
