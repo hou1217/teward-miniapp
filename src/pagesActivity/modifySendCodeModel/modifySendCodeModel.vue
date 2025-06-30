@@ -246,7 +246,7 @@ export default {
   watch: {},
   onLoad(options) {
     this.geOptions()
-    this.setNaviTitle()
+
     if (uni.getStorageSync('shareUserInfo')) {
       this.wxUser = uni.getStorageSync('shareUserInfo')
     } else {
@@ -260,8 +260,10 @@ export default {
       this.mode = options.mode
       this.encryptId = options.encryptId
       this.quertModelDetail()
+      this.setNaviTitle()
       return
     }
+    this.setNaviTitle()
     setTimeout(() => {
       this.downOrderType = this.inDiscountBillActivity ? 1 : 2
     }, 400)
