@@ -18,7 +18,8 @@
     </view>
     <view class="listCount" v-if="total > 0">共{{ total }}单</view>
     <view class="info" v-for="(item, index) in lists" :key="index">
-      <view :class="'send_box ' + (!print ? 'print_send_box' : '')">
+      <view v-if="!print && item.printCounts === 0" style="padding-top: 2rpx"></view>
+      <view v-if="print || (!print && item.printCounts > 0)" :class="'send_box ' + (!print ? 'print_send_box' : '')">
         <view class="icon-box1" v-if="print" :data-ind="index" @tap.stop.prevent="onSelect(item, index)">
           <icon class="icon" type="circle" size="18" v-if="!checked[index]"></icon>
           <icon class="icon" type="success" size="18" color="#0f92f4" v-if="checked[index]"></icon>
@@ -27,7 +28,7 @@
         <!-- 待打印 -->
         <view v-if="print" class="order_time">{{ item.platformOrderDate }}</view>
         <!-- 已打印 -->
-        <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCounts }} 次)</view>
+        <view v-else class="order_time">打印：{{ item.printDate || '' }} ({{ item.printCounts }} 次)</view>
 
         <view class="send_name" v-if="item.senderNickName && item.plateFormID !== '淘宝订单'">
           <text>来自：</text>
