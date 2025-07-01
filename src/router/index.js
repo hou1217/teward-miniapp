@@ -11,6 +11,7 @@ import RootRouter from './modules/root.js'
 import MyRouter from './modules/my.js'
 import ActivityRouter from './modules/pagesActivity.js'
 import PackageRouter from './modules/pagesPackage.js'
+import SafetyRouter from './modules/safety.js'
 
 // 支持的平台key
 const PLATFORM_KEY = {
@@ -76,7 +77,8 @@ const subPackages = []
 const subs = {
   pagesPackage: PackageRouter,
   pagesActivity: ActivityRouter,
-  my: MyRouter
+  my: MyRouter,
+  safety: SafetyRouter
 }
 Object.keys(subs).forEach(key => {
   const pages = getPagesByRoutes(subs[key])
