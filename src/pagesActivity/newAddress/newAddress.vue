@@ -50,15 +50,12 @@
               @blur="blurTel"
             ></zto-name-input>
           </template>
-          <view class="address-wrap">
+          <view class="address-wrap" :class="{ 'ibox-disable': downOrderType === 1 }">
             <view class="address-left">
               <view class="form-item">
                 <view class="item-wrap">
                   <view class="label">省市区</view>
-                  <view
-                    :class="['ibox', { 'ibox-err': errMsgObj.errRegion }, { 'ibox-disable': downOrderType === 1 }]"
-                    @tap="showRegion"
-                  >
+                  <view :class="['ibox', { 'ibox-err': errMsgObj.errRegion }]" @tap="showRegion">
                     <view class="ibox-cont regionW">
                       <view
                         v-if="SAddress.province || SAddress.city || SAddress.district"
@@ -80,7 +77,7 @@
               </view>
             </view>
           </view>
-          <template v-if="true">
+          <view :class="{ 'ibox-disable': downOrderType === 1 }">
             <zto-name-input
               ref="ztoNameInput"
               v-model="SAddress.address"
@@ -103,7 +100,7 @@
                 ></image>
               </template>
             </zto-name-input>
-          </template>
+          </view>
           <save-or-clear
             ref="saveOrClear"
             :mode="mode"
@@ -792,6 +789,7 @@ export default {
       }
     }, // 切换 地址 view / input
     tapInputAddress() {
+      if (this.downOrderType === 1) return
       this.validateName()
       this.validateTel()
       this.validateRegion()
@@ -828,6 +826,8 @@ export default {
     },
     // 清空详细地址
     clearAddress() {
+      // 优惠寄不让编辑地址
+      if (this.downOrderType === 1) return
       this.setData({
         'address.address': null
       })
