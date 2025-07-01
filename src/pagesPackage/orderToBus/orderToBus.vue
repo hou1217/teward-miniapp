@@ -1379,7 +1379,7 @@ export default {
      * 编辑寄件地址
      */
     editSendAddress() {
-      if (this.downOrderType === 1) return
+      // if (this.downOrderType === 1) return
       const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
       const address = {
         province: sendProv,
@@ -1393,7 +1393,7 @@ export default {
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(
           JSON.stringify(address)
-        )}&action=${action}`
+        )}&action=${action}&downOrderType=${this.downOrderType}`
       })
     },
     /**

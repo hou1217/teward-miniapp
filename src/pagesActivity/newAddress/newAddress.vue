@@ -55,7 +55,10 @@
               <view class="form-item">
                 <view class="item-wrap">
                   <view class="label">省市区</view>
-                  <view :class="['ibox', { 'ibox-err': errMsgObj.errRegion }]" @tap="showRegion">
+                  <view
+                    :class="['ibox', { 'ibox-err': errMsgObj.errRegion }, { 'ibox-disable': downOrderType === 1 }]"
+                    @tap="showRegion"
+                  >
                     <view class="ibox-cont regionW">
                       <view
                         v-if="SAddress.province || SAddress.city || SAddress.district"
@@ -86,6 +89,7 @@
               :maxlength="100"
               :placeholdStr="'请输入详细地址'"
               :errName="errMsgObj.errAddress"
+              :disabled="downOrderType === 1"
               @tapInputName="tapInputAddress"
               @clearName="clearAddress"
               @input="inputAddress"
@@ -227,13 +231,14 @@ export default {
       addressType: null,
       isLogin: false,
       isFirstSure: true,
-      action: undefined // c_port： C端打开的寄件码下单
+      action: undefined, // c_port： C端打开的寄件码下单
       // 姓名错误提示
       // nameErrorTip: null,
       // 手机号错误提示
       // phoneErrorTip: null,
       // 省市区错误提示
       // regionErrorTip: null
+      downOrderType: 2
     }
   },
   computed: {
@@ -287,6 +292,9 @@ export default {
   onLoad(options) {
     if (options.action) {
       this.action = options.action
+    }
+    if (options.downOrderType) {
+      this.downOrderType = Number(options.downOrderType)
     }
     this.geOptions()
     this.platform = getPlatform()
@@ -845,6 +853,8 @@ export default {
       console.log('-----1111:', this.errMsgObj)
     },
     showRegion() {
+      // 优惠寄订单不可以编辑地址，只能编辑姓名和手机号
+      if (this.downOrderType === 1) return
       this.$refs.regionRef.showRegion()
     }, // 判断是否高亮 “清空”
     isClearAble() {
