@@ -164,7 +164,7 @@ import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import iIcon from '@/components/icon/index'
 import { REGEXP } from '@/utils/validation'
 import { filterSpace, filterEmoji, filterSpaceAll } from '@/utils/regExps'
-import { createSendingCodeTemplateApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
+import { createSendingCodeTemplateApi, generateSendingCodeByTemplateApi, updateSendingCodeApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
 export default {
@@ -325,7 +325,7 @@ export default {
     // 获取详情
     async quertModelDetail() {
       try {
-        const { status, result } = await getSendingCodeInfoApi({ encryptId: this.encryptId })
+        const { status, result } = await generateSendingCodeByTemplateApi({ encryptId: this.encryptId })
         if (status) {
           console.log('result', result)
           this.modifyForm.templateName = result?.templateName
