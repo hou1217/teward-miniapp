@@ -1226,7 +1226,7 @@ export default {
             address
           },
           remark,
-          parcelNumber: goods.packageCount,
+          count: goods.packageCount,
           parcelWeight: goods.weight,
           weight: 1,
           goodsList: [
