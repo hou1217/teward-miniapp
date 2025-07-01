@@ -9,7 +9,7 @@ const requestWithRiskControl = func => {
       result
         .then(data => {
           console.log('requestWithRiskControl===>', data)
-          if (data && data.status_code === 'S888') {
+          if (data && data.statusCode === 'S888') {
             uni.navigateTo({
               url: `/safety/verify/verify`,
               success: res => {
