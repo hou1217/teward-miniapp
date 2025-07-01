@@ -275,7 +275,8 @@ export default {
       sitePageSize: 20, // 每页数据量
       siteNotMore: false, // 没有更多数据
       options: {},
-      isCheckDisplayProxy: false
+      isCheckDisplayProxy: false,
+      validateMarketingContractSubject: false // 市场部检验灰度
       // isNoticeOpen: false,
       // tipText: '代客户充值仅支持【分润】面单，其他面单请在普通充值/批量充值中充值'
       // customList: []
@@ -354,6 +355,7 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
+      this.validateMarketingContractSubject = app?.globalData?.store?.getters?.grayMap?.validateMarketingContractSubject
       await this.checkDisplayProxy()
       await this.getActivityBase()
       await this.listProxyEmp()
@@ -568,20 +570,38 @@ export default {
               if (result.contractSubject) {
                 const mulPayPrice = JSON.parse(JSON.stringify(that.mulPayPrice))
                 mulPayPrice.push(result)
-                const isCommonMark = that.markAccountJudgeCommon(mulPayPrice)
-                if ((isCommonMark && isCommonMark.length) || that.mulPayPrice.length === 0) {
-                  // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
-                  that.handlerMulPayPriceAndSheet(result, index, item)
-                } else {
-                  if (that.mulPayPrice.length && !that.mulPayPrice[0].contractSubject) {
-                    that.titleTips = '市场部账号与普通电子面单'
-                    that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                if (that.validateMarketingContractSubject) {
+                  const isCommonGlag = that.marketMainJudgeCommon(mulPayPrice)
+                  if (isCommonGlag || that.mulPayPrice.length === 0) {
+                    // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
+                    that.handlerMulPayPriceAndSheet(result, index, item)
                   } else {
-                    that.titleTips = '温馨提示'
-                    that.contentTips = '与已选面单支付宝付款账号不同，无法同批次充值'
+                    if (that.mulPayPrice.length && that.mulPayPrice.find(el => !el.contractSubject)) {
+                      that.titleTips = '市场部账号与普通电子面单'
+                      that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                    } else {
+                      that.titleTips = '温馨提示'
+                      that.contentTips = '与已选面单主体不一致，无法同批次充值'
+                    }
+                    // 弹窗提示
+                    that.$refs.dialogPayType.open()
                   }
-                  // 弹窗提示
-                  that.$refs.dialogPayType.open()
+                } else {
+                  const isCommonMark = that.markAccountJudgeCommon(mulPayPrice)
+                  if ((isCommonMark && isCommonMark.length) || that.mulPayPrice.length === 0) {
+                    // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
+                    that.handlerMulPayPriceAndSheet(result, index, item)
+                  } else {
+                    if (that.mulPayPrice.length && !that.mulPayPrice[0].contractSubject) {
+                      that.titleTips = '市场部账号与普通电子面单'
+                      that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                    } else {
+                      that.titleTips = '温馨提示'
+                      that.contentTips = '与已选面单支付宝付款账号不同，无法同批次充值'
+                    }
+                    // 弹窗提示
+                    that.$refs.dialogPayType.open()
+                  }
                 }
               } else {
                 // 要判断mulPayPrice中第一个或者没有选中时是非市场部面单
@@ -698,6 +718,22 @@ export default {
         return acc.filter(value => currentArray.includes(value))
       })
       return intersection
+    },
+    // 判断校验合同主体是否一致
+    marketMainJudgeCommon(mulPayPrice) {
+      const isFlag = mulPayPrice.find(el => !el.contractSubject)
+      if (isFlag) {
+        return !!isFlag
+      }
+      const contractSubjectLists = mulPayPrice.map(item => item.contractSubjectList || [])
+      // 先对第一个子数组排序，作为基准
+      const sortedFirst = [...contractSubjectLists[0]].sort()
+      // 检查所有子数组排序后是否与基准一致
+      const isAllSameElements = contractSubjectLists.every(subArr => {
+        const sortedSub = [...subArr].sort()
+        return JSON.stringify(sortedSub) === JSON.stringify(sortedFirst)
+      })
+      return isAllSameElements
     },
     // 获取报价
     getPrice(sheet) {
