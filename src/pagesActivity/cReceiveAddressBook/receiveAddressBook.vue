@@ -194,6 +194,11 @@ export default {
       mobile: app.globalData.mobile ? app.globalData.mobile : '',
       addressType: options.addressType ? parseInt(options.addressType) : 2
     })
+    if (options?.addressType&&Number(options?.addressType) === 1){
+      uni.setNavigationBarTitle({title: '寄件人地址'})
+    }
+    
+
   },
   /**
    * 监听页面显示
