@@ -54,11 +54,12 @@
             />
             <view class="has-receive">
               <view class="receive-info">
-                <view class="receive-name">{{ recieve.name }}</view>
-                <view class="receive-mobile">{{ recieve.phone }}</view>
+                <view class="receive-name">{{ recieve.name || '' }}</view>
+                <view class="receive-mobile">{{ recieve.phone || '' }}</view>
               </view>
               <view class="receive-address"
-                >{{ recieve.province }}{{ recieve.city }}{{ recieve.district }}{{ recieve.address }}</view
+                >{{ recieve.province || '' }}{{ recieve.city || '' }}{{ recieve.district || ''
+                }}{{ recieve.address || '' }}</view
               >
             </view>
           </view>
@@ -389,6 +390,7 @@ export default {
             icon: 'none',
             mask: true
           })
+          this.recieve = {}
           return
         }
         this.autoPassAudit = res.result?.autoPassAudit || false
