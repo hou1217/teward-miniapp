@@ -140,7 +140,9 @@ export default {
   onLoad(options) {
     this.options = options
     console.log('this.options====>', options)
-    this.getCodeDetail()
+    this.$nextTick(() => {
+      this.getCodeDetail()
+    })
   },
   onShow() {},
   methods: {

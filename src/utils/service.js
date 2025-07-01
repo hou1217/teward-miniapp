@@ -108,7 +108,7 @@ export const refreshToken = (version = '1') => {
   const userDto = dto.getUserDto
   let xToken = userDto.xToken
   const cToken = getApp().globalData.cToken
-  if(cToken) xToken = cToken
+  if (cToken) xToken = cToken
   console.log('刷token', xToken)
   const params = {
     data: {
@@ -206,6 +206,7 @@ export const invokeAuthenticateMore = (url, params, version) => {
       clientsource: 'alipay'
       // #endif
     }
+    comsole.log('params.header===>', params.header)
     if (env.env === 'test') {
       params.header['x-dubbo-tag'] = ENV_CONFIG.TAG
     } else if (env.env === 'test3') {
