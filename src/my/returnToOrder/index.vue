@@ -415,7 +415,7 @@ export default {
     goSendBook() {
       console.log('goSendBook')
       uni.navigateTo({
-        url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2'
+        url: '/pagesActivity/cReceiveAddressBook/receiveAddressBook?mode=2&addressType=1'
       })
     },
     getObjectInfo(obj) {

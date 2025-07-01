@@ -5,7 +5,7 @@
         <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/clock.png" class="clock-icon" />
         <view class="result-status">待商家确认</view>
         <view class="result-tips">您已下单，需等待商家确认下单</view>
-        <view class="result-tips">您可到【查快递-寄出】中查看相关下单</view>
+        <!--        <view class="result-tips">您可到【查快递-寄出】中查看相关下单</view>-->
         <view class="primary-btn" @tap="onNavigatevigateZtoMini">去查看</view>
       </view>
     </view>

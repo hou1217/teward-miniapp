@@ -24,6 +24,7 @@
             ref="orders"
             v-model="currentPackageCount"
             :max="from === 'returnOrder' ? 1 : 10"
+            :disabled="from === 'returnOrder'"
             :types="'order'"
             @input="handleInput($event, 'order')"
           ></zto-weight-input>
