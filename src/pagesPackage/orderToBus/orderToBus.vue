@@ -158,7 +158,7 @@
         <view class="bottom-list">
           <text v-if="action !== 'c_port'" class="myOrder" @click="onGoMyOrder">我的订单</text>
           <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
-            立即下单 （{{ orderNum }}）
+            立即下单 ({{ orderNum }})
           </button>
           <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ orderNum }}）</button>
         </view>
