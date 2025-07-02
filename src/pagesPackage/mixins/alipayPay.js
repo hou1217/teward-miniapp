@@ -1,6 +1,6 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { wxLogin } from '@/utils/service'
-import { getAlipayWallet, toAppPay } from '@/api/buySheet/buySheet'
+import { getAlipayWalletValidateContractSubjectApi, toAppPay } from '@/api/buySheet/buySheet'
 
 export const alipayPay = {
   data() {
@@ -10,14 +10,20 @@ export const alipayPay = {
   onLoad() {},
   methods: {
     // 支付宝 - 充值逻辑
-    onPayAlipay() {
+    onPayAlipay(tradeNo) {
+      const that = this
+      const params = {
+        channel: 'alipayMiniProgram',
+        authCode: res.authCode,
+        orderNo: tradeNo
+      }
       return new Promise((resolve, reject) => {
         // 判断是否开通钱包和代扣
         wxLogin()
           .then(async res => {
-            const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
+            const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
             if (walletRes.result) {
-              const checked = await this.walletCheck(walletRes)
+              const checked = await that.walletCheck(walletRes)
               if (checked) {
                 resolve(true)
                 return

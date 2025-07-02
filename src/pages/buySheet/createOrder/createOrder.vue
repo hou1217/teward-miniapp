@@ -359,7 +359,7 @@ import {
   getPayFee,
   phoneAuth,
   querySheetByMobile,
-  getAlipayWallet,
+  getAlipayWalletValidateContractSubjectApi,
   createRechargeAppOrder,
   electronicRechargeOrderDetailApi,
   getDefaultElectronicAccountRechargeScene,
@@ -1653,9 +1653,16 @@ export default {
     // 支付宝 - 充值逻辑
     onPayAlipay() {
       const that = this
+      const params = {
+        channel: 'alipayMiniProgram'
+      }
+      if (that.sheetCheckedAccount.eleNo) {
+        params.electronicAccountList = [that.sheetCheckedAccount.eleNo]
+      }
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
-        const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
+        params.authCode = res.authCode
+        const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
         if (walletRes.result) {
           this.authCode = res.authCode
           const checked = await that.walletCheck(walletRes)
