@@ -18,6 +18,7 @@
 import WxmpRsa from 'wxmp-rsa'
 import { mapState } from 'vuex'
 import { showTip, getPlatform } from '@/utils/util'
+import { env } from '@/config/env'
 
 const rsa = new WxmpRsa()
 
@@ -103,7 +104,10 @@ export default {
     submit() {
       const { verify_id, challengeData } = this
       uni.request({
-        url: 'https://euas.zto.com/euas/v1/gateway/submit',
+        url:
+          env.env !== 'pro' && env.env !== 'pre'
+            ? 'https://euas.test.ztosys.com/euas/v1/gateway/submit'
+            : 'https://euas.zto.com/euas/v1/gateway/submit',
         method: 'POST',
         data: {
           risk_ticket: challengeData.risk_ticket,
