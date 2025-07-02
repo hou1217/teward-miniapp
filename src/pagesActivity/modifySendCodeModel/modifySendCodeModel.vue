@@ -128,7 +128,7 @@
               <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
             </view>
           </view>
-          <view v-if="downOrderType === 1" class="itemWrap">
+          <view v-if="downOrderType === 1 && inDiscountBillActivity" class="itemWrap">
             <view class="item-type-title">取件类型</view>
             <view
               v-for="(item, index) in pickupList"
@@ -716,7 +716,7 @@ export default {
   align-items: center;
   position: relative;
   border: 1rpx solid #d8e0e7;
-  border-radius: 20rpx;
+  border-radius: 24rpx;
   margin-bottom: 18rpx;
 
   &.checked {
