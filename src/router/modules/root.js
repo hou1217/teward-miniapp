@@ -99,20 +99,8 @@ export default [
     }
   },
   {
-    path: 'pages/index/page/import/import',
-    style: {}
-  },
-  {
     path: 'pages/components/photoUpdate/photoUpdate',
     style: {}
-  },
-  {
-    path: 'pages/index/page/serverStatus/serverStatus',
-    style: {
-      navigationBarTitleText: '服务动态',
-      enablePullDownRefresh: false,
-      onReachBottomDistance: 20
-    }
   },
   {
     path: 'pages/index/page/scanPrompt/scanPrompt',
