@@ -703,7 +703,7 @@ export default {
         }
         .search-btn {
           font-size: 28rpx;
-          color: #006aff;
+          color: #2989ff;
           padding-left: 12rpx;
           display: flex;
           align-items: center;
