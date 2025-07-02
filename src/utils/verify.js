@@ -9,14 +9,16 @@ const requestWithRiskControl = func => {
       result
         .then(data => {
           console.log('requestWithRiskControl===>', data)
-          if (data && data.statusCode === 'S888') {
+          if (data && data.status_code === 'S888') {
             uni.navigateTo({
               url: `/safety/verify/verify`,
               success: res => {
                 // 请求结果存储于全局或者store，以项目为准；
                 store.commit('SET_CHALLENGE_DATA', data.data)
+                console.log('store', store)
                 uni.$once('submitStatus', data => {
                   if (data) {
+                    console.log('submitStatus====>', func, params)
                     resolve(func(...params))
                   }
                 })

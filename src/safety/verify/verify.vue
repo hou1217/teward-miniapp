@@ -181,7 +181,7 @@ export default {
             _this.verify_id = res.data.verify.verify_id
             _this.captchaReload = true
             _this.captchaShow = true
-            uni.$emit('submitStatus', true)
+            // uni.$emit('submitStatus', true)
           } else {
             // 暂无需做任何动作
             // console.log('不需要滑块验证，直接调用短信验证码接口')
