@@ -109,7 +109,7 @@ export default {
             openId: result.openId || '',
             username: result.username
           }
-          console.log('refreshToken===>  dto.setUserDto', dto.setUserDto)
+          console.log('refreshToken===>  dto.getUserDto', dto.getUserDto)
           store.dispatch('setState', {
             userId: result.userId,
             xToken: result.token,
