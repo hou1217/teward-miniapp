@@ -471,6 +471,9 @@ export default {
             success: res => {
               if (res.confirm) {
                 // 跳转充值
+                uni.navigateTo({
+                  url: '/pagesActivity/freightRecharge/index'
+                })
               } else if (res.cancel) {
                 // 跳转失败订单
               }
