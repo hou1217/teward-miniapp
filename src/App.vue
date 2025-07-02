@@ -82,11 +82,9 @@ export default {
     }
 
     if (options?.referrerInfo?.extraData?.token && this.globalData.cToken !== options.referrerInfo.extraData.token) {
-      this.$nextTick(() => {
-        console.log('准备刷token')
-        this.globalData.cToken = options.referrerInfo.extraData.token
-        this.handleRefreshToken()
-      })
+      console.log('准备刷token')
+      this.globalData.cToken = options.referrerInfo.extraData.token
+      this.handleRefreshToken()
     }
 
     // #ifdef  MP-WEIXIN
@@ -111,7 +109,7 @@ export default {
             openId: result.openId || '',
             username: result.username
           }
-          console.log('refreshToken===>  dto.setUserDto', dto.setUserDto)
+          console.log('refreshToken===>  dto.getUserDto', dto.getUserDto)
           store.dispatch('setState', {
             userId: result.userId,
             xToken: result.token,
