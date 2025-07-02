@@ -3,6 +3,7 @@
     <scroll-view scroll-y="true" class="return-wrap">
       <view class="return-area">
         <view class="return-header">
+          <image class="photo-image" src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/photo.png" />
           <view class="return-header-text">【商家】邀请您填写退货信息</view>
         </view>
         <view class="input-wrap">
@@ -703,7 +704,7 @@ export default {
         }
         .search-btn {
           font-size: 28rpx;
-          color: #006aff;
+          color: #2989ff;
           padding-left: 12rpx;
           display: flex;
           align-items: center;
@@ -725,7 +726,6 @@ export default {
       }
       .return-header-text {
         font-size: 28rpx;
-        padding-left: 8rpx;
         color: #00162e;
       }
     }
