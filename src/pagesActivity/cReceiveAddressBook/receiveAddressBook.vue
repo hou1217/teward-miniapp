@@ -11,7 +11,7 @@
 
     <view class="container pb100">
       <!-- 空白展示视图 -->
-      <empty-address v-if="!isLogin&&addressList.length<=0" />
+      <empty-address v-if="!isLogin && addressList.length <= 0" />
       <view @touchmove="handleTouchMove" @touchstart="handleTouchStart" @touchend="handleTouchEnd">
         <!-- 当前选中的收件人姓名 -->
         <view
