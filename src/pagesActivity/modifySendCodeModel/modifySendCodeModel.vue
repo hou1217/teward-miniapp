@@ -31,7 +31,6 @@
                 @change="switchChange"
               ></switch>
             </view>
-            <view class="discountsesc">当钱包运费余额不足时，则客户扫码下单为普通订单，不使用 “中通优惠寄”</view>
           </view>
           <view class="itemWrap">
             <view class="itemTitle">
@@ -46,6 +45,7 @@
               </view>
             </view>
             <view v-if="open" class="tips">中通优惠寄不支持客户修改寄件地址</view>
+            <view v-else class="tips alert">寄件姓名、手机号、地址可根据需要来填写某一项或全部信息</view>
             <view>
               <zto-name-input
                 ref="ztoNameInput"
@@ -700,6 +700,9 @@ export default {
   padding-bottom: 200rpx;
 }
 .tips {
+  color: #eb2a33;
+}
+.alert {
   color: #eb2a33;
 }
 .item-type {
