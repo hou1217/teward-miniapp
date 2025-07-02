@@ -164,7 +164,11 @@ import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import iIcon from '@/components/icon/index'
 import { REGEXP } from '@/utils/validation'
 import { filterSpace, filterEmoji, filterSpaceAll } from '@/utils/regExps'
-import { createSendingCodeTemplateApi, generateSendingCodeByTemplateApi, updateSendingCodeApi } from '@/api/optimize/optimize'
+import {
+  createSendingCodeTemplateApi,
+  generateSendingCodeByTemplateApi,
+  updateSendingCodeApi
+} from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
 export default {
