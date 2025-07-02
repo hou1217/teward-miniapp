@@ -11,7 +11,9 @@
   padding: 20rpx 20rpx 40rpx;
   width: 100%;
 }
-
+.ibox-disable {
+  opacity: 0.3;
+}
 .form-items-wrap {
   margin-bottom: 20rpx;
   background: #fff;
@@ -23,7 +25,6 @@
     box-sizing: border-box;
     min-height: 111rpx;
     border-bottom: 1rpx solid $--color-line-light;
-
     .item-wrap {
       display: flex;
       align-items: flex-start;
@@ -48,9 +49,6 @@
         align-items: center;
         box-sizing: border-box;
         overflow: hidden;
-      }
-      .ibox-disable {
-        opacity: 0.3;
       }
       .name-box {
         width: 360rpx;
