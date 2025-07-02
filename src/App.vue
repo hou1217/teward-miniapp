@@ -82,11 +82,9 @@ export default {
     }
 
     if (options?.referrerInfo?.extraData?.token && this.globalData.cToken !== options.referrerInfo.extraData.token) {
-      this.$nextTick(() => {
-        console.log('准备刷token')
-        this.globalData.cToken = options.referrerInfo.extraData.token
-        this.handleRefreshToken()
-      })
+      console.log('准备刷token')
+      this.globalData.cToken = options.referrerInfo.extraData.token
+      this.handleRefreshToken()
     }
 
     // #ifdef  MP-WEIXIN

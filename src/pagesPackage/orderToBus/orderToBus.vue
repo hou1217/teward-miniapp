@@ -315,9 +315,11 @@ export default {
     if (action !== 'c_port') {
       res = await this.$handleUserLogin()
     }
-    if (sendingCodeId && res) {
-      this.getSendingCodeInfo(sendingCodeId)
-    }
+    this.$nextTick(() => {
+      if (sendingCodeId && res) {
+        this.getSendingCodeInfo(sendingCodeId)
+      }
+    })
   },
   async onReady() {
     if (this.action !== 'c_port') {
