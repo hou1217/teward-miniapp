@@ -117,7 +117,7 @@ export default {
         success: res => {
           if (res.data.code === 'S200') {
             uni.navigateBack()
-            uni.$emit('submitStatus', false)
+            uni.$emit('submitStatus', true)
           } else {
             showTip('验证失败')
             setTimeout(() => {
