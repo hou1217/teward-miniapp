@@ -3,11 +3,11 @@
     <view class="imgIcon"></view>
     <view class="tips">请点击按钮完成操作验证</view>
     <basic
-      @success="captchaSuccess"
-      @hide="captchaHide"
       :captchaReload="captchaReload"
       :captchaShow="captchaShow"
       :options="options"
+      @success="captchaSuccess"
+      @hide="captchaHide"
     />
     <view class="btn" @tap="sendMessage">安全验证</view>
   </view>
@@ -70,10 +70,10 @@ export default {
       const sign = encodeURIComponent(rsa.encryptLong(`event_type=login&timestamp=${timestamp}&verify_id=${verify_id}`))
       console.log(verify_id, sign)
       let query = `?verify_id=${verify_id}&sign=${sign}`
-      query = query + `&dx_token=${encodeURIComponent(platform === 'weixin' ? data.detail : data.detail.__args__[0])}`
+      query += `&dx_token=${encodeURIComponent(platform === 'weixin' ? data.detail : data.detail.__args__[0])}`
 
       uni.request({
-        url: 'https://riskctrl.zto.com//verify-api/v1/verify' + query,
+        url: `https://riskctrl.zto.com//verify-api/v1/verify${query}`,
         method: 'GET',
         success: res => {
           if (res.data.verify_result === 'success') {
@@ -113,7 +113,7 @@ export default {
         success: res => {
           if (res.data.code === 'S200') {
             uni.navigateBack()
-            uni.$emit('submitStatus', true)
+            uni.$emit('submitStatus', false)
           } else {
             showTip('验证失败')
             setTimeout(() => {
@@ -166,7 +166,7 @@ export default {
     },
 
     // 验证码关闭回调
-    captchaHide: function() {
+    captchaHide() {
       this.captchaShow = false
       this.captchaReload = false
     },

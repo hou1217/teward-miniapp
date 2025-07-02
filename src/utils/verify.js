@@ -1,4 +1,5 @@
 import store from '@/store/store'
+
 const requestWithRiskControl = func => {
   console.log('requestWithRiskControl===> 1', func)
   return function(...params) {
@@ -10,6 +11,7 @@ const requestWithRiskControl = func => {
         .then(data => {
           console.log('requestWithRiskControl===>', data)
           if (data && data.status_code === 'S888') {
+            uni.hideLoading()
             uni.navigateTo({
               url: `/safety/verify/verify`,
               success: res => {
