@@ -14,13 +14,13 @@ export const alipayPay = {
       const that = this
       const params = {
         channel: 'alipayMiniProgram',
-        authCode: res.authCode,
         orderNo: tradeNo
       }
       return new Promise((resolve, reject) => {
         // 判断是否开通钱包和代扣
         wxLogin()
           .then(async res => {
+            params.authCode = res.authCode
             const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
             if (walletRes.result) {
               const checked = await that.walletCheck(walletRes)

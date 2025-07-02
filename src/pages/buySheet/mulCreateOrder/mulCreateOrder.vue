@@ -1601,6 +1601,7 @@ export default {
       const eleNoList = mulSheetCheckedAccountArr.map(el => el.eleNo).filter(ins => !!ins) || []
       if (eleNoList && eleNoList.length) {
         params.electronicAccountList = eleNoList
+        params.siteCode = mulSheetCheckedAccountArr[0]?.siteCode
       }
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {

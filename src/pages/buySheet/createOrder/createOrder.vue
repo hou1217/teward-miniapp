@@ -1658,6 +1658,7 @@ export default {
       }
       if (that.sheetCheckedAccount.eleNo) {
         params.electronicAccountList = [that.sheetCheckedAccount.eleNo]
+        params.siteCode = that.sheetCheckedAccount.siteCode
       }
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
