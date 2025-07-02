@@ -886,7 +886,7 @@ export default {
     async alipayToPay(e) {
       // 支付宝 小程序支付
       try {
-        await this.onPayAlipay()
+        await this.onPayAlipay(e.orderNo)
         const result = await this.onCharge(e.orderNo, 7)
         if (result.flag) {
           this.handleSearch()

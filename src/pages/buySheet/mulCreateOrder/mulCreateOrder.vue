@@ -335,7 +335,12 @@ import { showTip, debounce } from '@/utils/util'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { wxLogin } from '@/utils/service'
 import { getPropertiesFromApollo } from '@/api/userInfo'
-import { toAppPay, getAlipayWallet, queryBalanceApi, electronicRechargeOrderDetailApi } from '@/api/buySheet/buySheet'
+import {
+  toAppPay,
+  getAlipayWalletValidateContractSubjectApi,
+  queryBalanceApi,
+  electronicRechargeOrderDetailApi
+} from '@/api/buySheet/buySheet'
 import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge/index'
 // 配置信息
 const app = getApp()
@@ -1589,9 +1594,19 @@ export default {
     // 支付宝 - 充值逻辑
     onPayAlipay() {
       const that = this
+      const params = {
+        channel: 'alipayMiniProgram'
+      }
+      const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr || []
+      const eleNoList = mulSheetCheckedAccountArr.map(el => el.eleNo).filter(ins => !!ins) || []
+      if (eleNoList && eleNoList.length) {
+        params.electronicAccountList = eleNoList
+        params.siteCode = mulSheetCheckedAccountArr[0]?.siteCode
+      }
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
-        const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
+        params.authCode = res.authCode
+        const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
         if (walletRes.result) {
           this.authCode = res.authCode
           const checked = await that.walletCheck(walletRes)
