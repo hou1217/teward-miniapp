@@ -112,7 +112,7 @@
         <view class="auto-pass">
           <view class="auto-pass-left">自动通过审核</view>
           <view class="auto-pass-right">
-            <switch color="#006aff" style="transform:scale(0.9)" @change="switchChange"
+            <switch checked color="#006aff" style="transform:scale(0.9)" @change="switchChange"
           /></view>
         </view>
       </view>
@@ -251,7 +251,7 @@ export default {
   },
   data() {
     return {
-      autoAuditPass: false,
+      autoAuditPass: true,
       pickupOptionDateType: '',
       downOrderType: 2,
       schedulePickUpTimeRangeType: 1,
