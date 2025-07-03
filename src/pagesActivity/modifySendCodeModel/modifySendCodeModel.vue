@@ -44,7 +44,7 @@
                 <view class="book-txt">地址簿</view>
               </view>
             </view>
-            <view v-if="open" class="tips">中通优惠寄不支持客户修改寄件地址</view>
+            <view v-if="inDiscountBillActivity && open" class="tips">中通优惠寄不支持客户修改寄件地址</view>
             <view v-else class="tips alert">寄件姓名、手机号、地址可根据需要来填写某一项或全部信息</view>
             <view>
               <zto-name-input
