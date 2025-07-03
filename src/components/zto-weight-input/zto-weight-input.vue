@@ -9,6 +9,7 @@
         class="input"
         :type="inputType"
         maxlength="5"
+        :disabled="disabled"
         @input="handleInput"
         @blur="handleBlur"
       />
@@ -48,6 +49,10 @@ export default {
     types: {
       type: String,
       default: 'weight'
+    },
+    disabled: {
+      type: Boolean,
+      default: false
     }
   },
   data() {

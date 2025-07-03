@@ -18,7 +18,8 @@
     </view>
     <view class="listCount" v-if="total > 0">共{{ total }}单</view>
     <view class="info" v-for="(item, index) in lists" :key="index">
-      <view :class="'send_box ' + (!print ? 'print_send_box' : '')">
+      <view v-if="!print && item.printCounts === 0" style="padding-top: 2rpx"></view>
+      <view v-if="print || (!print && item.printCounts > 0)" :class="'send_box ' + (!print ? 'print_send_box' : '')">
         <view class="icon-box1" v-if="print" :data-ind="index" @tap.stop.prevent="onSelect(item, index)">
           <icon class="icon" type="circle" size="18" v-if="!checked[index]"></icon>
           <icon class="icon" type="success" size="18" color="#0f92f4" v-if="checked[index]"></icon>
@@ -27,7 +28,7 @@
         <!-- 待打印 -->
         <view v-if="print" class="order_time">{{ item.platformOrderDate }}</view>
         <!-- 已打印 -->
-        <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCounts }} 次)</view>
+        <view v-else class="order_time">打印：{{ item.printDate || '' }} ({{ item.printCounts }} 次)</view>
 
         <view class="send_name" v-if="item.senderNickName && item.plateFormID !== '淘宝订单'">
           <text>来自：</text>
@@ -35,6 +36,11 @@
           <text>{{ item.senderNickName }}</text>
         </view>
         <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
+        <image
+          v-if="item.confirmStatus === 0"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/wait.png"
+          class="wait-image"
+        />
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
       </view>
       <view
@@ -106,8 +112,13 @@
             <view v-else-if="inDiscountBillActivity && item.downOrderType === 2" class="down-order-type-info-offline">
               网点线下
             </view>
-            <view v-if="!(item.billInfo && item.billInfo.billCode) && item.downOrderType === 1" class="tips-other"
-              >订单未提交给快递员，因钱包余额不足，请充值后“取号”或“打印”，才能提交给快递员</view
+            <view
+              v-if="!(item.billInfo && item.billInfo.billCode) && item.downOrderType === 1 && item.confirmStatus !== 0"
+              class="tips-other"
+              >订单未提交给快递员，请“取号”或“打印”后，系统会自动提交给快递员</view
+            >
+            <view v-if="item.confirmStatus === 0" class="tips-other"
+              >邀请下单或退货取回的“中通优惠寄”订单，商家已开通需确认后方可正式下单（也可在小程序设置为无需确认）</view
             >
           </view>
           <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
@@ -130,6 +141,7 @@
       <view class="orderItemBottom">
         <view v-if="print || (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))" class="rec_more">
           <image
+            v-if="item.confirmStatus !== 0"
             class="rec_more_image"
             :data-ind="index"
             :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
@@ -137,7 +149,16 @@
             src="https://fscdn.zto.com/fs41/M01/12/BF/CgRRbWTsKayAFszYAAABbZqJufE412.png"
           ></image>
         </view>
-        <view class="orderItemOperation">
+        <view v-if="item.confirmStatus === 0" class="orderItemOperation">
+          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)">
+            取消订单
+          </button>
+          <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
+            确认下单
+          </button>
+        </view>
+
+        <view v-else class="orderItemOperation">
           <button
             class="hobbyOperationBtn"
             v-if="
@@ -333,7 +354,7 @@ import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
 import { wxGetUserInfo, login, sumbitProxyOrder } from '@/utils/service'
-import { getUserElectrialInfoMini } from '@/api/print/print'
+import { deleteOrderAndRecycleBillCodeApi, getUserElectrialInfoMini } from '@/api/print/print'
 import { pageAddress } from '@/api/address'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
@@ -652,6 +673,39 @@ export default {
     this.showYayun()
   },
   methods: {
+    cancelAndRecycleBillCode(item) {
+      uni.showModal({
+        title: '提示',
+        content: '是否确认取消该订单?',
+        success: async res => {
+          if (res.confirm) {
+            deleteOrderAndRecycleBillCodeApi({
+              kdgjOrderIdList: [item.kdgjOrderId],
+              platformId: 'LocalStore'
+            }).then(res => {
+              if (res.status) {
+                uni.showToast({
+                  title: '取消订单成功',
+                  icon: 'none',
+                  mask: true
+                })
+                this.$emit('refresh')
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
+            })
+          }
+        }
+      })
+    },
+    sureOrder(item) {
+      console.log('sureOrder====>', item)
+      this.$emit('sureOrder', item)
+    },
     getDiscountBillActivity() {
       getDiscountBillActivityApi({}).then(res => {
         console.log('getDiscountBillActivityApi ===>', res)
@@ -2047,6 +2101,13 @@ export default {
   padding: 0 30rpx 0 90rpx;
   box-sizing: border-box;
   border-bottom: 1rpx solid #e6e6e6;
+}
+.wait-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 92rpx;
+  height: 40rpx;
 }
 
 .print_send_box {

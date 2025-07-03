@@ -1,33 +1,29 @@
 export default [
   {
-    path: 'buySheet/createOrder/createOrder',
+    path: 'returnToOrderResult/index',
     style: {
-      enablePullDownRefresh: false,
-      navigationBarBackgroundColor: '#ffffff',
       navigationBarTextStyle: 'black',
-      navigationBarTitleText: '面单充值'
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '退货下单'
     }
   },
   {
-    path: 'buySheet/mulCreateOrder/mulCreateOrder',
+    path: 'returnToOrder/index',
     style: {
-      enablePullDownRefresh: false,
-      navigationBarBackgroundColor: '#ffffff',
       navigationBarTextStyle: 'black',
-      navigationBarTitleText: '面单充值'
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      navigationBarTitleText: '退货下单'
     }
   },
   {
-    path: 'buySheet/proxyCustomer/proxyCustomer',
+    path: 'openZtoMiniProgram/index',
     style: {
-      navigationBarBackgroundColor: '#ffffff',
       navigationBarTextStyle: 'black',
-      navigationBarTitleText: '代客充值',
+      navigationBarBackgroundColor: '#FFF',
       enablePullDownRefresh: false,
-      allowsBounceVertical: 'NO',
-      'mp-alipay': { allowsBounceVertical: 'NO' }, // 可选: 取消支付宝和钉钉小程序的iOS回弹 (可配在 'globalStyle')
-      backgroundColorTop: '#fff', // iOS APP真机bounce回弹区域颜色
-      backgroundColorBottom: '#FFFFFF' // iOS上拉bounce回弹区域的颜色 (与up.bgColor同步)
+      navigationBarTitleText: '邀请下单'
     }
   },
   {

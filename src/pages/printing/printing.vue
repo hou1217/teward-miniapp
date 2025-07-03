@@ -26,6 +26,7 @@
       @refresh="refreshEvent"
       @face="faceEvent"
       @openEface="openEfaceEvent"
+      @sureOrder="sureOrder"
     ></print>
     <!-- 更多操作 -->
     <moreOperations
@@ -59,6 +60,12 @@
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
+    <zto-reset-time-picker
+      v-if="timePickerVisible"
+      :order-info="orderInfo"
+      @close="closeTimePicker"
+      @refresh="refreshEvent"
+    ></zto-reset-time-picker>
   </view>
 
   <!--
@@ -97,6 +104,8 @@ export default {
   // 生命周期函数--监听页面加载
   data() {
     return {
+      orderInfo: {},
+      timePickerVisible: false,
       pageName: 'printing',
       isCourier: false,
       selectIncrement: null,
@@ -251,6 +260,13 @@ export default {
     }
   },
   methods: {
+    closeTimePicker() {
+      this.timePickerVisible = false
+    },
+    sureOrder(item) {
+      this.orderInfo = item
+      this.timePickerVisible = true
+    },
     showEmptyDialog() {
       this.printPopVisible = false
       this.$refs.handlerDialog.open()

@@ -582,7 +582,13 @@ export default {
                 nickName: '微信用户'
               })
             }
-            that.handleSXCode(url)
+            console.log('url====>', url)
+            let loadUrl = url
+            // C端的二维码页面
+            if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) {
+              loadUrl = '/pagesPackage/setSendCode/setSendCodeCport'
+            }
+            that.handleSXCode(loadUrl)
           } else {
             uni.navigateTo({
               url
@@ -1417,13 +1423,13 @@ export default {
       } else if (options.staffCode || app.globalData.query.staffCode) {
         // 中通助手跳转
         this.jumpByStaffCode(options.staffCode || app.globalData.query.staffCode)
-      } else if (options.shevlesCode || app.globalData.query.shevlesCode || options.scene) {
+      } else if (options.shevlesCode || options.scene) {
         // 分享下单跳转
         if (options.scene) {
           const scene = decodeURIComponent(options.scene)
           this.handleOptionsScene(scene)
         } else {
-          this.jumpByShevlesCode(options.shevlesCode || app.globalData.query.shevlesCode)
+          this.jumpByShevlesCode(options.shevlesCode)
         }
       } else if (options.auditingDetail || app.globalData.query.auditingDetail) {
         // 协议审核跳转（模板消息跳转）
@@ -1659,6 +1665,7 @@ export default {
         }
       }
       if (newScene.length === 1) {
+        console.log('jumpByShevlesCode newScene.length === 1===>', shevlesCode)
         this.jumpByShevlesCode(scene)
         return
       } // ":"格式的字符串数组处理，“:”左边作为key、右边作为value，赋值给obj
@@ -1680,6 +1687,7 @@ export default {
      * @param {String} shevlesCode 邀请人唯一标识符
      */
     jumpByShevlesCode(shevlesCode) {
+      console.log('jumpByShevlesCode===>', shevlesCode)
       searchShevlesNew({
         shevlesCode
       }).then(res => {

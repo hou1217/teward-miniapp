@@ -44,7 +44,8 @@
                 <view class="book-txt">地址簿</view>
               </view>
             </view>
-            <view class="tips">寄件姓名、手机号、地址可根据需要来填写某一项或全部信息</view>
+            <view v-if="inDiscountBillActivity && open" class="tips">中通优惠寄不支持客户修改寄件地址</view>
+            <view v-else class="tips alert">寄件姓名、手机号、地址可根据需要来填写某一项或全部信息</view>
             <view>
               <zto-name-input
                 ref="ztoNameInput"
@@ -127,7 +128,7 @@
               <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
             </view>
           </view>
-          <view v-if="downOrderType === 1" class="itemWrap">
+          <view v-if="downOrderType === 1 && inDiscountBillActivity" class="itemWrap">
             <view class="item-type-title">取件类型</view>
             <view
               v-for="(item, index) in pickupList"
@@ -163,7 +164,11 @@ import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import iIcon from '@/components/icon/index'
 import { REGEXP } from '@/utils/validation'
 import { filterSpace, filterEmoji, filterSpaceAll } from '@/utils/regExps'
-import { createSendingCodeTemplateApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
+import {
+  createSendingCodeTemplateApi,
+  generateSendingCodeByTemplateApi,
+  updateSendingCodeApi
+} from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
 export default {
@@ -245,12 +250,7 @@ export default {
   watch: {},
   onLoad(options) {
     this.geOptions()
-    if (options && options.encryptId) {
-      this.mode = options.mode
-      this.encryptId = options.encryptId
-      this.quertModelDetail()
-    }
-    this.setNaviTitle()
+
     if (uni.getStorageSync('shareUserInfo')) {
       this.wxUser = uni.getStorageSync('shareUserInfo')
     } else {
@@ -260,6 +260,14 @@ export default {
       }
     }
     this.initDiscountBillActivityInfo()
+    if (options && options.encryptId) {
+      this.mode = options.mode
+      this.encryptId = options.encryptId
+      this.quertModelDetail()
+      this.setNaviTitle()
+      return
+    }
+    this.setNaviTitle()
     setTimeout(() => {
       this.downOrderType = this.inDiscountBillActivity ? 1 : 2
     }, 400)
@@ -321,7 +329,7 @@ export default {
     // 获取详情
     async quertModelDetail() {
       try {
-        const { status, result } = await getSendingCodeInfoApi({ encryptId: this.encryptId })
+        const { status, result } = await generateSendingCodeByTemplateApi({ encryptId: this.encryptId })
         if (status) {
           console.log('result', result)
           this.modifyForm.templateName = result?.templateName
@@ -698,6 +706,9 @@ export default {
 .tips {
   color: #eb2a33;
 }
+.alert {
+  color: #eb2a33;
+}
 .item-type {
   height: 88rpx;
   display: flex;
@@ -705,7 +716,7 @@ export default {
   align-items: center;
   position: relative;
   border: 1rpx solid #d8e0e7;
-  border-radius: 20rpx;
+  border-radius: 24rpx;
   margin-bottom: 18rpx;
 
   &.checked {
