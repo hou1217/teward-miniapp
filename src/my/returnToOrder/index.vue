@@ -105,11 +105,14 @@ import {
   getAddressDetailApi
 } from '@/api/returnOrder/returnOrder'
 import { env } from '@/config/env'
+import { REGEXP } from '@/utils/validation'
+import { isVirtualTelS } from '@/utils/util'
 
 export default {
   name: 'index',
   data() {
     return {
+      mobileRules: REGEXP.mobileOrPhone,
       id: '',
       send: null,
       goods: {
@@ -220,6 +223,26 @@ export default {
       if (!this.send) {
         uni.showToast({
           title: '请填入寄件地址',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      let errTel
+      const zes = `(${this.mobileRules})`
+      const reg = new RegExp(zes, 'gi')
+      const credFlag = reg.exec(this.send.phone)
+      // const reg = new RegExp(String.raw`${this.mobileRules}`, 'g')
+      console.log('RegExp =====', reg, credFlag)
+      if (!this.send.phone) {
+        errTel = '请填写手机号'
+      } else if (!isVirtualTelS(this.send.phone) && !credFlag) {
+        errTel = '手机号格式有误'
+        getApp().globalData.zcatTrack('手机号格式有误', this.send.phone)
+      }
+      if (errTel) {
+        uni.showToast({
+          title: errTel,
           icon: 'none',
           mask: true
         })
