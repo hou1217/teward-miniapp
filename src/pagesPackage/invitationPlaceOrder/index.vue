@@ -108,7 +108,7 @@
           </view>
         </view>
       </view>
-      <view v-if="downOrderType === 1" class="shopList">
+      <view v-if="grayForCMiniOrder && downOrderType === 1" class="shopList">
         <view class="auto-pass">
           <view class="auto-pass-left">自动通过审核</view>
           <view class="auto-pass-right">
@@ -297,7 +297,8 @@ export default {
       receive: '',
       isSave: false,
       userInfo: null,
-      selectDefault: 0
+      selectDefault: 0,
+      grayForCMiniOrder: false
     }
   },
   computed: {
@@ -324,6 +325,8 @@ export default {
     this.initDiscountBillActivityInfo()
     setTimeout(() => {
       this.downOrderType = this.inDiscountBillActivity ? 1 : 2
+      this.grayForCMiniOrder =
+        (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) || false
     })
   },
   /**
@@ -439,13 +442,18 @@ export default {
       })
     }
     console.log('---path:', `/pages/index/index?shevlesCode=${this.shevlesCode}`)
+    console.log('this.grayForCMiniOrder===>', app.globalData.store.getters.grayMap)
+    const path =
+      app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder
+        ? `/my/openZtoMiniProgram/index?shevlesCode=${this.shevlesCode}`
+        : `/pages/index/index?shevlesCode=${this.shevlesCode}`
     this.setData({
       invitationVisible: false
     })
     return {
       title: `${this.userInfo.nickName} 邀请您下单`,
       imageUrl: 'https://fscdn.zto.com/fs21/M02/73/11/CgRRhWOX5qiAfoomABJjCoYhLys099.png',
-      path: `/my/openZtoMiniProgram/index?shevlesCode=${this.shevlesCode}`
+      path
     }
   },
   methods: {
@@ -568,7 +576,7 @@ export default {
       })
         .then(shevlesRes => {
           if (shevlesRes.status) {
-            const base64Data = `${shevlesRes.result}`
+            const base64Data = `data:image/png;base64,${shevlesRes.result}`
             base64src(base64Data, filePath => {
               console.log(shopList)
               const obj = {

@@ -73,27 +73,12 @@ export default {
       if (!loginRes) {
         return
       }
-      console.log('this.grayForCMiniOrder===>', app.globalData.store.getters.grayMap)
-      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) {
-        uni.navigateToMiniProgram({
-          appId: env.env !== 'pro' && env.env !== 'pre' ? 'wx2c0544a2707d8550' : 'wx7ddec43d9d27276a',
-          path: `send/invite/inviteFirends/index?mode=invitation&inviteId=${this.inviteId}`,
-          envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
-          extraData: {}
-        })
-      } else {
-        app.globalData.putPreloadData('share', Promise.resolve(this.res))
-        app.globalData.query = {}
-        uni.navigateTo({
-          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${
-            this.options.shevlesCode
-          }&businessUserId=${this.res?.result?.createUserId}${
-            this.downOrderType
-              ? `&downOrderType=${this.downOrderType}&schedulePickUpTimeRangeType=${this.schedulePickUpTimeRangeType}`
-              : ''
-          }`
-        })
-      }
+      uni.navigateToMiniProgram({
+        appId: env.env !== 'pro' && env.env !== 'pre' ? 'wx2c0544a2707d8550' : 'wx7ddec43d9d27276a',
+        path: `send/invite/inviteFirends/index?mode=invitation&inviteId=${this.inviteId}`,
+        envVersion: env.env !== 'pro' && env.env !== 'pre' ? 'trial' : 'release',
+        extraData: {}
+      })
     }
   }
 }
