@@ -475,14 +475,14 @@ export default {
               if (temp.address) {
                 address.address = temp.address.slice(0, 100)
               }
-              this.address = {
-                ...this.address,
-                ...address
-              }
               this.regionText =
                 temp.province && temp.city && temp.district
                   ? `${temp.province}-${temp.city}-${temp.district}`
                   : '请选择省-市-区'
+            }
+            this.address = {
+              ...this.address,
+              ...address
             }
 
             // 效验

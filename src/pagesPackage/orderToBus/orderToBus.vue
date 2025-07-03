@@ -955,7 +955,7 @@ export default {
             if (errMsg) {
               errMsg = `订单已下单未打印，请联系店家打单`
             }
-            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条，${errMsg}。`
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条。${errMsg}`
           }
           uni.hideLoading()
           let path = `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${
@@ -985,13 +985,12 @@ export default {
             uni.hideLoading()
           }
           return
-        } else {// 返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
-           uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        } 
+        } // 返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
+        uni.showToast({
+          title: res.message,
+          icon: 'none',
+          mask: true
+        })
       } catch (e) {
         console.warn('调用打印接口失败：', e)
       }
