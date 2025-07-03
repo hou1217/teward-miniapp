@@ -10,7 +10,7 @@
           ><view class="select-text">{{ address || '请选择发货地' }}</view
           ><span :class="'triangle'"></span
         ></view>
-        <view class="importBtn" @click="onExcel">导出报价表</view>
+        <view class="importBtn" @click="onExcel">下载报价表</view>
       </view>
 
       <view class="page-tab-view">
