@@ -1,5 +1,5 @@
 <template>
-  <view class="check-btn-line">
+  <view v-if="action !== 'c_port'" class="check-btn-line">
     <view v-if="mode !== 5" class="check-wrap" @tap="switchSave">
       <zto-radio :checked="saveAddress" :disabled="isDisabled" />
       <text class="text">{{ !isSender ? '保存到地址簿' : '设为默认寄件人' }} </text>
@@ -36,6 +36,10 @@ export default {
     saveAddress: {
       type: Boolean,
       default: false
+    },
+    action: {
+      type: String,
+      default: ''
     }
   },
   data() {
