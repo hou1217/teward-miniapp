@@ -74,11 +74,13 @@ if (index !== -1) {
 // 生成分包的pages
 const subPackages = []
 // key 是分包的名字root name, value 是分包的页面
-const subs = {
+let subs = {
   pagesPackage: PackageRouter,
   pagesActivity: ActivityRouter,
-  my: MyRouter,
-  safety: SafetyRouter
+  my: MyRouter
+}
+if ([PLATFORM_KEY.MP_WEIXIN].includes(process.env.UNI_PLATFORM)) {
+  subs = { ...subs, safety: SafetyRouter }
 }
 Object.keys(subs).forEach(key => {
   const pages = getPagesByRoutes(subs[key])

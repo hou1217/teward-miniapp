@@ -1,5 +1,6 @@
 <template>
   <view class="box">
+    <!--#ifdef MP-WEIXIN -->
     <view class="imgIcon"></view>
     <view class="tips">请点击按钮完成操作验证</view>
     <basic
@@ -10,6 +11,7 @@
       @hide="captchaHide"
     />
     <view class="btn" @tap="sendMessage">安全验证</view>
+    <!--#endif -->
   </view>
 </template>
 
