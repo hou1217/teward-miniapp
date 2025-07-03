@@ -108,11 +108,11 @@
           </view>
         </view>
       </view>
-      <view class="shopList">
+      <view v-if="downOrderType === 1" class="shopList">
         <view class="auto-pass">
           <view class="auto-pass-left">自动通过审核</view>
           <view class="auto-pass-right">
-            <switch checked color="#006aff" style="transform:scale(0.9)" @change="switchChange"
+            <switch :checked="autoAuditPass" color="#006aff" style="transform:scale(0.9)" @change="switchChange"
           /></view>
         </view>
       </view>
@@ -471,6 +471,7 @@ export default {
         this.schedulePickUpTimeRangeType = ''
         this.pickupOptionDateType = ''
       } else {
+        // this.autoAuditPass = true
         this.schedulePickUpTimeRangeType = 1
       }
     },
