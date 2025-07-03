@@ -70,7 +70,7 @@ export default {
     console.log('----options:', options)
     console.log('----this.globalData.cToken:', this.globalData.cToken)
     // 热启动，不是C端打开需要清除cToken,且去除手机号信息，再来一个次静默登录
-    if (!options?.referrerInfo?.extraData?.token && this.globalData.cToken) {
+    if (!options.apiCategory !== 'embedded' && !options?.referrerInfo?.extraData?.token && this.globalData.cToken) {
       this.globalData.cToken = null
       store.dispatch('setState', {
         userId: null,
