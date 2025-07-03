@@ -1232,7 +1232,7 @@ export default {
             district,
             address
           },
-          remark,
+          buyerMessage: remark,
           count: goods.packageCount,
           parcelWeight: goods.weight,
           weight: 1,
