@@ -1,6 +1,9 @@
 <template>
   <view class="record-item" :class="{ bgwhite: itemIndex % 2 === 0 }" @click="onGoDetail(item)">
-    <view class="topView">
+    <view
+      class="topView"
+      :class="item.cancelStatus === 2 && item.frozenStatus !== 2 && item.predictUnfreezeDate ? 'topView-H' : ''"
+    >
       <view class="topView-left">
         <view class="item">
           <view class="item-txt">
@@ -22,7 +25,11 @@
           <view class="moneynum">{{ item.settlementAmount }}</view>
         </view>
       </view>
-      <view v-if="[0, 1, 2].includes(item.settlementStatus)" class="topView-right">
+      <view
+        v-if="[0, 1, 2].includes(item.settlementStatus)"
+        class="topView-right"
+        :class="item.cancelStatus === 2 && item.frozenStatus !== 2 && item.predictUnfreezeDate ? 'topView-right-H' : ''"
+      >
         <view
           class="topView-right-status"
           :class="{
@@ -33,8 +40,13 @@
           <view>{{ item.settlementStatus | settlementStatusFilter }}</view>
           <view v-if="item.cancelStatus === 2" class="frozen-tag">{{
             item.frozenStatus === 2 ? '已解冻' : '未解冻'
-          }}</view></view
-        >
+          }}</view>
+          <view
+            v-if="item.cancelStatus === 2 && item.frozenStatus !== 2 && item.predictUnfreezeDate"
+            class="frozen-tag-yu"
+            >预计{{ item.predictUnfreezeDate }}解冻</view
+          >
+        </view>
         <view class="topView-right-arrow"></view>
       </view>
     </view>
