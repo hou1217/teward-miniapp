@@ -105,6 +105,7 @@ import {
   getAddressDetailApi
 } from '@/api/returnOrder/returnOrder'
 import { env } from '@/config/env'
+import { isVirtualTelS, isMobileOrTel } from '@/utils/util'
 
 export default {
   name: 'index',
@@ -220,6 +221,22 @@ export default {
       if (!this.send) {
         uni.showToast({
           title: '请填入寄件地址',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      console.log(this.send.phone)
+      let errTel
+      if (!this.send.phone) {
+        errTel = '请填写手机号'
+      } else if (!isVirtualTelS(this.send.phone) && !isMobileOrTel(this.send.phone)) {
+        errTel = '手机号格式有误'
+        getApp().globalData.zcatTrack('手机号格式有误', this.send.phone)
+      }
+      if (errTel) {
+        uni.showToast({
+          title: errTel,
           icon: 'none',
           mask: true
         })
