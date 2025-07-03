@@ -158,7 +158,7 @@
         <view class="bottom-list">
           <text v-if="action !== 'c_port'" class="myOrder" @click="onGoMyOrder">我的订单</text>
           <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
-            立即下单 （{{ orderNum }}）
+            立即下单 ({{ orderNum }})
           </button>
           <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ orderNum }}）</button>
         </view>
@@ -985,7 +985,13 @@ export default {
             uni.hideLoading()
           }
           return
-        } // 返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
+        } else {// 返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
+           uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        } 
       } catch (e) {
         console.warn('调用打印接口失败：', e)
       }
