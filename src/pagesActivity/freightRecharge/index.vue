@@ -70,7 +70,7 @@
 
 <script>
 import { rechargeBillWalletBalanceApi } from '@/api/discountApi'
-import agreement from '@/pages/buySheet/components/agreement'
+import agreement from '@/components/buysheet/agreement'
 import { showTip } from '@/utils/util'
 import applySucess from './component/applySucess.vue'
 import orderGuide from './component/orderGuide.vue'

@@ -8,9 +8,6 @@
       @handleSearch="searchEvent"
       @input="changeSearch"
     ></search-time-filter>
-    <View class="haokuaiView">
-      <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
-    </View>
     <print
       id="printing"
       ref="printing"
@@ -91,7 +88,6 @@ import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
-import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
 import { pageQueryStraightChainReconciliationApi } from '@/api/billActivity/activityApi'
 
 const today = new Date()
@@ -103,8 +99,7 @@ export default {
     empty,
     print,
     moreOperations,
-    printPop,
-    ztoHaoKuai
+    printPop
   },
   // 生命周期函数--监听页面加载
   data() {
@@ -205,7 +200,6 @@ export default {
 
     this.getOpenPrivacyService()
     this.onShowLoad()
-    this.$refs.hkBannerRef.query()
   },
   onReady() {
     this.refreshFlag = false
@@ -487,6 +481,9 @@ export default {
             success: res => {
               if (res.confirm) {
                 // 跳转充值
+                uni.navigateTo({
+                  url: '/pagesActivity/freightRecharge/index'
+                })
               } else if (res.cancel) {
                 // 跳转失败订单
               }

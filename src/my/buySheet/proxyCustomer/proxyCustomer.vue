@@ -164,18 +164,18 @@ import { mapState, mapMutations } from 'vuex'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { PAY_TYPE } from '@/constants/constants'
 import { showTip } from '@/utils/util'
-import mobileVerification from '../components/mobileVerification'
-import hintDialog from '../components/hintDialog'
-import searchTabs from '../components/searchTabs'
-import proxySheetList from '../components/proxySheetList'
-import loginHint from '../components/loginHint'
-import footerCountSteps from '../components/footerCountSteps'
-import confirmSelectElect from '../components/confirmSelectElect'
-import siteListByMobile from '../components/siteListByMobile'
+import mobileVerification from '@/components/buysheet/mobileVerification'
+import hintDialog from '@/components/buysheet/hintDialog'
+import searchTabs from '@/components/buysheet/searchTabs'
+import proxySheetList from '@/components/buysheet/proxySheetList'
+import loginHint from '@/components/buysheet/loginHint'
+import footerCountSteps from '@/components/buysheet/footerCountSteps'
+import confirmSelectElect from '@/components/buysheet/confirmSelectElect'
+import siteListByMobile from '@/components/buysheet/siteListByMobile'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/api/buySheet/buySheet'
-import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
+import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge'
 import { getPlatform } from '@/utils/compatible'
 // 配置信息
 export default {
@@ -856,5 +856,5 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import './proxyCustomer.scss';
+@import 'proxyCustomer';
 </style>
