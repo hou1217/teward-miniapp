@@ -5,10 +5,14 @@
       <p>首重、续重均为1公斤</p></view
     >
     <view :class="['page-container', !inDiscountBillActivity && 'paddingBottom']">
-      <view class="city-select" @click="onChooseRegion"
-        ><view class="select-text">{{ address || '请选择发货地' }}</view
-        ><span :class="'triangle'"></span
-      ></view>
+      <view class="headerwap">
+        <view class="city-select" @click="onChooseRegion"
+          ><view class="select-text">{{ address || '请选择发货地' }}</view
+          ><span :class="'triangle'"></span
+        ></view>
+        <view class="importBtn" @click="onExcel">导出报价表</view>
+      </view>
+
       <view class="page-tab-view">
         <view class="page-tab" :class="pickUptype === 1 && 'active'" @click="onChangeTab(1)">
           <img
@@ -120,7 +124,7 @@ import vanPopup from '@/components/popup/index'
 import provinceCitySelect from '@/components/region/provinceCitySelect'
 import { cannotArriveListMini } from '@/api/print/print'
 import { getDiscountBillPriceApi } from '@/api/activity/index'
-import { applyDiscountBillActivityApi } from '@/api/discountApi'
+import { applyDiscountBillActivityApi, exportDiscountBillPriceApi } from '@/api/discountApi'
 // 逻辑代码
 export default {
   name: 'activityQuoteList',
@@ -376,6 +380,89 @@ export default {
       }
       this.getList()
       this.getTableData()
+    },
+    // 导出报价表
+    async onExcel() {
+      const that = this
+      const { provinceCode, cityCode } = this.addressForm
+      if (!provinceCode || !cityCode) {
+        uni.showToast({
+          title: '请选择目的省市',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      const params = {
+        provinceCode,
+        cityCode
+      }
+      try {
+        const { status, message, result } = await exportDiscountBillPriceApi(params)
+        if (status && result) {
+          const url = decodeURIComponent(result).split('?')[1]
+          const query = url.split('&')[1]
+          const data = query.split('data=')[1]
+          const remoteFileId = JSON.parse(data).remoteFileId
+          const file = remoteFileId.split(',')
+          let fileEx = ''
+          if (file && file.length > 1) {
+            fileEx = file[1].split('.').pop()
+          } else {
+            fileEx = file[0].split('.').pop()
+          }
+          const fileName = `活动报价-${new Date().getTime()}.${fileEx}`
+          uni.hideLoading()
+          this.$GDownload
+            .downloadFile({
+              // #ifdef MP-WEIXIN
+              filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
+              // #endif
+              url: result, // 下载url
+              fileName
+            })
+            .then(downloadRes => {
+              console.log('downloadFile downloadRes', downloadRes)
+              // 下载完成后转发
+              uni.showModal({
+                title: '',
+                content: '报价表已导出到excel表格，可分享后查看',
+                confirmText: '分享',
+                showCancel: true,
+                confirmColor: '#0659EE',
+                success(res) {
+                  if (res.confirm) {
+                    that.$GShare
+                      .shareFile({
+                        filePath: downloadRes.filePath || downloadRes.tempFilePath,
+                        fileName
+                      })
+                      .then(res => {
+                        console.log('res ===>', res)
+                      })
+                      .catch(err => {
+                        console.log('err ===>', err)
+                      })
+                  } else if (res.cancel) {
+                    console.log('cancel ===>', res)
+                  }
+                }
+              })
+            })
+            .catch(err => {
+              console.error(err)
+            })
+          this.timeOutHandler = ''
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      } catch (error) {
+        console.log(error)
+      }
     }
   }
 }
@@ -397,6 +484,19 @@ export default {
     background: #ffffff;
     line-height: 32rpx;
     background-color: rgba(250, 173, 20, 0.1);
+  }
+  .headerwap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-right: 24rpx;
+    box-sizing: border-box;
+    margin-top: 24rpx;
+    .importBtn {
+      font-size: 24rpx;
+      color: #006aff;
+    }
   }
   .city-select {
     display: flex;
