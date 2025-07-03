@@ -461,26 +461,30 @@ export default {
             if (temp.phone) {
               address.phone = temp.phone
             }
-            if (temp.province) {
-              address.province = temp.province
+            // 优惠寄不能修改地址
+            if (this.downOrderType !== 1) {
+              if (temp.province) {
+                address.province = temp.province
+              }
+              if (temp.city) {
+                address.city = temp.city
+              }
+              if (temp.district) {
+                address.district = temp.district
+              }
+              if (temp.address) {
+                address.address = temp.address.slice(0, 100)
+              }
+              this.address = {
+                ...this.address,
+                ...address
+              }
+              this.regionText =
+                temp.province && temp.city && temp.district
+                  ? `${temp.province}-${temp.city}-${temp.district}`
+                  : '请选择省-市-区'
             }
-            if (temp.city) {
-              address.city = temp.city
-            }
-            if (temp.district) {
-              address.district = temp.district
-            }
-            if (temp.address) {
-              address.address = temp.address.slice(0, 100)
-            }
-            this.address = {
-              ...this.address,
-              ...address
-            }
-            this.regionText =
-              temp.province && temp.city && temp.district
-                ? `${temp.province}-${temp.city}-${temp.district}`
-                : '请选择省-市-区'
+
             // 效验
             this.validateForm()
             this.isClearAble()
