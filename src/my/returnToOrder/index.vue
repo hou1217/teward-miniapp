@@ -353,6 +353,14 @@ export default {
             })
           }
           this.isSearch = true
+          this.send = {
+            name: recMan,
+            phone,
+            province: res.result.recProvince,
+            city: res.result.recCity,
+            district: res.result.recCounty,
+            address: res.result.recAddress
+          }
           if (res.result.goodInfos && res.result.goodInfos.length > 0) {
             this.goods.goodsType = res.result.goodInfos[0].title
             this.goods.packageCount = res.result.goodInfos[0].num
