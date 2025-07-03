@@ -38,7 +38,7 @@ export const qrcodeMixin = {
           this.SET_PAY_PRICE_SITE(resultObj)
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '商家码直接进入充值')
           uni.redirectTo({
-            url: `/pages/buySheet/createOrder/createOrder?from=scanCode&customer=1&rechargeScene=${this.rechargeScene}`
+            url: `/my/buySheet/createOrder/createOrder?from=scanCode&customer=1&rechargeScene=${this.rechargeScene}`
           })
         } else if (statusCode === 116) {
           console.log('未认证')
