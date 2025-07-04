@@ -766,6 +766,14 @@ export default {
         })
         return
       }
+      if (index === 2 && this.timeRangeList.length <= 0) {
+        uni.showToast({
+          title: '当前地址暂不支持定时取业务',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       this.pickupOptionDateType = this.defaultTime && this.defaultTime.length > 0 ? this.defaultTime[0] : ''
       this.schedulePickUpTimeRangeType =
         this.defaultTime && this.defaultTime.length > 1 ? this.defaultTime[1].split('-')[1] : ''
