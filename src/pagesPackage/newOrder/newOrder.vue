@@ -747,7 +747,7 @@ export default {
       if (this.defaultTime && this.defaultTime.length > 0) {
         const dayLabel = this.timeList?.find(item => item.value === this.defaultTime[0])
         const timeLabel = dayLabel?.children?.find(i => i.value === this.defaultTime[1])
-        return `${dayLabel?.label}${timeLabel?.label}`
+        return `${dayLabel?.label || ''}${timeLabel?.label || ''}`
       }
       return ''
     },
@@ -767,6 +767,7 @@ export default {
         return
       }
       if (index === 2 && this.timeRangeList.length <= 0) {
+        this.schedulePickUpTimeRangeType = 1
         uni.showToast({
           title: '当前地址暂不支持定时取业务',
           icon: 'none',
