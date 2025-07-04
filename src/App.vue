@@ -1,13 +1,13 @@
 <script>
-// #ifdef H5
-import { initUserInfoFromApp } from '@/utils/userLogin'
-// #endif
+import { dto } from '@/utils/userDto.js'
+import { initUserInfoFromApp, handleUserLogin } from '@/utils/userLogin'
 import { loadSystemInfo, loadRegionData } from '@/api/address'
 import STORAGE_KEY from '@/constants/storageKey'
 import { defaultSkinData } from '@/config/defaultSkin'
 import { MUTATION_TYPES } from '@/store/basic_modules/basicInfo'
 import store from './store/store.js'
 import { formatName } from './utils/menu'
+import { refreshToken } from './utils/service.js'
 
 const { zcat } = require('./utils/zcat.uni.min.js')
 // const query = {
@@ -46,18 +46,79 @@ export default {
     // #ifdef H5
     initUserInfoFromApp()
     // #endif
+
+    // 被C端半屏打开传递来的token
+    if (obj.referrerInfo && obj.referrerInfo.extraData) {
+      console.log('obj.extraData', obj.referrerInfo.extraData)
+      const userDto = dto.getUserDto || {}
+      dto.setUserDto = {
+        ...userDto,
+        xToken: obj.referrerInfo.extraData.token
+      }
+      this.globalData.cToken = obj.referrerInfo.extraData.token
+      this.$nextTick(() => {
+        console.log('准备刷token')
+        this.handleRefreshToken()
+      })
+    }
   },
-  onShow(options) {
+  async onShow(options) {
     if (options && options.query) {
       console.log('----onShow:', options)
       this.globalData.query = options.query
     }
+    console.log('----options:', options)
+    console.log('----this.globalData.cToken:', this.globalData.cToken)
+    // 热启动，不是C端打开需要清除cToken,且去除手机号信息，再来一个次静默登录
+    if (options.apiCategory !== 'embedded' && !options?.referrerInfo?.extraData?.token && this.globalData.cToken) {
+      this.globalData.cToken = null
+      store.dispatch('setState', {
+        userId: null,
+        xToken: null,
+        mobile: null
+      })
+      const loginRes = await handleUserLogin(false)
+      console.log('apploginRes', loginRes)
+    }
+
+    if (options?.referrerInfo?.extraData?.token && this.globalData.cToken !== options.referrerInfo.extraData.token) {
+      console.log('准备刷token')
+      this.globalData.cToken = options.referrerInfo.extraData.token
+      this.handleRefreshToken()
+    }
+
     // #ifdef  MP-WEIXIN
     this.loadSkinData()
     // #endif
     this.$zcat.trackEvent('热启动')
   },
   methods: {
+    handleRefreshToken() {
+      refreshToken('2').then(res => {
+        if (!res.status || !res.success) {
+          // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
+          console.log('token刷新失败')
+        } else {
+          const result = res.result || {}
+          const userDto = dto.getUserDto || {}
+          dto.setUserDto = {
+            ...userDto,
+            userId: result.userId,
+            xToken: result.token,
+            mobile: result.mobile,
+            openId: result.openId || '',
+            username: result.username
+          }
+          console.log('refreshToken===>  dto.getUserDto', dto.getUserDto)
+          store.dispatch('setState', {
+            userId: result.userId,
+            xToken: result.token,
+            mobile: result.mobile,
+            openID: result.openId
+          })
+        }
+      })
+    },
     loadSkinData() {
       const curSkinData = uni.getStorageSync(STORAGE_KEY.SKIN_DATA)
       const cloneSkinData = JSON.parse(JSON.stringify(defaultSkinData))
@@ -101,7 +162,26 @@ export default {
     /**
      * 当前支持的打印机类型
      */
-    supportPrinters: [],
+    supportPrinters: [
+      'JLP352',
+      'ZTO588',
+      'ZTO688',
+      'XT423',
+      'QR380A',
+      'QR-380A',
+      'QR386A',
+      'QR-386A',
+      'HM-A320',
+      'MobilePrinter',
+      'QR-365',
+      'HM-A310',
+      'HM-A300',
+      'HM-A320',
+      'N31BT',
+      'HM-A300E',
+      'QR-368BT',
+      'CX-PP805'
+    ],
 
     /**
      * 保存打开蓝牙搜索到的蓝牙打印机列表
@@ -203,6 +283,7 @@ export default {
 
     store,
     pagePreLoad: new Map(),
+    cToken: null, // c端token
 
     // 检查是否有新版本
     update() {
