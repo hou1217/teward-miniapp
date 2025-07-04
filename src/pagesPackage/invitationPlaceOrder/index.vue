@@ -108,6 +108,14 @@
           </view>
         </view>
       </view>
+      <view v-if="grayForCMiniOrder && downOrderType === 1" class="shopList">
+        <view class="auto-pass">
+          <view class="auto-pass-left">自动通过审核</view>
+          <view class="auto-pass-right">
+            <switch :checked="autoAuditPass" color="#006aff" style="transform:scale(0.9)" @change="switchChange"
+          /></view>
+        </view>
+      </view>
 
       <!-- 底部‘邀请客户填写地址’项 -->
       <view class="page-footer">
@@ -243,6 +251,7 @@ export default {
   },
   data() {
     return {
+      autoAuditPass: true,
       pickupOptionDateType: '',
       downOrderType: 2,
       schedulePickUpTimeRangeType: 1,
@@ -288,7 +297,8 @@ export default {
       receive: '',
       isSave: false,
       userInfo: null,
-      selectDefault: 0
+      selectDefault: 0,
+      grayForCMiniOrder: false
     }
   },
   computed: {
@@ -315,6 +325,8 @@ export default {
     this.initDiscountBillActivityInfo()
     setTimeout(() => {
       this.downOrderType = this.inDiscountBillActivity ? 1 : 2
+      this.grayForCMiniOrder =
+        (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder) || false
     })
   },
   /**
@@ -405,7 +417,8 @@ export default {
             senderAddress: that.send.address,
             downOrderType: this.downOrderType,
             pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
-            schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
+            schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : '',
+            autoAuditPass: that.autoAuditPass
           })
         }
       })
@@ -424,21 +437,30 @@ export default {
         senderAddress: that.send.address,
         downOrderType: this.downOrderType,
         pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
-        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
+        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : '',
+        autoAuditPass: that.autoAuditPass
       })
     }
     console.log('---path:', `/pages/index/index?shevlesCode=${this.shevlesCode}`)
+    console.log('this.grayForCMiniOrder===>', app.globalData.store.getters.grayMap)
+    const path =
+      app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForCMiniOrder
+        ? `/my/openZtoMiniProgram/index?shevlesCode=${this.shevlesCode}`
+        : `/pages/index/index?shevlesCode=${this.shevlesCode}`
     this.setData({
       invitationVisible: false
     })
     return {
       title: `${this.userInfo.nickName} 邀请您下单`,
       imageUrl: 'https://fscdn.zto.com/fs21/M02/73/11/CgRRhWOX5qiAfoomABJjCoYhLys099.png',
-      path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
+      path
     }
   },
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
+    switchChange(e) {
+      this.autoAuditPass = e.detail.value
+    },
     getSenderInfo(address) {
       console.log(address)
       this.$nextTick(() => {
@@ -457,6 +479,7 @@ export default {
         this.schedulePickUpTimeRangeType = ''
         this.pickupOptionDateType = ''
       } else {
+        // this.autoAuditPass = true
         this.schedulePickUpTimeRangeType = 1
       }
     },
@@ -548,7 +571,8 @@ export default {
         senderAddress: that.send.address,
         downOrderType: this.downOrderType,
         pickupOptionDateType: this.downOrderType == 2 ? '' : 1,
-        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : ''
+        schedulePickUpTimeRangeType: this.downOrderType == 1 ? this.schedulePickUpTimeRangeType : '',
+        autoAuditPass: this.autoAuditPass
       })
         .then(shevlesRes => {
           if (shevlesRes.status) {
@@ -711,6 +735,27 @@ export default {
       if (!this.send.name) {
         uni.showToast({
           title: '请填写寄件地址',
+          icon: 'none'
+        })
+        return
+      }
+      if (this.send.name.length > 16) {
+        uni.showToast({
+          title: '姓名最多16个字',
+          icon: 'none'
+        })
+        return
+      }
+      if (this.send.phone.length > 16) {
+        uni.showToast({
+          title: '电话最多16个字',
+          icon: 'none'
+        })
+        return
+      }
+      if (this.send.address.length > 128) {
+        uni.showToast({
+          title: '详细地址最多128个字',
           icon: 'none'
         })
         return
@@ -1230,9 +1275,13 @@ button[disabled]:not([type]) {
   background: #fff;
   border-radius: 24rpx;
   margin-top: 20rpx;
-  border: 1rpx solid rgba(0, 0, 0, 0.1);
 }
-
+.auto-pass {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+}
 .shopListTitle {
   display: flex;
   padding: 20rpx 28rpx;

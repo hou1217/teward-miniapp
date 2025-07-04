@@ -3,12 +3,13 @@
     <view class="send-footer-submit" catchtouchmove="true">
       <view class="submit-box">
         <!-- (isSave ? '_default' : '') -->
-        <view :class="'default '" @tap="onSave">
+        <view v-if="action !== 'c_port'" :class="'default '" @tap="onSave">
           <zto-radio :checked="isSave" />
           <view class="default-text">
             <text>保存到地址簿</text>
           </view>
         </view>
+        <view v-else :class="'default '"></view>
         <view class="opt">
           <view v-if="textareaValue" class="addr-empty cus-btn-disable-press" hover-class="hover" @tap="onEmpty"
             >清空</view
@@ -48,6 +49,10 @@ export default {
     before: {
       type: Array,
       default: () => []
+    },
+    action: {
+      type: String,
+      default: ''
     }
   },
   data() {

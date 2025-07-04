@@ -40,3 +40,19 @@ export const batchPreTakeBillResultApi = params => {
 export const pageQueryStraightChainReconciliationApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/pageQueryStraightChainReconciliation`, { data: params }, '1')
 }
+/**
+ * @description: 代客下单-获取订单是否超时
+ * @param {*} params
+ * @return {*}
+ */
+export const getOrderOutPickUpStatusApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/getOrderOutPickUpStatus`, { data: params }, '1')
+}
+/**
+ * @description: C端来源下单订单-商家确认订单
+ * @param {*} params
+ * @return {*}
+ */
+export const orderConfirmApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/orderConfirm`, { data: params }, '1')
+}

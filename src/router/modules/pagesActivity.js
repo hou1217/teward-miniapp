@@ -118,6 +118,15 @@ export default [
     }
   },
   {
+    path: 'cReceiveAddressBook/receiveAddressBook',
+    style: {
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black',
+      navigationBarTitleText: '收件人地址簿',
+      enablePullDownRefresh: true
+    }
+  },
+  {
     path: 'newAddress/newAddress',
     style: {
       enablePullDownRefresh: false,
@@ -230,6 +239,14 @@ export default [
     h5: true,
     style: {
       navigationBarTitleText: '运费充值',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
+  },
+  {
+    path: 'cOrderSuccess/cOrderSuccess',
+    style: {
+      navigationBarTitleText: '寄件码下单',
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }

@@ -50,7 +50,7 @@
               @blur="blurTel"
             ></zto-name-input>
           </template>
-          <view class="address-wrap">
+          <view class="address-wrap" :class="{ 'ibox-disable': downOrderType === 1 }">
             <view class="address-left">
               <view class="form-item">
                 <view class="item-wrap">
@@ -77,7 +77,7 @@
               </view>
             </view>
           </view>
-          <template v-if="true">
+          <view :class="{ 'ibox-disable': downOrderType === 1 }">
             <zto-name-input
               ref="ztoNameInput"
               v-model="SAddress.address"
@@ -86,6 +86,7 @@
               :maxlength="100"
               :placeholdStr="'请输入详细地址'"
               :errName="errMsgObj.errAddress"
+              :disabled="downOrderType === 1"
               @tapInputName="tapInputAddress"
               @clearName="clearAddress"
               @input="inputAddress"
@@ -99,10 +100,11 @@
                 ></image>
               </template>
             </zto-name-input>
-          </template>
+          </view>
           <save-or-clear
             ref="saveOrClear"
             :mode="mode"
+            :action="action"
             :isFirst="isFirst"
             :isSender="isSender"
             :isClear="isClear"
@@ -225,13 +227,15 @@ export default {
       saveAddress: false, // 寄件码下单地址类型 1 是添加寄件地址 2 是编辑寄件地址 3是添加收件地址 4是编辑收件地址
       addressType: null,
       isLogin: false,
-      isFirstSure: true
+      isFirstSure: true,
+      action: undefined, // c_port： C端打开的寄件码下单
       // 姓名错误提示
       // nameErrorTip: null,
       // 手机号错误提示
       // phoneErrorTip: null,
       // 省市区错误提示
       // regionErrorTip: null
+      downOrderType: 2
     }
   },
   computed: {
@@ -262,9 +266,8 @@ export default {
       return true
     },
     isShowBook() {
-      const { mode } = this
-
-      return mode !== 5 && mode !== 7 && mode !== 4 && mode !== 6
+      const { mode, action } = this
+      return mode !== 5 && mode !== 7 && mode !== 4 && mode !== 6 && action !== 'c_port'
     }
   },
   watch: {
@@ -284,6 +287,12 @@ export default {
     }
   },
   onLoad(options) {
+    if (options.action) {
+      this.action = options.action
+    }
+    if (options.downOrderType) {
+      this.downOrderType = Number(options.downOrderType)
+    }
     this.geOptions()
     this.platform = getPlatform()
     this.mode = parseInt(options.mode)
@@ -379,6 +388,12 @@ export default {
             title: '编辑寄件人地址'
           })
           break
+        case 12:
+          uni.setNavigationBarTitle({
+            title: '填写寄件人'
+          })
+          this.saveAddress = false
+          break
         default:
           break
       }
@@ -446,26 +461,30 @@ export default {
             if (temp.phone) {
               address.phone = temp.phone
             }
-            if (temp.province) {
-              address.province = temp.province
-            }
-            if (temp.city) {
-              address.city = temp.city
-            }
-            if (temp.district) {
-              address.district = temp.district
-            }
-            if (temp.address) {
-              address.address = temp.address.slice(0, 100)
+            // 优惠寄不能修改地址
+            if (this.downOrderType !== 1) {
+              if (temp.province) {
+                address.province = temp.province
+              }
+              if (temp.city) {
+                address.city = temp.city
+              }
+              if (temp.district) {
+                address.district = temp.district
+              }
+              if (temp.address) {
+                address.address = temp.address.slice(0, 100)
+              }
+              this.regionText =
+                temp.province && temp.city && temp.district
+                  ? `${temp.province}-${temp.city}-${temp.district}`
+                  : '请选择省-市-区'
             }
             this.address = {
               ...this.address,
               ...address
             }
-            this.regionText =
-              temp.province && temp.city && temp.district
-                ? `${temp.province}-${temp.city}-${temp.district}`
-                : '请选择省-市-区'
+
             // 效验
             this.validateForm()
             this.isClearAble()
@@ -774,6 +793,7 @@ export default {
       }
     }, // 切换 地址 view / input
     tapInputAddress() {
+      if (this.downOrderType === 1) return
       this.validateName()
       this.validateTel()
       this.validateRegion()
@@ -810,6 +830,8 @@ export default {
     },
     // 清空详细地址
     clearAddress() {
+      // 优惠寄不让编辑地址
+      if (this.downOrderType === 1) return
       this.setData({
         'address.address': null
       })
@@ -835,6 +857,8 @@ export default {
       console.log('-----1111:', this.errMsgObj)
     },
     showRegion() {
+      // 优惠寄订单不可以编辑地址，只能编辑姓名和手机号
+      if (this.downOrderType === 1) return
       this.$refs.regionRef.showRegion()
     }, // 判断是否高亮 “清空”
     isClearAble() {
@@ -930,6 +954,9 @@ export default {
           case 10:
             this.mode10()
             break
+          case 12:
+            this.mode12()
+            break
           default:
             break
         }
@@ -982,7 +1009,24 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 编辑寄件人
+    },
+    // 编辑退货寄件人
+    async mode12() {
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
+      if (this.address.id) {
+        delete this.address.id
+      }
+      if (lastPage) {
+        lastPage.$vm.getSenderInfo(this.address)
+      }
+      uni.navigateBack({
+        delta: 1
+      })
+    },
+
+    // 编辑寄件人
     async mode1() {
       const pages = getCurrentPages()
       const lastPage = pages[pages.length - 2]

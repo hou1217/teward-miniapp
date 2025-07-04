@@ -1,22 +1,5 @@
 {
   "pages": [
-    // #ifdef MP-ALIPAY
-    {
-      "path": "pages/buySheet/buySheet",
-      "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值",
-        "enablePullDownRefresh": false,
-        "allowsBounceVertical": "NO",
-        "mp-alipay": {
-          "allowsBounceVertical": "NO"
-        },
-        "backgroundColorTop": "#fff",
-        "backgroundColorBottom": "#FFFFFF"
-      }
-    },
-    // #endif
     {
       "path": "pages/index/index",
       "style": {
@@ -69,7 +52,7 @@
         "enablePullDownRefresh": false,
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black",
-        "navigationBarTitleText": ""
+        "navigationBarTitleText": "面单充值"
       }
     },
     {
@@ -392,6 +375,13 @@
         },
         {
           "path": "setSendCode/setSendCode",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "setSendCode/setSendCodeCport",
           "style": {
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
@@ -915,6 +905,15 @@
           }
         },
         {
+          "path": "cReceiveAddressBook/receiveAddressBook",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "收件人地址簿",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
           "path": "newAddress/newAddress",
           "style": {
             "enablePullDownRefresh": false,
@@ -1023,12 +1022,47 @@
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
           }
+        },
+        {
+          "path": "cOrderSuccess/cOrderSuccess",
+          "style": {
+            "navigationBarTitleText": "寄件码下单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         }
       ]
     },
     {
       "root": "my",
       "pages": [
+        {
+          "path": "returnToOrderResult/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "退货下单"
+          }
+        },
+        {
+          "path": "returnToOrder/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "退货下单"
+          }
+        },
+        {
+          "path": "openZtoMiniProgram/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "邀请下单"
+          }
+        },
         {
           "path": "shareDetail/shareDetail",
           "style": {

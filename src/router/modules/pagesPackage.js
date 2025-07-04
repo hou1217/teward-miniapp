@@ -176,6 +176,13 @@ export default [
     }
   },
   {
+    path: 'setSendCode/setSendCodeCport',
+    style: {
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black'
+    }
+  },
+  {
     path: 'setSendCode/page/setSendCodeHelp/setSendCodeHelp',
     style: {
       navigationBarTitleText: '寄件码帮助',

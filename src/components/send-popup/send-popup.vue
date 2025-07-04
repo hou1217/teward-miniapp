@@ -218,7 +218,7 @@ export default {
       height: 92rpx;
     }
     &.popup-title-bl {
-      border-bottom: 2rpx solid #e4e7ed;
+      border-bottom: 1rpx solid #e4e7ed;
     }
     &.no-header {
       height: 0;
