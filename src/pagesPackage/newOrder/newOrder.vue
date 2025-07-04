@@ -753,7 +753,10 @@ export default {
     },
     selectRangeType(index) {
       this.schedulePickUpTimeRangeType = index
-      if (index !== 2) return
+      if (index !== 2) {
+        this.pickupOptionDateType = ''
+        return
+      }
       if (!this.send || !this.send.phone || !this.send.name) {
         this.schedulePickUpTimeRangeType = 1
         uni.showToast({
@@ -763,8 +766,9 @@ export default {
         })
         return
       }
-      this.pickupOptionDateType = this.defaultTime[0]
-      this.schedulePickUpTimeRangeType = this.defaultTime[1].split('-')[1]
+      this.pickupOptionDateType = this.defaultTime && this.defaultTime.length > 0 ? this.defaultTime[0] : ''
+      this.schedulePickUpTimeRangeType =
+        this.defaultTime && this.defaultTime.length > 1 ? this.defaultTime[1].split('-')[1] : ''
       this.timePickerVisible = true
     },
     choiceOrderType(index) {

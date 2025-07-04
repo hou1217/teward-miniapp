@@ -37,11 +37,12 @@
         <view class="x-line"></view>
 
         <view class="opt">
-          <view class="save" :data-index="index" @tap="onSave">
+          <view v-if="action !== 'c_port'" class="save" :data-index="index" @tap="onSave">
             <icon v-if="item.isDefault" type="success" size="15" color="#0659EE"></icon>
             <icon v-else type="circle" size="15"></icon>
             <text>保存到地址簿</text>
           </view>
+          <view v-else class="save"></view>
           <image
             src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/b7a97cf3c77e4ba48c8c4712f206b2f8.png"
             class="delete"
@@ -71,7 +72,8 @@ export default {
       after: [],
       afterValidate: [],
       currentIndex: -1,
-      receive: ''
+      receive: '',
+      action: ''
     }
   },
   /**
@@ -81,6 +83,9 @@ export default {
       before: JSON.parse(decodeURIComponent(options.before)),
       after: JSON.parse(decodeURIComponent(options.after))
     })
+    if(options.action){
+      this.action = options.action
+    } 
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -111,10 +116,11 @@ export default {
       this.setData({
         currentIndex
       })
+      const action = this.action
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=8&index=${currentIndex}&address=${encodeURIComponent(
           JSON.stringify(this.after[currentIndex])
-        )}&intellAddress=${encodeURIComponent(JSON.stringify(this.before[currentIndex]))}`
+        )}&intellAddress=${encodeURIComponent(JSON.stringify(this.before[currentIndex]))}&action=${action}`
       })
     },
 

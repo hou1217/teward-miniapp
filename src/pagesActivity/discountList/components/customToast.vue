@@ -1,35 +1,32 @@
 <template>
-    <view v-if="visible" class="custom-toast" :class="type">
-        <image v-if="icon" :src="icon" class="toast-icon" />
-        <text class="toast-text">{{ message }}</text>
-    </view>
+  <view v-if="visible" class="custom-toast" :class="type">
+    <image v-if="icon" :src="icon" class="toast-icon" />
+    <text class="toast-text">{{ message }}</text>
+  </view>
 </template>
 <script>
 export default {
-    props: {
-        
-    },
-    data() {
-        return {
-            type: '',
-            icon: '',
-            visible: false,
-            message: '',
-        }
-    },
-    methods: {
-        show(message, type = 'info', duration = 2000) { 
-            this.message = message
-            this.type = type
-            this.visible = true
-            setTimeout(() => {
-                this.visible = false
-                this.message = ''
-                this.type = ''
-            }, duration)
-        },
-
+  props: {},
+  data() {
+    return {
+      type: '',
+      icon: '',
+      visible: false,
+      message: ''
     }
+  },
+  methods: {
+    show(message, type = 'info', duration = 2000) {
+      this.message = message
+      this.type = type
+      this.visible = true
+      setTimeout(() => {
+        this.visible = false
+        this.message = ''
+        this.type = ''
+      }, duration)
+    }
+  }
 }
 </script>
 <style lang="scss" scoped>

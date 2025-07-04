@@ -38,8 +38,7 @@ ci.upload({
     minify: true,
     autoPrefixWXSS: false,
     ignoreUploadUnusedFiles: true
-  },
-  onProgressUpdate: console.log
+  }
 })
   .then(uploadResult => {
     console.log(uploadResult)
