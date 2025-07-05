@@ -110,10 +110,18 @@
       </view>
       <view v-if="grayForCMiniOrder && downOrderType === 1" class="shopList">
         <view class="auto-pass">
-          <view class="auto-pass-left">自动通过审核</view>
-          <view class="auto-pass-right">
-            <switch :checked="autoAuditPass" color="#006aff" style="transform:scale(0.9)" @change="switchChange"
-          /></view>
+          <view class="auto-pass-col">
+            <view class="auto-pass-left">自动通过审核 </view>
+            <view class="auto-pass-right">
+              <switch
+                :checked="autoAuditPass"
+                color="#006aff"
+                style="transform:scale(0.9)"
+                @change="switchChange"/></view
+          ></view>
+          <view class="auto-pass-tips"
+            >客户扫码下单后，需您确认审核通过，才会下单成功。也可设置无需审核，客户扫码即可成功下单</view
+          >
         </view>
       </view>
 
@@ -1277,10 +1285,17 @@ button[disabled]:not([type]) {
   margin-top: 20rpx;
 }
 .auto-pass {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding: 24rpx 28rpx;
+  .auto-pass-tips {
+    padding-top: 4rpx;
+    color: #7f8a96;
+    font-size: 20rpx;
+  }
+  .auto-pass-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 .shopListTitle {
   display: flex;
