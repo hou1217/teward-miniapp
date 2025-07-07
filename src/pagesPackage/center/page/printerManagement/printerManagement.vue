@@ -335,7 +335,7 @@ export default {
       bleUtil
         .checkBluetoothAdapterAvailable()
         .then(res => {
-          console.log(res)
+          console.log('checkBluetoothAdapterAvailable====>', res)
           if (res.available) {
             scanTimeout = setTimeout(function() {
               console.log('scanTimeout =============')
@@ -362,7 +362,10 @@ export default {
               }
             )
           } else {
-            if (res.errCode === 10001 || (res.errMsg && res.errMsg.indexOf('fail:not available') >= 0)) {
+            if (
+              (res.errCode === 10001 && res.errMsg.indexOf('permission denied') === -1) ||
+              (res.errMsg && res.errMsg.indexOf('fail:not available') >= 0)
+            ) {
               uni.showModal({
                 showCancel: false,
                 title: '连接失败',
@@ -376,8 +379,11 @@ export default {
           }
         })
         .catch(err => {
-          console.log(err)
-          if (err.errCode === 10001 || (err.errMsg && err.errMsg.indexOf('10001') >= 0)) {
+          console.log('checkBluetoothAdapterAvailable catch ====>', err)
+          if (
+            (err.errCode === 10001 && err.errMsg.indexOf('permission denied') === -1) ||
+            (err.errMsg && err.errMsg.indexOf('10001') >= 0)
+          ) {
             uni.showModal({
               showCancel: false,
               title: '连接失败',
