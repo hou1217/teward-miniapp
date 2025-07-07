@@ -44,11 +44,10 @@
             class="cont"
             @tap.stop.prevent="onSubmitToExpressor"
           >
-            提交给快递员
+            <view style="line-height: 80rpx">提交给快递员</view>
+            <view class="courier-tips">此功能仅适用于“协议快递员”面单</view>
           </view>
-          <view v-if="!repeat_print && list.agentStatus !== 1 && list.agentStatus !== 3" class="cont" @tap="onDelete"
-            >删除订单</view
-          >
+          <view v-if="list.agentStatus !== 1 && list.agentStatus !== 3" class="cont" @tap="onDelete">取消并回收</view>
           <view
             v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.platformId !== 'LocalStore'"
             class="cont"
@@ -114,7 +113,7 @@ import { sumbitProxyOrder, cancelProxyOrder } from '@/utils/service'
 
 // import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
-import { deleteOrderAndRecycleBillCodeApi } from '@/api/print/print'
+import { deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
 
 const app = getApp()
 export default {
@@ -345,14 +344,20 @@ export default {
         })
       }, 300)
     },
-
+    refreshCb() {
+      setTimeout(() => {
+        this.$emit('refresh', {
+          detail: ''
+        })
+      }, 300)
+    },
     // 取消订单
     onDelete() {
       const that = this
       const ids = [this.list.kdgjOrderId]
       uni.showModal({
         title: '提示',
-        content: '是否确认删除该订单?',
+        content: '是否确认取消并回收该订单?',
         async success(res) {
           if (res.confirm) {
             try {
@@ -362,23 +367,34 @@ export default {
               })
 
               if (res.status) {
-                uni.showToast({
-                  title: '删除成功'
-                })
-                that.onClose()
-                setTimeout(() => {
-                  that.$emit('refresh', {
-                    detail: ''
+                if (res.result.failCount === 0) {
+                  uni.showToast({
+                    title: '回收成功'
                   })
-                }, 300)
-                return
-              }
+                  that.onClose()
+                  that.refreshCb()
+                  return
+                }
 
-              uni.showToast({
-                title: res.message,
-                icon: 'none',
-                mask: true
-              })
+                const errMsg = res.result.failedBillCodes.map(item => `[${item.billCode}]${item.reason}`).join(';')
+                uni.showModal({
+                  title: '回收失败',
+                  content: `失败原因：${errMsg}`,
+                  confirmText: '我知道了',
+                  showCancel: false,
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    that.onClose()
+                    that.refreshCb()
+                  }
+                })
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
             } catch (e) {
               console.warn('删除异常：', e)
             }
@@ -465,7 +481,26 @@ export default {
         isBatchPrint: false
       })
     },
-
+    // 取消并回收
+    onCancel(e) {
+      const that = this
+      recycleBillCode({
+        billCodes: [this.list.billCode],
+        platformId: this.list.platformId
+      }).then(res => {
+        if (res.status) {
+          uni.toast({
+            title: '单号回收成功',
+            icon: 'none'
+          })
+          that.onClose()
+          that.$emit('refresh', {
+            detail: ''
+          })
+        } else {
+        }
+      })
+    },
     // 再寄一单
     onResend(e) {
       uni.navigateTo({
@@ -926,6 +961,11 @@ export default {
 }
 .cont {
   border-bottom: 1rpx solid #e6e6e6;
+}
+.courier-tips {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 10rpx;
 }
 .cont_title {
   color: #999;
