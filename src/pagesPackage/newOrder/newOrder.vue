@@ -859,6 +859,18 @@ export default {
           this.errMessage = ''
           const result = res.result || {}
           this.timeRangeList = result.twoHourRangeList || []
+          if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && this.timeRangeList.length === 0) {
+            this.schedulePickUpTimeRangeType = 1
+            this.pickupOptionDateType = ''
+            this.defaultTime = []
+            this.labelText = this.getTimeText()
+            uni.showToast({
+              title: '当前地址暂不支持定时取服务，请选用当日取服务',
+              icon: 'none',
+              mask: true
+            })
+            return
+          }
           this.timeList = []
           const today = dayjs(new Date()).format('YYYY-MM-DD')
           const tomorrow = dayjs(new Date())
@@ -901,7 +913,7 @@ export default {
           if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && res.statusCode === 902) {
             this.errMessage = '当前地址暂不支持定时取服务，请选用当日取服务'
             uni.showToast({
-              title: 'this.errMessage',
+              title: this.errMessage,
               icon: 'none',
               mask: true
             })
