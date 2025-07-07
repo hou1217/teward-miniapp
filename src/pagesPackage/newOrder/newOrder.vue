@@ -727,6 +727,10 @@ export default {
         if (res.status) {
           if (res.result && res.result.id) {
             this.newSend = res.result
+            if (this.send && this.send.id === res.result.id) {
+              this.newSenderVisible = false
+              return
+            }
             this.newSenderVisible = true
           } else {
             this.newSenderVisible = false
