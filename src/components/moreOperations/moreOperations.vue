@@ -46,7 +46,17 @@
           >
             提交给快递员
           </view>
-          <view v-if="list.agentStatus !== 1 && list.agentStatus !== 3" class="cont" @tap="onDelete">取消并回收</view>
+          <view
+            v-if="
+              list.agentStatus !== 1 &&
+                list.agentStatus !== 3 &&
+                list.platformId !== 'Vdian' &&
+                list.platformId !== 'YouZan'
+            "
+            class="cont"
+            @tap="onDelete"
+            >取消并回收</view
+          >
           <view
             v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.platformId !== 'LocalStore'"
             class="cont"
@@ -113,6 +123,7 @@ import { sumbitProxyOrder, cancelProxyOrder } from '@/utils/service'
 // import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import { deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
+import { list } from '../../service/data'
 
 const app = getApp()
 export default {
