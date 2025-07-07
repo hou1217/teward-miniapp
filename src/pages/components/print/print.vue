@@ -150,7 +150,9 @@
           ></image>
         </view>
         <view v-if="item.confirmStatus === 0" class="orderItemOperation">
-          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)">
+          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)" v-if="
+                item.platformId !== 'Vdian' &&
+                item.platformId !== 'YouZan'">
             取消订单
           </button>
           <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
