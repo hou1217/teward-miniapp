@@ -24,12 +24,14 @@ export default {
       grayForCMiniOrder: false,
       downOrderType: '',
       schedulePickUpTimeRangeType: '',
-      res: ''
+      res: '',
+      shevlesCode: ''
     }
   },
   onLoad(options) {
     console.log('options===>', options)
     this.options = options
+    this.shevlesCode = options.shevlesCode || options.scene
   },
   async onShow() {
     console.log('openZto onShow', app.globalData)
@@ -41,7 +43,7 @@ export default {
     getInviteId() {
       console.log('options===>', this.options)
       searchShevlesNew({
-        shevlesCode: this.options.shevlesCode
+        shevlesCode: this.shevlesCode
       }).then(res => {
         console.log('searchShevlesNew====>', res)
         if (!res.status) {

@@ -44,7 +44,8 @@
             class="cont"
             @tap.stop.prevent="onSubmitToExpressor"
           >
-            提交给快递员
+            <view style="line-height: 80rpx">提交给快递员</view>
+            <view class="courier-tips">此功能仅适用于“协议快递员”面单</view>
           </view>
           <view v-if="list.agentStatus !== 1 && list.agentStatus !== 3" class="cont" @tap="onDelete">取消并回收</view>
           <view
@@ -960,6 +961,11 @@ export default {
 }
 .cont {
   border-bottom: 1rpx solid #e6e6e6;
+}
+.courier-tips {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 10rpx;
 }
 .cont_title {
   color: #999;
