@@ -773,7 +773,7 @@ export default {
       if (index === 2 && this.timeRangeList.length <= 0) {
         this.schedulePickUpTimeRangeType = 1
         uni.showToast({
-          title: '当前地址暂不支持定时取业务',
+          title: '当前地址暂不支持定时取服务，请选用当日取服务',
           icon: 'none',
           mask: true
         })
@@ -2185,9 +2185,17 @@ export default {
         })
         return
       }
-      if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && this.timeList.lenght === 0) {
+      if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && this.timeList.length === 0) {
         uni.showToast({
           title: '当前地址暂不支持定时取服务，请选用当日取服务',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (this.errMessage) {
+        uni.showToast({
+          title: this.errMessage,
           icon: 'none',
           mask: true
         })
