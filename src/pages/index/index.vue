@@ -1665,7 +1665,7 @@ export default {
         }
       }
       if (newScene.length === 1) {
-        console.log('jumpByShevlesCode newScene.length === 1===>', shevlesCode)
+        console.log('jumpByShevlesCode newScene.length === 1===>', newScene)
         this.jumpByShevlesCode(scene)
         return
       } // ":"格式的字符串数组处理，“:”左边作为key、右边作为value，赋值给obj
