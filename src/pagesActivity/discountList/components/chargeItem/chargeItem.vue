@@ -21,8 +21,24 @@
               item.logistics.billStatusDesc
             }}</view>
           </view>
-          <view class="moneynum">{{ item.settlementWeight }}</view>
-          <view class="moneynum">{{ item.settlementAmount }}</view>
+          <view class="jiesuan1">
+            <view class="moneynum">{{ item.settlementWeight }}</view>
+            <view
+              v-if="
+                item.cancelStatus === 2 || (item.cancelStatus !== 2 && item.logistics && item.logistics.billStatusDesc)
+              "
+              class="empty"
+            ></view>
+          </view>
+          <view class="jiesuan2">
+            <view class="moneynum">{{ item.settlementAmount }}</view>
+            <view
+              v-if="
+                item.cancelStatus === 2 || (item.cancelStatus !== 2 && item.logistics && item.logistics.billStatusDesc)
+              "
+              class="empty"
+            ></view>
+          </view>
         </view>
       </view>
       <view
@@ -38,13 +54,12 @@
           }"
         >
           <view>{{ item.settlementStatus | settlementStatusFilter }}</view>
-          <view v-if="item.cancelStatus === 2" class="frozen-tag">{{
-            item.frozenStatus === 2 ? '已解冻' : '未解冻'
-          }}</view>
-          <view
-            v-if="item.cancelStatus === 2 && item.frozenStatus !== 2 && item.predictUnfreezeDate"
-            class="frozen-tag-yu"
-            >预计{{ item.predictUnfreezeDate }}解冻</view
+
+          <view v-if="item.cancelStatus === 2" class="frozen-tag-other"
+            >{{ item.frozenStatus === 2 ? '已解冻' : '未解冻' }}
+            <span v-if="item.frozenStatus !== 2 && item.predictUnfreezeDate">
+              | 预计{{ item.predictUnfreezeDate }}解冻</span
+            ></view
           >
         </view>
         <view class="topView-right-arrow"></view>
