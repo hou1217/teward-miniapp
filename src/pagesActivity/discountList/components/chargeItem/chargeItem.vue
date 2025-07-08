@@ -17,7 +17,7 @@
             <view v-if="item.cancelStatus !== 2 && item.logistics && item.logistics.billStatusDesc" class="order-tag">{{
               item.logistics.billStatusDesc
             }}</view>
-            <view v-if="[1,2,3].includes(item.interceptStatus)" class="order-tag intercept">
+            <view v-if="[1, 2, 3].includes(item.interceptStatus)" class="order-tag intercept">
               {{ getInterceptStatusText(item.interceptStatus) }}
             </view>
           </view>
