@@ -587,8 +587,8 @@ import { getCustomerUserInfo } from '@/api/userInfo'
 import { getPayPrice, queryCurrentUserBindedSheet } from '@/api/buySheet/buySheet'
 
 import { getShareElectronicAccountAmountApi, delElectronicApi } from '@/api/sheetListManage/index'
-import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
-import mobileVerification from '@/pages/buySheet/components/mobileVerification.vue'
+import hintDialog from '@/components/buysheet/hintDialog.vue'
+import mobileVerification from '@/components/buysheet/mobileVerification.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/utils/mixins/priceHint.js'
 import {
