@@ -864,6 +864,7 @@ export default {
             this.pickupOptionDateType = ''
             this.defaultTime = []
             this.labelText = this.getTimeText()
+            this.timeList = []
             uni.showToast({
               title: '当前地址暂不支持定时取服务，请选用当日取服务',
               icon: 'none',
@@ -910,20 +911,25 @@ export default {
           console.log(' this.timeList===>', this.timeList)
           console.log(' this.defaultTime===>', this.defaultTime)
         } else {
+          this.pickupOptionDateType = ''
+          this.defaultTime = []
+          this.timeList = []
+          this.timeRangeList = []
+          this.labelText = this.getTimeText()
           if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && res.statusCode === 902) {
             this.errMessage = '当前地址暂不支持定时取服务，请选用当日取服务'
+            this.schedulePickUpTimeRangeType = 1
             uni.showToast({
               title: this.errMessage,
               icon: 'none',
               mask: true
             })
-            return
           }
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+          // uni.showToast({
+          //   title: res.message,
+          //   icon: 'none',
+          //   mask: true
+          // })
         }
       })
     },
