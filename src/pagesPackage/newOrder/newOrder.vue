@@ -912,18 +912,21 @@ export default {
         } else {
           if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && res.statusCode === 902) {
             this.errMessage = '当前地址暂不支持定时取服务，请选用当日取服务'
+            this.schedulePickUpTimeRangeType = 1
+            this.pickupOptionDateType = ''
+            this.defaultTime = []
+            this.labelText = this.getTimeText()
             uni.showToast({
               title: this.errMessage,
               icon: 'none',
               mask: true
             })
-            return
           }
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+          // uni.showToast({
+          //   title: res.message,
+          //   icon: 'none',
+          //   mask: true
+          // })
         }
       })
     },
