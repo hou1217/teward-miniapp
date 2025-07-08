@@ -432,7 +432,7 @@ export default {
         picCode: captchaCode,
         picId: captchaCodeId
       })
-
+      uni.hideLoading()
       if (res.status) {
         let time = 59
         this.setData({
