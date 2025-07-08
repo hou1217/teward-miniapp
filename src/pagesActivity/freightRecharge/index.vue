@@ -7,7 +7,7 @@
         mode="widthFix"
         lazy-load="false"
       ></image>
-      <text>仅用于“中通优惠寄”的预充运费,可用于运费扣除提现</text>
+      <text>仅用于“中通优惠寄”的预充运费,可用于运费扣除和提现</text>
     </view>
     <view class="bodywrap">
       <view class="contentinner">
