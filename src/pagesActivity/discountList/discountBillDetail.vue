@@ -67,6 +67,12 @@
             billData.nextSettlementQuote || '--'
           }}元/kg</span
         >
+        <!-- <view class="jie-suan">
+          <view class="value">
+            首重{{ billData.firstSettlementQuote || '--' }}元/kg, 续重{{ billData.nextSettlementQuote || '--' }}元/kg
+          </view>
+          <view class="value">（2-5票）</view>
+        </view> -->
       </view>
       <view class="item-view">
         <view class="label">结算时间：</view>
@@ -226,6 +232,13 @@ export default {
     font-size: 28rpx;
     color: #5c626c;
     white-space: nowrap;
+  }
+  .jie-suan {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
   }
   .value {
     color: #1f2835;
