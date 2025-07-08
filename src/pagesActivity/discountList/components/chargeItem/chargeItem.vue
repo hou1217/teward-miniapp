@@ -17,6 +17,9 @@
             <view v-if="item.cancelStatus !== 2 && item.logistics && item.logistics.billStatusDesc" class="order-tag">{{
               item.logistics.billStatusDesc
             }}</view>
+            <view v-if="[1,2,3].includes(item.interceptStatus)" class="order-tag intercept">
+              {{ getInterceptStatusText(item.interceptStatus) }}
+            </view>
           </view>
           <view class="moneynum">{{ item.settlementWeight }}</view>
           <view class="moneynum">{{ item.settlementAmount }}</view>
@@ -99,6 +102,13 @@ export default {
     },
     onGoDetail(item) {
       this.$emit('toDetailEvent', item)
+    },
+    // 拦截状态
+    getInterceptStatusText(status) {
+      if (status === 1) return '拦截中'
+      if (status === 2) return '拦截成功'
+      if (status === 3) return '拦截失败'
+      return ''
     }
   }
 }
