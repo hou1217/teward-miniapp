@@ -159,7 +159,9 @@
         <view class="print-setting">
           <view class="PrinterTotol">
             <text v-if="hobbyText !== '直接打印'" @tap="handleNowPrint">直接打印</text>
-            <text v-if="hobbyText !== '提交给快递员打印'" @tap="handleCourierShow">提交给快递员打印</text>
+            <view v-if="hobbyText !== '提交给快递员打印'" class="Printer-total-text" @tap="handleCourierShow"
+              ><view>提交给快递员打印</view> <view class="courier-tips">此功能仅适用于“协议快递员”面单</view></view
+            >
             <text
               v-if="hobbyText !== '提交给供货商' && !isShopeVersionUser"
               data-str="supplier"
@@ -577,7 +579,8 @@ export default {
         }
       ],
       defaultTime: [],
-      labelText: ''
+      labelText: '',
+      errMessage: ''
     }
   },
   computed: {
@@ -724,6 +727,10 @@ export default {
         if (res.status) {
           if (res.result && res.result.id) {
             this.newSend = res.result
+            if (this.send && this.send.id === res.result.id) {
+              this.newSenderVisible = false
+              return
+            }
             this.newSenderVisible = true
           } else {
             this.newSenderVisible = false
@@ -735,6 +742,7 @@ export default {
     },
     chooseNewSender() {
       this.send = this.newSend
+      this.canSupportTwoHourOrder()
       this.newSenderVisible = false
     },
     closeNewSender() {
@@ -747,7 +755,7 @@ export default {
       if (this.defaultTime && this.defaultTime.length > 0) {
         const dayLabel = this.timeList?.find(item => item.value === this.defaultTime[0])
         const timeLabel = dayLabel?.children?.find(i => i.value === this.defaultTime[1])
-        return `${dayLabel?.label}${timeLabel?.label}`
+        return `${dayLabel?.label || ''}${timeLabel?.label || ''}`
       }
       return ''
     },
@@ -761,6 +769,15 @@ export default {
         this.schedulePickUpTimeRangeType = 1
         uni.showToast({
           title: '请先输入寄件地址',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (index === 2 && this.timeRangeList.length <= 0) {
+        this.schedulePickUpTimeRangeType = 1
+        uni.showToast({
+          title: '当前地址暂不支持定时取服务，请选用当日取服务',
           icon: 'none',
           mask: true
         })
@@ -839,8 +856,21 @@ export default {
         sender: this.send
       }).then(res => {
         if (res.status) {
+          this.errMessage = ''
           const result = res.result || {}
           this.timeRangeList = result.twoHourRangeList || []
+          if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && this.timeRangeList.length === 0) {
+            this.schedulePickUpTimeRangeType = 1
+            this.pickupOptionDateType = ''
+            this.defaultTime = []
+            this.labelText = this.getTimeText()
+            uni.showToast({
+              title: '当前地址暂不支持定时取服务，请选用当日取服务',
+              icon: 'none',
+              mask: true
+            })
+            return
+          }
           this.timeList = []
           const today = dayjs(new Date()).format('YYYY-MM-DD')
           const tomorrow = dayjs(new Date())
@@ -880,6 +910,15 @@ export default {
           console.log(' this.timeList===>', this.timeList)
           console.log(' this.defaultTime===>', this.defaultTime)
         } else {
+          if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && res.statusCode === 902) {
+            this.errMessage = '当前地址暂不支持定时取服务，请选用当日取服务'
+            uni.showToast({
+              title: this.errMessage,
+              icon: 'none',
+              mask: true
+            })
+            return
+          }
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -2157,6 +2196,22 @@ export default {
       if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType === 2 && !this.pickupOptionDateType) {
         uni.showToast({
           title: '"中通优惠寄"订单定时取，请选择时间。',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (this.downOrderType === 1 && this.schedulePickUpTimeRangeType >= 2 && this.timeList.length === 0) {
+        uni.showToast({
+          title: '当前地址暂不支持定时取服务，请选用当日取服务',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (this.errMessage) {
+        uni.showToast({
+          title: this.errMessage,
           icon: 'none',
           mask: true
         })
@@ -3637,13 +3692,27 @@ export default {
       margin-top: 20rpx;
     }
   }
-
+  .Printer-total-text {
+    display: block;
+    border-bottom: 1rpx solid #d9d9d9;
+    padding: 30rpx 0;
+    text-align: center;
+    font-size: 30rpx;
+    .courier-tips {
+      font-size: 24rpx;
+      color: #999;
+    }
+  }
   .PrinterTotol > text {
     display: block;
     border-bottom: 1rpx solid #d9d9d9;
     padding: 30rpx 0;
     text-align: center;
     font-size: 30rpx;
+    .courier-tips {
+      font-size: 24rpx;
+      color: #999;
+    }
   }
 
   .PrinterTotol > text:active {

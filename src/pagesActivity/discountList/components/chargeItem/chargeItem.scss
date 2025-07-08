@@ -12,6 +12,9 @@
     padding: 0 32rpx;
     box-sizing: border-box;
     position: relative;
+    &.topView-H {
+      height: 140rpx;
+    }
     .topView-left{
       width: 550rpx;
       display: flex;
@@ -185,6 +188,9 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      &.topView-right-H {
+        height: 140rpx;
+      }
       .topView-right-status {
         font-size: 24rpx;
         margin-right: 8rpx;
@@ -198,8 +204,20 @@
           border-radius: 4rpx;
           background: #f1ebff;
           color: #7433ff;
-          padding: 4rpx 10rpx;
+          padding: 2rpx 5rpx;
           margin-top: 6rpx;
+          font-size: 22rpx;
+          text-align: center;
+          width: 100rpx;
+        }
+        .frozen-tag-yu {
+          border-radius: 4rpx;
+          background: #f1ebff;
+          color: #7433ff;
+          padding: 2rpx 10rpx;
+          margin-top: 6rpx;
+          font-size: 22rpx;
+          width: 170rpx;
         }
       }
       .topView-right-arrow {
