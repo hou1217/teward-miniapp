@@ -386,7 +386,7 @@ export default {
     // 导出报价表
     async onExcel() {
       const that = this
-      const { provinceCode, cityCode } = this.addressForm
+      const { provinceCode, cityCode, city, province } = this.addressForm
       if (!provinceCode || !cityCode) {
         uni.showToast({
           title: '请选择目的省市',
@@ -397,7 +397,9 @@ export default {
       }
       const params = {
         provinceCode,
-        cityCode
+        cityCode,
+        city,
+        province
       }
       try {
         const { status, message, result } = await exportDiscountBillPriceApi(params)
