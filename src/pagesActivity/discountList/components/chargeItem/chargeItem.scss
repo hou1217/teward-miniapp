@@ -194,6 +194,9 @@
       .topView-right-status {
         font-size: 24rpx;
         margin-right: 8rpx;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
         &.hasOver{
           color: #37C21B;
         }
