@@ -197,6 +197,7 @@
         display: flex;
         align-items: flex-end;
         justify-content: center;
+        flex-direction: column;
         &.hasOver{
           color: #37C21B;
         }
@@ -211,16 +212,17 @@
           margin-top: 6rpx;
           font-size: 22rpx;
           text-align: center;
-          width: 100rpx;
+          width: 82rpx;
         }
         .frozen-tag-yu {
           border-radius: 4rpx;
           background: #f1ebff;
           color: #7433ff;
-          padding: 2rpx 10rpx;
+          padding: 2rpx 0;
           margin-top: 6rpx;
           font-size: 22rpx;
-          width: 170rpx;
+          width: 200rpx;
+          text-align: center;
         }
       }
       .topView-right-arrow {
