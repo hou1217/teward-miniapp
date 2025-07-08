@@ -268,6 +268,8 @@ export default {
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
           }, 500)
+          const lastPage = getCurrentPages()[getCurrentPages().length - 3]
+          lastPage && lastPage.$vm.getDiscountBillActivity && lastPage.$vm.getDiscountBillActivity()
           uni.navigateTo({
             url: '/pagesActivity/freightRecharge/index?from=apply'
           })
