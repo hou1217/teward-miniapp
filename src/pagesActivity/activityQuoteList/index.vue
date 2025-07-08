@@ -396,10 +396,10 @@ export default {
         return
       }
       const params = {
-        provinceCode,
-        cityCode,
-        city,
-        province
+        provinceCode: String(provinceCode),
+        cityCode: String(cityCode),
+        city: String(city),
+        province: String(province)
       }
       try {
         const { status, message, result } = await exportDiscountBillPriceApi(params)
