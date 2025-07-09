@@ -19,26 +19,40 @@
       <view v-else class="submitbtn cannotSubmit">提交</view>
     </view>
     <process ref="process" :showPropcess="showPropcess"></process>
+    <intercept-modal
+      :visible="interceptModalVisible"
+      :price="totalPrice"
+      @onClose="
+        interceptModalVisible = false
+        totalPrice = 0
+      "
+      @onConfirm="onInterModalConfirm"
+    ></intercept-modal>
   </view>
 </template>
 
 <script>
-import { robotRecognizeMessageApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import { robotRecognizeMessageApi, createWorkOrderApi, queryHeadquarterInterceptPriceApi } from '@/utils/afterSaleApi'
 import { debounce } from '../../utils/util'
 import Process from './process'
+import { accAdd, accSub } from '@/utils/math'
+import { interceptModal } from './interceptModal.vue'
 
 export default {
   name: 'batchAfterSale',
   components: {
-    Process
+    Process,
+    interceptModal
   },
   data() {
     return {
+      interceptModalVisible: false,
       analysisText: undefined,
       orderNoList: [],
       successList: [],
       faildList: [],
       createNum: 0,
+      totalPrice: 0,
       showPropcess: false
     }
   },
@@ -53,6 +67,28 @@ export default {
     },
     onProcess(cur, total) {
       this.$refs.process.onProcess(cur, total)
+    },
+    async needIntercept(orderNoList) {
+      // 使用 map 方法遍历 orderNoList，为每个运单号创建一个请求 Promise
+      const requests = orderNoList.map(billCode => {
+        // 调用接口获取拦截价格信息
+        return queryHeadquarterInterceptPriceApi({ billCode })
+      })
+
+      // 使用 Promise.all 等待所有请求完成
+      try {
+        const results = await Promise.all(requests)
+        // 所有接口请求完成，返回结果
+        return results
+      } catch (error) {
+        // 处理请求过程中的错误
+        console.error('拦截价格查询请求出错:', error)
+        throw error
+      }
+    },
+    onInterModalConfirm() {
+      this.interceptModalVisible = false
+      this.createon()
     },
     // 解析运单号
     robotRecognizeMessage: debounce(async function() {
@@ -73,13 +109,37 @@ export default {
             }
             this.orderNoList = result
             this.createNum = 0
+            const isIntercept = result.filter(
+              item =>
+                item.orderTypeCode === 'return_to_net_code' ||
+                item.orderTypeCode === 'return_to_sender' ||
+                item.orderTypeCode === 'edit_delivery_address'
+            )
+            if (isIntercept && isIntercept.length) {
+              let totalPrice = 0
+              let freightMoney = 0
+              const interceptRes = await this.needIntercept(result)
+              if (interceptRes && interceptRes.length > 0) {
+                interceptRes.forEach((ele, index) => {
+                  if (ele.status && ele.result) {
+                    totalPrice = accAdd(totalPrice, ele.result.price)
+                    freightMoney = ele.result.freightMoney || 0
+                  }
+                })
+              }
+              if (totalPrice == freightMoney) {
+                this.interceptModalVisible = true
+                this.totalPrice = totalPrice
+                return
+              }
+            }
+            console.log('interceptRes====>', interceptRes)
             that.createon()
-          } else {
-            uni.showToast({
-              title: '没有识别到有效运单号',
-              icon: 'none'
-            })
           }
+          uni.showToast({
+            title: '没有识别到有效运单号',
+            icon: 'none'
+          })
         } else {
           uni.showToast({
             title: message,
