@@ -118,16 +118,20 @@ export default {
             if (isIntercept && isIntercept.length) {
               let totalPrice = 0
               let freightMoney = 0
+              let firstPrice = 0
               const interceptRes = await this.needIntercept(result)
               if (interceptRes && interceptRes.length > 0) {
                 interceptRes.forEach((ele, index) => {
                   if (ele.status && ele.result) {
+                    if (index === 0) {
+                      firstPrice = ele.result.price
+                    }
                     totalPrice = accAdd(totalPrice, ele.result.price)
                     freightMoney = ele.result.freightMoney || 0
                   }
                 })
               }
-              if (totalPrice == freightMoney) {
+              if (freightMoney === 0 || firstPrice > freightMoney) {
                 this.interceptModalVisible = true
                 this.totalPrice = totalPrice
                 return
