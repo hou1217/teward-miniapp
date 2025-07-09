@@ -12,6 +12,9 @@
     padding: 0 32rpx;
     box-sizing: border-box;
     position: relative;
+    &.topView-H {
+      height: 130rpx;
+    }
     .topView-left{
       width: 550rpx;
       display: flex;
@@ -45,15 +48,15 @@
             border-radius: 4rpx;
             background: #f1ebff;
             color: #7433ff;
-            font-size: 24rpx;
-            padding: 4rpx 10rpx;
+            font-size: 22rpx;
+            padding: 7rpx 10rpx;
             margin-top: 6rpx;
             cursor: pointer;
             width: 80rpx;
             &.cancel {
               background: #fdeaeb;
               text-align: center;
-              font-size: 24rpx;
+              font-size: 22rpx;
               color: #eb2a33;
             }
             &.intercept {
@@ -180,6 +183,16 @@
         }
       }
     }
+    .jiesuan1 {
+      
+    }
+    .empty {
+      // padding: 4rpx 10rpx;
+      margin-top: 6rpx;
+      width: 1px;
+      background: transparent;
+      height: 30rpx;
+    }
     .moneynum {
       width: 110rpx;
       font-size: 24rpx;
@@ -193,9 +206,16 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      &.topView-right-H {
+        height: 130rpx;
+      }
       .topView-right-status {
         font-size: 24rpx;
         margin-right: 8rpx;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        flex-direction: column;
         &.hasOver{
           color: #37C21B;
         }
@@ -206,8 +226,33 @@
           border-radius: 4rpx;
           background: #f1ebff;
           color: #7433ff;
-          padding: 4rpx 10rpx;
+          padding: 2rpx 5rpx;
           margin-top: 6rpx;
+          font-size: 22rpx;
+          text-align: center;
+          width: 82rpx;
+        }
+        .frozen-tag-other {
+          // margin-top: 6rpx;
+          text-align: center;
+          padding: 4rpx 7rpx;
+          color: #7433FF;
+          font-weight: 500;
+          font-size: 22rpx;
+          border-radius: 8rpx;
+          box-sizing: border-box;
+          /* 拓展色/P40-hover */
+          border: 1px solid #9E70FF;
+        }
+        .frozen-tag-yu {
+          border-radius: 4rpx;
+          background: #f1ebff;
+          color: #7433ff;
+          padding: 2rpx 0;
+          margin-top: 6rpx;
+          font-size: 22rpx;
+          width: 200rpx;
+          text-align: center;
         }
       }
       .topView-right-arrow {
