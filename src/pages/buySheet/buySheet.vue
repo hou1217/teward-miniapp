@@ -576,7 +576,7 @@ export default {
                     // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
                     that.handlerMulPayPriceAndSheet(result, index, item)
                   } else {
-                    if (that.mulPayPrice.length && that.mulPayPrice.find(el => !el.contractSubject)) {
+                    if (mulPayPrice.length && mulPayPrice.find(el => !el.contractSubject)) {
                       that.titleTips = '市场部账号与普通电子面单'
                       that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                     } else {
@@ -723,7 +723,7 @@ export default {
     marketMainJudgeCommon(mulPayPrice) {
       const isFlag = mulPayPrice.find(el => !el.contractSubject)
       if (isFlag) {
-        return !!isFlag
+        return false
       }
       const contractSubjectLists = mulPayPrice.map(item => item.contractSubjectList || [])
       // 先对第一个子数组排序，作为基准
