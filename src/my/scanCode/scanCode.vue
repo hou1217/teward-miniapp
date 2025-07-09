@@ -12,10 +12,13 @@
         class="loadingtext"
         >当前支付宝账号与网点维护的支付宝收款账号不同，请使用审核通过的支付宝账号扫码开通钱包</view
       >
-      <view v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)" class="loadingtext"
+      <view
+        v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showCycleQueryWallet"
+        class="loadingtext"
         ><p>正在获取支付宝开通状态，请刷新页面获取最新结果</p>
         <view class="refreshWallet" @tap="refreshWalletM">刷新</view>
       </view>
+      <view v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)" class="loadingtext"></view>
       <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
     </view>
     <view v-if="!loginStauts" class="login">
