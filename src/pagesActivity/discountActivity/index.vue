@@ -158,6 +158,8 @@ export default {
             icon: 'success',
             mask: true
           })
+          const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+          lastPage.$vm.getDiscountBillActivity && lastPage.$vm.getDiscountBillActivity()
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
           }, 500)
@@ -177,6 +179,8 @@ export default {
           getApp().globalData.zcatTrack(`取消参与该活动`, this.options.channel || '')
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
+            const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+            lastPage.$vm.getDiscountBillActivity && lastPage.$vm.getDiscountBillActivity()
             this.getPermission()
           }, 500)
           uni.showToast({
