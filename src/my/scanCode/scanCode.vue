@@ -13,15 +13,10 @@
         >当前支付宝账号与网点维护的支付宝收款账号不同，请使用审核通过的支付宝账号扫码开通钱包</view
       >
       <view v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)" class="loadingtext"
-        >正在获取支付宝开通状态，请刷新页面获取最新结果</view
-      >
+        ><p>正在获取支付宝开通状态，请刷新页面获取最新结果</p>
+        <view class="refreshWallet" @tap="refreshWalletM">刷新</view>
+      </view>
       <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
-      <view
-        v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)"
-        class="refreshWallet"
-        @tap="refreshWalletM"
-        >刷新</view
-      >
     </view>
     <view v-if="!loginStauts" class="login">
       <image class="login-img" src="https://fscdn.zto.com/fs41/M08/E8/D3/CgRRbWVXDo-AFo0KAABRSkspoPg508.png" />
@@ -158,7 +153,7 @@ export default {
     this.init()
   },
   onUnload() {
-    clearImmediate(this.timeId)
+    clearInterval(this.timeId)
     this.timeId = null
   },
   methods: {
@@ -503,7 +498,7 @@ export default {
           console.log('refreshWalletM2:')
           that.showNotCommonAplayAccount = false
           that.showSiteAplayAccountWalletOpened = true
-          clearImmediate(that.timeId)
+          clearInterval(that.timeId)
           that.timeId = null
         }
       })
@@ -511,7 +506,7 @@ export default {
     createCycleQueryWallet() {
       console.log('createCycleQueryWallet:')
       const that = this
-      clearImmediate(that.timeId)
+      clearInterval(that.timeId)
       let time = 59
       this.clockTimeCount = time
 
@@ -520,7 +515,7 @@ export default {
         time -= 1
         this.clockTimeCount = time
         if (this.clockTimeCount <= 0) {
-          clearImmediate(that.timeId)
+          clearInterval(that.timeId)
           that.timeId = null
         }
       }, 1000)
@@ -639,11 +634,15 @@ export default {
   width: 100%;
   .refreshWallet {
     width: 200rpx;
-    height: 88rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    color: #fff;
+    font-weight: 500;
     border-radius: 44rpx;
     background: #006aff;
-    margin-top: 8rpx;
     margin: 0 auto;
+    text-align: center;
+    margin-top: 16rpx;
   }
   .loading {
     // position: absolute;
