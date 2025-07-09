@@ -214,6 +214,7 @@ export default {
   },
   async onLoad(options) {
     console.log('options===>', options)
+    this.commonData.billCode = options?.billCode
     await this.needLoginWechat()
     await this.getMerchantEnumMap()
 

@@ -162,6 +162,14 @@
 
         <view v-else class="orderItemOperation">
           <button
+            class="shareButton"
+            v-if="grayForHeadquarterIntercept && item.billCode && item.downOrderType === 1"
+            :class="{ 'hobbyOperationBtn': print }"
+            @tap="createAfterSale(item)"
+          >
+            售后
+          </button>
+          <button
             class="hobbyOperationBtn"
             v-if="
               print &&
@@ -624,7 +632,10 @@ export default {
       localIp: '',
       choicePhoneList: [], //已选手机号
       popType: '', //弹框类型
-      yayunAlertText: ''
+      yayunAlertText: '',
+      grayForHeadquarterIntercept:
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
+
     }
   },
   props: {
@@ -956,7 +967,12 @@ export default {
         url: `/pagesPackage/agentModel/mySupplier/mySupplier`
       })
     },
-
+    //发起售后
+    createAfterSale(item) {
+      uni.navigateTo({
+        url: `${this.$urls.CREATE_AFTER_SALE}?billCode=${item.billCode}`
+      })
+    },
     // 提交给快递员打印
     submitCourierPrint(item) {
       // const plate = []
