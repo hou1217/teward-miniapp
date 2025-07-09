@@ -5,13 +5,6 @@
       <view
         v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpened"
         class="loadingtext"
-        >当前支付宝账号已开通过钱包，请勿重复开通</view
-      >
-      <view
-        v-else-if="
-          query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpen
-        "
-        class="loadingtext"
         >网点钱包开通成功，请至神州面单报价设置-收款账号设置页面，开启直链充值并设置充值模式</view
       >
       <view
@@ -19,8 +12,16 @@
         class="loadingtext"
         >当前支付宝账号与网点维护的支付宝收款账号不同，请使用审核通过的支付宝账号扫码开通钱包</view
       >
-      <view v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)" class="loadingtext"></view>
+      <view v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)" class="loadingtext"
+        >正在获取支付宝开通状态，请刷新页面获取最新结果</view
+      >
       <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
+      <view
+        v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)"
+        class="refreshWallet"
+        @tap="refreshWalletM"
+        >刷新</view
+      >
     </view>
     <view v-if="!loginStauts" class="login">
       <image class="login-img" src="https://fscdn.zto.com/fs41/M08/E8/D3/CgRRbWVXDo-AFo0KAABRSkspoPg508.png" />
@@ -62,7 +63,10 @@ export default {
       showNotCommonAplayAccount: false,
       showSiteAplayAccountWalletOpen: false,
       showSiteAplayAccountWalletOpened: false,
-      isHasOpen: true
+      isHasOpen: true,
+      showCycleQueryWallet: false,
+      timeId: '',
+      clockTimeCount: 59
     }
   },
   onLoad(query) {
@@ -153,7 +157,10 @@ export default {
   onShow() {
     this.init()
   },
-
+  onUnload() {
+    clearImmediate(this.timeId)
+    this.timeId = null
+  },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     async init() {
@@ -482,6 +489,42 @@ export default {
         })
       }, 2000)
     },
+    refreshWalletM() {
+      const that = this
+      console.log('refreshWalletM0:')
+      wxLogin().then(async res => {
+        const walletRes = await getAliWalletSignUrlApi({
+          siteCode: that.query.siteCode,
+          custAccount: that.query.custAccount,
+          authCode: res.authCode
+        })
+        console.log('refreshWalletM1:', walletRes)
+        if (walletRes && walletRes.result && walletRes.result.walletStatusOpened) {
+          console.log('refreshWalletM2:')
+          that.showNotCommonAplayAccount = false
+          that.showSiteAplayAccountWalletOpened = true
+          clearImmediate(that.timeId)
+          that.timeId = null
+        }
+      })
+    },
+    createCycleQueryWallet() {
+      console.log('createCycleQueryWallet:')
+      const that = this
+      clearImmediate(that.timeId)
+      let time = 59
+      this.clockTimeCount = time
+
+      that.timeId = setImmediate(() => {
+        that.refreshWalletM()
+        time -= 1
+        this.clockTimeCount = time
+        if (this.clockTimeCount <= 0) {
+          clearImmediate(that.timeId)
+          that.timeId = null
+        }
+      }, 1000)
+    },
     getAliWalletSignUrl() {
       console.log('-----getAliWalletSignUrl0')
       const that = this
@@ -523,7 +566,6 @@ export default {
           //   that.showNotCommonAplayAccount = true
           //   return
           // }
-
           that.showSiteAplayAccountWalletOpen = false
           that.showSiteAplayAccountWalletOpened = false
           that.showNotCommonAplayAccount = true
@@ -560,14 +602,17 @@ export default {
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
       // returnUrl: walletRes.result.withHoldSignUrl
+      // my.alert({
+      //   title: 'success',
+      //   content: JSON.stringify(result)
+      // })
       console.log('----toPaySignCenter:', walletRes)
+      const that = this
       my.paySignCenter({
         signStr: walletRes.result.walletSignUrl,
         success: result => {
-          // my.alert({
-          //   title: 'success',
-          //   content: JSON.stringify(result)
-          // })
+          that.showCycleQueryWallet = true
+          that.createCycleQueryWallet()
           switch (result.resultStatus) {
             case '7000':
               showTip('开通成功！', '', 2000)
@@ -580,10 +625,8 @@ export default {
           }
         },
         fail: err => {
-          // my.alert({
-          //   title: 'failed',
-          //   content: JSON.stringify(err)
-          // })
+          that.showCycleQueryWallet = true
+          that.createCycleQueryWallet()
           showTip('开通失败，请重试！', '', 2000)
         }
       })
@@ -594,6 +637,14 @@ export default {
 <style lang="scss">
 .loadingwrap {
   width: 100%;
+  .refreshWallet {
+    width: 200rpx;
+    height: 88rpx;
+    border-radius: 44rpx;
+    background: #006aff;
+    margin-top: 8rpx;
+    margin: 0 auto;
+  }
   .loading {
     // position: absolute;
     // left: 50%;

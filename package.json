@@ -1,6 +1,6 @@
 {
   "name": "my-project",
-  "version": "3.1249.0",
+  "version": "3.1288.0",
   "private": true,
   "scripts": {
     "postinstall": "node ./build/generate/modules-package.js",
