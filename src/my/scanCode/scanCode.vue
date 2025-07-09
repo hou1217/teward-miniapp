@@ -552,13 +552,14 @@ export default {
           }
           console.log('---getAliWalletSignUrl7')
           that.showNotCommonAplayAccount = false
-          if (that.isHasOpen) {
-            that.showSiteAplayAccountWalletOpened = true
-            that.showSiteAplayAccountWalletOpen = false
-          } else {
-            that.showSiteAplayAccountWalletOpened = false
-            that.showSiteAplayAccountWalletOpen = true
-          }
+          that.showSiteAplayAccountWalletOpened = true
+          // if (that.isHasOpen) {
+          //   that.showSiteAplayAccountWalletOpened = true
+          //   that.showSiteAplayAccountWalletOpen = false
+          // } else {
+          //   that.showSiteAplayAccountWalletOpened = false
+          //   that.showSiteAplayAccountWalletOpen = true
+          // }
         } else {
           // if (walletRes.statusCode === 132 || walletRes.statusCode === '132') {
           //   that.showNotCommonAplayAccount = true
@@ -583,6 +584,8 @@ export default {
         } else if (walletRes.result.walletStatus === '02') {
           // 已开通钱包 && 未开通代扣、 未开通钱包 &&  已开通代扣（非常规场景）
           this.toPaySignCenter(walletRes)
+        } else if (walletRes.result.walletStatus === '03') {
+          this.showCycleQueryWallet = true
         }
       }
       return checked
