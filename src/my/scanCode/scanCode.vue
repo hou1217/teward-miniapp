@@ -501,6 +501,7 @@ export default {
           console.log('refreshWalletM2:')
           that.showNotCommonAplayAccount = false
           that.showSiteAplayAccountWalletOpened = true
+          that.showCycleQueryWallet = false
           clearInterval(that.timeId)
           that.timeId = null
         }
@@ -526,6 +527,7 @@ export default {
     getAliWalletSignUrl() {
       console.log('-----getAliWalletSignUrl0')
       const that = this
+      if (that.showCycleQueryWallet) return
       that.showSiteAplayAccountWalletOpened = false
       that.showSiteAplayAccountWalletOpen = false
       that.showNotCommonAplayAccount = false
@@ -612,11 +614,11 @@ export default {
       my.paySignCenter({
         signStr: walletRes.result.walletSignUrl,
         success: result => {
-          that.showCycleQueryWallet = true
-          that.createCycleQueryWallet()
           switch (result.resultStatus) {
             case '7000':
               showTip('开通成功！', '', 2000)
+              that.showCycleQueryWallet = true
+              that.createCycleQueryWallet()
               break
             case '6001':
             case '6002':
@@ -626,7 +628,6 @@ export default {
           }
         },
         fail: err => {
-          // that.showCycleQueryWallet = true
           that.createCycleQueryWallet()
           showTip('开通失败，请重试！', '', 2000)
         }
