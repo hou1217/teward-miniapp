@@ -1,35 +1,35 @@
 <template>
   <block>
     <view v-if="isOnSendCode" class="container">
-      <view class="orderToBusTitle">
-        <!-- <view class="grayCircle"></view> -->
-        <image :src="avatarUrl" class="grayCircle" />
-        <text class="title">{{ inviter }} 邀请您填写订单信息</text>
-      </view>
-      <view v-if="sendCodeAddress" class="sendAddress addressBox">
-        <view class="circleText" style="background: #0659EE">寄</view>
-        <view v-if="!sendAddress.sendAddress" class="addressMes noMes" @tap="addSendAddress">
-          <view class="adresstitle">填写寄件地址</view>
-          <view class="adressplace">点击输入/粘贴地址填写</view>
+      <view class="headerwap">
+        <view class="orderToBusTitle">
+          <image :src="avatarUrl" class="grayCircle" />
+          <text class="title">{{ inviter }} 邀请您填写订单信息</text>
         </view>
-        <view v-else class="addressMes hasMes" @tap="editSendAddress">
-          <view v-if="sendAddress.sendName" class="name ellipsis-1"
-            ><text class="usernamed">{{ sendAddress.sendName }}</text
-            >{{ sendAddress.sendMobile }}</view
-          >
-          <view v-else class="name ellipsis-1"><text class="usernamed">填写寄件人</text></view>
-          <view class="ellipsis-2" style="margin-top: 14rpx"
-            >{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry
-            }}{{ sendAddress.sendAddress }}</view
-          >
+        <view v-if="sendCodeAddress" class="sendAddress addressBox">
+          <view class="circleText sendicon"></view>
+          <view v-if="!sendAddress.sendAddress" class="addressMes noMes" @tap="addSendAddress">
+            <view class="adresstitle">填写寄件地址</view>
+            <view class="adressplace">点击输入/粘贴地址填写</view>
+          </view>
+          <view v-else class="addressMes hasMes" @tap="editSendAddress">
+            <view v-if="sendAddress.sendName" class="name ellipsis-1"
+              ><text class="usernamed">{{ sendAddress.sendName }}</text
+              >{{ sendAddress.sendMobile }}</view
+            >
+            <view v-else class="name ellipsis-1"><text class="usernamed">填写寄件人</text></view>
+            <view class="ellipsis-2" style="margin-top: 14rpx"
+              >{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry
+              }}{{ sendAddress.sendAddress }}</view
+            >
+          </view>
+          <view class="y-line"></view>
+          <text class="opt" :class="downOrderType === 1 && 'disable'" @tap="toSendAddressBook">地址簿</text>
         </view>
-        <view class="y-line"></view>
-        <text class="opt" :class="downOrderType === 1 && 'disable'" @tap="toSendAddressBook">地址簿</text>
       </view>
-
       <view v-if="receive.length <= 0" class="receiveAddress addressBox">
         <view class="orderRow">
-          <view class="circleText" style="background: #ff8a00">收</view>
+          <view class="circleText receiveicon"></view>
           <view class="addressMes" @tap="addReceiveAddress">
             <view class="adresstitle">填写收件地址</view>
             <view class="adressplace">点击输入/粘贴地址填写</view>
@@ -61,7 +61,7 @@
         <view class="addresslist">
           <view v-for="(item, index) in receive" :key="index" class="receiveAddress addressBox">
             <view class="orderRow">
-              <view class="circleText" style="background: #ff8a00">收</view>
+              <view class="circleText receiveicon"></view>
               <view class="addressMes hasMes" @tap="editReceiveAddress(index)">
                 <view class="name ellipsis-1"
                   ><text class="usernamed">{{ item.name }}</text
@@ -157,10 +157,17 @@
         </view>
         <view class="bottom-list">
           <text v-if="action !== 'c_port'" class="myOrder" @click="onGoMyOrder">我的订单</text>
-          <button v-if="!isSetPrint" class="imediateOrder" @tap="addSendingCodeOrder(false)">
+          <button
+            v-if="!isSetPrint"
+            class="imediateOrder"
+            :class="{ bigbtn: action === 'c_port' }"
+            @tap="addSendingCodeOrder(false)"
+          >
             立即下单 ({{ orderNum }})
           </button>
-          <button v-else class="imediateOrder" @tap="submitToPrint">立即下单并打印 （{{ orderNum }}）</button>
+          <button v-else class="imediateOrder" :class="{ bigbtn: action === 'c_port' }" @tap="submitToPrint">
+            立即下单并打印 （{{ orderNum }}）
+          </button>
         </view>
       </view>
     </view>
@@ -403,7 +410,7 @@ export default {
       if (this.receive && this.receive.length > 0) {
         this.receive.forEach(item => {
           console.log('item.goodsInfo.packageCount===', item.goodsInfo.packageCount)
-          num += item.goodsInfo.packageCount
+          num = Number(num) + Number(item.goodsInfo.packageCount)
         })
       }
       this.orderNum = num
@@ -1235,7 +1242,7 @@ export default {
           buyerMessage: remark,
           count: goods.packageCount,
           parcelWeight: goods.weight,
-          weight: 1,
+          weight: goods.weight,
           goodsList: [
             {
               name: goods.goodsType,
@@ -1484,16 +1491,26 @@ export default {
 </script>
 <style lang="scss">
 .container {
-  padding-bottom: 220rpx;
+  padding: 20rpx 0 220rpx 0;
+}
+.headerwap {
+  width: 710rpx;
+  background: #e7f3ff;
+  box-sizing: border-box;
+  border: 2px solid #ffffff;
+  border-radius: 24rpx;
+  margin: 0 auto;
+  margin-bottom: 20rpx;
 }
 .orderToBusTitle {
   box-sizing: border-box;
-  width: 750rpx;
+  width: 100%;
   margin: 20rpx 0 20rpx;
   padding: 0 30rpx;
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .popup {
@@ -1562,7 +1579,6 @@ export default {
   min-height: 156rpx;
   border-radius: 10rpx;
   background-color: #fff;
-  border: 1rpx solid #e6e6e6;
   margin: 0 auto;
   padding: 36rpx 28rpx 24rpx;
   border-radius: 24rpx;
@@ -1575,7 +1591,8 @@ export default {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  margin-bottom: 20rpx;
+  background: #ffffff;
+  border: 0;
 }
 
 .orderRow {
@@ -1586,16 +1603,24 @@ export default {
 }
 
 .circleText {
-  width: 46rpx;
-  height: 46rpx;
-  border-radius: 8rpx;
+  width: 44rpx;
+  height: 44rpx;
   color: #ffffff;
   font-size: 24rpx;
   text-align: center;
-  line-height: 46rpx;
+  &.sendicon {
+    background: url('https://fscdn.zto.com/cloudm/dfs1407360564386406401/226e196a83ef4487acfc3aafb0c04335.png') 50% 50%
+      no-repeat;
+    background-size: 100% 100%;
+  }
+  &.receiveicon {
+    background: url('https://fscdn.zto.com/cloudm/dfs1407360564386406401/4a2d3ec2a4954c6c86a82d1c7b0fb3d0.png') 50% 50%
+      no-repeat;
+    background-size: 100% 100%;
+  }
 }
 .addressMes {
-  width: 510rpx;
+  width: 450rpx;
   margin-left: 18rpx;
   font-size: 30rpx;
   color: #999999;
@@ -1786,9 +1811,12 @@ export default {
   height: 88rpx;
   line-height: 88rpx;
   color: #ffffff;
-  background-color: #0659ee;
+  background-color: #2989ff;
   border-radius: 44rpx;
   font-size: 32rpx;
+  &.bigbtn {
+    width: 100%;
+  }
 }
 .myOrder {
   display: inline-block;
