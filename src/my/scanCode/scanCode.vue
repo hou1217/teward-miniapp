@@ -626,7 +626,7 @@ export default {
           }
         },
         fail: err => {
-          that.showCycleQueryWallet = true
+          // that.showCycleQueryWallet = true
           that.createCycleQueryWallet()
           showTip('开通失败，请重试！', '', 2000)
         }
