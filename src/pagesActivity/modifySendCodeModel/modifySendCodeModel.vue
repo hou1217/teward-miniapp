@@ -169,8 +169,13 @@ import {
   generateSendingCodeByTemplateApi,
   updateSendingCodeApi
 } from '@/api/optimize/optimize'
+import { canSupportTwoHourOrderApi } from '@/api/billActivity/activityApi'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
+const TYPE_ENUMS = {
+  DAILY: 1, // 当日取
+  REGULAR: 2 // 定时取
+}
 export default {
   name: 'AddModel',
   components: { region, iIcon },
@@ -182,12 +187,12 @@ export default {
         {
           title: '当日取',
           info: '下单后业务员联系您预约取件时间',
-          value: 1
+          value: TYPE_ENUMS.DAILY
         },
         {
           title: '定时取',
           info: '客户下单后最近2小时取件',
-          value: 2
+          value: TYPE_ENUMS.REGULAR
         }
       ],
       pickupOptionDateType: 1,
@@ -224,7 +229,9 @@ export default {
       isFirstSure: true,
       wxUser: {},
       encryptId: null,
-      setStatus: false
+      setStatus: false,
+      timeRangeList: [],
+      statusCode: 200
     }
   },
   computed: {
@@ -247,7 +254,15 @@ export default {
       return `noResult`
     }
   },
-  watch: {},
+  watch: {
+    modifyForm: {
+      handler(val) {
+        this.canSupportTwoHourOrder()
+      },
+      immediate: true,
+      deep: true
+    }
+  },
   onLoad(options) {
     this.geOptions()
 
@@ -268,6 +283,7 @@ export default {
       return
     }
     this.setNaviTitle()
+    this.canSupportTwoHourOrder()
     setTimeout(() => {
       this.downOrderType = this.inDiscountBillActivity ? 1 : 2
     }, 400)
@@ -304,6 +320,23 @@ export default {
       }
     },
     onSelectpickupOptionDateType(item) {
+      const { address, province, city, district } = this.modifyForm
+      if (!address && !province && !city && !district) {
+        showTip('请先输入寄件地址', '', 2000)
+        return
+      }
+      if (
+        item.value === TYPE_ENUMS.REGULAR &&
+        this.timeRangeList.length <= 0 &&
+        ['902', 902].includes(this.statusCode)
+      ) {
+        showTip('当前地址暂不支持定时取服务，请选用当日取服务', '', 2000)
+        return
+      }
+      if (item.value === TYPE_ENUMS.REGULAR && this.timeRangeList.length <= 0) {
+        showTip('当前地址暂不支持定时取业务', '', 2000)
+        return
+      }
       this.schedulePickUpTimeRangeType = item.value
     },
     // 获取极速理赔是否可支持
@@ -603,6 +636,37 @@ export default {
         url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=11&address=${encodeURIComponent(
           JSON.stringify(this.modifyForm)
         )}`
+      })
+    },
+    canSupportTwoHourOrder() {
+      if (!this.modifyForm.province || !this.modifyForm.city || !this.modifyForm.district || !this.modifyForm.address)
+        return
+      const send = {
+        name: this.modifyForm.name || '',
+        phone: this.modifyForm.phone || '',
+        address: this.modifyForm.address || '',
+        province: this.modifyForm.province || '',
+        city: this.modifyForm.city || '',
+        district: this.modifyForm.district || ''
+      }
+      canSupportTwoHourOrderApi({
+        receiveList: [],
+        sender: send
+      }).then(res => {
+        this.statusCode = res.statusCode || 200
+        if (res.status) {
+          const result = res.result || {}
+          this.timeRangeList = result.twoHourRangeList || []
+          if (this.schedulePickUpTimeRangeType === 2 && this.timeRangeList.length <= 0) {
+            this.schedulePickUpTimeRangeType = 1
+          }
+        } else {
+          this.timeRangeList = []
+          this.schedulePickUpTimeRangeType = 1
+          if (res && !['902', 902].includes(res.statusCode)) {
+            showTip(res.message || '网络异常，请稍后重试！', '', 2000)
+          }
+        }
       })
     },
     submitBtn: debounce(async function(e) {
