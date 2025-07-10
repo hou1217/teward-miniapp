@@ -35,7 +35,7 @@
 </template>
 
 <script>
-import sheetItem from '../sheetItem'
+import sheetItem from '../sheetItem.vue'
 
 export default {
   components: { sheetItem },

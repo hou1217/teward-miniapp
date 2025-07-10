@@ -8,9 +8,6 @@
       @handleSearch="searchEvent"
       @input="changeSearch"
     ></search-time-filter>
-    <View class="haokuaiView">
-      <zto-hao-kuai ref="hkBannerRef"></zto-hao-kuai>
-    </View>
     <print
       id="printing"
       ref="printing"
@@ -67,7 +64,6 @@ import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop.vue'
-import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
 const today = new Date()
@@ -79,8 +75,7 @@ export default {
     searchTimeFilter,
     empty,
     print,
-    moreOperations,
-    ztoHaoKuai
+    moreOperations
   },
   data() {
     return {
@@ -164,7 +159,6 @@ export default {
     }
 
     app.globalData.tabbarIndex = 2
-    this.$refs.hkBannerRef.query()
     this.getOpenPrivacyService()
   },
   /**
