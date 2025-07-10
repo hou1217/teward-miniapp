@@ -31,6 +31,7 @@
 
 <script>
 import sheetItemProxy from './sheetItemProxy'
+
 export default {
   name: 'proxySheetList',
   components: { sheetItemProxy },

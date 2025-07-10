@@ -52,8 +52,8 @@
       </cover-view>
     </view>
     <view
-      class="custom-modal"
       v-if="!isFirstLoad"
+      class="custom-modal"
      
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     >
@@ -226,10 +226,10 @@ import audioPlayer from './components/audio-player'
 import searchOrderModal from './components/searchOrderModal.vue'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import goodListModal from './components/goodListModal.vue'
-import AgreeRefund from '@/components/returnScan/agree-refund.vue'
-import RemarkInfo from '@/components/returnScan/remark-info.vue'
-import RejectRefund from '@/components/returnScan/reject-refund.vue'
-import FailedList from '@/components/returnScan/failed-list.vue'
+import AgreeRefund from '@/my/components/returnScan/agree-refund.vue'
+import RemarkInfo from '@/my/components/returnScan/remark-info.vue'
+import RejectRefund from '@/my/components/returnScan/reject-refund.vue'
+import FailedList from '@/my/components/returnScan/failed-list.vue'
 import OperatePop from './components/operate-pop.vue'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 

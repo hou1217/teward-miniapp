@@ -343,12 +343,12 @@ import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { PAY_TYPE, PAY_TYPE_CHANNEL, PAY_TYPE_CHANNEL_OBJ } from '@/constants/constants'
-import price from '../components/price/price'
-import loginHint from '../components/loginHint'
-import agreement from '../components/agreement'
-import sheetListByMobile from '../components/sheetListByMobile'
-import mobileVerification from '../components/mobileVerification'
-import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
+import price from '@/components/buysheet/price/price'
+import loginHint from '@/components/buysheet/loginHint'
+import agreement from '@/components/buysheet/agreement'
+import sheetListByMobile from '@/components/buysheet/sheetListByMobile'
+import mobileVerification from '@/components/buysheet/mobileVerification'
+import settlementModeConfirm from '@/components/buysheet/settlementModeConfirm/settlementModeConfirm'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { showTip, isMobile, debounce } from '@/utils/util'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
@@ -2055,5 +2055,5 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import './createOrder.scss';
+@import 'createOrder';
 </style>
