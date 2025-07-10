@@ -13,17 +13,22 @@ function getLocalSkinData() {
   }
 }
 export const MUTATION_TYPES = {
-  SET_SKIN_DATA: 'set_skin_data'
+  SET_SKIN_DATA: 'set_skin_data',
+  SET_CHALLENGE_DATA: 'SET_CHALLENGE_DATA'
 }
 const basicInfo = {
   state: {
-    set_skin_data: getLocalSkinData()
+    set_skin_data: getLocalSkinData(),
+    challengeData: ''
   },
   getters: {},
 
   mutations: {
     [MUTATION_TYPES.SET_SKIN_DATA]: (state, params) => {
       state.set_skin_data = params
+    },
+    [MUTATION_TYPES.SET_CHALLENGE_DATA]: (state, params) => {
+      state.challengeData = params
     }
   },
 
