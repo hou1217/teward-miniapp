@@ -726,13 +726,7 @@ export default {
         return false
       }
       const contractSubjectLists = mulPayPrice.map(item => item.contractSubjectList || [])
-      // 先对第一个子数组排序，作为基准
-      const sortedFirst = [...contractSubjectLists[0]].sort()
-      // 检查所有子数组排序后是否与基准一致
-      const isAllSameElements = contractSubjectLists.every(subArr => {
-        const sortedSub = [...subArr].sort()
-        return JSON.stringify(sortedSub) === JSON.stringify(sortedFirst)
-      })
+      const isAllSameElements = this.areAllSubarraysEqual(contractSubjectLists)
       return isAllSameElements
     },
     // 深度比较两个对象是否相同（顺序无关）
