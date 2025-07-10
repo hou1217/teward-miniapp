@@ -20,3 +20,21 @@ export const settlementStatusArray = [
     selected: false
   }
 ]
+
+export const settlementTypeArray = [
+  {
+    name: '全部',
+    channel: -1,
+    selected: true
+  },
+  {
+    name: '优惠寄运费',
+    channel: 1,
+    selected: false
+  },
+  {
+    name: '优惠寄拦截费',
+    channel: 2,
+    selected: false
+  }
+]

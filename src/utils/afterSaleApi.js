@@ -130,3 +130,8 @@ export const getUploadTokenApi = params => {
 export const parseQualification = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/parseQualification`, { data: params }, '1')
 }
+
+// 查询优惠寄拦截工单报价
+export const queryHeadquarterInterceptPriceApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/queryHeadquarterInterceptPrice`, { data: params }, '1')
+}

@@ -42,7 +42,7 @@
         <span class="value">{{ billData.collectionDate || '' }}</span>
       </view>
       <view class="item-view">
-        <view class="label" style="color: red"> 预冻结运费：</view>
+        <view class="label" style="color: red">{{ billData.interceptStatus ? '预冻结拦截费：' : '预冻结运费' }}</view>
         <span class="value redTxt" @tap="showDetail"
           >¥{{ billData.frozenAmount }}
           <img
@@ -58,7 +58,7 @@
       <view class="boldTxt item-view">结算信息</view>
       <view class="item-view">
         <view class="label">结算重量：</view>
-        <span calss="value">{{ billData.settlementWeight }}KG</span>
+        <span calss="value">{{ billData.settlementWeight != null ? billData.settlementWeight : '--' }}KG</span>
       </view>
       <view class="item-view">
         <view class="label">结算报价：</view>
@@ -122,7 +122,9 @@ export default {
   },
   methods: {
     showDetail() {
-      this.$refs.customRef.show('根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补')
+      this.$refs.customRef.show(
+        '预冻结运费：根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补\n预冻结拦截费：根据节点进行预冻结，拦截完结后解冻金额，并真实扣款'
+      )
       // uni.showToast({
       //   title: '根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补',
       //   icon: 'none',

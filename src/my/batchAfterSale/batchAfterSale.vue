@@ -19,27 +19,41 @@
       <view v-else class="submitbtn cannotSubmit">提交</view>
     </view>
     <process ref="process" :showPropcess="showPropcess"></process>
+    <intercept-modal
+      :visible="interceptModalVisible"
+      :price="totalPrice"
+      @onClose="onInterCeptClose"
+      @onConfirm="onInterModalConfirm"
+    ></intercept-modal>
   </view>
 </template>
 
 <script>
-import { robotRecognizeMessageApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import { robotRecognizeMessageApi, createWorkOrderApi, queryHeadquarterInterceptPriceApi } from '@/utils/afterSaleApi'
 import { debounce } from '../../utils/util'
 import Process from './process'
+import { accAdd, accSub } from '@/utils/math'
+import { interceptModal } from './interceptModal.vue'
 
 export default {
   name: 'batchAfterSale',
   components: {
-    Process
+    Process,
+    interceptModal
   },
   data() {
     return {
+      interceptModalVisible: false,
       analysisText: undefined,
       orderNoList: [],
       successList: [],
       faildList: [],
       createNum: 0,
-      showPropcess: false
+      totalPrice: 0,
+      showPropcess: false,
+      freightMoney: 0,
+      priceList: [],
+      firstPrice: 0
     }
   },
   onShow() {
@@ -53,6 +67,48 @@ export default {
     },
     onProcess(cur, total) {
       this.$refs.process.onProcess(cur, total)
+    },
+    onInterCeptClose() {
+      this.interceptModalVisible = false
+      this.totalPrice = 0
+      this.freightMoney = 0
+      this.priceList = []
+      this.firstPrice = 0
+    },
+    needIntercept(orderNoList) {
+      // 使用 map 方法遍历 orderNoList，为每个运单号创建一个请求 Promise
+      const billCodeList = orderNoList.map(item => item.billCode)
+      let res = null
+      try {
+        // 调用接口获取拦截价格信息
+        res = queryHeadquarterInterceptPriceApi({ billCodeList })
+      } catch (error) {
+        // 处理请求过程中的错误
+        console.error('拦截价格查询请求出错:', error)
+        throw error
+      }
+      return res
+    },
+    onInterModalConfirm() {
+      this.interceptModalVisible = false
+      if (this.freightMoney == 0 || this.firstPrice > 1) {
+        uni.showModal({
+          title: '"管家钱包-预充运费"余额不足',
+          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才能打单发货。',
+          cancelText: '取消',
+          confirmText: '立即充值',
+          confirmColor: '#0659EE',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: '/pagesActivity/freightRecharge/index'
+              })
+            }
+          }
+        })
+        return
+      }
+      this.createon()
     },
     // 解析运单号
     robotRecognizeMessage: debounce(async function() {
@@ -73,6 +129,40 @@ export default {
             }
             this.orderNoList = result
             this.createNum = 0
+            const isIntercept = result.filter(
+              item =>
+                item.orderTypeCode === 'return_to_net_code' ||
+                item.orderTypeCode === 'return_to_sender' ||
+                item.orderTypeCode === 'edit_delivery_address'
+            )
+            if (isIntercept && isIntercept.length) {
+              const interceptRes = await this.needIntercept(isIntercept)
+
+              if (interceptRes.status && interceptRes.result) {
+                that.interceptModalVisible = true
+                that.freightMoney = interceptRes.result.freightMoney || 0
+                that.priceList = interceptRes.result.priceList || []
+                that.firstPrice =
+                  interceptRes.result.priceList && interceptRes.result.priceList[0]
+                    ? Number(interceptRes.result.priceList[0]?.price)
+                    : 0
+                that.totalPrice = that.priceList.reduce(
+                  (accumulator, currentValue) => {
+                    return accAdd(accumulator.price, currentValue.price)
+                  },
+                  { price: 0 }
+                )
+                console.log(
+                  '密密麻麻密密麻麻密密麻麻吗====>',
+
+                  that.totalPrice,
+                  that.priceList,
+                  that.firstPrice
+                )
+
+                return
+              }
+            }
             that.createon()
           } else {
             uni.showToast({
