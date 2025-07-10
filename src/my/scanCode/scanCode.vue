@@ -5,13 +5,6 @@
       <view
         v-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpened"
         class="loadingtext"
-        >当前支付宝账号已开通过钱包，请勿重复开通</view
-      >
-      <view
-        v-else-if="
-          query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showSiteAplayAccountWalletOpen
-        "
-        class="loadingtext"
         >网点钱包开通成功，请至神州面单报价设置-收款账号设置页面，开启直链充值并设置充值模式</view
       >
       <view
@@ -19,6 +12,12 @@
         class="loadingtext"
         >当前支付宝账号与网点维护的支付宝收款账号不同，请使用审核通过的支付宝账号扫码开通钱包</view
       >
+      <view
+        v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source) && showCycleQueryWallet"
+        class="loadingtext"
+        ><p>正在获取支付宝开通状态，请刷新页面获取最新结果</p>
+        <view class="refreshWallet" @tap="refreshWalletM">刷新</view>
+      </view>
       <view v-else-if="query && ['shenzhou', 'sms', 'userRemindSms'].includes(query.source)" class="loadingtext"></view>
       <view v-else class="loadingtext">随充随用，面单余额实时到账</view>
     </view>
@@ -62,7 +61,10 @@ export default {
       showNotCommonAplayAccount: false,
       showSiteAplayAccountWalletOpen: false,
       showSiteAplayAccountWalletOpened: false,
-      isHasOpen: true
+      isHasOpen: true,
+      showCycleQueryWallet: false,
+      timeId: '',
+      clockTimeCount: 59
     }
   },
   onLoad(query) {
@@ -153,7 +155,10 @@ export default {
   onShow() {
     this.init()
   },
-
+  onUnload() {
+    clearInterval(this.timeId)
+    this.timeId = null
+  },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     async init() {
@@ -482,9 +487,47 @@ export default {
         })
       }, 2000)
     },
+    refreshWalletM() {
+      const that = this
+      console.log('refreshWalletM0:')
+      wxLogin().then(async res => {
+        const walletRes = await getAliWalletSignUrlApi({
+          siteCode: that.query.siteCode,
+          custAccount: that.query.custAccount,
+          authCode: res.authCode
+        })
+        console.log('refreshWalletM1:', walletRes)
+        if (walletRes && walletRes.result && walletRes.result.walletStatusOpened) {
+          console.log('refreshWalletM2:')
+          that.showNotCommonAplayAccount = false
+          that.showSiteAplayAccountWalletOpened = true
+          that.showCycleQueryWallet = false
+          clearInterval(that.timeId)
+          that.timeId = null
+        }
+      })
+    },
+    createCycleQueryWallet() {
+      console.log('createCycleQueryWallet:')
+      const that = this
+      clearInterval(that.timeId)
+      let time = 59
+      this.clockTimeCount = time
+
+      that.timeId = setImmediate(() => {
+        that.refreshWalletM()
+        time -= 1
+        this.clockTimeCount = time
+        if (this.clockTimeCount <= 0) {
+          clearInterval(that.timeId)
+          that.timeId = null
+        }
+      }, 1000)
+    },
     getAliWalletSignUrl() {
       console.log('-----getAliWalletSignUrl0')
       const that = this
+      if (that.showCycleQueryWallet) return
       that.showSiteAplayAccountWalletOpened = false
       that.showSiteAplayAccountWalletOpen = false
       that.showNotCommonAplayAccount = false
@@ -511,19 +554,19 @@ export default {
           }
           console.log('---getAliWalletSignUrl7')
           that.showNotCommonAplayAccount = false
-          if (that.isHasOpen) {
-            that.showSiteAplayAccountWalletOpened = true
-            that.showSiteAplayAccountWalletOpen = false
-          } else {
-            that.showSiteAplayAccountWalletOpened = false
-            that.showSiteAplayAccountWalletOpen = true
-          }
+          that.showSiteAplayAccountWalletOpened = true
+          // if (that.isHasOpen) {
+          //   that.showSiteAplayAccountWalletOpened = true
+          //   that.showSiteAplayAccountWalletOpen = false
+          // } else {
+          //   that.showSiteAplayAccountWalletOpened = false
+          //   that.showSiteAplayAccountWalletOpen = true
+          // }
         } else {
           // if (walletRes.statusCode === 132 || walletRes.statusCode === '132') {
           //   that.showNotCommonAplayAccount = true
           //   return
           // }
-
           that.showSiteAplayAccountWalletOpen = false
           that.showSiteAplayAccountWalletOpened = false
           that.showNotCommonAplayAccount = true
@@ -543,6 +586,8 @@ export default {
         } else if (walletRes.result.walletStatus === '02') {
           // 已开通钱包 && 未开通代扣、 未开通钱包 &&  已开通代扣（非常规场景）
           this.toPaySignCenter(walletRes)
+        } else if (walletRes.result.walletStatus === '03') {
+          this.showCycleQueryWallet = true
         }
       }
       return checked
@@ -560,17 +605,20 @@ export default {
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
       // returnUrl: walletRes.result.withHoldSignUrl
+      // my.alert({
+      //   title: 'success',
+      //   content: JSON.stringify(result)
+      // })
       console.log('----toPaySignCenter:', walletRes)
+      const that = this
       my.paySignCenter({
         signStr: walletRes.result.walletSignUrl,
         success: result => {
-          // my.alert({
-          //   title: 'success',
-          //   content: JSON.stringify(result)
-          // })
           switch (result.resultStatus) {
             case '7000':
               showTip('开通成功！', '', 2000)
+              that.showCycleQueryWallet = true
+              that.createCycleQueryWallet()
               break
             case '6001':
             case '6002':
@@ -580,10 +628,7 @@ export default {
           }
         },
         fail: err => {
-          // my.alert({
-          //   title: 'failed',
-          //   content: JSON.stringify(err)
-          // })
+          that.createCycleQueryWallet()
           showTip('开通失败，请重试！', '', 2000)
         }
       })
@@ -594,6 +639,18 @@ export default {
 <style lang="scss">
 .loadingwrap {
   width: 100%;
+  .refreshWallet {
+    width: 200rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 44rpx;
+    background: #006aff;
+    margin: 0 auto;
+    text-align: center;
+    margin-top: 16rpx;
+  }
   .loading {
     // position: absolute;
     // left: 50%;
