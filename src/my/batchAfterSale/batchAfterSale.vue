@@ -68,23 +68,19 @@ export default {
     onProcess(cur, total) {
       this.$refs.process.onProcess(cur, total)
     },
-    async needIntercept(orderNoList) {
+    needIntercept(orderNoList) {
       // 使用 map 方法遍历 orderNoList，为每个运单号创建一个请求 Promise
-      const requests = orderNoList.map(billCode => {
-        // 调用接口获取拦截价格信息
-        return queryHeadquarterInterceptPriceApi({ billCode })
-      })
-
-      // 使用 Promise.all 等待所有请求完成
+      const billCodeList = orderNoList.map(item => item.billCode)
+      let res = null
       try {
-        const results = await Promise.all(requests)
-        // 所有接口请求完成，返回结果
-        return results
+        // 调用接口获取拦截价格信息
+        res = queryHeadquarterInterceptPriceApi({ billCodeList })
       } catch (error) {
         // 处理请求过程中的错误
         console.error('拦截价格查询请求出错:', error)
         throw error
       }
+      return res
     },
     onInterModalConfirm() {
       this.interceptModalVisible = false
@@ -116,34 +112,29 @@ export default {
                 item.orderTypeCode === 'edit_delivery_address'
             )
             if (isIntercept && isIntercept.length) {
-              let totalPrice = 0
               let freightMoney = 0
-              let firstPrice = 0
-              const interceptRes = await this.needIntercept(result)
-              if (interceptRes && interceptRes.length > 0) {
-                interceptRes.forEach((ele, index) => {
-                  if (ele.status && ele.result) {
-                    if (index === 0) {
-                      firstPrice = ele.result.price
-                    }
-                    totalPrice = accAdd(totalPrice, ele.result.price)
-                    freightMoney = ele.result.freightMoney || 0
-                  }
-                })
+              let priceList = []
+              const interceptRes = await this.needIntercept(isIntercept)
+              console.log('密密麻麻密密麻麻密密麻麻吗====>', interceptRes)
+              if (interceptRes.status && interceptRes.result) {
+                freightMoney = interceptRes.result.freightMoney || 0
+                priceList = interceptRes.result.priceList || []
               }
-              if (freightMoney === 0 || firstPrice > freightMoney) {
+              this.totalPrice = priceList.reduce((accumulator, currentValue) => {
+                return accAdd(accumulator, currentValue)
+              }, 0)
+              if (freightMoney === 0 || (priceList && priceList[0] && priceList[0] > freightMoney)) {
                 this.interceptModalVisible = true
-                this.totalPrice = totalPrice
                 return
               }
             }
-            console.log('interceptRes====>', interceptRes)
             that.createon()
+          } else {
+            uni.showToast({
+              title: '没有识别到有效运单号',
+              icon: 'none'
+            })
           }
-          uni.showToast({
-            title: '没有识别到有效运单号',
-            icon: 'none'
-          })
         } else {
           uni.showToast({
             title: message,
