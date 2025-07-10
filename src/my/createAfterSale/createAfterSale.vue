@@ -101,6 +101,12 @@
         </view>
       </view>
     </zto-dialog>
+    <intercept-modal
+      :visible="interceptModalVisible"
+      :price="price"
+      @onClose="interceptModalVisible = false"
+      @onConfirm="onInterModalConfirm"
+    ></intercept-modal>
   </view>
 </template>
 
@@ -117,7 +123,8 @@ import {
   getMerchantEnumMapApi,
   createWorkOrderApi,
   checkMerchantBillCodeWithBillInfoApi,
-  validPhoneApi
+  validPhoneApi,
+  queryHeadquarterInterceptPriceApi
 } from '@/utils/afterSaleApi'
 import {
   returnType,
@@ -133,6 +140,7 @@ import {
   get_pick_up_code,
   holidayTimes
 } from './orderTypeMap'
+import interceptModal from '@/my/batchAfterSale/interceptModal.vue'
 
 const app = getApp()
 export default {
@@ -141,7 +149,8 @@ export default {
     ChangeAdressOrPhone,
     DamagedAndLost,
     Reback,
-    Press
+    Press,
+    interceptModal
   },
   mixins: [yearActivitySwitch],
   data() {
@@ -174,7 +183,13 @@ export default {
       ],
       contentTips: '',
       isDamagedAndLostFocus: false,
-      grayForFastClaimValid: false
+      grayForFastClaimValid: false,
+      interceptModalVisible: false,
+      confirmParams: {},
+      price: 0,
+      freightMoney: 0,
+      grayForHeadquarterIntercept:
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
     }
   },
   computed: {
@@ -263,12 +278,17 @@ export default {
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
       const { billCode, description } = this.$refs.reback.subForm
-      this.haddleSubmit({
+      const params = {
         orderTypeParent,
         orderType,
         billCode,
         description: description || ''
-      })
+      }
+      if (this.grayForHeadquarterIntercept) {
+        this.queryHeadquarterInterceptPrice(params)
+        return
+      }
+      this.haddleSubmit(params)
     },
     submitPress() {
       const orderTypeParent = this.curOrderType
@@ -454,6 +474,10 @@ export default {
         // 修改类型为改地址，需要将省市区带给后端
         if (orderType === editChildren.edit_delivery_address.enumKey) {
           params = { ...params, newReceiverProvince, newReceiverCity, newReceiverCounty, newReceiverAddress }
+          if (this.grayForHeadquarterIntercept) {
+            this.queryHeadquarterInterceptPrice(params)
+            return
+          }
         }
         this.haddleSubmit(params)
       }
@@ -480,6 +504,27 @@ export default {
           })
       } else {
         func()
+      }
+    },
+    async queryHeadquarterInterceptPrice(params) {
+      try {
+        uni.showLoading({
+          title: '处理中...',
+          mask: true
+        })
+        const { result } = await queryHeadquarterInterceptPriceApi({ billCodeList: [params.billCode] })
+        uni.hideLoading()
+        const price = result?.priceList[0]?.price
+        if (price) {
+          this.interceptModalVisible = true
+          this.price = Number(price)
+          this.freightMoney = Number(result.freightMoney)
+          this.confirmParams = params
+        } else {
+          this.haddleSubmit(params)
+        }
+      } catch (e) {
+        uni.hideLoading()
       }
     },
     async haddleSubmit(params) {
@@ -777,6 +822,29 @@ export default {
       copyInfo('https://vip.zto.com').then(res => {
         uni.setStorageSync('clipboardSuccess', true)
       })
+    },
+    onInterModalConfirm() {
+      this.interceptModalVisible = false
+      if (this.price > this.freightMoney) {
+        uni.showModal({
+          title: '“管家钱包-预充运费”余额不足',
+          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+          cancelText: '取消',
+          confirmText: '立即充值',
+          cancelColor: '#999DA3',
+          confirmColor: '#006AFF',
+          success: res => {
+            if (res.confirm) {
+              // 跳转充值
+              uni.navigateTo({
+                url: '/pagesActivity/freightRecharge/index'
+              })
+            }
+          }
+        })
+      } else {
+        this.haddleSubmit(this.confirmParams)
+      }
     }
   }
 }
