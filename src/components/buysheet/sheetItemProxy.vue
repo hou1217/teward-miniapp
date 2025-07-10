@@ -36,7 +36,7 @@
             : '未设置'
         }}</view
       >
-      <view class="tags" v-if="!item.isDisabled">
+      <view v-if="!item.isDisabled" class="tags">
         <view style="color: #006aff;fontSize: 22rpx;background: #E6F0FF;borderRadius: 4rpx;">现结</view>
         <view
           v-if="item.salesmanName"
@@ -47,11 +47,11 @@
           >不分润</view
         >
       </view>
-      <view class="tags" v-else>
+      <view v-else class="tags">
         <span v-if="item.settlementMode === 'offlineMonthly'" style="color: #EB2A33;fontSize: 24rpx;"
           >线下结算的面单不可代客户充值</span
         >
-        <span style="color: #EB2A33;fontSize: 24rpx;" v-else>未设置报价的面单不可代客户充值</span>
+        <span v-else style="color: #EB2A33;fontSize: 24rpx;">未设置报价的面单不可代客户充值</span>
       </view>
     </view>
     <view class="proxy-left">

@@ -329,14 +329,14 @@ import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { PAY_TYPE, PAY_TYPE_CHANNEL, PAY_TYPE_CHANNEL_OBJ } from '@/constants/constants'
-import agreement from '../components/agreement'
-import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
+import agreement from '@/components/buysheet/agreement'
+import settlementModeConfirm from '@/components/buysheet/settlementModeConfirm/settlementModeConfirm'
 import { showTip, debounce } from '@/utils/util'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { wxLogin } from '@/utils/service'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import { toAppPay, getAlipayWallet, queryBalanceApi, electronicRechargeOrderDetailApi } from '@/api/buySheet/buySheet'
-import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge/index'
+import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge'
 // 配置信息
 const app = getApp()
 export default {
@@ -2021,5 +2021,5 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import './mulCreateOrder.scss';
+@import 'mulCreateOrder';
 </style>

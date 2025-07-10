@@ -4,10 +4,7 @@
       v-if="!(print && (lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))"
       class="content_box"
     >
-      <image
-        class="img"
-        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0535d9b7e7404ee295506a4c12fdca20.png"
-      ></image>
+      <image class="img" src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send.png"></image>
       <view class="content">
         <text class="name">{{ orderInfo.sendMan }}</text>
         <text class="mobile">{{ orderInfo.sendMobile ? orderInfo.sendMobile : orderInfo.sendPhone }}</text>
