@@ -576,7 +576,7 @@ export default {
                     // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
                     that.handlerMulPayPriceAndSheet(result, index, item)
                   } else {
-                    if (that.mulPayPrice.length && that.mulPayPrice.find(el => !el.contractSubject)) {
+                    if (mulPayPrice.length && mulPayPrice.find(el => !el.contractSubject)) {
                       that.titleTips = '市场部账号与普通电子面单'
                       that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                     } else {
@@ -723,7 +723,7 @@ export default {
     marketMainJudgeCommon(mulPayPrice) {
       const isFlag = mulPayPrice.find(el => !el.contractSubject)
       if (isFlag) {
-        return !!isFlag
+        return false
       }
       const contractSubjectLists = mulPayPrice.map(item => item.contractSubjectList || [])
       // 先对第一个子数组排序，作为基准
@@ -734,6 +734,25 @@ export default {
         return JSON.stringify(sortedSub) === JSON.stringify(sortedFirst)
       })
       return isAllSameElements
+    },
+    // 深度比较两个对象是否相同（顺序无关）
+    deepEqualObjects(obj1, obj2) {
+      const keys1 = Object.keys(obj1)
+      const keys2 = Object.keys(obj2)
+      if (keys1.length !== keys2.length) return false
+      return keys1.every(key => obj1[key] === obj2[key])
+    },
+    // 检查两个子数组是否相同（顺序无关）
+    areSubArraysEqual(subArr1, subArr2) {
+      if (subArr1.length !== subArr2.length) return false
+      // 检查 subArr1 的每个对象是否能在 subArr2 中找到
+      return subArr1.every(obj1 => subArr2.some(obj2 => deepEqualObjects(obj1, obj2)))
+    },
+    // 检查所有子数组是否相同
+    areAllSubArraysEqual(arr) {
+      if (arr.length <= 1) return true
+      const first = arr[0]
+      return arr.every(subArr => areSubArraysEqual(subArr, first))
     },
     // 获取报价
     getPrice(sheet) {
