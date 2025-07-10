@@ -42,7 +42,7 @@
         <span class="value">{{ billData.collectionDate || '' }}</span>
       </view>
       <view class="item-view">
-        <view class="label" style="color: red">{{ billData.interceptStatus ? '预冻结拦截费：' : '预冻结运费' }}}</view>
+        <view class="label" style="color: red">{{ billData.interceptStatus ? '预冻结拦截费：' : '预冻结运费' }}</view>
         <span class="value redTxt" @tap="showDetail"
           >¥{{ billData.frozenAmount }}
           <img
@@ -58,7 +58,7 @@
       <view class="boldTxt item-view">结算信息</view>
       <view class="item-view">
         <view class="label">结算重量：</view>
-        <span calss="value">{{ billData.settlementWeight }}KG</span>
+        <span calss="value">{{ billData.settlementWeight != null ? billData.settlementWeight : '--' }}KG</span>
       </view>
       <view class="item-view">
         <view class="label">结算报价：</view>

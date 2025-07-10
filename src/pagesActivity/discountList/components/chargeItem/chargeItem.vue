@@ -25,7 +25,7 @@
             </view>
           </view>
           <view class="jiesuan1">
-            <view class="moneynum">{{ item.settlementWeight }}</view>
+            <view class="moneynum">{{ item.settlementWeight != null ? item.settlementWeight : '--' }}</view>
             <view
               v-if="
                 item.cancelStatus === 2 || (item.cancelStatus !== 2 && item.logistics && item.logistics.billStatusDesc)
