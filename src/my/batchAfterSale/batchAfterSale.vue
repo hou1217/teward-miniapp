@@ -22,10 +22,7 @@
     <intercept-modal
       :visible="interceptModalVisible"
       :price="totalPrice"
-      @onClose="
-        interceptModalVisible = false
-        totalPrice = 0
-      "
+      @onClose="onInterCeptClose"
       @onConfirm="onInterModalConfirm"
     ></intercept-modal>
   </view>
@@ -53,7 +50,10 @@ export default {
       faildList: [],
       createNum: 0,
       totalPrice: 0,
-      showPropcess: false
+      showPropcess: false,
+      freightMoney: 0,
+      priceList: [],
+      firstPrice: 0
     }
   },
   onShow() {
@@ -67,6 +67,13 @@ export default {
     },
     onProcess(cur, total) {
       this.$refs.process.onProcess(cur, total)
+    },
+    onInterCeptClose() {
+      this.interceptModalVisible = false
+      this.totalPrice = 0
+      this.freightMoney = 0
+      this.priceList = []
+      this.firstPrice = 0
     },
     needIntercept(orderNoList) {
       // 使用 map 方法遍历 orderNoList，为每个运单号创建一个请求 Promise
@@ -84,6 +91,23 @@ export default {
     },
     onInterModalConfirm() {
       this.interceptModalVisible = false
+      if (this.freightMoney == 0 || this.firstPrice > 1) {
+        uni.showModal({
+          title: '"管家钱包-预充运费"余额不足',
+          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才能打单发货。',
+          cancelText: '取消',
+          confirmText: '立即充值',
+          confirmColor: '#0659EE',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: '/pagesActivity/freightRecharge/index'
+              })
+            }
+          }
+        })
+        return
+      }
       this.createon()
     },
     // 解析运单号
@@ -112,19 +136,30 @@ export default {
                 item.orderTypeCode === 'edit_delivery_address'
             )
             if (isIntercept && isIntercept.length) {
-              let freightMoney = 0
-              let priceList = []
               const interceptRes = await this.needIntercept(isIntercept)
-              console.log('密密麻麻密密麻麻密密麻麻吗====>', interceptRes)
+
               if (interceptRes.status && interceptRes.result) {
-                freightMoney = interceptRes.result.freightMoney || 0
-                priceList = interceptRes.result.priceList || []
-              }
-              this.totalPrice = priceList.reduce((accumulator, currentValue) => {
-                return accAdd(accumulator, currentValue)
-              }, 0)
-              if (freightMoney === 0 || (priceList && priceList[0] && priceList[0] > freightMoney)) {
-                this.interceptModalVisible = true
+                that.interceptModalVisible = true
+                that.freightMoney = interceptRes.result.freightMoney || 0
+                that.priceList = interceptRes.result.priceList || []
+                that.firstPrice =
+                  interceptRes.result.priceList && interceptRes.result.priceList[0]
+                    ? Number(interceptRes.result.priceList[0]?.price)
+                    : 0
+                that.totalPrice = that.priceList.reduce(
+                  (accumulator, currentValue) => {
+                    return accAdd(accumulator.price, currentValue.price)
+                  },
+                  { price: 0 }
+                )
+                console.log(
+                  '密密麻麻密密麻麻密密麻麻吗====>',
+
+                  that.totalPrice,
+                  that.priceList,
+                  that.firstPrice
+                )
+
                 return
               }
             }
