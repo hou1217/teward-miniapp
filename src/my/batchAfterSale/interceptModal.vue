@@ -1,13 +1,7 @@
 <template>
   <block>
     <!-- 授权弹窗 -->
-    <van-popup
-      :show="visible"
-      custom-class="popup"
-      position="center"
-      @close="onCloseAuthPopup"
-      @click-overlay="onCloseAuthPopup"
-    >
+    <van-popup :show="visible" custom-class="popup" position="center" @close="onClose" @click-overlay="onClose">
       <view class="PrinterTotol">
         <view class="authText"
           >当前订单拦截费预冻结金额为￥{{
