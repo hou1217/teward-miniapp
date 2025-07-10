@@ -423,6 +423,7 @@ export default {
         phone: this.options.phone
       })
       uni.hideLoading()
+      console.log('getTrace===>', res)
       if (res.status) {
         const express = { ...res.result }
 

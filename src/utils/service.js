@@ -4,9 +4,16 @@ import { dto } from '@/utils/userDto.js'
 import { request, getUUID } from '@/utils/request'
 
 const { zcat } = require('./zcat.uni.min.js')
+import verify from '@/utils/verify'
 
 let tokenUpdateing = false
 let needRefreshRequestArray = {}
+let XYSDT = ''
+if (uni.getStorageSync('x-ys-dt')) {
+  const appId = env.env !== 'pro' ? 'f920f8207f424e88a943bbf57466aad9' : 'a92c8046a6284046b1811d125c578520'
+  XYSDT = appId + uni.getStorageSync('x-ys-dt')
+}
+
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
     request(url, params)
@@ -136,6 +143,8 @@ export const invokeAuthenticate = (url, params, version) => {
     params.header = {
       'content-type': CONTENT_TYPE,
       'X-Token': userDto.xToken,
+      'x-ys-dt': XYSDT,
+      'x-sv-v': '0.22.0',
       // #ifdef MP-WEIXIN
       clientsource: 'miniApp',
       // #endif
@@ -143,6 +152,7 @@ export const invokeAuthenticate = (url, params, version) => {
       clientsource: 'alipay'
       // #endif
     }
+    console.log('params.header  ===>', params.header)
     if (env.env === 'test') {
       params.header['x-dubbo-tag'] = ENV_CONFIG.TAG
     } else if (env.env === 'test3') {
@@ -199,6 +209,8 @@ export const invokeAuthenticateMore = (url, params, version) => {
     params.header = {
       'content-type': 'application/json;charset=UTF-8',
       'X-Token': userDto.xToken,
+      'x-ys-dt': XYSDT,
+      'x-sv-v': '0.22.0',
       // #ifdef MP-WEIXIN
       clientsource: 'miniApp',
       // #endif
@@ -234,6 +246,8 @@ function invokePermit(url, params, version) {
     params.method = 'POST'
     params.header = {
       'content-type': CONTENT_TYPE,
+      'x-ys-dt': XYSDT,
+      'x-sv-v': '0.22.0',
       // #ifdef MP-WEIXIN
       clientsource: 'miniApp',
       // #endif
@@ -259,7 +273,9 @@ export const invokePermitNoOpenid = (url, params, _rm, version) => {
   params.method = _rm ? 'GET' : 'POST'
   params.header = {
     'content-type': CONTENT_TYPE,
-    clientsource: 'miniApp'
+    clientsource: 'miniApp',
+    'x-ys-dt': XYSDT,
+    'x-sv-v': '0.22.0'
   }
   if (env.env === 'test') {
     params.header['x-dubbo-tag'] = ENV_CONFIG.TAG
