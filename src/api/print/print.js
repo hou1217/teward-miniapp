@@ -5,6 +5,7 @@
  */
 import { ENV_CONFIG } from '@/config/system'
 import { invokeAuthenticate, invokeAuthenticateMore } from '@/utils/service'
+import verify from '@/utils/verify'
 
 // 获取线上面单地址
 export const queryShopElectronicAccountSendAddressApi = params => {
@@ -68,7 +69,7 @@ export const getBills = params => {
 
 export const getTraceInfo = params => {
   // return invokeAuthenticate(`https://zsmp.dev.ztosys.com/fat/mock/kdgjxcx/getTraceInfo`,
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getTraceInfo`, { data: params }, '1')
+  return verify.requestWithRiskControl(invokeAuthenticate)(`${ENV_CONFIG.baseUrl}/getTraceInfo`, { data: params }, '1')
 }
 
 // 小程序打印时电子面单查询
