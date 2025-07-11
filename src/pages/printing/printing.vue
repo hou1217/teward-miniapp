@@ -90,7 +90,6 @@ import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
-import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
 import { pageQueryStraightChainReconciliationApi, getOrderOutPickUpStatusApi } from '@/api/billActivity/activityApi'
 
 const today = new Date()
