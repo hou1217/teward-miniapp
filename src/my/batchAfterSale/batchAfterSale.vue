@@ -162,7 +162,7 @@ export default {
                     ? Number(interceptRes.result.priceList[0]?.price)
                     : 0
                 that.priceList.forEach((item, index) => {
-                  if (item.price || Number(item.price) == 0) {
+                  if (item.price || item.price === 0 || item.price === '0.00') {
                     that.interceptModalVisible = true
                     that.totalPrice = accAdd(that.totalPrice, item.price)
                   }
