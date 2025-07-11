@@ -65,9 +65,11 @@
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
     <zto-reset-time-picker
       v-if="timePickerVisible"
+      :pro="modifySource"
       :order-info="orderInfo"
       @close="closeTimePicker"
       @refresh="refreshEvent"
+      @confirmModify="confirmModify"
     ></zto-reset-time-picker>
   </view>
 
@@ -92,7 +94,7 @@ import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import ztoHaoKuai from '@/components/zto-hao-kuai/zto-hao-kuai.vue'
-import { pageQueryStraightChainReconciliationApi } from '@/api/billActivity/activityApi'
+import { pageQueryStraightChainReconciliationApi, getOrderOutPickUpStatusApi } from '@/api/billActivity/activityApi'
 
 const today = new Date()
 const app = getApp()
@@ -162,7 +164,8 @@ export default {
           dayjs(today).format('YYYY-MM-DD')
         ]
       },
-      btnInfo: {}
+      btnInfo: {},
+      modifySource: ''
     }
   },
   async onLoad(options) {
@@ -270,6 +273,7 @@ export default {
       this.timePickerVisible = false
     },
     sureOrder(item) {
+      this.modifySource = ''
       this.orderInfo = item
       this.timePickerVisible = true
     },
@@ -298,7 +302,7 @@ export default {
         repeat: true
       })
     },
-    sendPrint(e) {
+    async sendPrint(e) {
       console.log(e)
       const isInclude = e?.data?.some(item => item.downOrderType === 1)
       if (!isInclude && !e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
@@ -338,9 +342,74 @@ export default {
       if (this.isBatchPrint) {
         this.selectIncrement = []
       }
-      this.printPopVisible = true
+
+      if (e.isGetMail) {
+        // 判断是中通优惠寄定时取
+        if (
+          this.printData &&
+          this.printData.length === 1 &&
+          this.printData[0].downOrderType === 1 &&
+          this.printData[0].schedulePickUpTimeRangeType === 2
+        ) {
+          const des = await this.getOrderOutPickUpStatus(this.printData[0])
+          if (des.isInsufficientBalance) {
+            uni.showModal({
+              title: '“管家钱包-预充运费”余额不足',
+              content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+              cancelText: '取消',
+              confirmText: '去充值',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success: res => {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: '/pagesActivity/freightRecharge/index'
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+          } else if (des.isOutSchedulePickUp) {
+            this.modifySource = 'getMail'
+            this.orderInfo = this.printData[0]
+            this.timePickerVisible = true
+          } else {
+            this.printPopVisible = true
+          }
+          return
+        }
+        this.printPopVisible = true
+      } else {
+        this.printPopVisible = true
+      }
+
       console.log('this.selectIncrement===', this.selectIncrement)
       // this.printing.handleSurePrintOrder(e)
+    },
+    confirmModify() {
+      this.printPopVisible = true
+    },
+    getOrderOutPickUpStatus(orderInfo) {
+      return new Promise((resolve, reject) => {
+        getOrderOutPickUpStatusApi({
+          platformId: orderInfo.platformId,
+          orderId: orderInfo.kdgjOrderId
+        })
+          .then(res => {
+            if (res.status && res.result) {
+              // this.isOutTime = res.result.outSchedulePickUp
+              // this.takeParcelTime = res.result.outDayPickUp
+              resolve(res.result)
+              return
+            }
+            showTip(res.message, '', 2000)
+            resolve({})
+          })
+          .catch(err => {
+            resolve({})
+            console.log(err)
+          })
+      })
     },
     // 进入页面刷新控制
     setRefreshFlag(e) {

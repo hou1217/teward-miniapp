@@ -122,8 +122,12 @@
             >
           </view>
           <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
-          <view v-if="item.assignEmpName" class="pickup-code"
-            >取件快递员：{{ item.assignEmpName }} {{ item.assignEmpMobile }}</view
+          <view v-if="item.assignEmpName" class="pickup-code">取件快递员：{{ item.assignEmpName }}</view>
+          <view
+            v-if="item.assignEmpName && item.assignEmpMobile"
+            class="pickup-code pickup-code-blue"
+            @tap.stop="contactSite(item.assignEmpMobile)"
+            >{{ item.assignEmpMobile }}</view
           >
         </view>
         <!-- 已打印 -->
@@ -150,9 +154,11 @@
           ></image>
         </view>
         <view v-if="item.confirmStatus === 0" class="orderItemOperation">
-          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)" v-if="
-                item.platformId !== 'Vdian' &&
-                item.platformId !== 'YouZan'">
+          <button
+            class="hobbyOperationBtn"
+            @tap="cancelAndRecycleBillCode(item)"
+            v-if="item.platformId !== 'Vdian' && item.platformId !== 'YouZan'"
+          >
             取消订单
           </button>
           <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
@@ -362,7 +368,7 @@ import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
 import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import printOrder from '@/service/print'
-import { getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
+import { getDiscountBillActivityApi, getOrderOutPickUpStatusApi } from '@/api/billActivity/activityApi'
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
 const app = getApp()
@@ -1584,6 +1590,14 @@ export default {
       this.efaceList.forEach(element => {
         this.$set(element, 'isShangRight', false)
       })
+    },
+    // 联系网点
+    contactSite(tel) {
+      if (tel) {
+        uni.makePhoneCall({
+          phoneNumber: tel
+        })
+      }
     }
   },
   /* 就是👇这句 记得加上 ❗️❗️ */
@@ -1659,6 +1673,9 @@ export default {
   font-size: 13px;
   wxcs_style_font-size: 26rpx;
   padding-top: 4rpx;
+  &.pickup-code-blue {
+    color: #006aff !important;
+  }
 }
 .increment-list-wrap {
   display: flex;
