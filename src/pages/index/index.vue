@@ -263,7 +263,6 @@
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
-    <hk-activity-popup ref="haoKuaiPopRef" />
   </view>
 </template>
 
@@ -279,7 +278,6 @@ import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
 import ztoDoubble from '../../components/zto-doubble/zto-doubble'
 import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind'
 import officialAccount from '../../components/official-accounts/official-accounts'
-import hkActivityPopup from '../../components/hk-activity-popup/hkActivityPopup.vue'
 import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { isNumber, getQueryVariable } from '../../utils/util'
@@ -321,8 +319,7 @@ export default {
     officialAccount,
     excusive,
     bannerList,
-    excusiveNew,
-    hkActivityPopup
+    excusiveNew
   },
   mixins: [commonMixin],
   data() {
@@ -473,9 +470,6 @@ export default {
       }
     }
     this.isFirstQueryLogin = false
-    // #ifdef MP-WEIXIN
-    this.queryHkActivity()
-    // #endif
     // this.getOpenService()
   },
   onShareAppMessage() {
@@ -531,79 +525,6 @@ export default {
         return true
       }
       return false
-    },
-    queryHkActivity() {
-      if (getApp().globalData.store.getters.mobile) {
-        queryHaoKuaiActApi({})
-          .then(res => {
-            console.log('好快活动接口===>', res)
-            if (res && res.status && res.result) {
-              const _res = res.result
-
-              // 当前账号是否弹窗过 -----start----
-              let hkShowPopList = uni.getStorageSync('hkActivityPop') || []
-              if (this.hasDailyPopupBeenShown(hkShowPopList)) return
-              // 当前账号是否弹窗过 -----end----
-
-              // 已经报名15天免费活动的
-              if (_res.participatingStatus === 1) return
-
-              // 全部开通过
-              if (_res.allopened) return
-
-              // 申请过活动
-              if (_res.applyStatus === 1) return
-
-              // 动态解析活动时间（假设 res.result.activityStartTime 是毫秒级时间戳） 1742140800000
-              const activityStartTime = _res.activityStartTime ? dayjs(_res.activityStartTime) : null
-
-              // 动态解析活动结束时间（假设 res.result.activityEndTime 是毫秒级时间戳）
-              const activityEndTime = _res.activityEndTime ? dayjs(_res.activityEndTime) : null
-
-              // 当前时间 mock=======
-              const now = dayjs()
-
-              // 调试日志（格式化输出）
-              console.log(
-                `活动开始时间: ${activityStartTime ? activityStartTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
-                `活动结束时间: ${activityEndTime ? activityEndTime.format('YYYY-MM-DD HH:mm:ss') : '未定义'}`,
-                '活动时间'
-              )
-              // 异常处理
-              if (activityEndTime.isBefore(activityStartTime)) return
-
-              // 空值检查 + 时间段判断
-              if (
-                activityStartTime &&
-                activityEndTime &&
-                now.isAfter(activityStartTime) &&
-                now.isBefore(activityEndTime)
-              ) {
-                this.$refs.haoKuaiPopRef.openPopup({
-                  activityDeadlineDays: res.result.activityDeadlineDays,
-                  activityStartTime: dayjs(_res.activityStartTime).format('YYYY年MM月DD日'),
-                  activityEndTime: dayjs(_res.activityEndTime).format('YYYY年MM月DD日')
-                })
-                const CURRENT_DATE = dayjs().format('YYYYMMDD')
-                hkShowPopList = hkShowPopList.filter(item => {
-                  return item.date === CURRENT_DATE
-                })
-                const userMobile = getApp().globalData.store.getters.mobile
-                uni.setStorageSync('hkActivityPop', [
-                  ...hkShowPopList,
-                  {
-                    mobile: userMobile,
-                    date: CURRENT_DATE,
-                    timestamp: new Date().getTime()
-                  }
-                ])
-              } else {
-                console.log('当前时间不在活动时间段内')
-              }
-            }
-          })
-          .catch(err => {})
-      }
     },
     // 关闭遮罩
     closeTool() {
@@ -1452,9 +1373,6 @@ export default {
         options = this.options
       }
       this.judgeActivityValidity()
-      // #ifdef MP-WEIXIN
-      this.queryHkActivity()
-      // #endif
       this.queryEaccountBindGuide()
       getApp().globalData.isScan = false
       // 初始化页面，尝试唤起年度账单

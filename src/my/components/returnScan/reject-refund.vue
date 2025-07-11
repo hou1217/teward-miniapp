@@ -84,7 +84,7 @@
 </template>
 <script>
 import { kdgjUploadMixin } from '@/utils/mixins/kdgjUploadMixin'
-import reasonListPop from '@/components/returnScan/reason-list.vue'
+import reasonListPop from '@/my/components/returnScan/reason-list.vue'
 import { rejectRefundApi } from '@/api/returnScan/returnScan'
 
 export default {
