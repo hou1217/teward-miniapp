@@ -35,37 +35,7 @@ export default [
     },
     h5: true
   },
-  {
-    path: 'pages/buySheet/createOrder/createOrder',
-    style: {
-      enablePullDownRefresh: false,
-      navigationBarBackgroundColor: '#ffffff',
-      navigationBarTextStyle: 'black',
-      navigationBarTitleText: '面单充值'
-    }
-  },
-  {
-    path: 'pages/buySheet/mulCreateOrder/mulCreateOrder',
-    style: {
-      enablePullDownRefresh: false,
-      navigationBarBackgroundColor: '#ffffff',
-      navigationBarTextStyle: 'black',
-      navigationBarTitleText: '面单充值'
-    }
-  },
-  {
-    path: 'pages/buySheet/proxyCustomer/proxyCustomer',
-    style: {
-      navigationBarBackgroundColor: '#ffffff',
-      navigationBarTextStyle: 'black',
-      navigationBarTitleText: '代客充值',
-      enablePullDownRefresh: false,
-      allowsBounceVertical: 'NO',
-      'mp-alipay': { allowsBounceVertical: 'NO' }, // 可选: 取消支付宝和钉钉小程序的iOS回弹 (可配在 'globalStyle')
-      backgroundColorTop: '#fff', // iOS APP真机bounce回弹区域颜色
-      backgroundColorBottom: '#FFFFFF' // iOS上拉bounce回弹区域的颜色 (与up.bgColor同步)
-    }
-  },
+
   {
     path: 'pages/printing/printing',
     style: {
@@ -99,20 +69,8 @@ export default [
     }
   },
   {
-    path: 'pages/index/page/import/import',
-    style: {}
-  },
-  {
     path: 'pages/components/photoUpdate/photoUpdate',
     style: {}
-  },
-  {
-    path: 'pages/index/page/serverStatus/serverStatus',
-    style: {
-      navigationBarTitleText: '服务动态',
-      enablePullDownRefresh: false,
-      onReachBottomDistance: 20
-    }
   },
   {
     path: 'pages/index/page/scanPrompt/scanPrompt',

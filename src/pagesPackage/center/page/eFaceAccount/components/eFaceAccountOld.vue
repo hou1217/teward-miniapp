@@ -393,7 +393,7 @@ import {
 } from '@/utils/service.js'
 import { getCustomerUserInfo } from '@/api/userInfo'
 import { getPayPrice, queryCurrentUserBindedSheet, queryElectronicMiniAndAppApi } from '@/api/buySheet/buySheet'
-import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
+import hintDialog from '@/components/buysheet/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/utils/mixins/priceHint.js'
 

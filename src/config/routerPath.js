@@ -12,9 +12,6 @@ const MY = '/my'
 export const HOME_INDEX = `${BASE_URL}/index/index` // 首页
 export const OPEN_H5_VIEW = `${BASE_URL}/openH5View/index` // h5分享页
 export const BUYSHEET = `${BASE_URL}/buySheet/buySheet` // 面单充值
-export const CREATEORDER = `${BASE_URL}/buySheet/createOrder/createOrder` // 面单充值
-export const MULCREATEORDER = `${BASE_URL}/buySheet/mulCreateOrder/mulCreateOrder` // 批量充值
-export const PROXYCUSTOMER = `${BASE_URL}/buySheet/proxyCustomer/proxyCustomer` // 代客充值
 export const H5_VIEW = `${BASE_URL}/index/page/h5view/h5view` // h5加载
 
 // ==============> pagesPackage 模块 <==============//
@@ -32,6 +29,9 @@ export const WALLETDEATIL = `${PAGE_ACTIVE}/walletDetail/index` // 钱包明细
 export const YEARACTIVITY = `${PAGE_ACTIVE}/yearActivity/index` // 过年商家活动
 
 // ==============> my 模块 <==============//
+export const CREATEORDER = `${MY}/buySheet/createOrder/createOrder` // 面单充值
+export const MULCREATEORDER = `${MY}/buySheet/mulCreateOrder/mulCreateOrder` // 批量充值
+export const PROXYCUSTOMER = `${MY}/buySheet/proxyCustomer/proxyCustomer` // 代客充值
 export const CREATE_AFTER_SALE = `${MY}/createAfterSale/createAfterSale` // 发起售后
 export const SALESDETAILS = `${MY}/afterSalesDetail/index` // 售后详情
 export const PREVIEWMEDIA = `${MY}/afterSalesDetail/previewMedia` // 售后详情音视频预览
