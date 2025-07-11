@@ -91,7 +91,8 @@ export default {
     },
     onInterModalConfirm() {
       this.interceptModalVisible = false
-      if (this.freightMoney == 0 || this.firstPrice > 1) {
+      const that = this
+      if (this.freightMoney == 0 || this.firstPrice > this.freightMoney) {
         uni.showModal({
           title: '"管家钱包-预充运费"余额不足',
           content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才能打单发货。',
@@ -100,6 +101,7 @@ export default {
           confirmColor: '#0659EE',
           success: res => {
             if (res.confirm) {
+              that.interceptModalVisible = false
               uni.navigateTo({
                 url: '/pagesActivity/freightRecharge/index'
               })
@@ -136,22 +138,26 @@ export default {
                 item.orderTypeCode === 'edit_delivery_address'
             )
             if (isIntercept && isIntercept.length) {
+              uni.showLoading({
+                title: '加载中...',
+                mask: true
+              })
               const interceptRes = await this.needIntercept(isIntercept)
-
+              uni.hideLoading()
               if (interceptRes.status && interceptRes.result) {
-                that.interceptModalVisible = true
                 that.freightMoney = interceptRes.result.freightMoney || 0
                 that.priceList = interceptRes.result.priceList || []
+                that.totalPrice = 0
                 that.firstPrice =
                   interceptRes.result.priceList && interceptRes.result.priceList[0]
                     ? Number(interceptRes.result.priceList[0]?.price)
                     : 0
-                that.totalPrice = that.priceList.reduce(
-                  (accumulator, currentValue) => {
-                    return accAdd(accumulator.price, currentValue.price)
-                  },
-                  { price: 0 }
-                )
+                that.priceList.forEach((item, index) => {
+                  if (item.price || item.price == 0) {
+                    that.interceptModalVisible = true
+                    that.totalPrice = accAdd(that.totalPrice, item.price)
+                  }
+                })
                 console.log(
                   '密密麻麻密密麻麻密密麻麻吗====>',
 
@@ -162,6 +168,11 @@ export default {
 
                 return
               }
+              uni.showToast({
+                title: interceptRes.message,
+                icon: 'none'
+              })
+              return
             }
             that.createon()
           } else {

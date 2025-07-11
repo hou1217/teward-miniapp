@@ -133,5 +133,5 @@ export const parseQualification = params => {
 
 // 查询优惠寄拦截工单报价
 export const queryHeadquarterInterceptPriceApi = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/queryHeadquarterInterceptPrice`, { data: params }, '1')
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryHeadquarterInterceptPrice`, { data: params }, '1')
 }
