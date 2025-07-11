@@ -115,10 +115,10 @@
             <view
               v-if="!(item.billInfo && item.billInfo.billCode) && item.downOrderType === 1 && item.confirmStatus !== 0"
               class="tips-other"
-              >订单未提交给快递员，请“取号”或“打印”后，系统会自动提交给快递员</view
+              >订单未提交给快递员，请点击下方“获取面单”或“直接打印”后，系统会自动提交给快递员</view
             >
             <view v-if="item.confirmStatus === 0" class="tips-other"
-              >邀请下单或退货取回的“中通优惠寄”订单，商家已开通需确认后方可正式下单（也可在小程序设置为无需确认）</view
+              >“邀请下单”的订单，您已关闭“自动确认”功能，需手动点击下方“确认下单”</view
             >
           </view>
           <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
