@@ -38,7 +38,7 @@
         <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
         <image
           v-if="item.confirmStatus === 0"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/wait.png"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/612e98d3da71438dade6d7746e26334c.png"
           class="wait-image"
         />
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->

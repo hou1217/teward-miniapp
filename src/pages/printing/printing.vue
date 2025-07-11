@@ -86,11 +86,14 @@ import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { getUserHobby } from '@/utils/service'
-import { event } from '@/utils/util'
+import { event, showTip } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { getPropertiesFromApollo } from '@/api/userInfo'
-import { pageQueryStraightChainReconciliationApi, getOrderOutPickUpStatusApi } from '@/api/billActivity/activityApi'
+import {
+  pageQueryStraightChainReconciliationApi,
+  getAppointOrderOutPickUpStatusApi
+} from '@/api/billActivity/activityApi'
 
 const today = new Date()
 const app = getApp()
@@ -296,8 +299,8 @@ export default {
         repeat: true
       })
     },
-    async sendPrint(e) {
-      console.log(e)
+    sendPrint(e) {
+      console.log('sendPrint:', e)
       const isInclude = e?.data?.some(item => item.downOrderType === 1)
       if (!isInclude && !e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
         this.$refs.handlerDialog.open()
@@ -336,71 +339,37 @@ export default {
       if (this.isBatchPrint) {
         this.selectIncrement = []
       }
-
-      if (e.isGetMail) {
-        // 判断是中通优惠寄定时取
-        if (
-          this.printData &&
-          this.printData.length === 1 &&
-          this.printData[0].downOrderType === 1 &&
-          this.printData[0].schedulePickUpTimeRangeType === 2
-        ) {
-          const des = await this.getOrderOutPickUpStatus(this.printData[0])
-          if (des.isInsufficientBalance) {
-            uni.showModal({
-              title: '“管家钱包-预充运费”余额不足',
-              content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
-              cancelText: '取消',
-              confirmText: '去充值',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success: res => {
-                if (res.confirm) {
-                  uni.navigateTo({
-                    url: '/pagesActivity/freightRecharge/index'
-                  })
-                } else if (res.cancel) {
-                }
-              }
-            })
-          } else if (des.isOutSchedulePickUp) {
-            this.modifySource = 'getMail'
-            this.orderInfo = this.printData[0]
-            this.timePickerVisible = true
-          } else {
-            this.printPopVisible = true
-          }
-          return
-        }
-        this.printPopVisible = true
-      } else {
-        this.printPopVisible = true
-      }
-
       console.log('this.selectIncrement===', this.selectIncrement)
       // this.printing.handleSurePrintOrder(e)
+      // 处理中通优惠寄超时逻辑
+      this.handlePickupTimeOutType(e)
     },
     confirmModify() {
       this.printPopVisible = true
     },
     getOrderOutPickUpStatus(orderInfo) {
       return new Promise((resolve, reject) => {
-        getOrderOutPickUpStatusApi({
+        getAppointOrderOutPickUpStatusApi({
           platformId: orderInfo.platformId,
           orderId: orderInfo.kdgjOrderId
         })
           .then(res => {
+            console.log('----getAppointOrderOutPickUpStatusApi:', res)
             if (res.status && res.result) {
               // this.isOutTime = res.result.outSchedulePickUp
               // this.takeParcelTime = res.result.outDayPickUp
-              resolve(res.result)
+              resolve({
+                insufficientBalance: res.result.insufficientBalance,
+                outSchedulePickUp: res.result.outSchedulePickUp,
+                status: true
+              })
               return
             }
             showTip(res.message, '', 2000)
-            resolve({})
+            resolve({ insufficientBalance: false, outSchedulePickUp: false, status: false })
           })
           .catch(err => {
-            resolve({})
+            resolve({ insufficientBalance: false, outSchedulePickUp: false, status: false })
             console.log(err)
           })
       })
@@ -472,7 +441,7 @@ export default {
 
     // 弹出电子面单账户
     openEfaceEvent(e) {
-      console.log(e, 'e')
+      console.log(e, 'openEfaceEvent-e')
       const isInclude = e?.data?.some(item => item.downOrderType === 1)
       if (!isInclude && !e?.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
         this.$refs.handlerDialog.open()
@@ -510,6 +479,56 @@ export default {
       this.isCourier = e.isCourier || false
       if (this.isBatchPrint) {
         this.selectIncrement = []
+      }
+      this.handlePickupTimeOutType(e)
+    },
+    // 处理中通优惠寄超时逻辑
+    handlePickupTimeOutType(e) {
+      if (e.isCourier) {
+        this.printPopVisible = true
+      } else if (e.isGetMail) {
+        this.handleOrderOutPickUpStatus('getMail')
+      } else {
+        this.handleOrderOutPickUpStatus('directPrint')
+      }
+    },
+    async handleOrderOutPickUpStatus(type) {
+      // 判断是中通优惠寄定时取
+      if (
+        this.printData &&
+        this.printData.length === 1 &&
+        this.printData[0].downOrderType === 1 &&
+        this.printData[0].pickupTimeType === 2
+      ) {
+        const des = await this.getOrderOutPickUpStatus(this.printData[0])
+        if (des.status && des.insufficientBalance) {
+          uni.showModal({
+            title: '“管家钱包-预充运费”余额不足',
+            content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+            cancelText: '取消',
+            confirmText: '去充值',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success: res => {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: '/pagesActivity/freightRecharge/index'
+                })
+              } else if (res.cancel) {
+              }
+            }
+          })
+        } else if (des.status && des.outSchedulePickUp) {
+          this.modifySource = type
+          console.log('-----handleOrderOutPickUpStatus:', this.printData[0])
+          this.orderInfo = this.printData[0]
+          this.$nextTick(() => {
+            this.timePickerVisible = true
+          })
+        } else if (des.status) {
+          this.printPopVisible = true
+        }
+        return
       }
       this.printPopVisible = true
     },

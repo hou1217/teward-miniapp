@@ -70,7 +70,13 @@
       </view>
       <view class="bottom">
         <view class="bottom-btn">
-          <view v-if="isModifyTime" class="sure-order" @tap="confirmModify">确认修改</view>
+          <view
+            v-if="isModifyTime"
+            class="sure-order"
+            :class="timeRangeList && timeRangeList.length <= 0 ? 'sure-order-disabled' : ''"
+            @tap="confirmModify"
+            >确认修改</view
+          >
           <view v-else class="sure-order" @tap="confirmOrder">确认下单</view>
         </view>
       </view>
@@ -133,7 +139,7 @@ export default {
     },
     isModifyTime() {
       const { pro } = this
-      return pro === 'getMail'
+      return pro === 'getMail' || pro === 'directPrint'
     },
     rightList() {
       const obj = this.timeList.find(item => item.value === this.leftIndex)
@@ -170,6 +176,8 @@ export default {
     console.log('this.send=====>', this.send)
     if (!this.isModifyTime) {
       this.getOrderOutPickUpStatus()
+    } else {
+      this.open()
     }
     this.canSupportTwoHourOrder()
   },
@@ -296,6 +304,9 @@ export default {
           console.log(' this.timeList===>', this.timeList)
           // console.log(' this.defaultTime===>', this.defaultTime)
         } else {
+          if (this.isModifyTime) {
+            this.timeRangeList = []
+          }
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -327,7 +338,10 @@ export default {
       })
     },
     confirmModify() {
+      if (this.timeRangeList && this.timeRangeList.length <= 0) return
       const params = {}
+      params.pickupOptionDateType = this.leftIndex
+      params.schedulePickUpTimeRangeType = this.rightIndex.split('-')[1]
       params.platformId = this.orderInfo.platformId
       params.orderId = this.orderInfo.kdgjOrderId
       uni.showLoading()
@@ -379,6 +393,12 @@ export default {
     text-align: center;
     font-size: 32rpx;
     color: #ffffff;
+    .sure-order {
+      pointer-events: auto;
+      &.sure-order-disabled {
+        pointer-events: none !important;
+      }
+    }
   }
 }
 .empty {

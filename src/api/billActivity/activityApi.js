@@ -64,3 +64,15 @@ export const orderConfirmApi = params => {
 export const updateStoreOrderPreTimeApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/storeOrder/updateStoreOrderPreTime`, { data: params }, '1')
 }
+/**
+ * @description: 代客下单-获取订单是否超时
+ * @param {*} params
+ * @return {*}
+ */
+export const getAppointOrderOutPickUpStatusApi = params => {
+  return invokeAuthenticateMore(
+    `${ENV_CONFIG.baseUrl}/storeOrder/getAppointOrderOutPickUpStatus`,
+    { data: params },
+    '1'
+  )
+}
