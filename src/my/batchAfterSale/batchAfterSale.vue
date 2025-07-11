@@ -35,6 +35,7 @@ import Process from './process'
 import { accAdd, accSub } from '@/utils/math'
 import { interceptModal } from './interceptModal.vue'
 
+const app = getApp()
 export default {
   name: 'batchAfterSale',
   components: {
@@ -53,11 +54,17 @@ export default {
       showPropcess: false,
       freightMoney: 0,
       priceList: [],
-      firstPrice: 0
+      firstPrice: 0,
+      isInterceptGray: false
     }
   },
   onShow() {
     this.needLoginWechat()
+  },
+  mounted() {
+    this.isInterceptGray = !!(
+      app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
+    )
   },
   methods: {
     onExplain() {
@@ -137,7 +144,7 @@ export default {
                 item.orderTypeCode === 'return_to_sender' ||
                 item.orderTypeCode === 'edit_delivery_address'
             )
-            if (isIntercept && isIntercept.length) {
+            if (isIntercept && isIntercept.length && this.isInterceptGray) {
               uni.showLoading({
                 title: '加载中...',
                 mask: true
@@ -149,11 +156,13 @@ export default {
                 that.priceList = interceptRes.result.priceList || []
                 that.totalPrice = 0
                 that.firstPrice =
-                  interceptRes.result.priceList && interceptRes.result.priceList[0]
+                  interceptRes.result.priceList &&
+                  interceptRes.result.priceList[0] &&
+                  interceptRes.result.priceList[0].price
                     ? Number(interceptRes.result.priceList[0]?.price)
                     : 0
                 that.priceList.forEach((item, index) => {
-                  if (item.price || item.price == 0) {
+                  if (item.price || Number(item.price) == 0) {
                     that.interceptModalVisible = true
                     that.totalPrice = accAdd(that.totalPrice, item.price)
                   }
@@ -165,13 +174,15 @@ export default {
                   that.priceList,
                   that.firstPrice
                 )
-
-                return
+                if (that.interceptModalVisible) return
+                that.createon()
+              } else {
+                uni.showToast({
+                  title: interceptRes.message,
+                  icon: 'none'
+                })
               }
-              uni.showToast({
-                title: interceptRes.message,
-                icon: 'none'
-              })
+
               return
             }
             that.createon()
