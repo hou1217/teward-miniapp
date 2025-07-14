@@ -4,7 +4,7 @@
       <view class="edit-address-content">
         <view class="form-items-wrap">
           <view class="itemWrap">
-            <view class="itemTitle">模版名称<text class="requred">*</text></view>
+            <view class="itemTitle">模板名称<text class="requred">*</text></view>
             <zto-name-input
               ref="ztoNameInputrt"
               v-model="modifyForm.templateName"
@@ -12,7 +12,7 @@
               :isFocusName="fouceObj.templateName"
               :title="null"
               :lableWidth="0"
-              :placeholdStr="'请输模版名称，最多10个字符'"
+              :placeholdStr="'请输模板名称，最多10个字符'"
               :errName="errMsgObj.templateName"
               @tapInputName="taptemplateName('templateName')"
               @clearName="cleartemplateName('templateName')"
@@ -321,7 +321,7 @@ export default {
     },
     onSelectpickupOptionDateType(item) {
       const { address, province, city, district } = this.modifyForm
-      if (!address && !province && !city && !district) {
+      if (!address || !province || !city || !district) {
         showTip('请先输入寄件地址', '', 2000)
         return
       }
@@ -406,7 +406,7 @@ export default {
       this.goodsInfo = goodsInfo
     },
     setNaviTitle() {
-      const title = this.mode === 'edit' ? '编辑模版' : '新增模版'
+      const title = this.mode === 'edit' ? '编辑模板' : '新增模板'
       uni.setNavigationBarTitle({
         title
       })
@@ -500,11 +500,11 @@ export default {
       const { templateName } = this.modifyForm
       console.log('templateName', templateName)
       if (!templateName) {
-        this.$set(this.errMsgObj, 'templateName', '请填写模版名称')
+        this.$set(this.errMsgObj, 'templateName', '请填写模板名称')
         return false
       }
       if (templateName?.length > 10) {
-        this.$set(this.errMsgObj, 'templateName', '模版名称不能超过10个字')
+        this.$set(this.errMsgObj, 'templateName', '模板名称不能超过10个字')
         return false
       }
       this.$set(this.errMsgObj, 'templateName', null)

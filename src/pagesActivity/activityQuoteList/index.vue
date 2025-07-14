@@ -482,10 +482,10 @@ export default {
   }
   .warnTip {
     font-size: 24rpx;
-    color: #faad14;
+    color: #ff9900;
     padding: 20rpx;
     box-sizing: border-box;
-    background: #ffffff;
+    background: #fff5e6;
     line-height: 32rpx;
     background-color: rgba(250, 173, 20, 0.1);
   }

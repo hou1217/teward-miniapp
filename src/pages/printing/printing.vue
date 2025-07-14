@@ -356,8 +356,8 @@ export default {
           .then(res => {
             console.log('----getAppointOrderOutPickUpStatusApi:', res)
             if (res.status && res.result) {
-              // this.isOutTime = res.result.outSchedulePickUp
-              // this.takeParcelTime = res.result.outDayPickUp
+              // insufficientBalance是否余额不足，true-余额不足 false-余额足
+              // outSchedulePickUp是否定时取超时 true-超时 false-没超时
               resolve({
                 insufficientBalance: res.result.insufficientBalance,
                 outSchedulePickUp: res.result.outSchedulePickUp,

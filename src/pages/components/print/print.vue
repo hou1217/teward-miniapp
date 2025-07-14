@@ -1728,7 +1728,12 @@ export default {
   font-weight: 400 !important;
   color: #f5242d !important;
   line-height: 30rpx !important;
-  margin-top: 5rpx !important;
+  margin-top: 10rpx !important;
+  background: #fdeaeb !important;
+  border: 1rpx solid;
+  border-image: linear-gradient(180deg, #ffffff 0%, #ffffff 100%) 1;
+  padding: 12rpx 20rpx;
+  border-radius: 12rpx;
 }
 @media only screen and (min-width: 700px) {
   .scroll-class {
