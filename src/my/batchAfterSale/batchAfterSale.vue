@@ -27,7 +27,7 @@
     ></intercept-modal>
     <uni-popup ref="centerPopup" type="center">
       <view class="modal-content">
-        <view class="modal-title">"管家钱包-预充运费"余额不足</view>
+        <view class="modal-title">"优惠寄运费"余额不足</view>
         <view class="modal-message"
           >选中订单包含“中通优惠寄”订单，需钱包“优惠寄运费”余额充足才可发起售后当前余额<span style="color: red"
             >￥{{ freightMoney }}</span
