@@ -167,7 +167,7 @@ export default {
               const interceptRes = await this.needIntercept(isIntercept)
               uni.hideLoading()
               if (interceptRes.status && interceptRes.result) {
-                that.freightMoney = interceptRes.result.freightMoney || 0
+                that.freightMoney = interceptRes.result.freightMoney ? Number(interceptRes.result.freightMoney) : 0
                 that.priceList = interceptRes.result.priceList || []
                 that.totalPrice = 0
                 that.firstPrice =
