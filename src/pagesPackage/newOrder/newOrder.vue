@@ -964,6 +964,7 @@ export default {
       this.printPopVisible = false
     },
     handleSupplierShow() {
+      this.closePrintConfig()
       if (this.downOrderType === 1) {
         uni.showToast({
           title: '"中通优惠寄"订单，暂不支持此功能。',
@@ -972,7 +973,6 @@ export default {
         })
         return
       }
-      this.closePrintConfig()
       this.setData({
         supplierVisible: !this.supplierVisible
       })
@@ -1139,6 +1139,7 @@ export default {
     },
     // 快递员弹窗开关
     handleCourierShow() {
+      this.closePrintConfig()
       if (this.downOrderType === 1) {
         uni.showToast({
           title: '"中通优惠寄"订单，暂不支持此功能。',
