@@ -25,6 +25,24 @@
       @onClose="onInterCeptClose"
       @onConfirm="onInterModalConfirm"
     ></intercept-modal>
+    <uni-popup ref="centerPopup" type="center">
+      <view class="modal-content">
+        <view class="modal-title">"管家钱包-预充运费"余额不足</view>
+        <view class="modal-message"
+          >选中订单包含“中通优惠寄”订单，需钱包“优惠寄运费”余额充足才可发起售后当前余额<span style="color: red"
+            >￥{{ freightMoney }}</span
+          ></view
+        >
+        <view class="modal-buttons">
+          <view class="modal-button cancel" @click="handleCancel">
+            取消
+          </view>
+          <view class="modal-button confirm" @click="handleConfirm">
+            立即充值
+          </view>
+        </view>
+      </view>
+    </uni-popup>
   </view>
 </template>
 
@@ -32,15 +50,17 @@
 import { robotRecognizeMessageApi, createWorkOrderApi, queryHeadquarterInterceptPriceApi } from '@/utils/afterSaleApi'
 import { debounce } from '../../utils/util'
 import Process from './process'
-import { accAdd, accSub } from '@/utils/math'
+import { accAdd } from '@/utils/math'
 import { interceptModal } from './interceptModal.vue'
+import uniPopup from '@/components/uni-popup/uni-popup'
 
 const app = getApp()
 export default {
   name: 'batchAfterSale',
   components: {
     Process,
-    interceptModal
+    interceptModal,
+    uniPopup
   },
   data() {
     return {
@@ -96,25 +116,19 @@ export default {
       }
       return res
     },
+    handleCancel() {
+      this.$refs.centerPopup.close()
+    },
+    handleConfirm() {
+      this.$refs.centerPopup.close()
+      uni.navigateTo({
+        url: '/pagesActivity/freightRecharge/index'
+      })
+    },
     onInterModalConfirm() {
       this.interceptModalVisible = false
-      const that = this
       if (this.freightMoney == 0 || this.firstPrice > this.freightMoney) {
-        uni.showModal({
-          title: '"管家钱包-预充运费"余额不足',
-          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才能打单发货。',
-          cancelText: '取消',
-          confirmText: '立即充值',
-          confirmColor: '#0659EE',
-          success: res => {
-            if (res.confirm) {
-              that.interceptModalVisible = false
-              uni.navigateTo({
-                url: '/pagesActivity/freightRecharge/index'
-              })
-            }
-          }
-        })
+        this.$refs.centerPopup.open()
         return
       }
       this.createon()
@@ -144,7 +158,8 @@ export default {
                 item.orderTypeCode === 'return_to_sender' ||
                 item.orderTypeCode === 'edit_delivery_address'
             )
-            if (isIntercept && isIntercept.length && this.isInterceptGray) {
+            // 上线记得带上灰度
+            if (isIntercept && isIntercept.length) {
               uni.showLoading({
                 title: '加载中...',
                 mask: true
@@ -372,6 +387,42 @@ page {
     .cannotSubmit {
       background: #99c3ff;
     }
+  }
+  .modal-content {
+    max-width: 300px;
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .modal-title {
+    padding: 16px;
+    font-size: 32rpx;
+    font-weight: bold;
+    text-align: center;
+  }
+  .modal-message {
+    padding: 0 18rpx 40rpx 18rpx;
+    font-size: 28rpx;
+    color: #666;
+    text-align: center;
+  }
+  .modal-buttons {
+    display: flex;
+    border-top: 1px solid #eee;
+  }
+  .modal-button {
+    flex: 1;
+    padding: 14px 0;
+    text-align: center;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .cancel {
+    color: #333;
+    border-right: 1px solid #eee;
+  }
+  .confirm {
+    color: #007aff;
   }
 }
 </style>
