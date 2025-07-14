@@ -107,6 +107,24 @@
       @onClose="interceptModalVisible = false"
       @onConfirm="onInterModalConfirm"
     ></intercept-modal>
+    <uni-popup ref="centerPopup" type="center">
+      <view class="modal-content">
+        <view class="modal-title">"优惠寄运费"余额不足</view>
+        <view class="modal-message"
+          >选中订单包含“中通优惠寄”订单，需钱包“优惠寄运费”余额充足才可发起售后当前余额<span style="color: red"
+            >￥{{ freightMoney }}</span
+          ></view
+        >
+        <view class="modal-buttons">
+          <view class="modal-button cancel" @click="handleCancel">
+            取消
+          </view>
+          <view class="modal-button confirm" @click="handleConfirm">
+            立即充值
+          </view>
+        </view>
+      </view>
+    </uni-popup>
   </view>
 </template>
 
@@ -826,25 +844,19 @@ export default {
     onInterModalConfirm() {
       this.interceptModalVisible = false
       if (this.price > this.freightMoney) {
-        uni.showModal({
-          title: '“管家钱包-预充运费”余额不足',
-          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
-          cancelText: '取消',
-          confirmText: '立即充值',
-          cancelColor: '#999DA3',
-          confirmColor: '#006AFF',
-          success: res => {
-            if (res.confirm) {
-              // 跳转充值
-              uni.navigateTo({
-                url: '/pagesActivity/freightRecharge/index'
-              })
-            }
-          }
-        })
+        this.$refs.centerPopup.open()
       } else {
         this.haddleSubmit(this.confirmParams)
       }
+    },
+    handleCancel() {
+      this.$refs.centerPopup.close()
+    },
+    handleConfirm() {
+      this.$refs.centerPopup.close()
+      uni.navigateTo({
+        url: '/pagesActivity/freightRecharge/index'
+      })
     }
   }
 }
@@ -982,5 +994,41 @@ export default {
       margin-left: 12rpx;
     }
   }
+}
+.modal-content {
+  max-width: 300px;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.modal-title {
+  padding: 16px;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+}
+.modal-message {
+  padding: 0 18rpx 40rpx 18rpx;
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+}
+.modal-buttons {
+  display: flex;
+  border-top: 1px solid #eee;
+}
+.modal-button {
+  flex: 1;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+.cancel {
+  color: #333;
+  border-right: 1px solid #eee;
+}
+.confirm {
+  color: #007aff;
 }
 </style>
