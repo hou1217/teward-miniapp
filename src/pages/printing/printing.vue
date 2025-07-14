@@ -11,7 +11,6 @@
     <print
       id="printing"
       ref="printing"
-      hideHasTol
       :supplierItem="supplierItem"
       :print="printFlag"
       :hobbyMaskShow="hobbyMaskShow"
