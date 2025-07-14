@@ -150,9 +150,11 @@
           ></image>
         </view>
         <view v-if="item.confirmStatus === 0" class="orderItemOperation">
-          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)" v-if="
-                item.platformId !== 'Vdian' &&
-                item.platformId !== 'YouZan'">
+          <button
+            class="hobbyOperationBtn"
+            @tap="cancelAndRecycleBillCode(item)"
+            v-if="item.platformId !== 'Vdian' && item.platformId !== 'YouZan'"
+          >
             取消订单
           </button>
           <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
@@ -164,7 +166,7 @@
           <button
             class="shareButton"
             v-if="grayForHeadquarterIntercept && item.billCode && item.downOrderType === 1"
-            :class="{ 'hobbyOperationBtn': print }"
+            :class="{ hobbyOperationBtn: print }"
             @tap="createAfterSale(item)"
           >
             售后
@@ -194,6 +196,7 @@
                 item.platStatus != '1' &&
                 item.agentStatus !== 1 &&
                 item.agentStatus !== 3 &&
+                item.downOrderType !== 1 &&
                 item.agentStatus !== 10 &&
                 item.platformId !== 'TaoBao'
             "
@@ -635,7 +638,6 @@ export default {
       yayunAlertText: '',
       grayForHeadquarterIntercept:
         app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
-
     }
   },
   props: {
