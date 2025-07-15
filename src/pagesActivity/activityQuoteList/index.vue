@@ -83,7 +83,7 @@
             </view>
           </view>
           <view v-else class="empty-view">
-            <zto-list-empty emptyText="请先选择发货地"></zto-list-empty>
+            <zto-list-empty emptyText="请先选择发货省市"></zto-list-empty>
           </view>
         </view>
       </scroll-view>
@@ -389,7 +389,7 @@ export default {
       const { provinceCode, cityCode, city, province } = this.addressForm
       if (!provinceCode || !cityCode) {
         uni.showToast({
-          title: '请选择目的省市',
+          title: '请选择发货地',
           icon: 'none',
           mask: true
         })
