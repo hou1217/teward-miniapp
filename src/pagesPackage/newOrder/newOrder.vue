@@ -128,7 +128,7 @@
       <view class="space-empty"></view>
       <!-- 底部固定提交栏 -->
       <view class="submit-bar">
-        <view class="submit-bar-config" @tap="handlePrintConfig">
+        <view v-if="downOrderType === 2" class="submit-bar-config" @tap="handlePrintConfig">
           <text>更多操作</text>
           <image
             class="image"
@@ -332,6 +332,7 @@
       @timeSelect="timeSelect"
       @close="closeTimePicker"
     ></zto-time-picker>
+    <freight-balance-popup ref="freightPop"></freight-balance-popup>
   </view>
 </template>
 
@@ -383,6 +384,7 @@ import {
   batchPreTakeBillResultApi
 } from '@/api/billActivity/activityApi'
 import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
+import freightBalancePopup from '../components/freightBalancePopup'
 
 const app = getApp()
 const helpUrl =
@@ -404,7 +406,8 @@ export default {
     vanPopup,
     printerList,
     yayunAlert,
-    printPop
+    printPop,
+    freightBalancePopup
   },
   mixins: [safeStateMixin],
   data() {
@@ -601,6 +604,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   async onLoad(options) {
+    this.$refs.freightPop.open()
     if (!app.globalData.store.getters.mobile) {
       return
     }
@@ -2183,6 +2187,9 @@ export default {
         }
       })
     },
+    // 下单前-校验余额
+    async validFreightMoney() {},
+    // 保存订单
     async saveOrder(type) {
       const loginResult = await this.$handleUserLogin()
       if (!loginResult) return
@@ -2358,23 +2365,28 @@ export default {
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
-                uni.showModal({
-                  title: '“管家钱包-预充运费”余额不足',
-                  content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
-                  cancelText: '取消',
-                  confirmText: '去充值',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success: res => {
-                    if (res.confirm) {
-                      //
-                      uni.navigateTo({
-                        url: '/pagesActivity/freightRecharge/index'
-                      })
-                    } else if (res.cancel) {
-                    }
-                  }
+                uni.showToast({
+                  title: '取号失败',
+                  icon: 'none',
+                  mask: true
                 })
+                // uni.showModal({
+                //   title: '“管家钱包-预充运费”余额不足',
+                //   content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+                //   cancelText: '取消',
+                //   confirmText: '去充值',
+                //   cancelColor: '#333333',
+                //   confirmColor: '#0659EE',
+                //   success: res => {
+                //     if (res.confirm) {
+                //       //
+                //       uni.navigateTo({
+                //         url: '/pagesActivity/freightRecharge/index'
+                //       })
+                //     } else if (res.cancel) {
+                //     }
+                //   }
+                // })
                 return
               }
               this.setData(
@@ -2824,7 +2836,6 @@ export default {
       }
       uni.showLoading()
       // 生成下单参数
-
       const senderInfo = {
         sendMan: this.send.name,
         sendMobile:
@@ -3623,7 +3634,7 @@ export default {
   left: 0;
   bottom: 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   box-shadow: 0 0 8rpx 0 #e6e6e6;
   padding: 10rpx 30rpx 30rpx 30rpx;
@@ -3634,6 +3645,7 @@ export default {
   font-size: 28rpx;
   color: #333333;
   display: flex;
+  flex-grow: 1;
   align-items: center;
 }
 
