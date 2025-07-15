@@ -164,9 +164,8 @@
 
         <view v-else class="orderItemOperation">
           <button
-            class="shareButton"
             v-if="grayForHeadquarterIntercept && item.billCode && item.downOrderType === 1"
-            :class="{ hobbyOperationBtn: print }"
+            :class="print?'hobbyOperationBtn': 'shareButton'"
             @tap="createAfterSale(item)"
           >
             售后
