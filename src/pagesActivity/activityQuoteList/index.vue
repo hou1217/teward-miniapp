@@ -83,7 +83,7 @@
             </view>
           </view>
           <view v-else class="empty-view">
-            <zto-list-empty emptyText="请先选择发货省市"></zto-list-empty>
+            <zto-list-empty emptyText="请先选择发货地"></zto-list-empty>
           </view>
         </view>
       </scroll-view>
