@@ -60,7 +60,7 @@
       ></tab-list>
       <view class="tableheader">
         <view class="billcode">运单号</view>
-        <view class="weight">结算重量（kg）</view>
+        <view class="weight">费用类型</view>
         <view class="weight">结算金额（元）</view>
         <view class="status">结算状态</view>
       </view>

@@ -25,7 +25,7 @@
             </view>
           </view>
           <view class="jiesuan1">
-            <view class="moneynum">{{ item.settlementWeight != null ? item.settlementWeight : '--' }}</view>
+            <view class="moneynum">{{ getSettlementText(item.settlementType) }}</view>
             <view
               v-if="
                 item.cancelStatus === 2 || (item.cancelStatus !== 2 && item.logistics && item.logistics.billStatusDesc)
@@ -136,6 +136,12 @@ export default {
       if (status === 2) return '拦截成功'
       if (status === 3) return '拦截失败'
       if (status === 4) return '拦截取消'
+      return ''
+    },
+    // 费用类型
+    getSettlementText(type) {
+      if (type === 1) return '运费'
+      if (type === 2) return '拦截费'
       return ''
     }
   }
