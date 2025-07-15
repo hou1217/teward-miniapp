@@ -432,7 +432,7 @@ export default {
     // 自定义-重置
     reset() {
       this.selectH = 0
-      this.btnText = '近七天'
+      this.btnText = '近7天'
       this.dateType = 'last_week'
       this.range = [
         dayjs(new Date())

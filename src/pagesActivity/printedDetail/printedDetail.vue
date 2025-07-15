@@ -241,14 +241,14 @@ export default {
     // 获取页面数据
     async _get_page_data() {
       const list = this.list
-
       try {
+        uni.showLoading()
         const res = await selectOrderInfoV2({
           id: list[0].kdgjOrderId,
           shopId: list[0].shopId
         })
         console.log(res, 123456)
-
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
           const orderInfo = res.result.orderInfo
           orderInfo.platformId = this.formatOrder(orderInfo.platformId)
@@ -272,6 +272,7 @@ export default {
           )
         }
       } catch (err) {
+        uni.hideLoading({ noConflict: true })
         console.warn('订单详情', err)
       }
     },
