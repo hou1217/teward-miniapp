@@ -2,7 +2,7 @@
   <send-popup
     ref="ztoTimePicker"
     class="time-picker-pop"
-    title="确认下单"
+    :title="isTitle"
     :showClose="true"
     :isMh="true"
     :zIndex="1120"
@@ -11,8 +11,12 @@
     @close="close"
   >
     <template slot="content">
-      <view v-if="isOutTime" class="content">
-        <view class="tips">当前订单已<text class="tips-red">超取件时间</text>，请修改上门取件时间并通 知消费者</view>
+      <view v-if="isOutTime || isModifyTime" class="content">
+        <view class="tips"
+          >当前订单已<text class="tips-red">超取件时间</text>，请修改上门取件时间并通 知消费者<span v-if="isModifyTime"
+            >（超时订单统一修改时间如下）</span
+          ></view
+        >
         <view class="time-wrap">
           <view class="left-wrap">
             <view
@@ -66,7 +70,14 @@
       </view>
       <view class="bottom">
         <view class="bottom-btn">
-          <view class="sure-order" @tap="confirmOrder">确认下单</view>
+          <view
+            v-if="isModifyTime"
+            class="sure-order"
+            :class="timeRangeList && timeRangeList.length <= 0 ? 'sure-order-disabled' : ''"
+            @tap="confirmModify"
+            >确认修改</view
+          >
+          <view v-else class="sure-order" @tap="confirmOrder">确认下单</view>
         </view>
       </view>
     </template>
@@ -74,7 +85,13 @@
 </template>
 <script>
 import dayjs from 'dayjs'
-import { canSupportTwoHourOrderApi, getOrderOutPickUpStatusApi, orderConfirmApi } from '@/api/billActivity/activityApi'
+import { showTip } from '@/utils/util'
+import {
+  canSupportTwoHourOrderApi,
+  getOrderOutPickUpStatusApi,
+  orderConfirmApi,
+  updateStoreOrderPreTimeApi
+} from '@/api/billActivity/activityApi'
 
 const app = getApp()
 const DAILY_ENUMS = {
@@ -116,6 +133,14 @@ export default {
     }
   },
   computed: {
+    isTitle() {
+      const { isModifyTime } = this
+      return isModifyTime ? '选择上门时间' : '确认下单'
+    },
+    isModifyTime() {
+      const { pro } = this
+      return pro === 'getMail' || pro === 'directPrint'
+    },
     rightList() {
       const obj = this.timeList.find(item => item.value === this.leftIndex)
       console.log('rightList===>', this.leftIndex, obj)
@@ -149,7 +174,11 @@ export default {
       province: this.orderInfo.sender.sendProvince
     }
     console.log('this.send=====>', this.send)
-    this.getOrderOutPickUpStatus()
+    if (!this.isModifyTime) {
+      this.getOrderOutPickUpStatus()
+    } else {
+      this.open()
+    }
     this.canSupportTwoHourOrder()
   },
   methods: {
@@ -275,6 +304,9 @@ export default {
           console.log(' this.timeList===>', this.timeList)
           // console.log(' this.defaultTime===>', this.defaultTime)
         } else {
+          if (this.isModifyTime) {
+            this.timeRangeList = []
+          }
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -303,6 +335,25 @@ export default {
     close() {
       this.$nextTick(() => {
         this.$emit('close')
+      })
+    },
+    confirmModify() {
+      if (this.timeRangeList && this.timeRangeList.length <= 0) return
+      const params = {}
+      params.pickupOptionDateType = this.leftIndex
+      params.schedulePickUpTimeRangeType = this.rightIndex.split('-')[1]
+      params.platformId = this.orderInfo.platformId
+      params.orderId = this.orderInfo.kdgjOrderId
+      uni.showLoading()
+      updateStoreOrderPreTimeApi(params).then(res => {
+        uni.hideLoading({ noConflict: true })
+        if (res.status) {
+          showTip('确认成功', '', 2000)
+          this.$emit('confirmModify')
+          this.close()
+        } else {
+          showTip(res.message, '', 2000)
+        }
       })
     }
   }
@@ -342,6 +393,12 @@ export default {
     text-align: center;
     font-size: 32rpx;
     color: #ffffff;
+    .sure-order {
+      pointer-events: auto;
+      &.sure-order-disabled {
+        pointer-events: none !important;
+      }
+    }
   }
 }
 .empty {

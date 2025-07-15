@@ -8,7 +8,7 @@
       ></image>
       <text>报名成功</text>
     </view>
-    <view class="alertwrap">仅用于“中通优惠寄”的预充运费，可用于运费扣除和提现 预充运费后即可享受优惠寄服务</view>
+    <view class="alertwrap">参与“中通优惠寄”后需预充运费，用于优惠寄 活动的运费扣除，可提现</view>
   </view>
 </template>
 

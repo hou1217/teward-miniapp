@@ -26,7 +26,7 @@
           </view>
           <view class="mountone">
             <view class="mountnum">{{ walletObj.freightMoney }}</view>
-            <view class="mounttext">预充运费</view>
+            <view class="mounttext">优惠寄运费</view>
           </view>
           <view class="mountone">
             <view class="mountnum">{{ walletObj.freezeMoney }}</view>
@@ -67,7 +67,7 @@
           冻结金额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。中通优惠寄的未结算订单预估运费冻结，结算时解冻。
         </view>
         <view class="title-one">
-          预充运费：专项用于“中通优惠寄”的运费支付，可提现。
+          优惠寄运费：专项用于“中通优惠寄”的运费支付，可提现。
         </view>
       </view>
     </zto-dialog>

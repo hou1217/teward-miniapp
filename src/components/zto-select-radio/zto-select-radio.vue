@@ -3,7 +3,7 @@
     v-if="show"
     ref="selectAddress"
     class="select-address-pop"
-    title="选择模版"
+    title="选择模板"
     :showClose="true"
     :isMh="true"
     :zIndex="1120"

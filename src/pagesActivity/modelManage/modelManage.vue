@@ -45,7 +45,7 @@
                       style="transform:scale(0.75);"
                       value="r1"
                       :checked="item.isDefault === 1"
-                    />默认模版</label
+                    />默认模板</label
                   >
                   <view class="btnlist">
                     <view class="btns">
@@ -73,7 +73,7 @@
       </view>
     </mescroll-uni>
     <view class="btnwraps">
-      <view class="btntext" @click="onAddModel">添加模版（{{ Number(listData.length) }}/50）</view>
+      <view class="btntext" @click="onAddModel">添加模板（{{ Number(listData.length) }}/50）</view>
     </view>
     <print-code v-if="printPopVisible" ref="printPop" :info="printInfo" @close="printClose"></print-code>
   </view>
@@ -169,7 +169,7 @@ export default {
       const that = this
       if (item.isDefault === 1) {
         uni.showToast({
-          title: '默认模版无法删除',
+          title: '默认模板无法删除',
           icon: 'none'
         })
         return
@@ -177,7 +177,7 @@ export default {
       this.$set(item, 'showMore', false)
       uni.showModal({
         title: '',
-        content: '确定要删除该模版吗？',
+        content: '确定要删除该模板吗？',
         cancelText: '取消',
         confirmText: '确定',
         cancelColor: '#333333',

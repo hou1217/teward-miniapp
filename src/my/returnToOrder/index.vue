@@ -269,8 +269,14 @@ export default {
           noConflict: true
         })
         if (res.status) {
+          let msg = ''
+          if (res.result && res.result.tipLowerGradeFlag) {
+            msg = res.result.tipLowerGradeFlagMsg
+          } else {
+            msg = '下单成功'
+          }
           uni.showToast({
-            title: '下单成功',
+            title: msg,
             icon: 'none',
             mask: true
           })
