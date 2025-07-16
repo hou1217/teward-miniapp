@@ -136,9 +136,9 @@
           ></image>
         </view>
         <view class="submit-bar-btn">
-          <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>
+          <view v-if="canSubmit" class="hobby-btn" @tap="onSubmitOrder">{{ hobbyText }}</view>
           <view v-else class="disable hobby-btn">{{ hobbyText }}</view>
-          <view v-if="canSubmit" class="submit-btn" @tap="saveOrder('save')">下单</view>
+          <view v-if="canSubmit" class="submit-btn" @tap="onSaveOrder('save')">下单</view>
           <view v-else class="disable submit-btn">下单</view>
         </view>
       </view>
@@ -610,7 +610,6 @@ export default {
    * 生命周期函数--监听页面加载
    */
   async onLoad(options) {
-    this.$refs.freightPop.open()
     if (!app.globalData.store.getters.mobile) {
       return
     }
@@ -2213,11 +2212,16 @@ export default {
         const totalFee = res.result.totalFee || 0
         const freightBalance = res.result.freightBalance || 0
         if (totalFee > freightBalance) {
-          this.$refs.freightPop.open()
+          this.$refs.freightPop.open(freightBalance)
           return false
         }
         return true
       }
+      uni.showToast({
+        title: '下单失败',
+        icon: 'none',
+        mask: true
+      })
       return false
     },
     async onSaveOrder(type) {
@@ -2573,6 +2577,13 @@ export default {
         }, 1000)
       })
       // batchPreTakeBillApi()
+    },
+    // 余额校验前置
+    async onSubmitOrder() {
+      const isValid = await this.validFreightMoney()
+      if (isValid) {
+        this.submitOrder()
+      }
     },
     /**
      * 提交订单
