@@ -424,7 +424,8 @@ export default {
       inDiscountBillActivity: false,
       isShopeVersionUser: false,
       isCourier: false,
-      freightBalance: 0,
+      freightBalance: 0, // 余额
+      canAffordOrder: true, // 余额是否足够
       btnList: [
         {
           name: '立即打印',
@@ -2225,6 +2226,10 @@ export default {
       })
 
       try {
+        uni.showLoading({
+          title: '',
+          mask: true
+        })
         // 并行发送所有请求
         const responses = await Promise.all(requests)
 
@@ -2244,6 +2249,7 @@ export default {
         this.freightBalance = freightBalance
         // 校验余额是否足够
         if (totalFee > freightBalance) {
+          this.canAffordOrder = false
           this.$refs.freightPop.open(freightBalance, true)
           return false
         }
@@ -2257,6 +2263,8 @@ export default {
           mask: true
         })
         return false
+      } finally {
+        uni.hideLoading()
       }
     },
 
@@ -2264,10 +2272,7 @@ export default {
     async saveOrder(type) {
       const loginResult = await this.$handleUserLogin()
       if (!loginResult) return
-      if (this.downOrderType === 1) {
-        const isValid = await this.validFreightMoney()
-        if (!isValid) return
-      }
+
       if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
         uni.showToast({
           title: '"中通优惠寄"订单请选择取件类型',
@@ -2299,6 +2304,10 @@ export default {
           mask: true
         })
         return
+      }
+      if (this.downOrderType === 1) {
+        const isValid = await this.validFreightMoney()
+        if (!isValid) return
       }
       uni.showLoading({
         title: '保存订单',

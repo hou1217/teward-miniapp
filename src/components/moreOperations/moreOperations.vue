@@ -41,6 +41,7 @@
                 list.agentStatus !== 3 &&
                 list.agentStatus !== 10
             "
+            v-show="list.downOrderType !== 1"
             class="cont"
             @tap.stop.prevent="onSubmitToExpressor"
           >
@@ -60,6 +61,7 @@
           >
           <view
             v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.platformId !== 'LocalStore'"
+            v-show="list.downOrderType !== 1"
             class="cont"
             @tap="submitSupplier"
             >提交给供货商</view
