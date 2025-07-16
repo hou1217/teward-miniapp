@@ -424,6 +424,7 @@ export default {
       inDiscountBillActivity: false,
       isShopeVersionUser: false,
       isCourier: false,
+      freightBalance: 0,
       btnList: [
         {
           name: '立即打印',
@@ -2233,16 +2234,17 @@ export default {
 
         responses.forEach(res => {
           if (res && res.status && res.result) {
-            totalFee += res.result.totalFee || 0
+            const totalFeeCur = res.result.totalFee || 0
+            totalFee = accAdd(totalFee, totalFeeCur)
             freightBalance = res.result.freightBalance || 0
           } else {
             throw new Error('获取价格信息失败')
           }
         })
-
+        this.freightBalance = freightBalance
         // 校验余额是否足够
         if (totalFee > freightBalance) {
-          this.$refs.freightPop.open(freightBalance)
+          this.$refs.freightPop.open(freightBalance, true)
           return false
         }
 
@@ -2438,6 +2440,9 @@ export default {
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
+                // if (this.downOrderType === 1) {
+                //   this.$refs.freightPop.open(this.freightBalance, false)
+                // } else {
                 uni.showModal({
                   title: '“管家钱包-预充运费”余额不足',
                   content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
@@ -2455,6 +2460,7 @@ export default {
                     }
                   }
                 })
+                // }
                 return
               }
               this.setData(

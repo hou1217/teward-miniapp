@@ -23,24 +23,23 @@
 const app = getApp()
 export default {
   components: {},
-  props: {
-    showOrderBtn: {
-      type: Boolean,
-      default: true
-    }
-  },
+  props: {},
   data() {
     return {
-      money: 0
+      money: 0,
+      showOrderBtn: true
     }
   },
   methods: {
     // 打开弹框
-    open(num = 0) {
+    open(num = 0, showOrderBtn = true) {
       this.money = num
+      this.showOrderBtn = showOrderBtn
       this.$refs.frieghtpopup.open()
     },
     close() {
+      this.money = 0
+      this.showOrderBtn = true
       this.$refs.frieghtpopup.close()
     },
     recharge() {
