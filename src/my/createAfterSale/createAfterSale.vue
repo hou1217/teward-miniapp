@@ -492,10 +492,6 @@ export default {
         // 修改类型为改地址，需要将省市区带给后端
         if (orderType === editChildren.edit_delivery_address.enumKey) {
           params = { ...params, newReceiverProvince, newReceiverCity, newReceiverCounty, newReceiverAddress }
-          if (this.grayForHeadquarterIntercept) {
-            this.queryHeadquarterInterceptPrice(params)
-            return
-          }
         }
         this.haddleSubmit(params)
       }
