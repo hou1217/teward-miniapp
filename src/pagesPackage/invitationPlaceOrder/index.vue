@@ -119,9 +119,8 @@
                 style="transform:scale(0.9)"
                 @change="switchChange"/></view
           ></view>
-          <view class="auto-pass-tips"
-            >客户扫码下单后，需您确认审核通过，才会下单成功。也可设置无需审核，客户扫码即可成功下单</view
-          >
+          <view v-if="autoAuditPass" class="auto-pass-tips">客户扫码下单后，系统自动审核通过并下单成功</view>
+          <view v-else class="auto-pass-tips">客户扫码下单后，需您确认审核通过，才会下单成功</view>
         </view>
       </view>
 
