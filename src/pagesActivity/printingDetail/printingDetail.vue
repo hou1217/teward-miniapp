@@ -374,6 +374,14 @@ export default {
 
     // 编辑快递
     editOrder() {
+      if (this.orderInfo && (this.orderInfo.orderChannel === 9 || this.orderInfo.orderChannel === 10)) {
+        uni.showModal({
+          title: '消费者下单，暂不支持修改',
+          showCancel: false,
+          confirmText: '我知道了'
+        })
+        return
+      }
       uni.navigateTo({
         url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify({
           kdgjOrderId: this.orderInfo.id,
