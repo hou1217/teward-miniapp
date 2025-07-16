@@ -391,6 +391,7 @@ import {
 } from '@/api/billActivity/activityApi'
 import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
 import freightBalancePopup from '../components/freightBalancePopup'
+import { accAdd } from '@/utils/math'
 
 const app = getApp()
 const helpUrl =
@@ -2406,28 +2407,31 @@ export default {
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
-                uni.showToast({
-                  title: '取号失败',
-                  icon: 'none',
-                  mask: true
-                })
-                // uni.showModal({
-                //   title: '“管家钱包-预充运费”余额不足',
-                //   content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
-                //   cancelText: '取消',
-                //   confirmText: '去充值',
-                //   cancelColor: '#333333',
-                //   confirmColor: '#0659EE',
-                //   success: res => {
-                //     if (res.confirm) {
-                //       //
-                //       uni.navigateTo({
-                //         url: '/pagesActivity/freightRecharge/index'
-                //       })
-                //     } else if (res.cancel) {
-                //     }
-                //   }
-                // })
+                if (this.downOrderType === 1) {
+                  uni.showToast({
+                    title: '取号失败',
+                    icon: 'none',
+                    mask: true
+                  })
+                } else {
+                  uni.showModal({
+                    title: '“管家钱包-预充运费”余额不足',
+                    content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+                    cancelText: '取消',
+                    confirmText: '去充值',
+                    cancelColor: '#333333',
+                    confirmColor: '#0659EE',
+                    success: res => {
+                      if (res.confirm) {
+                        //
+                        uni.navigateTo({
+                          url: '/pagesActivity/freightRecharge/index'
+                        })
+                      } else if (res.cancel) {
+                      }
+                    }
+                  })
+                }
                 return
               }
               this.setData(
@@ -2528,23 +2532,31 @@ export default {
         taskCode = res.result.taskCode
       } else if (res.statusCode === 802 || res.statusCode === '802') {
         uni.hideLoading({ noConflict: true })
-        uni.showModal({
-          title: '“管家钱包-预充运费”余额不足',
-          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
-          cancelText: '取消',
-          confirmText: '立即充值',
-          cancelColor: '#999DA3',
-          confirmColor: '#006AFF',
-          success: res => {
-            if (res.confirm) {
-              // 跳转充值
-              uni.navigateTo({
-                url: '/pagesActivity/freightRecharge/index'
-              })
-            } else if (res.cancel) {
+        if (this.downOrderType === 1) {
+          uni.showToast({
+            title: '取号失败',
+            icon: 'none',
+            mask: true
+          })
+        } else {
+          uni.showModal({
+            title: '“管家钱包-预充运费”余额不足',
+            content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+            cancelText: '取消',
+            confirmText: '立即充值',
+            cancelColor: '#999DA3',
+            confirmColor: '#006AFF',
+            success: res => {
+              if (res.confirm) {
+                // 跳转充值
+                uni.navigateTo({
+                  url: '/pagesActivity/freightRecharge/index'
+                })
+              } else if (res.cancel) {
+              }
             }
-          }
-        })
+          })
+        }
         return
       }
       if (!taskCode) return
