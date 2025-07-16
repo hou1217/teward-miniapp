@@ -84,6 +84,7 @@ export default {
       isSucess: false, // 是否是报名成功后进来的
       agree: false,
       rechargeVale: null,
+      pageClose: false,
       rechargeChannel: 1 // 0:支付宝  1：微信
     }
   },
@@ -103,6 +104,9 @@ export default {
   onLoad(options) {
     if (options.from === 'apply') {
       this.isSucess = true
+    }
+    if (option.needBack) {
+      this.pageClose = true
     }
   },
   onShow() {},
@@ -142,6 +146,10 @@ export default {
                 uni.hideLoading()
                 setTimeout(() => {
                   showTip('支付成功', '', 2000)
+                  if (that.pageClose) {
+                    uni.navigateBack()
+                    return
+                  }
                   uni.navigateTo({
                     url: `/pagesActivity/freightRecharge/rechargeSuccess?money=${that.rechargeVale}`
                   })

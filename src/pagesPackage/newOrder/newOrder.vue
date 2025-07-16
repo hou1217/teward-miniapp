@@ -332,7 +332,12 @@
       @timeSelect="timeSelect"
       @close="closeTimePicker"
     ></zto-time-picker>
-    <freight-balance-popup ref="freightPop"></freight-balance-popup>
+    <freight-balance-popup
+      ref="freightPop"
+      @createOrder="onCreateOrderRecharge"
+      @close="onCloseFreightPup"
+      @recharge="onRecharge"
+    ></freight-balance-popup>
   </view>
 </template>
 
@@ -357,7 +362,8 @@ import {
   sumbitProxyOrder,
   getStaffInfoByCode,
   getEorderSetting,
-  cloudPrintScan
+  cloudPrintScan,
+  getPriceApi
 } from '@/utils/service'
 import { addOrderMiniNew, selectOrderInfoV2, queryEleNoForPrintApi, senderAddressMatchApi } from '@/api/print/print'
 import { getCustomerUserInfo } from '@/api/userInfo'
@@ -736,6 +742,16 @@ export default {
         } else {
           this.newSenderVisible = false
         }
+      })
+    },
+    async onCreateOrderRecharge() {
+      await this.saveOrder('save')
+    },
+    onCloseFreightPup() {},
+    onRecharge() {
+      this.$refs.freightPop.close()
+      uni.navigateTo({
+        url: '/pagesActivity/freightRecharge/index?needBack=true'
       })
     },
     chooseNewSender() {
@@ -2188,7 +2204,28 @@ export default {
       })
     },
     // 下单前-校验余额
-    async validFreightMoney() {},
+    async validFreightMoney() {
+      const loginResult = await this.$handleUserLogin()
+      if (!loginResult) return
+      const params = {}
+      const res = await getPriceApi(params)
+      if (res && res.status && res.result) {
+        const totalFee = res.result.totalFee || 0
+        const freightBalance = res.result.freightBalance || 0
+        if (totalFee > freightBalance) {
+          this.$refs.freightPop.open()
+          return false
+        }
+        return true
+      }
+      return false
+    },
+    async onSaveOrder(type) {
+      const isValid = await this.validFreightMoney()
+      if (isValid) {
+        this.saveOrder(type)
+      }
+    },
     // 保存订单
     async saveOrder(type) {
       const loginResult = await this.$handleUserLogin()
