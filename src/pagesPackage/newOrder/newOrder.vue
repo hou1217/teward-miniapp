@@ -747,7 +747,7 @@ export default {
       })
     },
     async onCreateOrderRecharge() {
-      await this.saveOrder('save')
+      await this.saveOrder('save', true)
     },
     onCloseFreightPup() {},
     onRecharge() {
@@ -2269,7 +2269,7 @@ export default {
     },
 
     // 保存订单
-    async saveOrder(type) {
+    async saveOrder(type, cancelTakeCode = false) {
       const loginResult = await this.$handleUserLogin()
       if (!loginResult) return
 
@@ -2434,7 +2434,7 @@ export default {
           })
           this.printPopVisible = true
         } else {
-          if (this.downOrderType === 1) {
+          if (this.downOrderType === 1 && !cancelTakeCode) {
             uni.showToast({
               title: '订单保存成功',
               icon: 'none',
