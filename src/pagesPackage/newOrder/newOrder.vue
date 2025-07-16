@@ -2924,8 +2924,8 @@ export default {
           id,
           shopId
         })
-        if (res.status) {
-          const orderInfo = res.result.orderInfo
+        if (res.status && res.result) {
+          const orderInfo = res.result.orderInfo || {}
           orderInfo.shopName = res.result.shopName
           const sendAddress = {
             name: orderInfo.sendMan,
@@ -2943,8 +2943,8 @@ export default {
             city: orderInfo.recCity,
             district: orderInfo.recCounty,
             address: orderInfo.recAddress,
-            goodsType: res.result.goodsInfo[0].title,
-            packageCount: res.result.goodsInfo[0].num,
+            goodsType: res.result.goodsInfo && res.result.goodsInfo.length > 0 ? res.result.goodsInfo[0]?.title : '',
+            packageCount: res.result.goodsInfo && res.result.goodsInfo.length > 0 ? res.result.goodsInfo[0]?.num : '',
             remark: orderInfo.sellerMessage || '',
             weight: orderInfo.weight ? orderInfo.weight / 1000 : 1,
             daishouMoney: orderInfo.collectionMoney || '',
