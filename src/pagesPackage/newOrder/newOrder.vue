@@ -136,9 +136,9 @@
           ></image>
         </view>
         <view class="submit-bar-btn">
-          <view v-if="canSubmit" class="hobby-btn" @tap="onSubmitOrder">{{ hobbyText }}</view>
+          <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>
           <view v-else class="disable hobby-btn">{{ hobbyText }}</view>
-          <view v-if="canSubmit" class="submit-btn" @tap="onSaveOrder('save')">下单</view>
+          <view v-if="canSubmit" class="submit-btn" @tap="saveOrder('save')">下单</view>
           <view v-else class="disable submit-btn">下单</view>
         </view>
       </view>
@@ -2206,35 +2206,66 @@ export default {
     // 下单前-校验余额
     async validFreightMoney() {
       const loginResult = await this.$handleUserLogin()
-      if (!loginResult) return
-      const params = {}
-      const res = await getPriceApi(params)
-      if (res && res.status && res.result) {
-        const totalFee = res.result.totalFee || 0
-        const freightBalance = res.result.freightBalance || 0
+      if (!loginResult) return false
+
+      // 处理每个收货地址，生成请求参数并调用API
+      const requests = this.receive.map(item => {
+        const params = {
+          receiveProvince: item && item.province ? item.province : null,
+          receiveCity: item.city,
+          receiveDistrict: item.district,
+          sendProvince: this.send.province,
+          sendCity: this.send.city,
+          sendDistrict: this.send.district,
+          platformId: 'LocalStore',
+          pickupType: this.schedulePickUpTimeRangeType === 1 ? 1 : 2
+        }
+        return getPriceApi(params)
+      })
+
+      try {
+        // 并行发送所有请求
+        const responses = await Promise.all(requests)
+
+        // 计算总费用和可用余额
+        let totalFee = 0
+        let freightBalance = 0
+
+        responses.forEach(res => {
+          if (res && res.status && res.result) {
+            totalFee += res.result.totalFee || 0
+            freightBalance = res.result.freightBalance || 0
+          } else {
+            throw new Error('获取价格信息失败')
+          }
+        })
+
+        // 校验余额是否足够
         if (totalFee > freightBalance) {
           this.$refs.freightPop.open(freightBalance)
           return false
         }
+
         return true
-      }
-      uni.showToast({
-        title: '下单失败',
-        icon: 'none',
-        mask: true
-      })
-      return false
-    },
-    async onSaveOrder(type) {
-      const isValid = await this.validFreightMoney()
-      if (isValid) {
-        this.saveOrder(type)
+      } catch (error) {
+        console.error('校验余额过程中出错:', error)
+        uni.showToast({
+          title: '下单失败',
+          icon: 'none',
+          mask: true
+        })
+        return false
       }
     },
+
     // 保存订单
     async saveOrder(type) {
       const loginResult = await this.$handleUserLogin()
       if (!loginResult) return
+      if (this.downOrderType === 1) {
+        const isValid = await this.validFreightMoney()
+        if (!isValid) return
+      }
       if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
         uni.showToast({
           title: '"中通优惠寄"订单请选择取件类型',
@@ -2407,31 +2438,23 @@ export default {
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
-                if (this.downOrderType === 1) {
-                  uni.showToast({
-                    title: '取号失败',
-                    icon: 'none',
-                    mask: true
-                  })
-                } else {
-                  uni.showModal({
-                    title: '“管家钱包-预充运费”余额不足',
-                    content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
-                    cancelText: '取消',
-                    confirmText: '去充值',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success: res => {
-                      if (res.confirm) {
-                        //
-                        uni.navigateTo({
-                          url: '/pagesActivity/freightRecharge/index'
-                        })
-                      } else if (res.cancel) {
-                      }
+                uni.showModal({
+                  title: '“管家钱包-预充运费”余额不足',
+                  content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+                  cancelText: '取消',
+                  confirmText: '去充值',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success: res => {
+                    if (res.confirm) {
+                      //
+                      uni.navigateTo({
+                        url: '/pagesActivity/freightRecharge/index'
+                      })
+                    } else if (res.cancel) {
                     }
-                  })
-                }
+                  }
+                })
                 return
               }
               this.setData(
@@ -2532,31 +2555,23 @@ export default {
         taskCode = res.result.taskCode
       } else if (res.statusCode === 802 || res.statusCode === '802') {
         uni.hideLoading({ noConflict: true })
-        if (this.downOrderType === 1) {
-          uni.showToast({
-            title: '取号失败',
-            icon: 'none',
-            mask: true
-          })
-        } else {
-          uni.showModal({
-            title: '“管家钱包-预充运费”余额不足',
-            content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
-            cancelText: '取消',
-            confirmText: '立即充值',
-            cancelColor: '#999DA3',
-            confirmColor: '#006AFF',
-            success: res => {
-              if (res.confirm) {
-                // 跳转充值
-                uni.navigateTo({
-                  url: '/pagesActivity/freightRecharge/index'
-                })
-              } else if (res.cancel) {
-              }
+        uni.showModal({
+          title: '“管家钱包-预充运费”余额不足',
+          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+          cancelText: '取消',
+          confirmText: '立即充值',
+          cancelColor: '#999DA3',
+          confirmColor: '#006AFF',
+          success: res => {
+            if (res.confirm) {
+              // 跳转充值
+              uni.navigateTo({
+                url: '/pagesActivity/freightRecharge/index'
+              })
+            } else if (res.cancel) {
             }
-          })
-        }
+          }
+        })
         return
       }
       if (!taskCode) return
@@ -2605,6 +2620,10 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) {
         return
+      }
+      if (this.downOrderType === 1) {
+        const isValid = await this.validFreightMoney()
+        if (!isValid) return
       }
       // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
 
