@@ -1360,7 +1360,7 @@ export default {
           })
           that.setData({
             total: res.result.total,
-            lists: this.lists.concat(array),
+            lists: this.currentPage === 1 ? array : this.lists.concat(array),
             currentTotal: this.currentTotal + array.length,
             loadOver: this.currentTotal + array.length >= res.result.total ? true : false
           })

@@ -167,18 +167,21 @@
     </view>
     <view v-if="buttonShow">
       <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
-        <view
-          v-if="
-            lists[0].plateFormId !== 'TaoBao' &&
-              lists[0].platStatus !== '0' &&
-              from !== 'myBuys' &&
-              orderInfo.agentStatus !== 1 &&
-              orderInfo.agentStatus !== 3
-          "
-          class="more"
-          @tap.stop.prevent="onMore"
-        >
-          <image class="moreImage" src="/static/images/more_point.png"></image>
+        <view>
+          <view
+            v-if="
+              lists[0].plateFormId !== 'TaoBao' &&
+                lists[0].platStatus !== '0' &&
+                orderInfo.confirmStatus !== 0 &&
+                from !== 'myBuys' &&
+                orderInfo.agentStatus !== 1 &&
+                orderInfo.agentStatus !== 3
+            "
+            class="more"
+            @tap.stop.prevent="onMore"
+          >
+            <image class="moreImage" src="/static/images/more_point.png"></image>
+          </view>
         </view>
         <view v-if="orderInfo.confirmStatus === 0" class="bottomRight">
           <view class="white" @tap.stop.prevent="onDelete">
