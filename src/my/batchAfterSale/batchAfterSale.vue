@@ -153,10 +153,7 @@ export default {
             this.orderNoList = result
             this.createNum = 0
             const isIntercept = result.filter(
-              item =>
-                item.orderTypeCode === 'return_to_net_code' ||
-                item.orderTypeCode === 'return_to_sender' ||
-                item.orderTypeCode === 'edit_delivery_address'
+              item => item.orderTypeCode === 'return_to_net_code' || item.orderTypeCode === 'return_to_sender'
             )
             // 上线记得带上灰度
             if (isIntercept && isIntercept.length) {
