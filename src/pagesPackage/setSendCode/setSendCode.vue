@@ -5,7 +5,7 @@
         <view class="imgBox">
           <view class="sendcodemanage">
             <view class="selctMode" @click="onSelectMode">
-              <text>{{ currentModel.templateName }}</text>
+              <text>{{ currentModel.templateName || '' }}</text>
               <image src="https://fscdn.zto.com/fs41/M06/6E/6D/CgRReWaLebmACltHAAACwy-YQes922.png"></image>
             </view>
             <view class="btnwrap">

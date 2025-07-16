@@ -274,6 +274,7 @@ export default {
         nickName: '微信用户'
       }
     }
+    uni.showLoading()
     this.initDiscountBillActivityInfo()
     if (options && options.encryptId) {
       this.mode = options.mode
@@ -286,6 +287,7 @@ export default {
     this.canSupportTwoHourOrder()
     setTimeout(() => {
       this.downOrderType = this.inDiscountBillActivity ? 1 : 2
+      uni.hideLoading()
     }, 400)
   },
   async onShow() {
@@ -389,7 +391,10 @@ export default {
             }
           }
         }
-      } catch (error) {}
+        uni.hideLoading()
+      } catch (error) {
+        uni.hideLoading()
+      }
     },
     /**
      * 选择物品信息
