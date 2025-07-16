@@ -112,7 +112,7 @@ export default {
       } catch (error) {
         // 处理请求过程中的错误
         console.error('拦截价格查询请求出错:', error)
-        throw error
+        return error
       }
       return res
     },
