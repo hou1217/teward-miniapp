@@ -39,9 +39,9 @@
                 list.platStatus != '1' &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
-                list.agentStatus !== 10
+                list.agentStatus !== 10 &&
+                list.downOrderType !== 1
             "
-            v-show="list.downOrderType !== 1"
             class="cont"
             @tap.stop.prevent="onSubmitToExpressor"
           >
@@ -60,8 +60,12 @@
             >取消并回收</view
           >
           <view
-            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.platformId !== 'LocalStore'"
-            v-show="list.downOrderType !== 1"
+            v-if="
+              (list.agentStatus === 0 || list.agentStatus === 2) &&
+                !get_face &&
+                list.platformId !== 'LocalStore' &&
+                list.downOrderType !== 1
+            "
             class="cont"
             @tap="submitSupplier"
             >提交给供货商</view
