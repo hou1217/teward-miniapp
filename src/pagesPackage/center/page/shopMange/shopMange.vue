@@ -310,10 +310,7 @@ export default {
         }
 
         uni.hideLoading()
-        showToast(
-          res.message,
-          'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png'
-        )
+        showToast(res.message, '/static/pages/images/info_circle.png')
       } catch (e) {
         console.log('搜索店铺失败：', e)
       }

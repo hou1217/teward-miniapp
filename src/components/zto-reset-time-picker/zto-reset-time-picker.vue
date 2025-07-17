@@ -173,10 +173,11 @@ export default {
       city: this.orderInfo.sender.sendCity,
       district: this.orderInfo.sender.sendCounty,
       name: this.orderInfo.sender.sendMan,
-      phone: this.orderInfo.sender.sendMobile,
+      phone: this.orderInfo.sender.sendMobile || this.orderInfo.sender.sendPhone,
       province: this.orderInfo.sender.sendProvince
     }
     console.log('this.send=====>', this.send)
+    console.log('this.send=====>1', this.isModifyTime)
     if (!this.isModifyTime) {
       this.getOrderOutPickUpStatus()
     } else if (this.pro !== 'noBillCodeModifyTime') {
@@ -257,8 +258,18 @@ export default {
       })
     },
     canSupportTwoHourOrder() {
-      if (!this.send || !this.send.phone || !this.send.name) return
-      console.log('this.send', this.send)
+      console.log('this.send-canSupportTwoHourOrder0:', this.send)
+      if (this.pro) {
+        if (!this.send || !this.send.province || !this.send.city || !this.send.district || !this.send.address) {
+          showTip('请补全寄件人信息', '', 2000)
+          return
+        }
+      } else if (!this.send || !this.send.phone || !this.send.name) {
+        // showTip('请补全寄件人信息', '', 2000)
+        return
+      }
+
+      console.log('this.send-canSupportTwoHourOrder1:')
       canSupportTwoHourOrderApi({
         receiveList: [],
         sender: this.send

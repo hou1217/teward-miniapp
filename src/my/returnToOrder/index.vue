@@ -271,8 +271,10 @@ export default {
         if (res.status) {
           let msg = ''
           if (res.result && res.result.tipLowerGradeFlag) {
+            console.log('-------returnShipmentCreateOrderApi4:')
             msg = res.result.tipLowerGradeFlagMsg
           } else {
+            console.log('-------returnShipmentCreateOrderApi5:')
             msg = '下单成功'
           }
           uni.showToast({

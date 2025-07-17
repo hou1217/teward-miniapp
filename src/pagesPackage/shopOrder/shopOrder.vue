@@ -130,7 +130,7 @@ export default {
     return {
       normal: '输入运单号/订单号/收件人/手机号查询',
       isTime: false,
-      circle: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png',
+      circle: '/static/pages/images/info_circle.png',
       shopList: [],
 
       //  店铺列表

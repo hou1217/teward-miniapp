@@ -38,10 +38,7 @@ export const getShopsData = async param => {
         }
       })
     } else {
-      showToast(
-        '获取店铺失败',
-        'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png'
-      )
+      showToast('获取店铺失败', '/static/pages/images/info_circle.png')
     }
   } catch (err) {
     console.warn('获取店铺列表', err)
