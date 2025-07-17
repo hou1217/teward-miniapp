@@ -268,11 +268,18 @@ export default {
         uni.hideLoading({
           noConflict: true
         })
+
+        console.log('-------returnShipmentCreateOrderApi0:', res)
+        console.log('-------returnShipmentCreateOrderApi1:', res.result)
+        console.log('-------returnShipmentCreateOrderApi2:', res.result.tipLowerGradeFlag)
+        console.log('-------returnShipmentCreateOrderApi3:', res.result.tipLowerGradeFlagMsg)
         if (res.status) {
           let msg = ''
           if (res.result && res.result.tipLowerGradeFlag) {
+            console.log('-------returnShipmentCreateOrderApi4:')
             msg = res.result.tipLowerGradeFlagMsg
           } else {
+            console.log('-------returnShipmentCreateOrderApi5:')
             msg = '下单成功'
           }
           uni.showToast({
