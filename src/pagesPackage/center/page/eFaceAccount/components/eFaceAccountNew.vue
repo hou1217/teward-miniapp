@@ -1165,10 +1165,7 @@ export default {
 
         if (res !== null && !res.status) {
           uni.hideLoading()
-          showToast(
-            '获取失败',
-            'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png'
-          )
+          showToast('获取失败', '/static/pages/images/info_circle.png')
           return
         } // 置为false,下次进入直接取全局变量值
 
@@ -1194,10 +1191,7 @@ export default {
         }
 
         uni.hideLoading()
-        showToast(
-          '获取失败',
-          'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png'
-        )
+        showToast('获取失败', '/static/pages/images/info_circle.png')
       } catch (e) {
         // console.log('电子面单帐号管理页面加载失败：', e);
       }
