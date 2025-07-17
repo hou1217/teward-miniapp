@@ -157,7 +157,7 @@ export default {
               item => item.orderTypeCode === 'return_to_net_code' || item.orderTypeCode === 'return_to_sender'
             )
             // 上线记得带上灰度
-            if (isIntercept && isIntercept.length) {
+            if (isIntercept && isIntercept.length && this.isInterceptGray) {
               uni.showLoading({
                 title: '加载中...',
                 mask: true
