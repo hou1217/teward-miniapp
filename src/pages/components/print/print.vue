@@ -150,9 +150,11 @@
           ></image>
         </view>
         <view v-if="item.confirmStatus === 0" class="orderItemOperation">
-          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)" v-if="
-                item.platformId !== 'Vdian' &&
-                item.platformId !== 'YouZan'">
+          <button
+            class="hobbyOperationBtn"
+            @tap="cancelAndRecycleBillCode(item)"
+            v-if="item.platformId !== 'Vdian' && item.platformId !== 'YouZan'"
+          >
             取消订单
           </button>
           <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
@@ -161,6 +163,13 @@
         </view>
 
         <view v-else class="orderItemOperation">
+          <button
+            v-if="grayForHeadquarterIntercept && item.billCode && item.downOrderType === 1"
+            :class="print?'hobbyOperationBtn': 'shareButton'"
+            @tap="createAfterSale(item)"
+          >
+            售后
+          </button>
           <button
             class="hobbyOperationBtn"
             v-if="
@@ -186,6 +195,7 @@
                 item.platStatus != '1' &&
                 item.agentStatus !== 1 &&
                 item.agentStatus !== 3 &&
+                item.downOrderType !== 1 &&
                 item.agentStatus !== 10 &&
                 item.platformId !== 'TaoBao'
             "
@@ -624,7 +634,9 @@ export default {
       localIp: '',
       choicePhoneList: [], //已选手机号
       popType: '', //弹框类型
-      yayunAlertText: ''
+      yayunAlertText: '',
+      grayForHeadquarterIntercept:
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
     }
   },
   props: {
@@ -956,7 +968,12 @@ export default {
         url: `/pagesPackage/agentModel/mySupplier/mySupplier`
       })
     },
-
+    //发起售后
+    createAfterSale(item) {
+      uni.navigateTo({
+        url: `${this.$urls.CREATE_AFTER_SALE}?billCode=${item.billCode}`
+      })
+    },
     // 提交给快递员打印
     submitCourierPrint(item) {
       // const plate = []

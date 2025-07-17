@@ -44,12 +44,15 @@
         :selectH="selectH"
         :channelType="channelType"
         :channelName="channelName"
+        :settlementType="settlementType"
+        :settlementName="settlementName"
         :btnText="btnText"
         :type="dateType"
         :range="range"
         :activeIndex="activeIndex"
         @switchTab="switchTab"
         @selectChannel="selectChannel"
+        @selectSettlementType="selectSettlementType"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
@@ -57,7 +60,7 @@
       ></tab-list>
       <view class="tableheader">
         <view class="billcode">运单号</view>
-        <view class="weight">结算重量（kg）</view>
+        <view class="weight">费用类型</view>
         <view class="weight">结算金额（元）</view>
         <view class="status">结算状态</view>
       </view>
@@ -134,6 +137,8 @@ export default {
       dateType: 'last_week',
       channelType: 999,
       channelName: '结算状态',
+      settlementType: -1,
+      settlementName: '费用类型',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -227,6 +232,7 @@ export default {
         orderEndDate: `${rangeTime[1]} 23:59:59`
       }
       if (this.channelType !== 999) params.settlementStatus = this.channelType
+      if (this.settlementType !== -1) params.settlementType = this.settlementType
       if (this.search) {
         const billCode = this.search
           .replace(/[;；\r\n]/g, ';')
@@ -325,6 +331,8 @@ export default {
         }
       } else if (e === 3) {
         this.selectH = 230 * 2
+      } else if (e === 4) {
+        this.selectH = 230 * 1.5
       }
     },
     // 点击阴影-下拉窗消失
@@ -337,6 +345,15 @@ export default {
       this.$nextTick(() => {
         this.channelName = e.channelName
         this.channelType = e.channel
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
+    },
+    // 选择费用类型
+    selectSettlementType(e) {
+      this.$nextTick(() => {
+        this.settlementName = e.settlementName
+        this.settlementType = e.settlementType
         this.selectH = e.selectH
         this.handleSearch()
       })
@@ -460,7 +477,8 @@ export default {
         orderEndDate: `${rangeTime[1]} 23:59:59`,
         settlementStatus: this.channelType,
         settlementEndDate: '',
-        settlementStartDate: ''
+        settlementStartDate: '',
+        settlementType: this.settlementType
       }
       this.downLoad(params)
       console.log(this, 'export=====')
