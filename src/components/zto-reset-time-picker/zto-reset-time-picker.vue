@@ -341,6 +341,7 @@ export default {
       })
     },
     confirmModify() {
+      const that = this
       if (this.timeRangeList && this.timeRangeList.length <= 0) return
       const params = {}
       params.pickupOptionDateType = this.leftIndex
@@ -355,7 +356,9 @@ export default {
           if (this.pro === 'getMail' || this.pro === 'directPrint') {
             this.$emit('confirmModify')
           } else {
-            this.$emit('refresh')
+            setTimeout(() => {
+              that.$emit('refresh')
+            }, 2000)
           }
           this.close()
         } else {
