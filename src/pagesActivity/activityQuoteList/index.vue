@@ -32,11 +32,17 @@
           </view>
         </view>
       </view>
-      <view scroll-x="true" class="table-container">
-        <view class="1" :style="{ width: screenW + 'px' }">
+      <view v-if="list.length" scroll-x="true" class="table-container">
+        <view class="fixed-view">
+          <view class="table-col-left h148 bgColor">目的省市</view>
+          <view v-for="(item, index) in list" :key="index" class="table-col-left" :class="{ bgColor: index % 2 === 1 }">
+            {{ item.label && item.label.length > 18 ? item.label.slice(0, 18) + '...' : item.label }}
+          </view>
+        </view>
+        <scroll-view scroll-x="true" class="1" :style="{ width: screenW - 90 + 'px' }">
           <view class="table-header">
             <!-- <view class="table-header-left boldTxt"></view> -->
-            <view class="table-header-left boldTxt">目的省市</view>
+            <view class="table-header-left boldTxt" style="display: none;">目的省市</view>
             <view class="table-header-right">
               <view style="text-align: center;font-weight: bold;white-space: wrap"
                 >首重报价（每天票数阶梯报价如下，单位元）</view
@@ -55,26 +61,23 @@
             <!-- <view class="table-col chooseAddrPicker"></view> -->
             <view style="width: 100%;">
               <view v-for="(item, index) in list" :key="index" class="table-row">
-                <view class="table-col " :class="{ bgColor: index % 2 === 1 }" style="width: 165rpx;"
-                  >{{ item.provinceEnd || '' }} {{ item.cityEnd || '' }}</view
-                >
-                <view v-if="item.firstPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
-                  item.firstPiecePrice
+                <view v-if="priceGradeList.length > 0" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.firstPiecePrice || item.fifthPiecePrice !== null ? item.firstPiecePrice : ''
                 }}</view>
-                <view v-if="item.secondPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
-                  item.secondPiecePrice
+                <view v-if="priceGradeList.length > 1" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.secondPiecePrice || item.secondPiecePrice !== null ? item.secondPiecePrice : ''
                 }}</view>
-                <view v-if="item.thirdPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
-                  item.thirdPiecePrice
+                <view v-if="priceGradeList.length > 2" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.thirdPiecePrice || item.thirdPiecePrice !== null ? item.thirdPiecePrice : ''
                 }}</view>
-                <view v-if="item.forthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
-                  item.forthPiecePrice
+                <view v-if="priceGradeList.length > 3" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.forthPiecePrice || item.forthPiecePrice !== null ? item.forthPiecePrice : ''
                 }}</view>
-                <view v-if="item.fifthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
-                  item.fifthPiecePrice
+                <view v-if="priceGradeList.length > 4" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.fifthPiecePrice || item.fifthPiecePrice !== null ? item.fifthPiecePrice : ''
                 }}</view>
-                <view v-if="item.sixthPiecePrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
-                  item.sixthPiecePrice
+                <view v-if="priceGradeList.length > 5" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
+                  item.sixthPiecePrice || item.sixthPiecePrice !== null ? item.sixthPiecePrice : ''
                 }}</view>
                 <view v-if="item.continuedPrice !== null" class="table-col" :class="{ bgColor: index % 2 === 1 }">{{
                   item.continuedPrice
@@ -82,10 +85,10 @@
               </view>
             </view>
           </view>
-          <view v-else class="empty-view">
-            <zto-list-empty emptyText="请先选择发货省市"></zto-list-empty>
-          </view>
-        </view>
+        </scroll-view>
+      </view>
+      <view v-else class="empty-view">
+        <zto-list-empty emptyText="请先选择发货地"></zto-list-empty>
       </view>
     </view>
     <view v-if="!inDiscountBillActivity" class="page-footer" @click="onopenModal">
@@ -158,7 +161,7 @@ export default {
         },
         {
           text: '广州',
-          label: '广东省广州市',
+          label: '广东省 广州市',
           province: '广东省',
           city: '广州',
           provinceCode: '440000',
@@ -166,7 +169,7 @@ export default {
         },
         {
           text: '深圳',
-          label: '广东省深圳市',
+          label: '广东省 深圳市',
           province: '广东省',
           city: '深圳市',
           provinceCode: '440000',
@@ -182,7 +185,7 @@ export default {
         },
         {
           text: '杭州',
-          label: '浙江省杭州市',
+          label: '浙江省 杭州市',
           province: '浙江省',
           city: '杭州市',
           provinceCode: '330000',
@@ -190,7 +193,7 @@ export default {
         },
         {
           text: '苏州',
-          label: '江苏省苏州市',
+          label: '江苏省 苏州市',
           province: '江苏省',
           city: '苏州市',
           provinceCode: '320000',
@@ -198,7 +201,7 @@ export default {
         },
         {
           text: '成都',
-          label: '四川省成都市',
+          label: '四川省 成都市',
           province: '四川省',
           city: '成都市',
           provinceCode: '510000',
@@ -206,7 +209,7 @@ export default {
         },
         {
           text: '东莞',
-          label: '广东省东莞市',
+          label: '广东省 东莞市',
           province: '广东省',
           city: '东莞市',
           provinceCode: '440000',
@@ -245,9 +248,17 @@ export default {
       uni.showLoading()
       const res = await getDiscountBillPriceApi(params)
       if (res && res.status) {
-        this.dayPickUpPriceList = res.result?.dayPickUpPriceList || []
+        this.dayPickUpPriceList =
+          res.result?.dayPickUpPriceList?.map(item => {
+            item.label = item?.provinceEnd || `${item?.cityEnd}` || ''
+            return item
+          }) || []
         this.priceGradeList = res.result?.priceGradeList || []
-        this.timedPickUpPriceList = res.result?.timedPickUpPriceList || []
+        this.timedPickUpPriceList =
+          res.result?.timedPickUpPriceList?.map(item => {
+            item.label = `${item?.provinceEnd}` || `${item?.cityEnd}` || ''
+            return item
+          }) || []
       }
       uni.hideLoading()
       console.log(res, 'table data====')
@@ -374,7 +385,7 @@ export default {
     },
     selectAddress(e) {
       console.log(e)
-      this.address = e.text.join('')
+      this.address = e.text.join(' ')
       const code = e.code
       const text = e.text
       this.selectIndex = ''
@@ -576,6 +587,9 @@ export default {
   }
   .table-container {
     margin-bottom: 200rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
   }
   .table-header {
     height: 148rpx;
@@ -588,14 +602,21 @@ export default {
     flex-shrink: 1;
     flex-grow: 0;
   }
+  .fixed-view {
+    border: 1rpx solid #f5f5f6;
+  }
   .table-header-left {
     width: 165rpx;
-    border-right: 1rpx solid #f5f5f6;
+
     text-align: center;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-top: 1rpx solid #f5f5f6;
+  }
+  .h148 {
+    height: 148rpx;
   }
   .table-header-right {
     background-color: #f9fafb;
@@ -605,6 +626,7 @@ export default {
     flex-grow: 0;
   }
   .table-header-col {
+    min-width: 140rpx;
     text-align: center;
     flex-grow: 1;
   }
@@ -612,7 +634,20 @@ export default {
     display: flex;
     flex-direction: row;
   }
+  .table-col-left {
+    width: 165rpx;
+    min-height: 94rpx;
+    display: flex;
+    white-space: wrap;
+    justify-content: center;
+    border-right: 1rpx solid #f5f5f6;
+    color: #000000;
+    font-size: 23rpx;
+    align-items: center;
+    flex-grow: 1;
+  }
   .table-col {
+    min-width: 140rpx;
     min-height: 94rpx;
     display: flex;
     white-space: wrap;
