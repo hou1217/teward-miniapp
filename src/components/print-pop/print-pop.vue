@@ -520,6 +520,7 @@ export default {
         .then(res => {
           if (res.status) {
             if (res.list && res.list.length > 0) {
+              if (this.isCourier) return
               queryLatestEleNoForPrintApi({ platformId: this.platformId }).then(async lastRes => {
                 if (lastRes.status) {
                   if (lastRes.result) {

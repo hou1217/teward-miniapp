@@ -403,12 +403,13 @@ export default {
       const list = this.list[0]
       console.log('list数据：', this.list[0])
       try {
+        uni.showLoading()
         const res = await selectOrderInfoV2({
           id: list.kdgjOrderId,
           shopId: list.shopId,
           plateFormID: list.plateFormID
         })
-
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
           const orderInfo = res.result.orderInfo
           orderInfo.platformCode = orderInfo.platformId
@@ -436,6 +437,7 @@ export default {
           )
         }
       } catch (err) {
+        uni.hideLoading({ noConflict: true })
         console.warn('订单详情', err)
       }
     },

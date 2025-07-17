@@ -792,8 +792,8 @@ export default {
     margin-left: 32rpx;
     margin-top: 20rpx;
     box-sizing: border-box;
-    background: #ffffff;
-    display: inline;
+    margin-right: 32rpx;
+    padding: 10rpx;
     background-color: rgba(250, 173, 20, 0.1);
   }
   .item {
