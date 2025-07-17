@@ -32,13 +32,13 @@
           </view>
         </view>
       </view>
-      <scroll-view scroll-x="true" class="table-container">
-        <view class="1">
+      <view scroll-x="true" class="table-container">
+        <view class="1" :style="{ width: screenW + 'px' }">
           <view class="table-header">
             <!-- <view class="table-header-left boldTxt"></view> -->
             <view class="table-header-left boldTxt">目的省市</view>
             <view class="table-header-right">
-              <view style="text-align: center;font-weight: bold;white-space: nowrap"
+              <view style="text-align: center;font-weight: bold;white-space: wrap"
                 >首重报价（每天票数阶梯报价如下，单位元）</view
               >
               <view class="table-header-row">
@@ -47,13 +47,13 @@
                 }}</view>
               </view>
             </view>
-            <view class="table-header-right">
-              <view class="table-header-col boldTxt">续重<br />报价</view>
+            <view class="table-header-right" style="width: 162rpx">
+              <view class="table-header-col boldTxt" style="flex-grow: 0;">续重<br />报价</view>
             </view>
           </view>
           <view v-if="list.length > 0" class="table-content">
             <!-- <view class="table-col chooseAddrPicker"></view> -->
-            <view>
+            <view style="width: 100%;">
               <view v-for="(item, index) in list" :key="index" class="table-row">
                 <view class="table-col " :class="{ bgColor: index % 2 === 1 }" style="width: 165rpx;"
                   >{{ item.provinceEnd || '' }} {{ item.cityEnd || '' }}</view
@@ -86,7 +86,7 @@
             <zto-list-empty emptyText="请先选择发货省市"></zto-list-empty>
           </view>
         </view>
-      </scroll-view>
+      </view>
     </view>
     <view v-if="!inDiscountBillActivity" class="page-footer" @click="onopenModal">
       <view class="signbtn">立即参与</view>
@@ -138,7 +138,6 @@ export default {
       showBtn: true,
       popupVisible: false,
       number: '',
-      hotList: [],
       resultList: [],
       address: '',
       selectIndex: '',
@@ -214,6 +213,7 @@ export default {
           cityCode: '441900'
         }
       ],
+      screenW: 750,
       priceGradeList: [],
       dayPickUpPriceList: [], // 当日取报价
       timedPickUpPriceList: [] // 定时取报价
@@ -232,6 +232,10 @@ export default {
     this.$handleUserLogin(true).then(res => {
       this.initDiscountBillActivityInfo()
       // this.getTableData()
+    })
+    const systemInfo = uni.getSystemInfoSync()
+    this.setData({
+      screenW: systemInfo.screenWidth
     })
   },
   methods: {
@@ -581,6 +585,8 @@ export default {
     justify-content: space-between;
     color: #4b5563;
     font-size: 24rpx;
+    flex-shrink: 1;
+    flex-grow: 0;
   }
   .table-header-left {
     width: 165rpx;
@@ -596,25 +602,26 @@ export default {
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+    flex-grow: 0;
   }
   .table-header-col {
-    width: 162rpx;
     text-align: center;
+    flex-grow: 1;
   }
   .table-header-row {
     display: flex;
     flex-direction: row;
   }
   .table-col {
-    width: 162rpx;
-    height: 94rpx;
+    min-height: 94rpx;
     display: flex;
+    white-space: wrap;
     justify-content: center;
     border-right: 1rpx solid #f5f5f6;
     color: #000000;
     font-size: 23rpx;
     align-items: center;
-    flex-shrink: 0;
+    flex-grow: 1;
   }
   .table-row {
     display: flex;
@@ -622,6 +629,7 @@ export default {
     height: 94rpx;
     > .table-col:first-child {
       width: 165rpx;
+      flex-grow: 0;
     }
   }
   .table-row:last-child {
