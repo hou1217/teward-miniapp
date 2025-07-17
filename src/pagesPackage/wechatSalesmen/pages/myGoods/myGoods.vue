@@ -380,7 +380,7 @@ export default {
               } else {
                 uni.showToast({
                   title: '删除失败',
-                  image: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png',
+                  image: '/static/pages/images/info_circle.png',
                   duration: 1000
                 })
               }

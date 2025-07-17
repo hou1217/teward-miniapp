@@ -34,7 +34,7 @@
               {{ userLastPrinter.isLink ? '已连接' : '未连接' }}
               <image
                 class="icon"
-                src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png"
+                src="/static/pages/images/info_circle.png"
                 :data-printer="userLastPrinter"
                 @tap.stop.prevent="printerSetting"
               />
