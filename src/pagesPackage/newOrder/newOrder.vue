@@ -1897,7 +1897,10 @@ export default {
             }
             msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条${errMsg}`
           }
-
+          const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+          if (errMsgList && errMsgList.length > 0) {
+            msg += '，预充运费余额不足'
+          }
           if (errorCount > 0) {
             if (printResult.successOrdersNum === 0) {
               const params = {
