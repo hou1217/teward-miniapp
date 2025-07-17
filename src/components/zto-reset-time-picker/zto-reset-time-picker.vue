@@ -311,6 +311,9 @@ export default {
             this.timeRangeList = []
           }
           if (['902', 902].includes(res.statusCode)) {
+            if (this.pro === 'noBillCodeModifyTime') {
+              this.close()
+            }
             showTip('当前地址暂不支持2小时服务', '', 2000)
           } else {
             uni.showToast({
