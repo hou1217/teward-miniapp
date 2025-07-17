@@ -111,7 +111,8 @@
       <view class="modal-content">
         <view class="modal-title">"优惠寄运费"余额不足</view>
         <view class="modal-message"
-          >选中订单包含“中通优惠寄”订单，需钱包“优惠寄运费”余额充足才可发起售后<br/>当前余额<span style="color: red"
+          >发起售后的运单包含“中通优惠寄”运单，需钱包“优惠寄运费”余额充足才可发起售后<br />当前余额<span
+            style="color: red"
             >￥{{ freightMoney }}</span
           ></view
         >
