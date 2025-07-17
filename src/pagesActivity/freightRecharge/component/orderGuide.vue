@@ -8,8 +8,7 @@
           <text>线下订单可在移动端直接下单、打单</text>
         </view>
         <view class="jumpurl" @tap="onMakeOrder">
-          <text>去下单</text>
-          <view class="topView-right-arrow"></view>
+          <view class="order-btn">去下单</view>
         </view>
       </view>
       <view class="guideone">
@@ -19,7 +18,10 @@
         </view>
         <view class="jumpurl" @tap="onCopyCode">
           <text>复制链接</text>
-          <view class="topView-right-arrow"></view>
+          <img
+            class="topView-right-copy"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:e7c46719ad634614a10c27e00b308951.png"
+          />
         </view>
       </view>
       <view class="guideone">
@@ -29,7 +31,10 @@
         </view>
         <view class="jumpurl" @tap="onCopyCodeShop">
           <text>复制链接</text>
-          <view class="topView-right-arrow"></view>
+          <img
+            class="topView-right-copy"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:e7c46719ad634614a10c27e00b308951.png"
+          />
         </view>
       </view>
     </view>
@@ -43,10 +48,10 @@ export default {
   name: 'orderGuide',
   methods: {
     onCopyCode() {
-      copyInfo('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add')
+      copyInfo('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add', '复制成功，可前往电脑端打开')
     },
     onCopyCodeShop() {
-      copyInfo('https://vip.zto.com/e-business-version/order-list')
+      copyInfo('https://vip.zto.com/e-business-version/order-list', '复制成功，可前往电脑端打开')
     },
     onMakeOrder() {
       uni.navigateTo({
@@ -60,6 +65,7 @@ export default {
 <style lang="scss" scoped>
 .guidewrap {
   width: 100%;
+  margin-top: 20rpx;
   border-radius: 20rpx;
   background: linear-gradient(180deg, #e7f4ff 10%, #ffffff 88%);
   padding: 32rpx;
@@ -94,17 +100,25 @@ export default {
         display: flex;
         justify-content: flex-end;
         align-items: center;
+        .order-btn {
+          width: 136rpx;
+          height: 53rpx;
+          border-radius: 50rpx;
+          border: 1rpx solid #006aff;
+          color: #006aff;
+          font-size: 24rpx;
+          font-weight: 500;
+          text-align: center;
+          line-height: 53rpx;
+        }
         text {
           font-size: 24rpx;
           color: #006aff;
           margin-right: 8rpx;
         }
-        .topView-right-arrow {
-          width: 10rpx;
-          height: 10rpx;
-          border-left: 2rpx solid #006aff;
-          border-bottom: 2rpx solid #006aff;
-          transform: rotate(-135deg);
+        .topView-right-copy {
+          width: 24rpx;
+          height: 24rpx;
         }
       }
     }
