@@ -241,7 +241,7 @@ export default {
         } else {
           uni.showToast({
             title: !param.id ? '添加商品失败' : '编辑商品失败',
-            image: '/static/pages/images/info_circle.png',
+            image: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png',
             duration: 1000
           })
           this.setData({

@@ -766,7 +766,10 @@ export default {
           message = '您没查看权限哦'
         }
 
-        utils.showToast(message, '/static/pages/images/info_circle.png')
+        utils.showToast(
+          message,
+          'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png'
+        )
       } catch (e) {
         console.warn('获取订单详情：', e)
       }
