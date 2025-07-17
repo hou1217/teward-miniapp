@@ -352,7 +352,11 @@ export default {
         uni.hideLoading({ noConflict: true })
         if (res.status) {
           showTip('确认成功', '', 2000)
-          this.$emit('confirmModify')
+          if (this.pro === 'getMail' || this.pro === 'directPrint') {
+            this.$emit('confirmModify')
+          } else {
+            this.$emit('refresh')
+          }
           this.close()
         } else {
           showTip(res.message, '', 2000)

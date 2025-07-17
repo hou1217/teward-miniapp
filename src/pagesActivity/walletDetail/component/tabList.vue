@@ -163,7 +163,7 @@ export default {
         { label: 4, name: '商家节奖品' },
         { label: 5, name: '余额提现' },
         { label: 2, name: '购买面单' },
-        { label: 8, name: '预充运费' },
+        { label: 8, name: '优惠寄运费' },
         { label: 9, name: '提现手续费' },
         { label: 10, name: '运费扣款' },
         { label: 11, name: '运费余额提现' }
