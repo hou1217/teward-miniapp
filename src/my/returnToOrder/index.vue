@@ -268,11 +268,6 @@ export default {
         uni.hideLoading({
           noConflict: true
         })
-
-        console.log('-------returnShipmentCreateOrderApi0:', res)
-        console.log('-------returnShipmentCreateOrderApi1:', res.result)
-        console.log('-------returnShipmentCreateOrderApi2:', res.result.tipLowerGradeFlag)
-        console.log('-------returnShipmentCreateOrderApi3:', res.result.tipLowerGradeFlagMsg)
         if (res.status) {
           let msg = ''
           if (res.result && res.result.tipLowerGradeFlag) {
