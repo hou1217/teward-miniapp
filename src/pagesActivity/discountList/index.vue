@@ -268,8 +268,18 @@ export default {
             this.listData = content
             this.mescroll.endByPage(isArr ? list.length : 0, result.total)
           }, 500)
+          if (res && !res.status) {
+            uni.showToast({
+              title: '查询失败',
+              icon: 'none'
+            })
+          }
         })
         .catch(err => {
+          uni.showToast({
+            title: '查询失败',
+            icon: 'none'
+          })
           uni.hideLoading()
           this.mescroll.endByPage(0, 0)
         })
