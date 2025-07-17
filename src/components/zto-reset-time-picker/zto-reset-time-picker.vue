@@ -310,11 +310,15 @@ export default {
           if (this.isModifyTime) {
             this.timeRangeList = []
           }
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+          if (['902', 902].includes(res.statusCode)) {
+            showTip('当前地址暂不支持2小时服务', '', 2000)
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
         }
       })
     },
