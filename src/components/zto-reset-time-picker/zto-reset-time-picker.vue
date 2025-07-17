@@ -135,6 +135,9 @@ export default {
   computed: {
     isTitle() {
       const { isModifyTime } = this
+      if (isModifyTime === 'noBillCodeModifyTime') {
+        return '更改上门时间'
+      }
       return isModifyTime ? '选择上门时间' : '确认下单'
     },
     isModifyTime() {
