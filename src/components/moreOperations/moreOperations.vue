@@ -37,6 +37,7 @@
                 canShowFaceBtn &&
                 list.platStatus !== '0' &&
                 list.platStatus != '1' &&
+                list.downOrderType !== 1 &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
                 list.agentStatus !== 10
@@ -142,7 +143,7 @@ export default {
   },
   data() {
     return {
-      circle: '/static/pages/images/info_circle.png',
+      circle: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png',
       current_id: -1,
 
       list: {

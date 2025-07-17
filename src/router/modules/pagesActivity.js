@@ -18,7 +18,7 @@ export default [
   {
     path: 'modifySendCodeModel/modifySendCodeModel',
     style: {
-      navigationBarTitleText: '新增模版',
+      navigationBarTitleText: '新增模板',
       enablePullDownRefresh: false,
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
@@ -27,7 +27,7 @@ export default [
   {
     path: 'modelManage/modelManage',
     style: {
-      navigationBarTitleText: '模版管理',
+      navigationBarTitleText: '模板管理',
       enablePullDownRefresh: false,
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
@@ -229,7 +229,7 @@ export default [
     path: 'freightRecharge/index',
     h5: true,
     style: {
-      navigationBarTitleText: '运费充值',
+      navigationBarTitleText: '优惠寄运费充值',
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }

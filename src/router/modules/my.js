@@ -578,6 +578,10 @@ export default [
     }
   },
   {
+    path: 'photoUpdate/photoUpdate',
+    style: {}
+  },
+  {
     path: 'prepayment/bindCustomer',
     style: {
       navigationBarBackgroundColor: '#ffffff',

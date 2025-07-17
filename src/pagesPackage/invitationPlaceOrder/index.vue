@@ -119,9 +119,8 @@
                 style="transform:scale(0.9)"
                 @change="switchChange"/></view
           ></view>
-          <view class="auto-pass-tips"
-            >客户扫码下单后，需您确认审核通过，才会下单成功。也可设置无需审核，客户扫码即可成功下单</view
-          >
+          <view v-if="autoAuditPass" class="auto-pass-tips">客户扫码下单后，系统自动审核通过并下单成功</view>
+          <view v-else class="auto-pass-tips">客户扫码下单后，需您确认审核通过，才会下单成功</view>
         </view>
       </view>
 
@@ -242,11 +241,18 @@ import {
   base64src,
   bbkAddOrUpdateProduct
 } from '../../utils/service'
+import { canSupportTwoHourOrderApi } from '@/api/billActivity/activityApi'
 import { getDefaultShopInfo } from '@/api/userInfo'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import { showTip } from '@/utils/util'
 
 const app = getApp()
 const utils = require('../../utils/util')
+
+const TYPE_ENUMS = {
+  DAILY: 1, // 当日取
+  REGULAR: 2 // 定时取
+}
 
 export default {
   components: {
@@ -267,12 +273,12 @@ export default {
         {
           title: '当日取',
           info: '下单后业务员联系您预约取件时间',
-          value: 1
+          value: TYPE_ENUMS.DAILY
         },
         {
           title: '定时取',
           info: '客户下单后最近2小时取件',
-          value: 2
+          value: TYPE_ENUMS.REGULAR
         }
       ],
       shopInfo: {},
@@ -306,11 +312,22 @@ export default {
       isSave: false,
       userInfo: null,
       selectDefault: 0,
-      grayForCMiniOrder: false
+      grayForCMiniOrder: false,
+      statusCode: 200,
+      timeRangeList: []
     }
   },
   computed: {
     ...mapGetters(['inDiscountBillActivity'])
+  },
+  watch: {
+    send: {
+      handler(val) {
+        this.canSupportTwoHourOrder()
+      },
+      immediate: true,
+      deep: true
+    }
   },
   /**
    * 生命周期函数--监听页面加载
@@ -331,6 +348,7 @@ export default {
       this.getDefaultSendAddress()
     }
     this.initDiscountBillActivityInfo()
+    this.canSupportTwoHourOrder()
     setTimeout(() => {
       this.downOrderType = this.inDiscountBillActivity ? 1 : 2
       this.grayForCMiniOrder =
@@ -492,6 +510,24 @@ export default {
       }
     },
     onSelectPickUpType(item) {
+      const { address, province, city, district } = this.send
+      if (!address || !province || !city || !district) {
+        showTip('请先输入寄件地址', '', 2000)
+        return
+      }
+      if (
+        item.value === TYPE_ENUMS.REGULAR &&
+        this.timeRangeList.length <= 0 &&
+        ['902', 902].includes(this.statusCode)
+      ) {
+        showTip('当前地址暂不支持定时取服务，请选用当日取服务', '', 2000)
+        return
+      }
+      if (item.value === TYPE_ENUMS.REGULAR && this.timeRangeList.length <= 0) {
+        showTip('当前地址暂不支持定时取业务', '', 2000)
+        return
+      }
+
       this.schedulePickUpTimeRangeType = item.value
     },
     selectShopHandle(e) {
@@ -972,6 +1008,37 @@ export default {
 
     touchmove() {
       console.log('占位：函数 touchmove 未声明')
+    },
+    canSupportTwoHourOrder() {
+      console.log('---canSupportTwoHourOrder:', this.send)
+      if (!this.send.province || !this.send.city || !this.send.district || !this.send.address) return
+      const send = {
+        name: this.send.name || '',
+        phone: this.send.phone || '',
+        address: this.send.address || '',
+        province: this.send.province || '',
+        city: this.send.city || '',
+        district: this.send.district || ''
+      }
+      canSupportTwoHourOrderApi({
+        receiveList: [],
+        sender: send
+      }).then(res => {
+        this.statusCode = res.statusCode || 200
+        if (res.status) {
+          const result = res.result || {}
+          this.timeRangeList = result.twoHourRangeList || []
+          if (this.schedulePickUpTimeRangeType === 2 && this.timeRangeList.length <= 0) {
+            this.schedulePickUpTimeRangeType = 1
+          }
+        } else {
+          this.timeRangeList = []
+          this.schedulePickUpTimeRangeType = 1
+          if (res && !['902', 902].includes(res.statusCode)) {
+            showTip(res.message || '网络异常，请稍后重试！', '', 2000)
+          }
+        }
+      })
     }
   }
 }

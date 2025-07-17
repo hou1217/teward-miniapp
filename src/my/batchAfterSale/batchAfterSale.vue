@@ -19,31 +19,73 @@
       <view v-else class="submitbtn cannotSubmit">提交</view>
     </view>
     <process ref="process" :showPropcess="showPropcess"></process>
+    <intercept-modal
+      :visible="interceptModalVisible"
+      :price="totalPrice"
+      @onClose="onInterCeptClose"
+      @onConfirm="onInterModalConfirm"
+    ></intercept-modal>
+    <uni-popup ref="centerPopup" type="center">
+      <view class="modal-content">
+        <view class="modal-title">"优惠寄运费"余额不足</view>
+        <view class="modal-message"
+          >发起售后的运单包含“中通优惠寄”运单，需钱包“优惠寄运费"余 额充足才可发起售后，<br />当前余额<span
+            style="color: red"
+            >￥{{ freightMoney }}</span
+          ></view
+        >
+        <view class="modal-buttons">
+          <view class="modal-button cancel" @click="handleCancel">
+            取消
+          </view>
+          <view class="modal-button confirm" @click="handleConfirm">
+            立即充值
+          </view>
+        </view>
+      </view>
+    </uni-popup>
   </view>
 </template>
 
 <script>
-import { robotRecognizeMessageApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import { robotRecognizeMessageApi, createWorkOrderApi, queryHeadquarterInterceptPriceApi } from '@/utils/afterSaleApi'
 import { debounce } from '../../utils/util'
 import Process from './process'
+import { accAdd } from '@/utils/math'
+import { interceptModal } from './interceptModal.vue'
+import uniPopup from '@/components/uni-popup/uni-popup'
 
+const app = getApp()
 export default {
   name: 'batchAfterSale',
   components: {
-    Process
+    Process,
+    interceptModal,
+    uniPopup
   },
   data() {
     return {
+      interceptModalVisible: false,
       analysisText: undefined,
       orderNoList: [],
       successList: [],
       faildList: [],
       createNum: 0,
-      showPropcess: false
+      totalPrice: 0,
+      showPropcess: false,
+      freightMoney: 0,
+      priceList: [],
+      firstPrice: 0,
+      isInterceptGray: false
     }
   },
   onShow() {
     this.needLoginWechat()
+  },
+  mounted() {
+    this.isInterceptGray = !!(
+      app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
+    )
   },
   methods: {
     onExplain() {
@@ -53,6 +95,44 @@ export default {
     },
     onProcess(cur, total) {
       this.$refs.process.onProcess(cur, total)
+    },
+    onInterCeptClose() {
+      this.interceptModalVisible = false
+      this.totalPrice = 0
+      this.freightMoney = 0
+      this.priceList = []
+      this.firstPrice = 0
+    },
+    needIntercept(orderNoList) {
+      // 使用 map 方法遍历 orderNoList，为每个运单号创建一个请求 Promise
+      const billCodeList = orderNoList.map(item => item.billCode)
+      let res = null
+      try {
+        // 调用接口获取拦截价格信息
+        res = queryHeadquarterInterceptPriceApi({ billCodeList })
+      } catch (error) {
+        // 处理请求过程中的错误
+        console.error('拦截价格查询请求出错:', error)
+        return error
+      }
+      return res
+    },
+    handleCancel() {
+      this.$refs.centerPopup.close()
+    },
+    handleConfirm() {
+      this.$refs.centerPopup.close()
+      uni.navigateTo({
+        url: '/pagesActivity/freightRecharge/index'
+      })
+    },
+    onInterModalConfirm() {
+      this.interceptModalVisible = false
+      if (this.freightMoney == 0 || this.firstPrice > this.freightMoney) {
+        this.$refs.centerPopup.open()
+        return
+      }
+      this.createon()
     },
     // 解析运单号
     robotRecognizeMessage: debounce(async function() {
@@ -73,6 +153,54 @@ export default {
             }
             this.orderNoList = result
             this.createNum = 0
+            const isIntercept = result.filter(
+              item => item.orderTypeCode === 'return_to_net_code' || item.orderTypeCode === 'return_to_sender'
+            )
+            // 上线记得带上灰度
+            if (isIntercept && isIntercept.length && this.isInterceptGray) {
+              uni.showLoading({
+                title: '加载中...',
+                mask: true
+              })
+              try {
+                const interceptRes = await this.needIntercept(isIntercept)
+                uni.hideLoading()
+                if (interceptRes.status && interceptRes.result) {
+                  that.freightMoney = interceptRes.result.freightMoney ? Number(interceptRes.result.freightMoney) : 0
+                  that.priceList = interceptRes.result.priceList || []
+                  that.totalPrice = 0
+                  that.firstPrice =
+                    interceptRes.result.priceList &&
+                    interceptRes.result.priceList[0] &&
+                    interceptRes.result.priceList[0].price
+                      ? Number(interceptRes.result.priceList[0]?.price)
+                      : 0
+                  that.priceList.forEach((item, index) => {
+                    if (item.price || item.price === 0 || item.price === '0.00' || !that.priceList.length) {
+                      that.interceptModalVisible = true
+                      that.totalPrice = accAdd(that.totalPrice, item.price)
+                    }
+                  })
+                  console.log(
+                    '密密麻麻密密麻麻密密麻麻吗====>',
+
+                    that.totalPrice,
+                    that.priceList,
+                    that.firstPrice
+                  )
+                  if (that.interceptModalVisible) return
+                  that.createon()
+                } else {
+                  uni.showToast({
+                    title: interceptRes.message,
+                    icon: 'none'
+                  })
+                }
+              } catch (err) {
+                console.log('error', err)
+              }
+              return
+            }
             that.createon()
           } else {
             uni.showToast({
@@ -260,6 +388,42 @@ page {
     .cannotSubmit {
       background: #99c3ff;
     }
+  }
+  .modal-content {
+    max-width: 300px;
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .modal-title {
+    padding: 16px;
+    font-size: 32rpx;
+    font-weight: bold;
+    text-align: center;
+  }
+  .modal-message {
+    padding: 0 18rpx 40rpx 18rpx;
+    font-size: 28rpx;
+    color: #666;
+    text-align: center;
+  }
+  .modal-buttons {
+    display: flex;
+    border-top: 1px solid #eee;
+  }
+  .modal-button {
+    flex: 1;
+    padding: 14px 0;
+    text-align: center;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .cancel {
+    color: #333;
+    border-right: 1px solid #eee;
+  }
+  .confirm {
+    color: #007aff;
   }
 }
 </style>

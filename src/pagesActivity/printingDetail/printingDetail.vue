@@ -374,6 +374,14 @@ export default {
 
     // 编辑快递
     editOrder() {
+      if (this.orderInfo && (this.orderInfo.orderChannel === 9 || this.orderInfo.orderChannel === 10)) {
+        uni.showModal({
+          title: '消费者下单，暂不支持修改',
+          showCancel: false,
+          confirmText: '我知道了'
+        })
+        return
+      }
       uni.navigateTo({
         url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify({
           kdgjOrderId: this.orderInfo.id,
@@ -395,12 +403,13 @@ export default {
       const list = this.list[0]
       console.log('list数据：', this.list[0])
       try {
+        uni.showLoading()
         const res = await selectOrderInfoV2({
           id: list.kdgjOrderId,
           shopId: list.shopId,
           plateFormID: list.plateFormID
         })
-
+        uni.hideLoading({ noConflict: true })
         if (res.status) {
           const orderInfo = res.result.orderInfo
           orderInfo.platformCode = orderInfo.platformId
@@ -428,6 +437,7 @@ export default {
           )
         }
       } catch (err) {
+        uni.hideLoading({ noConflict: true })
         console.warn('订单详情', err)
       }
     },
