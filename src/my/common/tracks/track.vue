@@ -137,7 +137,10 @@ export default {
         uni.hideLoading()
 
         if (res.message !== '暂无该运单号') {
-          showToast(res.message, '/static/pages/images/info_circle.png')
+          showToast(
+            res.message,
+            'https://fscdn.zto.com/cloudm/dfs1407360564386406401/5f49cc4e199d4b9aa305731f49e7624e.png'
+          )
         }
       } catch (e) {
         console.log('查询运单跟踪数据失败：', e)
