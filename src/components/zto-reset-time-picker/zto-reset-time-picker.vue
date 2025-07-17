@@ -179,7 +179,7 @@ export default {
     console.log('this.send=====>', this.send)
     if (!this.isModifyTime) {
       this.getOrderOutPickUpStatus()
-    } else {
+    } else if (this.pro !== 'noBillCodeModifyTime') {
       this.open()
     }
     this.canSupportTwoHourOrder()
@@ -263,7 +263,11 @@ export default {
         receiveList: [],
         sender: this.send
       }).then(res => {
-        if (res.status) {
+        if (res.status && res.result) {
+          if (this.pro === 'noBillCodeModifyTime') {
+            this.open()
+          }
+
           const result = res.result || {}
           this.timeRangeList = result.twoHourRangeList || []
           this.timeList = []
