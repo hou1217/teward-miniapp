@@ -269,6 +269,7 @@ export default {
             this.mescroll.endByPage(isArr ? list.length : 0, result.total)
           }, 500)
           if (res && !res.status) {
+            this.total = 0
             uni.showToast({
               title: '查询失败',
               icon: 'none'
@@ -280,6 +281,7 @@ export default {
             title: '查询失败',
             icon: 'none'
           })
+          this.total = 0
           uni.hideLoading()
           this.mescroll.endByPage(0, 0)
         })
