@@ -169,6 +169,13 @@
         <view v-else class="orderItemOperation">
           <button
             class="hobbyOperationBtn"
+            v-if="print && !item.billCode && item.downOrderType === 1 && item.pickupTimeType === 2"
+            @tap="showNoBillCodeModifyTime(item, index)"
+          >
+            更改上门时间
+          </button>
+          <button
+            class="hobbyOperationBtn"
             v-if="
               print &&
                 !item.billCode &&
@@ -738,6 +745,11 @@ export default {
         } else {
           this.yayunAlertText = ''
         }
+      })
+    },
+    showNoBillCodeModifyTime(item, index) {
+      this.$emit('showNoBillCodeModifyTime', {
+        data: [item]
       })
     },
     showGetEface(item, index) {
@@ -2293,8 +2305,8 @@ export default {
     border: 1rpx solid #e5e5e5;
     font-size: 24rpx;
     display: inline-block;
-    padding-left: 30rpx;
-    padding-right: 30rpx;
+    padding-left: 20rpx;
+    padding-right: 20rpx;
     margin-right: 20rpx;
     &::after {
       border: none;

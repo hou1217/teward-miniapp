@@ -139,7 +139,7 @@ export default {
     },
     isModifyTime() {
       const { pro } = this
-      return pro === 'getMail' || pro === 'directPrint'
+      return pro === 'getMail' || pro === 'directPrint' || pro === 'noBillCodeModifyTime'
     },
     rightList() {
       const obj = this.timeList.find(item => item.value === this.leftIndex)
