@@ -162,40 +162,43 @@ export default {
                 title: '加载中...',
                 mask: true
               })
-              const interceptRes = await this.needIntercept(isIntercept)
-              uni.hideLoading()
-              if (interceptRes.status && interceptRes.result) {
-                that.freightMoney = interceptRes.result.freightMoney ? Number(interceptRes.result.freightMoney) : 0
-                that.priceList = interceptRes.result.priceList || []
-                that.totalPrice = 0
-                that.firstPrice =
-                  interceptRes.result.priceList &&
-                  interceptRes.result.priceList[0] &&
-                  interceptRes.result.priceList[0].price
-                    ? Number(interceptRes.result.priceList[0]?.price)
-                    : 0
-                that.priceList.forEach((item, index) => {
-                  if (item.price || item.price === 0 || item.price === '0.00' || !that.priceList.length) {
-                    that.interceptModalVisible = true
-                    that.totalPrice = accAdd(that.totalPrice, item.price)
-                  }
-                })
-                console.log(
-                  '密密麻麻密密麻麻密密麻麻吗====>',
+              try {
+                const interceptRes = await this.needIntercept(isIntercept)
+                uni.hideLoading()
+                if (interceptRes.status && interceptRes.result) {
+                  that.freightMoney = interceptRes.result.freightMoney ? Number(interceptRes.result.freightMoney) : 0
+                  that.priceList = interceptRes.result.priceList || []
+                  that.totalPrice = 0
+                  that.firstPrice =
+                    interceptRes.result.priceList &&
+                    interceptRes.result.priceList[0] &&
+                    interceptRes.result.priceList[0].price
+                      ? Number(interceptRes.result.priceList[0]?.price)
+                      : 0
+                  that.priceList.forEach((item, index) => {
+                    if (item.price || item.price === 0 || item.price === '0.00' || !that.priceList.length) {
+                      that.interceptModalVisible = true
+                      that.totalPrice = accAdd(that.totalPrice, item.price)
+                    }
+                  })
+                  console.log(
+                    '密密麻麻密密麻麻密密麻麻吗====>',
 
-                  that.totalPrice,
-                  that.priceList,
-                  that.firstPrice
-                )
-                if (that.interceptModalVisible) return
-                that.createon()
-              } else {
-                uni.showToast({
-                  title: interceptRes.message,
-                  icon: 'none'
-                })
+                    that.totalPrice,
+                    that.priceList,
+                    that.firstPrice
+                  )
+                  if (that.interceptModalVisible) return
+                  that.createon()
+                } else {
+                  uni.showToast({
+                    title: interceptRes.message,
+                    icon: 'none'
+                  })
+                }
+              } catch (err) {
+                console.log('error', err)
               }
-
               return
             }
             that.createon()
