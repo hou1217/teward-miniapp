@@ -132,7 +132,7 @@ export default {
     },
     // 拦截状态
     getInterceptStatusText(status) {
-      if (status === 1) return '拦截中'
+      if (status === 1) return '拦截中\u3000'
       if (status === 2) return '拦截成功'
       if (status === 3) return '拦截失败'
       if (status === 4) return '拦截取消'
