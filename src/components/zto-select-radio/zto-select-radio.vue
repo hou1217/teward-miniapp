@@ -3,7 +3,7 @@
     v-if="show"
     ref="selectAddress"
     class="select-address-pop"
-    title="选择模版"
+    title="选择模板"
     :showClose="true"
     :isMh="true"
     :zIndex="1120"
@@ -19,7 +19,7 @@
                 <view class="courier-column">
                   <view class="courier-column-left">
                     <p class="address-info">
-                      {{ item.name }}
+                      {{ item.name || '' }}
                     </p>
                     <view v-if="item.downOrderType === 1" class="pickup-type"
                       >中通优惠寄｜{{

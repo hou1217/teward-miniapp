@@ -37,6 +37,7 @@
                 canShowFaceBtn &&
                 list.platStatus !== '0' &&
                 list.platStatus != '1' &&
+                list.downOrderType !== 1 &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
                 list.agentStatus !== 10

@@ -5,7 +5,7 @@
         <view class="imgBox">
           <view class="sendcodemanage">
             <view class="selctMode" @click="onSelectMode">
-              <text>{{ currentModel.templateName }}</text>
+              <text>{{ currentModel.templateName || '' }}</text>
               <image src="https://fscdn.zto.com/fs41/M06/6E/6D/CgRReWaLebmACltHAAACwy-YQes922.png"></image>
             </view>
             <view class="btnwrap">
@@ -28,7 +28,7 @@
                 }}</text
               >
               <view class="sendCodeimg">
-                <image :src="codeImg" class="dimensionCode"></image>
+                <image :src="codeImg" class="dimensionCode" @load="loadSccess"></image>
               </view>
               <view class="sendAdresswrap">
                 <view class="sendtext">寄</view>
@@ -261,8 +261,12 @@ export default {
             }
           }
           this.printStatus = result?.autoPrintStatus === 1
+        } else {
+          uni.hideLoading()
         }
-      } catch (error) {}
+      } catch (error) {
+        uni.hideLoading()
+      }
     },
     printClose() {
       this.printPopVisible = false
@@ -563,6 +567,10 @@ export default {
       })
       uni.hideLoading()
     },
+    /**
+     * 二维码加载成功
+     */
+    loadSccess(e) {},
 
     /**
      * 跳转到 寄件码地址薄页面
@@ -612,6 +620,7 @@ export default {
     },
     // 获取模版列表
     queryModelList() {
+      uni.showLoading()
       querySendCodeListApi({})
         .then(res => {
           if (res.status && res.result) {
@@ -647,9 +656,13 @@ export default {
                 this.modelChange(res.result[0])
               }
             }
+          } else {
+            uni.hideLoading()
           }
         })
-        .catch(err => {})
+        .catch(err => {
+          uni.hideLoading()
+        })
     }
   }
 }

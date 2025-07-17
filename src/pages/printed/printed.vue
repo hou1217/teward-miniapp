@@ -11,7 +11,6 @@
     <print
       id="printing"
       ref="printing"
-      hideHasTol
       :print="printFlag"
       :list="list"
       :repeat="repeat"
