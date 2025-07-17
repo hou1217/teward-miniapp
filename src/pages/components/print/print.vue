@@ -2719,6 +2719,9 @@ export default {
   padding: 15px 0;
   text-align: center;
   font-size: 15px;
+  &:nth-last-child(1) {
+    border-bottom: none !important;
+  }
 }
 
 .authPrinterTotol {
@@ -2814,6 +2817,9 @@ export default {
   background-color: #fff;
   vertical-align: middle;
   box-sizing: border-box;
+}
+.all_box {
+  padding-left: 40rpx !important;
 }
 
 ._all {
