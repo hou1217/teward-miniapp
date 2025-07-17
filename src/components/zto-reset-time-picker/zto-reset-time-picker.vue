@@ -12,7 +12,7 @@
   >
     <template slot="content">
       <view v-if="isOutTime || isModifyTime" class="content">
-        <view class="tips"
+        <view v-if="isModifyTime !== 'noBillCodeModifyTime'" class="tips"
           >当前订单已<text class="tips-red">超取件时间</text>，请修改上门取件时间并通 知消费者<span v-if="isModifyTime"
             >（超时订单统一修改时间如下）</span
           ></view
