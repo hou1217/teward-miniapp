@@ -4,9 +4,7 @@
     <van-popup :show="visible" custom-class="popup" position="center" @close="onClose" @click-overlay="onClose">
       <view class="PrinterTotol">
         <view class="authText"
-          >当前订单拦截费预冻结金额为￥{{
-            price
-          }}，确认发起拦截后会冻结此部分金额，拦截成功后，会解冻此金额并真实扣款</view
+          >当前订单拦截费为￥{{ price }}，确认发起拦截后会冻结此金额；拦截成功后，会解冻此金额并真实扣款</view
         >
         <view class="footer">
           <view class="btn" @click="onClose">取消</view>
