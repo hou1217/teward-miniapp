@@ -12,7 +12,7 @@
   >
     <template slot="content">
       <view v-if="isOutTime || isModifyTime" class="content">
-        <view v-if="isModifyTime !== 'noBillCodeModifyTime'" class="tips"
+        <view v-if="pro !== 'noBillCodeModifyTime'" class="tips"
           >当前订单已<text class="tips-red">超取件时间</text>，请修改上门取件时间并通 知消费者<span v-if="isModifyTime"
             >（超时订单统一修改时间如下）</span
           ></view
@@ -134,8 +134,8 @@ export default {
   },
   computed: {
     isTitle() {
-      const { isModifyTime } = this
-      if (isModifyTime === 'noBillCodeModifyTime') {
+      const { isModifyTime, pro } = this
+      if (pro === 'noBillCodeModifyTime') {
         return '更改上门时间'
       }
       return isModifyTime ? '选择上门时间' : '确认下单'
