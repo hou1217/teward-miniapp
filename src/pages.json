@@ -70,10 +70,6 @@
       }
     },
     {
-      "path": "pages/components/photoUpdate/photoUpdate",
-      "style": {}
-    },
-    {
       "path": "pages/index/page/scanPrompt/scanPrompt",
       "style": {
         "enablePullDownRefresh": false,
@@ -1562,6 +1558,10 @@
             "navigationBarTitleText": "预付款钱包",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "photoUpdate/photoUpdate",
+          "style": {}
         },
         {
           "path": "prepayment/bindCustomer",
