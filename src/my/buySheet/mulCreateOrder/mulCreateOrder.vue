@@ -1518,11 +1518,16 @@ export default {
           that.paySwitch = true
           that.clearSheetList()
           that.toBuySheetHistory()
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           showTip(payRes.message, '', 2000)
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         uni.hideLoading()
@@ -1564,6 +1569,8 @@ export default {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
           })
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.inProgressOrder(payRes.message)
         } else {
           uni.showToast({
             title: payRes.message,
@@ -1575,6 +1582,8 @@ export default {
           noConflict: true
         })
       } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1671,12 +1680,18 @@ export default {
             }
           })
           // #endif
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          uni.hideLoading()
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.hideLoading()
           showTip(payRes.message, '', 2000)
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
