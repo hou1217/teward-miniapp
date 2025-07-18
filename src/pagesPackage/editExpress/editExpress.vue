@@ -1090,6 +1090,15 @@ export default {
     // 编辑订单提交
     async submitOrder() {
       const address = this.address
+      if (this.address && (this.address.orderChannel === 9 || this.address.orderChannel === 10)) {
+        uni.showModal({
+          title: '消费者下单，暂不支持修改',
+          showCancel: false,
+          confirmText: '我知道了'
+        })
+        return
+      }
+
       console.log(address)
 
       if (this.nameErrorTip) {

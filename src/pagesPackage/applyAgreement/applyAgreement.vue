@@ -447,7 +447,14 @@ export default {
             })
             return
           }
-
+          if (!res[0].result) {
+            uni.showToast({
+              title: '未查询到快递员信息！',
+              mask: true,
+              icon: 'none'
+            })
+            return
+          }
           if (!res[1].status) {
             uni.showToast({
               title: res[1].message,

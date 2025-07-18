@@ -153,6 +153,7 @@ export default {
   /* border-top: 1px solid #d9d9d9; */
   width: 100%;
   height: 100rpx;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .btn_bottom_fixed > button {

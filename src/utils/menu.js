@@ -96,7 +96,7 @@ export const menuList = [
     name: '待打印/编辑快递'
   },
   {
-    url: 'pages/components/photoUpdate/photoUpdate',
+    url: 'my/photoUpdate/photoUpdate',
     name: '图片解析'
   },
   {

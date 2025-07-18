@@ -66,7 +66,7 @@
       </block>
 
       <view v-if="downOrderType === 1" class="range-type-wrap">
-        <text class="label">取件类型</text>
+        <text class="label">上门时间</text>
         <view class="range-type-list">
           <view
             class="range-type-col"
@@ -87,7 +87,7 @@
           >
             <view class="range-type-col-title">定时取</view>
             <view class="range-type-col-sub">
-              <view>{{ labelText || '请选择上门时间' }}</view>
+              <view>{{ labelText || '请选择上门时间 (最快2小时内)' }}</view>
               <image
                 v-if="schedulePickUpTimeRangeType >= 2"
                 class="right-arrow-icon"
@@ -128,18 +128,21 @@
       <view class="space-empty"></view>
       <!-- 底部固定提交栏 -->
       <view class="submit-bar">
-        <view class="submit-bar-config" @tap="handlePrintConfig">
-          <text>更多操作</text>
-          <image
-            class="image"
-            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a1dc7fff75ec4b039035f35fa73d79d8.png"
-          ></image>
+        <view>
+          <view v-if="downOrderType !== 1" class="submit-bar-config" @tap="handlePrintConfig">
+            <text>更多操作</text>
+            <image
+              class="image"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a1dc7fff75ec4b039035f35fa73d79d8.png"
+            ></image>
+          </view>
         </view>
+
         <view class="submit-bar-btn">
           <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>
           <view v-else class="disable hobby-btn">{{ hobbyText }}</view>
-          <view v-if="canSubmit" class="submit-btn" @tap="saveOrder('save')">保存订单</view>
-          <view v-else class="disable submit-btn">保存订单</view>
+          <view v-if="canSubmit" class="submit-btn" @tap="saveOrder('save')">下单</view>
+          <view v-else class="disable submit-btn">下单</view>
         </view>
       </view>
       <!-- 底部固定提交栏 -->
@@ -155,7 +158,7 @@
       >
         <view class="print-setting">
           <view class="PrinterTotol">
-            <text v-if="hobbyText !== '直接打印'" @tap="handleNowPrint">直接打印</text>
+            <text v-if="hobbyText !== '下单并打印'" @tap="handleNowPrint">下单并打印</text>
             <view v-if="hobbyText !== '提交给快递员打印'" class="Printer-total-text" @tap="handleCourierShow"
               ><view>提交给快递员打印</view> <view class="courier-tips">此功能仅适用于“协议快递员”面单</view></view
             >
@@ -486,7 +489,7 @@ export default {
       courierShow: false,
 
       // 是否显示提交给快递员打印弹窗
-      hobbyText: '直接打印',
+      hobbyText: '下单并打印',
 
       // 底部固定栏右边按钮文本（动态改变的）
       courierItem: null,
@@ -627,12 +630,12 @@ export default {
         if (res.status) {
           // 打印设置各个功能的状态动态改变之前的打印设置功能是否能继续使用
           const settingStateObj = {
-            直接打印: res.result.bindEorder,
+            下单并打印: res.result.bindEorder,
             提交给快递员打印: res.result.bindStaff,
             提交给供货商: res.result.bindSupplier
           }
           this.setData({
-            hobbyText: settingStateObj[this.hobbyText] ? this.hobbyText : '直接打印',
+            hobbyText: settingStateObj[this.hobbyText] ? this.hobbyText : '下单并打印',
             settingState: res.result
           })
         }
@@ -964,6 +967,7 @@ export default {
       this.printPopVisible = false
     },
     handleSupplierShow() {
+      this.closePrintConfig()
       if (this.downOrderType === 1) {
         uni.showToast({
           title: '"中通优惠寄"订单，暂不支持此功能。',
@@ -972,7 +976,6 @@ export default {
         })
         return
       }
-      this.closePrintConfig()
       this.setData({
         supplierVisible: !this.supplierVisible
       })
@@ -1139,6 +1142,7 @@ export default {
     },
     // 快递员弹窗开关
     handleCourierShow() {
+      this.closePrintConfig()
       if (this.downOrderType === 1) {
         uni.showToast({
           title: '"中通优惠寄"订单，暂不支持此功能。',
@@ -2536,7 +2540,7 @@ export default {
       // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
 
       const title = this.hobbyText
-      if (title === '直接打印') {
+      if (title === '下单并打印') {
         if (this.downOrderType !== 1 && !this.btnInfo?.hasElectronicAccountFlag) {
           this.$refs.handlerDialog.open()
           return
@@ -2923,8 +2927,8 @@ export default {
           id,
           shopId
         })
-        if (res.status) {
-          const orderInfo = res.result.orderInfo
+        if (res.status && res.result) {
+          const orderInfo = res.result.orderInfo || {}
           orderInfo.shopName = res.result.shopName
           const sendAddress = {
             name: orderInfo.sendMan,
@@ -2942,8 +2946,8 @@ export default {
             city: orderInfo.recCity,
             district: orderInfo.recCounty,
             address: orderInfo.recAddress,
-            goodsType: res.result.goodsInfo[0].title,
-            packageCount: res.result.goodsInfo[0].num,
+            goodsType: res.result.goodsInfo && res.result.goodsInfo.length > 0 ? res.result.goodsInfo[0]?.title : '',
+            packageCount: res.result.goodsInfo && res.result.goodsInfo.length > 0 ? res.result.goodsInfo[0]?.num : '',
             remark: orderInfo.sellerMessage || '',
             weight: orderInfo.weight ? orderInfo.weight / 1000 : 1,
             daishouMoney: orderInfo.collectionMoney || '',

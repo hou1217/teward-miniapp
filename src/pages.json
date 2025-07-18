@@ -1,22 +1,5 @@
 {
   "pages": [
-    // #ifdef MP-ALIPAY
-    {
-      "path": "pages/buySheet/buySheet",
-      "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值",
-        "enablePullDownRefresh": false,
-        "allowsBounceVertical": "NO",
-        "mp-alipay": {
-          "allowsBounceVertical": "NO"
-        },
-        "backgroundColorTop": "#fff",
-        "backgroundColorBottom": "#FFFFFF"
-      }
-    },
-    // #endif
     {
       "path": "pages/buySheet/buySheet",
       "style": {
@@ -55,39 +38,6 @@
       }
     },
     {
-      "path": "pages/buySheet/createOrder/createOrder",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值"
-      }
-    },
-    {
-      "path": "pages/buySheet/mulCreateOrder/mulCreateOrder",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值"
-      }
-    },
-    {
-      "path": "pages/buySheet/proxyCustomer/proxyCustomer",
-      "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "代客充值",
-        "enablePullDownRefresh": false,
-        "allowsBounceVertical": "NO",
-        "mp-alipay": {
-          "allowsBounceVertical": "NO"
-        },
-        "backgroundColorTop": "#fff",
-        "backgroundColorBottom": "#FFFFFF"
-      }
-    },
-    {
       "path": "pages/printing/printing",
       "style": {
         "navigationBarTitleText": "待打印",
@@ -117,22 +67,6 @@
         "navigationBarBackgroundColor": "#fff",
         "navigationBarTextStyle": "black",
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/index/page/import/import",
-      "style": {}
-    },
-    {
-      "path": "pages/components/photoUpdate/photoUpdate",
-      "style": {}
-    },
-    {
-      "path": "pages/index/page/serverStatus/serverStatus",
-      "style": {
-        "navigationBarTitleText": "服务动态",
-        "enablePullDownRefresh": false,
-        "onReachBottomDistance": 20
       }
     },
     {
@@ -827,7 +761,7 @@
         {
           "path": "modifySendCodeModel/modifySendCodeModel",
           "style": {
-            "navigationBarTitleText": "新增模版",
+            "navigationBarTitleText": "新增模板",
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
@@ -836,7 +770,7 @@
         {
           "path": "modelManage/modelManage",
           "style": {
-            "navigationBarTitleText": "模版管理",
+            "navigationBarTitleText": "模板管理",
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
@@ -1027,7 +961,7 @@
         {
           "path": "freightRecharge/index",
           "style": {
-            "navigationBarTitleText": "运费充值",
+            "navigationBarTitleText": "优惠寄运费充值",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
           }
@@ -1078,6 +1012,39 @@
             "navigationBarBackgroundColor": "#FFF",
             "enablePullDownRefresh": false,
             "navigationBarTitleText": "邀请下单"
+          }
+        },
+        {
+          "path": "buySheet/createOrder/createOrder",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "面单充值"
+          }
+        },
+        {
+          "path": "buySheet/mulCreateOrder/mulCreateOrder",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "面单充值"
+          }
+        },
+        {
+          "path": "buySheet/proxyCustomer/proxyCustomer",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "代客充值",
+            "enablePullDownRefresh": false,
+            "allowsBounceVertical": "NO",
+            "mp-alipay": {
+              "allowsBounceVertical": "NO"
+            },
+            "backgroundColorTop": "#fff",
+            "backgroundColorBottom": "#FFFFFF"
           }
         },
         {
@@ -1593,6 +1560,10 @@
           }
         },
         {
+          "path": "photoUpdate/photoUpdate",
+          "style": {}
+        },
+        {
           "path": "prepayment/bindCustomer",
           "style": {
             "navigationBarBackgroundColor": "#ffffff",
@@ -1636,6 +1607,23 @@
             "navigationBarBackgroundColor": "#FFF",
             "navigationBarTextStyle": "black",
             "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "safety",
+      "pages": [
+        {
+          "path": "verify/verify",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "验证",
+            "usingComponents": {
+              "basic": "plugin://captcha/basic"
+            }
           }
         }
       ]

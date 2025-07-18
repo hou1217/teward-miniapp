@@ -8,6 +8,10 @@
       {{ channelName }}
       <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
     </view>
+    <view class="tab-two" :class="activeIndex === 4 ? 'active-color' : ''" @tap="switchTab(4)">
+      {{ settlementName }}
+      <view class="arrow" :class="activeIndex === 4 ? 'arrow-up' : ''"></view>
+    </view>
     <view
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
@@ -53,13 +57,31 @@
           />
         </view>
       </block>
+
+      <block v-if="activeIndex === 4">
+        <view
+          v-for="(item, index) in settlementTypeArr"
+          :key="index"
+          class="tui-item"
+          :data-index="index"
+          @tap.stop="selectSettlementType"
+        >
+          <text class="tui-item-txt">{{ item.name }}</text>
+          <image
+            v-if="item.selected"
+            class="tui-item-img"
+            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            mode="aspectFit"
+          />
+        </view>
+      </block>
     </view>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
-import { settlementStatusArray } from '../../emnu.js'
+import { settlementStatusArray, settlementTypeArray } from '../../emnu.js'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker'
 
 const DATA_TYPE = {
@@ -102,6 +124,14 @@ export default {
     channelName: {
       type: String,
       default: '结算状态'
+    },
+    settlementType: {
+      type: String || Number,
+      default: -1
+    },
+    settlementName: {
+      type: String,
+      default: '费用类型'
     }
   },
   data() {
@@ -109,6 +139,7 @@ export default {
       rangeValue: [],
       DATA_TYPE,
       channelArr: settlementStatusArray,
+      settlementTypeArr: settlementTypeArray,
       dateTypeList: [
         {
           type: DATA_TYPE.TODAY,
@@ -150,10 +181,14 @@ export default {
     },
     channelType(newVal) {
       this.handleChannel(newVal)
+    },
+    settlementType(newVal) {
+      this.handleSettlementType(newVal)
     }
   },
   created() {
     this.handleChannel(this.channelType)
+    this.handleSettlementType(this.settlementType)
     this.setTimeTab(this.type)
   },
   methods: {
@@ -177,6 +212,23 @@ export default {
       const selectH = 0
       this.$emit('selectChannel', { channelName, selectH, channel })
     },
+    selectSettlementType(e) {
+      const index = e.currentTarget.dataset.index
+      const arr = this.settlementTypeArr
+      let settlementType = null
+      for (let i = 0; i < arr.length; i++) {
+        if (i === index) {
+          arr[i].selected = true
+          settlementType = arr[i].channel
+        } else {
+          arr[i].selected = false
+        }
+      }
+      this.settlementTypeArr = arr
+      const settlementName = arr[index].name
+      const selectH = 0
+      this.$emit('selectSettlementType', { settlementName, selectH, settlementType })
+    },
     handleChannel(newVal) {
       const arr = this.channelArr
       arr.forEach(element => {
@@ -187,6 +239,17 @@ export default {
         }
       })
       this.channelArr = JSON.parse(JSON.stringify(arr))
+    },
+    handleSettlementType(newVal) {
+      const arr = this.settlementTypeArr
+      arr.forEach(element => {
+        if (Number(element.channel) === Number(newVal)) {
+          element.selected = true
+        } else {
+          element.selected = false
+        }
+      })
+      this.settlementTypeArr = JSON.parse(JSON.stringify(arr))
     },
     switchTypeByUser(e) {
       switch (e) {

@@ -56,3 +56,23 @@ export const getOrderOutPickUpStatusApi = params => {
 export const orderConfirmApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/orderConfirm`, { data: params }, '1')
 }
+/**
+ * @description: 更新门店定时取订单，取件时间
+ * @param {*} params
+ * @return {*}
+ */
+export const updateStoreOrderPreTimeApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/storeOrder/updateStoreOrderPreTime`, { data: params }, '1')
+}
+/**
+ * @description: 代客下单-获取订单是否超时
+ * @param {*} params
+ * @return {*}
+ */
+export const getAppointOrderOutPickUpStatusApi = params => {
+  return invokeAuthenticateMore(
+    `${ENV_CONFIG.baseUrl}/storeOrder/getAppointOrderOutPickUpStatus`,
+    { data: params },
+    '1'
+  )
+}
