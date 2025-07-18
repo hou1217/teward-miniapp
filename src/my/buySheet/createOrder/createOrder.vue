@@ -1495,6 +1495,8 @@ export default {
           // 支付成功后清空页面数据
           that.clearPageData()
           that.toBuySheetHistory()
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.showToast({
@@ -1504,6 +1506,8 @@ export default {
           })
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1547,6 +1551,8 @@ export default {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
           })
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.inProgressOrder(payRes.message)
         } else {
           uni.showToast({
             title: payRes.message,
@@ -1558,6 +1564,8 @@ export default {
           noConflict: true
         })
       } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1619,6 +1627,10 @@ export default {
               that.toBuySheetHistory()
             }
           })
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          uni.hideLoading()
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.hideLoading()
@@ -1629,6 +1641,8 @@ export default {
           })
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1728,6 +1742,10 @@ export default {
             }
           })
           // #endif
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          uni.hideLoading()
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.hideLoading()
@@ -1738,6 +1756,8 @@ export default {
           })
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
