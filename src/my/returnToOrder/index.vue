@@ -269,8 +269,16 @@ export default {
           noConflict: true
         })
         if (res.status) {
+          let msg = ''
+          if (res.result && res.result.tipLowerGradeFlag) {
+            console.log('-------returnShipmentCreateOrderApi4:')
+            msg = res.result.tipLowerGradeFlagMsg
+          } else {
+            console.log('-------returnShipmentCreateOrderApi5:')
+            msg = '下单成功'
+          }
           uni.showToast({
-            title: '下单成功',
+            title: msg,
             icon: 'none',
             mask: true
           })
@@ -313,7 +321,7 @@ export default {
           if (res.statusCode === 901 || res.statusCode === '901') {
             uni.showModal({
               title: '提示',
-              content: '检测到有重复订单退回，是否继续下单?',
+              content: '检测到有重复订单，是否继续下单?',
               cancelText: '取消',
               confirmText: '确定',
               cancelColor: '#999DA3',

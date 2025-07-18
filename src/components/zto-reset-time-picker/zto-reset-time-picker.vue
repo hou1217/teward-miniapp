@@ -2,7 +2,7 @@
   <send-popup
     ref="ztoTimePicker"
     class="time-picker-pop"
-    title="确认下单"
+    :title="isTitle"
     :showClose="true"
     :isMh="true"
     :zIndex="1120"
@@ -11,8 +11,12 @@
     @close="close"
   >
     <template slot="content">
-      <view v-if="isOutTime" class="content">
-        <view class="tips">当前订单已<text class="tips-red">超取件时间</text>，请修改上门取件时间并通 知消费者</view>
+      <view v-if="isOutTime || isModifyTime" class="content">
+        <view v-if="pro !== 'noBillCodeModifyTime'" class="tips"
+          >当前订单已<text class="tips-red">超取件时间</text>，请修改上门取件时间并通 知消费者<span v-if="isModifyTime"
+            >（超时订单统一修改时间如下）</span
+          ></view
+        >
         <view class="time-wrap">
           <view class="left-wrap">
             <view
@@ -66,7 +70,14 @@
       </view>
       <view class="bottom">
         <view class="bottom-btn">
-          <view class="sure-order" @tap="confirmOrder">确认下单</view>
+          <view
+            v-if="isModifyTime"
+            class="sure-order"
+            :class="timeRangeList && timeRangeList.length <= 0 ? 'sure-order-disabled' : ''"
+            @tap="confirmModify"
+            >确认修改</view
+          >
+          <view v-else class="sure-order" @tap="confirmOrder">确认下单</view>
         </view>
       </view>
     </template>
@@ -74,7 +85,13 @@
 </template>
 <script>
 import dayjs from 'dayjs'
-import { canSupportTwoHourOrderApi, getOrderOutPickUpStatusApi, orderConfirmApi } from '@/api/billActivity/activityApi'
+import { showTip } from '@/utils/util'
+import {
+  canSupportTwoHourOrderApi,
+  getOrderOutPickUpStatusApi,
+  orderConfirmApi,
+  updateStoreOrderPreTimeApi
+} from '@/api/billActivity/activityApi'
 
 const app = getApp()
 const DAILY_ENUMS = {
@@ -116,6 +133,17 @@ export default {
     }
   },
   computed: {
+    isTitle() {
+      const { isModifyTime, pro } = this
+      if (pro === 'noBillCodeModifyTime') {
+        return '更改上门时间'
+      }
+      return isModifyTime ? '选择上门时间' : '确认下单'
+    },
+    isModifyTime() {
+      const { pro } = this
+      return pro === 'getMail' || pro === 'directPrint' || pro === 'noBillCodeModifyTime'
+    },
     rightList() {
       const obj = this.timeList.find(item => item.value === this.leftIndex)
       console.log('rightList===>', this.leftIndex, obj)
@@ -145,11 +173,16 @@ export default {
       city: this.orderInfo.sender.sendCity,
       district: this.orderInfo.sender.sendCounty,
       name: this.orderInfo.sender.sendMan,
-      phone: this.orderInfo.sender.sendMobile,
+      phone: this.orderInfo.sender.sendMobile || this.orderInfo.sender.sendPhone,
       province: this.orderInfo.sender.sendProvince
     }
     console.log('this.send=====>', this.send)
-    this.getOrderOutPickUpStatus()
+    console.log('this.send=====>1', this.isModifyTime)
+    if (!this.isModifyTime) {
+      this.getOrderOutPickUpStatus()
+    } else if (this.pro !== 'noBillCodeModifyTime') {
+      this.open()
+    }
     this.canSupportTwoHourOrder()
   },
   methods: {
@@ -225,13 +258,27 @@ export default {
       })
     },
     canSupportTwoHourOrder() {
-      if (!this.send || !this.send.phone || !this.send.name) return
-      console.log('this.send', this.send)
+      console.log('this.send-canSupportTwoHourOrder0:', this.send)
+      if (this.pro) {
+        if (!this.send || !this.send.province || !this.send.city || !this.send.district || !this.send.address) {
+          showTip('请补全寄件人信息', '', 2000)
+          return
+        }
+      } else if (!this.send || !this.send.phone || !this.send.name) {
+        // showTip('请补全寄件人信息', '', 2000)
+        return
+      }
+
+      console.log('this.send-canSupportTwoHourOrder1:')
       canSupportTwoHourOrderApi({
         receiveList: [],
         sender: this.send
       }).then(res => {
-        if (res.status) {
+        if (res.status && res.result) {
+          if (this.pro === 'noBillCodeModifyTime') {
+            this.open()
+          }
+
           const result = res.result || {}
           this.timeRangeList = result.twoHourRangeList || []
           this.timeList = []
@@ -275,11 +322,21 @@ export default {
           console.log(' this.timeList===>', this.timeList)
           // console.log(' this.defaultTime===>', this.defaultTime)
         } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+          if (this.isModifyTime) {
+            this.timeRangeList = []
+          }
+          if (['902', 902].includes(res.statusCode)) {
+            if (this.pro === 'noBillCodeModifyTime') {
+              this.close()
+            }
+            showTip('当前地址暂不支持2小时服务', '', 2000)
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
         }
       })
     },
@@ -303,6 +360,32 @@ export default {
     close() {
       this.$nextTick(() => {
         this.$emit('close')
+      })
+    },
+    confirmModify() {
+      const that = this
+      if (this.timeRangeList && this.timeRangeList.length <= 0) return
+      const params = {}
+      params.pickupOptionDateType = this.leftIndex
+      params.schedulePickUpTimeRangeType = this.rightIndex.split('-')[1]
+      params.platformId = this.orderInfo.platformId
+      params.orderId = this.orderInfo.kdgjOrderId
+      uni.showLoading()
+      updateStoreOrderPreTimeApi(params).then(res => {
+        uni.hideLoading({ noConflict: true })
+        if (res.status) {
+          showTip('确认成功', '', 2000)
+          if (this.pro === 'getMail' || this.pro === 'directPrint') {
+            this.$emit('confirmModify')
+          } else {
+            setTimeout(() => {
+              that.$emit('refresh')
+            }, 2000)
+          }
+          this.close()
+        } else {
+          showTip(res.message, '', 2000)
+        }
       })
     }
   }
@@ -342,6 +425,12 @@ export default {
     text-align: center;
     font-size: 32rpx;
     color: #ffffff;
+    .sure-order {
+      pointer-events: auto;
+      &.sure-order-disabled {
+        pointer-events: none !important;
+      }
+    }
   }
 }
 .empty {

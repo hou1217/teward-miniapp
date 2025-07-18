@@ -38,7 +38,7 @@
         <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
         <image
           v-if="item.confirmStatus === 0"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/wait.png"
+          src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/612e98d3da71438dade6d7746e26334c.png"
           class="wait-image"
         />
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
@@ -115,15 +115,19 @@
             <view
               v-if="!(item.billInfo && item.billInfo.billCode) && item.downOrderType === 1 && item.confirmStatus !== 0"
               class="tips-other"
-              >订单未提交给快递员，请“取号”或“打印”后，系统会自动提交给快递员</view
+              >订单未提交给快递员，请点击下方“获取面单”或“直接打印”后，系统会自动提交给快递员</view
             >
             <view v-if="item.confirmStatus === 0" class="tips-other"
-              >邀请下单或退货取回的“中通优惠寄”订单，商家已开通需确认后方可正式下单（也可在小程序设置为无需确认）</view
+              >“邀请下单”的订单，您已关闭“自动确认”功能，需手动点击下方“确认下单”</view
             >
           </view>
           <view v-if="item.pickupCode" class="pickup-code">取件码: {{ item.pickupCode }}</view>
-          <view v-if="item.assignEmpName" class="pickup-code"
-            >取件快递员：{{ item.assignEmpName }} {{ item.assignEmpMobile }}</view
+          <view v-if="item.assignEmpName" class="pickup-code">取件快递员：{{ item.assignEmpName }}</view>
+          <view
+            v-if="item.assignEmpName && item.assignEmpMobile"
+            class="pickup-code pickup-code-blue"
+            @tap.stop="contactSite(item.assignEmpMobile)"
+            >{{ item.assignEmpMobile }}</view
           >
         </view>
         <!-- 已打印 -->
@@ -150,9 +154,11 @@
           ></image>
         </view>
         <view v-if="item.confirmStatus === 0" class="orderItemOperation">
-          <button class="hobbyOperationBtn" @tap="cancelAndRecycleBillCode(item)" v-if="
-                item.platformId !== 'Vdian' &&
-                item.platformId !== 'YouZan'">
+          <button
+            class="hobbyOperationBtn"
+            @tap="cancelAndRecycleBillCode(item)"
+            v-if="item.platformId !== 'Vdian' && item.platformId !== 'YouZan'"
+          >
             取消订单
           </button>
           <button type="primary" class="orderOperationBtn" @tap="sureOrder(item)">
@@ -161,6 +167,20 @@
         </view>
 
         <view v-else class="orderItemOperation">
+          <button
+            v-if="grayForHeadquarterIntercept && item.billCode && item.downOrderType === 1"
+            :class="print ? 'hobbyOperationBtn' : 'shareButton'"
+            @tap="createAfterSale(item)"
+          >
+            售后
+          </button>
+          <button
+            class="hobbyOperationBtn"
+            v-if="print && !item.billCode && item.downOrderType === 1 && item.pickupTimeType === 2"
+            @tap="showNoBillCodeModifyTime(item, index)"
+          >
+            更改上门时间
+          </button>
           <button
             class="hobbyOperationBtn"
             v-if="
@@ -186,6 +206,7 @@
                 item.platStatus != '1' &&
                 item.agentStatus !== 1 &&
                 item.agentStatus !== 3 &&
+                item.downOrderType !== 1 &&
                 item.agentStatus !== 10 &&
                 item.platformId !== 'TaoBao'
             "
@@ -362,7 +383,7 @@ import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
 import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import printOrder from '@/service/print'
-import { getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
+import { getDiscountBillActivityApi, getOrderOutPickUpStatusApi } from '@/api/billActivity/activityApi'
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
 const app = getApp()
@@ -382,7 +403,7 @@ export default {
       empty: 'https://fscdn.zto.com/fs1/M03/F8/64/wKhBFV3TgvWAfBTQAAA_DHcZ_gU690.png',
       printImg: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/891c715a07b0473b9ae9e6ee9042ce94.png',
       time: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0421130d20284639acdea6b254a3c06b.png',
-      circle: '/static/pages/components/images/info_circle.png',
+      circle: '/static/pages/images/info_circle.png',
       isTime: false,
       isPrint: false,
       lists: [],
@@ -624,7 +645,9 @@ export default {
       localIp: '',
       choicePhoneList: [], //已选手机号
       popType: '', //弹框类型
-      yayunAlertText: ''
+      yayunAlertText: '',
+      grayForHeadquarterIntercept:
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
     }
   },
   props: {
@@ -732,6 +755,11 @@ export default {
         } else {
           this.yayunAlertText = ''
         }
+      })
+    },
+    showNoBillCodeModifyTime(item, index) {
+      this.$emit('showNoBillCodeModifyTime', {
+        data: [item]
       })
     },
     showGetEface(item, index) {
@@ -956,7 +984,12 @@ export default {
         url: `/pagesPackage/agentModel/mySupplier/mySupplier`
       })
     },
-
+    //发起售后
+    createAfterSale(item) {
+      uni.navigateTo({
+        url: `${this.$urls.CREATE_AFTER_SALE}?billCode=${item.billCode}`
+      })
+    },
     // 提交给快递员打印
     submitCourierPrint(item) {
       // const plate = []
@@ -1354,7 +1387,7 @@ export default {
           })
           that.setData({
             total: res.result.total,
-            lists: this.lists.concat(array),
+            lists: this.currentPage === 1 ? array : this.lists.concat(array),
             currentTotal: this.currentTotal + array.length,
             loadOver: this.currentTotal + array.length >= res.result.total ? true : false
           })
@@ -1584,6 +1617,14 @@ export default {
       this.efaceList.forEach(element => {
         this.$set(element, 'isShangRight', false)
       })
+    },
+    // 联系网点
+    contactSite(tel) {
+      if (tel) {
+        uni.makePhoneCall({
+          phoneNumber: tel
+        })
+      }
     }
   },
   /* 就是👇这句 记得加上 ❗️❗️ */
@@ -1659,6 +1700,9 @@ export default {
   font-size: 13px;
   wxcs_style_font-size: 26rpx;
   padding-top: 4rpx;
+  &.pickup-code-blue {
+    color: #006aff !important;
+  }
 }
 .increment-list-wrap {
   display: flex;
@@ -1711,7 +1755,12 @@ export default {
   font-weight: 400 !important;
   color: #f5242d !important;
   line-height: 30rpx !important;
-  margin-top: 5rpx !important;
+  margin-top: 10rpx !important;
+  background: #fdeaeb !important;
+  border: 1rpx solid;
+  border-image: linear-gradient(180deg, #ffffff 0%, #ffffff 100%) 1;
+  padding: 12rpx 20rpx;
+  border-radius: 12rpx;
 }
 @media only screen and (min-width: 700px) {
   .scroll-class {
@@ -2271,8 +2320,8 @@ export default {
     border: 1rpx solid #e5e5e5;
     font-size: 24rpx;
     display: inline-block;
-    padding-left: 30rpx;
-    padding-right: 30rpx;
+    padding-left: 20rpx;
+    padding-right: 20rpx;
     margin-right: 20rpx;
     &::after {
       border: none;
@@ -2670,6 +2719,9 @@ export default {
   padding: 15px 0;
   text-align: center;
   font-size: 15px;
+  &:nth-last-child(1) {
+    border-bottom: none !important;
+  }
 }
 
 .authPrinterTotol {
@@ -2765,6 +2817,9 @@ export default {
   background-color: #fff;
   vertical-align: middle;
   box-sizing: border-box;
+}
+.all_box {
+  padding-left: 40rpx !important;
 }
 
 ._all {

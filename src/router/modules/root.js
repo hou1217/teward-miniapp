@@ -69,10 +69,6 @@ export default [
     }
   },
   {
-    path: 'pages/components/photoUpdate/photoUpdate',
-    style: {}
-  },
-  {
     path: 'pages/index/page/scanPrompt/scanPrompt',
     style: {
       enablePullDownRefresh: false,
