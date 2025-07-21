@@ -335,6 +335,12 @@
       @timeSelect="timeSelect"
       @close="closeTimePicker"
     ></zto-time-picker>
+    <freight-balance-popup
+      ref="freightPop"
+      @createOrder="onCreateOrderRecharge"
+      @close="onCloseFreightPup"
+      @recharge="onRecharge"
+    ></freight-balance-popup>
   </view>
 </template>
 
@@ -359,7 +365,8 @@ import {
   sumbitProxyOrder,
   getStaffInfoByCode,
   getEorderSetting,
-  cloudPrintScan
+  cloudPrintScan,
+  getPriceApi
 } from '@/utils/service'
 import { addOrderMiniNew, selectOrderInfoV2, queryEleNoForPrintApi, senderAddressMatchApi } from '@/api/print/print'
 import { getCustomerUserInfo } from '@/api/userInfo'
@@ -386,6 +393,8 @@ import {
   batchPreTakeBillResultApi
 } from '@/api/billActivity/activityApi'
 import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
+import freightBalancePopup from '../components/freightBalancePopup'
+import { accAdd } from '@/utils/math'
 
 const app = getApp()
 const helpUrl =
@@ -407,7 +416,8 @@ export default {
     vanPopup,
     printerList,
     yayunAlert,
-    printPop
+    printPop,
+    freightBalancePopup
   },
   mixins: [safeStateMixin],
   data() {
@@ -417,6 +427,8 @@ export default {
       inDiscountBillActivity: false,
       isShopeVersionUser: false,
       isCourier: false,
+      freightBalance: 0, // 余额
+      canAffordOrder: true, // 余额是否足够
       btnList: [
         {
           name: '立即打印',
@@ -735,6 +747,16 @@ export default {
         } else {
           this.newSenderVisible = false
         }
+      })
+    },
+    async onCreateOrderRecharge() {
+      await this.saveOrder('save', true)
+    },
+    onCloseFreightPup() {},
+    onRecharge() {
+      this.$refs.freightPop.close()
+      uni.navigateTo({
+        url: '/pagesActivity/freightRecharge/index?needBack=true'
       })
     },
     chooseNewSender() {
@@ -1878,7 +1900,10 @@ export default {
             }
             msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条${errMsg}`
           }
-
+          const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+          if (errMsgList && errMsgList.length > 0) {
+            msg += '，预充运费余额不足'
+          }
           if (errorCount > 0) {
             if (printResult.successOrdersNum === 0) {
               const params = {
@@ -2186,9 +2211,74 @@ export default {
         }
       })
     },
-    async saveOrder(type) {
+    // 下单前-校验余额
+    async validFreightMoney() {
+      const loginResult = await this.$handleUserLogin()
+      if (!loginResult) return false
+
+      // 处理每个收货地址，生成请求参数并调用API
+      const requests = this.receive.map(item => {
+        const params = {
+          receiveProvince: item && item.province ? item.province : null,
+          receiveCity: item.city,
+          receiveDistrict: item.district,
+          sendProvince: this.send.province,
+          sendCity: this.send.city,
+          sendDistrict: this.send.district,
+          platformId: 'LocalStore',
+          pickupType: this.schedulePickUpTimeRangeType === 1 ? 1 : 2
+        }
+        return getPriceApi(params)
+      })
+
+      try {
+        uni.showLoading({
+          title: '',
+          mask: true
+        })
+        // 并行发送所有请求
+        const responses = await Promise.all(requests)
+
+        // 计算总费用和可用余额
+        let totalFee = 0
+        let freightBalance = 0
+
+        responses.forEach(res => {
+          if (res && res.status && res.result) {
+            const totalFeeCur = res.result.totalFee || 0
+            totalFee = accAdd(totalFee, totalFeeCur)
+            freightBalance = res.result.freightBalance || 0
+          } else {
+            throw new Error('获取价格信息失败')
+          }
+        })
+        this.freightBalance = freightBalance
+        // 校验余额是否足够
+        if (totalFee > freightBalance) {
+          this.canAffordOrder = false
+          this.$refs.freightPop.open(freightBalance, true)
+          return false
+        }
+
+        return true
+      } catch (error) {
+        console.error('校验余额过程中出错:', error)
+        uni.showToast({
+          title: '下单失败',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      } finally {
+        uni.hideLoading()
+      }
+    },
+
+    // 保存订单
+    async saveOrder(type, cancelTakeCode = false) {
       const loginResult = await this.$handleUserLogin()
       if (!loginResult) return
+
       if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
         uni.showToast({
           title: '"中通优惠寄"订单请选择取件类型',
@@ -2220,6 +2310,10 @@ export default {
           mask: true
         })
         return
+      }
+      if (this.downOrderType === 1) {
+        const isValid = await this.validFreightMoney()
+        if (!isValid) return
       }
       uni.showLoading({
         title: '保存订单',
@@ -2346,7 +2440,7 @@ export default {
           })
           this.printPopVisible = true
         } else {
-          if (this.downOrderType === 1) {
+          if (this.downOrderType === 1 && !cancelTakeCode) {
             uni.showToast({
               title: '订单保存成功',
               icon: 'none',
@@ -2361,6 +2455,9 @@ export default {
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
+                // if (this.downOrderType === 1) {
+                //   this.$refs.freightPop.open(this.freightBalance, false)
+                // } else {
                 uni.showModal({
                   title: '“管家钱包-预充运费”余额不足',
                   content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
@@ -2378,6 +2475,7 @@ export default {
                     }
                   }
                 })
+                // }
                 return
               }
               this.setData(
@@ -2528,6 +2626,13 @@ export default {
       })
       // batchPreTakeBillApi()
     },
+    // 余额校验前置
+    async onSubmitOrder() {
+      const isValid = await this.validFreightMoney()
+      if (isValid) {
+        this.submitOrder()
+      }
+    },
     /**
      * 提交订单
      * @param 触发改事件的信息对象
@@ -2536,6 +2641,10 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) {
         return
+      }
+      if (this.downOrderType === 1) {
+        const isValid = await this.validFreightMoney()
+        if (!isValid) return
       }
       // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
 
@@ -2827,7 +2936,6 @@ export default {
       }
       uni.showLoading()
       // 生成下单参数
-
       const senderInfo = {
         sendMan: this.send.name,
         sendMobile:
@@ -3626,7 +3734,7 @@ export default {
   left: 0;
   bottom: 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   box-shadow: 0 0 8rpx 0 #e6e6e6;
   padding: 10rpx 30rpx 30rpx 30rpx;
@@ -3637,6 +3745,7 @@ export default {
   font-size: 28rpx;
   color: #333333;
   display: flex;
+  flex-grow: 1;
   align-items: center;
 }
 
