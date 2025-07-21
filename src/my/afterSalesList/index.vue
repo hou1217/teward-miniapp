@@ -161,6 +161,7 @@ import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const formatsd = 'YYYY-MM-DD'
+const app = getApp()
 export default {
   components: {
     PrivacyPop,
@@ -260,201 +261,11 @@ export default {
   onLoad(options) {
     console.log('----afterSalesList-options', options)
     console.log('AFTERSALESTYPES=====', AFTERSALESTYPES)
-    if (options.groupId) {
-      this.handleSaveWxRoomKDGJUserRelation(options)
-    }
-    if (options.search) {
-      this.search = options.search
-    }
-    if (options.from === 'afterSales') {
-      getApp().globalData.zcatTrack('微信群聊--售后列表--我发起的')
-    }
-    if (options.from === 'workList') {
-      if (options.groupId) {
-        getApp().globalData.zcatTrack('微信群聊--工单列表--我发起的')
-      } else {
-        getApp().globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--全部')
-      }
-    }
-    if (options.type) {
-      if (options.type === 'finish') {
-        getApp().globalData.zcatTrack('微信群聊--完结工单--我发起的')
-        const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
-        afterSalesStatus.forEach(item => {
-          if (['third_finished'].includes(item.enumKey)) {
-            this.$set(item, 'selected', true)
-            this.stateName = item.name
-          } else {
-            this.$set(item, 'selected', false)
-          }
-        })
-        this.afterSalesStatus = afterSalesStatus
-        // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
-        // this.stateName = status[0].name
-        // this.$set(status[0], 'selected', true)
-        // console.log('status===', status)
-        this.dateType = 'today'
-        const obj = this.typeFilter(this.dateType, [], 0)
-        this.selectH = 0
-        this.btnText = obj.text
-        this.range = JSON.parse(JSON.stringify(obj.date))
-      } else if (options.type === 'third_finish') {
-        getApp().globalData.zcatTrack('微信群聊--完结工单--全部')
-        const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
-        afterSalesStatus.forEach(item => {
-          if (['third_finished'].includes(item.enumKey)) {
-            this.$set(item, 'selected', true)
-            this.stateName = item.name
-          } else {
-            this.$set(item, 'selected', false)
-          }
-        })
-        this.afterSalesStatus = afterSalesStatus
-        // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
-        // this.stateName = status[0].name
-        // this.$set(status[0], 'selected', true)
-        // console.log('status===', status)
-        this.channelType = null
-        this.channelName = '全部'
-      } else if (options.type === 'third_processing') {
-        getApp().globalData.zcatTrack('微信群聊--处理中工单--全部')
-        const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
-        afterSalesStatus.forEach(item => {
-          if (['third_processing'].includes(item.enumKey)) {
-            this.$set(item, 'selected', true)
-            this.stateName = item.name
-          } else {
-            this.$set(item, 'selected', false)
-          }
-        })
-        this.afterSalesStatus = afterSalesStatus
-        // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_processing')
-        // this.stateName = status[0].name
-        // this.$set(status[0], 'selected', true)
-        // console.log('status===', status)
-        this.channelType = null
-        this.channelName = '全部'
-      } else if (options.type === 'intercept') {
-        getApp().globalData.zcatTrack('微信群聊--工单列表--拦截工单')
-        this.afterSalesTypeName = '退回、改地址/电话'
-        const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
-        salesTypes.forEach(item => {
-          if (['return', 'edit'].includes(item.enumKey)) {
-            this.$set(item, 'selected', true)
-          } else {
-            this.$set(item, 'selected', false)
-          }
-        })
-        this.afterSalesTypes = salesTypes
-        this.channelType = null
-        this.channelName = '全部'
-      } else if (options.type === 'claim') {
-        console.log('----afterSalesList-options22:', options)
-        getApp().globalData.zcatTrack('微信群聊--工单列表--理赔工单')
-        this.afterSalesTypeName = '破损短少丢失'
-        const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
-        salesTypes.forEach(item => {
-          if (['claim'].includes(item.enumKey)) {
-            this.$set(item, 'selected', true)
-          } else {
-            this.$set(item, 'selected', false)
-          }
-        })
-        this.afterSalesTypes = salesTypes
-        this.channelType = null
-        this.channelName = '全部'
-        this.activeIndex = 2
-        this.dateType = 'last_month'
-        this.range = [
-          dayjs(new Date())
-            .add(-30, 'day')
-            .format(formatsd),
-          dayjs(new Date()).format(formatsd)
-        ]
-        this.$refs.tabListRef && this.$refs.tabListRef.setTimeTab(this.dateType)
-        const obj = this.typeFilter(this.dateType, this.range, 0)
-        this.selectH = 0
-        this.btnText = obj.text
-        this.range = JSON.parse(JSON.stringify(obj.date))
-      } else if (options.type === 'other') {
-        getApp().globalData.zcatTrack('微信群聊--工单列表--其它工单')
-        this.afterSalesTypeName = '催件、查重量、签收未收到、签收证明、派件上门、获取取件码'
-        const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
-        salesTypes.forEach(item => {
-          if (
-            [
-              'reminder',
-              'check_goods_weight',
-              'verify_receipt_non_received',
-              'customer_receives_back_order',
-              'dispatch_drop_in',
-              'get_pick_up_code'
-            ].includes(item.enumKey)
-          ) {
-            this.$set(item, 'selected', true)
-          } else {
-            this.$set(item, 'selected', false)
-          }
-        })
-        this.afterSalesTypes = salesTypes
-        this.channelType = null
-        this.channelName = '全部'
-      }
-    } else if (options.scene === 'checkGoodsWight') {
-      getApp().globalData.zcatTrack('工单列表', '查重截图工单')
-      this.afterSalesTypeName = '查重量'
-
-      const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
-      salesTypes.forEach(item => {
-        if (['check_goods_weight'].includes(item.enumKey)) {
-          this.$set(item, 'selected', true)
-        } else {
-          this.$set(item, 'selected', false)
-        }
-      })
-      this.afterSalesTypes = salesTypes
-      this.channelType = null
-      this.channelName = '全部'
-      this.orderType = ['check_goods_weight']
-
-      this.activeIndex = 2
-      this.dateType = 'last_month'
-      this.range = [
-        dayjs(new Date())
-          .add(-30, 'day')
-          .format(formatsd),
-        dayjs(new Date()).format(formatsd)
-      ]
-      this.$refs.tabListRef && this.$refs.tabListRef.setTimeTab(this.dateType)
-      const obj = this.typeFilter(this.dateType, this.range, 0)
-      this.selectH = 0
-      this.btnText = obj.text
-      this.range = JSON.parse(JSON.stringify(obj.date))
-      if (options.billCode) {
-        this.search = options.billCode
-      }
-      // if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
-      //   this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
-      // }
-    }
-    if (options.range) {
-      this.activeIndex = 2
-      const obj = this.typeFilter('custom', options.range.split(','), 0)
-      // console.log('----obj:', obj)
-      this.selectH = 0
-      this.btnText = obj.text
-      this.range = JSON.parse(JSON.stringify(obj.date))
-      this.dateType = 'custom'
-      if (options.groupId) {
-        this.channelType = null
-        this.channelName = '全部'
-      }
-    }
-    this.groupId = options.groupId ? decodeURIComponent(options.groupId) : ''
-    this.scene = options.scene || ''
-    this.platform = getPlatform()
-    this.options = options
-    console.log('----afterSalesList-options1:', options)
+    uni.showLoading({
+      title: '加载中...',
+      mask: true
+    })
+    this.initHandleOptions(options)
   },
   async onShow() {
     console.log('uiuiiuuiiuiiui')
@@ -468,10 +279,7 @@ export default {
       } else {
         this.topH = 180
       }
-      uni.showLoading({
-        title: '加载中...',
-        mask: true
-      })
+
       // await this.initDictData()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
@@ -482,10 +290,209 @@ export default {
       //   this.mescroll && this.mescroll.scrollTo(0)
       this.pageNum = 1
       this.getList()
+    } else {
+      uni.hideLoading()
     }
   },
   onUnload() {},
   methods: {
+    initHandleOptions(options) {
+      if (options.groupId) {
+        this.handleSaveWxRoomKDGJUserRelation(options)
+      }
+      if (options.search) {
+        this.search = options.search
+      }
+      if (options.from === 'afterSales') {
+        app.globalData.zcatTrack('微信群聊--售后列表--我发起的')
+      }
+      if (options.from === 'workList') {
+        if (options.groupId) {
+          app.globalData.zcatTrack('微信群聊--工单列表--我发起的')
+        } else {
+          app.globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--全部')
+        }
+      }
+      if (options.type) {
+        if (options.type === 'finish') {
+          app.globalData.zcatTrack('微信群聊--完结工单--我发起的')
+          const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
+          afterSalesStatus.forEach(item => {
+            if (['third_finished'].includes(item.enumKey)) {
+              this.$set(item, 'selected', true)
+              this.stateName = item.name
+            } else {
+              this.$set(item, 'selected', false)
+            }
+          })
+          this.afterSalesStatus = afterSalesStatus
+          // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
+          // this.stateName = status[0].name
+          // this.$set(status[0], 'selected', true)
+          // console.log('status===', status)
+          this.dateType = 'today'
+          const obj = this.typeFilter(this.dateType, [], 0)
+          this.selectH = 0
+          this.btnText = obj.text
+          this.range = JSON.parse(JSON.stringify(obj.date))
+        } else if (options.type === 'third_finish') {
+          app.globalData.zcatTrack('微信群聊--完结工单--全部')
+          const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
+          afterSalesStatus.forEach(item => {
+            if (['third_finished'].includes(item.enumKey)) {
+              this.$set(item, 'selected', true)
+              this.stateName = item.name
+            } else {
+              this.$set(item, 'selected', false)
+            }
+          })
+          this.afterSalesStatus = afterSalesStatus
+          // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_finished')
+          // this.stateName = status[0].name
+          // this.$set(status[0], 'selected', true)
+          // console.log('status===', status)
+          this.channelType = null
+          this.channelName = '全部'
+        } else if (options.type === 'third_processing') {
+          app.globalData.zcatTrack('微信群聊--处理中工单--全部')
+          const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
+          afterSalesStatus.forEach(item => {
+            if (['third_processing'].includes(item.enumKey)) {
+              this.$set(item, 'selected', true)
+              this.stateName = item.name
+            } else {
+              this.$set(item, 'selected', false)
+            }
+          })
+          this.afterSalesStatus = afterSalesStatus
+          // const status = this.afterSalesStatus.filter(item => item.enumKey === 'third_processing')
+          // this.stateName = status[0].name
+          // this.$set(status[0], 'selected', true)
+          // console.log('status===', status)
+          this.channelType = null
+          this.channelName = '全部'
+        } else if (options.type === 'intercept') {
+          app.globalData.zcatTrack('微信群聊--工单列表--拦截工单')
+          this.afterSalesTypeName = '退回、改地址/电话'
+          const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+          salesTypes.forEach(item => {
+            if (['return', 'edit'].includes(item.enumKey)) {
+              this.$set(item, 'selected', true)
+            } else {
+              this.$set(item, 'selected', false)
+            }
+          })
+          this.afterSalesTypes = salesTypes
+          this.channelType = null
+          this.channelName = '全部'
+        } else if (options.type === 'claim') {
+          console.log('----afterSalesList-options22:', options)
+          app.globalData.zcatTrack('微信群聊--工单列表--理赔工单')
+          this.afterSalesTypeName = '破损短少丢失'
+          const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+          salesTypes.forEach(item => {
+            if (['claim'].includes(item.enumKey)) {
+              this.$set(item, 'selected', true)
+            } else {
+              this.$set(item, 'selected', false)
+            }
+          })
+          this.afterSalesTypes = salesTypes
+          this.channelType = null
+          this.channelName = '全部'
+          this.activeIndex = 2
+          this.dateType = 'last_month'
+          this.range = [
+            dayjs(new Date())
+              .add(-30, 'day')
+              .format(formatsd),
+            dayjs(new Date()).format(formatsd)
+          ]
+          this.$refs.tabListRef && this.$refs.tabListRef.setTimeTab(this.dateType)
+          const obj = this.typeFilter(this.dateType, this.range, 0)
+          this.selectH = 0
+          this.btnText = obj.text
+          this.range = JSON.parse(JSON.stringify(obj.date))
+        } else if (options.type === 'other') {
+          app.globalData.zcatTrack('微信群聊--工单列表--其它工单')
+          this.afterSalesTypeName = '催件、查重量、签收未收到、签收证明、派件上门、获取取件码'
+          const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+          salesTypes.forEach(item => {
+            if (
+              [
+                'reminder',
+                'check_goods_weight',
+                'verify_receipt_non_received',
+                'customer_receives_back_order',
+                'dispatch_drop_in',
+                'get_pick_up_code'
+              ].includes(item.enumKey)
+            ) {
+              this.$set(item, 'selected', true)
+            } else {
+              this.$set(item, 'selected', false)
+            }
+          })
+          this.afterSalesTypes = salesTypes
+          this.channelType = null
+          this.channelName = '全部'
+        }
+      } else if (options.scene === 'checkGoodsWight') {
+        app.globalData.zcatTrack('工单列表', '查重截图工单')
+        this.afterSalesTypeName = '查重量'
+
+        const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+        salesTypes.forEach(item => {
+          if (['check_goods_weight'].includes(item.enumKey)) {
+            this.$set(item, 'selected', true)
+          } else {
+            this.$set(item, 'selected', false)
+          }
+        })
+        this.afterSalesTypes = salesTypes
+        this.channelType = null
+        this.channelName = '全部'
+        this.orderType = ['check_goods_weight']
+
+        this.activeIndex = 2
+        this.dateType = 'last_month'
+        this.range = [
+          dayjs(new Date())
+            .add(-30, 'day')
+            .format(formatsd),
+          dayjs(new Date()).format(formatsd)
+        ]
+        this.$refs.tabListRef && this.$refs.tabListRef.setTimeTab(this.dateType)
+        const obj = this.typeFilter(this.dateType, this.range, 0)
+        this.selectH = 0
+        this.btnText = obj.text
+        this.range = JSON.parse(JSON.stringify(obj.date))
+        if (options.billCode) {
+          this.search = options.billCode
+        }
+        // if (queryObj.billCode && queryObj.workCode && queryObj.groupId) {
+        //   this.onWeightPicClick({ billCode: queryObj.billCode, workCode: queryObj.workCode })
+        // }
+      }
+      if (options.range) {
+        this.activeIndex = 2
+        const obj = this.typeFilter('custom', options.range.split(','), 0)
+        // console.log('----obj:', obj)
+        this.selectH = 0
+        this.btnText = obj.text
+        this.range = JSON.parse(JSON.stringify(obj.date))
+        this.dateType = 'custom'
+        if (options.groupId) {
+          this.channelType = null
+          this.channelName = '全部'
+        }
+      }
+      this.groupId = options.groupId ? decodeURIComponent(options.groupId) : ''
+      this.scene = options.scene || ''
+      this.platform = getPlatform()
+      this.options = options
+      console.log('----afterSalesList-options1:', options)
+    },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -1017,9 +1024,9 @@ export default {
     },
     // 查重截图预览
     onWeightPicClick(row) {
-      getApp().globalData.zcatTrack('工单列表', '查重截图')
+      app.globalData.zcatTrack('工单列表', '查重截图')
       if (row.goodsWightPicStatus === 2) {
-        getApp().globalData.zcatTrack('工单列表', '查重截图置灰')
+        app.globalData.zcatTrack('工单列表', '查重截图置灰')
         showTip(row.goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
         return
       }
@@ -1063,7 +1070,7 @@ export default {
             if (result) {
               const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
               if (goodsWightPicStatus === 1) {
-                getApp().globalData.zcatTrack('工单列表', '查重截图展示')
+                app.globalData.zcatTrack('工单列表', '查重截图展示')
                 clearInterval(that.timeId)
                 that.timeId = null
                 that.clockTime = 0
