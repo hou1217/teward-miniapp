@@ -22,16 +22,23 @@
         </view>
       </view>
       <view class="order-type-col">
-        <text class="label">合作模式</text>
-        <view class="btn-list">
-          <view class="btn-list-col" :class="downOrderType === 1 ? 'active' : ''" @tap="choiceOrderType(1)"
-            >中通优惠寄</view
-          >
-          <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"
-            >网点线下</view
-          >
+        <view class="operation-model">
+          <text class="label">合作模式</text>
+          <view class="btn-list">
+            <view class="btn-list-col" :class="downOrderType === 1 ? 'active' : ''" @tap="choiceOrderType(1)"
+              >中通优惠寄</view
+            >
+            <view class="btn-list-col" :class="downOrderType === 2 ? 'active' : ''" @tap="choiceOrderType(2)"
+              >网点线下</view
+            >
+          </view>
         </view>
+
         <view class="tips">“中通优惠寄”模式，需先充值；“网点线下”模式，可直接下单</view>
+        <view class="wallet-wrap">
+          <view class="wallet-money">优惠寄运费余额: ￥{{ freightMoney }}</view>
+          <view class="go-recharge-btn" @tap.prevent.stop="goRecharge">去充值</view>
+        </view>
       </view>
       <!-- 已添加收件人数显示（大于1个才显示） -->
       <view v-if="isReceiveOne" class="receive-bar">
@@ -110,17 +117,21 @@
         <view class="add-receive-single" @tap="toAddReceiveInfo">
           <image
             class="add-receive-single-image"
-            src="https://fscdn.zto.com/fs41/M02/0E/28/CgRRbWZrrKOAecsKAAADDiGQXvk000.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/add-receiver.png"
           ></image>
           <text class="add-receive-single-text">添加收件人</text>
         </view>
         <view class="add-receive-single" @tap="handleCopyShow">
-          <text class="add-receive-mul-text" style="padding: 0">智能识别</text>
+          <image
+            class="add-receive-single-image"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/copy.png"
+          ></image>
+          <text class="add-receive-single-text">智能识别</text>
         </view>
         <view class="add-receive-mul" @tap="toAddressAnalysis">
           <image
             class="add-receive-mul-image"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/pil.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/batch-shibie.png"
           ></image>
           <text class="add-receive-mul-text">批量识别</text>
         </view>
@@ -139,10 +150,18 @@
         </view>
 
         <view class="submit-bar-btn">
-          <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>
-          <view v-else class="disable hobby-btn">{{ hobbyText }}</view>
-          <view v-if="canSubmit" class="submit-btn" @tap="saveOrder('save')">下单</view>
-          <view v-else class="disable submit-btn">下单</view>
+          <view v-if="canSubmit" class="hobby-btn" :class="downOrderType === 1 ? 'youhuiji' : ''" @tap="submitOrder">{{
+            hobbyText
+          }}</view>
+          <view v-else class="disable hobby-btn" :class="downOrderType === 1 ? 'youhuiji' : ''">{{ hobbyText }}</view>
+          <view
+            v-if="canSubmit"
+            class="submit-btn"
+            :class="downOrderType === 1 ? 'youhuiji' : ''"
+            @tap="saveOrder('save')"
+            >下单</view
+          >
+          <view v-else class="disable submit-btn" :class="downOrderType === 1 ? 'youhuiji' : ''">下单</view>
         </view>
       </view>
       <!-- 底部固定提交栏 -->
@@ -316,6 +335,8 @@
       ref="printPop"
       :btnList="btnList"
       :print-data="printData"
+      :from="from"
+      :newOrderObj="newOrderObj"
       :selectIncrement="selectIncrement"
       :isRepeat="isRepeat"
       :isBatchPrint="isBatchPrint"
@@ -348,7 +369,7 @@
 // import iPopup from '@/components/popup/index'
 import dayjs from 'dayjs'
 import { mapMutations } from 'vuex'
-import printPop from '../components/print-pop/print-pop'
+import printPop from '@/components/print-pop/print-pop'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import iIcon from '@/components/icon/index'
 import iAddressCard from '../components/addressCard/index'
@@ -392,6 +413,7 @@ import {
   batchPreTakeBillApi,
   batchPreTakeBillResultApi
 } from '@/api/billActivity/activityApi'
+import { walletRegisterQueryApi } from '@/api/buySheet/buySheet'
 import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
 import freightBalancePopup from '../components/freightBalancePopup'
 import { accAdd } from '@/utils/math'
@@ -422,6 +444,8 @@ export default {
   mixins: [safeStateMixin],
   data() {
     return {
+      from: '',
+      newOrderObj: null,
       newSenderVisible: false,
       timePickerVisible: false,
       inDiscountBillActivity: false,
@@ -590,7 +614,8 @@ export default {
       ],
       defaultTime: [],
       labelText: '',
-      errMessage: ''
+      errMessage: '',
+      freightMoney: 0
     }
   },
   computed: {
@@ -731,6 +756,18 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    getWalletRegisterQuery() {
+      walletRegisterQueryApi({}).then(res => {
+        if (res.status) {
+          this.freightMoney = res.result[0]?.freightMoney || 0
+        }
+      })
+    },
+    goRecharge() {
+      uni.navigateTo({
+        url: '/pagesActivity/freightRecharge/index'
+      })
+    },
     getSenderAddressMatch() {
       senderAddressMatchApi({}).then(res => {
         if (res.status) {
@@ -1077,6 +1114,7 @@ export default {
       this.selectIncrement = uni.getStorageSync('selectIncrement') || []
       console.log('this.selectIncrement====================', this.selectIncrement)
       // this.handleCopyShow()
+      this.getWalletRegisterQuery()
       this.setData({
         canSubmit: this.validateOrderInfo()
       })
@@ -2311,14 +2349,10 @@ export default {
         })
         return
       }
-      if (this.downOrderType === 1) {
+      if (this.downOrderType === 1 && !cancelTakeCode) {
         const isValid = await this.validFreightMoney()
         if (!isValid) return
       }
-      uni.showLoading({
-        title: '保存订单',
-        mask: true
-      })
 
       const senderInfo = {
         sendMan: this.send.name,
@@ -2351,7 +2385,60 @@ export default {
           freightMoney: item.baojiaMoney ? parseFloat(item.baojiaMoney) : null,
           topayMoney: item.daofuMoney ? parseFloat(item.daofuMoney) : null
         }
-      }) // 发起新增订单请求
+      })
+      this.from = ''
+      this.newOrderObj = null
+      if (this.downOrderType === 1 && type === 'print') {
+        const orderList = this.receive.map(item => {
+          return {
+            downOrderType: this.downOrderType,
+            schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType,
+            pickupOptionDateType: this.pickupOptionDateType
+          }
+        })
+        this.printData = [...orderList]
+        this.isGetMail = false
+        this.isBatchPrint = orderList && orderList.length > 1
+        if (this.isBatchPrint || this.downOrderType === 1) {
+          this.selectIncrement = []
+        }
+        this.isRepeat = false
+        this.isCourier = false
+        this.btnList = [
+          {
+            name: '立即打印',
+            event: 'print',
+            active: true
+          }
+        ]
+        this.setData({
+          submitResult: [],
+          canSubmit: false,
+          receive: [
+            {
+              goodsType: '生活用品',
+              packageCount: 1,
+              weight: 1,
+              remark: ''
+            }
+          ]
+        })
+        this.from = 'newOrder'
+        this.newOrderObj = {
+          senderInfo,
+          recInfoList,
+          downOrderType: this.downOrderType,
+          schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType,
+          pickupOptionDateType: this.pickupOptionDateType
+        }
+        this.printPopVisible = true
+        return
+      }
+      uni.showLoading({
+        title: '保存订单',
+        mask: true
+      })
+      // 发起新增订单请求
       const res = await addOrderMiniNew({
         senderInfo: JSON.stringify(senderInfo),
         recInfoList: JSON.stringify(recInfoList),
@@ -2478,6 +2565,7 @@ export default {
                 // }
                 return
               }
+              this.getWalletRegisterQuery()
               this.setData(
                 {
                   submitResult: [],
@@ -2642,10 +2730,10 @@ export default {
       if (!loginRes) {
         return
       }
-      if (this.downOrderType === 1) {
-        const isValid = await this.validFreightMoney()
-        if (!isValid) return
-      }
+      // if (this.downOrderType === 1) {
+      //   const isValid = await this.validFreightMoney()
+      //   if (!isValid) return
+      // }
       // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
 
       const title = this.hobbyText
@@ -3326,25 +3414,41 @@ export default {
   }
 }
 .order-type-col {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   width: 650rpx;
   margin: 0 0 20rpx 0;
-  padding: 20rpx 30rpx 50rpx;
+  padding: 20rpx 30rpx 20rpx;
   border-radius: 20rpx;
   background: #ffffff;
   position: relative;
+  .operation-model {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wallet-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20rpx;
+    .wallet-money {
+      font-size: 24rpx;
+      color: #5c626c;
+    }
+    .go-recharge-btn {
+      font-size: 24rpx;
+      color: #006aff;
+    }
+  }
   .label {
     color: #333;
     font-size: 28rpx;
   }
   .tips {
-    position: absolute;
-    bottom: 10rpx;
-    left: 22rpx;
     color: #ff9900;
     font-size: 22rpx;
+    padding-top: 24rpx;
+    padding-bottom: 20rpx;
+    border-bottom: 1rpx solid #ebeced;
   }
 }
 .btn-list {
@@ -3472,7 +3576,7 @@ export default {
       padding-left: 12rpx;
       font-size: 28rpx;
       font-weight: 500;
-      color: #999999;
+      color: #0659ee;
     }
     .add-receive-mul-text {
       padding-left: 12rpx;
@@ -3767,6 +3871,10 @@ export default {
   align-items: center;
   margin-right: 20rpx;
   padding: 0 20rpx;
+  &.youhuiji {
+    width: 300rpx;
+    border-radius: 44px;
+  }
   &.disable {
     opacity: 0.5;
     background-color: #ffffff !important;
@@ -3784,6 +3892,10 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  &.youhuiji {
+    width: 327rpx;
+    border-radius: 44px;
+  }
 }
 
 .submit-bar .disable {

@@ -229,7 +229,8 @@ import {
   cloudPrintApi,
   cloudPrintRePrintApi,
   checkPrintOrderMini,
-  queryLatestEleNoForPrintApi
+  queryLatestEleNoForPrintApi,
+  addOrderMiniNew
 } from '@/api/print/print'
 import { queryActivityIncrementApi } from '@/api/activity/index'
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
@@ -294,6 +295,14 @@ export default {
     isSafeArea: {
       type: Boolean,
       default: true
+    },
+    from: {
+      type: String,
+      default: ''
+    },
+    newOrderObj: {
+      type: Object,
+      default: () => null
     }
   },
   data() {
@@ -1290,12 +1299,35 @@ export default {
       //   title: '打印中...',
       //   mask: true
       // })
-      const orderIds = this.printData.map(item => {
+      let allData = [...this.printData]
+      console.log('this.from===>', this.from)
+      console.log('this.newOrderObj===>', this.newOrderObj)
+      if (this.from === 'newOrder' && this.newOrderObj) {
+        // 发起新增订单请求
+        const saveRes = await addOrderMiniNew({
+          senderInfo: JSON.stringify(this.newOrderObj.senderInfo),
+          recInfoList: JSON.stringify(this.newOrderObj.recInfoList),
+          downOrderType: this.newOrderObj.downOrderType,
+          schedulePickUpTimeRangeType: this.newOrderObj.schedulePickUpTimeRangeType,
+          pickupOptionDateType: this.newOrderObj.pickupOptionDateType
+        })
+        if (saveRes.status) {
+          allData = saveRes.result || []
+        } else {
+          uni.hideLoading({ noConflict: true })
+          uni.showToast({
+            title: saveRes.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      }
+      const orderIds = allData.map(item => {
         return item.kdgjOrderId
       })
-      const shopIds = this.printData.map(item => {
-        return item.shopId
-      })
+      // const shopIds = allData.map(item => {
+      //   return item.shopId
+      // })
       const privacyList = this.privateList
         .filter(item => {
           return item.checked

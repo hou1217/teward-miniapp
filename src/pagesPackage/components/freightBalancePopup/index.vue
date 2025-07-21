@@ -3,7 +3,9 @@
     <view class="container">
       <view class="content">
         <view class="title">“优惠寄运费”余额不足</view>
-        <view class="subTitle">钱包“优惠寄运费”余额充足才可打单发货<br />当前余额 <span>¥0.02</span></view>
+        <view class="subTitle"
+          >钱包“优惠寄运费”余额充足才可打单发货<br />当前余额 <text class="money-text">¥{{ money }}</text></view
+        >
       </view>
 
       <view class="actionView">
@@ -59,7 +61,7 @@ export default {
     background-color: #fff;
     border-radius: 20rpx;
     .content {
-      padding: 40rpx 48rpx;
+      padding: 40rpx 32rpx;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -69,12 +71,17 @@ export default {
       .title {
         color: #1f2835;
         font-size: 36rpx;
-        font-weight: 500;
+        font-weight: 600;
       }
       .subTitle {
         color: #1f2835;
         font-size: 30rpx;
+        font-weight: 600;
         margin-top: 30rpx;
+        .money-text {
+          color: #eb2a33;
+          padding-left: 8rpx;
+        }
       }
     }
   }
@@ -92,6 +99,7 @@ export default {
     }
     .blueTxt {
       color: #006aff;
+      font-weight: 600;
     }
     .warn-tip {
       font-size: 24rpx;
