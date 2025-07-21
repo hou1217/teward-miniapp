@@ -1435,6 +1435,11 @@ export const getPriceSetting = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getPriceSetting`, { data: params }, '1')
 } // 提醒业务员设置报价接口
 
+// 优惠寄预估运费
+export const getPriceApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/headquartersDiscountOrder/getPrice`, { data: params }, '1')
+}
+
 export const setPriceRemind = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/setPriceRemind`, { data: params }, '1')
 } // ------------------------------------------------- 对账单 end -----------------------------------------------------------
