@@ -642,6 +642,7 @@ export default {
           that.openDialog(res.statusCode, item, true, res.message)
         }
       } catch (error) {
+        console.log('-----error123:', error)
         showTip('网络异常，请稍后重试')
       }
     },
@@ -726,7 +727,7 @@ export default {
         return false
       }
       const contractSubjectLists = mulPayPrice.map(item => item.contractSubjectList || [])
-      const isAllSameElements = this.areAllSubarraysEqual(contractSubjectLists)
+      const isAllSameElements = this.areAllSubArraysEqual(contractSubjectLists)
       return isAllSameElements
     },
     // 深度比较两个对象是否相同（顺序无关）
@@ -738,15 +739,17 @@ export default {
     },
     // 检查两个子数组是否相同（顺序无关）
     areSubArraysEqual(subArr1, subArr2) {
+      const that = this
       if (subArr1.length !== subArr2.length) return false
       // 检查 subArr1 的每个对象是否能在 subArr2 中找到
-      return subArr1.every(obj1 => subArr2.some(obj2 => deepEqualObjects(obj1, obj2)))
+      return subArr1.every(obj1 => subArr2.some(obj2 => that.deepEqualObjects(obj1, obj2)))
     },
     // 检查所有子数组是否相同
     areAllSubArraysEqual(arr) {
+      const that = this
       if (arr.length <= 1) return true
       const first = arr[0]
-      return arr.every(subArr => areSubArraysEqual(subArr, first))
+      return arr.every(subArr => that.areSubArraysEqual(subArr, first))
     },
     // 获取报价
     getPrice(sheet) {
