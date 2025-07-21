@@ -24,6 +24,7 @@
       @detail="detailEvent"
       @refresh="refreshEvent"
       @face="faceEvent"
+      @showNoBillCodeModifyTime="showNoBillCodeModifyTime"
       @openEface="openEfaceEvent"
       @sureOrder="sureOrder"
     ></print>
@@ -344,7 +345,9 @@ export default {
       this.handlePickupTimeOutType(e)
     },
     confirmModify() {
-      this.printPopVisible = true
+      if (this.modifySource !== 'noBillCodeModifyTime') {
+        this.printPopVisible = true
+      }
     },
     getOrderOutPickUpStatus(orderInfo) {
       return new Promise((resolve, reject) => {
@@ -437,7 +440,18 @@ export default {
         isEmpty: e.detail
       })
     },
-
+    // 更改定时取上门时间
+    showNoBillCodeModifyTime(e) {
+      if (e.data && e.data.length > 0) {
+        this.printData = e.data
+        this.modifySource = 'noBillCodeModifyTime'
+        console.log('-----showNoBillCodeModifyTime:', this.printData[0])
+        this.orderInfo = this.printData[0]
+        this.$nextTick(() => {
+          this.timePickerVisible = true
+        })
+      }
+    },
     // 弹出电子面单账户
     openEfaceEvent(e) {
       console.log(e, 'openEfaceEvent-e')

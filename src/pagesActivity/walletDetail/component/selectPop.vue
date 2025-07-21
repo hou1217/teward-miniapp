@@ -85,6 +85,7 @@ export default {
 </script>
 <style scoped lang="scss">
 .courier-list {
+  max-height: 1100rpx;
   .status-item {
     padding: 38rpx 32rpx;
     border-bottom: 1rpx solid #f5f5f6;

@@ -20,11 +20,10 @@
 </template>
 
 <script>
-import imageCropper from '../../../components/imageCropper/image-cropper'
-import { parseAddressByImage, parseAddressByImageNew } from '../../../utils/service.js'
-import { isBlank, validateAddress } from '../../../utils/util.js'
+import imageCropper from '@/my/components/imageCropper/image-cropper'
+import { parseAddressByImage, parseAddressByImageNew } from '@/utils/service.js'
+import { isBlank, validateAddress, showTip } from '@/utils/util.js'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
-import { showTip } from '@/utils/util.js'
 
 export default {
   components: {

@@ -128,13 +128,16 @@
       <view class="space-empty"></view>
       <!-- 底部固定提交栏 -->
       <view class="submit-bar">
-        <view v-if="downOrderType === 2" class="submit-bar-config" @tap="handlePrintConfig">
-          <text>更多操作</text>
-          <image
-            class="image"
-            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a1dc7fff75ec4b039035f35fa73d79d8.png"
-          ></image>
+        <view>
+          <view v-if="downOrderType !== 1" class="submit-bar-config" @tap="handlePrintConfig">
+            <text>更多操作</text>
+            <image
+              class="image"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/a1dc7fff75ec4b039035f35fa73d79d8.png"
+            ></image>
+          </view>
         </view>
+
         <view class="submit-bar-btn">
           <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>
           <view v-else class="disable hobby-btn">{{ hobbyText }}</view>
@@ -3032,8 +3035,8 @@ export default {
           id,
           shopId
         })
-        if (res.status) {
-          const orderInfo = res.result.orderInfo
+        if (res.status && res.result) {
+          const orderInfo = res.result.orderInfo || {}
           orderInfo.shopName = res.result.shopName
           const sendAddress = {
             name: orderInfo.sendMan,
@@ -3051,8 +3054,8 @@ export default {
             city: orderInfo.recCity,
             district: orderInfo.recCounty,
             address: orderInfo.recAddress,
-            goodsType: res.result.goodsInfo[0].title,
-            packageCount: res.result.goodsInfo[0].num,
+            goodsType: res.result.goodsInfo && res.result.goodsInfo.length > 0 ? res.result.goodsInfo[0]?.title : '',
+            packageCount: res.result.goodsInfo && res.result.goodsInfo.length > 0 ? res.result.goodsInfo[0]?.num : '',
             remark: orderInfo.sellerMessage || '',
             weight: orderInfo.weight ? orderInfo.weight / 1000 : 1,
             daishouMoney: orderInfo.collectionMoney || '',

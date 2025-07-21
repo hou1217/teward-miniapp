@@ -21,7 +21,7 @@
             <view class="record-item-top">
               <view class="record-item-name">
                 <view class="record-item-name-header">
-                  <view class="flex-c">{{ item.templateName }} </view>
+                  <view class="flex-c">{{ item.templateName || '' }} </view>
                 </view>
                 <view v-if="item.sendProv" class="adresswrap">
                   寄件地址：{{ item.sendProv }}{{ item.sendCity }}{{ item.sendCountry }}{{ item.sendAddress }}

@@ -62,10 +62,7 @@
 </template>
 
 <script>
-import {
-  getMiniTemplateFields,
-  savaOrUpdateMiniTemplateFields
-} from '@/api/print/print'
+import { getMiniTemplateFields, savaOrUpdateMiniTemplateFields } from '@/api/print/print'
 
 export default {
   data() {
@@ -228,6 +225,7 @@ export default {
     left: 0;
     background-color: #ffffff;
     width: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
     .bottom-list {
       padding: 24rpx 30rpx;
       .bottom-btn {

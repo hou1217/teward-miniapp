@@ -168,6 +168,20 @@
 
         <view v-else class="orderItemOperation">
           <button
+            v-if="grayForHeadquarterIntercept && item.billCode && item.downOrderType === 1"
+            :class="print ? 'hobbyOperationBtn' : 'shareButton'"
+            @tap="createAfterSale(item)"
+          >
+            售后
+          </button>
+          <button
+            class="hobbyOperationBtn"
+            v-if="print && !item.billCode && item.downOrderType === 1 && item.pickupTimeType === 2"
+            @tap="showNoBillCodeModifyTime(item, index)"
+          >
+            更改上门时间
+          </button>
+          <button
             class="hobbyOperationBtn"
             v-if="
               print &&
@@ -193,6 +207,7 @@
                 item.platStatus != '1' &&
                 item.agentStatus !== 1 &&
                 item.agentStatus !== 3 &&
+                item.downOrderType !== 1 &&
                 item.agentStatus !== 10 &&
                 item.platformId !== 'TaoBao'
             "
@@ -389,7 +404,7 @@ export default {
       empty: 'https://fscdn.zto.com/fs1/M03/F8/64/wKhBFV3TgvWAfBTQAAA_DHcZ_gU690.png',
       printImg: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/891c715a07b0473b9ae9e6ee9042ce94.png',
       time: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/0421130d20284639acdea6b254a3c06b.png',
-      circle: '/static/pages/components/images/info_circle.png',
+      circle: '/static/pages/images/info_circle.png',
       isTime: false,
       isPrint: false,
       lists: [],
@@ -631,7 +646,9 @@ export default {
       localIp: '',
       choicePhoneList: [], //已选手机号
       popType: '', //弹框类型
-      yayunAlertText: ''
+      yayunAlertText: '',
+      grayForHeadquarterIntercept:
+        app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
     }
   },
   props: {
@@ -739,6 +756,11 @@ export default {
         } else {
           this.yayunAlertText = ''
         }
+      })
+    },
+    showNoBillCodeModifyTime(item, index) {
+      this.$emit('showNoBillCodeModifyTime', {
+        data: [item]
       })
     },
     showGetEface(item, index) {
@@ -963,7 +985,12 @@ export default {
         url: `/pagesPackage/agentModel/mySupplier/mySupplier`
       })
     },
-
+    //发起售后
+    createAfterSale(item) {
+      uni.navigateTo({
+        url: `${this.$urls.CREATE_AFTER_SALE}?billCode=${item.billCode}`
+      })
+    },
     // 提交给快递员打印
     submitCourierPrint(item) {
       // const plate = []
@@ -1361,7 +1388,7 @@ export default {
           })
           that.setData({
             total: res.result.total,
-            lists: this.lists.concat(array),
+            lists: this.currentPage === 1 ? array : this.lists.concat(array),
             currentTotal: this.currentTotal + array.length,
             loadOver: this.currentTotal + array.length >= res.result.total ? true : false
           })
@@ -2294,8 +2321,8 @@ export default {
     border: 1rpx solid #e5e5e5;
     font-size: 24rpx;
     display: inline-block;
-    padding-left: 30rpx;
-    padding-right: 30rpx;
+    padding-left: 20rpx;
+    padding-right: 20rpx;
     margin-right: 20rpx;
     &::after {
       border: none;
@@ -2693,6 +2720,9 @@ export default {
   padding: 15px 0;
   text-align: center;
   font-size: 15px;
+  &:nth-last-child(1) {
+    border-bottom: none !important;
+  }
 }
 
 .authPrinterTotol {
@@ -2788,6 +2818,9 @@ export default {
   background-color: #fff;
   vertical-align: middle;
   box-sizing: border-box;
+}
+.all_box {
+  padding-left: 40rpx !important;
 }
 
 ._all {
