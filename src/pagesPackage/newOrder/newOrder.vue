@@ -348,7 +348,7 @@
 // import iPopup from '@/components/popup/index'
 import dayjs from 'dayjs'
 import { mapMutations } from 'vuex'
-import printPop from '@/components/print-pop/print-pop'
+import printPop from '../components/print-pop/print-pop'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import iIcon from '@/components/icon/index'
 import iAddressCard from '../components/addressCard/index'

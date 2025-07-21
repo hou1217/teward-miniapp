@@ -1709,7 +1709,7 @@ export default {
               }
               const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               if (errMsgList && errMsgList.length > 0) {
-                params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条，预充运费余额不足`
+                params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条，优惠寄运费不足`
                 params.showCancel = true
                 params.cancelText = '取消'
                 params.cancelColor = '#333333'
