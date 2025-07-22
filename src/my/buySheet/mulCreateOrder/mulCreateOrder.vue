@@ -334,6 +334,7 @@ import settlementModeConfirm from '@/components/buysheet/settlementModeConfirm/s
 import { showTip, debounce } from '@/utils/util'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { wxLogin } from '@/utils/service'
+import { dto } from '@/utils/userDto.js'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import {
   toAppPay,
@@ -1616,6 +1617,10 @@ export default {
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
         params.authCode = res.authCode
+        const xToken = dto?.getUserDto?.xToken
+        if (xToken) {
+          params.orderUserToken = xToken
+        }
         const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
         if (walletRes.result) {
           this.authCode = res.authCode
