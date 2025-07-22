@@ -1,5 +1,6 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { wxLogin } from '@/utils/service'
+import { dto } from '@/utils/userDto.js'
 import { getAlipayWalletValidateContractSubjectApi, toAppPay } from '@/api/buySheet/buySheet'
 
 export const alipayPay = {
@@ -21,6 +22,10 @@ export const alipayPay = {
         wxLogin()
           .then(async res => {
             params.authCode = res.authCode
+            const xToken = dto?.getUserDto?.xToken
+            if (xToken) {
+              params.orderUserToken = xToken
+            }
             const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
             if (walletRes.result) {
               const checked = await that.walletCheck(walletRes)
