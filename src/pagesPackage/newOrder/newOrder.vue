@@ -2615,6 +2615,7 @@ export default {
 
               return
             }
+            this.getWalletRegisterQuery()
           }
           uni.hideLoading({ noConflict: true })
           this.setData(
