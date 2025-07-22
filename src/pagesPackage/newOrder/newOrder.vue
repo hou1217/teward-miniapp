@@ -444,6 +444,7 @@ export default {
   mixins: [safeStateMixin],
   data() {
     return {
+      options: {},
       from: '',
       newOrderObj: null,
       newSenderVisible: false,
@@ -640,65 +641,9 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  async onLoad(options) {
-    if (!app.globalData.store.getters.mobile) {
-      return
-    }
-    await this.getDiscountBillActivity()
-    this.getCustomerUserInfoQuery()
-    this.getEfaceList()
-    this.queryEaccountBindGuide()
-    console.log('options===>', options)
-    if (options.info) {
-      // 打印详情页面点击再寄一单进入该页面
-      const info = JSON.parse(options.info) // 订单唯一标识符
-
-      const id = info.id // 订单所在店铺的唯一标识符
-
-      const shopId = info.shopId
-      this.getOrderInfo(id, shopId)
-    } else {
-      // 上次用户使用的蓝牙打印机信息
-      app.globalData.store.dispatch('setState', {
-        userLastPrinter: uni.getStorageSync('userLastPrinter')
-      }) // 获取寄件模块用户设置
-
-      getEorderSetting({}).then(res => {
-        if (res.status) {
-          // 打印设置各个功能的状态动态改变之前的打印设置功能是否能继续使用
-          const settingStateObj = {
-            下单并打印: res.result.bindEorder,
-            提交给快递员打印: res.result.bindStaff,
-            提交给供货商: res.result.bindSupplier
-          }
-          this.setData({
-            hobbyText: settingStateObj[this.hobbyText] ? this.hobbyText : '下单并打印',
-            settingState: res.result
-          })
-        }
-      }) // 获取用户上次打印偏好设置
-
-      const orderData = uni.getStorageSync('orderData')
-
-      if (orderData.send) {
-        this.setData(
-          {
-            send: orderData.send,
-            receive: orderData.receive
-          },
-          () => {
-            this.setData({
-              canSubmit: this.validateOrderInfo()
-            })
-            this.canSupportTwoHourOrder()
-          }
-        )
-      } else {
-        // 获取默认寄件人
-        this.getDefaultSendAddress()
-      }
-      this.getSenderAddressMatch()
-    }
+  onLoad(options) {
+    this.options = options
+    this.refreshOnLoad()
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -756,6 +701,66 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    async refreshOnLoad() {
+      if (!app.globalData.store.getters.mobile) {
+        return
+      }
+      await this.getDiscountBillActivity()
+      this.getCustomerUserInfoQuery()
+      this.getEfaceList()
+      this.queryEaccountBindGuide()
+      console.log('options===>', this.options)
+      if (this.options.info) {
+        // 打印详情页面点击再寄一单进入该页面
+        const info = JSON.parse(this.options.info) // 订单唯一标识符
+
+        const id = info.id // 订单所在店铺的唯一标识符
+
+        const shopId = info.shopId
+        this.getOrderInfo(id, shopId)
+      } else {
+        // 上次用户使用的蓝牙打印机信息
+        app.globalData.store.dispatch('setState', {
+          userLastPrinter: uni.getStorageSync('userLastPrinter')
+        }) // 获取寄件模块用户设置
+
+        getEorderSetting({}).then(res => {
+          if (res.status) {
+            // 打印设置各个功能的状态动态改变之前的打印设置功能是否能继续使用
+            const settingStateObj = {
+              下单并打印: res.result.bindEorder,
+              提交给快递员打印: res.result.bindStaff,
+              提交给供货商: res.result.bindSupplier
+            }
+            this.setData({
+              hobbyText: settingStateObj[this.hobbyText] ? this.hobbyText : '下单并打印',
+              settingState: res.result
+            })
+          }
+        }) // 获取用户上次打印偏好设置
+
+        const orderData = uni.getStorageSync('orderData')
+
+        if (orderData.send) {
+          this.setData(
+            {
+              send: orderData.send,
+              receive: orderData.receive
+            },
+            () => {
+              this.setData({
+                canSubmit: this.validateOrderInfo()
+              })
+              this.canSupportTwoHourOrder()
+            }
+          )
+        } else {
+          // 获取默认寄件人
+          this.getDefaultSendAddress()
+        }
+        this.getSenderAddressMatch()
+      }
+    },
     getWalletRegisterQuery() {
       walletRegisterQueryApi({}).then(res => {
         if (res.status) {
@@ -844,7 +849,11 @@ export default {
         this.defaultTime && this.defaultTime.length > 1 ? this.defaultTime[1].split('-')[1] : ''
       this.timePickerVisible = true
     },
-    choiceOrderType(index) {
+    async choiceOrderType(index) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
+        return
+      }
       if (this.downOrderType === index) return
       if (!this.inDiscountBillActivity && index === 1) {
         uni.navigateTo({
@@ -1123,7 +1132,11 @@ export default {
     /**
      * 跳转到编辑寄件人信息页面
      */
-    toEditSendInfo() {
+    async toEditSendInfo() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
+        return
+      }
       console.log(this.send)
       this.closeNewSender()
       uni.navigateTo({
@@ -3202,8 +3215,12 @@ export default {
     /**
      * 跳转到编辑收件人信息页面
      */
-    toEditReceiveInfo(e) {
+    async toEditReceiveInfo(e) {
       this.closeNewSender()
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
+        return
+      }
       const index = e.index
       uni.navigateTo({
         url: `/pagesActivity/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
