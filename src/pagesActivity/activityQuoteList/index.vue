@@ -2,7 +2,9 @@
   <view class="activityQuoteList">
     <view class="warnTip"
       ><p>根据您每日同一地址+取件类型产生的寄件数量（以当天业务员实际揽收的包裹数量为准），匹配对应单量梯队价格</p>
-      <p>首重、续重均为1公斤</p></view
+      <p>
+        以下报价为首重1KG，续重0.5KG。计费重量进位规则：首重不足1KG，按1KG计算；续重以0.5KG为计费单位，不足0.5KG，按0.5KG计算
+      </p></view
     >
     <view :class="['page-container', !inDiscountBillActivity && 'paddingBottom']">
       <view class="headerwap">
@@ -138,7 +140,6 @@ export default {
       showBtn: true,
       popupVisible: false,
       number: '',
-      hotList: [],
       resultList: [],
       address: '',
       selectIndex: '',
