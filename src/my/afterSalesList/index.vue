@@ -161,6 +161,7 @@ import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const formatsd = 'YYYY-MM-DD'
+const app = getApp()
 export default {
   components: {
     PrivacyPop,
@@ -303,18 +304,18 @@ export default {
         this.search = options.search
       }
       if (options.from === 'afterSales') {
-        getApp().globalData.zcatTrack('微信群聊--售后列表--我发起的')
+        app.globalData.zcatTrack('微信群聊--售后列表--我发起的')
       }
       if (options.from === 'workList') {
         if (options.groupId) {
-          getApp().globalData.zcatTrack('微信群聊--工单列表--我发起的')
+          app.globalData.zcatTrack('微信群聊--工单列表--我发起的')
         } else {
-          getApp().globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--全部')
+          app.globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--全部')
         }
       }
       if (options.type) {
         if (options.type === 'finish') {
-          getApp().globalData.zcatTrack('微信群聊--完结工单--我发起的')
+          app.globalData.zcatTrack('微信群聊--完结工单--我发起的')
           const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
           afterSalesStatus.forEach(item => {
             if (['third_finished'].includes(item.enumKey)) {
@@ -335,7 +336,7 @@ export default {
           this.btnText = obj.text
           this.range = JSON.parse(JSON.stringify(obj.date))
         } else if (options.type === 'third_finish') {
-          getApp().globalData.zcatTrack('微信群聊--完结工单--全部')
+          app.globalData.zcatTrack('微信群聊--完结工单--全部')
           const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
           afterSalesStatus.forEach(item => {
             if (['third_finished'].includes(item.enumKey)) {
@@ -353,7 +354,7 @@ export default {
           this.channelType = null
           this.channelName = '全部'
         } else if (options.type === 'third_processing') {
-          getApp().globalData.zcatTrack('微信群聊--处理中工单--全部')
+          app.globalData.zcatTrack('微信群聊--处理中工单--全部')
           const afterSalesStatus = JSON.parse(JSON.stringify(this.afterSalesStatus))
           afterSalesStatus.forEach(item => {
             if (['third_processing'].includes(item.enumKey)) {
@@ -371,7 +372,7 @@ export default {
           this.channelType = null
           this.channelName = '全部'
         } else if (options.type === 'intercept') {
-          getApp().globalData.zcatTrack('微信群聊--工单列表--拦截工单')
+          app.globalData.zcatTrack('微信群聊--工单列表--拦截工单')
           this.afterSalesTypeName = '退回、改地址/电话'
           const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
           salesTypes.forEach(item => {
@@ -386,7 +387,7 @@ export default {
           this.channelName = '全部'
         } else if (options.type === 'claim') {
           console.log('----afterSalesList-options22:', options)
-          getApp().globalData.zcatTrack('微信群聊--工单列表--理赔工单')
+          app.globalData.zcatTrack('微信群聊--工单列表--理赔工单')
           this.afterSalesTypeName = '破损短少丢失'
           const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
           salesTypes.forEach(item => {
@@ -413,7 +414,7 @@ export default {
           this.btnText = obj.text
           this.range = JSON.parse(JSON.stringify(obj.date))
         } else if (options.type === 'other') {
-          getApp().globalData.zcatTrack('微信群聊--工单列表--其它工单')
+          app.globalData.zcatTrack('微信群聊--工单列表--其它工单')
           this.afterSalesTypeName = '催件、查重量、签收未收到、签收证明、派件上门、获取取件码'
           const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
           salesTypes.forEach(item => {
@@ -437,7 +438,7 @@ export default {
           this.channelName = '全部'
         }
       } else if (options.scene === 'checkGoodsWight') {
-        getApp().globalData.zcatTrack('工单列表', '查重截图工单')
+        app.globalData.zcatTrack('工单列表', '查重截图工单')
         this.afterSalesTypeName = '查重量'
 
         const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
@@ -1023,9 +1024,9 @@ export default {
     },
     // 查重截图预览
     onWeightPicClick(row) {
-      getApp().globalData.zcatTrack('工单列表', '查重截图')
+      app.globalData.zcatTrack('工单列表', '查重截图')
       if (row.goodsWightPicStatus === 2) {
-        getApp().globalData.zcatTrack('工单列表', '查重截图置灰')
+        app.globalData.zcatTrack('工单列表', '查重截图置灰')
         showTip(row.goodsWeightPicStatusDesc || '系统繁忙，请稍后重试', '', 2000)
         return
       }
@@ -1069,7 +1070,7 @@ export default {
             if (result) {
               const { goodsWeightPicUrl, goodsWightPicStatus, goodsWeightPicStatusDesc } = result
               if (goodsWightPicStatus === 1) {
-                getApp().globalData.zcatTrack('工单列表', '查重截图展示')
+                app.globalData.zcatTrack('工单列表', '查重截图展示')
                 clearInterval(that.timeId)
                 that.timeId = null
                 that.clockTime = 0
