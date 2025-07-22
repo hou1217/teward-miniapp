@@ -52,14 +52,8 @@
     </view>
     <!-- 去下单弹窗 -->
 
-    <zto-dialog
-      ref="dialogOrderGuide"
-      :maskClick="true"
-      :isShowTitle="false"
-      :btnList="btnList"
-      @confirm="confirmOrderGuide"
-    >
-      <view slot="content" class="info">
+    <zto-dialog ref="dialogOrderGuide" :maskClick="true" :isShowTitle="false" @confirm="confirmOrderGuide">
+      <view slot="other" class="info">
         <order-guide></order-guide>
       </view>
     </zto-dialog>
@@ -306,7 +300,6 @@ export default {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       .bill-ic {
         width: 36rpx;
         height: 36rpx;
@@ -388,7 +381,8 @@ export default {
     .guidewrap {
       background: #fff !important;
       border-image: none !important;
-      padding: 0 !important;
+      padding: 30rpx 32rpx 42rpx 32rpx;
+      text-align: center;
     }
   }
 }

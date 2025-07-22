@@ -152,7 +152,6 @@ export const invokeAuthenticate = (url, params, version) => {
       clientsource: 'alipay'
       // #endif
     }
-    console.log('params.header  ===>', params.header)
     if (env.env === 'test') {
       params.header['x-dubbo-tag'] = ENV_CONFIG.TAG
     } else if (env.env === 'test3') {
@@ -218,7 +217,6 @@ export const invokeAuthenticateMore = (url, params, version) => {
       clientsource: 'alipay'
       // #endif
     }
-    console.log('params.header===>', params.header)
     if (env.env === 'test') {
       params.header['x-dubbo-tag'] = ENV_CONFIG.TAG
     } else if (env.env === 'test3') {
