@@ -78,7 +78,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list @cancel="onCancelGoodsCheck"></verify-product-list>
+          <verify-product-list :expend="showOrderModal" @cancel="onCancelGoodsCheck"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -87,8 +87,8 @@
               >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
             >
             <view class="flexRowCenter">
-              <switch checked class="switch-view" color="#006AFF"/>
-              <text>自动商品验货</text>
+              <switch :checked="goodCheckSwitch" class="switch-view" color="#006AFF"/>
+              <text class="scan-text">自动商品验货</text>
               <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1b1d792a16264488a64699290f7bd6eb.png" class="que-ic"/>
             </view>
             <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text>
@@ -121,6 +121,7 @@
                 :item="item"
                 :curPlatform="curPlatform"
                 :showOperatBtn="showOperatBtn"
+                :goodCheckSwitch="goodCheckSwitch"
                 @onChecked="onCheckboxChange"
                 @onClickRefund="onClickRefund"
                 @onClickReject="onClickReject"
@@ -317,14 +318,14 @@ export default {
       bottom: '128rpx',
       goods: {},
       list: [],
-      allList: [],
+      allList: [{}],
       rejectList: [], // 拒绝列表
       refundList: [], // 同意列表
       remarkList: [], // 备注列表
       touchStartY: 0, // 触摸起始Y坐标
-      drawerPosition: 0, // 当前抽屉位置（0=收起状态，1=展开状态）
+    
       translateY: `${HIDE_HEIGHT}vh`, // 当前Y轴位移
-      drawerHeight: HIDE_HEIGHT, // 抽屉高度，单位vh
+     
       qrUrl: '',
       scanUser: '',
       startY: '',
@@ -333,7 +334,8 @@ export default {
       defaultLimit: 50,
       isFirstLoad: true,
       isGoodChecking: true, // 是否校验商品
-      scanType: 1
+      scanType: 1,
+      goodCheckSwitch: false
     }
   },
   computed: {
@@ -839,17 +841,7 @@ export default {
     handleEnd(scene) {
       console.log('播放结束:', scene)
     },
-    expandModal() {
-      this.translateY = '0vh'
-      this.drawerPosition = 1
-      this.drawerHeight = this.SHOW_HEIGHT
-    },
-    closeModal() {
-      // 下拉超过阈值，回到半屏状态
-      this.translateY = `${this.HIDE_HEIGHT}vh`
-      this.drawerPosition = 0
-      this.drawerHeight = this.HIDE_HEIGHT
-    },
+   
 
     // 全选/反选方法
     onCheckedAll() {
@@ -987,7 +979,7 @@ export default {
       return true
     },
     async onScanCode(e) {
-      console.log(this.stopScan, this.drawerPosition, this.isLogin, '===')
+      console.log(this.stopScan, this.isLogin, '===')
       if (!this.isLogin) {
         const isLogin = await this.$handleUserLogin(false)
         if (!isLogin) return
@@ -1006,6 +998,7 @@ export default {
       try {
         // 获取扫描结果
         const code = e.detail.result
+        console.log(code,"扫码值========")
         if (this.isGoodChecking) {
           this.onCheckGoods(code)
         } else {
@@ -1279,13 +1272,16 @@ export default {
     color: #1f2835;
   }
   .switch-view {
-    transform:scale(0.55)
+    transform:scale(0.55);
+    margin-right: -26rpx;
+    margin-top: 8rpx
   }
-         
+     
   
   .que-ic {
     width: 28rpx;
     height: 28rpx;
+    margin-left: 8rpx;
   }
   .scan-tip {
     font-size: 24rpx;

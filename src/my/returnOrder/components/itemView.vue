@@ -80,6 +80,10 @@
         </view>
       </view>
     </view>
+    <img
+      src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:cd6f3217f5c141bbb8246c7aa8e408c3.png"
+      class="hasChecked"
+    />
   </view>
 </template>
 <script>
@@ -104,6 +108,10 @@ export default {
       default: ''
     },
     showOperatBtn: {
+      type: Boolean,
+      default: false
+    },
+    goodCheckSwitch: {
       type: Boolean,
       default: false
     }
@@ -161,6 +169,15 @@ export default {
   border-radius: 24rpx;
   padding: 16rpx 24rpx;
   margin: 0 20rpx 16rpx 20rpx;
+  position: relative;
+
+  .hasChecked {
+    width: 112rpx;
+    height: 112rpx;
+    position: absolute;
+    top: 16rpx;
+    right: 24rpx;
+  }
 
   .card-header {
     display: flex;
