@@ -345,6 +345,7 @@
       :isSafeArea="true"
       @close="closePrintPop"
       @refreshIncrement="refreshIncrement"
+      @clearRecieveInfo="clearReceiveInfo"
     ></print-pop>
 
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
@@ -2324,7 +2325,18 @@ export default {
         uni.hideLoading()
       }
     },
-
+    clearReceiveInfo() {
+      this.submitResult = []
+      this.canSubmit = false
+      this.receive = [
+        {
+          goodsType: '生活用品',
+          packageCount: 1,
+          weight: 1,
+          remark: ''
+        }
+      ]
+    },
     // 保存订单
     async saveOrder(type, cancelTakeCode = false) {
       const loginResult = await this.$handleUserLogin()
@@ -2401,12 +2413,36 @@ export default {
       })
       this.from = ''
       this.newOrderObj = null
-      if (this.downOrderType === 1 && type === 'print') {
-        const orderList = this.receive.map(item => {
+      if (type === 'print') {
+        console.log(this.receive)
+        const orderList = recInfoList.map(item => {
+          const orderIncrementInfos = []
+          if (item.collectionMoney) {
+            orderIncrementInfos.push({
+              incrementName: '代收货款',
+              incrementType: '12',
+              incrementValue: item.collectionMoney
+            })
+          }
+          if (item.freightMoney) {
+            orderIncrementInfos.push({
+              incrementName: '保价',
+              incrementType: '14',
+              incrementValue: item.freightMoney
+            })
+          }
+          if (item.topayMoney) {
+            orderIncrementInfos.push({
+              incrementName: '到付',
+              incrementType: '13',
+              incrementValue: item.topayMoney
+            })
+          }
           return {
             downOrderType: this.downOrderType,
             schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType,
-            pickupOptionDateType: this.pickupOptionDateType
+            pickupOptionDateType: this.pickupOptionDateType,
+            orderIncrementInfos
           }
         })
         this.printData = [...orderList]
@@ -2424,18 +2460,6 @@ export default {
             active: true
           }
         ]
-        this.setData({
-          submitResult: [],
-          canSubmit: false,
-          receive: [
-            {
-              goodsType: '生活用品',
-              packageCount: 1,
-              weight: 1,
-              remark: ''
-            }
-          ]
-        })
         this.from = 'newOrder'
         this.newOrderObj = {
           senderInfo,

@@ -1696,7 +1696,7 @@ export default {
 
             // printSuccess = Number(orderIds.length) - Number(errorCount)
             if (errMsg) {
-              errMsg = `\n原因:${errMsg}`
+              errMsg = `\r\n原因:${errMsg}`
             }
             msg = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条${errMsg}`
           }
@@ -1741,10 +1741,10 @@ export default {
               }
               const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               if (errMsgList && errMsgList.length > 0) {
-                params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条，优惠寄运费不足`
+                params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条\r\n优惠寄运费不足`
                 params.showCancel = true
                 params.cancelText = '取消'
-                params.cancelColor = '#333333'
+                params.cancelColor = '#999DA3'
                 params.confirmText = '去充值'
 
                 params.success = modalRes => {
@@ -1763,7 +1763,7 @@ export default {
                 content: msg,
                 cancelText: '失败订单',
                 confirmText: errMsgList && errMsgList.length > 0 ? '去充值' : '成功订单',
-                cancelColor: '#333333',
+                cancelColor: '#999DA3',
                 confirmColor: '#0659EE',
                 success: res => {
                   uni.hideLoading()
@@ -1793,6 +1793,7 @@ export default {
             })
             this.close()
             this.$emit('refresh')
+            this.$emit('clearRecieveInfo')
           } // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
 
           if (!app.globalData.store.getters.keepAlived) {
