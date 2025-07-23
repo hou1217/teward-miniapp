@@ -1526,8 +1526,6 @@ export default {
           that.paySwitch = true
           showTip(payRes.message, '', 2000)
         }
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
-        that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
@@ -1582,8 +1580,6 @@ export default {
         uni.hideLoading({
           noConflict: true
         })
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
-        that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
@@ -1694,8 +1690,6 @@ export default {
           uni.hideLoading()
           showTip(payRes.message, '', 2000)
         }
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
-        that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
