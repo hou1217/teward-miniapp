@@ -200,6 +200,7 @@
           </button>
           <button
             class="hobbyOperationBtn"
+            v-show="item.downOrderType !== 1"
             v-else-if="
               print &&
                 item.platStatus !== '0' &&
@@ -278,8 +279,8 @@
       </view>
 
       <view v-if="showSubmitCourier === '1'">
-        <button class="btn240" type="default" v-if="!printAll">提交给快递员</button>
-        <button class="btn240" type="primary" v-if="printAll" @tap="submitCourierPrint('')">提交给快递员</button>
+        <button class="btn240" type="default" v-if="!printAll" v-show="item.downOrderType !== 1">提交给快递员</button>
+        <button class="btn240" type="primary" v-if="printAll" @tap="submitCourierPrint('')" v-show="item.downOrderType !== 1">提交给快递员</button>
       </view>
 
       <view v-if="showSubmitCourier === '0'">
@@ -288,8 +289,8 @@
       </view>
 
       <view v-if="showSubmitCourier === '3'">
-        <button class="btn240" type="default" v-if="!printAll && !isShopVersionOrder">提交给供货商</button>
-        <button class="btn240" type="primary" v-if="printAll && !isShopVersionOrder" @tap="handleSupplierPrintOrder">
+        <button class="btn240" type="default" v-if="!printAll && !isShopVersionOrder" v-show="item.downOrderType !== 1">提交给供货商</button>
+        <button class="btn240" type="primary" v-if="printAll && !isShopVersionOrder" v-show="item.downOrderType !== 1" @tap="handleSupplierPrintOrder">
           提交给供货商
         </button>
       </view>
@@ -310,8 +311,8 @@
     >
       <view class="PrinterTotol">
         <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
-        <text class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
-        <text class="PrinterTotolText" v-if="!isShopVersionOrder" @tap="submitSupplierHobbySet">提交给供货商</text>
+        <text class="PrinterTotolText" @tap="submitToCourier" v-show="item.downOrderType !== 1">提交给快递员</text>
+        <text class="PrinterTotolText" v-if="!isShopVersionOrder" @tap="submitSupplierHobbySet" v-show="item.downOrderType !== 1">提交给供货商</text>
         <text v-if="canBatchPreBill" class="PrinterTotolText" @tap="submitBillCode">获取面单</text>
       </view>
       <view class="PrinterTotol"><text class="PrinterTotolText" @tap.stop.prevent="closeHobby">取消</text></view>
@@ -1751,16 +1752,16 @@ export default {
   height: 700rpx;
 }
 .tips-other {
-  font-size: 24rpx !important;
+  font-size: 22rpx !important;
   font-weight: 400 !important;
   color: #f5242d !important;
-  line-height: 30rpx !important;
+  line-height: 37rpx !important;
   margin-top: 10rpx !important;
   background: #fdeaeb !important;
   border: 1rpx solid;
   border-image: linear-gradient(180deg, #ffffff 0%, #ffffff 100%) 1;
   padding: 12rpx 20rpx;
-  border-radius: 12rpx;
+  border-radius: 16rpx;
 }
 @media only screen and (min-width: 700px) {
   .scroll-class {

@@ -24,7 +24,7 @@
         </view>
       </view>
       <!-- 内容 可自定义插槽内容 -->
-      <view class="content" :class="{ 'content-other': !isShowTitle && !isShowIcon }">
+      <view v-if="content || $slots.content" class="content" :class="{ 'content-other': !isShowTitle && !isShowIcon }">
         <view v-if="content" class="text" :style="{ 'text-align': contPosition }">{{ content }}</view>
         <slot v-else name="content" :style="{ 'text-align': contPosition }"></slot>
       </view>
