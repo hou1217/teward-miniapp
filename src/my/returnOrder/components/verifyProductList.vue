@@ -89,12 +89,20 @@ export default {
     onDefNumChange(num, index) {
       this.goodList[index].defNum = num
     },
+    emitStopScan(status) {
+      this.$emit('stopScan', status)
+    },
     onfinish() {
       const validNull = this.goodList.every(item => item.goodNum == 0)
       if (validNull) {
         uni.showToast({
           title: '数入'
         })
+        return
+      }
+      try {
+      } finally {
+        this.emitStopScan(false)
       }
     }
   }

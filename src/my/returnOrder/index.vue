@@ -78,7 +78,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list :expend="showOrderModal" @cancel="onCancelGoodsCheck"></verify-product-list>
+          <verify-product-list :expend="showOrderModal" @cancel="onCancelGoodsCheck" @stopScan="onStopScan"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -335,7 +335,8 @@ export default {
       isFirstLoad: true,
       isGoodChecking: true, // 是否校验商品
       scanType: 1,
-      goodCheckSwitch: false
+      goodCheckSwitch: false,
+      changeScan: false,
     }
   },
   computed: {
@@ -347,7 +348,7 @@ export default {
         this.refundModalVisible ||
         this.remarkModalVisible ||
         this.showOrderModal ||
-        this.failedListVisible
+        this.failedListVisible || changeScan
       ) {
         return false
       }
@@ -471,6 +472,10 @@ export default {
   methods: {
     error(err) {
       console.log('相机调用失败', err)
+    },
+    // 校验商品时需要禁止相机的情况
+    onStopScan(status) {
+      this.changeScan = status
     },
     onCancelGoodsCheck() {
       this.isGoodChecking = false
