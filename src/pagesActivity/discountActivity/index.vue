@@ -159,7 +159,7 @@ export default {
             mask: true
           })
           const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-          lastPage.$vm.getDiscountBillActivity && lastPage.$vm.getDiscountBillActivity()
+          lastPage && lastPage.$vm && lastPage.$vm.getDiscountBillActivity && lastPage.$vm.getDiscountBillActivity()
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
           }, 500)
@@ -180,7 +180,7 @@ export default {
           setTimeout(() => {
             this.initDiscountBillActivityInfo()
             const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-            lastPage.$vm.getDiscountBillActivity && lastPage.$vm.getDiscountBillActivity()
+            lastPage && lastPage.$vm && lastPage.$vm.getDiscountBillActivity && lastPage.$vm.getDiscountBillActivity()
             this.getPermission()
           }, 500)
           uni.showToast({
@@ -204,7 +204,7 @@ export default {
         confirmColor: '#3B95FA',
         success(res) {
           if (res.confirm) {
-            getApp().globalData.zcatTrack(`参与此次活动`, that.options.channel || '')
+            // getApp().globalData.zcatTrack(`参与此次活动`, that.options.channel || '')
             that.applyDiscountBillActivity()
           }
         }

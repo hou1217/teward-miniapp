@@ -213,7 +213,8 @@ export default [
     style: {
       navigationBarTitleText: '中通优惠寄',
       navigationBarBackgroundColor: '#fff',
-      navigationBarTextStyle: 'black'
+      navigationBarTextStyle: 'black',
+      enablePullDownRefresh: false
     }
   },
   {
