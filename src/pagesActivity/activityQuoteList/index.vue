@@ -136,6 +136,7 @@ export default {
   },
   data() {
     return {
+      options: {},
       pickUptype: 1, // 1.当日， 2.定时
       showBtn: true,
       popupVisible: false,
@@ -229,7 +230,8 @@ export default {
       return []
     }
   },
-  onLoad() {
+  onLoad(options) {
+    this.options = options
     this.$handleUserLogin(true).then(res => {
       this.initDiscountBillActivityInfo()
       // this.getTableData()
@@ -238,7 +240,10 @@ export default {
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
     async getTableData() {
-      const params = { ...this.addressForm }
+      const params = {
+        ...this.addressForm,
+        viewChannel: this.options.channel === 'ZTKDMINI' ? this.options.channel : ''
+      }
       uni.showLoading()
       const res = await getDiscountBillPriceApi(params)
       if (res && res.status) {
@@ -259,7 +264,9 @@ export default {
     },
     onSignUp() {},
     applyDiscountBillActivity() {
-      applyDiscountBillActivityApi({}).then(res => {
+      applyDiscountBillActivityApi({
+        viewChannel: this.options.channel === 'ZTKDMINI' ? this.options.channel : ''
+      }).then(res => {
         if (res.status) {
           uni.showToast({
             title: '提交成功',
@@ -336,7 +343,8 @@ export default {
         provinceCode: this.addressForm.provinceCode,
         cityCode: this.addressForm.cityCode,
         countyCode: this.addressForm.districtCode,
-        streetCode: this.addressForm.streetCode
+        streetCode: this.addressForm.streetCode,
+        viewChannel: this.options.channel === 'ZTKDMINI' ? this.options.channel : ''
       }).then(res => {
         if (res.status) {
           // this.allList = res.result.stopList
