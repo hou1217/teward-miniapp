@@ -36,7 +36,13 @@
         >立即参与</view
       >
 
-      <view v-if="inDiscountBillActivity" class="lookPrice small" plain @click="onViewOrder">查看账单</view>
+      <view v-if="inDiscountBillActivity" class="lookBill small" plain @click="onViewOrder">
+        <img
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:c677bb2837c04046b9c17ba69162a268.png"
+          class="bill-ic"
+        />
+        <view>查看账单</view>
+      </view>
       <view v-if="inDiscountBillActivity" class="applybtn small" type="primary" @click="onViewPrice">查看报价</view>
       <view v-if="inDiscountBillActivity" class="goOrder small" type="primary" @click="onGoOrder">去下单</view>
     </view>
@@ -46,14 +52,8 @@
     </view>
     <!-- 去下单弹窗 -->
 
-    <zto-dialog
-      ref="dialogOrderGuide"
-      :maskClick="true"
-      :isShowTitle="false"
-      :btnList="btnList"
-      @confirm="confirmOrderGuide"
-    >
-      <view slot="content" class="info">
+    <zto-dialog ref="dialogOrderGuide" :maskClick="true" :isShowTitle="false" @confirm="confirmOrderGuide">
+      <view slot="other" class="info">
         <order-guide></order-guide>
       </view>
     </zto-dialog>
@@ -300,7 +300,15 @@ export default {
       width: 36rpx;
       height: 36rpx;
     }
-
+    .lookBill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .bill-ic {
+        width: 36rpx;
+        height: 36rpx;
+      }
+    }
     .lookPrice {
       width: 327rpx;
       height: 88rpx;
@@ -377,7 +385,8 @@ export default {
     .guidewrap {
       background: #fff !important;
       border-image: none !important;
-      padding: 0 !important;
+      padding: 30rpx 32rpx 42rpx 32rpx;
+      text-align: center;
     }
   }
 }
