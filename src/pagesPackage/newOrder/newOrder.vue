@@ -2341,7 +2341,6 @@ export default {
     async saveOrder(type, cancelTakeCode = false) {
       const loginResult = await this.$handleUserLogin()
       if (!loginResult) return
-
       if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
         uni.showToast({
           title: '"中通优惠寄"订单请选择取件类型',
@@ -2579,9 +2578,6 @@ export default {
               const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
-                // if (this.downOrderType === 1) {
-                //   this.$refs.freightPop.open(this.freightBalance, false)
-                // } else {
                 uni.showModal({
                   title: '“管家钱包-预充运费”余额不足',
                   content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
@@ -2599,7 +2595,6 @@ export default {
                     }
                   }
                 })
-                // }
                 return
               }
               this.getWalletRegisterQuery()

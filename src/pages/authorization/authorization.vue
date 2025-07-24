@@ -194,7 +194,7 @@ export default {
                   }
                 })
                 const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-                lastPage.$vm.refreshOnLoad && lastPage.$vm.refreshOnLoad()
+                lastPage && lastPage.$vm && lastPage.$vm.refreshOnLoad && lastPage.$vm.refreshOnLoad()
                 if (this.options.mode && this.options.mode === 'handleAlertLogin') return
                 if (lastPage) {
                   lastPage.onLoad(

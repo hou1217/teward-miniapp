@@ -121,7 +121,9 @@ export default {
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
     getPermission() {
-      getHeadquarterPermissionApi({}).then(res => {
+      getHeadquarterPermissionApi({
+        viewChannel: this.options.channel === 'ZTKDMINI' ? this.options.channel : ''
+      }).then(res => {
         if (res.status) {
           this.hasPermission = res.result || false
         } else {
@@ -150,7 +152,9 @@ export default {
       console.log('当前场景:', sceneMap[this.currentScene])
     },
     applyDiscountBillActivity() {
-      applyDiscountBillActivityApi({}).then(res => {
+      applyDiscountBillActivityApi({
+        viewChannel: this.options.channel === 'ZTKDMINI' ? this.options.channel : ''
+      }).then(res => {
         if (res.status) {
           getApp().globalData.zcatTrack(`参与此次活动成功`, this.options.channel || '')
           uni.showToast({
