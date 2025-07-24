@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/require-default-prop -->
 <template>
   <view class="verify-goods">
     <view class="flexRowBetween mrHor28 billInfo">
@@ -24,9 +25,22 @@
 
             <!-- 文字信息 -->
             <view class="text-info">
-              <view class="product-name">{{}}</view>
+              <view class="product-name">的那可能看第三季咖啡大师艰苦奋斗看手机啊</view>
               <view class="meta-info">
-                <text class="after-sale-no">售后编号：</text>
+                <view class="spec">颜色分类：亮粉X2</view>
+                <view class="flexRowBetween"
+                  ><text class="after-sale-no">商品编号：2345456777788888</text>
+                  <view class="flexRowBetween" @click="onExpend(index)">
+                    <text class="expend-txt">{{ item.expend ? '收起' : '展开' }}</text>
+                    <img
+                      src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:43beae9340794f8c9b78d6e2e83efecf.png"
+                      class="arrow-ic"
+                      :class="item.expend && 'up'"
+                    />
+                  </view>
+                </view>
+                <text v-if="item.expend" class="after-sale-no">货品规格编号：2345456777788888</text>
+                <text v-if="item.expend" class="after-sale-no">规格编号：2345456777788888</text>
               </view>
             </view>
           </view>
@@ -36,7 +50,8 @@
             <view class="flexRowBetween">
               <text class="input-txt">收货商品数量</text
               ><number-counter
-                :max="10"
+                :max="1000"
+                :inputClass="onCalcSty(item)"
                 :value="item.goodNum"
                 @change="val => onGoodNumChange(val, index)"
               ></number-counter>
@@ -44,7 +59,7 @@
             <view class="flexRowBetween">
               <text class="input-txt">次品数量</text
               ><number-counter
-                :max="10"
+                :max="1000"
                 :value="item.defNum"
                 @change="val => onDefNumChange(val, index)"
               ></number-counter>
@@ -70,6 +85,10 @@ export default {
     expend: {
       type: Boolean,
       default: false
+    },
+    value: {
+      type: Object,
+      default: () => {}
     }
   },
   data() {
@@ -78,19 +97,58 @@ export default {
       goodList: [{}, {}, {}, {}]
     }
   },
+
   methods: {
+    onSetGoodList(list = []) {
+      this.goodList = list.map(item => {
+        item.expend = false
+        return item
+      })
+    },
     onCancel() {
-      this.$emit('cancel')
+      const self = this
+      this.emitStopScan(true)
+      uni.showModal({
+        content: '商品正在验货中，取消将会自动结束当前验货，是否继续?',
+        cancelText: '取消',
+        confirmText: '确定',
+        confirmColor: '#006AFF',
+        success: res => {
+          if (res.confirm) {
+            self.$emit('cancel')
+          }
+          this.emitStopScan(false)
+        }
+      })
     },
     onGoodNumChange(num, index) {
       console.log(num)
-      this.goodList[index].goodNum = num
+      if (!this.goodList[index].goodNum || !this.goodList[index]) {
+        this.$set(this.goodList[index], 'goodNum', 0)
+      }
+      this.$set(this.goodList[index], 'goodNum', num)
     },
     onDefNumChange(num, index) {
-      this.goodList[index].defNum = num
+      if (!this.goodList[index].defNum) {
+        this.this.goodList[index].defNum = 0
+      }
+      this.$set(this.goodList[index], 'defNum', num)
     },
     emitStopScan(status) {
       this.$emit('stopScan', status)
+    },
+    onExpend(index) {
+      const expend = !this.goodList[index].expend
+      this.$set(this.goodList[index], 'expend', expend)
+    },
+    onCalcSty(item) {
+      if (item.spec == item.goodNum) {
+        return 'success-mode'
+      }
+      if (item.spec < item.goodNum || (!item.spec && item.goodNum > 0)) {
+        return 'err-mode'
+      }
+      return ''
     },
     onfinish() {
       const validNull = this.goodList.every(item => item.goodNum == 0)
@@ -100,6 +158,7 @@ export default {
         })
         return
       }
+      this.emitStopScan(true)
       try {
       } finally {
         this.emitStopScan(false)
@@ -168,9 +227,27 @@ export default {
         .meta-info {
           margin-top: 10rpx;
           display: flex;
-          align-items: center;
+          flex-direction: column;
+          .spec {
+            color: #1f2835;
+            font-size: 24rpx;
+            margin-bottom: 6rpx;
+          }
+          .expend-txt {
+            color: #999da3;
+            font-size: 24rpx;
+          }
+          .arrow-ic {
+            width: 20rpx;
+            height: 10rpx;
+            margin-left: 10rpx;
+            &.up {
+              transform: rotate(180deg);
+            }
+          }
           .after-sale-no {
-            color: #999;
+            margin-block: 6rpx;
+            color: #999da3;
             font-size: 24rpx;
             margin-right: 16rpx;
           }
@@ -198,6 +275,9 @@ export default {
     .mr32 {
       margin-right: 32rpx;
     }
+  }
+  .gray {
+    background-color: red;
   }
 }
 </style>

@@ -65,18 +65,27 @@
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
       </view>
     </view>
-
+    <view class="afterSale-info">
+      <text class="gray-txt">退款金额:</text>
+      <text>¥3333.33</text>
+      <text class="gray-txt">验货结果:</text>
+      <text>收货商品数(32321)</text>
+      <text>次品数(32321)</text>
+    </view>
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
       <text v-if="item.aftersaleAmount != null" class="refund-amount"
         >退款金额：￥{{ item.aftersaleAmount || '' }}</text
       >
-      <view v-if="showOperatBtn" class="flexRow">
-        <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
+      <view class="flexRow">
+        <view v-if="showOperatBtn && item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
           <text class="btn-text">拒绝退款</text>
         </view>
-        <view v-if="item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
+        <view v-if="showOperatBtn && item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
           <text class="btn-text">同意退款</text>
+        </view>
+        <view v-if="goodCheckSwitch" class="refuse-btn" @click="onVerifyGoods">
+          <text class="btn-text">去验货</text>
         </view>
       </view>
     </view>
@@ -158,6 +167,9 @@ export default {
     },
     onRejectRefund() {
       this.$emit('onClickReject', [this.item])
+    },
+    onVerifyGoods() {
+      this.$emit('onClickCheck', this.item)
     }
   }
 }
@@ -326,6 +338,15 @@ export default {
       }
     }
   }
+  .gray-txt {
+    color: #999da3;
+  }
+  .afterSale-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22rpx;
+    color: #333333;
+  }
 
   .action-bar {
     display: flex;
@@ -342,47 +363,15 @@ export default {
       flex-direction: row;
     }
     .reject-btn {
-      /* 尺寸与形状 */
-      width: 166rpx;
-      height: 56rpx;
-      border-radius: 44rpx; /* 椭圆形参数 */
-
-      /* 边框与背景 */
-      border: 2rpx solid #e0e0e0; /* 浅灰边框 */
-      background-color: #ffffff;
-
       /* 文字样式 */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      /* 交互效果 */
-      transition: all 0.3s;
-      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08); /* 立体阴影 */
 
       .btn-text {
-        color: #1f2835;
+        color: #eb2a33;
         font-size: 26rpx;
       }
     }
     .refuse-btn {
-      /* 尺寸与形状 */
-      width: 166rpx;
-      height: 56rpx;
-      border-radius: 44rpx; /* 椭圆形参数 */
-
-      /* 边框与背景 */
-      border: 2rpx solid #006aff; /* 浅灰边框 */
-      background-color: #ffffff;
-      margin-left: 32rpx;
-      /* 文字样式 */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      /* 交互效果 */
-      transition: all 0.3s;
-      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08); /* 立体阴影 */
+      margin-left: 24rpx;
 
       .btn-text {
         color: #006aff;

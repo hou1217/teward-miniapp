@@ -9,6 +9,7 @@
       v-model.trim="currentValue"
       type="number"
       class="counter-value"
+      :class="inputClass"
       :min="min"
       :max="max"
       @input="handleInput"
@@ -52,6 +53,10 @@ export default {
     btnClass: {
       type: String,
       default: ''
+    },
+    inputClass: {
+      type: String,
+      default: ''
     }
   },
   data() {
@@ -90,33 +95,43 @@ export default {
       value = value.replace(/[^\d]/g, '')
 
       if (value === '') {
-        this.currentValue = ''
+        this.$nextTick(() => {
+          this.currentValue = this.min
+        })
         return
       }
 
       // 转换为整数
       const num = parseInt(value, 10)
       // 限制在范围内
+      let currentValue = num
       if (num < this.min) {
-        this.currentValue = `${this.min}`
+        currentValue = this.min
       } else if (num > this.max) {
-        this.currentValue = `${this.max}`
+        currentValue = this.max
       } else {
-        this.currentValue = num
+        currentValue = num
       }
+      this.$nextTick(() => {
+        this.currentValue = currentValue ? Number(currentValue) : 0
+      })
     },
     // 处理失去焦点事件
     handleBlur() {
       // 如果为空，设置为最小值
+      let currentValue = this.currentValue
       if (this.currentValue === '' || Number.isNaN(this.currentValue)) {
-        this.currentValue = this.min
+        currentValue = this.min
       }
       if (this.currentValue < this.min) {
-        this.currentValue = this.min
+        currentValue = this.min
       }
       if (this.currentValue > this.max) {
-        this.currentValue = this.max
+        currentValue = this.max
       }
+      this.$nextTick(() => {
+        this.currentValue = currentValue ? Number(currentValue) : 0
+      })
       this.emitValue()
     },
     // 向父组件传递当前值
@@ -131,7 +146,6 @@ export default {
 <style scoped lang="scss">
 /* 计数器整体布局 */
 .number-counter {
-  min-width: 178rpx;
   height: 48rpx;
   display: inline-flex;
   align-items: center;
@@ -171,7 +185,17 @@ export default {
   text-align: center;
   font-size: 28rpx;
   font-weight: 500;
-  color: green; /* 数值颜色，按需求改 */
+  color: #1f2835; /* 数值颜色，按需求改 */
   line-height: 32px;
+  background-color: #fafafa;
+
+  &.err-mode {
+    background-color: #fdeaeb;
+    color: #eb2a33;
+  }
+  &.success-mode {
+    background-color: #ebf9e8;
+    color: #37c21b;
+  }
 }
 </style>

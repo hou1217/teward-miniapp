@@ -78,7 +78,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list :expend="showOrderModal" @cancel="onCancelGoodsCheck" @stopScan="onStopScan"></verify-product-list>
+          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" @cancel="onCancelGoodsCheck" @stopScan="onStopScan"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -87,7 +87,7 @@
               >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
             >
             <view class="flexRowCenter">
-              <switch :checked="goodCheckSwitch" class="switch-view" color="#006AFF"/>
+              <switch :checked="goodCheckSwitch" class="switch-view" color="#006AFF" @change="onSwitchChange"/>
               <text class="scan-text">自动商品验货</text>
               <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1b1d792a16264488a64699290f7bd6eb.png" class="que-ic"/>
             </view>
@@ -122,6 +122,7 @@
                 :curPlatform="curPlatform"
                 :showOperatBtn="showOperatBtn"
                 :goodCheckSwitch="goodCheckSwitch"
+                @onClickCheck="onCheckGoods"
                 @onChecked="onCheckboxChange"
                 @onClickRefund="onClickRefund"
                 @onClickReject="onClickReject"
@@ -318,7 +319,7 @@ export default {
       bottom: '128rpx',
       goods: {},
       list: [],
-      allList: [{}],
+      allList: [{isShowRejectRefundBtn: true, isShowApproveRefundBtn: true, aftersaleId: 322432142, showOperatBtn: true}],
       rejectList: [], // 拒绝列表
       refundList: [], // 同意列表
       remarkList: [], // 备注列表
@@ -333,10 +334,11 @@ export default {
       failedList: [],
       defaultLimit: 50,
       isFirstLoad: true,
-      isGoodChecking: true, // 是否校验商品
+      isGoodChecking: false, // 是否校验商品
       scanType: 1,
       goodCheckSwitch: false,
       changeScan: false,
+      verifyGoodData: {}
     }
   },
   computed: {
@@ -348,7 +350,7 @@ export default {
         this.refundModalVisible ||
         this.remarkModalVisible ||
         this.showOrderModal ||
-        this.failedListVisible || changeScan
+        this.failedListVisible || this.changeScan
       ) {
         return false
       }
@@ -425,7 +427,9 @@ export default {
   mounted() {
     // this.initCamera()
     const scanType = uni.getStorageSync('scanType') || 1
+    const goodCheckSwitch = uni.getStorageSync('goodCheckSwitch') || false
     this.scanType = scanType
+    this.goodCheckSwitch = goodCheckSwitch
     if (this.$refs.customNavBar) {
       this.marginTop = this.$refs.customNavBar.totalNavHeight || 128
     }
@@ -472,6 +476,11 @@ export default {
   methods: {
     error(err) {
       console.log('相机调用失败', err)
+    },
+    onSwitchChange(e) {
+      const checked = e?.detail.value
+      this.goodCheckSwitch = checked
+      uni.setStorageSync('goodCheckSwitch', checked)
     },
     // 校验商品时需要禁止相机的情况
     onStopScan(status) {
@@ -1005,7 +1014,7 @@ export default {
         const code = e.detail.result
         console.log(code,"扫码值========")
         if (this.isGoodChecking) {
-          this.onCheckGoods(code)
+          this.ScanGoodCode(code)
         } else {
           if (!this.validateCode(code)) return
           this.queryData(code)
@@ -1018,8 +1027,11 @@ export default {
         this.isScanning = false
       }
     },
-    onCheckGoods() {
-
+    ScanGoodCode(code) {},
+    onCheckGoods(item) {
+      this.isGoodChecking = true
+      this.verifyGoodData = item
+      this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
     },
     // 切换tabtabtab----tab
     changePlatform(item) {
