@@ -63,10 +63,13 @@
       <view class="item-view">
         <view class="label">结算报价：</view>
         <span class="value"
-          >首重{{ billData.firstSettlementQuote || '--' }}元/kg, 续重{{
-            billData.nextSettlementQuote || '--'
-          }}元/kg</span
+          >首重{{ billData.firstSettlementQuote || '--' }}元/kg, 续重{{ billData.nextSettlementQuote || '--' }}元</span
         >
+        <image
+          src="https://fscdn.zto.com/fs41/M0B/D9/A4/CgRRbWbX_G-ANtqQAAADvfDZrgM053.png"
+          style="width: 30rpx; height: 30rpx;margin-left: 10rpx"
+          @tap="showTips"
+        />
         <!-- <view class="jie-suan">
           <view class="value">
             首重{{ billData.firstSettlementQuote || '--' }}元/kg, 续重{{ billData.nextSettlementQuote || '--' }}元/kg
@@ -133,6 +136,15 @@ export default {
       return this.billData.interceptStatus
         ? '预冻结拦截费：根据节点进行预冻结，拦截完结后解冻金额，并真实扣款'
         : '预冻结运费：根据发1单对应报价进行预冻结，实际运费以最终结算为准，多退少补'
+    },
+    showTips() {
+      uni.showModal({
+        title: '',
+        content: `下单时间在2025年7月23日前的订单“续重报价”单位为“元/KG”\n下单时间在2025年7月23日及以后的订单“续重报价”单位为“元/0.5KG”`,
+        showCancel: false,
+        confirmText: '我知道了',
+        confirmColor: '#006aff'
+      })
     }
   }
 }
