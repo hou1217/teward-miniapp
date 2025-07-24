@@ -221,7 +221,7 @@ export default {
     },
     onViewPrice() {
       uni.navigateTo({
-        url: '/pagesActivity/activityQuoteList/index'
+        url: `/pagesActivity/activityQuoteList/index?channel=${this.options.channel || ''}`
       })
     },
     confirmOrderGuide() {
