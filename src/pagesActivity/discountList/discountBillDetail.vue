@@ -63,7 +63,7 @@
       <view class="item-view">
         <view class="label">结算报价：</view>
         <span class="value"
-          >首重{{ billData.firstSettlementQuote || '--' }}元/0.5kg, 续重{{
+          >首重{{ billData.firstSettlementQuote || '--' }}元/kg, 续重{{
             billData.nextSettlementQuote || '--'
           }}元/0.5kg</span
         >
