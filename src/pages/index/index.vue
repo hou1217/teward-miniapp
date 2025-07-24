@@ -810,13 +810,13 @@ export default {
     /**
      * 快递单号查询假搜索框被点击
      */
-    async onCodeSearch() {
-      const res = await this.$handleUserLogin()
-      if (res) {
-        uni.navigateTo({
-          url: '/pagesPackage/queryOrderNum/queryOrderNum'
-        })
-      }
+    onCodeSearch() {
+      // const res = await this.$handleUserLogin()
+      // if (res) {
+      uni.navigateTo({
+        url: '/pagesPackage/queryOrderNum/queryOrderNum'
+      })
+      // }
     },
     getProperties() {
       getPropertiesFromApollo({
