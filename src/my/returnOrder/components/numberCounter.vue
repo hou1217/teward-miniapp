@@ -57,6 +57,11 @@ export default {
     inputClass: {
       type: String,
       default: ''
+    },
+    mode: {
+      type: String,
+      default: '', // 默认值
+      validator: value => ['success', 'error', ''].includes(value)
     }
   },
   data() {
@@ -189,11 +194,11 @@ export default {
   line-height: 32px;
   background-color: #fafafa;
 
-  &.err-mode {
+  &.error {
     background-color: #fdeaeb;
     color: #eb2a33;
   }
-  &.success-mode {
+  &.success {
     background-color: #ebf9e8;
     color: #37c21b;
   }

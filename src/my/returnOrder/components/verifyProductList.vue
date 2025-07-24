@@ -24,12 +24,16 @@
             </view>
 
             <!-- 文字信息 -->
-            <view class="text-info">
+            <view class="text-info" :class="item.countClass">
               <view class="product-name">的那可能看第三季咖啡大师艰苦奋斗看手机啊</view>
               <view class="meta-info">
                 <view class="spec">颜色分类：亮粉X2</view>
-                <view class="flexRowBetween"
-                  ><text class="after-sale-no">商品编号：2345456777788888</text>
+                <view class="flexRowBetween flex-end">
+                  <view class="flexCol">
+                    <text class="after-sale-no">商品编号：2345456777788888</text>
+                    <text v-if="item.expend" class="after-sale-no">货品规格编号：2345456777788888</text>
+                    <text v-if="item.expend" class="after-sale-no">规格编号：2345456777788888</text>
+                  </view>
                   <view class="flexRowBetween" @click="onExpend(index)">
                     <text class="expend-txt">{{ item.expend ? '收起' : '展开' }}</text>
                     <img
@@ -39,8 +43,6 @@
                     />
                   </view>
                 </view>
-                <text v-if="item.expend" class="after-sale-no">货品规格编号：2345456777788888</text>
-                <text v-if="item.expend" class="after-sale-no">规格编号：2345456777788888</text>
               </view>
             </view>
           </view>
@@ -51,7 +53,7 @@
               <text class="input-txt">收货商品数量</text
               ><number-counter
                 :max="1000"
-                :inputClass="onCalcSty(item)"
+                :inputClass="item.countClass"
                 :value="item.goodNum"
                 @change="val => onGoodNumChange(val, index)"
               ></number-counter>
@@ -94,7 +96,7 @@ export default {
   data() {
     return {
       goodNum: 0,
-      goodList: [{}, {}, {}, {}]
+      goodList: [{ spec: 3 }, {}, {}, {}]
     }
   },
 
@@ -123,14 +125,19 @@ export default {
     },
     onGoodNumChange(num, index) {
       console.log(num)
+      let goodNum = 0
       if (!this.goodList[index].goodNum || !this.goodList[index]) {
         this.$set(this.goodList[index], 'goodNum', 0)
+        goodNum = 0
       }
-      this.$set(this.goodList[index], 'goodNum', num)
+      goodNum = num
+      const countClass = this.onCalcSty(this.goodList[index].spec, goodNum)
+      this.$set(this.goodList[index], 'goodNum', goodNum)
+      this.$set(this.goodList[index], 'countClass', countClass)
     },
     onDefNumChange(num, index) {
       if (!this.goodList[index].defNum) {
-        this.this.goodList[index].defNum = 0
+        this.goodList[index].defNum = 0
       }
       this.$set(this.goodList[index], 'defNum', num)
     },
@@ -141,12 +148,12 @@ export default {
       const expend = !this.goodList[index].expend
       this.$set(this.goodList[index], 'expend', expend)
     },
-    onCalcSty(item) {
-      if (item.spec == item.goodNum) {
-        return 'success-mode'
+    onCalcSty(spec, goodNum) {
+      if (spec == goodNum && !!spec) {
+        return 'success'
       }
-      if (item.spec < item.goodNum || (!item.spec && item.goodNum > 0)) {
-        return 'err-mode'
+      if (spec < goodNum || (!spec && goodNum > 0)) {
+        return 'error'
       }
       return ''
     },
@@ -183,6 +190,13 @@ export default {
     align-items: center;
     justify-content: space-between;
   }
+  .flex-end {
+    align-items: flex-end;
+  }
+  .flexCol {
+    display: flex;
+    flex-direction: column;
+  }
   .after-sale-card {
     background: #ffffff;
     border-radius: 24rpx;
@@ -216,6 +230,13 @@ export default {
         padding: 20rpx;
         border-radius: 20rpx;
         position: relative;
+        border: 1px solid #e0e1e3;
+        &.error {
+          border: 1px solid #f16a70;
+        }
+        &.success {
+          border: 1px solid #73d45f;
+        }
         .product-name {
           font-size: 28rpx;
           font-weight: bold;
