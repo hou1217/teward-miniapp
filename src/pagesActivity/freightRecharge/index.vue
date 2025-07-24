@@ -73,7 +73,7 @@ import { rechargeBillWalletBalanceApi } from '@/api/discountApi'
 import agreement from '@/components/buysheet/agreement'
 import { showTip } from '@/utils/util'
 import applySucess from './component/applySucess.vue'
-import orderGuide from './component/orderGuide.vue'
+import orderGuide from './component/orderGuideSuccess.vue'
 
 const app = getApp()
 export default {
