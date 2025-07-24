@@ -88,6 +88,14 @@ export default {
       type: Boolean,
       default: false
     },
+    scanType: {
+      type: Number,
+      default: 1
+    },
+    scanCode: {
+      type: String,
+      default: ''
+    },
     value: {
       type: Object,
       default: () => {}
@@ -98,6 +106,9 @@ export default {
       goodNum: 0,
       goodList: [{ spec: 3 }, {}, {}, {}]
     }
+  },
+  watch: {
+    scanCode(val) {}
   },
 
   methods: {

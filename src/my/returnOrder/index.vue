@@ -78,7 +78,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" @cancel="onCancelGoodsCheck" @stopScan="onStopScan"></verify-product-list>
+          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :scanCode="scanGoodCode" @cancel="onCancelGoodsCheck" @stopScan="onStopScan"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -338,7 +338,8 @@ export default {
       scanType: 1,
       goodCheckSwitch: false,
       changeScan: false,
-      verifyGoodData: {}
+      verifyGoodData: {},
+      scanGoodCode: ''
     }
   },
   computed: {
@@ -1027,7 +1028,9 @@ export default {
         this.isScanning = false
       }
     },
-    ScanGoodCode(code) {},
+    ScanGoodCode(code) {
+      this.scanGoodCode = code
+    },
     onCheckGoods(item) {
       this.isGoodChecking = true
       this.verifyGoodData = item
