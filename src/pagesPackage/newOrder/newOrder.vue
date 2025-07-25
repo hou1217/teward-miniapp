@@ -2317,12 +2317,13 @@ export default {
         return true
       } catch (error) {
         console.error('校验余额过程中出错:', error)
-        uni.showToast({
-          title: '下单失败',
-          icon: 'none',
-          mask: true
-        })
-        return false
+        // uni.showToast({
+        //   title: '下单失败',
+        //   icon: 'none',
+        //   mask: true
+        // })
+        // return false
+        return true
       } finally {
         uni.hideLoading()
       }

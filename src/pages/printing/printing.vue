@@ -303,14 +303,6 @@ export default {
           })
           return
         }
-      } else {
-        // uni.showToast({
-        //   title: '获取价格信息失败',
-        //   icon: 'none',
-        //   mask: true
-        // })
-        // return
-        throw new Error('获取价格信息失败')
       }
       this.modifySource = ''
       this.orderInfo = item
@@ -586,14 +578,6 @@ export default {
             })
             return
           }
-        } else {
-          uni.showToast({
-            title: '获取价格信息失败',
-            icon: 'none',
-            mask: true
-          })
-          return
-          // throw new Error('获取价格信息失败')
         }
       }
       // 判断是中通优惠寄定时取
