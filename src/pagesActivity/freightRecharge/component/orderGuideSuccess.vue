@@ -42,10 +42,10 @@ export default {
   name: 'orderGuideSuccess',
   methods: {
     onCopyCode() {
-      copyInfo('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add')
+      copyInfo('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add', '复制成功，请到电脑端粘贴打开')
     },
     onCopyCodeShop() {
-      copyInfo('https://vip.zto.com/e-business-version/order-list')
+      copyInfo('https://vip.zto.com/e-business-version/order-list', '复制成功，请到电脑端粘贴打开')
     },
     onMakeOrder() {
       uni.navigateTo({

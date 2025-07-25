@@ -85,7 +85,7 @@ import empty from '@/components/empty/empty'
 import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import { getUserHobby } from '@/utils/service'
+import { getPriceApi, getUserHobby } from '@/utils/service'
 import { event, showTip } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
 import { eaccountBindGuideApi } from '@/api/optimize/optimize'
@@ -94,6 +94,7 @@ import {
   pageQueryStraightChainReconciliationApi,
   getAppointOrderOutPickUpStatusApi
 } from '@/api/billActivity/activityApi'
+import { accAdd } from '@/utils/math'
 
 const today = new Date()
 const app = getApp()
@@ -506,6 +507,54 @@ export default {
       }
     },
     async handleOrderOutPickUpStatus(type) {
+      console.log(this.printData)
+      let totalFee = 0
+      // 判断是中通优惠寄余额
+      if (this.printData && this.printData.length === 1 && this.printData[0].downOrderType === 1) {
+        const des = await getPriceApi({
+          receiveProvince: this.printData[0].receiver && this.printData[0].receiver.recProvince,
+          receiveCity: this.printData[0].receiver && this.printData[0].receiver.recCity,
+          receiveDistrict: this.printData[0].receiver && this.printData[0].receiver.recCounty,
+          sendProvince: this.printData[0].sender && this.printData[0].sender.sendProvince,
+          sendCity: this.printData[0].sender && this.printData[0].sender.sendCity,
+          sendDistrict: this.printData[0].sender && this.printData[0].sender.sendCounty,
+          platformId: 'LocalStore',
+          pickupType: this.printData[0].schedulePickUpTimeRangeType === 1 ? 1 : 2
+        })
+        if (des && des.status && des.result) {
+          const totalFeeCur = des.result.totalFee || 0
+          totalFee = accAdd(totalFee, totalFeeCur)
+          const freightBalance = des.result.freightBalance || 0
+          if (totalFee > freightBalance) {
+            this.canAffordOrder = false
+            uni.showModal({
+              title: '“优惠寄运费”余额不足',
+              content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${freightBalance}`,
+              cancelText: '取消',
+              confirmText: '去充值',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success: res => {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: '/pagesActivity/freightRecharge/index'
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+            return
+          }
+        } else {
+          uni.showToast({
+            title: '获取价格信息失败',
+            icon: 'none',
+            mask: true
+          })
+          return
+          // throw new Error('获取价格信息失败')
+        }
+      }
       // 判断是中通优惠寄定时取
       if (
         this.printData &&
@@ -516,8 +565,8 @@ export default {
         const des = await this.getOrderOutPickUpStatus(this.printData[0])
         if (des.status && des.insufficientBalance) {
           uni.showModal({
-            title: '“管家钱包-预充运费”余额不足',
-            content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+            title: '“管家钱包-优惠寄运费”余额不足',
+            content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费”余额充足才可打单发货，现在去充值？',
             cancelText: '取消',
             confirmText: '去充值',
             cancelColor: '#333333',

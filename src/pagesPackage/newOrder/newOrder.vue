@@ -36,7 +36,9 @@
 
         <view class="tips">“中通优惠寄”模式，需先充值；“网点线下”模式，可直接下单</view>
         <view class="wallet-wrap">
-          <view class="wallet-money">优惠寄运费余额: ￥{{ freightMoney }}</view>
+          <view class="wallet-money"
+            >优惠寄运费余额: ￥<text :class="freightMoney > 10 ? '' : 'warning-text'">{{ freightMoney }}</text></view
+          >
           <view class="go-recharge-btn" @tap.prevent.stop="goRecharge">去充值</view>
         </view>
       </view>
@@ -3470,6 +3472,9 @@ export default {
     .wallet-money {
       font-size: 24rpx;
       color: #5c626c;
+      .warning-text {
+        color: red;
+      }
     }
     .go-recharge-btn {
       font-size: 24rpx;
