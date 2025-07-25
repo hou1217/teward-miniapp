@@ -2015,7 +2015,7 @@ export default {
             title: '提示',
             content: this.isBatchPrint
               ? `获取面单成功${res.result && res.result.successList.length}条，失败${res.result &&
-                  res.result.errorList.length}条`
+                  res.result.errorList.length}条\r\n失败原因：${res.result.errorList[0].message}`
               : res.result.errorList[0].message,
             showCancel: false
           })
