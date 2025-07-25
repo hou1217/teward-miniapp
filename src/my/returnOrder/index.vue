@@ -35,9 +35,9 @@
           <cover-view class="action-text">手输运单</cover-view>
         </cover-view>
         <cover-view v-if="isGoodChecking" class="flexRowCenter">
-          <cover-view class="goodScanType" :class="scanType === 1 &&'active'" @click="scanType = 1">商品编码</cover-view>
-          <cover-view class="goodScanType mrLR24" :class="scanType === 2 &&'active'" @click="scanType = 2">货品规格编码</cover-view>
-          <cover-view class="goodScanType" :class="scanType === 3 &&'active'" @click="scanType = 3">规格条码</cover-view>
+          <cover-view class="goodScanType" :class="scanType === 'shopOwnerSkuCode' &&'active'" @click="scanType = 1">商品编码</cover-view>
+          <cover-view class="goodScanType mrLR24" :class="scanType === 'specCode' &&'active'" @click="scanType = 2">货品规格编码</cover-view>
+          <cover-view class="goodScanType" :class="scanType === 'specBarcode' &&'active'" @click="scanType = 3">规格条码</cover-view>
         </cover-view>
         <cover-view class="action-btn-container">
           <cover-view
@@ -78,7 +78,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :scanCode="scanGoodCode" @cancel="onCancelGoodsCheck" @stopScan="onStopScan"></verify-product-list>
+          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :scanCode="scanGoodCode" @cancel="onCancelGoodsCheck" @stopScan="onStopScan" @multiPopChange="onStopScan"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -230,6 +230,7 @@
       :failed-list="failedList"
       @closed="closeFailedList"
     />
+     <multi-product-popup ref="productPop"></multi-product-popup>
   </view>
 </template>
 
@@ -276,7 +277,7 @@ export default {
     PrivacyPop,
     goodListModal,
     OperatePop,
-    verifyProductList
+    verifyProductList,
   },
   data() {
     return {
@@ -335,7 +336,7 @@ export default {
       defaultLimit: 50,
       isFirstLoad: true,
       isGoodChecking: false, // 是否校验商品
-      scanType: 1,
+      scanType: 'shopOwnerSkuCode',
       goodCheckSwitch: false,
       changeScan: false,
       verifyGoodData: {},
@@ -367,7 +368,7 @@ export default {
           this.remarkModalVisible ||
           this.showOrderModal ||
           this.failedListVisible ||
-          this.showUniModal
+          this.showUniModal || this.changeScan
         ) {
           return true
         }
@@ -427,7 +428,7 @@ export default {
   },
   mounted() {
     // this.initCamera()
-    const scanType = uni.getStorageSync('scanType') || 1
+    const scanType = uni.getStorageSync('scanType') || 'shopOwnerSkuCode'
     const goodCheckSwitch = uni.getStorageSync('goodCheckSwitch') || false
     this.scanType = scanType
     this.goodCheckSwitch = goodCheckSwitch
@@ -1031,8 +1032,9 @@ export default {
     ScanGoodCode(code) {
       this.scanGoodCode = code
     },
-    onCheckGoods(item) {
+    onCheckGoods(item) {   
       this.isGoodChecking = true
+       this.scanGoodCode = '111'
       this.verifyGoodData = item
       this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
     },

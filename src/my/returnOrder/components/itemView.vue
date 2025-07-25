@@ -60,6 +60,7 @@
       <view class="text-info">
         <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
         <view v-if="item.aftersaleGoodsList" class="meta-info">
+          <text v-if="item.aftersaleId" class="after-sale-no">颜色分类：{{ item.skuPropertiesName || '' }}</text>
           <text v-if="item.aftersaleId" class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
@@ -85,7 +86,7 @@
           <text class="btn-text">同意退款</text>
         </view>
         <view v-if="goodCheckSwitch" class="refuse-btn" @click="onVerifyGoods">
-          <text class="btn-text">去验货</text>
+          <text class="btn-text">{{ item.verifyGoodsResult ? '重新验货' : '去验货' }}</text>
         </view>
       </view>
     </view>

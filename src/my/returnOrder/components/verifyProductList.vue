@@ -2,21 +2,23 @@
 <template>
   <view class="verify-goods">
     <view class="flexRowBetween mrHor28 billInfo">
-      <view><text>运单号： 324324324</text></view>
-      <view>售后编号：32432423432</view>
+      <view
+        ><text>运单号： {{ value.returnBillCode }}</text></view
+      >
+      <view>售后编号：{{ value.aftersaleId }}</view>
     </view>
-    <scroll-view :style="{ height: expend ? '90vh' : '40vh' }" scroll-y>
+    <scroll-view ref="scrollView" :style="{ height: expend ? '90vh' : '40vh' }" scroll-y>
       <view style="padding-bottom: 300rpx">
         <view v-for="(item, index) in goodList" :key="index" class="after-sale-card">
           <!-- 头部信息 -->
 
           <!-- 商品信息区 -->
-          <view class="product-info">
+          <view :id="'item-' + index" class="product-info">
             <!-- 商品图片 -->
             <view class="picture-container">
               <image
                 :src="
-                  'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6c3d4036f98f4c149ae371e860b9702d.png'
+                  'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png'
                 "
                 class="product-thumb"
                 mode="aspectFill"
@@ -27,14 +29,14 @@
             <view class="text-info" :class="item.countClass">
               <view class="product-name">的那可能看第三季咖啡大师艰苦奋斗看手机啊</view>
               <view class="meta-info">
-                <view class="spec">颜色分类：亮粉X2</view>
+                <view v-if="item.skuPropertiesName" class="spec">颜色分类：{{ item.skuPropertiesName || '' }}</view>
                 <view class="flexRowBetween flex-end">
                   <view class="flexCol">
-                    <text class="after-sale-no">商品编号：2345456777788888</text>
-                    <text v-if="item.expend" class="after-sale-no">货品规格编号：2345456777788888</text>
-                    <text v-if="item.expend" class="after-sale-no">规格编号：2345456777788888</text>
+                    <text class="after-sale-no">商品编号：{{ item.shopOwnerSkuCode || '' }}</text>
+                    <text v-if="item.expend" class="after-sale-no">货品规格编号：{{ item.specCode || '' }}</text>
+                    <text v-if="item.expend" class="after-sale-no">规格编号：{{ item.specBarcode || '' }}</text>
                   </view>
-                  <view class="flexRowBetween" @click="onExpend(index)">
+                  <view v-if="item.specCode || item.specBarcode" class="flexRowBetween" @click="onExpend(index)">
                     <text class="expend-txt">{{ item.expend ? '收起' : '展开' }}</text>
                     <img
                       src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:43beae9340794f8c9b78d6e2e83efecf.png"
@@ -74,14 +76,22 @@
       <view class="btn remark-btn wt200 mr32" @click="onCancel">取消</view>
       <view class="btn refund-btn" @click="onfinish">验货完成</view>
     </view>
+    <multi-product-popup
+      ref="productPop"
+      :list="isMulitProdct"
+      @openModal="openModal"
+      @closeModal="closeModal"
+    ></multi-product-popup>
   </view>
 </template>
 <script>
 import numberCounter from './numberCounter.vue'
+import multiProductPopup from './multiProductPopup.vue'
 
 export default {
   components: {
-    numberCounter
+    numberCounter,
+    multiProductPopup
   },
   props: {
     expend: {
@@ -104,15 +114,49 @@ export default {
   data() {
     return {
       goodNum: 0,
-      goodList: [{ spec: 3 }, {}, {}, {}]
+      isMulitProdct: [],
+      goodList: [{ num: 3 }, {}, {}, {}, { skuCode: '111' }]
     }
   },
   watch: {
-    scanCode(val) {}
+    scanCode(code) {
+      console.log('查询商品码', code)
+      if (!code) return
+      this.isMulitProdct = this.goodList.filter(item => item[this.scanType] === code)
+      if (this.isMulitProdct.length > 0) {
+        this.$ref.productPop.open()
+      } else {
+        const targetIndex = this.goodList.findIndex(item => item.skuCode === code)
+        this.scrollToTarget(targetIndex)
+      }
+    }
   },
-
+  mounted() {},
   methods: {
+    openModal() {
+      this.$emit('multiPopChange', true)
+    },
+    closeModal() {
+      this.$emit('multiPopChange', false)
+    },
+    scrollToTarget(index) {
+      const that = this
+      uni
+        .createSelectorQuery()
+        .in(this)
+        .select(`#item-${index}`)
+        .boundingClientRect(data => {
+          if (data) {
+            that.$refs.scrollView.scrollTo({
+              scrollTop: data.top,
+              duration: 300
+            })
+          }
+        })
+        .exec()
+    },
     onSetGoodList(list = []) {
+      this.scrollToTarget(4)
       this.goodList = list.map(item => {
         item.expend = false
         return item
@@ -142,7 +186,7 @@ export default {
         goodNum = 0
       }
       goodNum = num
-      const countClass = this.onCalcSty(this.goodList[index].spec, goodNum)
+      const countClass = this.onCalcSty(this.goodList[index].num, goodNum)
       this.$set(this.goodList[index], 'goodNum', goodNum)
       this.$set(this.goodList[index], 'countClass', countClass)
     },
@@ -159,11 +203,11 @@ export default {
       const expend = !this.goodList[index].expend
       this.$set(this.goodList[index], 'expend', expend)
     },
-    onCalcSty(spec, goodNum) {
-      if (spec == goodNum && !!spec) {
+    onCalcSty(num, goodNum) {
+      if (num == goodNum && !!num) {
         return 'success'
       }
-      if (spec < goodNum || (!spec && goodNum > 0)) {
+      if (num < goodNum || (!num && goodNum > 0)) {
         return 'error'
       }
       return ''
