@@ -339,14 +339,6 @@ export default {
               })
               return false
             }
-          } else {
-            // uni.showToast({
-            //   title: '获取价格信息失败',
-            //   icon: 'none',
-            //   mask: true
-            // })
-            // return
-            throw new Error('获取价格信息失败')
           }
         }
         this.btnList = [
