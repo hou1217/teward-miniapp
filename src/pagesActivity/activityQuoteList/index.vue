@@ -670,16 +670,17 @@ export default {
     flex-grow: 0;
   }
   .table-header-col {
-    min-width: 140rpx;
+    min-width: 99rpx;
     text-align: center;
     flex-grow: 1;
   }
   .table-header-row {
     display: flex;
     flex-direction: row;
+    align-items: center;
   }
   .table-col-left {
-    width: 165rpx;
+    width: 125rpx;
     height: calc(80rpx + (var(--label-length) / 7) * 1em);
     // min-height: 94rpx;
     display: flex;
@@ -695,7 +696,7 @@ export default {
     }
   }
   .table-col {
-    min-width: 140rpx;
+    min-width: 97rpx;
     height: calc(80rpx + (var(--label-length) / 7) * 1em);
     display: flex;
     white-space: wrap;
@@ -711,7 +712,7 @@ export default {
     flex-direction: row;
 
     > .table-col:first-child {
-      width: 165rpx;
+      // width: 165rpx;
       flex-grow: 0;
     }
   }
