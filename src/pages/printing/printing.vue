@@ -270,7 +270,48 @@ export default {
     closeTimePicker() {
       this.timePickerVisible = false
     },
-    sureOrder(item) {
+    async sureOrder(item) {
+      const des = await getPriceApi({
+        receiveProvince: item.receiver && item.receiver.recProvince,
+        receiveCity: item.receiver && item.receiver.recCity,
+        receiveDistrict: item.receiver && item.receiver.recCounty,
+        sendProvince: item.sender && item.sender.sendProvince,
+        sendCity: item.sender && item.sender.sendCity,
+        sendDistrict: item.sender && item.sender.sendCounty,
+        platformId: 'LocalStore',
+        pickupType: item.schedulePickUpTimeRangeType === 1 ? 1 : 2
+      })
+      if (des && des.status && des.result) {
+        const totalFeeCur = des.result.totalFee || 0
+        const freightBalance = des.result.freightBalance || 0
+        if (totalFeeCur > freightBalance) {
+          uni.showModal({
+            title: '“优惠寄运费”余额不足',
+            content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${freightBalance}`,
+            cancelText: '取消',
+            confirmText: '去充值',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success: res => {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: '/pagesActivity/freightRecharge/index'
+                })
+              } else if (res.cancel) {
+              }
+            }
+          })
+          return
+        }
+      } else {
+        // uni.showToast({
+        //   title: '获取价格信息失败',
+        //   icon: 'none',
+        //   mask: true
+        // })
+        // return
+        throw new Error('获取价格信息失败')
+      }
       this.modifySource = ''
       this.orderInfo = item
       this.timePickerVisible = true
