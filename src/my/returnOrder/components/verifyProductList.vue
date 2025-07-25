@@ -1,0 +1,315 @@
+<!-- eslint-disable vue/require-default-prop -->
+<template>
+  <view class="verify-goods">
+    <view class="flexRowBetween mrHor28 billInfo">
+      <view><text>运单号： 324324324</text></view>
+      <view>售后编号：32432423432</view>
+    </view>
+    <scroll-view :style="{ height: expend ? '90vh' : '40vh' }" scroll-y>
+      <view style="padding-bottom: 300rpx">
+        <view v-for="(item, index) in goodList" :key="index" class="after-sale-card">
+          <!-- 头部信息 -->
+
+          <!-- 商品信息区 -->
+          <view class="product-info">
+            <!-- 商品图片 -->
+            <view class="picture-container">
+              <image
+                :src="
+                  'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:6c3d4036f98f4c149ae371e860b9702d.png'
+                "
+                class="product-thumb"
+                mode="aspectFill"
+              />
+            </view>
+
+            <!-- 文字信息 -->
+            <view class="text-info" :class="item.countClass">
+              <view class="product-name">的那可能看第三季咖啡大师艰苦奋斗看手机啊</view>
+              <view class="meta-info">
+                <view class="spec">颜色分类：亮粉X2</view>
+                <view class="flexRowBetween flex-end">
+                  <view class="flexCol">
+                    <text class="after-sale-no">商品编号：2345456777788888</text>
+                    <text v-if="item.expend" class="after-sale-no">货品规格编号：2345456777788888</text>
+                    <text v-if="item.expend" class="after-sale-no">规格编号：2345456777788888</text>
+                  </view>
+                  <view class="flexRowBetween" @click="onExpend(index)">
+                    <text class="expend-txt">{{ item.expend ? '收起' : '展开' }}</text>
+                    <img
+                      src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:43beae9340794f8c9b78d6e2e83efecf.png"
+                      class="arrow-ic"
+                      :class="item.expend && 'up'"
+                    />
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 底部操作栏 -->
+          <view class="action-bar">
+            <view class="flexRowBetween">
+              <text class="input-txt">收货商品数量</text
+              ><number-counter
+                :max="1000"
+                :inputClass="item.countClass"
+                :value="item.goodNum"
+                @change="val => onGoodNumChange(val, index)"
+              ></number-counter>
+            </view>
+            <view class="flexRowBetween">
+              <text class="input-txt">次品数量</text
+              ><number-counter
+                :max="1000"
+                :value="item.defNum"
+                @change="val => onDefNumChange(val, index)"
+              ></number-counter>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="footer">
+      <view class="btn remark-btn wt200 mr32" @click="onCancel">取消</view>
+      <view class="btn refund-btn" @click="onfinish">验货完成</view>
+    </view>
+  </view>
+</template>
+<script>
+import numberCounter from './numberCounter.vue'
+
+export default {
+  components: {
+    numberCounter
+  },
+  props: {
+    expend: {
+      type: Boolean,
+      default: false
+    },
+    scanType: {
+      type: Number,
+      default: 1
+    },
+    scanCode: {
+      type: String,
+      default: ''
+    },
+    value: {
+      type: Object,
+      default: () => {}
+    }
+  },
+  data() {
+    return {
+      goodNum: 0,
+      goodList: [{ spec: 3 }, {}, {}, {}]
+    }
+  },
+  watch: {
+    scanCode(val) {}
+  },
+
+  methods: {
+    onSetGoodList(list = []) {
+      this.goodList = list.map(item => {
+        item.expend = false
+        return item
+      })
+    },
+    onCancel() {
+      const self = this
+      this.emitStopScan(true)
+      uni.showModal({
+        content: '商品正在验货中，取消将会自动结束当前验货，是否继续?',
+        cancelText: '取消',
+        confirmText: '确定',
+        confirmColor: '#006AFF',
+        success: res => {
+          if (res.confirm) {
+            self.$emit('cancel')
+          }
+          this.emitStopScan(false)
+        }
+      })
+    },
+    onGoodNumChange(num, index) {
+      console.log(num)
+      let goodNum = 0
+      if (!this.goodList[index].goodNum || !this.goodList[index]) {
+        this.$set(this.goodList[index], 'goodNum', 0)
+        goodNum = 0
+      }
+      goodNum = num
+      const countClass = this.onCalcSty(this.goodList[index].spec, goodNum)
+      this.$set(this.goodList[index], 'goodNum', goodNum)
+      this.$set(this.goodList[index], 'countClass', countClass)
+    },
+    onDefNumChange(num, index) {
+      if (!this.goodList[index].defNum) {
+        this.goodList[index].defNum = 0
+      }
+      this.$set(this.goodList[index], 'defNum', num)
+    },
+    emitStopScan(status) {
+      this.$emit('stopScan', status)
+    },
+    onExpend(index) {
+      const expend = !this.goodList[index].expend
+      this.$set(this.goodList[index], 'expend', expend)
+    },
+    onCalcSty(spec, goodNum) {
+      if (spec == goodNum && !!spec) {
+        return 'success'
+      }
+      if (spec < goodNum || (!spec && goodNum > 0)) {
+        return 'error'
+      }
+      return ''
+    },
+    onfinish() {
+      const validNull = this.goodList.every(item => item.goodNum == 0)
+      if (validNull) {
+        uni.showToast({
+          title: '数入'
+        })
+        return
+      }
+      this.emitStopScan(true)
+      try {
+      } finally {
+        this.emitStopScan(false)
+      }
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+.verify-goods {
+  .mrHor28 {
+    margin-inline: 28rpx;
+  }
+  .billInfo {
+    color: #1f2835;
+    font-size: 24rpx;
+    margin-bottom: 16rpx;
+  }
+  .flexRowBetween {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .flex-end {
+    align-items: flex-end;
+  }
+  .flexCol {
+    display: flex;
+    flex-direction: column;
+  }
+  .after-sale-card {
+    background: #ffffff;
+    border-radius: 24rpx;
+    padding: 16rpx 24rpx;
+    margin: 0 20rpx 16rpx 20rpx;
+
+    .product-info {
+      display: flex;
+      margin-bottom: 16rpx;
+      align-items: center;
+
+      .picture-container {
+        width: 126rpx;
+        height: 126rpx;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        margin-right: 16rpx;
+      }
+
+      .product-thumb {
+        width: 126rpx;
+        height: 126rpx;
+        border-radius: 20rpx;
+      }
+
+      .text-info {
+        flex: 1;
+        box-sizing: border-box;
+        background-color: #f2f3f5;
+        padding: 20rpx;
+        border-radius: 20rpx;
+        position: relative;
+        border: 1px solid #e0e1e3;
+        &.error {
+          border: 1px solid #f16a70;
+        }
+        &.success {
+          border: 1px solid #73d45f;
+        }
+        .product-name {
+          font-size: 28rpx;
+          font-weight: bold;
+          color: #1f2835;
+          line-height: 1.4;
+          display: -webkit-box;
+        }
+
+        .meta-info {
+          margin-top: 10rpx;
+          display: flex;
+          flex-direction: column;
+          .spec {
+            color: #1f2835;
+            font-size: 24rpx;
+            margin-bottom: 6rpx;
+          }
+          .expend-txt {
+            color: #999da3;
+            font-size: 24rpx;
+          }
+          .arrow-ic {
+            width: 20rpx;
+            height: 10rpx;
+            margin-left: 10rpx;
+            &.up {
+              transform: rotate(180deg);
+            }
+          }
+          .after-sale-no {
+            margin-block: 6rpx;
+            color: #999da3;
+            font-size: 24rpx;
+            margin-right: 16rpx;
+          }
+        }
+      }
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .input-txt {
+        color: #1f2835;
+        font-size: 24rpx;
+        margin-right: 12rpx;
+      }
+    }
+  }
+  .footer {
+    justify-content: flex-end;
+    .wt200 {
+      width: 200rpx;
+    }
+    .mr32 {
+      margin-right: 32rpx;
+    }
+  }
+  .gray {
+    background-color: red;
+  }
+}
+</style>

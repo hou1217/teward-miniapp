@@ -1,6 +1,8 @@
+<!-- eslint-disable prettier/prettier -->
+<!-- eslint-disable vue/no-parsing-error -->
 <template>
   <view class="container">
-    <custom-top ref="customNavBar" title="退货扫描" @clickBackCallFn="onPageBack"></custom-top>
+    <custom-top ref="customNavBar" :title="isGoodChecking?'核验商品':'退货扫描'" @clickBackCallFn="onPageBack"></custom-top>
     <!-- 顶部标题 -->
 
     <!-- 扫码区域 -->
@@ -32,6 +34,11 @@
           </cover-view>
           <cover-view class="action-text">手输运单</cover-view>
         </cover-view>
+        <cover-view v-if="isGoodChecking" class="flexRowCenter">
+          <cover-view class="goodScanType" :class="scanType === 1 &&'active'" @click="scanType = 1">商品编码</cover-view>
+          <cover-view class="goodScanType mrLR24" :class="scanType === 2 &&'active'" @click="scanType = 2">货品规格编码</cover-view>
+          <cover-view class="goodScanType" :class="scanType === 3 &&'active'" @click="scanType = 3">规格条码</cover-view>
+        </cover-view>
         <cover-view class="action-btn-container">
           <cover-view
             class="act-btn-view"
@@ -56,7 +63,7 @@
       class="custom-modal"
      
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
-    >
+    > 
       <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
@@ -70,100 +77,111 @@
             class="expend-icon"
           />
         </view>
-        <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
-          <!-- 扫描状态文字 -->
-          <text class="scan-text"
-            >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length <= 20 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
-          >
-
-          <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text>
+        <view v-if="isGoodChecking">
+          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :scanCode="scanGoodCode" @cancel="onCancelGoodsCheck" @stopScan="onStopScan"></verify-product-list>
         </view>
-        <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
-          <view
-            class="tab-view"
-            :class="curPlatform === 'all' ? 'active' : ''"
-            @click="changePlatform({ platformId: 'all' })"
-            >全部({{ allList.length || 0 }})</view
-          >
-          <view
-            v-for="(item, index) in list"
-            :key="item.platformId"
-            class="tab-view"
-            :class="item.platformId === curPlatform ? 'active' : ''"
-            @click="changePlatform(item)"
-          >
-            <image :src="item.platformLogo" class="platformLogo" />
-            <text class="tab-text">{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
+        <view v-else>
+          <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
+            <!-- 扫描状态文字 -->
+            <text class="scan-text"
+              >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
+            >
+            <view class="flexRowCenter">
+              <switch :checked="goodCheckSwitch" class="switch-view" color="#006AFF" @change="onSwitchChange"/>
+              <text class="scan-text">自动商品验货</text>
+              <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1b1d792a16264488a64699290f7bd6eb.png" class="que-ic"/>
+            </view>
+            <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text>
           </view>
-        </scroll-view>
+          <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
+            <view
+              class="tab-view"
+              :class="curPlatform === 'all' ? 'active' : ''"
+              @click="changePlatform({ platformId: 'all' })"
+              >全部({{ allList.length || 0 }})</view
+            >
+            <view
+              v-for="(item) in list"
+              :key="item.platformId"
+              class="tab-view"
+              :class="item.platformId === curPlatform ? 'active' : ''"
+              @click="changePlatform(item)"
+            >
+              <image :src="item.platformLogo" class="platformLogo" />
+              <text class="tab-text">{{ item.platformName }}({{ item.data ? item.data.length : 0 }})</text>
+            </view>
+          </scroll-view>
 
-        <!-- 退货单列表 -->
-        <scroll-view scroll-y class="list-container" :style="{ height: showOrderModal ? '90vh' : '40vh' }">
-          <view style="padding-bottom: 430rpx" class="order-list-view">
-            <item-view
-              v-for="(item, index) in returnList"
-              :key="item.rsOrderId"
-              :item="item"
-              :curPlatform="curPlatform"
-              :showOperatBtn="showOperatBtn"
-              @onChecked="onCheckboxChange"
-              @onClickRefund="onClickRefund"
-              @onClickReject="onClickReject"
-              @onOpenGoodListModal="onOpenGoodListModal"
-              @onDelete="onDelete"
-            ></item-view>
-          </view>
-        </scroll-view>
-        <!-- 底部操作 -->
+          <!-- 退货单列表 -->
+          <scroll-view scroll-y class="list-container" :style="{ height: showOrderModal ? '90vh' : '40vh' }">
+            <view style="padding-bottom: 430rpx" class="order-list-view">
+              <item-view
+                v-for="(item) in returnList"
+                :key="item.rsOrderId"
+                :item="item"
+                :curPlatform="curPlatform"
+                :showOperatBtn="showOperatBtn"
+                :goodCheckSwitch="goodCheckSwitch"
+                @onClickCheck="onCheckGoods"
+                @onChecked="onCheckboxChange"
+                @onClickRefund="onClickRefund"
+                @onClickReject="onClickReject"
+                @onOpenGoodListModal="onOpenGoodListModal"
+                @onDelete="onDelete"
+              ></item-view>
+            </view>
+          </scroll-view>
+          <!-- 底部操作 -->
 
-        <view v-if="allList.length" class="footer">
-          <view v-if="showOperatBtn" class="checked-all" @click="onCheckedAll(item)">
-            <image
-              class="checked-icon"
-              :src="
-                checkedAll
-                  ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:30822eb4483b4dbeafe91a879051f8a7.png'
-                  : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
-              "
-            />全选({{ checkedNum }})
-          </view>
-          <view v-else class="scan-tip-small">
-            <view>以上包裹已登记，</view>
-            <view>如有需要可继续处理退款或备注</view>
-          </view>
-          <view v-if="showOperatBtn" class="btn-container">
-            <view v-if="footerBtns.includes('toOperate')" class="toOperate-btn">因平台功能限制</br>请前往商家后台退款</view>
-            <view v-if="footerBtns.includes('toOperate2')" class="toOperate-btn">因平台功能限制</br>不支持批量退款</view>
-            <view class="flexCol" @click="onHidOperatBtn">
+          <view v-if="allList.length" class="footer">
+            <view v-if="showOperatBtn" class="checked-all" @click="onCheckedAll(item)">
               <image
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fde0013317c8471e923bc8476a7d64e4.png"
-                class="icon"
-              />
-              <text>返回</text>
+                class="checked-icon"
+                :src="
+                  checkedAll
+                    ? 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:30822eb4483b4dbeafe91a879051f8a7.png'
+                    : 'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:de1eb5b074ae46a68d7175fb3b9d3a4d.png'
+                "
+              />全选({{ checkedNum }})
             </view>
-            <view class="flexCol" @click="handleClearAllData">
-              <image
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:4b443edc26bd4474a0f35e682cecadaf.png"
-                class="icon"
-              />
-              <text>删除</text>
+            <view v-else class="scan-tip-small">
+              <view>以上包裹已登记，</view>
+              <view>如有需要可继续处理退款或备注</view>
             </view>
-            <view v-if="footerBtns.includes('remark')" class="flexCol" @click="batchRemark">
-              <image
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:004c7c46f95e49049c3da02d5ebb1d0a.png"
-                class="icon"
-              />
-              <text>入库备注</text>
+            <view v-if="showOperatBtn" class="btn-container">
+              <view v-if="footerBtns.includes('toOperate')" class="toOperate-btn">因平台功能限制</br>请前往商家后台退款</view>
+              <view v-if="footerBtns.includes('toOperate2')" class="toOperate-btn">因平台功能限制</br>不支持批量退款</view>
+              <view class="flexCol" @click="onHidOperatBtn">
+                <image
+                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fde0013317c8471e923bc8476a7d64e4.png"
+                  class="icon"
+                />
+                <text>返回</text>
+              </view>
+              <view class="flexCol" @click="handleClearAllData">
+                <image
+                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:4b443edc26bd4474a0f35e682cecadaf.png"
+                  class="icon"
+                />
+                <text>删除</text>
+              </view>
+              <view v-if="footerBtns.includes('remark')" class="flexCol" @click="batchRemark">
+                <image
+                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:004c7c46f95e49049c3da02d5ebb1d0a.png"
+                  class="icon"
+                />
+                <text>入库备注</text>
+              </view>
+              <view v-if="footerBtns.includes('refund')" class="btn remark-btn" @click="batchApprove">同意退款</view>
             </view>
-            <view v-if="footerBtns.includes('refund')" class="btn remark-btn" @click="batchApprove">同意退款</view>
-          </view>
-          <view v-else class="btn-empty-container">
-            <view style="display:flex;flex-direction: row;align-items: center;">
-              <view class="" @click="onClickShowBtn">去处理</view>
-              <image
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:dd06f19cd39741a49f7b8e84cc443393.png"
-                class="toExpand-icon"
-              />
+            <view v-else class="btn-empty-container">
+              <view style="display:flex;flex-direction: row;align-items: center;">
+                <view class="" @click="onClickShowBtn">去处理</view>
+                <image
+                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:dd06f19cd39741a49f7b8e84cc443393.png"
+                  class="toExpand-icon"
+                />
+              </view>
             </view>
           </view>
         </view>
@@ -223,6 +241,7 @@ import bindShop from './components/bindShop'
 import { PLATFORM_BTN_OPTIONS, PLATFORM_LOGO_OPTIONS } from './constant'
 import itemView from './components/itemView'
 import audioPlayer from './components/audio-player'
+import verifyProductList from './components/verifyProductList.vue'
 import searchOrderModal from './components/searchOrderModal.vue'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import goodListModal from './components/goodListModal.vue'
@@ -231,6 +250,7 @@ import RemarkInfo from '@/my/components/returnScan/remark-info.vue'
 import RejectRefund from '@/my/components/returnScan/reject-refund.vue'
 import FailedList from '@/my/components/returnScan/failed-list.vue'
 import OperatePop from './components/operate-pop.vue'
+
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
 const EXPAND_HEIGHT = 68
@@ -255,7 +275,8 @@ export default {
     searchOrderModal,
     PrivacyPop,
     goodListModal,
-    OperatePop
+    OperatePop,
+    verifyProductList
   },
   data() {
     return {
@@ -298,14 +319,14 @@ export default {
       bottom: '128rpx',
       goods: {},
       list: [],
-      allList: [],
+      allList: [{isShowRejectRefundBtn: true, isShowApproveRefundBtn: true, aftersaleId: 322432142, showOperatBtn: true}],
       rejectList: [], // 拒绝列表
       refundList: [], // 同意列表
       remarkList: [], // 备注列表
       touchStartY: 0, // 触摸起始Y坐标
-      drawerPosition: 0, // 当前抽屉位置（0=收起状态，1=展开状态）
+    
       translateY: `${HIDE_HEIGHT}vh`, // 当前Y轴位移
-      drawerHeight: HIDE_HEIGHT, // 抽屉高度，单位vh
+     
       qrUrl: '',
       scanUser: '',
       startY: '',
@@ -313,6 +334,12 @@ export default {
       failedList: [],
       defaultLimit: 50,
       isFirstLoad: true,
+      isGoodChecking: false, // 是否校验商品
+      scanType: 1,
+      goodCheckSwitch: false,
+      changeScan: false,
+      verifyGoodData: {},
+      scanGoodCode: ''
     }
   },
   computed: {
@@ -324,7 +351,7 @@ export default {
         this.refundModalVisible ||
         this.remarkModalVisible ||
         this.showOrderModal ||
-        this.failedListVisible
+        this.failedListVisible || this.changeScan
       ) {
         return false
       }
@@ -381,6 +408,9 @@ export default {
     }
   },
   watch: {
+    scanType(val) {
+      uni.setStorageSync('scanType', val)
+    },
     returnList(val) {
       const checkedList = val.filter(item => item.checked === true)
       this.checkedAll = checkedList.length === val.length
@@ -397,7 +427,10 @@ export default {
   },
   mounted() {
     // this.initCamera()
-
+    const scanType = uni.getStorageSync('scanType') || 1
+    const goodCheckSwitch = uni.getStorageSync('goodCheckSwitch') || false
+    this.scanType = scanType
+    this.goodCheckSwitch = goodCheckSwitch
     if (this.$refs.customNavBar) {
       this.marginTop = this.$refs.customNavBar.totalNavHeight || 128
     }
@@ -444,6 +477,18 @@ export default {
   methods: {
     error(err) {
       console.log('相机调用失败', err)
+    },
+    onSwitchChange(e) {
+      const checked = e?.detail.value
+      this.goodCheckSwitch = checked
+      uni.setStorageSync('goodCheckSwitch', checked)
+    },
+    // 校验商品时需要禁止相机的情况
+    onStopScan(status) {
+      this.changeScan = status
+    },
+    onCancelGoodsCheck() {
+      this.isGoodChecking = false
     },
     getProperties() {
       getPropertiesFromApollo({
@@ -683,6 +728,7 @@ export default {
       const that = this
       const filterPlat = ['KuaiShou', 'TaoBao', 'ALi1688']
       let selectedItemsNew =
+        // eslint-disable-next-line array-callback-return
         selectedItems.filter(item => {
           if (item.platformId && !filterPlat.includes(item.platformId) && item.aftersaleStatus === 5) {
             return item
@@ -781,9 +827,10 @@ export default {
       const targetIds = newData.map(item => item.rsOrderId)
 
       // 2. 创建新数组避免直接修改原数据
-      this.list.forEach((platform, listIndex) => {
+      this.list.forEach((platform) => {
         // 3. 过滤当前平台的数据
 
+        // eslint-disable-next-line array-callback-return
         const filteredData = platform.data.filter(item => {
           if (!targetIds.find(i => i === item.rsOrderId)) {
             return item
@@ -796,6 +843,7 @@ export default {
         }
       })
       this.list = this.list.filter(item => item.data.length > 0)
+      // eslint-disable-next-line array-callback-return
       this.allList = this.allList.filter(item => {
         if (!targetIds.includes(item.rsOrderId)) {
           return item
@@ -808,17 +856,7 @@ export default {
     handleEnd(scene) {
       console.log('播放结束:', scene)
     },
-    expandModal() {
-      this.translateY = '0vh'
-      this.drawerPosition = 1
-      this.drawerHeight = this.SHOW_HEIGHT
-    },
-    closeModal() {
-      // 下拉超过阈值，回到半屏状态
-      this.translateY = `${this.HIDE_HEIGHT}vh`
-      this.drawerPosition = 0
-      this.drawerHeight = this.HIDE_HEIGHT
-    },
+   
 
     // 全选/反选方法
     onCheckedAll() {
@@ -956,7 +994,7 @@ export default {
       return true
     },
     async onScanCode(e) {
-      console.log(this.stopScan, this.drawerPosition, this.isLogin, '===')
+      console.log(this.stopScan, this.isLogin, '===')
       if (!this.isLogin) {
         const isLogin = await this.$handleUserLogin(false)
         if (!isLogin) return
@@ -975,8 +1013,13 @@ export default {
       try {
         // 获取扫描结果
         const code = e.detail.result
-        if (!this.validateCode(code)) return
-        this.queryData(code)
+        console.log(code,"扫码值========")
+        if (this.isGoodChecking) {
+          this.ScanGoodCode(code)
+        } else {
+          if (!this.validateCode(code)) return
+          this.queryData(code)
+        }
       } catch (err) {
         console.log(err, '失败')
         uni.showToast({ title: '扫码失败', icon: 'none' })
@@ -984,6 +1027,14 @@ export default {
         // 处理完成解锁
         this.isScanning = false
       }
+    },
+    ScanGoodCode(code) {
+      this.scanGoodCode = code
+    },
+    onCheckGoods(item) {
+      this.isGoodChecking = true
+      this.verifyGoodData = item
+      this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
     },
     // 切换tabtabtab----tab
     changePlatform(item) {
@@ -1066,7 +1117,6 @@ export default {
       }
     },
     checkAuth() {
-      const that = this
       uni.getSetting({
         success(res) {
           console.log('getSetting', res)
@@ -1198,6 +1248,27 @@ export default {
     flex-direction: column;
   }
 }
+.flexRowCenter {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.goodScanType {
+  font-size: 20rpx;
+  color: #1F2835;
+  line-height: 36rpx;
+  padding: 5rpx 16rpx;
+  border-radius: 125rpx;
+  background-color: #ffffff;
+  &.active {
+    background-color: #006AFF;
+    color: #ffffff;
+  }
+}
+.mrLR24 {
+  margin: 0 24rpx;
+}
 .bottom-action-bar {
   /* 固定定位 */
   min-height: 64rpx;
@@ -1220,7 +1291,18 @@ export default {
     font-size: 24rpx;
     color: #1f2835;
   }
-
+  .switch-view {
+    transform:scale(0.55);
+    margin-right: -26rpx;
+    margin-top: 8rpx
+  }
+     
+  
+  .que-ic {
+    width: 28rpx;
+    height: 28rpx;
+    margin-left: 8rpx;
+  }
   .scan-tip {
     font-size: 24rpx;
     color: #ff9900;
