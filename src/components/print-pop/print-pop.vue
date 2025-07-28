@@ -1739,7 +1739,7 @@ export default {
                   }
                 }
               }
-              const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              const errMsgList = errList.filter(item => item.message.indexOf('优惠寄运费余额不足') > -1)
               if (errMsgList && errMsgList.length > 0) {
                 params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条\r\n优惠寄运费不足`
                 params.showCancel = true
@@ -1963,7 +1963,7 @@ export default {
           if (errMsgList && errMsgList.length > 0) {
             uni.showModal({
               title: '“优惠寄运费”余额不足',
-              content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费余额不足”余额充足才可打单发货，现在去充值？',
+              content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费”余额充足才可打单发货，现在去充值？',
               cancelText: '取消',
               confirmText: '去充值',
               cancelColor: '#333333',
