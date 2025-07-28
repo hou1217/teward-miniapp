@@ -66,12 +66,14 @@
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
       </view>
     </view>
-    <view class="afterSale-info">
-      <text class="gray-txt">退款金额:</text>
-      <text>¥3333.33</text>
-      <text class="gray-txt">验货结果:</text>
-      <text>收货商品数(32321)</text>
-      <text>次品数(32321)</text>
+    <view v-if="item.aftersaleId" class="afterSale-info">
+      <text v-if="item.payment != null" class="gray-txt">退款金额:</text>
+      <text v-if="item.payment != null">¥{{ item.payment }}</text>
+      <view v-if="item.returnGoodsNum">
+        <text class="gray-txt">验货结果:</text>
+        <text>收货商品数({{ item.returnGoodsNum || '' }})</text>
+        <text>次品数({{ item.defectiveGoodsNum || '' }})</text>
+      </view>
     </view>
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
@@ -99,6 +101,7 @@
       </view>
     </view>
     <img
+      v-if="item.verifyGoodsStatus"
       src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:cd6f3217f5c141bbb8246c7aa8e408c3.png"
       class="hasChecked"
     />

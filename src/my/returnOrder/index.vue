@@ -44,9 +44,9 @@
           <cover-view class="action-text">手输运单</cover-view>
         </cover-view>
         <cover-view v-if="isGoodChecking" class="flexRowCenter">
-          <cover-view class="goodScanType" :class="scanType === 'shopOwnerSkuCode' &&'active'" @click="scanType = 1">商品编码</cover-view>
-          <cover-view class="goodScanType mrLR24" :class="scanType === 'specCode' &&'active'" @click="scanType = 2">货品规格编码</cover-view>
-          <cover-view class="goodScanType" :class="scanType === 'specBarcode' &&'active'" @click="scanType = 3">规格条码</cover-view>
+          <cover-view class="goodScanType" :class="scanType === 'shopOwnerSkuCode' &&'active'" @click="scanType = 'shopOwnerSkuCode'">商品编码</cover-view>
+          <cover-view class="goodScanType mrLR24" :class="scanType === 'specCode' &&'active'" @click="scanType = 'specCode'">货品规格编码</cover-view>
+          <cover-view class="goodScanType" :class="scanType === 'specBarcode' &&'active'" @click="scanType = 'specBarcode'">规格条码</cover-view>
         </cover-view>
         <cover-view class="action-btn-container">
           <cover-view
@@ -87,7 +87,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :scanCode="scanGoodCode" @cancel="onCancelGoodsCheck" @stopScan="onStopScan" @multiPopChange="onStopScan"></verify-product-list>
+          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :scanCode="scanGoodCode" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" ></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -197,6 +197,7 @@
       </view>
     </view>
     <search-good-modal ref="searchGoodModal" :visible="searchGoodVisible"
+      :type="calcGoodModalType"
       @confirm="onsearchConfirm"
       @cancel="onsearchCancel"></search-good-modal>
     <search-order-modal
@@ -334,7 +335,7 @@ export default {
       bottom: '128rpx',
       goods: {},
       list: [],
-      allList: [{isShowRejectRefundBtn: true, isShowApproveRefundBtn: true, aftersaleId: 322432142, showOperatBtn: true}],
+      allList: [],
       rejectList: [], // 拒绝列表
       refundList: [], // 同意列表
       remarkList: [], // 备注列表
@@ -361,6 +362,7 @@ export default {
   computed: {
     showCoverView() {
       if (
+        this.searchGoodVisible || 
         this.searchModalVisible ||
         this.goodModalVisible ||
         this.rejectModalVisible ||
@@ -376,6 +378,7 @@ export default {
     stopScan: {
       get() {
         if (
+          this.searchGoodVisible || 
           this.searchModalVisible ||
           this.goodModalVisible ||
           this.rejectModalVisible ||
@@ -414,13 +417,18 @@ export default {
       }
       return []
     },
-
     footerBtns() {
       const btns = this.PLATFORM_BTN_OPTIONS.find(item => item.platform === this.curPlatform)
       if (btns) {
         return btns.footerBtns
       }
       return []
+    },
+    calcGoodModalType() {
+      if (this.scanType === 'shopOwnerSkuCode') return '商品编码' 
+      if (this.scanType === 'specCode') return '货品规格编码'
+      if (this.scanType === 'specBarcode') return '规格条码'
+      return '商品编码'
     }
   },
   watch: {
@@ -460,7 +468,6 @@ export default {
     
   },
   async onShow() {
-    console.log('onShow======', getApp().globalData.query)
     // 检查相机权限
     this.checkAuth()
 
@@ -509,6 +516,16 @@ export default {
     onCancelGoodsCheck() {
       this.isGoodChecking = false
     },
+    async onRefreshList(item) {
+      if (!item.returnBillCode) return
+     const res = await this.saveOrder(item.returnBillCode)
+     if (res && res.status) {
+       const list = res.result && res.result.length > 0 ? res.result : null
+       if (list) {
+        this.unDateItemsByRsOrderId(list)
+       } 
+     }
+    },
     getProperties() {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.approveMaxCountApolloKey'
@@ -541,11 +558,14 @@ export default {
       this.showOperatBtn = true
       this.showOrderModal = true
     },
-    async queryData(code) {
+    async saveOrder(code) {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
+      return res
+    },
+    async queryData(code) {
+      const res = await this.saveOrder(code)
       console.log('退货单号', code, '接口saveOrderApi==》', res)
       if (res && res.status) {
-        // isNew if (data.isNew) {
         const list = res.result && res.result.length > 0 ? res.result : null
         console.log(list, 'data=========')
         let isExist = false
@@ -692,10 +712,8 @@ export default {
     onClickRefund(list) {
       this.refundList = list
       this.refundModalVisible = true
-      console.log('选中的同意退款==>', list)
     },
     refreshRemarkInfo(data) {
-      console.log('refreshRemarkInfo====>', data)
       this.remarkModalVisible = false
       this.unDateItemsByRsOrderId(data)
     },
@@ -704,14 +722,12 @@ export default {
       this.removeItemsByRsOrderId(data)
     },
     refreshAgreeRefundList(data) {
-      console.log('refreshAgreeRefundList====>', data)
       this.removeItemsByRsOrderId(data)
     },
     // 点击备注操作---打开弹窗
     onClickRemark(list) {
       this.remarkList = list
       this.remarkModalVisible = true
-      console.log('选中的备注==>', list)
     },
     onHidOperatBtn() {
       this.showOperatBtn = false
@@ -1065,9 +1081,12 @@ export default {
     },
     onCheckGoods(item) {   
       this.isGoodChecking = true
-       this.scanGoodCode = '111'
+      
       this.verifyGoodData = item
-      this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
+      this.$nextTick(() => {
+        this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
+
+      })
     },
     // 切换tabtabtab----tab
     changePlatform(item) {
@@ -1096,29 +1115,7 @@ export default {
       uni.removeStorageSync('tempList')
       uni.removeStorageSync('checkedPlatform')
     },
-    // 数据持久化====
-    saveData() {
-      // 2. 全局变量
-      getApp().globalData.tempList = this.list
-      getApp().globalData.checkedPlatform = this.curPlatform
-      // 3. 本地存储
-      uni.setStorageSync('tempList', this.list)
-      uni.setStorageSync('checkedPlatform', this.curPlatform)
-
-      const { currentSize, limitSize } = uni.getStorageInfoSync()
-      if (currentSize > limitSize * 0.9) {
-        uni.showToast({ title: '存储空间不足，数据可能会丢失', icon: 'none' })
-      }
-    },
-    getCacheData() {
-      // let list = getApp().globalData.tempList
-      // this.curPlatform = getApp().globalData.checkedPlatform || uni.getStorageSync('checkedPlatform')
-      // if (!list) {
-      //   list = uni.getStorageSync('tempList')
-      // }
-      // this.list = list || []
-    },
-
+  
     onCloseGoodModal() {
       this.goodModalVisible = false
     },
@@ -1128,7 +1125,11 @@ export default {
       this.isDragging = true
     },
     onsearchCancel() {
-      this.searchModalVisible = false
+      if(this.isGoodChecking) {
+        this.searchGoodVisible = false
+      } else {
+        this.searchModalVisible = false
+      }
     },
     onPageBack(cb) {
       const that = this

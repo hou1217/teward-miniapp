@@ -64,7 +64,7 @@
               <text class="input-txt">次品数量</text
               ><number-counter
                 :max="1000"
-                :value="item.defNum"
+                :value="item.defectiveGoodsNum"
                 @change="val => onDefNumChange(val, index)"
               ></number-counter>
             </view>
@@ -82,16 +82,20 @@
       @openModal="openModal"
       @closeModal="closeModal"
     ></multi-product-popup>
+    <zto-toast ref="toast"></zto-toast>
   </view>
 </template>
 <script>
 import numberCounter from './numberCounter.vue'
 import multiProductPopup from './multiProductPopup.vue'
+import { completeVerifyGoodsApi } from '@/api/orderWay/orderWay'
+import { ztoToast } from '@/components/zto-toast/index'
 
 export default {
   components: {
     numberCounter,
-    multiProductPopup
+    multiProductPopup,
+    ztoToast
   },
   props: {
     expend: {
@@ -113,9 +117,10 @@ export default {
   },
   data() {
     return {
-      goodNum: 0,
       isMulitProdct: [],
-      goodList: [{ num: 3 }, {}, {}, {}, { skuCode: '111' }]
+      RETURN_NUM: 'returnGoodsNum',
+      DEF_NUM: 'defectiveGoodsNum',
+      goodList: []
     }
   },
   watch: {
@@ -180,21 +185,21 @@ export default {
     },
     onGoodNumChange(num, index) {
       console.log(num)
-      let goodNum = 0
-      if (!this.goodList[index].goodNum || !this.goodList[index]) {
-        this.$set(this.goodList[index], 'goodNum', 0)
-        goodNum = 0
+      let returnGoodsNum = 0
+      if (!this.goodList[index].returnGoodsNum || !this.goodList[index]) {
+        this.$set(this.goodList[index], this.RETURN_NUM, 0)
+        returnGoodsNum = 0
       }
-      goodNum = num
-      const countClass = this.onCalcSty(this.goodList[index].num, goodNum)
-      this.$set(this.goodList[index], 'goodNum', goodNum)
+      returnGoodsNum = num
+      const countClass = this.onCalcSty(this.goodList[index].num, returnGoodsNum)
+      this.$set(this.goodList[index], this.RETURN_NUM, returnGoodsNum)
       this.$set(this.goodList[index], 'countClass', countClass)
     },
     onDefNumChange(num, index) {
-      if (!this.goodList[index].defNum) {
-        this.goodList[index].defNum = 0
+      if (!this.goodList[index].defectiveGoodsNum) {
+        this.goodList[index].defectiveGoodsNum = 0
       }
-      this.$set(this.goodList[index], 'defNum', num)
+      this.$set(this.goodList[index], this.DEF_NUM, num)
     },
     emitStopScan(status) {
       this.$emit('stopScan', status)
@@ -203,17 +208,17 @@ export default {
       const expend = !this.goodList[index].expend
       this.$set(this.goodList[index], 'expend', expend)
     },
-    onCalcSty(num, goodNum) {
-      if (num == goodNum && !!num) {
+    onCalcSty(num, returnGoodsNum) {
+      if (num == returnGoodsNum && !!num) {
         return 'success'
       }
-      if (num < goodNum || (!num && goodNum > 0)) {
+      if (num < returnGoodsNum || (!num && returnGoodsNum > 0)) {
         return 'error'
       }
       return ''
     },
-    onfinish() {
-      const validNull = this.goodList.every(item => item.goodNum == 0)
+    async onfinish() {
+      const validNull = this.goodList.every(item => item[this.RETURN_NUM] == 0)
       if (validNull) {
         uni.showToast({
           title: '数入'
@@ -222,6 +227,32 @@ export default {
       }
       this.emitStopScan(true)
       try {
+        const params = {
+          rsOrderId: this.value.rsOrderId,
+          verifyGoodsList:
+            // eslint-disable-next-line array-callback-return
+            this.goodList.map(item => {
+              if (item.returnGoodsNum > 0) {
+                return {
+                  verifyGoodsId: item.numId,
+                  returnGoodsNum: item.returnGoodsNum || 0,
+                  defectiveGoodsNum: item.defectiveGoodsNum || 0
+                }
+              }
+            }) || []
+        }
+        console.log(params, 'ppppppppppp')
+
+        const res = await completeVerifyGoodsApi(params)
+        if (res && res.status) {
+          uni.showToast({
+            title: '验收成功',
+            icon: 'success'
+          })
+          this.emit('success', this.value)
+        } else {
+          this.$refs.toast.show(res.message)
+        }
       } finally {
         this.emitStopScan(false)
       }

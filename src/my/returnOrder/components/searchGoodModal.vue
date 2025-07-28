@@ -3,7 +3,7 @@
   <view v-if="visible" class="modal-mask" @tap="onFocus">
     <view class="modal-container">
       <!-- 标题 -->
-      <view class="modal-title">运单号</view>
+      <view class="modal-title">{{ type }}</view>
 
       <!-- 输入区域 -->
       <view class="input-wrapper" @tap="onFocus">
@@ -12,7 +12,7 @@
           v-model="trackingNumber"
           class="input-box"
           :focus="autoFocus"
-          placeholder="请输入运单号"
+          :placeholder="`请输入${type}`"
           placeholder-class="placeholder-style"
         />
         <cover-image
@@ -41,6 +41,10 @@ export default {
     visible: {
       type: Boolean,
       default: false
+    },
+    type: {
+      type: String,
+      default: ''
     }
   },
 
