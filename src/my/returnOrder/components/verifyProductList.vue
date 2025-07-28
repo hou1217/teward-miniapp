@@ -28,7 +28,7 @@
             <!-- 文字信息 -->
             <view class="text-info" :class="item.countClass">
               <view class="product-name">的那可能看第三季咖啡大师艰苦奋斗看手机啊</view>
-              <view class="meta-info">
+              <view v-if="item.aftersaleId" class="meta-info">
                 <view v-if="item.skuPropertiesName" class="spec">颜色分类：{{ item.skuPropertiesName || '' }}</view>
                 <view class="flexRowBetween flex-end">
                   <view class="flexCol">

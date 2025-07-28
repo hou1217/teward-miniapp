@@ -86,7 +86,15 @@
           <text class="btn-text">同意退款</text>
         </view>
         <view v-if="goodCheckSwitch" class="refuse-btn" @click="onVerifyGoods">
-          <text class="btn-text">{{ item.verifyGoodsResult ? '重新验货' : '去验货' }}</text>
+          <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
+        </view>
+      </view>
+    </view>
+    <view v-else class="action-bar">
+      <text v-if="item.orderAmount != null" class="refund-amount">订单金额：￥{{ item.orderAmount || '' }}</text>
+      <view class="flexRow">
+        <view v-if="goodCheckSwitch" class="refuse-btn" @click="onVerifyGoods">
+          <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
         </view>
       </view>
     </view>

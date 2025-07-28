@@ -1,5 +1,5 @@
 import { ENV_CONFIG } from '@/config/system'
-import { invokeAuthenticateMore, invokeAuthenticate } from '@/utils/service'
+import { invokeAuthenticateMore, invokeAuthenticate, invokeAsync } from '@/utils/service'
 
 /**
  * 根据运单号获取运单节点信息
@@ -48,4 +48,8 @@ export const approveRefundApi = params => {
 // 拒绝退款
 export const rejectRefundApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/rejectRefund`, { data: params }, '1')
+}
+// 获取运单规则接口
+export const getBillRuleApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/getBillRuleConfig`, { data: params }, '1')
 }

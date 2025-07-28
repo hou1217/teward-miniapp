@@ -25,7 +25,16 @@
         </cover-view>
       </cover-view>
       <cover-view v-if="showCoverView" class="action-buttons">
-        <cover-view class="action-btn-container">
+         <cover-view v-if="isGoodChecking" class="action-btn-container">
+          <cover-view class="act-btn-view" @click="() => (searchGoodVisible = true)"
+            ><cover-image
+              class="act-btn"
+              src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:fdd9c7b3ac084e4f94e8814d02d63758.png"
+            />
+          </cover-view>
+          <cover-view class="action-text">手动核验</cover-view>
+        </cover-view>
+        <cover-view v-else class="action-btn-container">
           <cover-view class="act-btn-view" @click="() => (searchModalVisible = true)"
             ><cover-image
               class="act-btn"
@@ -187,7 +196,9 @@
         </view>
       </view>
     </view>
-
+    <search-good-modal ref="searchGoodModal" :visible="searchGoodVisible"
+      @confirm="onsearchConfirm"
+      @cancel="onsearchCancel"></search-good-modal>
     <search-order-modal
       ref="searchOrderModal"
       :visible="searchModalVisible"
@@ -235,7 +246,7 @@
 </template>
 
 <script>
-import { saveOrderApi, bindQrApi, getBindQrApi } from '@/api/orderWay/orderWay'
+import { saveOrderApi, bindQrApi, getBindQrApi, getBillRuleApi } from '@/api/orderWay/orderWay'
 import customTop from './components/custom-top'
 import empty from './components/empty'
 import bindShop from './components/bindShop'
@@ -251,6 +262,7 @@ import RemarkInfo from '@/my/components/returnScan/remark-info.vue'
 import RejectRefund from '@/my/components/returnScan/reject-refund.vue'
 import FailedList from '@/my/components/returnScan/failed-list.vue'
 import OperatePop from './components/operate-pop.vue'
+import searchGoodModal from './components/searchGoodModal.vue'
 
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
@@ -278,6 +290,7 @@ export default {
     goodListModal,
     OperatePop,
     verifyProductList,
+    searchGoodModal
   },
   data() {
     return {
@@ -293,6 +306,7 @@ export default {
       from: null,
       showTip: true,
       isLogin: false,
+      searchGoodVisible: false,
       searchModalVisible: false,
       goodModalVisible: false,
       rejectModalVisible: false,
@@ -340,7 +354,8 @@ export default {
       goodCheckSwitch: false,
       changeScan: false,
       verifyGoodData: {},
-      scanGoodCode: ''
+      scanGoodCode: '',
+      BILL_CODE_REG: ''
     }
   },
   computed: {
@@ -442,6 +457,7 @@ export default {
     const query = options || {}
     this.qrUrl = query.q
     this.getProperties()
+    
   },
   async onShow() {
     console.log('onShow======', getApp().globalData.query)
@@ -464,6 +480,7 @@ export default {
       }
       const success = await this.queryBindShop()
       this.showOrderModal = !success  
+      this.getBillReg()
     }
     this.isFirstLoad = false
   },
@@ -479,6 +496,7 @@ export default {
     error(err) {
       console.log('相机调用失败', err)
     },
+   
     onSwitchChange(e) {
       const checked = e?.detail.value
       this.goodCheckSwitch = checked
@@ -625,6 +643,19 @@ export default {
       }
       return false
       // 接口报错
+    },
+    async getBillReg() {
+      const BILL_CODE_REG = uni.getStorageSync('BILL_CODE_REG')
+      if (BILL_CODE_REG) {
+        this.BILL_CODE_REG = BILL_CODE_REG
+        return
+      }
+      const res = await getBillRuleApi({})
+      if (res && res.result) {
+        this.BILL_CODE_REG = res.result.reg;
+        uni.setStorageSync("BILL_CODE_REG", this.BILL_CODE_REG)
+      }
+      
     },
     onOpenGoodListModal(order) {
       this.goodModalVisible = true
