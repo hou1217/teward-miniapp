@@ -85,20 +85,21 @@ export default {
     }
   }
   .actionView {
+    margin-top: 1rpx;
     .actionItem {
       min-height: 109rpx;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-top: 1rpx solid #eef0f6;
+      border-top: 2rpx solid #eef0f6;
       color: #999da3;
       font-size: 36rpx;
       font-weight: normal;
     }
     .blueTxt {
       color: #006aff;
-      font-weight: 600;
+      font-weight: 500;
     }
     .warn-tip {
       font-size: 24rpx;

@@ -20,10 +20,7 @@
     </view>
     <view class="page-footer">
       <view v-if="inDiscountBillActivity" class="not-join" plain @click="onNotJoin">
-        <img
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d3059dc483eb4913a12ccd599c795763.png"
-          class="no-login-icon"
-        />
+        <img src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/out-join.png" class="no-login-icon" />
         暂不参与</view
       >
       <view v-if="!inDiscountBillActivity && hasPermission" class="lookPrice" plain @click="onViewPrice">查看报价</view>
@@ -37,10 +34,7 @@
       >
 
       <view v-if="inDiscountBillActivity" class="lookBill small" plain @click="onViewOrder">
-        <img
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:c677bb2837c04046b9c17ba69162a268.png"
-          class="bill-ic"
-        />
+        <img src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/look-price.png" class="bill-ic" />
         <view>查看账单</view>
       </view>
       <view v-if="inDiscountBillActivity" class="lookPrice has-join small" type="primary" @click="onViewPrice"
@@ -323,7 +317,7 @@ export default {
       padding: 25rpx;
       height: 38rpx;
       text-align: center;
-      font-size: 24rpx;
+      font-size: 32rpx;
       border-radius: 44rpx;
       border: 2rpx solid #006aff;
       color: #006aff;

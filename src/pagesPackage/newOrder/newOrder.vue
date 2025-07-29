@@ -3881,10 +3881,10 @@ export default {
   left: 0;
   bottom: 0;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   box-shadow: 0 0 8rpx 0 #e6e6e6;
-  padding: 10rpx 30rpx 30rpx 30rpx;
+  padding: 10rpx 32rpx 30rpx 32rpx;
   z-index: 2;
 }
 
@@ -3901,7 +3901,7 @@ export default {
   height: 66rpx;
 }
 .hobby-btn {
-  min-width: 210rpx;
+  min-width: 250rpx;
   height: 80rpx;
   background: #ffffff;
   border-radius: 10rpx;
@@ -3912,12 +3912,12 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-right: 20rpx;
-  padding: 0 20rpx;
+  margin-right: 32rpx;
+  border-radius: 44rpx;
   &.youhuiji {
     color: #1f2835;
     border: 2rpx solid #e0e1e3;
-    width: 300rpx;
+    width: 327rpx;
     border-radius: 44px;
   }
   &.disable {
@@ -3937,6 +3937,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  border-radius: 44rpx;
   &.youhuiji {
     width: 327rpx;
     border-radius: 44px;
