@@ -320,11 +320,11 @@ export default {
       font-size: 32rpx;
       border-radius: 44rpx;
       border: 2rpx solid #006aff;
+      line-height: 38rpx;
       color: #006aff;
       &.has-join {
         font-size: 32rpx;
         font-weight: 500;
-        line-height: 38rpx;
       }
       &.small {
         width: 170rpx;
