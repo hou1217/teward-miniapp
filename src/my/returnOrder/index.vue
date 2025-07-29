@@ -96,9 +96,15 @@
               >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
             >
             <view class="flexRowCenter">
+              <zto-tooltip ref="tooltip"  :visible="tipVisible" >
+               <text slot="content" class="inner-tip">{{ TIP }}</text>
+              </zto-tooltip>
               <switch :checked="goodCheckSwitch" class="switch-view" color="#006AFF" @change="onSwitchChange"/>
               <text class="scan-text">自动商品验货</text>
-              <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1b1d792a16264488a64699290f7bd6eb.png" class="que-ic"/>
+              <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1b1d792a16264488a64699290f7bd6eb.png" class="que-ic" 
+              @touchstart.stop.prevent="handelTouch"
+              />
+              
             </view>
             <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text>
           </view>
@@ -243,6 +249,7 @@
       @closed="closeFailedList"
     />
      <multi-product-popup ref="productPop"></multi-product-popup>
+     
   </view>
 </template>
 
@@ -266,6 +273,7 @@ import OperatePop from './components/operate-pop.vue'
 import searchGoodModal from './components/searchGoodModal.vue'
 import { filterEmoji } from '@/utils/regExps'
 import { getPropertiesFromApollo } from '@/api/userInfo'
+import ztoTooltip from '@/components/zto-tooltip/zto-tooltip.vue'
 
 const EXPAND_HEIGHT = 68
 const TAB_HEIGHT = 68
@@ -274,6 +282,7 @@ const SHOW_HEIGHT = 90
 const HIDE_HEIGHT = 50
 const ORDER_REGEX = /^[a-zA-Z0-9]{10,20}$/
 const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
+const TIP = '扫描运单号识别到商品后系\n统自动跳转至商品验货界面'
 
 export default {
   components: {
@@ -292,9 +301,11 @@ export default {
     OperatePop,
     verifyProductList,
     searchGoodModal,
+    ztoTooltip
   },
   data() {
     return {
+      TIP,
       EXPAND_HEIGHT,
       TAB_HEIGHT,
       CLEAR_HEIGHT,
@@ -307,6 +318,7 @@ export default {
       from: null,
       showTip: true,
       isLogin: false,
+      tipVisible: false,
       searchGoodVisible: false,
       searchModalVisible: false,
       goodModalVisible: false,
@@ -325,7 +337,7 @@ export default {
       pageName: '退货扫描',
       isScanning: false, // 扫码处理状态锁
       lastScanTime: 0, // 记录最后一次扫码时间
-      scanInterval: 1000, // 设置1.8秒间隔
+      scanInterval: 2000, // 设置1.8秒间隔
       torchOn: false,
       marginTop: 128,
       cameraContext: null,
@@ -355,7 +367,8 @@ export default {
       goodCheckSwitch: false,
       changeScan: false,
       verifyGoodData: {},
-      BILL_CODE_REG: ''
+      BILL_CODE_REG: '',
+      timer: null
     }
   },
   computed: {
@@ -503,7 +516,16 @@ export default {
     error(err) {
       console.log('相机调用失败', err)
     },
-   
+   handelTouch() {
+    this.tipVisible = true
+    if (this.timer) {
+      clearTimeout(this.timer)
+    }
+    this.timer = setTimeout(() => {
+      this.tipVisible = false
+    }, 2000)
+    
+   },
     onSwitchChange(e) {
       const checked = e?.detail.value
       this.goodCheckSwitch = checked
@@ -572,6 +594,14 @@ export default {
       const res = await saveOrderApi({ searchType: 2, returnBillCode: code })
       return res
     },
+    // 自动验货开关打开
+    onAutoCHeckGoods(list = []) {
+      const curOrder = list[0]
+      if (curOrder && curOrder.aftersaleGoodsList.length) {
+        this.onCheckGoods(curOrder)
+      }
+      this.onAudioPlay("verifyGoods")
+    },
     async queryData(code) {
       const res = await this.saveOrder(code)
       console.log('退货单号', code, '接口saveOrderApi==》', res)
@@ -581,6 +611,7 @@ export default {
         let isExist = false
         let isNew = false
         let scene = 'success'
+        
         list.forEach(data => {
           if (data) {
             // 重复， 已登记， 成功
@@ -603,6 +634,7 @@ export default {
         }
         console.log(scene, '语音=========')
         this.onAudioPlay(scene)
+        if (this.goodCheckSwitch) this.onAutoCHeckGoods(list)
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
@@ -1094,6 +1126,7 @@ export default {
     ScanGoodCode(code) {
       this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.setScanCode(code)
     },
+    // 去验货
     onCheckGoods(item) {   
       this.isGoodChecking = true  
       this.verifyGoodData = item
