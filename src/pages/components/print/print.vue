@@ -186,7 +186,6 @@
             v-if="
               print &&
                 !item.billCode &&
-                canShowFaceBtn &&
                 item.platStatus !== '0' &&
                 item.platStatus != '1' &&
                 item.agentStatus !== 1 &&
@@ -1345,7 +1344,7 @@ export default {
           eface: list.billCode ? true : false,
           repeat: this.repeat,
           list: list,
-          canShowFaceBtn: this.canShowFaceBtn
+          canShowFaceBtn: false
         }
       })
     },
