@@ -27,7 +27,7 @@
     "@dcloudio/uni-quickapp-webview": "2.0.2-4070520250711001",
     "@dcloudio/uni-stacktracey": "2.0.2-4070520250711001",
     "@dcloudio/uni-stat": "2.0.2-4070520250711001",
-    "@vue/shared": "3.5.17",
+    "@vue/shared": "3.5.18",
     "@zto/zmini-sdk": "^0.9.5",
     "core-js": "^3.6.5",
     "crypto-js": "^4.0.0",

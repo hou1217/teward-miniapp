@@ -87,7 +87,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :scanCode="scanGoodCode" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" ></verify-product-list>
+          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" @onPreview="onPreviewImg" @onAudioPlay="onAudioPlay"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -264,7 +264,7 @@ import RejectRefund from '@/my/components/returnScan/reject-refund.vue'
 import FailedList from '@/my/components/returnScan/failed-list.vue'
 import OperatePop from './components/operate-pop.vue'
 import searchGoodModal from './components/searchGoodModal.vue'
-
+import { filterEmoji } from '@/utils/regExps'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 
 const EXPAND_HEIGHT = 68
@@ -291,7 +291,7 @@ export default {
     goodListModal,
     OperatePop,
     verifyProductList,
-    searchGoodModal
+    searchGoodModal,
   },
   data() {
     return {
@@ -355,7 +355,6 @@ export default {
       goodCheckSwitch: false,
       changeScan: false,
       verifyGoodData: {},
-      scanGoodCode: '',
       BILL_CODE_REG: ''
     }
   },
@@ -449,6 +448,7 @@ export default {
       deep: true
     }
   },
+ 
   mounted() {
     // this.initCamera()
     const scanType = uni.getStorageSync('scanType') || 'shopOwnerSkuCode'
@@ -470,7 +470,7 @@ export default {
   async onShow() {
     // 检查相机权限
     this.checkAuth()
-
+    this.changeScan = false
     const loginRes = await this.$handleUserLogin(false)
     console.log('login res', loginRes)
     this.isLogin = !!loginRes
@@ -512,6 +512,16 @@ export default {
     // 校验商品时需要禁止相机的情况
     onStopScan(status) {
       this.changeScan = status
+    },
+    onPreviewImg(list, index) {
+      const that = this
+      uni.previewImage({
+        urls: list,
+        current: index,
+        complete() {
+          that.onStopScan(true)
+        }
+      })
     },
     onCancelGoodsCheck() {
       this.isGoodChecking = false
@@ -898,14 +908,7 @@ export default {
         }
       })
     },
-    handlePlay(scene) {
-      console.log('开始播放:', scene)
-    },
-    handleEnd(scene) {
-      console.log('播放结束:', scene)
-    },
    
-
     // 全选/反选方法
     onCheckedAll() {
       const isAllChecked = !this.checkedAll
@@ -1041,6 +1044,17 @@ export default {
       }
       return true
     },
+    validateGood(code) {
+      const newCode = filterEmoji(code)
+      if (!code || code.length !== newCode.length) {
+        uni.showToast({
+          title: `${this.calcGoodModalType}输入有误`,
+          icon: 'none'
+        })
+        return false
+      }
+      return true
+    },
     async onScanCode(e) {
       console.log(this.stopScan, this.isLogin, '===')
       if (!this.isLogin) {
@@ -1063,6 +1077,7 @@ export default {
         const code = e.detail.result
         console.log(code,"扫码值========")
         if (this.isGoodChecking) {
+          if (!this.validateGood(code)) return
           this.ScanGoodCode(code)
         } else {
           if (!this.validateCode(code)) return
@@ -1077,11 +1092,10 @@ export default {
       }
     },
     ScanGoodCode(code) {
-      this.scanGoodCode = code
+      this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.setScanCode(code)
     },
     onCheckGoods(item) {   
-      this.isGoodChecking = true
-      
+      this.isGoodChecking = true  
       this.verifyGoodData = item
       this.$nextTick(() => {
         this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
@@ -1198,12 +1212,18 @@ export default {
 
     // 手动输入防抖
     onsearchConfirm(orderCode) {
-      if (!this.validateCode(orderCode)) return
+      if ( !this.isGoodChecking && !this.validateCode(orderCode)) return
+      if (this.isGoodChecking && !this.validateGood(orderCode)) return
       // 复用扫码防抖逻辑
       if (this.isScanning) return
       this.isScanning = true
-      this.queryData(orderCode)
-      this.searchModalVisible = false
+      if (this.isGoodChecking) {
+        this.ScanGoodCode(orderCode)
+        this.searchGoodVisible = false
+      } else {
+        this.queryData(orderCode)
+        this.searchModalVisible = false
+      }
       setTimeout(() => {
         this.isScanning = false
       }, 1000)

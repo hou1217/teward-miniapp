@@ -9,8 +9,9 @@
       <view class="input-wrapper" @tap="onFocus">
         <input
           ref="input"
-          v-model="trackingNumber"
+          v-model="goodCode"
           class="input-box"
+          maxlength="60"
           :focus="autoFocus"
           :placeholder="`请输入${type}`"
           placeholder-class="placeholder-style"
@@ -50,14 +51,14 @@ export default {
 
   data() {
     return {
-      trackingNumber: '',
+      goodCode: '',
       autoFocus: false
     }
   },
 
   computed: {
     showClear() {
-      return this.trackingNumber.length > 0
+      return this.goodCode.length > 0
     }
   },
 
@@ -68,14 +69,14 @@ export default {
           this.autoFocus = true
         })
       } else {
-        this.trackingNumber = ''
+        this.goodCode = ''
       }
     }
   },
 
   methods: {
     clearInput() {
-      this.trackingNumber = ''
+      this.goodCode = ''
     },
 
     handleInput(e) {
@@ -87,7 +88,7 @@ export default {
     },
 
     handleConfirm() {
-      this.$emit('confirm', this.trackingNumber)
+      this.$emit('confirm', this.goodCode)
     },
 
     onFocus() {

@@ -3,9 +3,10 @@
   <view class="verify-goods">
     <view class="flexRowBetween mrHor28 billInfo">
       <view
-        ><text>运单号： {{ value.returnBillCode }}</text></view
-      >
-      <view>售后编号：{{ value.aftersaleId }}</view>
+        ><text>运单号:{{ value.returnBillCode }}</text>
+        <image :src="value.platformLogo" class="platformLogo" />
+      </view>
+      <view>售后编号:{{ value.aftersaleId }}</view>
     </view>
     <scroll-view ref="scrollView" :style="{ height: expend ? '90vh' : '40vh' }" scroll-y>
       <view style="padding-bottom: 300rpx">
@@ -15,14 +16,8 @@
           <!-- 商品信息区 -->
           <view :id="'item-' + index" class="product-info">
             <!-- 商品图片 -->
-            <view class="picture-container">
-              <image
-                :src="
-                  'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png'
-                "
-                class="product-thumb"
-                mode="aspectFill"
-              />
+            <view class="picture-container" @click="previewImage(index)">
+              <image :src="defaultImg" class="product-thumb" mode="aspectFill" />
             </view>
 
             <!-- 文字信息 -->
@@ -54,7 +49,7 @@
             <view class="flexRowBetween">
               <text class="input-txt">收货商品数量</text
               ><number-counter
-                :max="1000"
+                :max="value.returnGoodsLimit || 1000"
                 :inputClass="item.countClass"
                 :value="item.goodNum"
                 @change="val => onGoodNumChange(val, index)"
@@ -63,7 +58,7 @@
             <view class="flexRowBetween">
               <text class="input-txt">次品数量</text
               ><number-counter
-                :max="1000"
+                :max="value.defectiveGoodsNum || 100"
                 :value="item.defectiveGoodsNum"
                 @change="val => onDefNumChange(val, index)"
               ></number-counter>
@@ -89,7 +84,7 @@
 import numberCounter from './numberCounter.vue'
 import multiProductPopup from './multiProductPopup.vue'
 import { completeVerifyGoodsApi } from '@/api/orderWay/orderWay'
-import { ztoToast } from '@/components/zto-toast/index'
+import ztoToast from '@/components/zto-toast/zto-toast'
 
 export default {
   components: {
@@ -106,10 +101,7 @@ export default {
       type: Number,
       default: 1
     },
-    scanCode: {
-      type: String,
-      default: ''
-    },
+
     value: {
       type: Object,
       default: () => {}
@@ -117,32 +109,67 @@ export default {
   },
   data() {
     return {
+      scanCode: '',
+      defaultImg:
+        'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png',
       isMulitProdct: [],
       RETURN_NUM: 'returnGoodsNum',
       DEF_NUM: 'defectiveGoodsNum',
-      goodList: []
+      goodList: [],
+      BILL_CODE_REG: null
     }
   },
-  watch: {
-    scanCode(code) {
-      console.log('查询商品码', code)
-      if (!code) return
-      this.isMulitProdct = this.goodList.filter(item => item[this.scanType] === code)
-      if (this.isMulitProdct.length > 0) {
-        this.$ref.productPop.open()
-      } else {
-        const targetIndex = this.goodList.findIndex(item => item.skuCode === code)
-        this.scrollToTarget(targetIndex)
-      }
+  computed: {
+    imgList() {
+      return this.goodList.map(item => item.picPath) || []
     }
   },
-  mounted() {},
+  watch: {},
+
+  mounted() {
+    this.BILL_CODE_REG = uni.getStorageSync('BILL_CODE_REG')
+  },
   methods: {
+    // 预览示例图片
+    previewImage(index) {
+      if (!this.imgList.length || !this.imgList[index]) return
+      this.$emit('onPreview', this.imgList, index)
+    },
     openModal() {
       this.$emit('multiPopChange', true)
     },
     closeModal() {
       this.$emit('multiPopChange', false)
+    },
+    setScanCode(code) {
+      console.log('查询商品码', code)
+
+      if (!code) return
+      this.isMulitProdct = this.goodList.filter(item => item[this.scanType] === code)
+      if (this.isMulitProdct.length === 0) {
+        if (this.BILL_CODE_REG && this.BILL_CODE_REG.test(code)) {
+          uni.showToast({
+            title: '当前正在核验商品，请扫描商品编码，而非运单号',
+            icon: 'none'
+          })
+          return
+        }
+        uni.showToast({
+          title: '未匹配到商品',
+          icon: 'none'
+        })
+        this.$emit('onAudioPlay', 'noGoods')
+      } else if (this.isMulitProdct.length > 0) {
+        this.$ref.productPop.open()
+      } else {
+        const targetIndex = this.goodList.findIndex(item => item.skuCode === code)
+        const returnGoodsNum =
+          this.goodList[targetIndex] && this.goodList[targetIndex].returnGoodsNum
+            ? this.goodList[targetIndex].returnGoodsNum
+            : 0
+        this.$set(this.goodList[targetIndex], 'returnGoodsNum', returnGoodsNum + 1)
+        this.scrollToTarget(targetIndex)
+      }
     },
     scrollToTarget(index) {
       const that = this
@@ -161,7 +188,6 @@ export default {
         .exec()
     },
     onSetGoodList(list = []) {
-      this.scrollToTarget(4)
       this.goodList = list.map(item => {
         item.expend = false
         return item
@@ -241,7 +267,6 @@ export default {
               }
             }) || []
         }
-        console.log(params, 'ppppppppppp')
 
         const res = await completeVerifyGoodsApi(params)
         if (res && res.status) {
@@ -269,6 +294,14 @@ export default {
     color: #1f2835;
     font-size: 24rpx;
     margin-bottom: 16rpx;
+  }
+  .platformLogo {
+    width: 34rpx;
+    height: 34rpx;
+    border-radius: 17rpx;
+    margin-left: 4rpx;
+    position: absolute;
+    transform: translate(0, 0rpx);
   }
   .flexRowBetween {
     display: flex;

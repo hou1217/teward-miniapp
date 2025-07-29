@@ -1,5 +1,5 @@
 <template>
-  <view v-if="visible" class="custom-toast" :class="type">
+  <view v-show="visible" class="custom-toast" :class="type">
     <image v-if="icon" :src="icon" class="toast-icon" />
     <text class="toast-text">{{ message }}</text>
   </view>
@@ -12,10 +12,22 @@ export default {
       type: '',
       icon: '',
       visible: false,
-      message: ''
+      message: '',
+      timer: null
     }
   },
+  beforeDestroy() {
+    this.clearTimer() // 组件销毁前清除定时器
+  },
+  mounted() {
+    console.error('生成toast', this.$el)
+  },
   methods: {
+    clearTimer() {
+      if (this.timer) {
+        clearTimeout(this.timer)
+      }
+    },
     show(message, type = 'info', duration = 2000) {
       this.message = message
       this.type = type

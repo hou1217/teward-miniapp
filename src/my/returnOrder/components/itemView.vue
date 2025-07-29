@@ -67,8 +67,6 @@
       </view>
     </view>
     <view v-if="item.aftersaleId" class="afterSale-info">
-      <text v-if="item.payment != null" class="gray-txt">退款金额:</text>
-      <text v-if="item.payment != null">¥{{ item.payment }}</text>
       <view v-if="item.returnGoodsNum">
         <text class="gray-txt">验货结果:</text>
         <text>收货商品数({{ item.returnGoodsNum || '' }})</text>
@@ -77,7 +75,7 @@
     </view>
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
-      <text v-if="item.aftersaleAmount != null" class="refund-amount"
+      <text v-if="item.aftersaleAmount != null" class="refund-amount gray-txt"
         >退款金额：￥{{ item.aftersaleAmount || '' }}</text
       >
       <view class="flexRow">
@@ -93,7 +91,9 @@
       </view>
     </view>
     <view v-else class="action-bar">
-      <text v-if="item.orderAmount != null" class="refund-amount">订单金额：￥{{ item.orderAmount || '' }}</text>
+      <text v-if="item.orderAmount != null" class="refund-amount gray-txt"
+        >订单金额：￥{{ item.orderAmount || '' }}</text
+      >
       <view class="flexRow">
         <view v-if="goodCheckSwitch" class="refuse-btn" @click="onVerifyGoods">
           <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
