@@ -1,5 +1,15 @@
 export default [
   {
+    path: 'customerShippingInvoice/index',
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      disableScroll: true,
+      navigationBarTitleText: '客户发货账单'
+    }
+  },
+  {
     path: 'returnToOrderResult/index',
     style: {
       navigationBarTextStyle: 'black',
