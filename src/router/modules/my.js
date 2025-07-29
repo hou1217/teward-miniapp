@@ -1,5 +1,15 @@
 export default [
   {
+    path: 'reconciliationStatement/index',
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      disableScroll: true,
+      navigationBarTitleText: '对账账单'
+    }
+  },
+  {
     path: 'customerShippingInvoice/index',
     style: {
       navigationBarTextStyle: 'black',
