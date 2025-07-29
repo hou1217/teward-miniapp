@@ -43,7 +43,9 @@
         />
         <view>查看账单</view>
       </view>
-      <view v-if="inDiscountBillActivity" class="applybtn small" type="primary" @click="onViewPrice">查看报价</view>
+      <view v-if="inDiscountBillActivity" class="lookPrice has-join small" type="primary" @click="onViewPrice"
+        >查看报价</view
+      >
       <view v-if="inDiscountBillActivity" class="goOrder small" type="primary" @click="onGoOrder">去下单</view>
     </view>
     <view v-if="visible" class="custom-toast" :class="type">
@@ -52,7 +54,13 @@
     </view>
     <!-- 去下单弹窗 -->
 
-    <zto-dialog ref="dialogOrderGuide" :maskClick="true" :isShowTitle="false" @confirm="confirmOrderGuide">
+    <zto-dialog
+      ref="dialogOrderGuide"
+      :maskClick="true"
+      :need-top="false"
+      :isShowTitle="false"
+      @confirm="confirmOrderGuide"
+    >
       <view slot="other" class="info">
         <order-guide></order-guide>
       </view>
@@ -205,7 +213,7 @@ export default {
         title: '提示',
         content: '确认要参与此次活动吗？',
         cancelColor: '#333333',
-        confirmColor: '#3B95FA',
+        confirmColor: '#006aff',
         success(res) {
           if (res.confirm) {
             // getApp().globalData.zcatTrack(`参与此次活动`, that.options.channel || '')
@@ -304,6 +312,7 @@ export default {
       display: flex;
       flex-direction: column;
       align-items: center;
+      font-size: 24rpx;
       .bill-ic {
         width: 36rpx;
         height: 36rpx;
@@ -311,22 +320,27 @@ export default {
     }
     .lookPrice {
       width: 327rpx;
-      height: 88rpx;
-      line-height: 88rpx;
+      padding: 25rpx;
+      height: 38rpx;
       text-align: center;
-      font-size: 32rpx;
+      font-size: 24rpx;
       border-radius: 44rpx;
       border: 2rpx solid #006aff;
       color: #006aff;
-
+      &.has-join {
+        font-size: 32rpx;
+        font-weight: 500;
+        line-height: 38rpx;
+      }
       &.small {
         width: 170rpx;
       }
     }
     .applybtn {
       width: 327rpx;
-      height: 88rpx;
-      line-height: 88rpx;
+      padding: 25rpx 0;
+      height: 38rpx;
+      line-height: 38rpx;
       text-align: center;
       border-radius: 44rpx;
       border: 0;
@@ -336,7 +350,7 @@ export default {
       background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
       &.small {
-        width: 170rpx;
+        width: 200rpx;
       }
       &.only-btn {
         width: 686rpx;
@@ -345,8 +359,9 @@ export default {
 
     .goOrder {
       width: 170rpx;
-      height: 88rpx;
-      line-height: 88rpx;
+      padding: 25rpx 0;
+      height: 38rpx;
+      line-height: 38rpx;
       text-align: center;
       border-radius: 44rpx;
       border: 0;
@@ -356,7 +371,7 @@ export default {
       background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
       &.small {
-        width: 170rpx;
+        width: 200rpx;
       }
     }
   }
@@ -383,8 +398,6 @@ export default {
 .info {
   ::v-deep {
     .guidewrap {
-      background: #fff !important;
-      border-image: none !important;
       padding: 30rpx 32rpx 42rpx 32rpx;
       text-align: center;
     }

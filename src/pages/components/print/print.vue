@@ -1734,7 +1734,7 @@ export default {
   .down-order-type-info {
     padding: 0 8rpx;
     border-radius: 8rpx;
-    border: 1rpx solid #7433ff;
+    border: 2rpx solid #7433ff;
     font-size: 20rpx;
     font-weight: 500;
     color: #7433ff;
@@ -1742,7 +1742,7 @@ export default {
   .down-order-type-info-offline {
     padding: 0 8rpx;
     border-radius: 8rpx;
-    border: 1rpx solid #006aff;
+    border: 2rpx solid #006aff;
     font-size: 20rpx;
     font-weight: 500;
     color: #006aff;

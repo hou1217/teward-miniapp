@@ -76,7 +76,6 @@ export default {
       .subTitle {
         color: #1f2835;
         font-size: 30rpx;
-        font-weight: 600;
         margin-top: 30rpx;
         .money-text {
           color: #eb2a33;
@@ -103,7 +102,7 @@ export default {
     }
     .warn-tip {
       font-size: 24rpx;
-      color: #1f2835;
+      color: #999da3;
     }
   }
   .redTxt {

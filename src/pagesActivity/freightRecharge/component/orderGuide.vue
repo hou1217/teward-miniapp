@@ -70,7 +70,7 @@ export default {
 <style lang="scss" scoped>
 .guidewrap {
   border-radius: 20rpx;
-  background: linear-gradient(180deg, #e7f4ff 10%, #ffffff 88%);
+  background: linear-gradient(180deg, #e7f4ff 1%, #ffffff 76%);
   border-image: linear-gradient(180deg, #ffffff 1%, rgba(255, 255, 255, 0) 100%);
   .success-icon {
     width: 80rpx;

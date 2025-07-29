@@ -1,6 +1,6 @@
 <template>
   <uni-popup ref="dialog" type="center" :zIndex="zIndex ? zIndex : null" :maskClick="maskClick" @change="handleChange">
-    <view class="zto-dialog">
+    <view class="zto-dialog" :class="needTop ? '' : 'top0'">
       <view v-if="isShowIcon && isShowTitle && $slots.iconshot" class="title">
         <!-- 标题左边小icon -->
         <view class="icon">
@@ -93,6 +93,10 @@ export default {
     manualClose: {
       type: Boolean,
       default: false
+    },
+    needTop: {
+      type: Boolean,
+      default: true
     }
   },
   methods: {
@@ -132,6 +136,9 @@ export default {
   width: 630rpx;
   padding-top: 10rpx;
   position: relative;
+  &.top0 {
+    padding-top: 0 !important;
+  }
   .title {
     color: $--color-text-primarys;
     height: 44rpx;

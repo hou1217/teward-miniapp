@@ -37,7 +37,7 @@
         <view class="tips">“中通优惠寄”模式，需先充值；“网点线下”模式，可直接下单</view>
         <view class="wallet-wrap">
           <view class="wallet-money"
-            >优惠寄运费余额: ￥<text :class="freightMoney > 10 ? '' : 'warning-text'">{{ freightMoney }}</text></view
+            >优惠寄运费余额: <text :class="freightMoney > 10 ? '' : 'warning-text'">￥{{ freightMoney }}</text></view
           >
           <view class="go-recharge-btn" @tap.prevent.stop="goRecharge">去充值</view>
         </view>
@@ -3915,6 +3915,8 @@ export default {
   margin-right: 20rpx;
   padding: 0 20rpx;
   &.youhuiji {
+    color: #1f2835;
+    border: 2rpx solid #e0e1e3;
     width: 300rpx;
     border-radius: 44px;
   }
@@ -3926,7 +3928,7 @@ export default {
 .submit-bar .submit-btn,
 .printConfig .submit-btn {
   min-width: 210rpx;
-  height: 80rpx;
+  height: 82rpx;
   background: #0659ee;
   border-radius: 10rpx;
   color: #fff;
@@ -3942,7 +3944,7 @@ export default {
 }
 
 .submit-bar .disable {
-  background: #ccc;
+  background-color: #cce1ff;
 }
 
 .popup {

@@ -30,6 +30,7 @@
             v-model="rechargeVale"
             type="number"
             placeholder="自定义输入充值金额"
+            placeholder-style="font-size: 36rpx;"
             maxlength="10"
             @input="clearNotNum"
           />
@@ -256,9 +257,8 @@ export default {
         margin-bottom: 30rpx;
         box-sizing: border-box;
         &.active {
-          font-weight: bold;
           background: #f4faff;
-          border: 2px solid #006aff;
+          border: 2rpx solid #006aff;
           color: #006aff;
         }
         text {
@@ -279,8 +279,7 @@ export default {
       box-sizing: border-box;
       input {
         width: 90%;
-        font-weight: bold;
-        font-size: 36rpx;
+        font-size: 48rpx;
       }
       text {
         font-size: 24rpx;

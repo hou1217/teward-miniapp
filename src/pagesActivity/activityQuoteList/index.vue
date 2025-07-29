@@ -47,7 +47,7 @@
             {{ item.label }}
           </view>
         </view>
-        <scroll-view scroll-x="true" class="1" :style="{ width: screenW - 90 + 'px' }">
+        <scroll-view scroll-x="true">
           <view class="table-header">
             <!-- <view class="table-header-left boldTxt"></view> -->
             <view class="table-header-left boldTxt" style="display: none;">目的省市</view>
@@ -61,7 +61,7 @@
                 }}</view>
               </view>
             </view>
-            <view class="table-header-right" style="width: 162rpx">
+            <view class="table-header-right" style="width: 104rpx">
               <view class="table-header-col boldTxt" style="flex-grow: 0;">续重<br />报价</view>
             </view>
           </view>
@@ -346,7 +346,7 @@ export default {
         title: '提示',
         content: '确认要参与此次活动吗？',
         cancelColor: '#333333',
-        confirmColor: '#3B95FA',
+        confirmColor: '#006aff',
         success(res) {
           if (res.confirm) {
             that.applyDiscountBillActivity()
@@ -558,6 +558,7 @@ export default {
     margin-top: 24rpx;
     .importBtn {
       font-size: 24rpx;
+      font-weight: 600;
       color: #006aff;
     }
   }
@@ -568,7 +569,6 @@ export default {
     margin: 24rpx 0rpx 0rpx 24rpx;
   }
   .select-text {
-    min-width: 200rpx;
     font-size: 28rpx;
     color: #333333;
   }
@@ -579,6 +579,7 @@ export default {
     border-right: 10rpx solid transparent;
     border-top: 12rpx solid #333333;
     border-bottom: 0;
+    margin-left: 12rpx;
   }
 
   .triangle-down {
@@ -670,7 +671,7 @@ export default {
     flex-grow: 0;
   }
   .table-header-col {
-    min-width: 99rpx;
+    min-width: 104rpx;
     text-align: center;
     flex-grow: 1;
   }
@@ -696,7 +697,7 @@ export default {
     }
   }
   .table-col {
-    min-width: 97rpx;
+    min-width: 102rpx;
     height: calc(80rpx + (var(--label-length) / 7) * 1em);
     display: flex;
     white-space: wrap;
