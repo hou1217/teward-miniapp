@@ -35,10 +35,10 @@
                 <view class="flexRowBetween flex-end">
                   <view class="flexCol">
                     <text v-if="item.shopOwnerSpuCode" class="after-sale-no"
-                      >商品编号：{{ item.shopOwnerSpuCode || '' }}</text
+                      >商品编码：{{ item.shopOwnerSpuCode || '' }}</text
                     >
-                    <text v-if="item.expend" class="after-sale-no">货品规格编号：{{ item.specCode || '' }}</text>
-                    <text v-if="item.expend" class="after-sale-no">规格编号：{{ item.specBarcode || '' }}</text>
+                    <text v-if="item.expend" class="after-sale-no">货品规格编码：{{ item.specCode || '' }}</text>
+                    <text v-if="item.expend" class="after-sale-no">规格编码：{{ item.specBarcode || '' }}</text>
                   </view>
                   <view v-if="item.specCode || item.specBarcode" class="flexRowBetween" @click="onExpend(index)">
                     <text class="expend-txt">{{ item.expend ? '收起' : '展开' }}</text>
