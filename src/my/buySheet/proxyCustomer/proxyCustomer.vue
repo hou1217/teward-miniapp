@@ -178,6 +178,7 @@ import { getPayPrice } from '@/api/buySheet/buySheet'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge'
 import { getPlatform } from '@/utils/compatible'
 // 配置信息
+const app = getApp()
 export default {
   components: {
     searchTabs,
@@ -286,7 +287,8 @@ export default {
       topH: 108,
       options: {},
       isProxyChecked: false,
-      rechargeScene: 'proxy' // 本页面是代客充值 标示
+      rechargeScene: 'proxy', // 本页面是代客充值 标示
+      validateMarketingContractSubject: false // 市场部检验灰度
     }
   },
   computed: {
@@ -311,6 +313,7 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
+      this.validateMarketingContractSubject = app?.globalData?.store?.getters?.grayMap?.validateMarketingContractSubject
       uni.showLoading()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
@@ -437,20 +440,38 @@ export default {
               if (result.contractSubject) {
                 const mulPayPrice = JSON.parse(JSON.stringify(that.mulPayPrice))
                 mulPayPrice.push(result)
-                const isCommonMark = that.markAccountJudgeCommon(mulPayPrice)
-                if ((isCommonMark && isCommonMark.length) || that.mulPayPrice.length === 0) {
-                  // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
-                  that.handlerMulPayPriceAndSheet(result, index, item)
-                } else {
-                  if (that.mulPayPrice.length && !that.mulPayPrice[0].contractSubject) {
-                    that.titleTips = '市场部账号与普通电子面单'
-                    that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                if (that.validateMarketingContractSubject) {
+                  const isCommonGlag = that.marketMainJudgeCommon(mulPayPrice)
+                  if (isCommonGlag || that.mulPayPrice.length === 0) {
+                    // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
+                    that.handlerMulPayPriceAndSheet(result, index, item)
                   } else {
-                    that.titleTips = '温馨提示'
-                    that.contentTips = '与已选面单支付宝付款账号不同，无法同批次充值'
+                    if (mulPayPrice.length && mulPayPrice.find(el => !el.contractSubject)) {
+                      that.titleTips = '市场部账号与普通电子面单'
+                      that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                    } else {
+                      that.titleTips = '温馨提示'
+                      that.contentTips = '与已选面单主体不一致，无法同批次充值'
+                    }
+                    // 弹窗提示
+                    that.$refs.dialogPayType.open()
                   }
-                  // 弹窗提示
-                  that.$refs.dialogPayType.open()
+                } else {
+                  const isCommonMark = that.markAccountJudgeCommon(mulPayPrice)
+                  if ((isCommonMark && isCommonMark.length) || that.mulPayPrice.length === 0) {
+                    // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
+                    that.handlerMulPayPriceAndSheet(result, index, item)
+                  } else {
+                    if (that.mulPayPrice.length && !that.mulPayPrice[0].contractSubject) {
+                      that.titleTips = '市场部账号与普通电子面单'
+                      that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                    } else {
+                      that.titleTips = '温馨提示'
+                      that.contentTips = '与已选面单支付宝付款账号不同，无法同批次充值'
+                    }
+                    // 弹窗提示
+                    that.$refs.dialogPayType.open()
+                  }
                 }
               } else {
                 // 要判断mulPayPrice中第一个或者没有选中时是非市场部面单
@@ -553,6 +574,37 @@ export default {
         return acc.filter(value => currentArray.includes(value))
       })
       return intersection
+    },
+    // 判断校验合同主体是否一致
+    marketMainJudgeCommon(mulPayPrice) {
+      const isFlag = mulPayPrice.find(el => !el.contractSubject)
+      if (isFlag) {
+        return false
+      }
+      const contractSubjectLists = mulPayPrice.map(item => item.contractSubjectList || [])
+      const isAllSameElements = this.areAllSubArraysEqual(contractSubjectLists)
+      return isAllSameElements
+    },
+    // 深度比较两个对象是否相同（顺序无关）
+    deepEqualObjects(obj1, obj2) {
+      const keys1 = Object.keys(obj1)
+      const keys2 = Object.keys(obj2)
+      if (keys1.length !== keys2.length) return false
+      return keys1.every(key => obj1[key] === obj2[key])
+    },
+    // 检查两个子数组是否相同（顺序无关）
+    areSubArraysEqual(subArr1, subArr2) {
+      const that = this
+      if (subArr1.length !== subArr2.length) return false
+      // 检查 subArr1 的每个对象是否能在 subArr2 中找到
+      return subArr1.every(obj1 => subArr2.some(obj2 => that.deepEqualObjects(obj1, obj2)))
+    },
+    // 检查所有子数组是否相同
+    areAllSubArraysEqual(arr) {
+      const that = this
+      if (arr.length <= 1) return true
+      const first = arr[0]
+      return arr.every(subArr => that.areSubArraysEqual(subArr, first))
     },
     // 获取报价
     getPrice(sheet) {
