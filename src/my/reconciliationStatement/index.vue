@@ -106,7 +106,7 @@
       </view>
     </view>
     <view v-if="dataList.length > 0" class="footer">
-      <view v-if="!customerInfo" class="can-download-btn">导出账单</view>
+      <view v-if="!customerInfo" class="can-download-btn" @tap="downLoad">导出账单</view>
       <view v-else class="can-not-download-btn">
         <view class="main-text">导出账单</view>
         <view class="sub-text">客户维度账单暂不支持导出明细</view>
@@ -157,6 +157,7 @@ import dayjs from 'dayjs'
 import SelectSheetPop from '@/my/reconciliationStatement/components/select-sheet-pop.vue'
 import SelectCustomerPop from '@/my/reconciliationStatement/components/select-customer-pop.vue'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker.vue'
+import { pageShareAccountUserDetailNewExportApi, pollingExportApi } from '@/api/shareSheet'
 
 export default {
   name: 'reconciliationStatement',
@@ -177,7 +178,9 @@ export default {
       customerPopDefault: 9999,
       selectTab: '',
       timePopVisible: false,
-      rangeValue: []
+      rangeValue: [],
+      timeOutHandler: null,
+      oneceTimeHandler: null
     }
   },
   computed: {
@@ -210,6 +213,136 @@ export default {
   onLoad(options) {},
   onShow() {},
   methods: {
+    async downLoad() {
+      const params = {
+        startTime: `${this.rangeValue[0]} 00:00:00`,
+        endTime: `${this.rangeValue[1]} 23:59:59`,
+        shareAccount: this.sheetInfo.shareUserName,
+        electronicAccount: this.sheetInfo.electricCode,
+        siteCode: this.sheetInfo.siteCode,
+        vendorCode: this.sheetInfo.vendorCode,
+        expressNo: this.sheetInfo.expressNo,
+        shopId: this.sheetInfo.shopId
+      }
+      const res = await pageShareAccountUserDetailNewExportApi(params)
+
+      if (res.status) {
+        uni.showLoading({
+          title: '下载中',
+          mask: true
+        })
+        this.checkBillStatus(res.result)
+      } else {
+        uni.showToast({
+          title: res.message,
+          icon: 'none',
+          duration: 2000
+        }) // return
+      }
+
+      this.oneceTimeHandler = setTimeout(() => {
+        uni.hideLoading()
+
+        if (this.timeOutHandler !== '' && typeof this.timeOutHandler === 'number') {
+          clearInterval(this.timeOutHandler)
+          uni.showToast({
+            title: '下载超时，请重试',
+            icon: 'none',
+            mask: true
+          })
+        }
+      }, 30000)
+    },
+
+    checkBillStatus(fileKey) {
+      const that = this
+      this.timeOutHandler = setTimeout(() => {
+        const params = {
+          fileKey
+        }
+        pollingExportApi(params)
+          .then(res => {
+            if (res.status) {
+              if (res.result) {
+                console.log('pollingExportStatus=====', res.result)
+                console.log('pollingExportStatus=====', decodeURIComponent(res.result))
+                const url = decodeURIComponent(res.result).split('?')[1]
+                const query = url.split('&')[0]
+                const data = query.split('data=')[1]
+                const remoteFileId = JSON.parse(data).remoteFileId
+                const file = remoteFileId.split(',')
+                let fileEx = ''
+                if (file && file.length > 1) {
+                  fileEx = file[1].split('.').pop()
+                } else {
+                  fileEx = file[0].split('.').pop()
+                }
+                const fileName = `共享面单明细-${new Date().getTime()}.${fileEx}`
+                uni.hideLoading()
+                this.$GDownload
+                  .downloadFile({
+                    // #ifdef MP-WEIXIN
+                    filePath: `${uni.env.USER_DATA_PATH}/${fileName}`,
+                    // #endif
+                    url: res.result, // 下载url
+                    fileName
+                  })
+                  .then(downloadRes => {
+                    console.log('downloadFile downloadRes', downloadRes)
+                    // 下载完成后转发
+                    uni.showModal({
+                      title: '',
+                      content: '账单已导出为Excel，可直接分享给对账人',
+                      confirmText: '分享',
+                      showCancel: true,
+                      confirmColor: '#0659EE',
+                      success(res) {
+                        if (res.confirm) {
+                          that.$GShare
+                            .shareFile({
+                              filePath: downloadRes.filePath || downloadRes.tempFilePath,
+                              fileName
+                            })
+                            .then(res => {
+                              console.log('res ===>', res)
+                            })
+                            .catch(err => {
+                              console.log('err ===>', err)
+                            })
+                        } else if (res.cancel) {
+                          console.log('cancel ===>', res)
+                        }
+                      }
+                    })
+                  })
+                  .catch(err => {
+                    console.error(err)
+                  })
+                this.timeOutHandler = ''
+              } else {
+                this.checkBillStatus(fileKey)
+              }
+            } else {
+              uni.hideLoading({ noConflict: true })
+              clearInterval(this.oneceTimeHandler)
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                duration: 2000
+              })
+            }
+          })
+          .catch(err => {
+            uni.hideLoading({ noConflict: true })
+            clearInterval(this.oneceTimeHandler)
+            uni.showToast({
+              title: err.message,
+              icon: 'none',
+              duration: 2000
+            })
+          })
+      }, 1000)
+    },
     setRangeValue() {
       const year = new Date().getFullYear()
       const month = new Date().getMonth()

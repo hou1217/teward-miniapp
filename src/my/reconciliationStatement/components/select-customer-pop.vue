@@ -8,15 +8,37 @@
     :zIndex="1120"
     :hasTitleLine="true"
     :isSafeArea="true"
+    height="70%"
     @close="close"
   >
     <template slot="content">
       <view class="content">
         <view class="search-wrap">
-          <input v-model="account" type="text" class="query-input" placeholder="请输入客户名称/手机号后四位" />
-          <view v-if="account" class="search-btn" @tap="onSearchSheet">搜索</view>
+          <input
+            v-model="account"
+            :focus="focus"
+            type="text"
+            class="query-input"
+            placeholder="请输入客户名称/手机号后四位"
+            @focus="searchFocus"
+            @blur="searchBlur"
+          />
+          <view v-if="account || focus" class="search-btn" @tap="onSearchCustomer">搜索</view>
         </view>
-        <scroll-view scroll-y="true" class="scroll-class">
+        <mescroll-uni
+          ref="mescrollRef"
+          class="init-wrapper"
+          :page="pageName"
+          :up="upOptions"
+          :down="downOptions"
+          :top="topH"
+          :safearea="true"
+          :showEmpty="false"
+          :bottom="isBottom"
+          @init="initData"
+          @up="upCallback"
+          @down="downCallback"
+        >
           <view v-if="customerList.length > 0" class="customer-list">
             <view class="item">
               <view class="customer-column" @tap="radioChange(9999, '')">
@@ -54,15 +76,16 @@
             </view>
           </view>
           <zto-list-empty v-else emptyText="暂无数据" />
-        </scroll-view>
+        </mescroll-uni>
       </view>
     </template>
   </send-popup>
 </template>
 <script>
-const app = getApp()
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+
 export default {
-  components: {},
+  components: { MescrollUni },
   props: {
     pro: {
       type: String,
@@ -75,9 +98,36 @@ export default {
   },
   data() {
     return {
+      pageName: 'selectCustomerPop',
       customerList: [{}, {}, {}],
       account: '',
-      sheetCustomer: ''
+      sheetCustomer: '',
+      focus: false,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
+        page: { num: 0, size: 20 }, // 默认值
+        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 200, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      topH: 210,
+      downOptions: {
+        auto: false
+      },
+      isBottom: 20,
+      mescroll: null,
+      pageNum: 1,
+      pageSize: 10
     }
   },
   computed: {},
@@ -85,7 +135,36 @@ export default {
     this.open()
   },
   methods: {
-    onSearchSheet() {},
+    // 初始方法
+    initData(mescroll) {
+      this.mescroll = mescroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      this.pageNum = page.num
+      this.pageSize = page.size
+      this.getDataList()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
+    getDataList() {
+      uni.showLoading()
+      setTimeout(() => {
+        uni.hideLoading()
+        this.mescroll.endByPage(this.customerList.length, this.customerList.length)
+        // this.mescroll.endByPage(isArr ? list.length : 0, result.total)
+      }, 500)
+    },
+    searchBlur() {
+      this.focus = false
+    },
+    searchFocus() {
+      this.focus = true
+      console.log(this.focus)
+    },
+    onSearchCustomer() {},
     open() {
       console.log('open=======')
       this.$nextTick(() => {
