@@ -296,7 +296,6 @@
 import dayjs from 'dayjs'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker.vue'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
-
 export default {
   name: 'customerShippingInvoice',
   components: { MescrollUni, datetimePicker },

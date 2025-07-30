@@ -1,23 +1,41 @@
 <template>
   <view class="reconciliation-statement">
     <view class="header">
-      <view class="header-col">
+      <view class="header-col" :class="selectTab === 1 ? 'active' : ''" @tap="showTimePop">
         <view class="header-col-text">{{ timeText }}</view>
         <image
+          v-if="selectTab === 1"
+          class="down-icon"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-down-arrow.png"
+        />
+        <image
+          v-else
           class="down-icon"
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-down-arrow.png"
         />
       </view>
-      <view class="header-col">
+      <view class="header-col" :class="selectTab === 2 ? 'active' : ''" @tap="showSheetPop">
         <view class="header-col-text">{{ sheetText }}</view>
         <image
+          v-if="selectTab === 2"
+          class="down-icon"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-down-arrow.png"
+        />
+        <image
+          v-else
           class="down-icon"
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-down-arrow.png"
         />
       </view>
-      <view class="header-col">
+      <view class="header-col" :class="selectTab === 3 ? 'active' : ''" @tap="showCustomerPop">
         <view class="header-col-text">{{ customerText }}</view>
         <image
+          v-if="selectTab === 3"
+          class="down-icon"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-down-arrow.png"
+        />
+        <image
+          v-else
           class="down-icon"
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-down-arrow.png"
         />
@@ -94,26 +112,243 @@
         <view class="sub-text">客户维度账单暂不支持导出明细</view>
       </view>
     </view>
+    <select-sheet-pop
+      v-if="sheetPopVisible"
+      :select-index="sheetPopDefault"
+      @change="changeSheet"
+      @close="closeSheetPop"
+    />
+    <select-customer-pop
+      v-if="customerPopVisible"
+      :select-index="customerPopDefault"
+      @change="changeCustomer"
+      @close="closeCustomerPop"
+    />
+    <view class="tui-dropdownlist" :class="[timePopVisible ? 'tui-dropdownlist-show' : '']">
+      <view class="select-wrap">
+        <view
+          v-for="item in btnList"
+          :key="item.type"
+          class="select-col"
+          :class="timeType === item.type ? 'active' : ''"
+          @click="onChangeTab(item)"
+          >{{ item.label }}</view
+        >
+      </view>
+      <view v-if="timeType === 4" class="calendar-wrap">
+        <datetime-picker
+          v-model="rangeValue"
+          type="daterange"
+          :end="getDay()"
+          @input="refreshFilterTime"
+          @reset="reset"
+        />
+      </view>
+    </view>
+    <view
+      class="tui-dropdownlist-mask"
+      :class="[timePopVisible ? 'tui-mask-show' : '']"
+      @tap.stop="hideDropdownList"
+    ></view>
   </view>
 </template>
 <script>
+import dayjs from 'dayjs'
+import SelectSheetPop from '@/my/reconciliationStatement/components/select-sheet-pop.vue'
+import SelectCustomerPop from '@/my/reconciliationStatement/components/select-customer-pop.vue'
+import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker.vue'
+
 export default {
   name: 'reconciliationStatement',
+  components: { datetimePicker, SelectCustomerPop, SelectSheetPop },
   data() {
     return {
+      showCalendar: false,
       timeText: '本月',
       timeType: 1,
       sheetText: '全部面单',
       sheetInfo: null,
       customerText: '全部客户',
       customerInfo: 1,
-      dataList: []
+      dataList: [],
+      sheetPopVisible: true,
+      sheetPopDefault: 9999,
+      customerPopVisible: false,
+      customerPopDefault: 9999,
+      selectTab: '',
+      timePopVisible: false,
+      rangeValue: []
+    }
+  },
+  computed: {
+    btnList() {
+      const month = new Date().getMonth()
+      return [
+        {
+          label: '本月',
+          value: month + 1,
+          type: 1
+        },
+        {
+          label: `${month}月`,
+          value: month,
+          type: 2
+        },
+        {
+          label: `${month - 1}月`,
+          value: month - 1,
+          type: 3
+        },
+        {
+          label: '自定义',
+          value: '',
+          type: 4
+        }
+      ]
+    }
+  },
+  onLoad(options) {},
+  onShow() {},
+  methods: {
+    setRangeValue() {
+      const year = new Date().getFullYear()
+      const month = new Date().getMonth()
+      console.log(new Date().getDate())
+      this.rangeValue = [
+        `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01`,
+        `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-${new Date().getDate()}`
+      ]
+    },
+    onChangeTab(item) {
+      if (item.type === 4) {
+        this.setRangeValue()
+        this.timeType = item.type
+        this.timeText = this.getTimeLabel()
+      } else {
+        this.showCalendar = false
+        this.timeType = item.type
+        this.timeText = item.label
+        this.timePopVisible = false
+        this.selectTab = 1
+      }
+    },
+    showTimePop() {
+      this.timePopVisible = true
+    },
+    reset() {
+      this.timePopVisible = false
+      this.selectType = 1
+      this.timeType = 1
+      this.timeText = '本月'
+    },
+    refreshFilterTime() {
+      console.log(this.rangeValue)
+      this.timeType = 4
+      this.timeText = this.getTimeLabel()
+      this.timePopVisible = false
+      this.selectTab = 1
+    },
+    getTimeLabel() {
+      return `${this.rangeValue[0].substring(5, 10)}~${this.rangeValue[1].substring(5, 10)}`
+    },
+    getDay() {
+      return dayjs(new Date()).format('YYYY-MM-DD')
+    },
+    // 点击阴影-下拉窗消失
+    hideDropdownList() {
+      console.log(this.rangeValue)
+      this.timePopVisible = false
+      if (this.timeType === 4) {
+        // 刷新列表
+      }
+    },
+    changeSheet(e) {
+      this.sheetPopDefault = e.index
+      this.selectTab = 2
+      this.sheetPopVisible = false
+    },
+    closeSheetPop() {
+      this.sheetPopVisible = false
+    },
+    changeCustomer(e) {
+      this.customerPopDefault = e.index
+      this.selectTab = 3
+      this.customerPopVisible = false
+    },
+    closeCustomerPop() {
+      this.customerPopVisible = false
+    },
+    showSheetPop() {
+      console.log('showSheetPop ===>')
+      this.sheetPopVisible = true
+    },
+    showCustomerPop() {
+      console.log('showCustomerPop ===>')
+      this.customerPopVisible = true
     }
   }
 }
 </script>
 
 <style scoped lang="scss">
+.select-wrap {
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+  .select-col {
+    padding: 8rpx 32rpx;
+    border-radius: 250rpx;
+    background: #f2f3f5;
+    font-size: 24rpx;
+    color: rgba(0, 0, 0, 0.88);
+    border: 1rpx solid #f2f3f5;
+    margin-right: 20rpx;
+    &.active {
+      border: 1rpx solid #006aff;
+      background: #e6f0ff;
+      color: #006aff;
+    }
+  }
+}
+.calendar-wrap {
+  padding-bottom: 20rpx;
+}
+.tui-dropdownlist-mask {
+  position: fixed;
+  top: 100rpx;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9;
+  transition: all 0.2s ease-in-out;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  &.tui-mask-show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.tui-dropdownlist {
+  width: 100%;
+  max-height: 1000rpx;
+  position: absolute;
+  background: #fff;
+  overflow: hidden;
+  box-sizing: border-box;
+  // padding-top: 10rpx;
+  // padding-bottom: 26rpx;
+  left: 0;
+  top: 100rpx;
+  visibility: hidden;
+  transition: all 0.2s ease-in-out;
+  z-index: 998;
+
+  &.tui-dropdownlist-show {
+    visibility: visible;
+  }
+}
 .reconciliation-statement {
   background-color: #f5f8fc;
   .footer {
@@ -291,6 +526,14 @@ export default {
       background: #f2f3f5;
       width: 183rpx;
       height: 46rpx;
+      border: 1rpx solid #f2f3f5;
+      &.active {
+        border: 1rpx solid #006aff;
+        background-color: #e6f0ff;
+        .header-col-text {
+          color: #006aff;
+        }
+      }
       .header-col-text {
         max-width: 150rpx;
         overflow: hidden;
