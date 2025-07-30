@@ -74,8 +74,11 @@
     </view>
     <multi-product-popup
       ref="productPop"
+      :scanCode="scanCode"
+      :scanTypeDesc="scanTypeDesc"
       :list="isMulitProdct"
       @openModal="openModal"
+      @onConfirm="onMultConfirm"
       @closeModal="closeModal"
     ></multi-product-popup>
     <zto-toast ref="toast"></zto-toast>
@@ -113,7 +116,10 @@ export default {
       type: Number,
       default: 1
     },
-
+    scanTypeDesc: {
+      type: String,
+      default: ''
+    },
     value: {
       type: Object,
       default: () => {}
@@ -171,12 +177,17 @@ export default {
       this.$emit('multiPopChange', false)
     },
     scrollTo(id) {
-      this.innerTarget = id
+      this.innerTarget = `item_${id}`
+    },
+    onMultConfirm(selected) {
+      const index = this.goodList.findIndex(item => item.numId === selected.numId)
+      this.scrollTo(index)
     },
     setScanCode(code) {
       console.log('查询商品码', code)
-
       if (!code) return
+      this.scanCode = code
+
       this.isMulitProdct = this.goodList.filter(item => item[this.scanType] === code)
       if (this.isMulitProdct.length === 0) {
         if (this.BILL_CODE_REG && this.BILL_CODE_REG.test(code)) {
@@ -192,10 +203,10 @@ export default {
         })
         this.$emit('onAudioPlay', 'noGoods')
       } else if (this.isMulitProdct.length > 1) {
-        this.$ref.productPop.open()
+        this.$refs.productPop.open()
       } else {
         const targetIndex = this.goodList.findIndex(item => item.skuCode === code)
-        this.scrollTo(`item_${targetIndex}`)
+        this.scrollTo(targetIndex)
         const returnGoodsNum =
           this.goodList[targetIndex] && this.goodList[targetIndex].returnGoodsNum
             ? this.goodList[targetIndex].returnGoodsNum

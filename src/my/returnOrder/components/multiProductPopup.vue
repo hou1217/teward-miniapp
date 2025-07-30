@@ -2,7 +2,7 @@
   <uni-popup ref="goodsPopup" type="bottom" :mask-click="true" :returnClose="true" zIndex="9" @close="closeEmit">
     <view class="pop-container">
       <view class="pop-header flexRowCenter">
-        <text>商品编码: 751688650333 配到以下多个商品，请确认正确的商品?</text>
+        <text>{{ scanTypeDesc }}: {{ scanCode }} 配到以下多个商品，请确认正确的商品?</text>
         <cover-image
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:4d295b684420413389147735f40167ba.png"
           class="close-ic"
@@ -13,37 +13,32 @@
         <scroll-view scroll-y>
           <view>
             <view
-              v-for="(item, index) in list"
+              v-for="(item, index) in multList"
               :key="index"
               class="card flexRowCenter"
-              :class="item.checked && 'checked'"
-              @click="onSelect"
+              :class="item.checked ? 'checked' : ''"
+              @click="onSelect(index)"
             >
               <img
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png"
+                :src="
+                  item.picPath ||
+                    'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png'
+                "
                 class="card-img"
               />
               <view class="card-right">
-                <view class="product-name">dadsadasdsadsadasdsdas电视看能否撒毒奶粉</view>
+                <view class="product-name">{{ item.title | goodName }}</view>
                 <view class="spec">颜色分类：{{ item.skuPropertiesName || '' }}</view>
-                <text class="after-sale-no">商品编号：{{ item.shopOwnerSkuCode || '' }}</text>
-              </view>
-            </view>
-            <view class="card flexRowCenter">
-              <img
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png"
-                class="card-img"
-              />
-              <view class="card-right">
-                <view class="product-name">dadsadasdsadsadasdsdas电视看能否撒毒奶粉</view>
-                <view class="spec">颜色分类：亮粉X2</view>
-                <text class="after-sale-no">商品编号：2345456777788888</text>
+                <text class="after-sale-no">商品编号：{{ item.shopOwnerSpuCode || '' }}</text>
               </view>
             </view>
           </view>
         </scroll-view>
       </view>
-      <view class="pop-footer"></view>
+      <view class="pop-footer">
+        <view class="btn remark-btn wt200 mr32" @click="close">取消</view>
+        <view class="btn refund-btn wt200" @click="confirm">确认</view>
+      </view>
     </view>
   </uni-popup>
 </template>
@@ -52,23 +47,34 @@ export default {
   filters: {
     goodName(val) {
       if (val && val.length) {
-        return val && val[0].title && val[0].title.length > 17 ? `${val[0].title.slice(0, 17)}...` : val[0].title
+        return val && val.length > 17 ? `${val.slice(0, 17)}...` : val
       }
-      return '未知商品'
+      return ''
     }
   },
   props: {
     list: {
       type: Array,
       default: () => []
+    },
+    scanTypeDesc: {
+      type: String,
+      default: ''
+    },
+    scanCode: {
+      type: String || Number,
+      default: ''
     }
   },
   data() {
-    return {}
+    return {
+      multList: []
+    }
   },
   methods: {
     // 打开弹框
     open() {
+      this.multList = this.list
       this.$refs.goodsPopup.open()
       this.$emit('openModal')
     },
@@ -77,8 +83,17 @@ export default {
       this.$refs.goodsPopup.close()
       this.$emit('closeModal')
     },
+    confirm() {
+      const selected = this.multList.map(item => item.checked)
+      this.$emit('onConfirm', selected)
+      this.close()
+    },
     onSelect(index) {
-      this.$set(this.list[index], 'checked', !this.list[index].checked)
+      this.multList = this.list.map(item => {
+        item.checked = false
+        return item
+      })
+      this.$set(this.multList[index], 'checked', true)
     }
   }
 }
@@ -122,9 +137,10 @@ export default {
       padding: 23rpx 16rpx;
       border-radius: 24rpx;
       margin-top: 16rpx;
+      box-sizing: border-box;
 
       &.checked {
-        border: 1px solid #006aff;
+        border: 1rpx solid #006aff;
       }
       .card-img {
         width: 126rpx;
@@ -135,6 +151,7 @@ export default {
         display: flex;
         flex-direction: column;
         margin-left: 16rpx;
+        flex: 1;
 
         .product-name {
           font-size: 28rpx;
@@ -159,19 +176,55 @@ export default {
   }
   .pop-footer {
     height: calc(env(safe-area-inset-bottom) + 120rpx);
-    width: 100%;
+
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     padding: 20rpx 32rpx 20rpx 32rpx;
     box-sizing: border-box;
     background: white;
     z-index: 3;
     padding-bottom: constant(safe-area-inset-bottom); /* 兼容 iOS < 11.2 */
     padding-bottom: env(safe-area-inset-bottom);
+
+    .wt200 {
+      width: 200rpx;
+    }
+    .mr32 {
+      margin-right: 32rpx;
+    }
+
+    .btn {
+      height: 88rpx;
+      padding: 0rpx 36rpx;
+      border-radius: 50rpx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32rpx;
+      border: 2rpx solid #e0e1e3;
+      box-sizing: border-box;
+
+      // 点击态效果
+      &:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+      }
+    }
+    .remark-btn {
+      border: 2rpx solid #e0e1e3; // 浅灰边框
+      background: #ffffff;
+      color: #1f2835;
+    }
+
+    .refund-btn {
+      background: #006aff; // 品牌蓝色
+      color: #ffffff;
+      border: none;
+    }
   }
 }
 </style>

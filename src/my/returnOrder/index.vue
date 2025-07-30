@@ -44,7 +44,7 @@
           <cover-view class="action-text">手输运单</cover-view>
         </cover-view>
         <cover-view v-if="isGoodChecking" class="flexRowCenter">
-          <cover-view class="goodScanType" :class="scanType === 'shopOwnerSkuCode' &&'active'" @click="scanType = 'shopOwnerSkuCode'">商品编码</cover-view>
+          <cover-view class="goodScanType" :class="scanType === 'shopOwnerSpuCode' &&'active'" @click="scanType = 'shopOwnerSpuCode'">商品编码</cover-view>
           <cover-view class="goodScanType mrLR24" :class="scanType === 'specCode' &&'active'" @click="scanType = 'specCode'">货品规格编码</cover-view>
           <cover-view class="goodScanType" :class="scanType === 'specBarcode' &&'active'" @click="scanType = 'specBarcode'">规格条码</cover-view>
         </cover-view>
@@ -87,7 +87,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" @onAudioPlay="onAudioPlay"></verify-product-list>
+          <verify-product-list ref="verifyGoodRef" :scanTypeDesc="calcGoodModalType" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" @onAudioPlay="onAudioPlay"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -363,7 +363,7 @@ export default {
       defaultLimit: 50,
       isFirstLoad: true,
       isGoodChecking: false, // 是否校验商品
-      scanType: 'shopOwnerSkuCode',
+      scanType: 'shopOwnerSpuCode',
       goodCheckSwitch: false,
       changeScan: false,
       verifyGoodData: {},
@@ -437,10 +437,10 @@ export default {
       return []
     },
     calcGoodModalType() {
-      if (this.scanType === 'shopOwnerSkuCode') return '商品编码' 
+      if (this.scanType === 'shopOwnerSpuCode') return '商品编码' 
       if (this.scanType === 'specCode') return '货品规格编码'
       if (this.scanType === 'specBarcode') return '规格条码'
-      return '商品编码'
+      return ''
     }
   },
   watch: {
@@ -464,7 +464,7 @@ export default {
  
   mounted() {
     // this.initCamera()
-    const scanType = uni.getStorageSync('scanType') || 'shopOwnerSkuCode'
+    const scanType = uni.getStorageSync('scanType') || 'shopOwnerSpuCode'
     const goodCheckSwitch = uni.getStorageSync('goodCheckSwitch') || false
     this.scanType = scanType
     this.goodCheckSwitch = goodCheckSwitch
@@ -993,11 +993,9 @@ export default {
         return {
           ...item,
 
-          // 3. 根据是否在选中数组中更新checked状态
           checked: selectedrsOrderIds === item.rsOrderId ? !item.checked : item.checked
         }
       })
-      // 4. 使用Vue.set确保响应式更新
 
       this.$set(currentPlatform, 'data', newData)
     },
@@ -1007,7 +1005,6 @@ export default {
       // 1. 过滤出已选中的退货单
       const selectedItems = this.returnList.filter(item => item.checked) || []
 
-      // 2. 有效性检查
       if (selectedItems.length === 0) {
         uni.showToast({
           title: '请先选择要处理的退货单',
@@ -1016,7 +1013,6 @@ export default {
         return []
       }
 
-      // 3. 提取关键业务数据
       return selectedItems
     },
     scanSuccess(res) {
@@ -1151,8 +1147,6 @@ export default {
     destoryList() {
       this.list = []
       this.allList = []
-      uni.removeStorageSync('tempList')
-      uni.removeStorageSync('checkedPlatform')
     },
   
     onCloseGoodModal() {
