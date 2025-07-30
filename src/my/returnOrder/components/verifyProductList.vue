@@ -6,28 +6,37 @@
         ><text>运单号:{{ value.returnBillCode }}</text>
         <image :src="value.platformLogo" class="platformLogo" />
       </view>
-      <view>售后编号:{{ value.aftersaleId }}</view>
+      <view v-if="value.aftersaleId">售后编号:{{ value.aftersaleId }}</view>
+      <view v-else>订单编号:{{ value.orderId }}</view>
     </view>
-    <scroll-view ref="scrollView" :style="{ height: expend ? '90vh' : '40vh' }" scroll-y>
+    <scroll-view
+      ref="scrollView"
+      :style="{ height: expend ? '90vh' : '40vh' }"
+      scroll-y
+      :scroll-into-view="innerTarget"
+      :scroll-with-animation="true"
+    >
       <view style="padding-bottom: 300rpx">
         <view v-for="(item, index) in goodList" :key="index" class="after-sale-card">
           <!-- 头部信息 -->
 
           <!-- 商品信息区 -->
-          <view :id="'item-' + index" class="product-info">
+          <view :id="'item_' + index" :ref="`item_${index}`" class="product-info">
             <!-- 商品图片 -->
             <view class="picture-container" @click="previewImage(index)">
-              <image :src="defaultImg" class="product-thumb" mode="aspectFill" />
+              <image :src="item.picPath || defaultImg" class="product-thumb" mode="aspectFill" />
             </view>
 
             <!-- 文字信息 -->
             <view class="text-info" :class="item.countClass">
-              <view class="product-name">的那可能看第三季咖啡大师艰苦奋斗看手机啊</view>
-              <view v-if="item.aftersaleId" class="meta-info">
+              <view class="product-name">{{ item.title | goodName }}</view>
+              <view v-if="value.aftersaleId" class="meta-info">
                 <view v-if="item.skuPropertiesName" class="spec">颜色分类：{{ item.skuPropertiesName || '' }}</view>
                 <view class="flexRowBetween flex-end">
                   <view class="flexCol">
-                    <text class="after-sale-no">商品编号：{{ item.shopOwnerSkuCode || '' }}</text>
+                    <text v-if="item.shopOwnerSpuCode" class="after-sale-no"
+                      >商品编号：{{ item.shopOwnerSpuCode || '' }}</text
+                    >
                     <text v-if="item.expend" class="after-sale-no">货品规格编号：{{ item.specCode || '' }}</text>
                     <text v-if="item.expend" class="after-sale-no">规格编号：{{ item.specBarcode || '' }}</text>
                   </view>
@@ -78,6 +87,7 @@
       @closeModal="closeModal"
     ></multi-product-popup>
     <zto-toast ref="toast"></zto-toast>
+    <preview-media v-model="isShowCustom" :sources="imgList" :current="curIdx" @input="handlePrev" />
   </view>
 </template>
 <script>
@@ -85,12 +95,22 @@ import numberCounter from './numberCounter.vue'
 import multiProductPopup from './multiProductPopup.vue'
 import { completeVerifyGoodsApi } from '@/api/orderWay/orderWay'
 import ztoToast from '@/components/zto-toast/zto-toast'
+import { PreviewMedia } from '@/components/preview-media/preview-media'
 
 export default {
   components: {
     numberCounter,
     multiProductPopup,
-    ztoToast
+    ztoToast,
+    PreviewMedia
+  },
+  filters: {
+    goodName(val) {
+      if (val && val.length) {
+        return val && val.length > 17 ? `${val.slice(0, 17)}...` : val
+      }
+      return '未知商品'
+    }
   },
   props: {
     expend: {
@@ -109,6 +129,7 @@ export default {
   },
   data() {
     return {
+      isShowCustom: false,
       scanCode: '',
       defaultImg:
         'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png',
@@ -116,12 +137,18 @@ export default {
       RETURN_NUM: 'returnGoodsNum',
       DEF_NUM: 'defectiveGoodsNum',
       goodList: [],
-      BILL_CODE_REG: null
+      BILL_CODE_REG: null,
+      innerTarget: null,
+      curIdx: 0
     }
   },
   computed: {
     imgList() {
-      return this.goodList.map(item => item.picPath) || []
+      return (
+        this.goodList.map(item => {
+          return { url: item.picPath, type: 'image' }
+        }) || []
+      )
     }
   },
   watch: {},
@@ -133,13 +160,23 @@ export default {
     // 预览示例图片
     previewImage(index) {
       if (!this.imgList.length || !this.imgList[index]) return
-      this.$emit('onPreview', this.imgList, index)
+      console.log(this.imgList, '图片哈哈哈哈')
+      this.isShowCustom = true
+      this.curIdx = index
+      // this.$emit('onPreview', this.imgList, index)
+    },
+    handlePrev(open) {
+      this.isShowCustom = open
+      this.emitStopScan(open)
     },
     openModal() {
       this.$emit('multiPopChange', true)
     },
     closeModal() {
       this.$emit('multiPopChange', false)
+    },
+    scrollTo(id) {
+      this.innerTarget = id
     },
     setScanCode(code) {
       console.log('查询商品码', code)
@@ -159,34 +196,19 @@ export default {
           icon: 'none'
         })
         this.$emit('onAudioPlay', 'noGoods')
-      } else if (this.isMulitProdct.length > 0) {
+      } else if (this.isMulitProdct.length > 1) {
         this.$ref.productPop.open()
       } else {
         const targetIndex = this.goodList.findIndex(item => item.skuCode === code)
+        this.scrollTo(`item_${targetIndex}`)
         const returnGoodsNum =
           this.goodList[targetIndex] && this.goodList[targetIndex].returnGoodsNum
             ? this.goodList[targetIndex].returnGoodsNum
             : 0
         this.$set(this.goodList[targetIndex], 'returnGoodsNum', returnGoodsNum + 1)
-        this.scrollToTarget(targetIndex)
       }
     },
-    scrollToTarget(index) {
-      const that = this
-      uni
-        .createSelectorQuery()
-        .in(this)
-        .select(`#item-${index}`)
-        .boundingClientRect(data => {
-          if (data) {
-            that.$refs.scrollView.scrollTo({
-              scrollTop: data.top,
-              duration: 300
-            })
-          }
-        })
-        .exec()
-    },
+
     onSetGoodList(list = []) {
       this.goodList = list.map(item => {
         item.expend = false

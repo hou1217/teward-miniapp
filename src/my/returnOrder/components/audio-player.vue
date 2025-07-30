@@ -1,3 +1,5 @@
+<!-- eslint-disable vue/valid-template-root -->
+<template> </template>
 <script>
 const audioMap = {
   success: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/登记成功.mp3',

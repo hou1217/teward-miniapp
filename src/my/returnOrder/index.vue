@@ -24,7 +24,7 @@
           <cover-view class="close-btn" @click="showTip = false">×</cover-view>
         </cover-view>
       </cover-view>
-      <cover-view v-if="showCoverView" class="action-buttons">
+      <cover-view v-show="showCoverView" class="action-buttons">
          <cover-view v-if="isGoodChecking" class="action-btn-container">
           <cover-view class="act-btn-view" @click="() => (searchGoodVisible = true)"
             ><cover-image
@@ -87,7 +87,7 @@
           />
         </view>
         <view v-if="isGoodChecking">
-          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" @onPreview="onPreviewImg" @onAudioPlay="onAudioPlay"></verify-product-list>
+          <verify-product-list ref="verifyGoodRef" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" @onAudioPlay="onAudioPlay"></verify-product-list>
         </view>
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
@@ -483,7 +483,6 @@ export default {
   async onShow() {
     // 检查相机权限
     this.checkAuth()
-    this.changeScan = false
     const loginRes = await this.$handleUserLogin(false)
     console.log('login res', loginRes)
     this.isLogin = !!loginRes
@@ -535,16 +534,7 @@ export default {
     onStopScan(status) {
       this.changeScan = status
     },
-    onPreviewImg(list, index) {
-      const that = this
-      uni.previewImage({
-        urls: list,
-        current: index,
-        complete() {
-          that.onStopScan(true)
-        }
-      })
-    },
+    
     onCancelGoodsCheck() {
       this.isGoodChecking = false
     },
@@ -597,6 +587,8 @@ export default {
     // 自动验货开关打开
     onAutoCHeckGoods(list = []) {
       const curOrder = list[0]
+      if (!curOrder) return
+      curOrder.platformLogo = curOrder.platformId ? this.PLATFORM_LOGO_OPTIONS[curOrder.platformId] : null
       if (curOrder && curOrder.aftersaleGoodsList.length) {
         this.onCheckGoods(curOrder)
       }
