@@ -37,16 +37,8 @@
                     <text v-if="item.shopOwnerSpuCode" class="after-sale-no"
                       >商品编码：{{ item.shopOwnerSpuCode || '' }}</text
                     >
-                    <text v-if="item.expend" class="after-sale-no">货品规格编码：{{ item.specCode || '' }}</text>
-                    <text v-if="item.expend" class="after-sale-no">规格编码：{{ item.specBarcode || '' }}</text>
-                  </view>
-                  <view v-if="item.specCode || item.specBarcode" class="flexRowBetween" @click="onExpend(index)">
-                    <text class="expend-txt">{{ item.expend ? '收起' : '展开' }}</text>
-                    <img
-                      src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:43beae9340794f8c9b78d6e2e83efecf.png"
-                      class="arrow-ic"
-                      :class="item.expend && 'up'"
-                    />
+                    <text v-if="item.specCode" class="after-sale-no">货品规格编码：{{ item.specCode || '' }}</text>
+                    <text v-if="item.specBarcode" class="after-sale-no">规格编码：{{ item.specBarcode || '' }}</text>
                   </view>
                 </view>
               </view>
@@ -109,7 +101,7 @@ export default {
       if (val && val.length) {
         return val && val.length > 17 ? `${val.slice(0, 17)}...` : val
       }
-      return '未知商品'
+      return ''
     }
   },
   props: {
