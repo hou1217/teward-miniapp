@@ -17,7 +17,7 @@
         zIndex ? { zIndex: zIndex } : null,
         bottom ? { bottom: bottom + 'px' } : null,
         { background: bgColor },
-        { height: height },
+        height !== null && height !== undefined && height !== '' ? { height: height } : null,
         isSafeArea ? { paddingBottom: 'env(safe-area-inset-bottom)' } : null
       ]"
       catchtouchmove="true"
