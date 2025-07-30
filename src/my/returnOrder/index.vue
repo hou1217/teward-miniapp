@@ -24,7 +24,7 @@
           <cover-view class="close-btn" @click="showTip = false">×</cover-view>
         </cover-view>
       </cover-view>
-      <cover-view v-show="showCoverView" class="action-buttons">
+      <cover-view v-if="showCoverView" class="action-buttons">
          <cover-view v-if="isGoodChecking" class="action-btn-container">
           <cover-view class="act-btn-view" @click="() => (searchGoodVisible = true)"
             ><cover-image
@@ -1286,7 +1286,7 @@ export default {
   justify-content: space-between;
   position: absolute;
   padding: 0 30rpx;
-  bottom: 24rpx;
+  top: 41vh;
   box-sizing: border-box;
 }
 .action-btn {

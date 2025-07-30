@@ -143,7 +143,11 @@ export default {
       )
     }
   },
-  watch: {},
+  watch: {
+    isShowCustom(val) {
+      this.emitStopScan(val)
+    }
+  },
 
   mounted() {
     this.BILL_CODE_REG = uni.getStorageSync('BILL_CODE_REG')
@@ -159,7 +163,6 @@ export default {
     },
     handlePrev(open) {
       this.isShowCustom = open
-      this.emitStopScan(open)
     },
     openModal() {
       this.$emit('multiPopChange', true)
