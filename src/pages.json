@@ -1,6 +1,21 @@
 {
   "pages": [
     {
+      "path": "pages/buySheet/buySheet",
+      "style": {
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值",
+        "enablePullDownRefresh": false,
+        "allowsBounceVertical": "NO",
+        "mp-alipay": {
+          "allowsBounceVertical": "NO"
+        },
+        "backgroundColorTop": "#fff",
+        "backgroundColorBottom": "#FFFFFF"
+      }
+    },
+    {
       "path": "pages/index/index",
       "style": {
         "enablePullDownRefresh": false,
@@ -20,21 +35,6 @@
       "style": {
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black"
-      }
-    },
-    {
-      "path": "pages/buySheet/buySheet",
-      "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值",
-        "enablePullDownRefresh": false,
-        "allowsBounceVertical": "NO",
-        "mp-alipay": {
-          "allowsBounceVertical": "NO"
-        },
-        "backgroundColorTop": "#fff",
-        "backgroundColorBottom": "#FFFFFF"
       }
     },
     {

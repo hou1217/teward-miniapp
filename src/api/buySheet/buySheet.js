@@ -76,6 +76,14 @@ export const remindConfigurePrice = params => {
 export const getAlipayWallet = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/electronicRecharge/getAlipayWallet`, { data: params }, '1')
 }
+// 授权签约查询 - 支付宝
+export const getAlipayWalletValidateContractSubjectApi = params => {
+  return invokeAuthenticateMore(
+    `${ENV_CONFIG.baseUrl}/electronicRecharge/getAlipayWalletValidateContractSubject`,
+    { data: params },
+    '1'
+  )
+}
 // 获取支付记录
 export const pageRechargeRecordApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/electronicRecharge/pageRechargeRecord`, { data: params }, '1')

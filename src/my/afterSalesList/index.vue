@@ -285,7 +285,7 @@ export default {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
         this.isFistLoading = false
-      }, 500)
+      }, 300)
       // } else if (this.isLogin && !this.isFistLoading) {
       //   this.mescroll && this.mescroll.scrollTo(0)
       this.pageNum = 1
