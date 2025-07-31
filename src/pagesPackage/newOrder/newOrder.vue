@@ -2317,7 +2317,6 @@ export default {
         return true
       } catch (error) {
         console.log('校验余额过程中出错:', error.message)
-        uni.hideLoading({ noConflict: true })
         uni.showToast({
           title: error.message,
           icon: 'none',
@@ -2325,6 +2324,8 @@ export default {
         })
         return false
         // return true
+      } finally {
+        uni.hideLoading({ noConflict: true })
       }
     },
     clearReceiveInfo() {
