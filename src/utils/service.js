@@ -152,7 +152,6 @@ export const invokeAuthenticate = (url, params, version) => {
       clientsource: 'alipay'
       // #endif
     }
-    console.log('params.header  ===>', params.header)
     if (env.env === 'test') {
       params.header['x-dubbo-tag'] = ENV_CONFIG.TAG
     } else if (env.env === 'test3') {
@@ -218,7 +217,6 @@ export const invokeAuthenticateMore = (url, params, version) => {
       clientsource: 'alipay'
       // #endif
     }
-    console.log('params.header===>', params.header)
     if (env.env === 'test') {
       params.header['x-dubbo-tag'] = ENV_CONFIG.TAG
     } else if (env.env === 'test3') {
@@ -1434,6 +1432,11 @@ export const pollingExportStatus = params => {
 export const getPriceSetting = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getPriceSetting`, { data: params }, '1')
 } // 提醒业务员设置报价接口
+
+// 优惠寄预估运费
+export const getPriceApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/headquartersDiscountOrder/getPrice`, { data: params }, '1')
+}
 
 export const setPriceRemind = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/setPriceRemind`, { data: params }, '1')

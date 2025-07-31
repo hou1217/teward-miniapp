@@ -276,6 +276,7 @@ import printOrder from '@/service/print'
 import { event } from '@/utils/util'
 import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { deleteOrderAndRecycleBillCodeApi } from '@/api/print/print'
+import { getPriceApi } from '@/utils/service'
 
 const utils = require('@/utils/util')
 // const app = getApp();
@@ -416,8 +417,11 @@ export default {
   mounted: () => {},
 
   methods: {
-    sureOrder() {
+    async sureOrder() {
       console.log('sureOrder====>', this.orderInfo)
+      const res = await this.checkMoney()
+      console.log('checkMoney===>', res)
+      if (!res) return
       this.$emit('sureOrder', {
         ...this.orderInfo,
         kdgjOrderId: this.orderInfo.id,
@@ -498,7 +502,56 @@ export default {
     editOrder() {
       this.$emit('edit')
     },
-    handlePrintOrder() {
+    async checkMoney() {
+      if (this.orderInfo.downOrderType === 1) {
+        const des = await getPriceApi({
+          receiveProvince: this.orderInfo.recProvince,
+          receiveCity: this.orderInfo.recCity,
+          receiveDistrict: this.orderInfo.recCounty,
+          sendProvince: this.orderInfo.sendProvince,
+          sendCity: this.orderInfo.sendCity,
+          sendDistrict: this.orderInfo.sendCounty,
+          platformId: 'LocalStore',
+          pickupType: this.orderInfo.pickupTimeType === 1 ? 1 : 2
+        })
+        if (des && des.status && des.result) {
+          const totalFeeCur = des.result.totalFee || 0
+          const freightBalance = des.result.freightBalance || 0
+          if (totalFeeCur > freightBalance) {
+            uni.showModal({
+              title: '“优惠寄运费”余额不足',
+              content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${freightBalance}`,
+              cancelText: '取消',
+              confirmText: '去充值',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success: res => {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: '/pagesActivity/freightRecharge/index'
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+            return false
+          }
+        } else {
+          // uni.showToast({
+          //   title: '获取价格信息失败',
+          //   icon: 'none',
+          //   mask: true
+          // })
+          // return
+          throw new Error('获取价格信息失败')
+        }
+        return true
+      }
+    },
+    async handlePrintOrder() {
+      const res = await this.checkMoney()
+      console.log('checkMoney===>', res)
+      if (!res) return
       this.$emit('openEface', {
         data: this.lists,
         isGetMail: false,

@@ -229,7 +229,8 @@ import {
   cloudPrintApi,
   cloudPrintRePrintApi,
   checkPrintOrderMini,
-  queryLatestEleNoForPrintApi
+  queryLatestEleNoForPrintApi,
+  addOrderMiniNew
 } from '@/api/print/print'
 import { queryActivityIncrementApi } from '@/api/activity/index'
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
@@ -294,6 +295,14 @@ export default {
     isSafeArea: {
       type: Boolean,
       default: true
+    },
+    from: {
+      type: String,
+      default: ''
+    },
+    newOrderObj: {
+      type: Object,
+      default: () => null
     }
   },
   data() {
@@ -492,9 +501,11 @@ export default {
       uni.showLoading()
       const ids = []
       this.printData.forEach(item => {
-        ids.push(item.kdgjOrderId)
+        if (item.kdgjOrderId) {
+          ids.push(item.kdgjOrderId)
+        }
       })
-      if (!this.isCourier) {
+      if (!this.isCourier && ids && ids.length > 0) {
         const resCheck = await checkPrintOrderMini({
           orderList: JSON.stringify(ids)
         })
@@ -1153,6 +1164,7 @@ export default {
               confirmColor: '#0659EE',
               success: res => {
                 if (res.confirm) {
+                  this.close()
                   uni.switchTab({
                     url: '/pages/printing/printing'
                   })
@@ -1177,6 +1189,7 @@ export default {
 
                 params.success = modalRes => {
                   if (modalRes.confirm) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
@@ -1290,12 +1303,36 @@ export default {
       //   title: '打印中...',
       //   mask: true
       // })
-      const orderIds = this.printData.map(item => {
+      let allData = [...this.printData]
+      console.log('this.from===>', this.from)
+      console.log('this.newOrderObj===>', this.newOrderObj)
+      if (this.from === 'newOrder' && this.newOrderObj) {
+        // 发起新增订单请求
+        const saveRes = await addOrderMiniNew({
+          senderInfo: JSON.stringify(this.newOrderObj.senderInfo),
+          recInfoList: JSON.stringify(this.newOrderObj.recInfoList),
+          downOrderType: this.newOrderObj.downOrderType,
+          schedulePickUpTimeRangeType: this.newOrderObj.schedulePickUpTimeRangeType,
+          pickupOptionDateType: this.newOrderObj.pickupOptionDateType
+        })
+        if (saveRes.status) {
+          allData = saveRes.result || []
+        } else {
+          uni.hideLoading({ noConflict: true })
+          uni.showToast({
+            title: saveRes.message,
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
+      }
+      const orderIds = allData.map(item => {
         return item.kdgjOrderId
       })
-      const shopIds = this.printData.map(item => {
-        return item.shopId
-      })
+      // const shopIds = allData.map(item => {
+      //   return item.shopId
+      // })
       const privacyList = this.privateList
         .filter(item => {
           return item.checked
@@ -1533,7 +1570,7 @@ export default {
               confirmText: '立即实名',
               cancelColor: '#333333',
               confirmColor: '#0659EE',
-              success(res) {
+              success: res => {
                 uni.hideLoading()
 
                 if (res.confirm) {
@@ -1543,6 +1580,7 @@ export default {
                   })
                 } else if (res.cancel) {
                   // 跳转到“待打印”页面
+                  this.close()
                   uni.switchTab({
                     url: '/pages/printing/printing'
                   })
@@ -1643,10 +1681,11 @@ export default {
                   confirmText: '查看订单',
                   cancelColor: '#333333',
                   confirmColor: '#0659EE',
-                  success(res) {
+                  success: res => {
                     uni.hideLoading()
 
                     if (res.confirm) {
+                      this.close()
                       uni.switchTab({
                         url: '/pages/printing/printing'
                       })
@@ -1664,7 +1703,7 @@ export default {
 
             // printSuccess = Number(orderIds.length) - Number(errorCount)
             if (errMsg) {
-              errMsg = `\n原因:${errMsg}`
+              errMsg = `\r\n原因:${errMsg}`
             }
             msg = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条${errMsg}`
           }
@@ -1681,6 +1720,7 @@ export default {
                   uni.hideLoading()
 
                   if (res.confirm) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
@@ -1697,6 +1737,7 @@ export default {
 
                 params.success = modalRes => {
                   if (modalRes.confirm) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
@@ -1707,12 +1748,12 @@ export default {
                   }
                 }
               }
-              const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              const errMsgList = errList.filter(item => item.message.indexOf('优惠寄运费余额不足') > -1)
               if (errMsgList && errMsgList.length > 0) {
-                params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条，预充运费余额不足`
+                params.content = `打印成功${printResult?.printEntityList.length}条，失败${errorCount}条\r\n优惠寄运费不足`
                 params.showCancel = true
                 params.cancelText = '取消'
-                params.cancelColor = '#333333'
+                params.cancelColor = '#999DA3'
                 params.confirmText = '去充值'
 
                 params.success = modalRes => {
@@ -1725,13 +1766,13 @@ export default {
               }
               uni.showModal(params)
             } else {
-              const errMsgList = errList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              const errMsgList = errList.filter(item => item.message.indexOf('优惠寄运费余额不足') > -1)
               uni.showModal({
                 title: '提示',
                 content: msg,
                 cancelText: '失败订单',
                 confirmText: errMsgList && errMsgList.length > 0 ? '去充值' : '成功订单',
-                cancelColor: '#333333',
+                cancelColor: '#999DA3',
                 confirmColor: '#0659EE',
                 success: res => {
                   uni.hideLoading()
@@ -1747,6 +1788,7 @@ export default {
                       })
                     }
                   } else if (res.cancel) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
@@ -1761,6 +1803,7 @@ export default {
             })
             this.close()
             this.$emit('refresh')
+            this.$emit('clearRecieveInfo')
           } // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
 
           if (!app.globalData.store.getters.keepAlived) {
@@ -1925,12 +1968,12 @@ export default {
       if (res.status) {
         if (res.result.errorList.length > 0) {
           uni.hideLoading({ noConflict: true })
-          const errMsgList = res.result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+          const errMsgList = res.result.errorList.filter(item => item.message.indexOf('优惠寄运费余额不足') > -1)
           console.log(errMsgList)
           if (errMsgList && errMsgList.length > 0) {
             uni.showModal({
-              title: '“管家钱包-预充运费”余额不足',
-              content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+              title: '“优惠寄运费”余额不足',
+              content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费”余额充足才可打单发货，现在去充值？',
               cancelText: '取消',
               confirmText: '去充值',
               cancelColor: '#333333',
@@ -1982,7 +2025,7 @@ export default {
             title: '提示',
             content: this.isBatchPrint
               ? `获取面单成功${res.result && res.result.successList.length}条，失败${res.result &&
-                  res.result.errorList.length}条`
+                  res.result.errorList.length}条\r\n失败原因：${res.result.errorList[0].message}`
               : res.result.errorList[0].message,
             showCancel: false
           })
