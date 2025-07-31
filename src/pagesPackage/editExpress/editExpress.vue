@@ -1206,12 +1206,12 @@ export default {
             if (billResult) {
               uni.hideLoading({ noConflict: true })
               const errorList = billResult?.errorList || []
-              const errMsgList = errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              const errMsgList = errorList.filter(item => item.message.indexOf('优惠寄运费余额不足') > -1)
               console.log(errMsgList)
               if (errMsgList && errMsgList.length > 0) {
                 uni.showModal({
-                  title: '“管家钱包-预充运费”余额不足',
-                  content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+                  title: '“管家钱包-优惠寄运费”余额不足',
+                  content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费”余额充足才可打单发货，现在去充值？',
                   cancelText: '取消',
                   confirmText: '去充值',
                   cancelColor: '#333333',
@@ -1287,8 +1287,8 @@ export default {
         taskCode = res.result.taskCode
       } else if (e.statusCode === 802 || e.statusCode === '802') {
         uni.showModal({
-          title: '“管家钱包-预充运费”余额不足',
-          content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+          title: '“管家钱包-优惠寄运费”余额不足',
+          content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费”余额充足才可打单发货，现在去充值？',
           cancelText: '取消',
           confirmText: '立即充值',
           cancelColor: '#999DA3',
