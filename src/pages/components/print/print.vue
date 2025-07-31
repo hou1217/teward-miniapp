@@ -1344,7 +1344,7 @@ export default {
           eface: list.billCode ? true : false,
           repeat: this.repeat,
           list: list,
-          canShowFaceBtn: false
+          canShowFaceBtn: true
         }
       })
     },

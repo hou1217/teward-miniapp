@@ -2303,7 +2303,7 @@ export default {
             totalFee = accAdd(totalFee, totalFeeCur)
             freightBalance = res.result.freightBalance || 0
           } else {
-            throw new Error('获取价格信息失败')
+            throw new Error(res.message)
           }
         })
         this.freightBalance = freightBalance
@@ -2316,16 +2316,15 @@ export default {
 
         return true
       } catch (error) {
-        console.error('校验余额过程中出错:', error)
-        // uni.showToast({
-        //   title: '下单失败',
-        //   icon: 'none',
-        //   mask: true
-        // })
-        // return false
-        return true
-      } finally {
-        uni.hideLoading()
+        console.log('校验余额过程中出错:', error.message)
+        uni.hideLoading({ noConflict: true })
+        uni.showToast({
+          title: error.message,
+          icon: 'none',
+          mask: true
+        })
+        return false
+        // return true
       }
     },
     clearReceiveInfo() {
