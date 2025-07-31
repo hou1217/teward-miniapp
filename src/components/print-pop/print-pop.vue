@@ -501,9 +501,11 @@ export default {
       uni.showLoading()
       const ids = []
       this.printData.forEach(item => {
-        ids.push(item.kdgjOrderId)
+        if (item.kdgjOrderId) {
+          ids.push(item.kdgjOrderId)
+        }
       })
-      if (!this.isCourier) {
+      if (!this.isCourier && ids && ids.length > 0) {
         const resCheck = await checkPrintOrderMini({
           orderList: JSON.stringify(ids)
         })
@@ -1162,6 +1164,7 @@ export default {
               confirmColor: '#0659EE',
               success: res => {
                 if (res.confirm) {
+                  this.close()
                   uni.switchTab({
                     url: '/pages/printing/printing'
                   })
@@ -1186,6 +1189,7 @@ export default {
 
                 params.success = modalRes => {
                   if (modalRes.confirm) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
@@ -1575,6 +1579,7 @@ export default {
                   })
                 } else if (res.cancel) {
                   // 跳转到“待打印”页面
+                  this.close()
                   uni.switchTab({
                     url: '/pages/printing/printing'
                   })
@@ -1679,6 +1684,7 @@ export default {
                     uni.hideLoading()
 
                     if (res.confirm) {
+                      this.close()
                       uni.switchTab({
                         url: '/pages/printing/printing'
                       })
@@ -1713,6 +1719,7 @@ export default {
                   uni.hideLoading()
 
                   if (res.confirm) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
@@ -1729,6 +1736,7 @@ export default {
 
                 params.success = modalRes => {
                   if (modalRes.confirm) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
@@ -1779,6 +1787,7 @@ export default {
                       })
                     }
                   } else if (res.cancel) {
+                    this.close()
                     uni.switchTab({
                       url: '/pages/printing/printing'
                     })
