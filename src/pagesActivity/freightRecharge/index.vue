@@ -7,7 +7,7 @@
         mode="widthFix"
         lazy-load="false"
       ></image>
-      <text>仅用于“中通优惠寄”的预充运费,可用于运费扣除和提现</text>
+      <text>参与“中通优惠寄”后需预充运费，用于优惠寄 活动的运费扣除，可提现</text>
     </view>
     <view class="bodywrap">
       <view class="contentinner">
@@ -30,6 +30,7 @@
             v-model="rechargeVale"
             type="number"
             placeholder="自定义输入充值金额"
+            placeholder-style="font-size: 36rpx;"
             maxlength="10"
             @input="clearNotNum"
           />
@@ -73,7 +74,7 @@ import { rechargeBillWalletBalanceApi } from '@/api/discountApi'
 import agreement from '@/components/buysheet/agreement'
 import { showTip } from '@/utils/util'
 import applySucess from './component/applySucess.vue'
-import orderGuide from './component/orderGuide.vue'
+import orderGuide from './component/orderGuideSuccess.vue'
 
 const app = getApp()
 export default {
@@ -84,6 +85,7 @@ export default {
       isSucess: false, // 是否是报名成功后进来的
       agree: false,
       rechargeVale: null,
+      pageClose: false,
       rechargeChannel: 1 // 0:支付宝  1：微信
     }
   },
@@ -103,6 +105,9 @@ export default {
   onLoad(options) {
     if (options.from === 'apply') {
       this.isSucess = true
+    }
+    if (options.needBack) {
+      this.pageClose = true
     }
   },
   onShow() {},
@@ -142,6 +147,10 @@ export default {
                 uni.hideLoading()
                 setTimeout(() => {
                   showTip('支付成功', '', 2000)
+                  if (that.pageClose) {
+                    uni.navigateBack()
+                    return
+                  }
                   uni.navigateTo({
                     url: `/pagesActivity/freightRecharge/rechargeSuccess?money=${that.rechargeVale}`
                   })
@@ -248,9 +257,8 @@ export default {
         margin-bottom: 30rpx;
         box-sizing: border-box;
         &.active {
-          font-weight: bold;
           background: #f4faff;
-          border: 2px solid #006aff;
+          border: 2rpx solid #006aff;
           color: #006aff;
         }
         text {
@@ -271,8 +279,7 @@ export default {
       box-sizing: border-box;
       input {
         width: 90%;
-        font-weight: bold;
-        font-size: 36rpx;
+        font-size: 48rpx;
       }
       text {
         font-size: 24rpx;

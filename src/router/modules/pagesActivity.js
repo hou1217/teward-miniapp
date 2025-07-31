@@ -194,7 +194,8 @@ export default [
     style: {
       navigationBarTitleText: '活动报价表',
       navigationBarBackgroundColor: '#fff',
-      navigationBarTextStyle: 'black'
+      navigationBarTextStyle: 'black',
+      enablePullDownRefresh: false
     }
   },
   {
