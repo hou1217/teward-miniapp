@@ -1324,6 +1324,7 @@ export default {
             icon: 'none',
             mask: true
           })
+          return
         }
       }
       const orderIds = allData.map(item => {
