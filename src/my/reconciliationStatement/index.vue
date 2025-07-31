@@ -121,6 +121,7 @@
     <select-customer-pop
       v-if="customerPopVisible"
       :select-index="customerPopDefault"
+      :sheet="sheetInfo"
       @change="changeCustomer"
       @close="closeCustomerPop"
     />
@@ -170,7 +171,7 @@ export default {
       sheetText: '全部面单',
       sheetInfo: null,
       customerText: '全部客户',
-      customerInfo: 1,
+      customerInfo: null,
       dataList: [],
       sheetPopVisible: true,
       sheetPopDefault: 9999,
@@ -210,9 +211,32 @@ export default {
       ]
     }
   },
-  onLoad(options) {},
+  async onLoad(options) {
+    if (options) {
+      if (options.timeType) {
+        this.timeType = options.timeType
+        this.timeText = this.getTimeLabel()
+        if (options.timeType === 4) {
+          this.rangeValue = JSON.parse(options.timeRange)
+        }
+      }
+      if (options.sheet) {
+        this.sheetInfo = decodeURIComponent(JSON.parse(options.sheet))
+      }
+      if (options.customer) {
+        this.customerInfo = decodeURIComponent(JSON.parse(options.customer))
+      }
+    }
+    const res = await this.$handleUserLogin()
+    if (!res) return
+    this.getDataList()
+  },
   onShow() {},
   methods: {
+    refreshOnLoad() {
+      this.getDataList()
+    },
+    getDataList() {},
     async downLoad() {
       const params = {
         startTime: `${this.rangeValue[0]} 00:00:00`,
@@ -382,7 +406,11 @@ export default {
       this.selectTab = 1
     },
     getTimeLabel() {
-      return `${this.rangeValue[0].substring(5, 10)}~${this.rangeValue[1].substring(5, 10)}`
+      const time = this.btnList.find(item => item.type === this.timeType)
+      if (this.timeType === 4) {
+        return `${this.rangeValue[0].substring(5, 10)}~${this.rangeValue[1].substring(5, 10)}`
+      }
+      return time.label
     },
     getDay() {
       return dayjs(new Date()).format('YYYY-MM-DD')
@@ -397,6 +425,9 @@ export default {
     },
     changeSheet(e) {
       this.sheetPopDefault = e.index
+      this.customerInfo = null
+      this.customerText = '全部客户'
+      this.customerPopDefault = 9999
       this.selectTab = 2
       this.sheetPopVisible = false
     },

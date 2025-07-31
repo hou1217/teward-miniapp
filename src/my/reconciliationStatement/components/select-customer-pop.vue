@@ -92,6 +92,10 @@ export default {
       default: ''
     },
     selectIndex: {
+      type: [Number, String],
+      default: 9999
+    },
+    sheet: {
       type: Number,
       default: 0
     }

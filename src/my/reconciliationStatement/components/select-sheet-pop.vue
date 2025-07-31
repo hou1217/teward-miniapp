@@ -94,8 +94,8 @@ export default {
       default: ''
     },
     selectIndex: {
-      type: Number,
-      default: 0
+      type: [Number, String],
+      default: 9999
     }
   },
   data() {

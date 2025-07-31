@@ -1,7 +1,7 @@
 <template>
   <view class="customer-shipping-invoice">
     <view class="header">
-      <view class="header-col bkg1">
+      <view class="header-col bkg1" @tap="onClickSheetShare">
         <view class="header-col-text">面单共享</view>
         <image
           class="header-col-icon"
@@ -9,7 +9,7 @@
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sheetShare.png"
         />
       </view>
-      <view class="header-col bkg2">
+      <view class="header-col bkg2" @tap="onCodeSearch">
         <view class="header-col-text">单号查询</view>
         <image
           class="header-col-icon"
@@ -17,7 +17,7 @@
           src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/codeSearch.png"
         />
       </view>
-      <view class="header-col bkg3">
+      <view class="header-col bkg3" @tap="onClickBill">
         <view class="header-col-text">对账账单</view>
         <image
           class="header-col-icon"
@@ -60,7 +60,7 @@
                 <view class="sheet_account">ZTO-8201691458630004 </view>
               </view>
             </view>
-            <view class="item_header_right">
+            <view class="item_header_right" @tap.prevent.stop="onClickSheetBill">
               <view class="text-btn">查看账单</view>
               <image
                 class="blue-right-icon"
@@ -83,7 +83,7 @@
             </view>
           </view>
           <view class="items_sub_list">
-            <view class="items_sub_list_col">
+            <view class="items_sub_list_col" @tap.prevent.stop="onClickCustomerBill">
               <view class="items_sub_list_col_left">
                 <image
                   class="send-icon"
@@ -361,8 +361,44 @@ export default {
     }
   },
   onLoad(options) {},
-  onShow() {},
+  async onShow() {
+    const res = await this.$handleUserLogin()
+    if (!res) return
+    this.getDataList()
+  },
   methods: {
+    onClickCustomerBill(sheet, customer) {
+      uni.navigateTo({
+        url: `/my/reconciliationStatement/index?timeType=${this.selectType}&timeRange=${JSON.stringify(
+          this.rangeValue
+        )}&sheet=${decodeURIComponent(JSON.stringify(sheet))}&customer=${decodeURIComponent(JSON.stringify(customer))}`
+      })
+    },
+    onClickSheetBill(item) {
+      uni.navigateTo({
+        url: `/my/reconciliationStatement/index?timeType=${this.selectType}&timeRange=${JSON.stringify(
+          this.rangeValue
+        )}&sheet=${decodeURIComponent(JSON.stringify(item))}`
+      })
+    },
+    onClickBill() {
+      uni.navigateTo({
+        url: '/my/reconciliationStatement/index'
+      })
+    },
+    /**
+     * 快递单号查询
+     */
+    onCodeSearch() {
+      uni.navigateTo({
+        url: '/pagesPackage/queryOrderNum/queryOrderNum'
+      })
+    },
+    onClickSheetShare() {
+      uni.navigateTo({
+        url: '/my/shareSheetList/shareSheetList'
+      })
+    },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
