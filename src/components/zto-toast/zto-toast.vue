@@ -6,6 +6,7 @@
 </template>
 <script>
 export default {
+  name: 'ztoToast',
   props: {},
   data() {
     return {

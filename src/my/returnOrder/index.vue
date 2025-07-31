@@ -368,7 +368,8 @@ export default {
       changeScan: false,
       verifyGoodData: {},
       BILL_CODE_REG: '',
-      timer: null
+      timer: null,
+      playAudioTimer: null
     }
   },
   computed: {
@@ -539,6 +540,7 @@ export default {
       this.isGoodChecking = false
     },
     async onRefreshList(item) {
+      this.isGoodChecking = false
       if (!item.returnBillCode) return
      const res = await this.saveOrder(item.returnBillCode)
      if (res && res.status) {
@@ -626,7 +628,12 @@ export default {
         }
         console.log(scene, '语音=========')
         this.onAudioPlay(scene)
-        if (this.goodCheckSwitch) this.onAutoCHeckGoods(list)
+        if (this.goodCheckSwitch) {
+          if (this.playAudioTimer) clearTimeout(this.playAudioTimer)
+          this.playAudioTimer = setTimeout(() => {
+            this.onAutoCHeckGoods(list)
+          }, 2000)
+        }
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
         this.onAudioPlay('noFind')
