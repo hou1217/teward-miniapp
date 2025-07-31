@@ -55,19 +55,22 @@
               </view>
             </view>
             <view v-for="(item, index) in customerList" :key="index" class="item">
-              <view class="customer-column" @tap="radioChange(index, item)">
+              <view class="customer-column" @tap="radioChange(item)">
                 <view class="customer-column-left">
                   <view class="customer-column-left-name">
                     <view class="customer-detail">
-                      <view class="customer-name">刘媛媛</view>
-                      <view class="customer-phone">188****6378</view>
+                      <view class="customer-name">{{ item.smbCustomerName }}</view>
+                      <view class="customer-phone">{{ item.smbCustomerMobile }}</view>
                     </view>
-                    <view class="customer-address">ZTO-8201691458630004 </view>
+                    <view class="customer-address"
+                      >{{ item.smbCustomerProv }}{{ item.smbCustomerCity }}{{ item.smbCustomerDist
+                      }}{{ item.smbCustomerAddress }}</view
+                    >
                   </view>
                 </view>
                 <view class="customer-column-right">
                   <image
-                    v-if="index === selectIndex"
+                    v-if="item.key === selectIndex"
                     class="check-icon"
                     src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
                   />
@@ -83,6 +86,7 @@
 </template>
 <script>
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { pageScalperCustomerApi } from '@/api/customerBill'
 
 export default {
   components: { MescrollUni },
@@ -96,14 +100,16 @@ export default {
       default: 9999
     },
     sheet: {
-      type: Number,
-      default: 0
+      type: Object,
+      default: () => {
+        return {}
+      }
     }
   },
   data() {
     return {
       pageName: 'selectCustomerPop',
-      customerList: [{}, {}, {}],
+      customerList: [],
       account: '',
       sheetCustomer: '',
       focus: false,
@@ -111,7 +117,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 20 }, // 默认值
+        page: { num: 0, size: 10 }, // 默认值
         noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -131,7 +137,8 @@ export default {
       isBottom: 20,
       mescroll: null,
       pageNum: 1,
-      pageSize: 10
+      pageSize: 10,
+      total: 0
     }
   },
   computed: {},
@@ -155,11 +162,49 @@ export default {
     },
     getDataList() {
       uni.showLoading()
-      setTimeout(() => {
-        uni.hideLoading()
-        this.mescroll.endByPage(this.customerList.length, this.customerList.length)
-        // this.mescroll.endByPage(isArr ? list.length : 0, result.total)
-      }, 500)
+      pageScalperCustomerApi({
+        pageSize: this.pageSize,
+        current: this.pageNum,
+        smbCustomerMobileSuffix: this.account,
+        eleSiteCode: this.sheet?.siteCode || '',
+        eleAccount: this.sheet?.electronicAccount || '',
+        endTime: '',
+        beginTime: ''
+      })
+        .then(res => {
+          uni.hideLoading({ noConflict: true })
+          if (res.status) {
+            let content = this.listData
+            if (this.pageNum === 1) {
+              content = []
+            }
+            let list = res.result.list || []
+            this.total = res.result.total
+            list = list.map(item => {
+              return {
+                ...item,
+                key: `${item.smbCustomerName}-${item.smbCustomerMobile}`
+              }
+            })
+            content = content.concat(list)
+            setTimeout(() => {
+              this.customerList = content
+              this.mescroll.endByPage(this.customerList.length, this.total)
+            }, 500)
+          } else {
+            uni.showToast({
+              title: res.message,
+              mask: true,
+              icon: 'none'
+            })
+            setTimeout(() => {
+              this.mescroll.endByPage(this.customerList.length, this.total)
+            }, 500)
+          }
+        })
+        .finally(() => {
+          uni.hideLoading({ noConflict: true })
+        })
     },
     searchBlur() {
       this.focus = false
@@ -168,12 +213,16 @@ export default {
       this.focus = true
       console.log(this.focus)
     },
-    onSearchCustomer() {},
+    onSearchCustomer() {
+      this.pageNum = 1
+      this.pageSize = 10
+      this.getDataList()
+    },
     open() {
       console.log('open=======')
       this.$nextTick(() => {
-        this.sheetCustomer = this.selectIndex
         this.$refs.sheetCustomer.open()
+        this.getDataList()
       })
     },
     close() {
@@ -181,8 +230,8 @@ export default {
         this.$emit('close')
       })
     },
-    radioChange(index, item) {
-      this.$emit('change', { index, item })
+    radioChange(item) {
+      this.$emit('change', { index: item.key, item })
       this.close()
     }
   }

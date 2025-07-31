@@ -173,7 +173,7 @@ export default {
       customerText: '全部客户',
       customerInfo: null,
       dataList: [],
-      sheetPopVisible: true,
+      sheetPopVisible: false,
       sheetPopDefault: 9999,
       customerPopVisible: false,
       customerPopDefault: 9999,
