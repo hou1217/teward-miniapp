@@ -38,7 +38,7 @@
                       >商品编码：{{ item.shopOwnerSpuCode || '' }}</text
                     >
                     <text v-if="item.specCode" class="after-sale-no">货品规格编码：{{ item.specCode || '' }}</text>
-                    <text v-if="item.specBarcode" class="after-sale-no">规格编码：{{ item.specBarcode || '' }}</text>
+                    <text v-if="item.specBarcode" class="after-sale-no">规格条码：{{ item.specBarcode || '' }}</text>
                   </view>
                 </view>
               </view>
@@ -116,8 +116,8 @@ export default {
       default: false
     },
     scanType: {
-      type: Number,
-      default: 1
+      type: String,
+      default: 'shopOwnerSpuCode'
     },
     scanTypeDesc: {
       type: String,
@@ -126,6 +126,10 @@ export default {
     value: {
       type: Object,
       default: () => {}
+    },
+    BILL_CODE_REG: {
+      type: Array,
+      default: () => []
     }
   },
   data() {
@@ -138,7 +142,6 @@ export default {
       RETURN_NUM: 'returnGoodsNum',
       DEF_NUM: 'defectiveGoodsNum',
       goodList: [],
-      BILL_CODE_REG: null,
       innerTarget: null,
       curIdx: 0
     }
@@ -167,9 +170,7 @@ export default {
     }
   },
 
-  mounted() {
-    this.BILL_CODE_REG = uni.getStorageSync('BILL_CODE_REG')
-  },
+  mounted() {},
   methods: {
     // 预览示例图片
     previewImage(index) {
@@ -192,8 +193,26 @@ export default {
       this.innerTarget = `item_${id}`
     },
     onMultConfirm(selected) {
-      const index = this.goodList.findIndex(item => item.numId === selected.numId)
-      this.scrollTo(index)
+      const targetIndex = this.goodList.findIndex(item => item.verifyGoodsId === selected.verifyGoodsId)
+      const returnGoodsNum =
+        this.goodList[targetIndex] && this.goodList[targetIndex].returnGoodsNum
+          ? this.goodList[targetIndex].returnGoodsNum
+          : 0
+      this.$set(this.goodList[targetIndex], 'returnGoodsNum', returnGoodsNum + 1)
+      this.scrollTo(targetIndex)
+    },
+    validBillCode(code) {
+      if (!code || !this.BILL_CODE_REG.length) return false
+      const codeStr = code.toString()
+      const matchedRule = this.BILL_CODE_REG.find(item => {
+        if (item.ruleType === 2) {
+          const reg = new RegExp(item.billRule)
+          return reg.test(codeStr)
+        }
+        return codeStr.startsWith(item.billRule)
+      })
+
+      return !!matchedRule
     },
     setScanCode(code) {
       console.log('查询商品码', code)
@@ -202,7 +221,7 @@ export default {
 
       this.isMulitProdct = this.goodList.filter(item => item[this.scanType] === code)
       if (this.isMulitProdct.length === 0) {
-        if (this.BILL_CODE_REG && this.BILL_CODE_REG.test(code)) {
+        if (this.validBillCode(code)) {
           uni.showToast({
             title: '当前正在核验商品，请扫描商品编码，而非运单号',
             icon: 'none'
@@ -215,9 +234,11 @@ export default {
         })
         this.$emit('onAudioPlay', 'noGoods')
       } else if (this.isMulitProdct.length > 1) {
-        this.$refs.productPop.open()
+        this.$nextTick(() => {
+          this.$refs.productPop.open()
+        })
       } else {
-        const targetIndex = this.goodList.findIndex(item => item.skuCode === code)
+        const targetIndex = this.goodList.findIndex(item => item[this.scanType] === code)
         this.scrollTo(targetIndex)
         const returnGoodsNum =
           this.goodList[targetIndex] && this.goodList[targetIndex].returnGoodsNum
@@ -228,10 +249,7 @@ export default {
     },
 
     onSetGoodList(list = []) {
-      this.goodList = list.map(item => {
-        item.expend = false
-        return item
-      })
+      this.goodList = JSON.parse(JSON.stringify(list))
     },
     onCancel() {
       const self = this
@@ -257,7 +275,8 @@ export default {
       }
 
       returnGoodsNum = num
-      const countClass = this.onCalcSty(this.goodList[index].num, returnGoodsNum)
+
+      const countClass = this.onCalcSty(this.list[index].returnGoodsNum, returnGoodsNum)
       this.$set(this.goodList[index], this.RETURN_NUM, returnGoodsNum)
       this.$set(this.goodList[index], 'countClass', countClass)
     },
@@ -270,10 +289,7 @@ export default {
     emitStopScan(status) {
       this.$emit('stopScan', status)
     },
-    onExpend(index) {
-      const expend = !this.goodList[index].expend
-      this.$set(this.goodList[index], 'expend', expend)
-    },
+
     onCalcSty(num, returnGoodsNum) {
       if (num == returnGoodsNum && !!num) {
         return 'success'
@@ -298,7 +314,6 @@ export default {
           showCancel: false,
           confirmText: '我知道了'
         })
-        this.setCountNumErr()
         return
       }
       this.emitStopScan(true)
@@ -310,7 +325,7 @@ export default {
             this.goodList.map(item => {
               if (item.returnGoodsNum > 0) {
                 return {
-                  verifyGoodsId: item.numId,
+                  verifyGoodsId: item.verifyGoodsId,
                   returnGoodsNum: item.returnGoodsNum || 0,
                   defectiveGoodsNum: item.defectiveGoodsNum || 0
                 }

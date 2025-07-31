@@ -86,9 +86,8 @@
             class="expend-icon"
           />
         </view>
-        <view v-if="isGoodChecking">
-          <verify-product-list ref="verifyGoodRef" :scanTypeDesc="calcGoodModalType" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" @onAudioPlay="onAudioPlay"></verify-product-list>
-        </view>
+        <verify-product-list v-if="isGoodChecking" ref="verifyGoodRef" :scanTypeDesc="calcGoodModalType" :expend="showOrderModal"  :value="verifyGoodData" :scanType="scanType" :BILL_CODE_REG="BILL_CODE_REG" @cancel="onCancelGoodsCheck" @success="onRefreshList" @stopScan="onStopScan" @multiPopChange="onStopScan" @onAudioPlay="onAudioPlay"></verify-product-list>
+      
         <view v-else>
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
             <!-- 扫描状态文字 -->
@@ -274,6 +273,7 @@ import searchGoodModal from './components/searchGoodModal.vue'
 import { filterEmoji } from '@/utils/regExps'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import ztoTooltip from '@/components/zto-tooltip/zto-tooltip.vue'
+import {AFTERSALE_LIST_MOCK} from './mock.js'
 
 const EXPAND_HEIGHT = 68
 const TAB_HEIGHT = 68
@@ -315,6 +315,7 @@ export default {
       SHOW_HEIGHT,
       ORDER_REGEX,
       QRURL,
+      AFTERSALE_LIST_MOCK,
       from: null,
       showTip: true,
       isLogin: false,
@@ -367,7 +368,7 @@ export default {
       goodCheckSwitch: false,
       changeScan: false,
       verifyGoodData: {},
-      BILL_CODE_REG: '',
+      BILL_CODE_REG: [],
       timer: null,
       playAudioTimer: null
     }
@@ -500,7 +501,7 @@ export default {
       }
       const success = await this.queryBindShop()
       this.showOrderModal = !success  
-      this.getBillReg()
+      await this.getBillReg()
     }
     this.isFirstLoad = false
   },
@@ -591,7 +592,7 @@ export default {
       const curOrder = list[0]
       if (!curOrder) return
       curOrder.platformLogo = curOrder.platformId ? this.PLATFORM_LOGO_OPTIONS[curOrder.platformId] : null
-      if (curOrder && curOrder.aftersaleGoodsList.length) {
+      if (curOrder && curOrder.aftersaleGoodsList && curOrder.aftersaleGoodsList.length) {
         this.onCheckGoods(curOrder)
       }
       this.onAudioPlay("verifyGoods")
@@ -706,15 +707,9 @@ export default {
       // 接口报错
     },
     async getBillReg() {
-      const BILL_CODE_REG = uni.getStorageSync('BILL_CODE_REG')
-      if (BILL_CODE_REG) {
-        this.BILL_CODE_REG = BILL_CODE_REG
-        return
-      }
       const res = await getBillRuleApi({})
-      if (res && res.result) {
-        this.BILL_CODE_REG = res.result.reg;
-        uni.setStorageSync("BILL_CODE_REG", this.BILL_CODE_REG)
+      if (res && res.result && res.result.length) {
+        this.BILL_CODE_REG = res.result || [];
       }
       
     },
@@ -1125,9 +1120,9 @@ export default {
     onCheckGoods(item) {   
       this.isGoodChecking = true  
       this.verifyGoodData = item
-      this.$nextTick(() => {
-        this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
-
+      this.$nextTick(() => { 
+       // this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
+         this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(this.AFTERSALE_LIST_MOCK)
       })
     },
     // 切换tabtabtab----tab

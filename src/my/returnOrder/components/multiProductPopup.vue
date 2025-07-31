@@ -74,7 +74,10 @@ export default {
   methods: {
     // 打开弹框
     open() {
-      this.multList = this.list
+      this.multList = this.list.map(item => {
+        item.checked = false
+        return item
+      })
       this.$refs.goodsPopup.open()
       this.$emit('openModal')
     },
@@ -84,7 +87,7 @@ export default {
       this.$emit('closeModal')
     },
     confirm() {
-      const selected = this.multList.map(item => item.checked)
+      const selected = this.multList.find(item => item.checked)
       this.$emit('onConfirm', selected)
       this.close()
     },

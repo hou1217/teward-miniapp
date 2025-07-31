@@ -74,6 +74,7 @@ export default {
     // 监听外部传入 value 的变化，同步更新内部 currentValue
     value(newVal) {
       this.currentValue = newVal
+      this.$emit('change', newVal)
     }
   },
   methods: {
