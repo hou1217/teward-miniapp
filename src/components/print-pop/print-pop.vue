@@ -1570,7 +1570,7 @@ export default {
               confirmText: '立即实名',
               cancelColor: '#333333',
               confirmColor: '#0659EE',
-              success(res) {
+              success: res => {
                 uni.hideLoading()
 
                 if (res.confirm) {
@@ -1681,7 +1681,7 @@ export default {
                   confirmText: '查看订单',
                   cancelColor: '#333333',
                   confirmColor: '#0659EE',
-                  success(res) {
+                  success: res => {
                     uni.hideLoading()
 
                     if (res.confirm) {
