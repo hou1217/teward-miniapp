@@ -1041,7 +1041,7 @@ export default {
                   uni.showModal({
                     title: '取号失败',
                     content: `成功0条, 失败${orderList.length}条,${
-                      isFlag ? '管家钱包-预充运费余额不足，' : ''
+                      isFlag ? '管家钱包-优惠寄运费余额不足，' : ''
                     }订单已下单未打印，请联系店家打单`,
                     confirmText: '知道了',
                     showCancel: false,
