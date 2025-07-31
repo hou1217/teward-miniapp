@@ -353,13 +353,14 @@ import priceHint from '@/utils/mixins/priceHint.js'
 import { showTip, isMobile, debounce } from '@/utils/util'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { wxLogin } from '@/utils/service'
+import { dto } from '@/utils/userDto.js'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import {
   toAppPay,
   getPayFee,
   phoneAuth,
   querySheetByMobile,
-  getAlipayWallet,
+  getAlipayWalletValidateContractSubjectApi,
   createRechargeAppOrder,
   electronicRechargeOrderDetailApi,
   getDefaultElectronicAccountRechargeScene,
@@ -1495,6 +1496,8 @@ export default {
           // 支付成功后清空页面数据
           that.clearPageData()
           that.toBuySheetHistory()
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.showToast({
@@ -1503,7 +1506,7 @@ export default {
             mask: true
           })
         }
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1547,6 +1550,8 @@ export default {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
           })
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.inProgressOrder(payRes.message)
         } else {
           uni.showToast({
             title: payRes.message,
@@ -1557,7 +1562,7 @@ export default {
         uni.hideLoading({
           noConflict: true
         })
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1619,6 +1624,10 @@ export default {
               that.toBuySheetHistory()
             }
           })
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          uni.hideLoading()
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.hideLoading()
@@ -1628,7 +1637,7 @@ export default {
             mask: true
           })
         }
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1653,9 +1662,22 @@ export default {
     // 支付宝 - 充值逻辑
     onPayAlipay() {
       const that = this
+      const params = {
+        channel: 'alipayMiniProgram'
+      }
+      if (that.sheetCheckedAccount.eleNo) {
+        params.electronicAccountList = [that.sheetCheckedAccount.eleNo]
+        params.siteCode = that.sheetCheckedAccount.siteCode
+      }
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
-        const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
+        params.authCode = res.authCode
+        const xToken = dto?.getUserDto?.xToken
+        if (xToken) {
+          params.orderUserToken = xToken
+        }
+
+        const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
         if (walletRes.result) {
           this.authCode = res.authCode
           const checked = await that.walletCheck(walletRes)
@@ -1720,6 +1742,10 @@ export default {
             }
           })
           // #endif
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          uni.hideLoading()
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.hideLoading()
@@ -1729,7 +1755,7 @@ export default {
             mask: true
           })
         }
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
