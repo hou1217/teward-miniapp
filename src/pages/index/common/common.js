@@ -228,6 +228,19 @@ export const normal = {
     detail: '',
     url: '/my/returnOrder/index',
     eventId: 'toScan'
+  },
+  kehufahuozhangdan: {
+    key: 'kehufahuozhangdan',
+    mtjkey: 'kehufahuozhangdan',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/customer-send-bill.png',
+    title: '客户发货账单',
+    detail: '',
+    showNewIcon: true,
+    rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png',
+    url: '/my/customerShippingInvoice/index',
+    eventId: 'customerShippingInvoice'
   }
 }
 
