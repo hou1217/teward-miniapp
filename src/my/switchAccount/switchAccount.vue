@@ -98,8 +98,6 @@ export default {
               uni.hideLoading()
               uni.removeStorageSync('selectedSupplier')
               uni.removeStorageSync('servicePath')
-              uni.removeStorageSync('scanType')
-              uni.removeStorageSync('goodCheckSwitch')
               uni.navigateBack({
                 delta: 1
               })

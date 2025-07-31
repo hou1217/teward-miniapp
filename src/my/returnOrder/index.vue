@@ -106,7 +106,7 @@
               />
               
             </view>
-            <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text>
+            <!-- <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text> -->
           </view>
           <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
             <view
@@ -1075,7 +1075,7 @@ export default {
       const newCode = filterEmoji(code)
       if (!code || code.length !== newCode.length) {
         uni.showToast({
-          title: `${this.calcGoodModalType}输入有误`,
+          title: `未匹配到商品，请核对编码是否正确`,
           icon: 'none'
         })
         return false

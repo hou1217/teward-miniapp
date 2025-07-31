@@ -52,7 +52,7 @@
               ><number-counter
                 :max="value.returnGoodsLimit || 1000"
                 :inputClass="item.countClass"
-                :value="item.goodNum"
+                :value="item.returnGoodsNum"
                 @change="val => onGoodNumChange(val, index)"
               ></number-counter>
             </view>
@@ -65,6 +65,9 @@
               ></number-counter>
             </view>
           </view>
+          <view v-if="item.defectiveGoodsNum > item.returnGoodsNum" class="defec-errTip"
+            >次品数量超出收货商品总数量，请检查</view
+          >
         </view>
       </view>
     </scroll-view>
@@ -147,6 +150,15 @@ export default {
           return { url: item.picPath, type: 'image' }
         }) || []
       )
+    },
+    isAllEmpty() {
+      const that = this
+      const validNull = that.goodList.length
+        ? that.goodList.every(item => {
+            return !item[that.RETURN_NUM]
+          })
+        : false
+      return validNull
     }
   },
   watch: {
@@ -198,7 +210,7 @@ export default {
           return
         }
         uni.showToast({
-          title: '未匹配到商品',
+          title: '未匹配到商品，请核对编码是否正确',
           icon: 'none'
         })
         this.$emit('onAudioPlay', 'noGoods')
@@ -238,12 +250,12 @@ export default {
       })
     },
     onGoodNumChange(num, index) {
-      console.log(num)
       let returnGoodsNum = 0
       if (!this.goodList[index].returnGoodsNum || !this.goodList[index]) {
         this.$set(this.goodList[index], this.RETURN_NUM, 0)
         returnGoodsNum = 0
       }
+
       returnGoodsNum = num
       const countClass = this.onCalcSty(this.goodList[index].num, returnGoodsNum)
       this.$set(this.goodList[index], this.RETURN_NUM, returnGoodsNum)
@@ -271,12 +283,22 @@ export default {
       }
       return ''
     },
+    // 全部为0
+    setCountNumErr() {
+      this.goodList = this.goodList.map(item => {
+        item.countClass = 'error'
+        return item
+      })
+    },
     async onfinish() {
-      const validNull = this.goodList.every(item => item[this.RETURN_NUM] == 0)
-      if (validNull) {
-        uni.showToast({
-          title: '数入'
+      if (this.isAllEmpty) {
+        uni.showModal({
+          title: '提示',
+          content: '收货商品数量必须大于0',
+          showCancel: false,
+          confirmText: '我知道了'
         })
+        this.setCountNumErr()
         return
       }
       this.emitStopScan(true)
@@ -433,6 +455,12 @@ export default {
         font-size: 24rpx;
         margin-right: 12rpx;
       }
+    }
+    .defec-errTip {
+      font-size: 24rpx;
+      color: red;
+      text-align: right;
+      margin-top: 14rpx;
     }
   }
   .footer {

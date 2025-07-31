@@ -85,7 +85,7 @@
         <view v-if="showOperatBtn && item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
           <text class="btn-text">同意退款</text>
         </view>
-        <view v-if="item.aftersaleGoodsList" class="refuse-btn" @click="onVerifyGoods">
+        <view v-if="item.aftersaleId || item.orderId" class="refuse-btn" @click="onVerifyGoods">
           <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
         </view>
       </view>
@@ -95,7 +95,7 @@
         >订单金额：￥{{ item.orderAmount || '' }}</text
       >
       <view class="flexRow">
-        <view v-if="item.aftersaleGoodsList" class="refuse-btn" @click="onVerifyGoods">
+        <view v-if="item.aftersaleId || item.orderId" class="refuse-btn" @click="onVerifyGoods">
           <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
         </view>
       </view>
