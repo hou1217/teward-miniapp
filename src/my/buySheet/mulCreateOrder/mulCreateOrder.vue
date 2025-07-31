@@ -334,9 +334,16 @@ import settlementModeConfirm from '@/components/buysheet/settlementModeConfirm/s
 import { showTip, debounce } from '@/utils/util'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { wxLogin } from '@/utils/service'
+import { dto } from '@/utils/userDto.js'
 import { getPropertiesFromApollo } from '@/api/userInfo'
-import { toAppPay, getAlipayWallet, queryBalanceApi, electronicRechargeOrderDetailApi } from '@/api/buySheet/buySheet'
-import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge'
+import {
+  toAppPay,
+  getAlipayWalletValidateContractSubjectApi,
+  getAlipayWallet,
+  queryBalanceApi,
+  electronicRechargeOrderDetailApi
+} from '@/api/buySheet/buySheet'
+import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge/index'
 // 配置信息
 const app = getApp()
 export default {
@@ -1512,11 +1519,14 @@ export default {
           that.paySwitch = true
           that.clearSheetList()
           that.toBuySheetHistory()
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           showTip(payRes.message, '', 2000)
         }
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         uni.hideLoading()
@@ -1558,6 +1568,8 @@ export default {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
           })
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.inProgressOrder(payRes.message)
         } else {
           uni.showToast({
             title: payRes.message,
@@ -1568,7 +1580,7 @@ export default {
         uni.hideLoading({
           noConflict: true
         })
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
@@ -1589,9 +1601,23 @@ export default {
     // 支付宝 - 充值逻辑
     onPayAlipay() {
       const that = this
+      const params = {
+        channel: 'alipayMiniProgram'
+      }
+      const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr || []
+      const eleNoList = mulSheetCheckedAccountArr.map(el => el.eleNo).filter(ins => !!ins) || []
+      if (eleNoList && eleNoList.length) {
+        params.electronicAccountList = eleNoList
+        params.siteCode = mulSheetCheckedAccountArr[0]?.siteCode
+      }
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
-        const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
+        params.authCode = res.authCode
+        const xToken = dto?.getUserDto?.xToken
+        if (xToken) {
+          params.orderUserToken = xToken
+        }
+        const walletRes = await getAlipayWalletValidateContractSubjectApi(params)
         if (walletRes.result) {
           this.authCode = res.authCode
           const checked = await that.walletCheck(walletRes)
@@ -1655,12 +1681,16 @@ export default {
             }
           })
           // #endif
+        } else if (!payRes.status && payRes.statusCode === 136) {
+          that.paySwitch = true
+          uni.hideLoading()
+          that.inProgressOrder(payRes.message)
         } else {
           that.paySwitch = true
           uni.hideLoading()
           showTip(payRes.message, '', 2000)
         }
-      } else if (!orderRes.status && orderRes.statusCode === 501) {
+      } else if (!orderRes.status && orderRes.statusCode === 136) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
         that.paySwitch = true
