@@ -3,7 +3,6 @@ import { CON_ENV, env } from '@/config/env'
 export const VERSION = 'V3.1329.0'
 
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv313290dev'
-
 export const ENV_CONFIG = {
   [CON_ENV.PRO]: {
     baseUrl: 'https://yddapp.zto.com',
