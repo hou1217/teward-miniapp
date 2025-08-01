@@ -64,20 +64,23 @@
           />
           <view class="customer-text">
             <view class="customer-detail">
-              <view class="customer-name">刘媛媛</view>
-              <view class="customer-mobile">188****6378</view>
+              <view class="customer-name">{{ customerInfo.smbCustomerName }}</view>
+              <view class="customer-mobile">{{ customerInfo.smbCustomerMobile }}</view>
             </view>
-            <view class="address">市花桥镇绿地大道花溪公园1234号 </view>
+            <view class="address"
+              >{{ customerInfo.smbCustomerProv }}{{ customerInfo.smbCustomerCity }}{{ customerInfo.smbCustomerDist
+              }}{{ customerInfo.smbCustomerAddress }}</view
+            >
           </view>
         </view>
         <view class="number-total-wrap">
           <view class="number-total-col">
-            <view class="number-total-number">10,000</view>
+            <view class="number-total-number">{{ sendCount }}</view>
             <view class="number-total-text">发货量</view>
           </view>
           <view v-if="!(!sheetInfo && customerInfo)" class="line"></view>
           <view v-if="!(!sheetInfo && customerInfo)" class="number-total-col">
-            <view class="number-total-number">100</view>
+            <view class="number-total-number">{{ customerCount }}</view>
             <view class="number-total-text">客户数量</view>
           </view>
         </view>
@@ -96,8 +99,8 @@
             class="table-data-list"
             :class="index % 2 === 0 ? 'line' : ''"
           >
-            <view class="table-data-col">2025-07-15</view>
-            <view class="table-data-col">1000</view>
+            <view class="table-data-col">{{ item.statDate }}</view>
+            <view class="table-data-col">{{ item.sendCount }}</view>
           </view>
         </scroll-view>
       </view>
@@ -159,6 +162,7 @@ import SelectSheetPop from '@/my/reconciliationStatement/components/select-sheet
 import SelectCustomerPop from '@/my/reconciliationStatement/components/select-customer-pop.vue'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker.vue'
 import { pageShareAccountUserDetailNewExportApi, pollingExportApi } from '@/api/shareSheet'
+import { getScalperStatApi, listScalperStatDetailApi } from '@/api/customerBill'
 
 export default {
   name: 'reconciliationStatement',
@@ -181,7 +185,9 @@ export default {
       timePopVisible: false,
       rangeValue: [],
       timeOutHandler: null,
-      oneceTimeHandler: null
+      oneceTimeHandler: null,
+      customerCount: 0,
+      sendCount: 0
     }
   },
   computed: {
@@ -230,13 +236,92 @@ export default {
     const res = await this.$handleUserLogin()
     if (!res) return
     this.getDataList()
+    this.getState()
   },
   onShow() {},
   methods: {
     refreshOnLoad() {
       this.getDataList()
+      this.getState()
     },
-    getDataList() {},
+    getParams() {
+      const year = new Date().getFullYear()
+      const month = new Date().getMonth()
+      const params = {}
+      if (this.timeType === 1) {
+        params.beginTime = `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01 00:00:00`
+        params.endTime = dayjs(new Date()).format('YYYY-MM-DD 23:59:59')
+      } else if (this.timeType === 2) {
+        // 创建一个新的日期对象，避免修改原始日期
+        let previousMonthDate = new Date()
+        // 设置月份为前一个月
+        const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 1))
+        console.log('getParams ===>', pre)
+        const preYear = pre.getFullYear()
+        const preMonth = pre.getMonth()
+        params.beginTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-01 00:00:00`
+        params.endTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-${new Date(
+          preYear,
+          preMonth + 1,
+          0
+        ).getDate()} 23:59:59`
+      } else if (this.timeType === 3) {
+        let previousMonthDate = new Date()
+        // 设置月份为前一个月
+        const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 2))
+        console.log('getParams ===>', pre)
+        const preYear = pre.getFullYear()
+        const preMonth = pre.getMonth()
+        params.beginTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-01 00:00:00`
+        params.endTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-${new Date(
+          preYear,
+          preMonth + 1,
+          0
+        ).getDate()} 23:59:59`
+      } else if (this.timeType === 4) {
+        params.beginTime = `${this.rangeValue[0]} 00:00:00`
+        params.endTime = `${this.rangeValue[1]} 23:59:59`
+      }
+      params.smbCustomerMobile = this.customerInfo?.smbCustomerMobile || ''
+      params.eleAccount = this.sheetInfo?.eleAccount || ''
+      params.eleSiteCode = this.sheetInfo?.eleSiteCode || ''
+      return params
+    },
+    getState() {
+      const params = this.getParams()
+      console.log('getState params===>', params)
+      getScalperStatApi({ ...params }).then(res => {
+        if (res.status) {
+          this.sendCount = res.result.sendCount
+          this.customerCount = res.result.customerCount
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            duration: 2000
+          })
+        }
+      })
+    },
+    getDataList() {
+      uni.showLoading()
+      const params = this.getParams()
+      console.log('getDataList params===>', params)
+      listScalperStatDetailApi(params).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        if (res.status) {
+          this.dataList = res.result || []
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            duration: 2000
+          })
+        }
+      })
+    },
     async downLoad() {
       const params = {
         startTime: `${this.rangeValue[0]} 00:00:00`,
@@ -373,7 +458,9 @@ export default {
       console.log(new Date().getDate())
       this.rangeValue = [
         `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01`,
-        `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-${new Date().getDate()}`
+        `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-${
+          new Date().getDate() < 10 ? '0' : ''
+        }${new Date().getDate()}`
       ]
     },
     onChangeTab(item) {
@@ -387,6 +474,7 @@ export default {
         this.timeText = item.label
         this.timePopVisible = false
         this.selectTab = 1
+        this.refreshOnLoad()
       }
     },
     showTimePop() {
@@ -397,6 +485,7 @@ export default {
       this.selectType = 1
       this.timeType = 1
       this.timeText = '本月'
+      this.refreshOnLoad()
     },
     refreshFilterTime() {
       console.log(this.rangeValue)
@@ -404,6 +493,7 @@ export default {
       this.timeText = this.getTimeLabel()
       this.timePopVisible = false
       this.selectTab = 1
+      this.refreshOnLoad()
     },
     getTimeLabel() {
       const time = this.btnList.find(item => item.type === this.timeType)
@@ -421,6 +511,7 @@ export default {
       this.timePopVisible = false
       if (this.timeType === 4) {
         // 刷新列表
+        this.refreshOnLoad()
       }
     },
     changeSheet(e) {
@@ -428,14 +519,29 @@ export default {
       this.customerInfo = null
       this.customerText = '全部客户'
       this.customerPopDefault = 9999
+      if (e.index === 9999) {
+        this.sheetText = '全部面单'
+        this.sheetInfo = null
+      } else {
+        this.sheetText = `${e.item.shopName}-${e.item.siteName}`
+        this.sheetInfo = e.item
+      }
       this.selectTab = 2
       this.sheetPopVisible = false
+      this.refreshOnLoad()
     },
     closeSheetPop() {
       this.sheetPopVisible = false
     },
     changeCustomer(e) {
       this.customerPopDefault = e.index
+      if (e.index === 9999) {
+        this.customerText = '全部客户'
+        this.customerInfo = null
+      } else {
+        this.customerText = `${e.item.smbCustomerName}-${e.item.smbCustomerMobile}`
+        this.customerInfo = e.item
+      }
       this.selectTab = 3
       this.customerPopVisible = false
     },
@@ -661,6 +767,9 @@ export default {
             font-size: 24rpx;
             padding-top: 8rpx;
             color: #999da3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
           }
           .sheet-name {
             font-size: 32rpx;
