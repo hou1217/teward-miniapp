@@ -63,13 +63,13 @@
                 <view class="sheet-column-left">
                   <view class="platform-logo platform-logo-2"></view>
                   <view class="sheet-column-left-name">
-                    <view class="name">某某某专卖店-松江二部网点</view>
-                    <view class="sheet-account">ZTO-8201691458630004 </view>
+                    <view class="name">{{ item.eleAccountName }}-{{ item.eleSiteName }}</view>
+                    <view class="sheet-account">{{ item.eleAccount }} </view>
                   </view>
                 </view>
                 <view class="sheet-column-right">
                   <image
-                    v-if="index === selectIndex"
+                    v-if="item.key === selectIndex"
                     class="check-icon"
                     src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
                   />
@@ -85,6 +85,7 @@
 </template>
 <script>
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { pageScalperEleAccountApi } from '@/api/customerBill'
 
 export default {
   components: { MescrollUni },
@@ -96,6 +97,12 @@ export default {
     selectIndex: {
       type: [Number, String],
       default: 9999
+    },
+    searchParams: {
+      type: Object,
+      default: () => {
+        return {}
+      }
     }
   },
   data() {
@@ -129,7 +136,8 @@ export default {
       isBottom: 20,
       mescroll: null,
       pageNum: 1,
-      pageSize: 10
+      pageSize: 10,
+      total: 0
     }
   },
   computed: {},
@@ -153,11 +161,52 @@ export default {
     },
     getDataList() {
       uni.showLoading()
-      setTimeout(() => {
-        uni.hideLoading()
-        this.mescroll.endByPage(this.sheetList.length, this.sheetList.length)
-        // this.mescroll.endByPage(isArr ? list.length : 0, result.total)
-      }, 500)
+      pageScalperEleAccountApi({
+        pageSize: this.pageSize,
+        current: this.pageNum,
+        eleAccount: this.account,
+        endTime: this.searchParams?.endTime,
+        beginTime: this.searchParams?.beginTime
+      })
+        .then(res => {
+          uni.hideLoading({ noConflict: true })
+          if (res.status) {
+            let content = this.sheetList
+            if (this.pageNum === 1) {
+              content = []
+            }
+            let list = res.result.list || []
+            this.total = res.result.total
+            list = list.map(item => {
+              return {
+                ...item,
+                key: `${item.eleAccount}-${item.eleSiteCode}-${item.platformId}`
+              }
+            })
+            content = content.concat(list)
+            setTimeout(() => {
+              this.sheetList = content
+              this.mescroll.endByPage(this.sheetList.length, this.total)
+            }, 500)
+          } else {
+            uni.showToast({
+              title: res.message,
+              mask: true,
+              icon: 'none'
+            })
+            setTimeout(() => {
+              this.mescroll.endByPage(this.sheetList.length, this.total)
+            }, 500)
+          }
+        })
+        .finally(() => {
+          uni.hideLoading({ noConflict: true })
+        })
+      // setTimeout(() => {
+      //   uni.hideLoading()
+      //   this.mescroll.endByPage(this.sheetList.length, this.sheetList.length)
+      //   // this.mescroll.endByPage(isArr ? list.length : 0, result.total)
+      // }, 500)
     },
     searchBlur() {
       this.focus = false
@@ -166,12 +215,15 @@ export default {
       this.focus = true
       console.log(this.focus)
     },
-    onSearchSheet() {},
+    onSearchSheet() {
+      this.pageNum = 1
+      this.getDataList()
+    },
     open() {
       console.log('open=======')
       this.$nextTick(() => {
-        this.selectSheet = this.selectIndex
         this.$refs.selectSheet.open()
+        this.getDataList()
       })
     },
     close() {

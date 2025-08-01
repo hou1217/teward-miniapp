@@ -18,3 +18,19 @@ export const getScalperStatApi = params => {
 export const listScalperStatDetailApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/scalper/listScalperStatDetail`, { data: params }, '1')
 }
+// 分页获取黄牛电子面单
+export const pageScalperEleAccountApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/scalper/pageScalperEleAccount`, { data: params }, '1')
+}
+// 分页获取黄牛电子面单统计接口
+export const pageScalperEleAccountStatApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/scalper/pageScalperEleAccountStat`, { data: params }, '1')
+}
+// 分页获取黄牛电子面单统计接口
+export const pageScalperEleAccountCustomerStatApi = params => {
+  return invokeAuthenticateMore(
+    `${ENV_CONFIG.baseUrl}/scalper/pageScalperEleAccountCustomerStat`,
+    { data: params },
+    '1'
+  )
+}

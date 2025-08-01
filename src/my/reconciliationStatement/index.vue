@@ -118,13 +118,14 @@
     <select-sheet-pop
       v-if="sheetPopVisible"
       :select-index="sheetPopDefault"
+      :search-params="searchParams"
       @change="changeSheet"
       @close="closeSheetPop"
     />
     <select-customer-pop
       v-if="customerPopVisible"
       :select-index="customerPopDefault"
-      :sheet="sheetInfo"
+      :search-params="searchParams"
       @change="changeCustomer"
       @close="closeCustomerPop"
     />
@@ -187,12 +188,18 @@ export default {
       timeOutHandler: null,
       oneceTimeHandler: null,
       customerCount: 0,
-      sendCount: 0
+      sendCount: 0,
+      searchParams: {}
     }
   },
   computed: {
     btnList() {
+      const current = new Date()
       const month = new Date().getMonth()
+      const pre = new Date(current.setMonth(current.getMonth() - 1))
+      const preMonth = pre.getMonth()
+      const pre2 = new Date(current.setMonth(current.getMonth() - 1))
+      const pre2Month = pre2.getMonth()
       return [
         {
           label: '本月',
@@ -200,13 +207,13 @@ export default {
           type: 1
         },
         {
-          label: `${month}月`,
-          value: month,
+          label: `${preMonth + 1}月`,
+          value: preMonth + 1,
           type: 2
         },
         {
-          label: `${month - 1}月`,
-          value: month - 1,
+          label: `${pre2Month + 1}月`,
+          value: pre2Month + 1,
           type: 3
         },
         {
@@ -228,9 +235,13 @@ export default {
       }
       if (options.sheet) {
         this.sheetInfo = decodeURIComponent(JSON.parse(options.sheet))
+        this.sheetText = `${this.sheetInfo.eleAccountName}-${this.sheetInfo.eleSiteName}`
+        this.sheetPopDefault = `${this.sheetInfo.eleAccount}-${this.sheetInfo.eleSiteCode}-${this.sheetInfo.platformId}`
       }
       if (options.customer) {
         this.customerInfo = decodeURIComponent(JSON.parse(options.customer))
+        this.customerText = `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
+        this.customerPopDefault = `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
       }
     }
     const res = await this.$handleUserLogin()
@@ -253,7 +264,7 @@ export default {
         params.endTime = dayjs(new Date()).format('YYYY-MM-DD 23:59:59')
       } else if (this.timeType === 2) {
         // 创建一个新的日期对象，避免修改原始日期
-        let previousMonthDate = new Date()
+        const previousMonthDate = new Date()
         // 设置月份为前一个月
         const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 1))
         console.log('getParams ===>', pre)
@@ -266,7 +277,7 @@ export default {
           0
         ).getDate()} 23:59:59`
       } else if (this.timeType === 3) {
-        let previousMonthDate = new Date()
+        const previousMonthDate = new Date()
         // 设置月份为前一个月
         const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 2))
         console.log('getParams ===>', pre)
@@ -550,10 +561,12 @@ export default {
     },
     showSheetPop() {
       console.log('showSheetPop ===>')
+      this.searchParams = this.getParams()
       this.sheetPopVisible = true
     },
     showCustomerPop() {
       console.log('showCustomerPop ===>')
+      this.searchParams = this.getParams()
       this.customerPopVisible = true
     }
   }

@@ -99,7 +99,7 @@ export default {
       type: [Number, String],
       default: 9999
     },
-    sheet: {
+    searchParams: {
       type: Object,
       default: () => {
         return {}
@@ -166,10 +166,10 @@ export default {
         pageSize: this.pageSize,
         current: this.pageNum,
         smbCustomerMobileSuffix: this.account,
-        eleSiteCode: this.sheet?.siteCode || '',
-        eleAccount: this.sheet?.electronicAccount || '',
-        endTime: '',
-        beginTime: ''
+        eleSiteCode: this.searchParams?.eleSiteCode || '',
+        eleAccount: this.searchParams?.eleAccount || '',
+        endTime: this.searchParams?.endTime,
+        beginTime: this.searchParams?.beginTime
       })
         .then(res => {
           uni.hideLoading({ noConflict: true })

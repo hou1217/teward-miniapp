@@ -51,16 +51,16 @@
       @down="downCallback"
     >
       <view v-if="Number(listData.length)" class="tab_list">
-        <view class="items_card">
+        <view v-for="(item, index) in listData" :key="index" class="items_card">
           <view class="items_header">
             <view class="item_header_left">
               <view class="platform-logo platform-logo-2"></view>
               <view class="sheet_info">
-                <view class="sheet_name">电子面单名称-网点名称</view>
-                <view class="sheet_account">ZTO-8201691458630004 </view>
+                <view class="sheet_name">{{ item.eleAccountName }}-{{ item.eleSiteName }</view>
+                <view class="sheet_account">{{ item.eleAccount }} </view>
               </view>
             </view>
-            <view class="item_header_right" @tap.prevent.stop="onClickSheetBill">
+            <view class="item_header_right" @tap.prevent.stop="onClickSheetBill(item)">
               <view class="text-btn">查看账单</view>
               <image
                 class="blue-right-icon"
@@ -70,20 +70,32 @@
           </view>
           <view class="items_number_info">
             <view class="items_number_info_col">
-              <view class="items_number_info_num">10,000</view>
+              <view class="items_number_info_num">{{ item.eleAccountAmount }}</view>
               <view class="items_number_info_text">面单余额</view>
             </view>
             <view class="items_number_info_col">
-              <view class="items_number_info_num">10,000</view>
+              <view class="items_number_info_num">{{ item.senderCount }}</view>
               <view class="items_number_info_text">客户数量</view>
             </view>
             <view class="items_number_info_col">
-              <view class="items_number_info_num">10,000</view>
+              <view class="items_number_info_num">{{ item.sendCount }}</view>
               <view class="items_number_info_text">发货量</view>
             </view>
           </view>
-          <view class="items_sub_list">
-            <view class="items_sub_list_col" @tap.prevent.stop="onClickCustomerBill">
+          <view
+            :class="
+              item.scalperEleAccountCustomerStatList && item.scalperEleAccountCustomerStatList.length > 0
+                ? ''
+                : 'no-sub'
+            "
+            class="items_sub_list"
+          >
+            <view
+              v-for="(item2, index2) in item.scalperEleAccountCustomerStatList"
+              :key="index2"
+              class="items_sub_list_col"
+              @tap.prevent.stop="onClickCustomerBill(item, item2)"
+            >
               <view class="items_sub_list_col_left">
                 <image
                   class="send-icon"
@@ -91,14 +103,15 @@
                 />
                 <view class="sub_list_info">
                   <view class="person_info">
-                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view
+                    <view class="name">{{ item2.smbCustomerName }}</view
+                    ><view class="mobile">{{ item2.smbCustomerMobile }}</view></view
                   >
-                  <view class="address">绿地大道花溪公园1234号</view>
+                  <view class="address">{{ item2.smbCustomerAddress }}</view>
                 </view>
               </view>
               <view class="items_sub_list_col_right">
                 <view class="send_info">
-                  <view class="number">1000</view>
+                  <view class="number">{{ item2.sendCount }}</view>
                   <view class="send_text">发货量</view>
                 </view>
                 <image
@@ -107,169 +120,180 @@
                 />
               </view>
             </view>
-            <view class="items_sub_list_col">
-              <view class="items_sub_list_col_left">
-                <image
-                  class="send-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"
-                />
-                <view class="sub_list_info">
-                  <view class="person_info">
-                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view
-                  >
-                  <view class="address">绿地大道花溪公园1234号</view>
-                </view>
-              </view>
-              <view class="items_sub_list_col_right">
-                <view class="send_info">
-                  <view class="number">1000</view>
-                  <view class="send_text">发货量</view>
-                </view>
-                <image
-                  class="gray-right-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"
-                />
-              </view>
-            </view>
-            <view class="items_sub_list_col">
-              <view class="items_sub_list_col_left">
-                <image
-                  class="send-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"
-                />
-                <view class="sub_list_info">
-                  <view class="person_info">
-                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view
-                  >
-                  <view class="address">绿地大道花溪公园1234号</view>
-                </view>
-              </view>
-              <view class="items_sub_list_col_right">
-                <view class="send_info">
-                  <view class="number">1000</view>
-                  <view class="send_text">发货量</view>
-                </view>
-                <image
-                  class="gray-right-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"
-                />
-              </view>
-            </view>
-            <view class="more-btn">
-              <view class="more-btn-text">查看更多</view>
+            <!--            <view class="items_sub_list_col">-->
+            <!--              <view class="items_sub_list_col_left">-->
+            <!--                <image-->
+            <!--                  class="send-icon"-->
+            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
+            <!--                />-->
+            <!--                <view class="sub_list_info">-->
+            <!--                  <view class="person_info">-->
+            <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
+            <!--                  >-->
+            <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
+            <!--                </view>-->
+            <!--              </view>-->
+            <!--              <view class="items_sub_list_col_right">-->
+            <!--                <view class="send_info">-->
+            <!--                  <view class="number">1000</view>-->
+            <!--                  <view class="send_text">发货量</view>-->
+            <!--                </view>-->
+            <!--                <image-->
+            <!--                  class="gray-right-icon"-->
+            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
+            <!--                />-->
+            <!--              </view>-->
+            <!--            </view>-->
+            <!--            <view class="items_sub_list_col">-->
+            <!--              <view class="items_sub_list_col_left">-->
+            <!--                <image-->
+            <!--                  class="send-icon"-->
+            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
+            <!--                />-->
+            <!--                <view class="sub_list_info">-->
+            <!--                  <view class="person_info">-->
+            <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
+            <!--                  >-->
+            <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
+            <!--                </view>-->
+            <!--              </view>-->
+            <!--              <view class="items_sub_list_col_right">-->
+            <!--                <view class="send_info">-->
+            <!--                  <view class="number">1000</view>-->
+            <!--                  <view class="send_text">发货量</view>-->
+            <!--                </view>-->
+            <!--                <image-->
+            <!--                  class="gray-right-icon"-->
+            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
+            <!--                />-->
+            <!--              </view>-->
+            <!--            </view>-->
+            <view
+              v-if="
+                item.scalperEleAccountCustomerStatList &&
+                  item.scalperEleAccountCustomerStatList.length > 0 &&
+                  item.scalperEleAccountCustomerStatList.length < item.scalperEleAccountCustomerCount
+              "
+              class="more-btn"
+              @tap.prevent.stop="onMore(item)"
+            >
+              <view v-if="!isLoading" class="more-btn-text">查看更多</view>
               <image
+                v-if="!isLoading"
                 class="gray-down-icon"
                 src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-down-arrow.png"
               />
+              <uni-icons v-if="isLoading" type="loop" size="16" color="#999da3"></uni-icons>
+              <view v-if="isLoading" class="more-btn-text">正在加载中...</view>
             </view>
           </view>
         </view>
-        <view class="items_card">
-          <view class="items_header">
-            <view class="item_header_left">
-              <view class="platform-logo platform-logo-2"></view>
-              <view class="sheet_info">
-                <view class="sheet_name">电子面单名称-网点名称</view>
-                <view class="sheet_account">ZTO-8201691458630004 </view>
-              </view>
-            </view>
-            <view class="item_header_right">
-              <view class="text-btn">查看账单</view>
-              <image
-                class="blue-right-icon"
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow-2.png"
-              />
-            </view>
-          </view>
-          <view class="items_number_info">
-            <view class="items_number_info_col">
-              <view class="items_number_info_num">10,000</view>
-              <view class="items_number_info_text">面单余额</view>
-            </view>
-            <view class="items_number_info_col">
-              <view class="items_number_info_num">10,000</view>
-              <view class="items_number_info_text">客户数量</view>
-            </view>
-            <view class="items_number_info_col">
-              <view class="items_number_info_num">10,000</view>
-              <view class="items_number_info_text">发货量</view>
-            </view>
-          </view>
-          <view class="items_sub_list no-sub">
-            <view class="items_sub_list_col">
-              <view class="items_sub_list_col_left">
-                <image
-                  class="send-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"
-                />
-                <view class="sub_list_info">
-                  <view class="person_info">
-                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view
-                  >
-                  <view class="address">绿地大道花溪公园1234号</view>
-                </view>
-              </view>
-              <view class="items_sub_list_col_right">
-                <view class="send_info">
-                  <view class="number">1000</view>
-                  <view class="send_text">发货量</view>
-                </view>
-                <image
-                  class="gray-right-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"
-                />
-              </view>
-            </view>
-            <view class="items_sub_list_col">
-              <view class="items_sub_list_col_left">
-                <image
-                  class="send-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"
-                />
-                <view class="sub_list_info">
-                  <view class="person_info">
-                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view
-                  >
-                  <view class="address">绿地大道花溪公园1234号</view>
-                </view>
-              </view>
-              <view class="items_sub_list_col_right">
-                <view class="send_info">
-                  <view class="number">1000</view>
-                  <view class="send_text">发货量</view>
-                </view>
-                <image
-                  class="gray-right-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"
-                />
-              </view>
-            </view>
-            <view class="items_sub_list_col">
-              <view class="items_sub_list_col_left">
-                <image
-                  class="send-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"
-                />
-                <view class="sub_list_info">
-                  <view class="person_info">
-                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view
-                  >
-                  <view class="address">绿地大道花溪公园1234号</view>
-                </view>
-              </view>
-              <view class="items_sub_list_col_right">
-                <view class="send_info">
-                  <view class="number">1000</view>
-                  <view class="send_text">发货量</view>
-                </view>
-                <image
-                  class="gray-right-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"
-                />
-              </view>
-            </view>
-          </view>
-        </view>
+        <!--        <view class="items_card">-->
+        <!--          <view class="items_header">-->
+        <!--            <view class="item_header_left">-->
+        <!--              <view class="platform-logo platform-logo-2"></view>-->
+        <!--              <view class="sheet_info">-->
+        <!--                <view class="sheet_name">电子面单名称-网点名称</view>-->
+        <!--                <view class="sheet_account">ZTO-8201691458630004 </view>-->
+        <!--              </view>-->
+        <!--            </view>-->
+        <!--            <view class="item_header_right">-->
+        <!--              <view class="text-btn">查看账单</view>-->
+        <!--              <image-->
+        <!--                class="blue-right-icon"-->
+        <!--                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow-2.png"-->
+        <!--              />-->
+        <!--            </view>-->
+        <!--          </view>-->
+        <!--          <view class="items_number_info">-->
+        <!--            <view class="items_number_info_col">-->
+        <!--              <view class="items_number_info_num">10,000</view>-->
+        <!--              <view class="items_number_info_text">面单余额</view>-->
+        <!--            </view>-->
+        <!--            <view class="items_number_info_col">-->
+        <!--              <view class="items_number_info_num">10,000</view>-->
+        <!--              <view class="items_number_info_text">客户数量</view>-->
+        <!--            </view>-->
+        <!--            <view class="items_number_info_col">-->
+        <!--              <view class="items_number_info_num">10,000</view>-->
+        <!--              <view class="items_number_info_text">发货量</view>-->
+        <!--            </view>-->
+        <!--          </view>-->
+        <!--          <view class="items_sub_list no-sub">-->
+        <!--            <view class="items_sub_list_col">-->
+        <!--              <view class="items_sub_list_col_left">-->
+        <!--                <image-->
+        <!--                  class="send-icon"-->
+        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
+        <!--                />-->
+        <!--                <view class="sub_list_info">-->
+        <!--                  <view class="person_info">-->
+        <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
+        <!--                  >-->
+        <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
+        <!--                </view>-->
+        <!--              </view>-->
+        <!--              <view class="items_sub_list_col_right">-->
+        <!--                <view class="send_info">-->
+        <!--                  <view class="number">1000</view>-->
+        <!--                  <view class="send_text">发货量</view>-->
+        <!--                </view>-->
+        <!--                <image-->
+        <!--                  class="gray-right-icon"-->
+        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
+        <!--                />-->
+        <!--              </view>-->
+        <!--            </view>-->
+        <!--            <view class="items_sub_list_col">-->
+        <!--              <view class="items_sub_list_col_left">-->
+        <!--                <image-->
+        <!--                  class="send-icon"-->
+        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
+        <!--                />-->
+        <!--                <view class="sub_list_info">-->
+        <!--                  <view class="person_info">-->
+        <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
+        <!--                  >-->
+        <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
+        <!--                </view>-->
+        <!--              </view>-->
+        <!--              <view class="items_sub_list_col_right">-->
+        <!--                <view class="send_info">-->
+        <!--                  <view class="number">1000</view>-->
+        <!--                  <view class="send_text">发货量</view>-->
+        <!--                </view>-->
+        <!--                <image-->
+        <!--                  class="gray-right-icon"-->
+        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
+        <!--                />-->
+        <!--              </view>-->
+        <!--            </view>-->
+        <!--            <view class="items_sub_list_col">-->
+        <!--              <view class="items_sub_list_col_left">-->
+        <!--                <image-->
+        <!--                  class="send-icon"-->
+        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
+        <!--                />-->
+        <!--                <view class="sub_list_info">-->
+        <!--                  <view class="person_info">-->
+        <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
+        <!--                  >-->
+        <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
+        <!--                </view>-->
+        <!--              </view>-->
+        <!--              <view class="items_sub_list_col_right">-->
+        <!--                <view class="send_info">-->
+        <!--                  <view class="number">1000</view>-->
+        <!--                  <view class="send_text">发货量</view>-->
+        <!--                </view>-->
+        <!--                <image-->
+        <!--                  class="gray-right-icon"-->
+        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
+        <!--                />-->
+        <!--              </view>-->
+        <!--            </view>-->
+        <!--          </view>-->
+        <!--        </view>-->
       </view>
       <view v-else class="tab_list">
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
@@ -296,6 +320,7 @@
 import dayjs from 'dayjs'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker.vue'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { pageScalperEleAccountCustomerStatApi, pageScalperEleAccountStatApi } from '@/api/customerBill'
 
 export default {
   name: 'customerShippingInvoice',
@@ -307,7 +332,7 @@ export default {
       rangeValue: [],
       showCalendar: false,
       topH: 210,
-      listData: [{}],
+      listData: [],
       //  上拉加载配置
       mescroll: null,
       upOptions: {
@@ -330,12 +355,18 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 20
+      isBottom: 20,
+      isLoading: false
     }
   },
   computed: {
     btnList() {
+      const current = new Date()
       const month = new Date().getMonth()
+      const pre = new Date(current.setMonth(current.getMonth() - 1))
+      const preMonth = pre.getMonth()
+      const pre2 = new Date(current.setMonth(current.getMonth() - 1))
+      const pre2Month = pre2.getMonth()
       return [
         {
           label: '本月',
@@ -343,13 +374,13 @@ export default {
           type: 1
         },
         {
-          label: `${month}月`,
-          value: month,
+          label: `${preMonth + 1}月`,
+          value: preMonth + 1,
           type: 2
         },
         {
-          label: `${month - 1}月`,
-          value: month - 1,
+          label: `${pre2Month + 1}月`,
+          value: pre2Month + 1,
           type: 3
         },
         {
@@ -367,6 +398,77 @@ export default {
     this.getDataList()
   },
   methods: {
+    onMore(item) {
+      this.isLoading = true
+      const params = this.getParams()
+      item.pageNum++
+      pageScalperEleAccountCustomerStatApi({
+        pageSize: item.pageSize,
+        current: item.pageNum,
+        eleSiteCode: item.eleSiteCode,
+        eleAccount: item.eleAccount,
+        endTime: params.endTime,
+        beginTime: params.beginTime
+      })
+        .then(res => {
+          if (res.status) {
+            this.$nextTick(() => {
+              item.scalperEleAccountCustomerStatList.push(res.result.list || [])
+            })
+          } else {
+            uni.showToast({
+              title: res.message,
+              mask: true,
+              icon: 'none'
+            })
+          }
+        })
+        .finally(() => {
+          this.isLoading = false
+        })
+    },
+    getParams() {
+      const year = new Date().getFullYear()
+      const month = new Date().getMonth()
+      const params = {}
+      if (this.selectType === 1) {
+        params.beginTime = `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01 00:00:00`
+        params.endTime = dayjs(new Date()).format('YYYY-MM-DD 23:59:59')
+      } else if (this.selectType === 2) {
+        // 创建一个新的日期对象，避免修改原始日期
+        const previousMonthDate = new Date()
+        // 设置月份为前一个月
+        const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 1))
+        console.log('getParams ===>', pre)
+        const preYear = pre.getFullYear()
+        const preMonth = pre.getMonth()
+        params.beginTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-01 00:00:00`
+        params.endTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-${new Date(
+          preYear,
+          preMonth + 1,
+          0
+        ).getDate()} 23:59:59`
+      } else if (this.selectType === 3) {
+        const previousMonthDate = new Date()
+        // 设置月份为前一个月
+        const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 2))
+        console.log('getParams ===>', pre)
+        const preYear = pre.getFullYear()
+        const preMonth = pre.getMonth()
+        params.beginTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-01 00:00:00`
+        params.endTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-${new Date(
+          preYear,
+          preMonth + 1,
+          0
+        ).getDate()} 23:59:59`
+      } else if (this.selectType === 4) {
+        params.beginTime = `${this.rangeValue[0]} 00:00:00`
+        params.endTime = `${this.rangeValue[1]} 23:59:59`
+      }
+      params.pageSize = this.pageSize
+      params.current = this.pageNum
+      return params
+    },
     onClickCustomerBill(sheet, customer) {
       uni.navigateTo({
         url: `/my/reconciliationStatement/index?timeType=${this.selectType}&timeRange=${JSON.stringify(
@@ -418,10 +520,49 @@ export default {
     },
     getDataList() {
       console.log('获取列表')
-      setTimeout(() => {
-        this.mescroll.endByPage(1, 1)
-        // this.mescroll.endByPage(isArr ? list.length : 0, result.total)
-      }, 500)
+      const params = this.getParams()
+      console.log('获取列表params ===>', params)
+      uni.showLoading()
+      pageScalperEleAccountStatApi(params)
+        .then(res => {
+          uni.hideLoading({ noConflict: true })
+          if (res.status) {
+            let content = this.listData
+            if (this.pageNum === 1) {
+              content = []
+            }
+            let list = res.result.list || []
+            list = list.map(item => {
+              return {
+                ...item,
+                pageSize: 10,
+                pageNum: 1
+              }
+            })
+            this.total = res.result.total
+            content = content.concat(list)
+            setTimeout(() => {
+              this.customerList = content
+              this.mescroll.endByPage(this.listData.length, this.total)
+            }, 500)
+          } else {
+            uni.showToast({
+              title: res.message,
+              mask: true,
+              icon: 'none'
+            })
+            setTimeout(() => {
+              this.mescroll.endByPage(this.listData.length, this.total)
+            }, 500)
+          }
+        })
+        .finally(() => {
+          uni.hideLoading({ noConflict: true })
+        })
+      // setTimeout(() => {
+      //   this.mescroll.endByPage(1, 1)
+      //   // this.mescroll.endByPage(isArr ? list.length : 0, result.total)
+      // }, 500)
     },
     // 点击阴影-下拉窗消失
     hideDropdownList() {
