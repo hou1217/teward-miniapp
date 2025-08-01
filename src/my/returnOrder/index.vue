@@ -273,7 +273,7 @@ import searchGoodModal from './components/searchGoodModal.vue'
 import { filterEmoji } from '@/utils/regExps'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import ztoTooltip from '@/components/zto-tooltip/zto-tooltip.vue'
-import {AFTERSALE_LIST_MOCK} from './mock.js'
+import {AFTERSALE_LIST_MOCK, RESULT_MOCK} from './mock.js'
 
 const EXPAND_HEIGHT = 68
 const TAB_HEIGHT = 68
@@ -305,6 +305,8 @@ export default {
   },
   data() {
     return {
+      AFTERSALE_LIST_MOCK,
+      RESULT_MOCK,
       TIP,
       EXPAND_HEIGHT,
       TAB_HEIGHT,
@@ -315,7 +317,6 @@ export default {
       SHOW_HEIGHT,
       ORDER_REGEX,
       QRURL,
-      AFTERSALE_LIST_MOCK,
       from: null,
       showTip: true,
       isLogin: false,
@@ -589,16 +590,22 @@ export default {
     },
     // 自动验货开关打开
     onAutoCHeckGoods(list = []) {
-      const curOrder = list[0]
+      // 找第一条未审核
+      const curOrder = list.find(item => item.verifyGoodsStatus === 0&&(!!item.aftersaleId || !!item.orderId) )
+      
       if (!curOrder) return
       curOrder.platformLogo = curOrder.platformId ? this.PLATFORM_LOGO_OPTIONS[curOrder.platformId] : null
       if (curOrder && curOrder.aftersaleGoodsList && curOrder.aftersaleGoodsList.length) {
         this.onCheckGoods(curOrder)
       }
-      this.onAudioPlay("verifyGoods")
+      if (this.playAudioTimer) clearTimeout(this.playAudioTimer)
+      this.playAudioTimer = setTimeout(() => {
+          this.onAudioPlay("verifyGoods")
+      }, 1000)   
     },
     async queryData(code) {
-      const res = await this.saveOrder(code)
+      let res = await this.saveOrder(code)
+      res = this.RESULT_MOCK
       console.log('退货单号', code, '接口saveOrderApi==》', res)
       if (res && res.status) {
         const list = res.result && res.result.length > 0 ? res.result : null
@@ -630,10 +637,7 @@ export default {
         console.log(scene, '语音=========')
         this.onAudioPlay(scene)
         if (this.goodCheckSwitch) {
-          if (this.playAudioTimer) clearTimeout(this.playAudioTimer)
-          this.playAudioTimer = setTimeout(() => {
-            this.onAutoCHeckGoods(list)
-          }, 2000)
+           this.onAutoCHeckGoods(list)
         }
       } else if (res.statusCode == 505) {
         // 播报未查询到售后单的提示音：未找到售后单 noFind
@@ -994,7 +998,6 @@ export default {
       const newData = currentPlatform.data.map(item => {
         return {
           ...item,
-
           checked: selectedrsOrderIds === item.rsOrderId ? !item.checked : item.checked
         }
       })
@@ -1121,8 +1124,8 @@ export default {
       this.isGoodChecking = true  
       this.verifyGoodData = item
       this.$nextTick(() => { 
-       // this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
-         this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(this.AFTERSALE_LIST_MOCK)
+       this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
+       //  this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(this.AFTERSALE_LIST_MOCK)
       })
     },
     // 切换tabtabtab----tab

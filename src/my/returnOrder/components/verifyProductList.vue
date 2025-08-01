@@ -1,3 +1,4 @@
+<!-- eslint-disable array-callback-return -->
 <!-- eslint-disable vue/require-default-prop -->
 <template>
   <view class="verify-goods">
@@ -250,6 +251,10 @@ export default {
 
     onSetGoodList(list = []) {
       this.goodList = JSON.parse(JSON.stringify(list))
+      this.goodList.forEach((item, index) => {
+        const countClass = this.onCalcSty(item.num, item.returnGoodsNum)
+        this.$set(this.goodList[index], 'countClass', countClass)
+      })
     },
     onCancel() {
       const self = this
@@ -276,8 +281,8 @@ export default {
 
       returnGoodsNum = num
 
-      const countClass = this.onCalcSty(this.list[index].returnGoodsNum, returnGoodsNum)
-      this.$set(this.goodList[index], this.RETURN_NUM, returnGoodsNum)
+      const countClass = this.onCalcSty(this.goodList[index].num, returnGoodsNum)
+      this.$set(this.goodList[index], 'returnGoodsNum', returnGoodsNum)
       this.$set(this.goodList[index], 'countClass', countClass)
     },
     onDefNumChange(num, index) {
@@ -321,16 +326,18 @@ export default {
         const params = {
           rsOrderId: this.value.rsOrderId,
           verifyGoodsList:
-            // eslint-disable-next-line array-callback-return
-            this.goodList.map(item => {
-              if (item.returnGoodsNum > 0) {
-                return {
-                  verifyGoodsId: item.verifyGoodsId,
-                  returnGoodsNum: item.returnGoodsNum || 0,
-                  defectiveGoodsNum: item.defectiveGoodsNum || 0
+            this.goodList
+              // eslint-disable-next-line array-callback-return
+              .map(item => {
+                if (item.returnGoodsNum > 0) {
+                  return {
+                    verifyGoodsId: item.verifyGoodsId,
+                    returnGoodsNum: item.returnGoodsNum || 0,
+                    defectiveGoodsNum: item.defectiveGoodsNum || 0
+                  }
                 }
-              }
-            }) || []
+              })
+              .filter(i => i) || []
         }
 
         const res = await completeVerifyGoodsApi(params)
