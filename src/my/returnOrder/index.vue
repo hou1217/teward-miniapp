@@ -248,7 +248,7 @@
       @closed="closeFailedList"
     />
      <multi-product-popup ref="productPop"></multi-product-popup>
-     
+     <duplicate-goods-modal :visible="duplicateModalVisible"></duplicate-goods-modal>
   </view>
 </template>
 
@@ -256,7 +256,7 @@
 import { saveOrderApi, bindQrApi, getBindQrApi, getBillRuleApi } from '@/api/orderWay/orderWay'
 import customTop from './components/custom-top'
 import empty from './components/empty'
-import bindShop from './components/bindShop'
+import bindShop from './components/bind-shop'
 import { PLATFORM_BTN_OPTIONS, PLATFORM_LOGO_OPTIONS } from './constant'
 import itemView from './components/itemView'
 import audioPlayer from './components/audio-player'
@@ -268,6 +268,7 @@ import AgreeRefund from '@/my/components/returnScan/agree-refund.vue'
 import RemarkInfo from '@/my/components/returnScan/remark-info.vue'
 import RejectRefund from '@/my/components/returnScan/reject-refund.vue'
 import FailedList from '@/my/components/returnScan/failed-list.vue'
+import duplicateGoodsModal from './components/duplicate-goods-modal.vue'
 import OperatePop from './components/operate-pop.vue'
 import searchGoodModal from './components/searchGoodModal.vue'
 import { filterEmoji } from '@/utils/regExps'
@@ -301,7 +302,8 @@ export default {
     OperatePop,
     verifyProductList,
     searchGoodModal,
-    ztoTooltip
+    ztoTooltip,
+    duplicateGoodsModal
   },
   data() {
     return {
@@ -328,6 +330,7 @@ export default {
       refundModalVisible: false,
       remarkModalVisible: false,
       failedListVisible: false,
+      duplicateModalVisible: false,
       showUniModal: false,
       checkedAll: false,
       isBindShop: false,
@@ -603,9 +606,18 @@ export default {
           this.onAudioPlay("verifyGoods")
       }, 1000)   
     },
+    // 不同售后单下不同平台的相同商品异常 提示弹窗
+    isShowDuplModal(list = []) {
+      if (!list.length) return
+      const ids = new Set(list.map(item => item.platformId));
+      const isSame = ids.size === list.length;
+      if (!isSame) {
+        this.duplicateModalVisible = true
+      }
+    },
     async queryData(code) {
       let res = await this.saveOrder(code)
-      res = this.RESULT_MOCK
+     // res = this.RESULT_MOCK
       console.log('退货单号', code, '接口saveOrderApi==》', res)
       if (res && res.status) {
         const list = res.result && res.result.length > 0 ? res.result : null

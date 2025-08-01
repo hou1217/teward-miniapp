@@ -88,6 +88,13 @@ export default {
     },
     confirm() {
       const selected = this.multList.find(item => item.checked)
+      if (!selected) {
+        uni.showToast({
+          title: '请选择商品',
+          icon: 'none'
+        })
+        return
+      }
       this.$emit('onConfirm', selected)
       this.close()
     },
