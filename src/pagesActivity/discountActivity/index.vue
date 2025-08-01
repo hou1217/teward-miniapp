@@ -20,10 +20,7 @@
     </view>
     <view class="page-footer">
       <view v-if="inDiscountBillActivity" class="not-join" plain @click="onNotJoin">
-        <img
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:d3059dc483eb4913a12ccd599c795763.png"
-          class="no-login-icon"
-        />
+        <img src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/out-join.png" class="no-login-icon" />
         暂不参与</view
       >
       <view v-if="!inDiscountBillActivity && hasPermission" class="lookPrice" plain @click="onViewPrice">查看报价</view>
@@ -36,8 +33,13 @@
         >立即参与</view
       >
 
-      <view v-if="inDiscountBillActivity" class="lookPrice small" plain @click="onViewOrder">查看账单</view>
-      <view v-if="inDiscountBillActivity" class="applybtn small" type="primary" @click="onViewPrice">查看报价</view>
+      <view v-if="inDiscountBillActivity" class="lookBill small" plain @click="onViewOrder">
+        <img src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/look-price.png" class="bill-ic" />
+        <view>查看账单</view>
+      </view>
+      <view v-if="inDiscountBillActivity" class="lookPrice has-join small" type="primary" @click="onViewPrice"
+        >查看报价</view
+      >
       <view v-if="inDiscountBillActivity" class="goOrder small" type="primary" @click="onGoOrder">去下单</view>
     </view>
     <view v-if="visible" class="custom-toast" :class="type">
@@ -49,11 +51,11 @@
     <zto-dialog
       ref="dialogOrderGuide"
       :maskClick="true"
+      :need-top="false"
       :isShowTitle="false"
-      :btnList="btnList"
       @confirm="confirmOrderGuide"
     >
-      <view slot="content" class="info">
+      <view slot="other" class="info">
         <order-guide></order-guide>
       </view>
     </zto-dialog>
@@ -205,7 +207,7 @@ export default {
         title: '提示',
         content: '确认要参与此次活动吗？',
         cancelColor: '#333333',
-        confirmColor: '#3B95FA',
+        confirmColor: '#006aff',
         success(res) {
           if (res.confirm) {
             // getApp().globalData.zcatTrack(`参与此次活动`, that.options.channel || '')
@@ -300,25 +302,39 @@ export default {
       width: 36rpx;
       height: 36rpx;
     }
-
+    .lookBill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 24rpx;
+      .bill-ic {
+        width: 36rpx;
+        height: 36rpx;
+      }
+    }
     .lookPrice {
       width: 327rpx;
-      height: 88rpx;
-      line-height: 88rpx;
+      padding: 25rpx;
+      height: 38rpx;
       text-align: center;
       font-size: 32rpx;
       border-radius: 44rpx;
       border: 2rpx solid #006aff;
+      line-height: 38rpx;
       color: #006aff;
-
+      &.has-join {
+        font-size: 32rpx;
+        font-weight: 500;
+      }
       &.small {
         width: 170rpx;
       }
     }
     .applybtn {
       width: 327rpx;
-      height: 88rpx;
-      line-height: 88rpx;
+      padding: 25rpx 0;
+      height: 38rpx;
+      line-height: 38rpx;
       text-align: center;
       border-radius: 44rpx;
       border: 0;
@@ -328,7 +344,7 @@ export default {
       background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
       &.small {
-        width: 170rpx;
+        width: 200rpx;
       }
       &.only-btn {
         width: 686rpx;
@@ -337,8 +353,9 @@ export default {
 
     .goOrder {
       width: 170rpx;
-      height: 88rpx;
-      line-height: 88rpx;
+      padding: 25rpx 0;
+      height: 38rpx;
+      line-height: 38rpx;
       text-align: center;
       border-radius: 44rpx;
       border: 0;
@@ -348,7 +365,7 @@ export default {
       background: linear-gradient(95deg, #ff912a 3%, #f7ac38 56%, #ff8b20 98%);
       box-shadow: 0px 4rpx 10rpx 0px rgba(223, 73, 10, 0.48), inset 2rpx 2rpx 2rpx 0px rgba(255, 255, 255, 0.45);
       &.small {
-        width: 170rpx;
+        width: 200rpx;
       }
     }
   }
@@ -375,9 +392,8 @@ export default {
 .info {
   ::v-deep {
     .guidewrap {
-      background: #fff !important;
-      border-image: none !important;
-      padding: 0 !important;
+      padding: 30rpx 32rpx 42rpx 32rpx;
+      text-align: center;
     }
   }
 }

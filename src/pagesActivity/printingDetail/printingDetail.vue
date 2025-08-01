@@ -70,7 +70,7 @@
 <script>
 import moreOperations from '@/components/moreOperations/moreOperations'
 import printDetail from '../components/printDetail/printDetail'
-import { cancelProxyOrder } from '@/utils/service'
+import { cancelProxyOrder, getPriceApi } from '@/utils/service'
 import { selectOrderInfoV2 } from '@/api/print/print'
 import wxbarcode from '@/components/barcode/index'
 import { event } from '@/utils/util'
@@ -290,7 +290,7 @@ export default {
         repeat: true
       })
     },
-    printDetail(e) {
+    async printDetail(e) {
       console.log(e)
       const isInclude = e?.data?.some(item => item.downOrderType === 1)
       if (!isInclude && !e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
@@ -306,6 +306,41 @@ export default {
           }
         ]
       } else if (e.isGetMail) {
+        if (e.data[0].downOrderType === 1) {
+          const des = await getPriceApi({
+            receiveProvince: e.data[0].receiver && e.data[0].receiver.recProvince,
+            receiveCity: e.data[0].receiver && e.data[0].receiver.recCity,
+            receiveDistrict: e.data[0].receiver && e.data[0].receiver.recCounty,
+            sendProvince: e.data[0].sender && e.data[0].sender.sendProvince,
+            sendCity: e.data[0].sender && e.data[0].sender.sendCity,
+            sendDistrict: e.data[0].sender && e.data[0].sender.sendCounty,
+            platformId: 'LocalStore',
+            pickupType: e.data[0].pickupTimeType === 1 ? 1 : 2
+          })
+          if (des && des.status && des.result) {
+            const totalFeeCur = des.result.totalFee || 0
+            const freightBalance = des.result.freightBalance || 0
+            if (totalFeeCur > freightBalance) {
+              uni.showModal({
+                title: '“优惠寄运费”余额不足',
+                content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${freightBalance}`,
+                cancelText: '取消',
+                confirmText: '去充值',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success: res => {
+                  if (res.confirm) {
+                    uni.navigateTo({
+                      url: '/pagesActivity/freightRecharge/index'
+                    })
+                  } else if (res.cancel) {
+                  }
+                }
+              })
+              return false
+            }
+          }
+        }
         this.btnList = [
           {
             name: '立即取号',

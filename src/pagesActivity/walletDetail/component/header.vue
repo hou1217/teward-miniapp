@@ -26,7 +26,14 @@
           </view>
           <view class="mountone">
             <view class="mountnum">{{ walletObj.freightMoney }}</view>
-            <view class="mounttext">优惠寄运费</view>
+            <view class="mounttext"
+              >优惠寄运费<image
+                class="account-count-img"
+                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                mode="aspectFit"
+                @tap.stop="onShowYouTips"
+              ></image
+            ></view>
           </view>
           <view class="mountone">
             <view class="mountnum">{{ walletObj.freezeMoney }}</view>
@@ -67,7 +74,21 @@
           冻结金额：暂不可使用的金额，订购返款一次性返还并冻结，将按周解冻。中通优惠寄的未结算订单预估运费冻结，结算时解冻。
         </view>
         <view class="title-one">
-          优惠寄运费：专项用于“中通优惠寄”的运费支付，可提现。
+          优惠寄运费：商家预充值的运费，专项用于“中通优惠寄”的运费支付，可提现。
+        </view>
+      </view>
+    </zto-dialog>
+    <zto-dialog
+      ref="youhuijiwalte"
+      :isShowTitle="false"
+      :maskClick="true"
+      :btnList="btnList"
+      @confirms="valideTypeBtnConcels"
+    >
+      <view slot="content" class="info">
+        <view class="info-title">说明</view>
+        <view class="title-one">
+          优惠寄运费：商家预充值的运费，专项用于“中通优惠寄”的运费支付，可提现。
         </view>
       </view>
     </zto-dialog>
@@ -183,8 +204,12 @@ export default {
     onShowTips() {
       this.$refs.totalwalte.open()
     },
+    onShowYouTips() {
+      this.$refs.youhuijiwalte.open()
+    },
     valideTypeBtnConcels() {
       this.$refs.totalwalte.close()
+      this.$refs.youhuijiwalte.close()
     }
   }
 }
@@ -331,6 +356,13 @@ export default {
           text-align: center;
           color: #6882a8;
           margin-top: 20rpx;
+          display: flex;
+          align-items: center;
+          .account-count-img {
+            width: 28rpx;
+            height: 28rpx;
+            margin-left: 8rpx;
+          }
         }
       }
     }
