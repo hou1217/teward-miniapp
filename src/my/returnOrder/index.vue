@@ -616,7 +616,7 @@ export default {
       }
     },
     async queryData(code) {
-      let res = await this.saveOrder(code)
+      const res = await this.saveOrder(code)
      // res = this.RESULT_MOCK
       console.log('退货单号', code, '接口saveOrderApi==》', res)
       if (res && res.status) {
