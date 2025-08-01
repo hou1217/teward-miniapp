@@ -208,8 +208,8 @@ export default {
         } else {
           if (res.statusCode === 802 || res.statusCode === '802') {
             uni.showModal({
-              title: '“管家钱包-预充运费”余额不足',
-              content: '当前参与的“中通优惠寄”活动，需钱包“预充运费”余额充足才可打单发货，现在去充值？',
+              title: '“管家钱包-优惠寄运费”余额不足',
+              content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费”余额充足才可打单发货，现在去充值？',
               cancelText: '取消',
               confirmText: '立即充值',
               cancelColor: '#999DA3',

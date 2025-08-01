@@ -38,12 +38,11 @@ export default {
 </script>
 <style scoped>
 .taobaoDownLine {
-  font-size: 24rpx;
+  font-size: 22rpx;
   color: #ff8c00;
-  padding: 20rpx;
+  padding: 12rpx 24rpx;
   box-sizing: border-box;
   background: #fff5e6;
   line-height: 32rpx;
-  background-color: rgba(250, 173, 20, 0.1);
 }
 </style>

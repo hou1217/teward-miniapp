@@ -512,6 +512,7 @@ export default {
           })
         }
       } else if (type === 'location') {
+        if (this.downOrderType === 1) return
         this.getAuthorizeInfo('userLocation')
       }
     },
