@@ -594,8 +594,7 @@ export default {
     // 自动验货开关打开
     onAutoCHeckGoods(list = []) {
       // 找第一条未审核
-      const curOrder = list.find(item => item.verifyGoodsStatus === 0&&(!!item.aftersaleId || !!item.orderId) )
-      
+      const curOrder = list.find(item => !item.verifyGoodsStatus&&(!!item.aftersaleId || !!item.orderId) )
       if (!curOrder) return
       curOrder.platformLogo = curOrder.platformId ? this.PLATFORM_LOGO_OPTIONS[curOrder.platformId] : null
       if (curOrder && curOrder.aftersaleGoodsList && curOrder.aftersaleGoodsList.length) {
