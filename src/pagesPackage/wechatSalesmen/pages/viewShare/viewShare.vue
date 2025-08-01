@@ -608,7 +608,7 @@ export default {
                 uni.showModal({
                   title: '取号失败',
                   content: `成功0条, 失败${orderList.length}条,${
-                    isFlag ? '管家钱包-预充运费余额不足，' : ''
+                    isFlag ? '管家钱包-优惠寄运费余额不足，' : ''
                   }订单已下单未打印，请联系店家打单`,
                   confirmText: '知道了',
                   showCancel: false,
@@ -616,7 +616,7 @@ export default {
                 })
                 fail = true
               }
-              const errMsgList = result.errorList.filter(item => item.message.indexOf('预充运费余额不足') > -1)
+              const errMsgList = result.errorList.filter(item => item.message.indexOf('优惠寄运费余额不足') > -1)
               const failReason = result.errorList.map(item => `[${item.orderCode}]:${item.message}`) || []
 
               if (result.errorList && result.errorList.length > 0) {
