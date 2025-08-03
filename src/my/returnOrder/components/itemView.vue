@@ -60,17 +60,22 @@
       <view class="text-info">
         <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
         <view v-if="item.aftersaleGoodsList" class="meta-info">
-          <text v-if="item.aftersaleId" class="after-sale-no">颜色分类：{{ item.skuPropertiesName || '' }}</text>
+          <text v-if="item.aftersaleId || item.orderId" class="after-sale-no"
+            >{{ item.aftersaleGoodsList | skuPropertiesName }} x{{
+              item.aftersaleGoodsList[0] ? item.aftersaleGoodsList[0].num : 0
+            }}</text
+          >
           <text v-if="item.aftersaleId" class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
+          <text v-else-if="item.orderId" class="after-sale-no">订单编号：{{ item.orderId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
       </view>
     </view>
-    <view v-if="item.aftersaleId" class="afterSale-info">
-      <view v-if="item.returnGoodsNum">
+    <view v-if="item.aftersaleId || item.orderId" class="afterSale-info">
+      <view v-if="item.verifyGoodsStatus">
         <text class="gray-txt">验货结果:</text>
-        <text>收货商品数({{ item.returnGoodsNum || '' }})</text>
-        <text>次品数({{ item.defectiveGoodsNum || '' }})</text>
+        <text>收货商品数({{ item.returnGoodsNum || 0 }})</text>
+        <text>次品数({{ item.defectiveGoodsNum || 0 }})</text>
       </view>
     </view>
     <!-- 底部操作栏 -->
@@ -117,6 +122,12 @@ export default {
         return val && val[0].title && val[0].title.length > 17 ? `${val[0].title.slice(0, 17)}...` : val[0].title
       }
       return '未知商品'
+    },
+    skuPropertiesName(val) {
+      if (val && val.length) {
+        return val && val[0].skuPropertiesName
+      }
+      return ''
     }
   },
   props: {
@@ -326,7 +337,9 @@ export default {
       .meta-info {
         margin-top: 10rpx;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+
+        align-items: flex-start;
         .after-sale-no {
           color: #999;
           font-size: 24rpx;

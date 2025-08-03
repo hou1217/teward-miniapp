@@ -1,5 +1,5 @@
 import { ENV_CONFIG } from '@/config/system'
-import { invokeAuthenticateMore, invokeAuthenticate, invokeAsync } from '@/utils/service'
+import { invokeAuthenticateMore, invokeAuthenticate } from '@/utils/service'
 
 /**
  * 根据运单号获取运单节点信息
@@ -56,5 +56,5 @@ export const getBillRuleApi = params => {
 
 // 完成验货
 export const completeVerifyGoodsApi = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/completeVerifyGoods`, { data: params }, '1')
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/rs/completeVerifyGoods`, { data: params }, '1')
 }

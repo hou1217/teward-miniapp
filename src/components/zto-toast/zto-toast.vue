@@ -1,5 +1,5 @@
 <template>
-  <view v-show="visible" class="custom-toast" :class="type">
+  <view v-if="visible" class="custom-toast" :class="type">
     <image v-if="icon" :src="icon" class="toast-icon" />
     <text class="toast-text">{{ message }}</text>
   </view>
@@ -33,7 +33,7 @@ export default {
       this.message = message
       this.type = type
       this.visible = true
-      setTimeout(() => {
+      this.timer = setTimeout(() => {
         this.visible = false
         this.message = ''
         this.type = ''

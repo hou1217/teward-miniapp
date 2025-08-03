@@ -10,8 +10,8 @@
         />
       </view>
       <view class="pop-content">
-        <scroll-view scroll-y>
-          <view>
+        <scroll-view scroll-y style="height: 49vh;">
+          <view class="scroll-inner">
             <view
               v-for="(item, index) in multList"
               :key="index"
@@ -29,7 +29,7 @@
               <view class="card-right">
                 <view class="product-name">{{ item.title | goodName }}</view>
                 <view class="spec">颜色分类：{{ item.skuPropertiesName || '' }}</view>
-                <text class="after-sale-no">商品编号：{{ item.shopOwnerSpuCode || '' }}</text>
+                <text class="after-sale-no">商品编号：{{ item.shopOwnerSkuCode || '' }}</text>
               </view>
             </view>
           </view>
@@ -74,12 +74,13 @@ export default {
   methods: {
     // 打开弹框
     open() {
+      this.$emit('openModal')
       this.multList = this.list.map(item => {
         item.checked = false
         return item
       })
+
       this.$refs.goodsPopup.open()
-      this.$emit('openModal')
     },
     // 关闭弹框
     close() {
@@ -111,7 +112,7 @@ export default {
 <style lang="scss" scoped>
 .pop-container {
   width: 100%;
-  height: 70vh;
+  height: 60vh;
   background-color: #fff;
   position: relative;
   border-top-left-radius: 20rpx;
@@ -139,9 +140,12 @@ export default {
     }
   }
   .pop-content {
-    height: 855rpx;
+    // height: 455rpx;
     background-color: #f2f3f5;
     padding: 0 24rpx;
+    .scroll-inner {
+      padding-bottom: 140rpx;
+    }
     .card {
       background-color: #fff;
       padding: 23rpx 16rpx;

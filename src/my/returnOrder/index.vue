@@ -44,7 +44,7 @@
           <cover-view class="action-text">手输运单</cover-view>
         </cover-view>
         <cover-view v-if="isGoodChecking" class="flexRowCenter">
-          <cover-view class="goodScanType" :class="scanType === 'shopOwnerSpuCode' &&'active'" @click="scanType = 'shopOwnerSpuCode'">商品编码</cover-view>
+          <cover-view class="goodScanType" :class="scanType === 'shopOwnerSkuCode' &&'active'" @click="scanType = 'shopOwnerSkuCode'">商品编码</cover-view>
           <cover-view class="goodScanType mrLR24" :class="scanType === 'specCode' &&'active'" @click="scanType = 'specCode'">货品规格编码</cover-view>
           <cover-view class="goodScanType" :class="scanType === 'specBarcode' &&'active'" @click="scanType = 'specBarcode'">规格条码</cover-view>
         </cover-view>
@@ -368,7 +368,7 @@ export default {
       defaultLimit: 50,
       isFirstLoad: true,
       isGoodChecking: false, // 是否校验商品
-      scanType: 'shopOwnerSpuCode',
+      scanType: 'shopOwnerSkuCode',
       goodCheckSwitch: false,
       changeScan: false,
       verifyGoodData: {},
@@ -443,7 +443,7 @@ export default {
       return []
     },
     calcGoodModalType() {
-      if (this.scanType === 'shopOwnerSpuCode') return '商品编码' 
+      if (this.scanType === 'shopOwnerSkuCode') return '商品编码' 
       if (this.scanType === 'specCode') return '货品规格编码'
       if (this.scanType === 'specBarcode') return '规格条码'
       return ''
@@ -470,7 +470,7 @@ export default {
  
   mounted() {
     // this.initCamera()
-    const scanType = uni.getStorageSync('scanType') || 'shopOwnerSpuCode'
+    const scanType = uni.getStorageSync('scanType') || 'shopOwnerSkuCode'
     const goodCheckSwitch = uni.getStorageSync('goodCheckSwitch') || false
     this.scanType = scanType
     this.goodCheckSwitch = goodCheckSwitch
@@ -544,17 +544,11 @@ export default {
     onCancelGoodsCheck() {
       this.isGoodChecking = false
     },
-    async onRefreshList(item) {
+    onRefreshList(item) {
       this.isGoodChecking = false
-      if (!item.returnBillCode) return
-     const res = await this.saveOrder(item.returnBillCode)
-     if (res && res.status) {
-       const list = res.result && res.result.length > 0 ? res.result : null
-       if (list) {
-        this.unDateItemsByRsOrderId(list)
-       } 
-     }
+      this.unDateItemsByRsOrderId(item)
     },
+  
     getProperties() {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.approveMaxCountApolloKey'
@@ -594,7 +588,7 @@ export default {
     // 自动验货开关打开
     onAutoCHeckGoods(list = []) {
       // 找第一条未审核
-      const curOrder = list.find(item => !item.verifyGoodsStatus&&(!!item.aftersaleId || !!item.orderId) )
+      const curOrder = list.find(item => !item.verifyGoodsStatus&&(!!item.aftersaleId || !!item.orderId))
       if (!curOrder) return
       curOrder.platformLogo = curOrder.platformId ? this.PLATFORM_LOGO_OPTIONS[curOrder.platformId] : null
       if (curOrder && curOrder.aftersaleGoodsList && curOrder.aftersaleGoodsList.length) {
@@ -1081,8 +1075,15 @@ export default {
       return true
     },
     validateGood(code) {
+      if (!code.trim('')) {
+         uni.showToast({
+          title: `内容不能为空`,
+          icon: 'none'
+        })
+        return
+      }
       const newCode = filterEmoji(code)
-      if (!code || code.length !== newCode.length) {
+      if (code.length !== newCode.length) {
         uni.showToast({
           title: `未匹配到商品，请核对编码是否正确`,
           icon: 'none'

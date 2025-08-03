@@ -7,8 +7,8 @@
         ><text>运单号:{{ value.returnBillCode }}</text>
         <image :src="value.platformLogo" class="platformLogo" />
       </view>
-      <view v-if="value.aftersaleId">售后编号:{{ value.aftersaleId }}</view>
-      <view v-else>订单编号:{{ value.orderId }}</view>
+      <view v-if="value.aftersaleId" class="order-view">售后编号:{{ value.aftersaleId }}</view>
+      <view v-else class="order-view">订单编号:{{ value.orderId }}</view>
     </view>
     <scroll-view
       ref="scrollView"
@@ -31,12 +31,14 @@
             <!-- 文字信息 -->
             <view class="text-info" :class="item.countClass">
               <view class="product-name">{{ item.title | goodName }}</view>
-              <view v-if="value.aftersaleId" class="meta-info">
-                <view v-if="item.skuPropertiesName" class="spec">颜色分类：{{ item.skuPropertiesName || '' }}</view>
+              <view class="meta-info">
+                <view v-if="item.skuPropertiesName" class="spec"
+                  >{{ item.skuPropertiesName || '' }} x{{ item.num }}</view
+                >
                 <view class="flexRowBetween flex-end">
                   <view class="flexCol">
-                    <text v-if="item.shopOwnerSpuCode" class="after-sale-no"
-                      >商品编码：{{ item.shopOwnerSpuCode || '' }}</text
+                    <text v-if="item.shopOwnerSkuCode" class="after-sale-no"
+                      >商品编码：{{ item.shopOwnerSkuCode || '' }}</text
                     >
                     <text v-if="item.specCode" class="after-sale-no">货品规格编码：{{ item.specCode || '' }}</text>
                     <text v-if="item.specBarcode" class="after-sale-no">规格条码：{{ item.specBarcode || '' }}</text>
@@ -118,7 +120,7 @@ export default {
     },
     scanType: {
       type: String,
-      default: 'shopOwnerSpuCode'
+      default: 'shopOwnerSkuCode'
     },
     scanTypeDesc: {
       type: String,
@@ -250,7 +252,15 @@ export default {
     },
 
     onSetGoodList(list = []) {
+      if (!list.length) {
+        uni.showToast({
+          title: '商品为空',
+          icon: 'none'
+        })
+        return
+      }
       this.goodList = JSON.parse(JSON.stringify(list))
+
       this.goodList.forEach((item, index) => {
         const countClass = this.onCalcSty(item.num, item.returnGoodsNum)
         this.$set(this.goodList[index], 'countClass', countClass)
@@ -323,32 +333,42 @@ export default {
       }
       this.emitStopScan(true)
       try {
+        const that = this
+        const verifyGoodsList = []
+        let returnGoodsNumTotal = 0
+        let defectiveGoodsNumTotal = 0
+        this.goodList.forEach(item => {
+          if (item.returnGoodsNum > 0) {
+            verifyGoodsList.push({
+              verifyGoodsId: item.verifyGoodsId,
+              returnGoodsNum: item.returnGoodsNum || 0,
+              defectiveGoodsNum: item.defectiveGoodsNum || 0
+            })
+          }
+          returnGoodsNumTotal += item.returnGoodsNum
+          defectiveGoodsNumTotal += item.defectiveGoodsNum
+        })
         const params = {
           rsOrderId: this.value.rsOrderId,
-          verifyGoodsList:
-            this.goodList
-              // eslint-disable-next-line array-callback-return
-              .map(item => {
-                if (item.returnGoodsNum > 0) {
-                  return {
-                    verifyGoodsId: item.verifyGoodsId,
-                    returnGoodsNum: item.returnGoodsNum || 0,
-                    defectiveGoodsNum: item.defectiveGoodsNum || 0
-                  }
-                }
-              })
-              .filter(i => i) || []
+          verifyGoodsList
         }
-
+        console.log(params, '参数====')
         const res = await completeVerifyGoodsApi(params)
         if (res && res.status) {
           uni.showToast({
             title: '验收成功',
             icon: 'success'
           })
-          this.emit('success', this.value)
+          const newVal = {
+            ...this.value,
+            aftersaleGoodsList: this.goodList,
+            verifyGoodsStatus: 1,
+            returnGoodsNum: returnGoodsNumTotal,
+            defectiveGoodsNum: defectiveGoodsNumTotal
+          }
+          that.$emit('success', [newVal])
         } else {
-          this.$refs.toast.show(res.message)
+          that.$refs.toast.show(res.message)
         }
       } finally {
         this.emitStopScan(false)
@@ -366,6 +386,7 @@ export default {
     color: #1f2835;
     font-size: 24rpx;
     margin-bottom: 16rpx;
+    white-space: nowrap;
   }
   .platformLogo {
     width: 34rpx;
@@ -374,6 +395,14 @@ export default {
     margin-left: 4rpx;
     position: absolute;
     transform: translate(0, 0rpx);
+  }
+  .order-view {
+    white-space: nowrap;
+    /* 2. 超出容器部分隐藏 */
+    overflow: hidden;
+    /* 3. 超出部分用...代替 */
+    text-overflow: ellipsis;
+    margin-left: 40rpx;
   }
   .flexRowBetween {
     display: flex;
