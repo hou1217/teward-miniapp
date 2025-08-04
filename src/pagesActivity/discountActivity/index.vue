@@ -160,7 +160,7 @@ export default {
     },
     getPropertiesBanner() {
       getPropertiesFromApollo({
-        apolloKey: 'youhui_banner_uniapp_url'
+        apolloKey: 'xcxgateway.youhuiBannerUniappUrl'
       }).then(res => {
         if (res.status) {
           this.bannerUrl = res.result
