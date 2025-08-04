@@ -4,7 +4,7 @@
       <image
         mode="widthFix"
         :show-menu-by-longpress="true"
-        src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/c24ec28154234cd0a499f2e84680baf2.png"
+        :src="bannerUrl || DEFAULT_BANNER"
         class="activity-rule-img"
       />
       <image
@@ -73,7 +73,10 @@ import {
   applyDiscountBillActivityApi,
   cancelDiscountBillActivityApi
 } from '@/api/discountApi'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
+const DEFAULT_BANNER =
+  'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:21f9a9eaf43f4f5f9858b37f32a9379f.png'
 export default {
   components: { orderGuide },
   data() {
@@ -85,8 +88,10 @@ export default {
       icon: '',
       hasPermission: false,
       options: {},
+      DEFAULT_BANNER,
       isShowOrderGuide: false,
-      btnList: [{ text: '我知道了', event: 'confirm' }]
+      btnList: [{ text: '我知道了', event: 'confirm' }],
+      bannerUrl: DEFAULT_BANNER
       // inDiscountBillActivity: false
     }
   },
@@ -103,7 +108,7 @@ export default {
     this.$nextTick(() => {
       this.handleSceneLogic()
     })
-
+    this.getPropertiesBanner()
     this.$handleUserLogin(true).then(res => {
       if (res) {
         if (dto && dto.userDto && dto.userDto.openid) {
@@ -152,6 +157,15 @@ export default {
         getApp().globalData.zcatTrack(`公众号-中通优惠寄次数`, sceneMap[this.currentScene])
       }
       console.log('当前场景:', sceneMap[this.currentScene])
+    },
+    getPropertiesBanner() {
+      getPropertiesFromApollo({
+        apolloKey: 'youhui_banner_uniapp_url'
+      }).then(res => {
+        if (res.status) {
+          this.bannerUrl = res.result
+        }
+      })
     },
     applyDiscountBillActivity() {
       applyDiscountBillActivityApi({
