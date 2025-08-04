@@ -70,7 +70,7 @@
                   <view :class="`platform-logo platform-logo-` + item.eOrderType"></view>
                   <view class="sheet-column-left-name">
                     <view class="name">{{ item.eleAccountName }}-{{ item.eleSiteName }}</view>
-                    <view class="sheet-account">{{ item.eleAccount }} </view>
+                    <view class="sheet-account"> <rich-text :nodes="richTextNodes(item)"></rich-text></view>
                   </view>
                 </view>
                 <view class="sheet-column-right">
@@ -155,6 +155,26 @@ export default {
     this.open()
   },
   methods: {
+    richTextNodes(item) {
+      const text = item.eleAccount
+      let html = ''
+      let lastIndex = 0 // 上次匹配结束的位置
+      const index = text.indexOf(this.account, lastIndex) // 查找关键字的位置
+      if (index !== -1) {
+        // 如果找到关键字
+        if (index > 0) {
+          // 如果关键字前面有内容，先添加这部分内容
+          html = `<span>${text.slice(lastIndex, index)}</span>`
+        }
+        html += `<span style="color: #006AFF">${this.account}</span>` // 添加高亮部分
+        lastIndex = index + this.account.length // 更新查找的起始位置
+      }
+      if (lastIndex < text.length) {
+        // 添加剩余内容
+        html += `<span>${text.slice(lastIndex)}</span>`
+      }
+      return html
+    },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -216,6 +236,7 @@ export default {
           }
         })
         .finally(() => {
+          console.log('sheetList===>', this.sheetList)
           uni.hideLoading({ noConflict: true })
         })
       // setTimeout(() => {

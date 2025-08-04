@@ -65,8 +65,12 @@
                 <view class="customer-column-left">
                   <view class="customer-column-left-name">
                     <view class="customer-detail">
-                      <view class="customer-name">{{ item.smbCustomerName }}</view>
-                      <view class="customer-phone">{{ item.smbCustomerMobile }}</view>
+                      <view class="customer-name">
+                        <rich-text :nodes="richTextNodes(item.smbCustomerName)"></rich-text
+                      ></view>
+                      <view class="customer-phone"
+                        ><rich-text :nodes="richTextNodes(item.smbCustomerMobile)"></rich-text
+                      ></view>
                     </view>
                     <view class="customer-address"
                       >{{ item.smbCustomerProv }}{{ item.smbCustomerCity }}{{ item.smbCustomerDist
@@ -119,7 +123,16 @@ export default {
   data() {
     return {
       pageName: 'selectCustomerPop',
-      customerList: [],
+      customerList: [
+        {
+          smbCustomerName: '王家力',
+          smbCustomerMobile: '13816145949'
+        },
+        {
+          smbCustomerName: '5949',
+          smbCustomerMobile: '13316145949'
+        }
+      ],
       account: '',
       sheetCustomer: '',
       focus: false,
@@ -156,6 +169,26 @@ export default {
     this.open()
   },
   methods: {
+    richTextNodes(item) {
+      const text = item
+      let html = ''
+      let lastIndex = 0 // 上次匹配结束的位置
+      const index = text.indexOf(this.account, lastIndex) // 查找关键字的位置
+      if (index !== -1) {
+        // 如果找到关键字
+        if (index > 0) {
+          // 如果关键字前面有内容，先添加这部分内容
+          html = `<span>${text.slice(lastIndex, index)}</span>`
+        }
+        html += `<span style="color: #006AFF">${this.account}</span>` // 添加高亮部分
+        lastIndex = index + this.account.length // 更新查找的起始位置
+      }
+      if (lastIndex < text.length) {
+        // 添加剩余内容
+        html += `<span>${text.slice(lastIndex)}</span>`
+      }
+      return html
+    },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -359,7 +392,7 @@ export default {
             font-weight: 600;
             color: #1f2835;
           }
-          .customer-mobile {
+          .customer-phone {
             font-size: 28rpx;
             padding-left: 16rpx;
             color: #999da3;
