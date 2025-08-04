@@ -112,25 +112,29 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </view>
-    <view v-if="dataList.length > 0" class="footer">
-      <view v-if="!customerInfo" class="can-download-btn" @tap="downLoad">导出账单</view>
-      <view v-else class="can-not-download-btn">
-        <view class="main-text">导出账单</view>
-        <view class="sub-text">客户维度账单暂不支持导出明细</view>
-      </view>
-    </view>
+    <!--    <view v-if="dataList.length > 0" class="footer">-->
+    <!--      <view v-if="!customerInfo" class="can-download-btn" @tap="downLoad">导出账单</view>-->
+    <!--      <view v-else class="can-not-download-btn">-->
+    <!--        <view class="main-text">导出账单</view>-->
+    <!--        <view class="sub-text">客户维度账单暂不支持导出明细</view>-->
+    <!--      </view>-->
+    <!--    </view>-->
     <select-sheet-pop
       v-if="sheetPopVisible"
       :select-index="sheetPopDefault"
       :search-params="searchParams"
+      :text="sheetSearchText"
       @change="changeSheet"
+      @changeSearchText="changeSheetSearchText"
       @close="closeSheetPop"
     />
     <select-customer-pop
       v-if="customerPopVisible"
       :select-index="customerPopDefault"
       :search-params="searchParams"
+      :text="customerSearchText"
       @change="changeCustomer"
+      @changeSearchText="changeCustomerSearchText"
       @close="closeCustomerPop"
     />
     <view class="tui-dropdownlist" :class="[timePopVisible ? 'tui-dropdownlist-show' : '']">
@@ -194,7 +198,9 @@ export default {
       customerCount: 0,
       sendCount: 0,
       eleCount: 0,
-      searchParams: {}
+      searchParams: {},
+      sheetSearchText: '',
+      customerSearchText: ''
     }
   },
   computed: {
@@ -531,6 +537,10 @@ export default {
         this.refreshOnLoad()
       }
     },
+    changeSheetSearchText(e) {
+      console.log('changeSheetSearchText ===>', e)
+      this.sheetSearchText = e || ''
+    },
     changeSheet(e) {
       this.sheetPopDefault = e.index
       this.customerInfo = null
@@ -549,6 +559,10 @@ export default {
     },
     closeSheetPop() {
       this.sheetPopVisible = false
+    },
+    changeCustomerSearchText(e) {
+      console.log('changeSheetSearchText ===>', e)
+      this.customerSearchText = e || ''
     },
     changeCustomer(e) {
       this.customerPopDefault = e.index
@@ -688,7 +702,7 @@ export default {
       border-radius: 20rpx;
       background: #ffffff;
       .scroll-wrap {
-        height: calc(100vh - 720rpx);
+        height: calc(100vh - 600rpx);
       }
       .table-header {
         display: flex;

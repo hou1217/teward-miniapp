@@ -104,6 +104,10 @@ export default {
       default: () => {
         return {}
       }
+    },
+    text: {
+      type: String,
+      default: ''
     }
   },
   data() {
@@ -162,6 +166,7 @@ export default {
     },
     getDataList() {
       uni.showLoading()
+      this.$emit('changeSearchText', this.account)
       pageScalperCustomerApi({
         pageSize: this.pageSize,
         current: this.pageNum,
@@ -221,6 +226,7 @@ export default {
     open() {
       console.log('open=======')
       this.$nextTick(() => {
+        this.account = this.text
         this.$refs.sheetCustomer.open()
         this.getDataList()
       })
