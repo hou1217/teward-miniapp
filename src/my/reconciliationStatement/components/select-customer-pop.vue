@@ -23,6 +23,12 @@
             @focus="searchFocus"
             @blur="searchBlur"
           />
+          <image
+            v-if="account"
+            class="clear-icon"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5ba793d2efae473ea5f162da968e311a.png"
+            @tap.prevent.stop="clearSearchText"
+          />
           <view v-if="account || focus" class="search-btn" @tap="onSearchCustomer">搜索</view>
         </view>
         <mescroll-uni
@@ -164,6 +170,11 @@ export default {
     downCallback() {
       this.mescroll.resetUpScroll()
     },
+    clearSearchText() {
+      this.account = ''
+      this.pageNum = 1
+      this.getDataList()
+    },
     getDataList() {
       uni.showLoading()
       this.$emit('changeSearchText', this.account)
@@ -251,6 +262,13 @@ export default {
   display: flex;
   align-items: center;
   border-bottom: 1rpx solid #f5f5f6;
+  .clear-icon {
+    position: absolute;
+    right: 130rpx;
+    width: 32rpx;
+    height: 32rpx;
+    z-index: 100;
+  }
   .query-input {
     border-radius: 44rpx;
     background: #f2f3f5;
