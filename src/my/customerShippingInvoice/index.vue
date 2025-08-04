@@ -31,7 +31,10 @@
         v-for="item in btnList"
         :key="item.type"
         class="select-col"
-        :class="selectType === item.type ? 'active' : ''"
+        :class="[
+          selectType === item.type ? 'active' : '',
+          selectType === item.type && item.type === 4 ? 'time-range' : ''
+        ]"
         @click="onChangeTab(item)"
         >{{ item.label }}</view
       >
@@ -572,12 +575,14 @@ export default {
       this.getDataList()
     },
     reset() {
+      this.btnList[3].label = '自定义'
       this.showCalendar = false
       this.selectType = 1
       this.getDataList()
     },
     refreshFilterTime() {
       console.log(this.rangeValue)
+      this.btnList[3].label = `${this.rangeValue[0]}~${this.rangeValue[1]}`
       this.showCalendar = false
       this.getDataList()
     },
@@ -587,11 +592,14 @@ export default {
       const month = new Date().getMonth()
       console.log(new Date().getDate())
       this.rangeValue = [`${year}-${month + 1}-01`, `${year}-${month + 1}-${new Date().getDate()}`]
+      this.btnList[3].label = `${year}-${month + 1}-01~${year}-${month + 1}-${new Date().getDate()}`
     },
     onChangeTab(item) {
-      if (this.selectType === item.type) return
       if (item.type !== 4) {
+        if (this.selectType === item.type) return
         this.showCalendar = false
+        this.btnList[3].label = '自定义'
+        this.getDataList()
         //
       } else {
         if (!this.rangeValue || this.rangeValue.length === 0) {
@@ -812,6 +820,9 @@ export default {
         border: 1rpx solid #006aff;
         background: #e6f0ff;
         color: #006aff;
+      }
+      &.time-range {
+        font-size: 20rpx;
       }
     }
   }
