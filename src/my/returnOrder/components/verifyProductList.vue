@@ -62,7 +62,7 @@
             <view class="flexRowBetween">
               <text class="input-txt">次品数量</text
               ><number-counter
-                :max="value.defectiveGoodsNum || 100"
+                :max="value.defectiveGoodsLimit || 100"
                 :value="item.defectiveGoodsNum"
                 @change="val => onDefNumChange(val, index)"
               ></number-counter>

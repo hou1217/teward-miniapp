@@ -210,8 +210,8 @@ export default {
     width: 112rpx;
     height: 112rpx;
     position: absolute;
-    top: 16rpx;
-    right: 24rpx;
+    top: 40rpx;
+    right: 42rpx;
   }
 
   .card-header {

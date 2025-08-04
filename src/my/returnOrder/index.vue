@@ -286,6 +286,24 @@ const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
 const TIP = '扫描运单号识别到商品后系\n统自动跳转至商品验货界面'
 
 export default {
+  onBackPress(options) {
+    // options.from 可区分返回来源：'backbutton' 是物理返回键，'navigateBack' 是导航栏返回
+   
+      uni.showModal({
+        title: '提示',
+        content: '确定要返回吗？',
+        success: (res) => {
+          if (res.confirm) {
+            // 确认返回，调用导航返回方法
+            uni.navigateBack();
+          }
+          // 取消返回则不做操作
+        }
+      });
+      // 返回 true 表示拦截默认返回行为
+      return true;
+    
+  },
   components: {
     FailedList,
     AgreeRefund,
@@ -467,7 +485,7 @@ export default {
       deep: true
     }
   },
- 
+  
   mounted() {
     // this.initCamera()
     const scanType = uni.getStorageSync('scanType') || 'shopOwnerSkuCode'
@@ -484,7 +502,11 @@ export default {
     const query = options || {}
     this.qrUrl = query.q
     this.getProperties()
-    
+    this.handleBackEvent()
+  },
+  onUnload() {
+    // 关闭拦截（可选）
+    wx.disableAlertBeforeUnload();
   },
   async onShow() {
     // 检查相机权限
@@ -512,25 +534,29 @@ export default {
   onHide() {
     // this.saveData()
   },
-  onUnload() {
-    // 页面卸载时清空数据
-    this.destoryList()
-    console.log('页面卸载，已清空数据')
-  },
+ 
   methods: {
     error(err) {
       console.log('相机调用失败', err)
     },
-   handelTouch() {
-    this.tipVisible = true
-    if (this.timer) {
-      clearTimeout(this.timer)
-    }
-    this.timer = setTimeout(() => {
-      this.tipVisible = false
-    }, 2000)
-    
-   },
+    handelTouch() {
+      this.tipVisible = true
+      if (this.timer) {
+        clearTimeout(this.timer)
+      }
+      this.timer = setTimeout(() => {
+        this.tipVisible = false
+      }, 2000)
+      
+    },
+    handleBackEvent() {
+      wx.enableAlertBeforeUnload({
+        message: '返回后将清空已扫描列表，确认返回吗？',
+        success: () => {
+          console.log('开启成功');
+        }
+      });
+    },
     onSwitchChange(e) {
       const checked = e?.detail.value
       this.goodCheckSwitch = checked
