@@ -614,6 +614,7 @@ export default {
     // 自动验货开关打开
     onAutoCHeckGoods(list = []) {
       // 找第一条未审核
+      if (list.length) list = list.reverse()
       const curOrder = list.find(item => !item.verifyGoodsStatus&&(!!item.aftersaleId || !!item.orderId))
       if (!curOrder) return
       curOrder.platformLogo = curOrder.platformId ? this.PLATFORM_LOGO_OPTIONS[curOrder.platformId] : null
@@ -635,11 +636,11 @@ export default {
       }
     },
     async queryData(code) {
-      const res = await this.saveOrder(code)
-     // res = this.RESULT_MOCK
+     const res = await this.saveOrder(code)
+    // const res = this.RESULT_MOCK
       console.log('退货单号', code, '接口saveOrderApi==》', res)
       if (res && res.status) {
-        const list = res.result && res.result.length > 0 ? res.result : null
+        const list = res.result && res.result.length > 0 ? res.result.reverse() : null
         console.log(list, 'data=========')
         let isExist = false
         let isNew = false
