@@ -51,10 +51,10 @@
           <view class="customer-text">全部客户</view>
         </view>
         <view v-if="sheetInfo && !customerInfo" class="customer-info">
-          <view class="platform-logo platform-logo-2"></view>
+          <view :class="`platform-logo platform-logo-` + sheetInfo.eOrderType"></view>
           <view class="customer-text">
-            <view class="sheet-name">一江春水名称-松江二部网点</view>
-            <view class="sheet-account">ZTO-8201691458630004 </view>
+            <view class="sheet-name">{{ sheetInfo.eleAccountName }}-{{ sheetInfo.eleSiteName }}</view>
+            <view class="sheet-account">{{ sheetInfo.eleAccount }} </view>
           </view>
         </view>
         <view v-if="customerInfo" class="customer-info">
@@ -78,8 +78,12 @@
             <view class="number-total-number">{{ sendCount }}</view>
             <view class="number-total-text">发货量</view>
           </view>
-          <view v-if="!(!sheetInfo && customerInfo)" class="line"></view>
-          <view v-if="!(!sheetInfo && customerInfo)" class="number-total-col">
+          <view v-if="sheetInfo || !customerInfo" class="line"></view>
+          <view v-if="sheetInfo && customerInfo" class="number-total-col">
+            <view class="number-total-number">{{ eleCount }}</view>
+            <view class="number-total-text">发货电子面单</view>
+          </view>
+          <view v-else-if="sheetInfo || !customerInfo" class="number-total-col">
             <view class="number-total-number">{{ customerCount }}</view>
             <view class="number-total-text">客户数量</view>
           </view>
@@ -189,6 +193,7 @@ export default {
       oneceTimeHandler: null,
       customerCount: 0,
       sendCount: 0,
+      eleCount: 0,
       searchParams: {}
     }
   },
@@ -305,6 +310,7 @@ export default {
         if (res.status) {
           this.sendCount = res.result.sendCount
           this.customerCount = res.result.customerCount
+          this.eleCount = res.result.eleCount
         } else {
           uni.showToast({
             title: res.message,

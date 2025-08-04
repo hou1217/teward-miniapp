@@ -61,7 +61,7 @@
             <view v-for="(item, index) in sheetList" :key="index" class="item">
               <view class="sheet-column" @tap="radioChange(index, item)">
                 <view class="sheet-column-left">
-                  <view class="platform-logo platform-logo-2"></view>
+                  <view :class="`platform-logo platform-logo-` + item.eOrderType"></view>
                   <view class="sheet-column-left-name">
                     <view class="name">{{ item.eleAccountName }}-{{ item.eleSiteName }}</view>
                     <view class="sheet-account">{{ item.eleAccount }} </view>
