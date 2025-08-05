@@ -274,8 +274,7 @@ export default {
       var data = options.target.dataset.text // 上方data-id=shareBtn设置的值
       // 此处可以修改 shareObj 中的内容
       shareObj.title = `运单号：${data.billCode || ''} 收件人[${this.maskedName(data.receiveName)}]`
-      shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode || ''}&expressNo=${data.expressNo ||
-        ''}&phone=${data.receiveMobile || ''}`
+      shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode || ''}&phone=${data.receiveMobile || ''}`
     } else {
       shareObj.path = '/foreignModule/logisticsMonitor/logisticsMonitor'
     }
