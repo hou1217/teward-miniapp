@@ -408,7 +408,7 @@ export default {
       // 是否小微商用户
       if (this.scalperInfo.isScalperSmbCustomer) list.push(normal.logisticsMonitor)
       // 是否黄牛
-      if (this.scalperInfo.isScalperCustomer) list.push( normal.kehufahuozhangdan)
+      if (this.scalperInfo.isScalperCustomer) list.push(normal.kehufahuozhangdan)
       return list
     },
     excusiveList() {

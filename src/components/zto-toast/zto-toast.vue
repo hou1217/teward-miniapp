@@ -1,5 +1,5 @@
 <template>
-  <view class="zto-context-toast" v-if="isShow">
+  <view v-if="isShow" class="zto-context-toast">
     <text class="tip">{{ toastInfo.message }}</text>
   </view>
 </template>
@@ -17,26 +17,26 @@ export default {
     }
   },
   methods: {
-    /***
+    /** *
      * message: 提示文案
      * duration: 展示时间
      */
     open(data) {
       this.isShow = true
-      let obj = {duration: 2000, message: ''}
+      let obj = { duration: 2000, message: '' }
       const isString = typeof data === 'string'
       console.log('isString', isString)
       console.log('data', data)
-      if(isString){
+      if (isString) {
         obj.message = data
       } else {
         obj = { ...obj, ...data }
       }
       console.log('obj', obj)
       this.toastInfo = obj
-      setTimeout(() =>{
+      setTimeout(() => {
         this.isShow = false
-      },obj.duration)
+      }, obj.duration)
     }
   }
 }
