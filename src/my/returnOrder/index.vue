@@ -1084,14 +1084,6 @@ export default {
     validateGood(code) {
       if (!code.trim('')) {
          uni.showToast({
-          title: `内容不能为空`,
-          icon: 'none'
-        })
-        return
-      }
-      const newCode = filterEmoji(code)
-      if (code.length !== newCode.length) {
-        uni.showToast({
           title: `未匹配到商品，请核对编码是否正确`,
           icon: 'none'
         })
