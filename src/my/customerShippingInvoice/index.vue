@@ -96,8 +96,8 @@
             class="items_sub_list"
           >
             <view
-              v-if="index2 <= 2 || (item.isClick && index2 > 2)"
               v-for="(item2, index2) in item.scalperEleAccountCustomerStatList"
+              v-if="index2 <= 2 || (item.isClick && index2 > 2)"
               :key="index2"
               class="items_sub_list_col"
               @tap.prevent.stop="onClickCustomerBill(item, item2)"
