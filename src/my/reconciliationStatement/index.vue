@@ -118,7 +118,7 @@
     <!--    </view>-->
     <select-sheet-pop
       v-if="sheetPopVisible"
-      :select-index="sheetPopDefault"
+      :select-default="sheetPopDefault"
       :search-params="searchParams"
       :text="sheetSearchText"
       @change="changeSheet"
@@ -127,7 +127,7 @@
     />
     <select-customer-pop
       v-if="customerPopVisible"
-      :select-index="customerPopDefault"
+      :select-default="customerPopDefault"
       :search-params="searchParams"
       :text="customerSearchText"
       @change="changeCustomer"
@@ -183,7 +183,7 @@ export default {
       customerInfo: null,
       dataList: [],
       sheetPopVisible: false,
-      sheetPopDefault: 9999,
+      sheetPopDefault: null,
       customerPopVisible: false,
       customerPopDefault: 9999,
       selectTab: '',
@@ -245,13 +245,13 @@ export default {
         this.sheetInfo = JSON.parse(decodeURIComponent(options.sheet))
         console.log(' this.sheetInfo===>', this.sheetInfo)
         this.sheetText = `${this.sheetInfo.eleAccountName}-${this.sheetInfo.eleSiteName}`
-        this.sheetPopDefault = `${this.sheetInfo.eleAccount}-${this.sheetInfo.eleSiteCode}-${this.sheetInfo.platformId}`
+        this.sheetPopDefault = this.sheetInfo
       }
       if (options.customer) {
         this.customerInfo = JSON.parse(decodeURIComponent(options.customer))
         console.log(' this.customerInfo===>', this.customerInfo)
         this.customerText = `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
-        this.customerPopDefault = `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
+        this.customerPopDefault = this.customerInfo
       }
     }
     const res = await this.$handleUserLogin()
@@ -541,16 +541,16 @@ export default {
       this.sheetSearchText = e || ''
     },
     changeSheet(e) {
-      this.sheetPopDefault = e.index
+      this.sheetPopDefault = e
       this.customerInfo = null
       this.customerText = '全部客户'
-      this.customerPopDefault = 9999
-      if (e.index === 9999) {
+      this.customerPopDefault = null
+      if (!e) {
         this.sheetText = '全部面单'
         this.sheetInfo = null
       } else {
-        this.sheetText = `${e.item.shopName}-${e.item.siteName}`
-        this.sheetInfo = e.item
+        this.sheetText = `${e.shopName}-${e.siteName}`
+        this.sheetInfo = e
       }
       this.selectTab = 2
       this.sheetPopVisible = false
@@ -564,14 +564,14 @@ export default {
       this.customerSearchText = e || ''
     },
     changeCustomer(e) {
-      this.customerPopDefault = e.index
+      this.customerPopDefault = e
       console.log('changeCustomer===>', e)
-      if (e.index === 9999) {
+      if (!e) {
         this.customerText = '全部客户'
         this.customerInfo = null
       } else {
-        this.customerText = `${e.item.smbCustomerName}-${e.item.smbCustomerMobile}`
-        this.customerInfo = e.item
+        this.customerText = `${e.smbCustomerName}-${e.smbCustomerMobile}`
+        this.customerInfo = e
       }
       this.selectTab = 3
       this.customerPopVisible = false

@@ -19,7 +19,8 @@
             :focus="focus"
             type="text"
             class="query-input"
-            placeholder="请输入客户名称/手机号后四位"
+            maxlength="4"
+            placeholder="请输入手机号后四位"
             @focus="searchFocus"
             @blur="searchBlur"
           />
@@ -47,13 +48,13 @@
         >
           <view v-if="customerList.length > 0" class="customer-list">
             <view class="item">
-              <view class="customer-column" @tap="radioChange(9999, '')">
+              <view class="customer-column" @tap="radioChange(9999, null)">
                 <view class="customer-column-left">
                   <view class="all-customer">全部客户</view>
                 </view>
                 <view class="customer-column-right">
                   <image
-                    v-if="selectIndex === 9999"
+                    v-if="!selectDefault.key"
                     class="check-icon"
                     src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
                   />
@@ -65,9 +66,7 @@
                 <view class="customer-column-left">
                   <view class="customer-column-left-name">
                     <view class="customer-detail">
-                      <view class="customer-name">
-                        <rich-text :nodes="richTextNodes(item.smbCustomerName)"></rich-text
-                      ></view>
+                      <view class="customer-name"> {{ item.smbCustomerName }}</view>
                       <view class="customer-phone"
                         ><rich-text :nodes="richTextNodes(item.smbCustomerMobile)"></rich-text
                       ></view>
@@ -80,7 +79,7 @@
                 </view>
                 <view class="customer-column-right">
                   <image
-                    v-if="item.key === selectIndex"
+                    v-if="item.key === selectDefault.key"
                     class="check-icon"
                     src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
                   />
@@ -105,9 +104,11 @@ export default {
       type: String,
       default: ''
     },
-    selectIndex: {
-      type: [Number, String],
-      default: 9999
+    selectDefault: {
+      type: Object,
+      default: () => {
+        return {}
+      }
     },
     searchParams: {
       type: Object,
@@ -217,15 +218,20 @@ export default {
             let content = this.listData
             if (this.pageNum === 1) {
               content = []
+              if (this.selectDefault && this.selectDefault.key) {
+                content.push(this.selectDefault)
+              }
             }
             let list = res.result.list || []
             this.total = res.result.total
-            list = list.map(item => {
-              return {
-                ...item,
-                key: `${item.smbCustomerName}-${item.smbCustomerMobile}`
-              }
-            })
+            list = list
+              .map(item => {
+                return {
+                  ...item,
+                  key: `${item.smbCustomerName}-${item.smbCustomerMobile}`
+                }
+              })
+              .filter(i => i.key !== this.selectDefault?.key)
             content = content.concat(list)
             setTimeout(() => {
               this.customerList = content
@@ -272,7 +278,7 @@ export default {
       })
     },
     radioChange(key, item) {
-      this.$emit('change', { index: key, item })
+      this.$emit('change', item)
       this.close()
     }
   }

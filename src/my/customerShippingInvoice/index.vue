@@ -57,7 +57,7 @@
         <view v-for="(item, index) in listData" :key="index" class="items_card">
           <view class="items_header">
             <view class="item_header_left">
-              <view class="platform-logo platform-logo-2"></view>
+              <view :class="`platform-logo platform-logo-` + item.eOrderType"></view>
               <view class="sheet_info">
                 <view class="sheet_name">{{ item.eleAccountName }}-{{ item.eleSiteName }}</view>
                 <view class="sheet_account">{{ item.eleAccount }} </view>
@@ -87,13 +87,16 @@
           </view>
           <view
             :class="
-              item.scalperEleAccountCustomerStatList && item.scalperEleAccountCustomerStatList.length > 0
+              item.scalperEleAccountCustomerStatList &&
+              item.scalperEleAccountCustomerStatList.length > 0 &&
+              item.scalperEleAccountCustomerStatList.length < item.scalperEleAccountCustomerCount
                 ? ''
                 : 'no-sub'
             "
             class="items_sub_list"
           >
             <view
+              v-if="index2 <= 2 || (item.isClick && index2 > 2)"
               v-for="(item2, index2) in item.scalperEleAccountCustomerStatList"
               :key="index2"
               class="items_sub_list_col"
@@ -123,59 +126,12 @@
                 />
               </view>
             </view>
-            <!--            <view class="items_sub_list_col">-->
-            <!--              <view class="items_sub_list_col_left">-->
-            <!--                <image-->
-            <!--                  class="send-icon"-->
-            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
-            <!--                />-->
-            <!--                <view class="sub_list_info">-->
-            <!--                  <view class="person_info">-->
-            <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
-            <!--                  >-->
-            <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
-            <!--                </view>-->
-            <!--              </view>-->
-            <!--              <view class="items_sub_list_col_right">-->
-            <!--                <view class="send_info">-->
-            <!--                  <view class="number">1000</view>-->
-            <!--                  <view class="send_text">发货量</view>-->
-            <!--                </view>-->
-            <!--                <image-->
-            <!--                  class="gray-right-icon"-->
-            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
-            <!--                />-->
-            <!--              </view>-->
-            <!--            </view>-->
-            <!--            <view class="items_sub_list_col">-->
-            <!--              <view class="items_sub_list_col_left">-->
-            <!--                <image-->
-            <!--                  class="send-icon"-->
-            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
-            <!--                />-->
-            <!--                <view class="sub_list_info">-->
-            <!--                  <view class="person_info">-->
-            <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
-            <!--                  >-->
-            <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
-            <!--                </view>-->
-            <!--              </view>-->
-            <!--              <view class="items_sub_list_col_right">-->
-            <!--                <view class="send_info">-->
-            <!--                  <view class="number">1000</view>-->
-            <!--                  <view class="send_text">发货量</view>-->
-            <!--                </view>-->
-            <!--                <image-->
-            <!--                  class="gray-right-icon"-->
-            <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
-            <!--                />-->
-            <!--              </view>-->
-            <!--            </view>-->
             <view
               v-if="
                 item.scalperEleAccountCustomerStatList &&
                   item.scalperEleAccountCustomerStatList.length > 0 &&
-                  item.scalperEleAccountCustomerStatList.length < item.scalperEleAccountCustomerCount
+                  (item.scalperEleAccountCustomerStatList.length < item.scalperEleAccountCustomerCount ||
+                    (!item.isClick && item.scalperEleAccountCustomerStatList.length > 3))
               "
               class="more-btn"
               @tap.prevent.stop="onMore(item)"
@@ -191,112 +147,6 @@
             </view>
           </view>
         </view>
-        <!--        <view class="items_card">-->
-        <!--          <view class="items_header">-->
-        <!--            <view class="item_header_left">-->
-        <!--              <view class="platform-logo platform-logo-2"></view>-->
-        <!--              <view class="sheet_info">-->
-        <!--                <view class="sheet_name">电子面单名称-网点名称</view>-->
-        <!--                <view class="sheet_account">ZTO-8201691458630004 </view>-->
-        <!--              </view>-->
-        <!--            </view>-->
-        <!--            <view class="item_header_right">-->
-        <!--              <view class="text-btn">查看账单</view>-->
-        <!--              <image-->
-        <!--                class="blue-right-icon"-->
-        <!--                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/blue-right-arrow-2.png"-->
-        <!--              />-->
-        <!--            </view>-->
-        <!--          </view>-->
-        <!--          <view class="items_number_info">-->
-        <!--            <view class="items_number_info_col">-->
-        <!--              <view class="items_number_info_num">10,000</view>-->
-        <!--              <view class="items_number_info_text">面单余额</view>-->
-        <!--            </view>-->
-        <!--            <view class="items_number_info_col">-->
-        <!--              <view class="items_number_info_num">10,000</view>-->
-        <!--              <view class="items_number_info_text">客户数量</view>-->
-        <!--            </view>-->
-        <!--            <view class="items_number_info_col">-->
-        <!--              <view class="items_number_info_num">10,000</view>-->
-        <!--              <view class="items_number_info_text">发货量</view>-->
-        <!--            </view>-->
-        <!--          </view>-->
-        <!--          <view class="items_sub_list no-sub">-->
-        <!--            <view class="items_sub_list_col">-->
-        <!--              <view class="items_sub_list_col_left">-->
-        <!--                <image-->
-        <!--                  class="send-icon"-->
-        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
-        <!--                />-->
-        <!--                <view class="sub_list_info">-->
-        <!--                  <view class="person_info">-->
-        <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
-        <!--                  >-->
-        <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
-        <!--                </view>-->
-        <!--              </view>-->
-        <!--              <view class="items_sub_list_col_right">-->
-        <!--                <view class="send_info">-->
-        <!--                  <view class="number">1000</view>-->
-        <!--                  <view class="send_text">发货量</view>-->
-        <!--                </view>-->
-        <!--                <image-->
-        <!--                  class="gray-right-icon"-->
-        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
-        <!--                />-->
-        <!--              </view>-->
-        <!--            </view>-->
-        <!--            <view class="items_sub_list_col">-->
-        <!--              <view class="items_sub_list_col_left">-->
-        <!--                <image-->
-        <!--                  class="send-icon"-->
-        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
-        <!--                />-->
-        <!--                <view class="sub_list_info">-->
-        <!--                  <view class="person_info">-->
-        <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
-        <!--                  >-->
-        <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
-        <!--                </view>-->
-        <!--              </view>-->
-        <!--              <view class="items_sub_list_col_right">-->
-        <!--                <view class="send_info">-->
-        <!--                  <view class="number">1000</view>-->
-        <!--                  <view class="send_text">发货量</view>-->
-        <!--                </view>-->
-        <!--                <image-->
-        <!--                  class="gray-right-icon"-->
-        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
-        <!--                />-->
-        <!--              </view>-->
-        <!--            </view>-->
-        <!--            <view class="items_sub_list_col">-->
-        <!--              <view class="items_sub_list_col_left">-->
-        <!--                <image-->
-        <!--                  class="send-icon"-->
-        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"-->
-        <!--                />-->
-        <!--                <view class="sub_list_info">-->
-        <!--                  <view class="person_info">-->
-        <!--                    <view class="name">刘媛媛</view><view class="mobile">188****6378</view></view-->
-        <!--                  >-->
-        <!--                  <view class="address">绿地大道花溪公园1234号</view>-->
-        <!--                </view>-->
-        <!--              </view>-->
-        <!--              <view class="items_sub_list_col_right">-->
-        <!--                <view class="send_info">-->
-        <!--                  <view class="number">1000</view>-->
-        <!--                  <view class="send_text">发货量</view>-->
-        <!--                </view>-->
-        <!--                <image-->
-        <!--                  class="gray-right-icon"-->
-        <!--                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-right-arrow-2.png"-->
-        <!--                />-->
-        <!--              </view>-->
-        <!--            </view>-->
-        <!--          </view>-->
-        <!--        </view>-->
       </view>
       <view v-else class="tab_list">
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
@@ -359,7 +209,9 @@ export default {
         auto: false
       },
       isBottom: 20,
-      isLoading: false
+      isLoading: false,
+      pageSize: 5,
+      pageNum: 1
     }
   },
   computed: {
@@ -402,6 +254,14 @@ export default {
   },
   methods: {
     onMore(item) {
+      if (!item.isClick) {
+        this.$nextTick(() => {
+          item.isClick = true
+          console.log('onMore ===>', item, this.listData)
+        })
+        return
+      }
+      console.log('onMore isLoading===>')
       this.isLoading = true
       const params = this.getParams()
       item.pageNum++
@@ -538,6 +398,7 @@ export default {
             list = list.map(item => {
               return {
                 ...item,
+                isClick: false,
                 pageSize: 10,
                 pageNum: 1
               }
@@ -645,7 +506,7 @@ export default {
           }
         }
         .items_sub_list_col {
-          padding: 30rpx 24rpx;
+          padding: 30rpx 24rpx 30rpx 0;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -657,6 +518,7 @@ export default {
             align-items: center;
             .send_info {
               padding-right: 13rpx;
+              text-align: right;
               .number {
                 font-size: 32rpx;
                 font-weight: 500;
@@ -678,11 +540,10 @@ export default {
             display: flex;
             align-items: center;
             .send-icon {
-              width: 38rpx;
-              height: 38rpx;
+              width: 60rpx;
+              height: 60rpx;
             }
             .sub_list_info {
-              padding-left: 20rpx;
               .address {
                 padding-top: 8rpx;
                 font-size: 24rpx;
@@ -758,6 +619,10 @@ export default {
               font-size: 32rpx;
               font-weight: 500;
               color: #1f2835;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              max-width: 430rpx;
             }
             .sheet_account {
               font-size: 24rpx;

@@ -47,7 +47,7 @@
         >
           <view v-if="sheetList.length > 0" class="sheet-list">
             <view class="item">
-              <view class="sheet-column" @tap="radioChange(9999, '')">
+              <view class="sheet-column" @tap="radioChange(9999, null)">
                 <view class="sheet-column-left">
                   <image
                     class="all-sheet-icon"
@@ -100,9 +100,11 @@ export default {
       type: String,
       default: ''
     },
-    selectIndex: {
-      type: [Number, String],
-      default: 9999
+    selectDefault: {
+      type: Object,
+      default: () => {
+        return {}
+      }
     },
     searchParams: {
       type: Object,
@@ -210,15 +212,20 @@ export default {
             let content = this.sheetList
             if (this.pageNum === 1) {
               content = []
+              if (this.selectDefault && this.selectDefault.key) {
+                content.push(this.selectDefault)
+              }
             }
             let list = res.result.list || []
             this.total = res.result.total
-            list = list.map(item => {
-              return {
-                ...item,
-                key: `${item.eleAccount}-${item.eleSiteCode}-${item.platformId}`
-              }
-            })
+            list = list
+              .map(item => {
+                return {
+                  ...item,
+                  key: `${item.eleAccount}-${item.eleSiteCode}-${item.platformId}`
+                }
+              })
+              .filter(i => i.key !== this.selectDefault?.key)
             content = content.concat(list)
             setTimeout(() => {
               this.sheetList = content
@@ -271,7 +278,7 @@ export default {
       })
     },
     radioChange(index, item) {
-      this.$emit('change', { index, item })
+      this.$emit('change', item)
       this.close()
     }
   }
