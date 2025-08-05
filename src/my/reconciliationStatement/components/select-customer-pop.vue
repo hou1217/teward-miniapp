@@ -61,7 +61,7 @@
               </view>
             </view>
             <view v-for="(item, index) in customerList" :key="index" class="item">
-              <view class="customer-column" @tap="radioChange(item)">
+              <view class="customer-column" @tap="radioChange(item.key, item)">
                 <view class="customer-column-left">
                   <view class="customer-column-left-name">
                     <view class="customer-detail">
@@ -123,16 +123,7 @@ export default {
   data() {
     return {
       pageName: 'selectCustomerPop',
-      customerList: [
-        {
-          smbCustomerName: '王家力',
-          smbCustomerMobile: '13816145949'
-        },
-        {
-          smbCustomerName: '5949',
-          smbCustomerMobile: '13316145949'
-        }
-      ],
+      customerList: [],
       account: '',
       sheetCustomer: '',
       focus: false,
@@ -280,8 +271,8 @@ export default {
         this.$emit('close')
       })
     },
-    radioChange(item) {
-      this.$emit('change', { index: item.key, item })
+    radioChange(key, item) {
+      this.$emit('change', { index: key, item })
       this.close()
     }
   }

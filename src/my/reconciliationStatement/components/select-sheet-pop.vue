@@ -259,6 +259,7 @@ export default {
     open() {
       console.log('open=======')
       this.$nextTick(() => {
+        this.pageNum = 1
         this.account = this.text
         this.$refs.selectSheet.open()
         this.getDataList()

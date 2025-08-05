@@ -67,10 +67,7 @@
               <view class="customer-name">{{ customerInfo.smbCustomerName }}</view>
               <view class="customer-mobile">{{ customerInfo.smbCustomerMobile }}</view>
             </view>
-            <view class="address"
-              >{{ customerInfo.smbCustomerProv }}{{ customerInfo.smbCustomerCity }}{{ customerInfo.smbCustomerDist
-              }}{{ customerInfo.smbCustomerAddress }}</view
-            >
+            <view class="address">{{ customerInfo.smbCustomerAddress }}</view>
           </view>
         </view>
         <view class="number-total-wrap">
@@ -236,20 +233,23 @@ export default {
   },
   async onLoad(options) {
     if (options) {
+      console.log(' options===>', options)
       if (options.timeType) {
-        this.timeType = options.timeType
+        this.timeType = JSON.parse(options.timeType)
         this.timeText = this.getTimeLabel()
         if (options.timeType === 4) {
           this.rangeValue = JSON.parse(options.timeRange)
         }
       }
       if (options.sheet) {
-        this.sheetInfo = decodeURIComponent(JSON.parse(options.sheet))
+        this.sheetInfo = JSON.parse(decodeURIComponent(options.sheet))
+        console.log(' this.sheetInfo===>', this.sheetInfo)
         this.sheetText = `${this.sheetInfo.eleAccountName}-${this.sheetInfo.eleSiteName}`
         this.sheetPopDefault = `${this.sheetInfo.eleAccount}-${this.sheetInfo.eleSiteCode}-${this.sheetInfo.platformId}`
       }
       if (options.customer) {
-        this.customerInfo = decodeURIComponent(JSON.parse(options.customer))
+        this.customerInfo = JSON.parse(decodeURIComponent(options.customer))
+        console.log(' this.customerInfo===>', this.customerInfo)
         this.customerText = `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
         this.customerPopDefault = `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
       }
@@ -565,6 +565,7 @@ export default {
     },
     changeCustomer(e) {
       this.customerPopDefault = e.index
+      console.log('changeCustomer===>', e)
       if (e.index === 9999) {
         this.customerText = '全部客户'
         this.customerInfo = null

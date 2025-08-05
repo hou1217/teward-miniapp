@@ -59,7 +59,7 @@
             <view class="item_header_left">
               <view class="platform-logo platform-logo-2"></view>
               <view class="sheet_info">
-                <view class="sheet_name">{{ item.eleAccountName }}-{{ item.eleSiteName }</view>
+                <view class="sheet_name">{{ item.eleAccountName }}-{{ item.eleSiteName }}</view>
                 <view class="sheet_account">{{ item.eleAccount }} </view>
               </view>
             </view>
@@ -545,7 +545,8 @@ export default {
             this.total = res.total
             content = content.concat(list)
             setTimeout(() => {
-              this.customerList = content
+              this.listData = content
+              console.log('')
               this.mescroll.endByPage(this.listData.length, this.total)
             }, 500)
           } else {
