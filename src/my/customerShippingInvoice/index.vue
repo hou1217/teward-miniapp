@@ -495,7 +495,6 @@ export default {
           display: flex;
           align-items: center;
           justify-content: center;
-          padding-bottom: 20rpx;
           .more-btn-text {
             font-size: 26rpx;
             color: #999da3;
