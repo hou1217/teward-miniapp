@@ -408,7 +408,7 @@ export default {
       // 是否小微商用户
       if (this.scalperInfo.isScalperSmbCustomer) list.push(normal.logisticsMonitor)
       // 是否黄牛
-      if (this.scalperInfo.isScalperCustomer) list.push( normal.kehufahuozhangdan)
+      if (this.scalperInfo.isScalperCustomer) list.push(normal.kehufahuozhangdan)
       return list
     },
     excusiveList() {
@@ -444,8 +444,6 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    console.log('----options:', options, queryHaoKuaiActApi)
-    console.log('onLoad===>1')
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -454,7 +452,6 @@ export default {
    * 生命周期函数--监听页面显示
    */
   async onShow() {
-    console.log('onLoad===>2')
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
