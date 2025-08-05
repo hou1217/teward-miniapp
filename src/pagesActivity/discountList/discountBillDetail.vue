@@ -63,7 +63,10 @@
       <view class="item-view">
         <view class="label">结算报价：</view>
         <span class="value"
-          >首重{{ billData.firstSettlementQuote || '--' }}元/kg, 续重{{ billData.nextSettlementQuote || '--' }}元</span
+          >首重{{ billData.firstSettlementQuote || '--' }}元/kg, 续重{{ billData.nextSettlementQuote || '--' }}元<span
+            v-if="billData.nextContinuedUnit"
+            >/{{ billData.nextContinuedUnit }}kg</span
+          ></span
         >
         <image
           src="https://fscdn.zto.com/fs41/M0B/D9/A4/CgRRbWbX_G-ANtqQAAADvfDZrgM053.png"
