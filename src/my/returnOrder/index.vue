@@ -496,7 +496,7 @@ export default {
   },
   onUnload() {
     // 关闭拦截（可选）
-    wx.disableAlertBeforeUnload();
+    uni.disableAlertBeforeUnload();
   },
   async onShow() {
     // 检查相机权限
@@ -530,7 +530,7 @@ export default {
       console.log('相机调用失败', err)
     },
     handleBackEvent() {
-      wx.enableAlertBeforeUnload({
+      uni.enableAlertBeforeUnload({
         message: '返回后将清空已扫描列表，确认返回吗？',
         success: () => {
           console.log('开启成功');
@@ -1188,24 +1188,8 @@ export default {
         this.searchModalVisible = false
       }
     },
-    onPageBack(cb) {
-      const that = this
-      if (this.allList.length) {
-        uni.showModal({
-          title: '提示',
-          content: '返回后将清空已扫描列表，确认返回吗？',
-          cancelText: '取消',
-          confirmText: '确定',
-          success(res) {
-            if (res.confirm) {
-              that.destoryList()
-              cb(true)
-            }
-          }
-        })
-      } else {
-        cb(true)
-      }
+    onPageBack(cb) {  
+      cb(true)
     },
     checkAuth() {
       uni.getSetting({
