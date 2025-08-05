@@ -37,11 +37,11 @@
                 >
                 <view class="flexRowBetween flex-end">
                   <view class="flexCol">
-                    <text v-if="item.shopOwnerSkuCode" class="after-sale-no"
-                      >商品编码：{{ item.shopOwnerSkuCode || '' }}</text
+                    <view v-if="item.shopOwnerSkuCode" class="after-sale-no"
+                      >商品编码：{{ item.shopOwnerSkuCode || '' }}</view
                     >
-                    <text v-if="item.specCode" class="after-sale-no">货品规格编码：{{ item.specCode || '' }}</text>
-                    <text v-if="item.specBarcode" class="after-sale-no">规格条码：{{ item.specBarcode || '' }}</text>
+                    <view v-if="item.specCode" class="after-sale-no">货品规格编码：{{ item.specCode || '' }}</view>
+                    <view v-if="item.specBarcode" class="after-sale-no">规格条码：{{ item.specBarcode || '' }}</view>
                   </view>
                 </view>
               </view>
@@ -491,6 +491,10 @@ export default {
             color: #999da3;
             font-size: 24rpx;
             margin-right: 16rpx;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 420rpx;
           }
         }
       }

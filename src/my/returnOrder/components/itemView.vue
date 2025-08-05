@@ -344,6 +344,10 @@ export default {
           color: #999;
           font-size: 24rpx;
           margin-right: 16rpx;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          width: 420rpx;
         }
       }
       .remark-tag {

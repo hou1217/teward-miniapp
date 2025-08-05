@@ -1608,13 +1608,7 @@
             "disableScroll": true,
             "navigationBarBackgroundColor": "#FFF",
             "navigationBarTextStyle": "black",
-            "navigationStyle": "custom",
-            "app-plus": {
-              "popGesture": "none",
-              "titleNView": {
-                "autoBackButton": false
-              }
-            }
+            "navigationStyle": "custom"
           }
         }
       ]
