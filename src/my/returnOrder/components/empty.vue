@@ -9,7 +9,7 @@
     >
     <view class="operat-view">
       <text class="tip">绑定扫描人：{{ scanMan || '' }}</text>
-      <verify-switch @onSwitchChange="onSwitchChange"></verify-switch>
+      <verify-switch :goodCheckSwitch="goodCheckSwitch" @onSwitchChange="onSwitchChange"></verify-switch>
     </view>
   </view>
 </template>
@@ -27,6 +27,10 @@ export default {
     scanMan: {
       type: String,
       default: ''
+    },
+    goodCheckSwitch: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
