@@ -241,6 +241,19 @@ export const normal = {
     rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png',
     url: '/my/customerShippingInvoice/index',
     eventId: 'customerShippingInvoice'
+  },
+  logisticsMonitor: {
+    key: 'logisticsMonitor',
+    mtjkey: 'logisticsMonitor',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/64669c41b0c549a2a01f51a7a6e4a6a5.png',
+    title: '发货物流监控',
+    detail: '',
+    url: '/foreignModule/logisticsMonitor/logisticsMonitor',
+    eventId: 'logisticsMonitor',
+    right: true,
+    rightTips: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/54a1de9fa0ae4e5baa52882cad42a247.png'
   }
 }
 

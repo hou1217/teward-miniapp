@@ -278,14 +278,12 @@ import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
 import ztoDoubble from '../../components/zto-doubble/zto-doubble'
 import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind'
 import officialAccount from '../../components/official-accounts/official-accounts'
-import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { isNumber, getQueryVariable } from '../../utils/util'
 import { normal, menu, quickList } from './common/common'
 import {
   queryProtocolInfo,
   getStaffInfoByCode,
-  addShareAccount,
   getSheetShareInfoApi,
   shareElectronicAccountApi,
   miniVerifyAgentIsExist,
@@ -295,7 +293,7 @@ import {
   reportAdEvent,
   getWeChatUserInfo
 } from '@/utils/service'
-import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
+import { getPropertiesFromApollo, getCustomerUserInfo, checkScalperApi } from '@/api/userInfo'
 import { queryNoticeUnreadApi, guideSaveMiniApi, guideListMiniApi, getWxKfLinkApi } from '@/utils/afterSaleApi'
 import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
@@ -379,7 +377,11 @@ export default {
       isFirstQueryLogin: true,
       showTips: false, // 是否关注公众号了
       btnInfo: {},
-      inDiscountBillActivity: false
+      inDiscountBillActivity: false,
+      scalperInfo: {
+        isScalperCustomer: false, // 是否黄牛用户
+        isScalperSmbCustomer: false // 是否黄牛小微商家
+      }
     }
   },
   computed: {
@@ -395,8 +397,7 @@ export default {
         normal.chakuaidi,
         normal.moban,
         normal.tifa,
-        normal.tuihuosaomiao,
-        normal.kehufahuozhangdan
+        normal.tuihuosaomiao
       ]
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
@@ -404,6 +405,10 @@ export default {
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchShareElectronicAccount) {
         list.push(normal.miandangongxiang)
       }
+      // 是否小微商用户
+      if (this.scalperInfo.isScalperSmbCustomer) list.push(normal.logisticsMonitor)
+      // 是否黄牛
+      if (this.scalperInfo.isScalperCustomer) list.push( normal.kehufahuozhangdan)
       return list
     },
     excusiveList() {
@@ -440,7 +445,7 @@ export default {
    */
   onLoad(options) {
     console.log('----options:', options, queryHaoKuaiActApi)
-
+    console.log('onLoad===>1')
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -449,6 +454,7 @@ export default {
    * 生命周期函数--监听页面显示
    */
   async onShow() {
+    console.log('onLoad===>2')
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
@@ -603,7 +609,7 @@ export default {
     handleSXCode(url) {
       this.handleSendCode(url)
     },
-    async handleSendCode(url) {
+    handleSendCode(url) {
       const that = this
       const loadUrl = url
       uni.navigateTo({
@@ -785,7 +791,11 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389() {
+    async onShowClone3389() {
+      const loginRes = await this.$handleUserLogin(false)
+      if (loginRes) {
+        this.handleCheckScalper()
+      }
       this.state = {
         printTemplate: app.globalData.store.getters.printTemplate,
         userLastPrinter: app.globalData.store.getters.userLastPrinter,
@@ -840,7 +850,7 @@ export default {
     /**
      * 扫一扫
      */
-    async onCodeScan() {
+    onCodeScan() {
       // const resp = await this.$handleUserLogin()
       // if (resp) {
       uni.scanCode({
@@ -1375,6 +1385,7 @@ export default {
       }
       this.judgeActivityValidity()
       this.queryEaccountBindGuide()
+      this.handleCheckScalper()
       getApp().globalData.isScan = false
       // 初始化页面，尝试唤起年度账单
       console.log('init options:', options)
@@ -1853,6 +1864,14 @@ export default {
           this.$refs.ztoProtocolConfirm.initData()
         }
       })
+    },
+    async handleCheckScalper() {
+      try {
+        const { status, result } = await checkScalperApi({})
+        if (status) {
+          this.scalperInfo = result
+        }
+      } catch (error) {}
     }
   }
 }

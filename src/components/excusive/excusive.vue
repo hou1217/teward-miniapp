@@ -6,7 +6,7 @@
         <image mode="widthFix" class="item-img" :src="item.icon"></image>
         <text class="item-title">{{ item.title }}</text>
         <image
-          v-if="item.right && item.key === 'kehufahuozhangdan'"
+          v-if="item.right && (item.key === 'mutilAfterSales' || item.key === 'logisticsMonitor' || item.key === 'kehufahuozhangdan')"
           mode="widthFix"
           class="list-item-dot"
           :src="item.rightTips"
@@ -85,11 +85,11 @@ export default {
       flex-direction: column;
       align-items: center;
       margin-top: 20rpx;
-      width: 140rpx;
+      width: 146rpx;
       height: 110rpx;
       position: relative;
       &:not(:nth-child(4n + 1)) {
-        margin-left: 31rpx;
+        margin-left: 22rpx;
       }
 
       .item-img {
