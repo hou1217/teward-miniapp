@@ -276,7 +276,7 @@ export default {
       shareObj.title = `运单号：${data.billCode || ''} 收件人[${this.maskedName(data.receiveName)}]`
       shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode || ''}&phone=${data.receiveMobile || ''}`
     } else {
-      shareObj.path = '/foreignModule/logisticsMonitor/logisticsMonitor'
+      shareObj.path = '/pageForeignModule/logisticsMonitor/logisticsMonitor'
     }
     console.log('shareObj.path', shareObj) // 返回shareObj
 
