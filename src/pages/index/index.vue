@@ -444,8 +444,6 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    console.log('----options:', options, queryHaoKuaiActApi)
-    console.log('onLoad===>1')
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -454,7 +452,6 @@ export default {
    * 生命周期函数--监听页面显示
    */
   async onShow() {
-    console.log('onLoad===>2')
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()

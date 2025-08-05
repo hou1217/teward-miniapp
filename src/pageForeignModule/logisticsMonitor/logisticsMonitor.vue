@@ -4,19 +4,19 @@
       <tab-list ref="tabListRef" :timeType="dateType" @refreshFilterTime="refreshFilterTime" @reset="reset"></tab-list>
       <view v-if="Number(listData.length)" class="staticsWrap">
         <view class="staticone" :class="{ active: tabActive === 1 }" @tap="onChangeTab(1)">
-          <view class="num">{{ mountInfo.pendingCount }}</view>
+          <view class="num">{{ mountInfo.pendingCount || '-' }}</view>
           <view class="text">待揽收</view>
         </view>
         <view class="staticone" :class="{ active: tabActive === 2 }" @tap="onChangeTab(2)">
-          <view class="num">{{ mountInfo.signedCount }}</view>
+          <view class="num">{{ mountInfo.signedCount || '-'}}</view>
           <view class="text">已签收</view>
         </view>
         <view class="staticone" :class="{ active: tabActive === 3 }" @tap="onChangeTab(3)">
-          <view class="num redcolor">{{ mountInfo.returnedCount }}</view>
+          <view class="num redcolor">{{ mountInfo.returnedCount || '-'}}</view>
           <view class="text">退件</view>
         </view>
         <view class="staticone" :class="{ active: tabActive === 0 }" @tap="onChangeTab(0)">
-          <view class="num">{{ mountInfo.allCount }}</view>
+          <view class="num">{{ mountInfo.allCount || '-'}}</view>
           <view class="text">全部</view>
         </view>
       </view>
@@ -52,6 +52,7 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
+    <zto-toast ref="ztoToast"></zto-toast>
   </view>
 </template>
 
@@ -113,10 +114,10 @@ export default {
       topH: 240,
       action: null,
       mountInfo: {
-        pendingCount: '', // 待揽收数量
-        signedCount: '', // 已签收数量
-        returnedCount: '', // 退件数量
-        allCount: '' // 全部数量
+        pendingCount: '-', // 待揽收数量
+        signedCount: '-', // 已签收数量
+        returnedCount: '-', // 退件数量
+        allCount: '-' // 全部数量
       }
     }
   },
@@ -188,10 +189,7 @@ export default {
           }
           this.total = total
         } else {
-          uni.showToast({
-            title: message,
-            icon: 'none'
-          })
+          this.$refs.ztoToast.open(message)
           this.total = 0
           uni.hideLoading()
           this.mescroll.endByPage(0, 0)
@@ -273,8 +271,8 @@ export default {
     if (options.from == 'button') {
       var data = options.target.dataset.text // 上方data-id=shareBtn设置的值
       // 此处可以修改 shareObj 中的内容
-      shareObj.title = `运单号：${data.billCode || ''} 收件人[${this.maskedName(data.receiveName)}]`
-      shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode || ''}&phone=${data.receiveMobile || ''}`
+      shareObj.title = `运单号：${data.billCode || ''} [寄]收件人[${this.maskedName(data.receiveName)}]`
+      shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode || ''}&expressNo=ZTO&phone=${data.receiveMobile || ''}`
     } else {
       shareObj.path = '/pageForeignModule/logisticsMonitor/logisticsMonitor'
     }
