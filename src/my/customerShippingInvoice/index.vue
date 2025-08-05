@@ -534,7 +534,7 @@ export default {
             if (this.pageNum === 1) {
               content = []
             }
-            let list = res.result.list || []
+            let list = res.list || []
             list = list.map(item => {
               return {
                 ...item,
@@ -542,7 +542,7 @@ export default {
                 pageNum: 1
               }
             })
-            this.total = res.result.total
+            this.total = res.total
             content = content.concat(list)
             setTimeout(() => {
               this.customerList = content
@@ -571,7 +571,7 @@ export default {
     hideDropdownList() {
       console.log(this.rangeValue)
       this.showCalendar = false
-      this.selectType = 1
+      // this.selectType = 1
       this.getDataList()
     },
     reset() {
