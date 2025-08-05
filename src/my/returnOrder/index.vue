@@ -73,7 +73,7 @@
      
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     > 
-      <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser"></empty>
+      <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser" @onSwitchChange="onSwitchChange"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
         <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="onClickExpend">
@@ -94,17 +94,7 @@
             <text class="scan-text"
               >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
             >
-            <view class="flexRowCenter">
-              <zto-tooltip ref="tooltip"  :visible="tipVisible" >
-               <text slot="content" class="inner-tip">{{ TIP }}</text>
-              </zto-tooltip>
-              <switch :checked="goodCheckSwitch" class="switch-view" color="#006AFF" @change="onSwitchChange"/>
-              <text class="scan-text">自动商品验货</text>
-              <image src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1b1d792a16264488a64699290f7bd6eb.png" class="que-ic" 
-              @touchstart.stop.prevent="handelTouch"
-              />
-              
-            </view>
+            <verify-switch @onSwitchChange="onSwitchChange"></verify-switch>
             <!-- <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text> -->
           </view>
           <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">
@@ -275,6 +265,7 @@ import { filterEmoji } from '@/utils/regExps'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import ztoTooltip from '@/components/zto-tooltip/zto-tooltip.vue'
 import {AFTERSALE_LIST_MOCK, RESULT_MOCK} from './mock.js'
+import verifySwitch from './components/verify-switch.vue'
 
 const EXPAND_HEIGHT = 68
 const TAB_HEIGHT = 68
@@ -283,7 +274,7 @@ const SHOW_HEIGHT = 90
 const HIDE_HEIGHT = 50
 const ORDER_REGEX = /^[a-zA-Z0-9]{10,20}$/
 const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
-const TIP = '扫描运单号识别到商品后系\n统自动跳转至商品验货界面'
+
 
 export default {
   onBackPress(options) {
@@ -321,13 +312,13 @@ export default {
     verifyProductList,
     searchGoodModal,
     ztoTooltip,
-    duplicateGoodsModal
+    duplicateGoodsModal,
+    verifySwitch
   },
   data() {
     return {
       AFTERSALE_LIST_MOCK,
       RESULT_MOCK,
-      TIP,
       EXPAND_HEIGHT,
       TAB_HEIGHT,
       CLEAR_HEIGHT,
@@ -340,7 +331,6 @@ export default {
       from: null,
       showTip: true,
       isLogin: false,
-      tipVisible: false,
       searchGoodVisible: false,
       searchModalVisible: false,
       goodModalVisible: false,
@@ -538,16 +528,6 @@ export default {
   methods: {
     error(err) {
       console.log('相机调用失败', err)
-    },
-    handelTouch() {
-      this.tipVisible = true
-      if (this.timer) {
-        clearTimeout(this.timer)
-      }
-      this.timer = setTimeout(() => {
-        this.tipVisible = false
-      }, 2000)
-      
     },
     handleBackEvent() {
       wx.enableAlertBeforeUnload({
