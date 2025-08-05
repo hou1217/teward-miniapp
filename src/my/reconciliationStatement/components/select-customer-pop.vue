@@ -1,0 +1,411 @@
+<template>
+  <send-popup
+    ref="sheetCustomer"
+    class="customer-customer-pop"
+    title="选择客户"
+    :showClose="true"
+    :isMh="true"
+    :zIndex="1120"
+    :hasTitleLine="true"
+    :isSafeArea="true"
+    height="70%"
+    @close="close"
+  >
+    <template slot="content">
+      <view class="content">
+        <view class="search-wrap">
+          <input
+            v-model="account"
+            :focus="focus"
+            type="text"
+            class="query-input"
+            placeholder="请输入客户名称/手机号后四位"
+            @focus="searchFocus"
+            @blur="searchBlur"
+          />
+          <image
+            v-if="account"
+            class="clear-icon"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5ba793d2efae473ea5f162da968e311a.png"
+            @tap.prevent.stop="clearSearchText"
+          />
+          <view v-if="account || focus" class="search-btn" @tap="onSearchCustomer">搜索</view>
+        </view>
+        <mescroll-uni
+          ref="mescrollRef"
+          class="init-wrapper"
+          :page="pageName"
+          :up="upOptions"
+          :down="downOptions"
+          :top="topH"
+          :safearea="true"
+          :showEmpty="false"
+          :bottom="isBottom"
+          @init="initData"
+          @up="upCallback"
+          @down="downCallback"
+        >
+          <view v-if="customerList.length > 0" class="customer-list">
+            <view class="item">
+              <view class="customer-column" @tap="radioChange(9999, '')">
+                <view class="customer-column-left">
+                  <view class="all-customer">全部客户</view>
+                </view>
+                <view class="customer-column-right">
+                  <image
+                    v-if="selectIndex === 9999"
+                    class="check-icon"
+                    src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
+                  />
+                </view>
+              </view>
+            </view>
+            <view v-for="(item, index) in customerList" :key="index" class="item">
+              <view class="customer-column" @tap="radioChange(item)">
+                <view class="customer-column-left">
+                  <view class="customer-column-left-name">
+                    <view class="customer-detail">
+                      <view class="customer-name">
+                        <rich-text :nodes="richTextNodes(item.smbCustomerName)"></rich-text
+                      ></view>
+                      <view class="customer-phone"
+                        ><rich-text :nodes="richTextNodes(item.smbCustomerMobile)"></rich-text
+                      ></view>
+                    </view>
+                    <view class="customer-address"
+                      >{{ item.smbCustomerProv }}{{ item.smbCustomerCity }}{{ item.smbCustomerDist
+                      }}{{ item.smbCustomerAddress }}</view
+                    >
+                  </view>
+                </view>
+                <view class="customer-column-right">
+                  <image
+                    v-if="item.key === selectIndex"
+                    class="check-icon"
+                    src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
+                  />
+                </view>
+              </view>
+            </view>
+          </view>
+          <zto-list-empty v-else emptyText="暂无数据" />
+        </mescroll-uni>
+      </view>
+    </template>
+  </send-popup>
+</template>
+<script>
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { pageScalperCustomerApi } from '@/api/customerBill'
+
+export default {
+  components: { MescrollUni },
+  props: {
+    pro: {
+      type: String,
+      default: ''
+    },
+    selectIndex: {
+      type: [Number, String],
+      default: 9999
+    },
+    searchParams: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
+    text: {
+      type: String,
+      default: ''
+    }
+  },
+  data() {
+    return {
+      pageName: 'selectCustomerPop',
+      customerList: [
+        {
+          smbCustomerName: '王家力',
+          smbCustomerMobile: '13816145949'
+        },
+        {
+          smbCustomerName: '5949',
+          smbCustomerMobile: '13316145949'
+        }
+      ],
+      account: '',
+      sheetCustomer: '',
+      focus: false,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
+        page: { num: 0, size: 10 }, // 默认值
+        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 200, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      topH: 210,
+      downOptions: {
+        auto: false
+      },
+      isBottom: 20,
+      mescroll: null,
+      pageNum: 1,
+      pageSize: 10,
+      total: 0
+    }
+  },
+  computed: {},
+  mounted() {
+    this.open()
+  },
+  methods: {
+    richTextNodes(item) {
+      const text = item
+      let html = ''
+      let lastIndex = 0 // 上次匹配结束的位置
+      const index = text.indexOf(this.account, lastIndex) // 查找关键字的位置
+      if (index !== -1) {
+        // 如果找到关键字
+        if (index > 0) {
+          // 如果关键字前面有内容，先添加这部分内容
+          html = `<span>${text.slice(lastIndex, index)}</span>`
+        }
+        html += `<span style="color: #006AFF">${this.account}</span>` // 添加高亮部分
+        lastIndex = index + this.account.length // 更新查找的起始位置
+      }
+      if (lastIndex < text.length) {
+        // 添加剩余内容
+        html += `<span>${text.slice(lastIndex)}</span>`
+      }
+      return html
+    },
+    // 初始方法
+    initData(mescroll) {
+      this.mescroll = mescroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      this.pageNum = page.num
+      this.pageSize = page.size
+      this.getDataList()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
+    clearSearchText() {
+      this.account = ''
+      this.pageNum = 1
+      this.getDataList()
+    },
+    getDataList() {
+      uni.showLoading()
+      this.$emit('changeSearchText', this.account)
+      pageScalperCustomerApi({
+        pageSize: this.pageSize,
+        current: this.pageNum,
+        smbCustomerMobileSuffix: this.account,
+        eleSiteCode: this.searchParams?.eleSiteCode || '',
+        eleAccount: this.searchParams?.eleAccount || '',
+        endTime: this.searchParams?.endTime,
+        beginTime: this.searchParams?.beginTime
+      })
+        .then(res => {
+          uni.hideLoading({ noConflict: true })
+          if (res.status) {
+            let content = this.listData
+            if (this.pageNum === 1) {
+              content = []
+            }
+            let list = res.result.list || []
+            this.total = res.result.total
+            list = list.map(item => {
+              return {
+                ...item,
+                key: `${item.smbCustomerName}-${item.smbCustomerMobile}`
+              }
+            })
+            content = content.concat(list)
+            setTimeout(() => {
+              this.customerList = content
+              this.mescroll.endByPage(this.customerList.length, this.total)
+            }, 500)
+          } else {
+            uni.showToast({
+              title: res.message,
+              mask: true,
+              icon: 'none'
+            })
+            setTimeout(() => {
+              this.mescroll.endByPage(this.customerList.length, this.total)
+            }, 500)
+          }
+        })
+        .finally(() => {
+          uni.hideLoading({ noConflict: true })
+        })
+    },
+    searchBlur() {
+      this.focus = false
+    },
+    searchFocus() {
+      this.focus = true
+      console.log(this.focus)
+    },
+    onSearchCustomer() {
+      this.pageNum = 1
+      this.pageSize = 10
+      this.getDataList()
+    },
+    open() {
+      console.log('open=======')
+      this.$nextTick(() => {
+        this.account = this.text
+        this.$refs.sheetCustomer.open()
+        this.getDataList()
+      })
+    },
+    close() {
+      this.$nextTick(() => {
+        this.$emit('close')
+      })
+    },
+    radioChange(item) {
+      this.$emit('change', { index: item.key, item })
+      this.close()
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.search-wrap {
+  padding: 21rpx 20rpx 12rpx 20rpx;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx solid #f5f5f6;
+  .clear-icon {
+    position: absolute;
+    right: 130rpx;
+    width: 32rpx;
+    height: 32rpx;
+    z-index: 100;
+  }
+  .query-input {
+    border-radius: 44rpx;
+    background: #f2f3f5;
+    padding: 22rpx 40rpx;
+    font-size: 28rpx;
+    flex: 1;
+  }
+  .search-btn {
+    font-size: 28rpx;
+    font-weight: 500;
+    padding-left: 20rpx;
+    color: #006aff;
+  }
+}
+.account-count-wen {
+  margin-left: 10rpx;
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 170px !important;
+      white-space: normal !important;
+    }
+  }
+}
+.account-count-img {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 8rpx;
+  margin-bottom: -2px;
+}
+.tips {
+  background-color: rgba(250, 173, 20, 0.1);
+  padding: 14rpx 20rpx;
+  color: #faad14;
+  font-size: 24rpx;
+}
+.scroll-class {
+  height: 60vh;
+}
+.customer-list {
+  .customer-column {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32rpx;
+    background-color: #ffffff;
+    border-bottom: 1rpx solid #ebeced;
+    height: 142rpx;
+    .customer-column-right {
+      .check-icon {
+        width: 32rpx;
+        height: 32rpx;
+      }
+    }
+    .customer-column-left {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      .all-customer {
+        padding-left: 16rpx;
+        font-size: 32rpx;
+        font-weight: 500;
+        color: #1f2835;
+      }
+      .all-customer-icon {
+        width: 46rpx;
+        height: 46rpx;
+      }
+      .platform-logo {
+        width: 46rpx;
+        height: 46rpx;
+        background-size: 42rpx 42rpx;
+      }
+
+      .customer-column-left-name {
+        width: 100%;
+        padding-left: 16rpx;
+        .customer-detail {
+          display: flex;
+          align-items: center;
+          .customer-name {
+            max-width: 300rpx;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            font-size: 28rpx;
+            font-weight: 600;
+            color: #1f2835;
+          }
+          .customer-phone {
+            font-size: 28rpx;
+            padding-left: 16rpx;
+            color: #999da3;
+          }
+        }
+
+        .customer-address {
+          font-size: 24rpx;
+          padding-top: 8rpx;
+          color: #999da3;
+        }
+      }
+    }
+  }
+}
+</style>
