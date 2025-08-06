@@ -168,8 +168,8 @@ export default {
       const params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
-        beginTime: `${rangeTime[0]}`,
-        endTime: `${rangeTime[1]}`,
+        beginTime: `${rangeTime[0]} 00:00:00`,
+        endTime: `${rangeTime[1]} 23:59:59`,
         status: this.tabActive
       }
       try {
