@@ -236,10 +236,11 @@ export default {
       console.log(' options===>', options)
       if (options.timeType) {
         this.timeType = JSON.parse(options.timeType)
-        this.timeText = this.getTimeLabel()
-        if (options.timeType === 4) {
+        if (this.timeType === 4) {
           this.rangeValue = JSON.parse(options.timeRange)
+          console.log(' this.rangeValue 11====>', this.rangeValue)
         }
+        this.timeText = this.getTimeLabel()
       }
       if (options.sheet) {
         this.sheetInfo = JSON.parse(decodeURIComponent(options.sheet))
@@ -247,7 +248,7 @@ export default {
         this.sheetText = `${this.sheetInfo.eleAccountName}-${this.sheetInfo.eleSiteName}`
         this.sheetPopDefault = {
           ...this.sheetInfo,
-          key: `${this.sheetInfo.eleAccount}-${this.sheetInfo.eleSiteCode}-${this.sheetInfo.platformId}`
+          key: `${this.sheetInfo.eleAccount}-${this.sheetInfo.eleSiteCode}-${this.sheetInfo.eOrderType}`
         }
       }
       if (options.customer) {
@@ -319,10 +320,15 @@ export default {
       console.log('getState params===>', params)
       getScalperStatApi({ ...params }).then(res => {
         if (res.status) {
-          this.sendCount = res.result.sendCount
-          this.customerCount = res.result.customerCount
-          this.eleCount = res.result.eleCount
+          this.sendCount =
+            res.result.sendCount === null || res.result.sendCount === undefined ? '-' : res.result.sendCount
+          this.customerCount =
+            res.result.customerCount === null || res.result.customerCount === undefined ? '-' : res.result.customerCount
+          this.eleCount = res.result.eleCount === null || res.result.eleCount === undefined ? '-' : res.result.eleCount
         } else {
+          this.sendCount = '-'
+          this.customerCount = '-'
+          this.eleCount = '-'
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -526,6 +532,8 @@ export default {
     getTimeLabel() {
       const time = this.btnList.find(item => item.type === this.timeType)
       if (this.timeType === 4) {
+        console.log(' this.rangeValue 22====>', this.rangeValue)
+        if (!this.rangeValue || this.rangeValue.length === 0) return ''
         return `${this.rangeValue[0].substring(5, 10)}~${this.rangeValue[1].substring(5, 10)}`
       }
       return time.label
@@ -555,7 +563,7 @@ export default {
         this.sheetText = '全部面单'
         this.sheetInfo = null
       } else {
-        this.sheetText = `${e.shopName}-${e.siteName}`
+        this.sheetText = `${e.eleAccountName}-${e.eleSiteName}`
         this.sheetInfo = e
       }
       this.selectTab = 2
@@ -581,6 +589,7 @@ export default {
       }
       this.selectTab = 3
       this.customerPopVisible = false
+      this.refreshOnLoad()
     },
     closeCustomerPop() {
       this.customerPopVisible = false

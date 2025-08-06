@@ -57,7 +57,7 @@
                 </view>
                 <view class="sheet-column-right">
                   <image
-                    v-if="selectIndex === 9999"
+                    v-if="!selectDefault.key"
                     class="check-icon"
                     src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
                   />
@@ -75,7 +75,7 @@
                 </view>
                 <view class="sheet-column-right">
                   <image
-                    v-if="item.key === selectIndex"
+                    v-if="item.key === selectDefault.key"
                     class="check-icon"
                     src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gou-checked.png"
                   />
@@ -216,19 +216,23 @@ export default {
                 content.push(this.selectDefault)
               }
             }
-            let list = res.result.list || []
-            this.total = res.result.total
+            console.log('content1===>', content)
+            let list = res.list || []
+            this.total = res.total
             list = list
               .map(item => {
                 return {
                   ...item,
-                  key: `${item.eleAccount}-${item.eleSiteCode}-${item.platformId}`
+                  key: `${item.eleAccount}-${item.eleSiteCode}-${item.eOrderType}`
                 }
               })
               .filter(i => i.key !== this.selectDefault?.key)
+            console.log('list===>', list)
             content = content.concat(list)
+            console.log('content2===>', content)
             setTimeout(() => {
               this.sheetList = content
+              console.log('sheetList===>', this.sheetList)
               this.mescroll.endByPage(this.sheetList.length, this.total)
             }, 500)
           } else {
@@ -243,7 +247,6 @@ export default {
           }
         })
         .finally(() => {
-          console.log('sheetList===>', this.sheetList)
           uni.hideLoading({ noConflict: true })
         })
       // setTimeout(() => {
@@ -264,7 +267,7 @@ export default {
       this.getDataList()
     },
     open() {
-      console.log('open=======')
+      console.log('open=======', this.selectDefault)
       this.$nextTick(() => {
         this.pageNum = 1
         this.account = this.text

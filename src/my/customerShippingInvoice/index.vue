@@ -117,7 +117,9 @@
               </view>
               <view class="items_sub_list_col_right">
                 <view class="send_info">
-                  <view class="number">{{ item2.sendCount }}</view>
+                  <view class="number">{{
+                    item2.sendCount === null || item2.sendCount === undefined ? '-' : item2.sendCount
+                  }}</view>
                   <view class="send_text">发货量</view>
                 </view>
                 <image
