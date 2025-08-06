@@ -2,7 +2,7 @@
   <view class="container discountWrap">
     <view class="topBox">
       <tab-list ref="tabListRef" :timeType="dateType" @refreshFilterTime="refreshFilterTime" @reset="reset"></tab-list>
-      <view v-if="Number(listData.length)" class="staticsWrap">
+      <view v-if="mountInfo.allCount && Number(mountInfo.allCount) > 0" class="staticsWrap">
         <view class="staticone" :class="{ active: tabActive === 1 }" @tap="onChangeTab(1)">
           <view class="num">{{ mountInfo.pendingCount || '-' }}</view>
           <view class="text">待揽收</view>
@@ -84,7 +84,7 @@ export default {
           .format('YYYY-MM-DD')
       ],
       pageNum: 1,
-      pageSize: 20,
+      pageSize: 10,
       listData: [],
       //  上拉加载配置
       mescroll: null,
@@ -92,8 +92,8 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 20 }, // 默认值
-        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        page: { num: 0, size: 10 }, // 默认值
+        noMoreSize: 0, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -108,7 +108,7 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 200,
+      isBottom: 20,
       platform: '',
       total: 0,
       topH: 248,
@@ -178,18 +178,18 @@ export default {
             }
             setTimeout(() => {
               this.listData = content
-              this.mescroll.endByPage(list.length, total)
+              this.mescroll.endBySize(list.length, total)
             }, 500)
           } else {
             this.listData = []
-            this.mescroll.endByPage(0, 0)
+            this.mescroll.endBySize(0, 0)
           }
           this.total = total
         } else {
           this.$refs.ztoToast.open(message)
           this.total = 0
           uni.hideLoading()
-          this.mescroll.endByPage(0, 0)
+          this.mescroll.endBySize(0, 0)
         }
         uni.hideLoading()
       } catch (error) {
@@ -199,7 +199,7 @@ export default {
         })
         this.total = 0
         uni.hideLoading()
-        this.mescroll.endByPage(0, 0)
+        this.mescroll.endBySize(0, 0)
       }
     },
     toDetailEvent(data) {

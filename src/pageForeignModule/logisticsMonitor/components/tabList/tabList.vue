@@ -57,7 +57,7 @@ export default {
   data() {
     return {
       btnText: '自定义',
-      dateType: DATA_TYPE.TODAY,
+      dateType: DATA_TYPE.LAST_WEEK,
       showCanlender: false,
       rangeValue: [],
       DATA_TYPE,

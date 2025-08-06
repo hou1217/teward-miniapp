@@ -95,11 +95,15 @@
         align-items: center;
         width: 100%;
         .username {
+         max-width: 360rpx;
          line-height: 46rpx;
          font-size: 32rpx;
          font-weight: bold;
          color: #1F2835;
          margin-right: 16rpx;
+         overflow: hidden;
+         white-space: nowrap;
+         text-overflow: ellipsis;
         }
         .userphone {
           font-size: 28rpx;
