@@ -823,6 +823,10 @@ export default {
             font-size: 32rpx;
             font-weight: 500;
             color: #1f2835;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 600rpx;
           }
           .sheet-account {
             font-size: 24rpx;
