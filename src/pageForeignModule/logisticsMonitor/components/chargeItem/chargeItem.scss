@@ -86,9 +86,10 @@
       background: #FF9900;
       text-align: center;
       border-radius: 50%;
+      flex-shrink: 0;
     }
     .adresswrap {
-      width: 600rpx;
+      width: 590rpx;
       .userinfo {
         display: flex;
         justify-content: flex-start;

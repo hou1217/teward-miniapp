@@ -217,7 +217,6 @@ export default {
     refreshFilterTime(val) {
       if (!val) return
       console.log('val===》', val)
-      this.tabActive = 1
       this.$nextTick(() => {
         this.range = JSON.parse(JSON.stringify(val.rangeValue))
         this.handleSearch()
@@ -274,7 +273,7 @@ export default {
     if (options.from == 'button') {
       var data = options.target.dataset.text // 上方data-id=shareBtn设置的值
       // 此处可以修改 shareObj 中的内容
-      shareObj.title = `运单号：${data.billCode || ''} [寄]收件人[${this.maskedName(data.receiveName)}]`
+      shareObj.title = `运单号：${data.billCode || ''} 寄给[${data.receiveProv}${this.maskedName(data.receiveName)}]`
       shareObj.path = `/pagesPackage/orderWay/index?billCode=${data.billCode ||
         ''}&expressNo=ZTO&phone=${data.receiveMobile || ''}`
     } else {
