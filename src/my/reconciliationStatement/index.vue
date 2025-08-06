@@ -245,13 +245,19 @@ export default {
         this.sheetInfo = JSON.parse(decodeURIComponent(options.sheet))
         console.log(' this.sheetInfo===>', this.sheetInfo)
         this.sheetText = `${this.sheetInfo.eleAccountName}-${this.sheetInfo.eleSiteName}`
-        this.sheetPopDefault = this.sheetInfo
+        this.sheetPopDefault = {
+          ...this.sheetInfo,
+          key: `${this.sheetInfo.eleAccount}-${this.sheetInfo.eleSiteCode}-${this.sheetInfo.platformId}`
+        }
       }
       if (options.customer) {
         this.customerInfo = JSON.parse(decodeURIComponent(options.customer))
         console.log(' this.customerInfo===>', this.customerInfo)
         this.customerText = `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
-        this.customerPopDefault = this.customerInfo
+        this.customerPopDefault = {
+          ...this.customerInfo,
+          key: `${this.customerInfo.smbCustomerName}-${this.customerInfo.smbCustomerMobile}`
+        }
       }
     }
     const res = await this.$handleUserLogin()
@@ -585,7 +591,7 @@ export default {
       this.sheetPopVisible = true
     },
     showCustomerPop() {
-      console.log('showCustomerPop ===>')
+      console.log('showCustomerPop ===>', this.customerPopDefault)
       this.searchParams = this.getParams()
       this.customerPopVisible = true
     }

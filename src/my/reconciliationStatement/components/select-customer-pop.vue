@@ -71,10 +71,7 @@
                         ><rich-text :nodes="richTextNodes(item.smbCustomerMobile)"></rich-text
                       ></view>
                     </view>
-                    <view class="customer-address"
-                      >{{ item.smbCustomerProv }}{{ item.smbCustomerCity }}{{ item.smbCustomerDist
-                      }}{{ item.smbCustomerAddress }}</view
-                    >
+                    <view class="customer-address">{{ item.smbCustomerAddress }}</view>
                   </view>
                 </view>
                 <view class="customer-column-right">
@@ -222,8 +219,8 @@ export default {
                 content.push(this.selectDefault)
               }
             }
-            let list = res.result.list || []
-            this.total = res.result.total
+            let list = res.list || []
+            this.total = res.total
             list = list
               .map(item => {
                 return {
@@ -235,6 +232,7 @@ export default {
             content = content.concat(list)
             setTimeout(() => {
               this.customerList = content
+              console.log('getDataList===>', this.customerList, this.total)
               this.mescroll.endByPage(this.customerList.length, this.total)
             }, 500)
           } else {
@@ -265,7 +263,7 @@ export default {
       this.getDataList()
     },
     open() {
-      console.log('open=======')
+      console.log('open=======', this.selectDefault)
       this.$nextTick(() => {
         this.account = this.text
         this.$refs.sheetCustomer.open()
