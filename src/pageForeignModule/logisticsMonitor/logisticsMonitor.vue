@@ -158,7 +158,7 @@ export default {
       this.mescroll.resetUpScroll()
     },
     async getList() {
-      let rangeTime = this.range
+      const rangeTime = this.range
       const params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
@@ -181,7 +181,7 @@ export default {
               this.mescroll.endByPage(list.length, total)
             }, 500)
           } else {
-             this.listData = []
+            this.listData = []
             this.mescroll.endByPage(0, 0)
           }
           this.total = total
@@ -251,7 +251,7 @@ export default {
       return `${data.substring(0, 1)}*${data.substring(length - 1)}` // 返回前两个字符和后面用*替换的部分
     },
     async handlerSmbOrderSat() {
-      let rangeTime = this.range
+      const rangeTime = this.range
       const params = {
         beginTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`
