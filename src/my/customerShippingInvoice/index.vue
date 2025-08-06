@@ -73,15 +73,21 @@
           </view>
           <view class="items_number_info">
             <view class="items_number_info_col">
-              <view class="items_number_info_num">{{ item.eleAccountAmount }}</view>
+              <view class="items_number_info_num">{{
+                item.eleAccountAmount === null || item.eleAccountAmount === undefined ? '-' : item.eleAccountAmount
+              }}</view>
               <view class="items_number_info_text">面单余额</view>
             </view>
             <view class="items_number_info_col">
-              <view class="items_number_info_num">{{ item.senderCount }}</view>
+              <view class="items_number_info_num">{{
+                item.senderCount === null || item.senderCount === undefined ? '-' : item.senderCount
+              }}</view>
               <view class="items_number_info_text">客户数量</view>
             </view>
             <view class="items_number_info_col">
-              <view class="items_number_info_num">{{ item.sendCount }}</view>
+              <view class="items_number_info_num">{{
+                item.sendCount === null || item.sendCount === undefined ? '-' : item.sendCount
+              }}</view>
               <view class="items_number_info_text">发货量</view>
             </view>
           </view>
