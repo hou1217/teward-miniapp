@@ -230,7 +230,7 @@ export default {
       const { billCode, sendMobile, expressNo, recMobile } = item // 运单号为空不可跳
       if (billCode) {
         uni.navigateTo({
-          url: `/pagesPackage/orderWay/index?billCode=${billCode}&expressNo=${expressNo || ''}&phone=${sendMobile ||
+          url: `/pagesPackage/orderWay/index?billCode=${billCode}&expressNo=ZTO&phone=${sendMobile ||
             recMobile}`
         })
       }
