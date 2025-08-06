@@ -72,6 +72,7 @@ export default {
     justify-content: space-between;
   }
   .scan-user {
+    width: 400rpx;
     color: #1f2835;
     font-size: 24rpx;
     font-weight: 500;

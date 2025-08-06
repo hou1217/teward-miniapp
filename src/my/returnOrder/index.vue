@@ -277,24 +277,6 @@ const QRURL = 'https://yundadan-im-extend.zto.com/toScan'
 
 
 export default {
-  onBackPress(options) {
-    // options.from 可区分返回来源：'backbutton' 是物理返回键，'navigateBack' 是导航栏返回
-   
-      uni.showModal({
-        title: '提示',
-        content: '确定要返回吗？',
-        success: (res) => {
-          if (res.confirm) {
-            // 确认返回，调用导航返回方法
-            uni.navigateBack();
-          }
-          // 取消返回则不做操作
-        }
-      });
-      // 返回 true 表示拦截默认返回行为
-      return true;
-    
-  },
   components: {
     FailedList,
     AgreeRefund,
@@ -470,6 +452,7 @@ export default {
         if (val.length === 0 && !this.isFirstLoad) {
           this.showOrderModal = false
         }
+        this.updateLeaveAlertStatus()
       },
       immediate: true,
       deep: true
@@ -492,7 +475,7 @@ export default {
     const query = options || {}
     this.qrUrl = query.q
     this.getProperties()
-    this.handleBackEvent()
+    this.updateLeaveAlertStatus()
   },
   onUnload() {
     // 关闭拦截（可选）
@@ -529,13 +512,20 @@ export default {
     error(err) {
       console.log('相机调用失败', err)
     },
-    handleBackEvent() {
-      uni.enableAlertBeforeUnload({
-        message: '返回后将清空已扫描列表，确认返回吗？',
-        success: () => {
-          console.log('开启成功');
-        }
-      });
+    // 根据列表是否有数据，动态开启/关闭离开提示
+    updateLeaveAlertStatus() {
+      if (this.allList && this.allList.length > 0) {
+        // 有数据：开启提示
+        uni.enableAlertBeforeUnload({
+          message: '返回后将清空已扫描列表，确认离开吗？',
+          success: () => {
+            console.log('开启离开提示成功');
+          }
+        });
+      } else {
+        // 无数据：关闭提示
+        uni.disableAlertBeforeUnload();
+      }
     },
     onSwitchChange(e) {
       const checked = e?.detail.value
