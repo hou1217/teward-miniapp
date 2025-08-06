@@ -73,7 +73,7 @@
      
       :style="{ top: showOrderModal ? marginTop + 'rpx' : '50%' }"
     > 
-      <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser" @onSwitchChange="onSwitchChange"></empty>
+      <empty v-if="isBindShop && allList.length == 0" :scanMan="scanUser" :goodCheckSwitch="goodCheckSwitch" @onSwitchChange="onSwitchChange"></empty>
       <bind-shop v-if="!isBindShop" @scanSuccess="scanSuccess"></bind-shop>
       <view v-else ref="modalRef" class="modal-container">
         <view class="expend-view" :style="{ height: EXPAND_HEIGHT + 'rpx' }" @click="onClickExpend">
@@ -94,7 +94,7 @@
             <text class="scan-text"
               >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
             >
-            <verify-switch @onSwitchChange="onSwitchChange"></verify-switch>
+            <verify-switch :goodCheckSwitch="goodCheckSwitch" @onSwitchChange="onSwitchChange"></verify-switch>
             <!-- <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text> -->
           </view>
           <scroll-view scroll-x class="tab-container" :style="{ height: TAB_HEIGHT + 'rpx' }">

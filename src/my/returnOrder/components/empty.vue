@@ -8,8 +8,8 @@
       >扫描记录可在快递管家PC端【退货包裹】菜单中查看</text
     >
     <view class="operat-view">
-      <text class="tip">绑定扫描人：{{ scanMan || '' }}</text>
-      <verify-switch @onSwitchChange="onSwitchChange"></verify-switch>
+      <text class="scan-user">绑定扫描人：{{ scanMan || '' }}</text>
+      <verify-switch :goodCheckSwitch="goodCheckSwitch" @onSwitchChange="onSwitchChange"></verify-switch>
     </view>
   </view>
 </template>
@@ -27,6 +27,10 @@ export default {
     scanMan: {
       type: String,
       default: ''
+    },
+    goodCheckSwitch: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -58,22 +62,20 @@ export default {
     color: rgba(0, 0, 0, 0.64);
   }
   .operat-view {
-    width: 100%;
+    width: 96%;
     position: absolute;
-    padding-right: 24rpx;
+    padding: 15rpx 0;
     top: 40rpx;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
-  .tip {
+  .scan-user {
     color: #1f2835;
     font-size: 24rpx;
-
     font-weight: 500;
     white-space: wrap;
-
     box-sizing: border-box;
   }
 }

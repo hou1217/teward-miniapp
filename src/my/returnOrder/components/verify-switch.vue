@@ -19,6 +19,12 @@ const TIP = '扫描运单号识别到商品后系\n统自动跳转至商品验�
 const app = getApp()
 export default {
   components: {},
+  props: {
+    goodCheckSwitch: {
+      type: Boolean,
+      default: false
+    }
+  },
   data() {
     return {
       TIP,
