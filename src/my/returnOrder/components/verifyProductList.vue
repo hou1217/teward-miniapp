@@ -193,7 +193,10 @@ export default {
       this.$emit('multiPopChange', false)
     },
     scrollTo(id) {
-      this.innerTarget = `item_${id}`
+      this.innerTarget = ''
+      this.$nextTick(() => {
+        this.innerTarget = `item_${id}`
+      })
     },
     onMultConfirm(selected) {
       const targetIndex = this.goodList.findIndex(item => item.verifyGoodsId === selected.verifyGoodsId)

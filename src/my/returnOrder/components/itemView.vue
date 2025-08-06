@@ -74,8 +74,20 @@
     <view v-if="item.aftersaleId || item.orderId" class="afterSale-info">
       <view v-if="item.verifyGoodsStatus">
         <text class="gray-txt">验货结果:</text>
-        <text>收货商品数({{ item.returnGoodsNum || 0 }})</text>
-        <text>次品数({{ item.defectiveGoodsNum || 0 }})</text>
+        <text
+          >收货商品数({{
+            item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
+              ? item.aftersaleGoodsList[0].returnGoodsNum
+              : 0
+          }})</text
+        >
+        <text
+          >次品数({{
+            item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
+              ? item.aftersaleGoodsList[0].defectiveGoodsNum
+              : 0
+          }})</text
+        >
       </view>
     </view>
     <!-- 底部操作栏 -->
