@@ -61,11 +61,11 @@ import dayjs from 'dayjs'
 import chargeItem from './components/chargeItem/chargeItem'
 import { pageSmbOrderApi, getSmbOrderStatApi } from '@/api/logisticsMonitorApi'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
-import tabList from './components/tabList/tabList.vue'
+import TabList from './components/tabList/tabList'
 
 export default {
   components: {
-    tabList,
+    TabList,
     MescrollUni,
     chargeItem
   },
@@ -111,7 +111,7 @@ export default {
       isBottom: 200,
       platform: '',
       total: 0,
-      topH: 240,
+      topH: 100,
       action: null,
       mountInfo: {
         pendingCount: '-', // 待揽收数量
@@ -135,7 +135,8 @@ export default {
           title: '加载中...',
           mask: true
         })
-        this.mescroll && this.mescroll.scrollTo(0)
+        this.handleSearch()
+        this.handlerSmbOrderSat()
       }
     })
   },
@@ -157,14 +158,7 @@ export default {
       this.mescroll.resetUpScroll()
     },
     async getList() {
-      let rangeTime = JSON.parse(JSON.stringify(this.range))
-      if (Array.isArray(rangeTime) && rangeTime.length === 1) {
-        const date = rangeTime[0]
-        rangeTime.push(date)
-      } else if (Array.isArray(rangeTime) && rangeTime.length !== 2) {
-        const temp = dayjs(new Date()).format('YYYY-MM-DD')
-        rangeTime = [temp, temp]
-      }
+      let rangeTime = this.range
       const params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
@@ -186,6 +180,9 @@ export default {
               this.listData = content
               this.mescroll.endByPage(list.length, total)
             }, 500)
+          } else {
+             this.listData = []
+            this.mescroll.endByPage(0, 0)
           }
           this.total = total
         } else {
@@ -219,10 +216,11 @@ export default {
     },
     refreshFilterTime(val) {
       if (!val) return
-      console.log('val', val)
+      console.log('val===》', val)
       this.$nextTick(() => {
         this.range = JSON.parse(JSON.stringify(val.rangeValue))
         this.handleSearch()
+        this.handlerSmbOrderSat()
       })
     },
     // 查看物流
@@ -253,8 +251,13 @@ export default {
       return `${data.substring(0, 1)}*${data.substring(length - 1)}` // 返回前两个字符和后面用*替换的部分
     },
     async handlerSmbOrderSat() {
+      let rangeTime = this.range
+      const params = {
+        beginTime: `${rangeTime[0]} 00:00:00`,
+        endTime: `${rangeTime[1]} 23:59:59`
+      }
       try {
-        const { status, result } = await getSmbOrderStatApi({})
+        const { status, result } = await getSmbOrderStatApi(params)
         if (status) {
           this.mountInfo = result
         }

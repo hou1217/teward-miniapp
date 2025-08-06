@@ -1,6 +1,6 @@
 <template>
   <view class="tab">
-    <view class="tui-dropdownlist" :style="{ height: selectH + 'rpx' }">
+    <view class="tui-dropdownlist">
       <view class="option-list-inner">
         <view
           v-for="item in dateTypeList"
@@ -61,7 +61,6 @@ export default {
       dateType: DATA_TYPE.TODAY,
       showCanlender: false,
       rangeValue: [],
-      selectH: 88,
       DATA_TYPE,
       endDate: dayjs(new Date()).format('YYYY-MM-DD'),
       startDate: dayjs(new Date())
@@ -99,9 +98,7 @@ export default {
       return this.btnText
     }
   },
-  created() {
-    this.setTimeTab(this.timeType)
-  },
+  created() {},
   methods: {
     setTimeTab(type) {
       const obj = this.typeFilter(type, this.rangeValue)
@@ -129,7 +126,7 @@ export default {
               .add(-1, 'day')
               .format(format),
             dayjs(new Date())
-              .add(0)
+              .add(-1, 'day')
               .format(format)
           ]
           break
@@ -206,14 +203,12 @@ export default {
 .tab {
   position: relative;
   width: 750rpx;
-  height: 90rpx;
   box-sizing: border-box;
-  padding: 11rpx 0;
   display: flex;
   align-items: center;
   .tui-dropdownlist {
     width: 100%;
-    height: 88rpx;
+    height: auto;
     background: #fff;
     box-sizing: border-box;
     transition: all 0.2s ease-in-out;
@@ -361,7 +356,7 @@ export default {
     }
 
     .option-list-inner {
-      padding: 10rpx 20rpx;
+      padding: 20rpx;
       display: flex;
       justify-content: space-between;
       align-items: center;
