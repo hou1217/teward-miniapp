@@ -67,7 +67,7 @@ export default {
         case '6':
           orderStatusName = '已签收'
           break
-         case '7':
+        case '7':
           orderStatusName = '退件'
           break
         case '8':
