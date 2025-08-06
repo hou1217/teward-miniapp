@@ -33,7 +33,6 @@
 
 <script>
 import dayjs from 'dayjs'
-import { settlementStatusArray, settlementTypeArray } from '../../emnu.js'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker'
 
 const DATA_TYPE = {
@@ -66,8 +65,6 @@ export default {
       startDate: dayjs(new Date())
         .add(-180, 'day')
         .format('YYYY-MM-DD'),
-      channelArr: settlementStatusArray,
-      settlementTypeArr: settlementTypeArray,
       dateTypeList: [
         {
           type: DATA_TYPE.LAST_DAY,

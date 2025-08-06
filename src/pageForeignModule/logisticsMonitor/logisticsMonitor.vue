@@ -111,7 +111,7 @@ export default {
       isBottom: 200,
       platform: '',
       total: 0,
-      topH: 100,
+      topH: 248,
       action: null,
       mountInfo: {
         pendingCount: '-', // 待揽收数量
@@ -217,6 +217,7 @@ export default {
     refreshFilterTime(val) {
       if (!val) return
       console.log('val===》', val)
+      this.tabActive = 1
       this.$nextTick(() => {
         this.range = JSON.parse(JSON.stringify(val.rangeValue))
         this.handleSearch()
