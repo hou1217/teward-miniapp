@@ -1,21 +1,6 @@
 {
   "pages": [
     {
-      "path": "pages/buySheet/buySheet",
-      "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值",
-        "enablePullDownRefresh": false,
-        "allowsBounceVertical": "NO",
-        "mp-alipay": {
-          "allowsBounceVertical": "NO"
-        },
-        "backgroundColorTop": "#fff",
-        "backgroundColorBottom": "#FFFFFF"
-      }
-    },
-    {
       "path": "pages/index/index",
       "style": {
         "enablePullDownRefresh": false,
@@ -35,6 +20,21 @@
       "style": {
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/buySheet/buySheet",
+      "style": {
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值",
+        "enablePullDownRefresh": false,
+        "allowsBounceVertical": "NO",
+        "mp-alipay": {
+          "allowsBounceVertical": "NO"
+        },
+        "backgroundColorTop": "#fff",
+        "backgroundColorBottom": "#FFFFFF"
       }
     },
     {
@@ -930,7 +930,8 @@
           "style": {
             "navigationBarTitleText": "活动报价表",
             "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black"
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false
           }
         },
         {
@@ -988,6 +989,26 @@
     {
       "root": "my",
       "pages": [
+        {
+          "path": "reconciliationStatement/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "disableScroll": true,
+            "navigationBarTitleText": "对账账单"
+          }
+        },
+        {
+          "path": "customerShippingInvoice/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "disableScroll": true,
+            "navigationBarTitleText": "客户发货账单"
+          }
+        },
         {
           "path": "returnToOrderResult/index",
           "style": {
@@ -1608,6 +1629,19 @@
             "navigationBarBackgroundColor": "#FFF",
             "navigationBarTextStyle": "black",
             "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pageForeignModule",
+      "pages": [
+        {
+          "path": "logisticsMonitor/logisticsMonitor",
+          "style": {
+            "navigationBarTitleText": "发货物流监控",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
           }
         }
       ]

@@ -12,7 +12,7 @@
       </view>
       <view class="labelwrap">
         <view v-if="item.orderStatus === 10" class="label afterSale">退件</view>
-        <view class="label">{{ item.billStatus }}</view>
+        <view class="label">{{ item.billStatus | billStatusFilter }}</view>
       </view>
     </view>
     <view class="receiveinfo">
@@ -39,15 +39,48 @@
 </template>
 <script>
 import { copyInfo } from '@/utils/util'
-import { settlementStatusArray } from '../../emnu.js'
 
 export default {
   name: 'discountItem',
   filters: {
-    settlementStatusFilter(val) {
-      const settlementStatus = settlementStatusArray.find(ele => ele.channel === val)
-      if (settlementStatus) return settlementStatus.name
-      return '-'
+    billStatusFilter(val) {
+      let orderStatusName = '-'
+      switch (val) {
+        case '0':
+          orderStatusName = '未处理'
+          break
+        case '1':
+          orderStatusName = '已分配网点'
+          break
+        case '2':
+          orderStatusName = '网点接单'
+          break
+        case '3':
+          orderStatusName = '揽件'
+          break
+        case '4':
+          orderStatusName = '派件'
+          break
+        case 5:
+          orderStatusName = '入站'
+          break
+        case '6':
+          orderStatusName = '已签收'
+          break
+        case '7':
+          orderStatusName = '退件'
+          break
+        case '8':
+          orderStatusName = '退件签收'
+          break
+        case '9':
+          orderStatusName = '问题件'
+          break
+        default:
+          orderStatusName = '-'
+          break
+      }
+      return orderStatusName
     }
   },
   props: {
