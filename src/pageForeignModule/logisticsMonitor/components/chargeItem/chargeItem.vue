@@ -28,7 +28,7 @@
           >
         </view>
       </view>
-      <view class="sendtime">发出时间：{{ item.orderCreateDate }}</view>
+      <view v-if="item.collectTime" class="sendtime">发出时间：{{ item.collectTime }}</view>
     </view>
     <view class="btnwrap">
       <view class="btntextwrap">
