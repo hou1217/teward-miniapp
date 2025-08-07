@@ -9,8 +9,8 @@
           :class="{ active: item.type === dateType, fromCheck: true, shrink: item.type === DATA_TYPE.CUSTOMER }"
           @click="setTimeTab(item.type)"
         >
-        <text v-if="item.type === DATA_TYPE.CUSTOMER && item.type === dateType && timeName">{{timeName}}</text>
-        <text v-else>{{item.name}}</text>
+          <text v-if="item.type === DATA_TYPE.CUSTOMER && item.type === dateType && timeName">{{ timeName }}</text>
+          <text v-else>{{ item.name }}</text>
         </view>
       </view>
       <view v-if="showCanlender" class="backBlack">
