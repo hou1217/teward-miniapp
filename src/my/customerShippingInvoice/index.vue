@@ -468,16 +468,17 @@ export default {
       if (item.type !== 4) {
         if (this.selectType === item.type) return
         this.showCalendar = false
+        this.selectType = item.type
         this.btnList[3].label = '自定义'
         this.getDataList()
         //
       } else {
+        this.selectType = item.type
         if (!this.rangeValue || this.rangeValue.length === 0) {
           this.setRangeValue()
         }
         this.showCalendar = true
       }
-      this.selectType = item.type
     }
   }
 }
