@@ -138,18 +138,36 @@
               v-if="
                 item.scalperEleAccountCustomerStatList &&
                   item.scalperEleAccountCustomerStatList.length > 0 &&
-                  (item.scalperEleAccountCustomerStatList.length < item.scalperEleAccountCustomerCount ||
-                    (!item.isClick && item.scalperEleAccountCustomerStatList.length > 3))
+                  item.scalperEleAccountCustomerStatList.length > 3
               "
               class="more-btn"
-              @tap.prevent.stop="onMore(item)"
             >
-              <view v-if="!isLoading" class="more-btn-text">查看更多</view>
-              <image
-                v-if="!isLoading"
-                class="gray-down-icon"
-                src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-down-arrow.png"
-              />
+              <view
+                v-if="
+                  !isLoading &&
+                    (item.scalperEleAccountCustomerStatList.length < item.scalperEleAccountCustomerCount ||
+                      (!item.isClick && item.scalperEleAccountCustomerStatList.length > 3))
+                "
+                class="more-btn"
+                @tap.prevent.stop="onMore(item)"
+              >
+                <view class="more-btn-text">查看更多</view>
+                <image
+                  class="gray-down-icon"
+                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-down-arrow.png"
+                />
+              </view>
+              <view
+                v-if="!isLoading && item.isClick && item.scalperEleAccountCustomerStatList.length > 3"
+                class="more-btn"
+                @tap.prevent.stop="onHideMore(item)"
+              >
+                <view class="more-btn-text">收起</view>
+                <image
+                  class="gray-up-icon"
+                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/gray-down-arrow.png"
+                />
+              </view>
               <uni-icons v-if="isLoading" type="loop" size="16" color="#999da3"></uni-icons>
               <view v-if="isLoading" class="more-btn-text">正在加载中...</view>
             </view>
@@ -261,6 +279,14 @@ export default {
     this.getDataList()
   },
   methods: {
+    onHideMore(item) {
+      if (item.isClick) {
+        this.$nextTick(() => {
+          item.isClick = false
+          console.log('onHideMore ===>', item, this.listData)
+        })
+      }
+    },
     onMore(item) {
       if (!item.isClick) {
         this.$nextTick(() => {
@@ -511,6 +537,11 @@ export default {
           .gray-down-icon {
             width: 36rpx;
             height: 36rpx;
+          }
+          .gray-up-icon {
+            width: 36rpx;
+            height: 36rpx;
+            transform: rotate(180deg);
           }
         }
         .items_sub_list_col {
