@@ -109,7 +109,8 @@ export default {
         }
       },
       downOptions: {
-        auto: false
+        auto: false,
+        isLock: true
       },
       isBottom: 20,
       platform: '',
@@ -134,10 +135,6 @@ export default {
     }
     this.$nextTick(() => {
       if (loginRes) {
-        uni.showLoading({
-          title: '加载中...',
-          mask: true
-        })
         this.handleSearch()
         this.handlerSmbOrderSat()
       }
@@ -161,6 +158,10 @@ export default {
       this.mescroll.resetUpScroll()
     },
     async getList() {
+      uni.showLoading({
+          title: '加载中...',
+          mask: true
+        })
       const rangeTime = this.range
       const params = {
         pageSize: this.pageSize,
