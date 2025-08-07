@@ -159,9 +159,9 @@ export default {
     },
     async getList() {
       uni.showLoading({
-          title: '加载中...',
-          mask: true
-        })
+        title: '加载中...',
+        mask: true
+      })
       const rangeTime = this.range
       const params = {
         pageSize: this.pageSize,
