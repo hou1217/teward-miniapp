@@ -2,7 +2,10 @@
   <view class="container discountWrap">
     <view class="topBox">
       <tab-list ref="tabListRef" :timeType="dateType" @refreshFilterTime="refreshFilterTime" @reset="reset"></tab-list>
-      <view v-if="mountInfo.allCount && Number(mountInfo.allCount) > 0" class="staticsWrap">
+      <view
+        v-if="(mountInfo.allCount && Number(mountInfo.allCount) > 0) || Number(listData.length)"
+        class="staticsWrap"
+      >
         <view class="staticone" :class="{ active: tabActive === 1 }" @tap="onChangeTab(1)">
           <view class="num">{{ mountInfo.pendingCount || '-' }}</view>
           <view class="text">待揽收</view>
@@ -161,7 +164,7 @@ export default {
       const rangeTime = this.range
       const params = {
         pageSize: this.pageSize,
-        pageNum: this.pageNum,
+        current: this.pageNum,
         beginTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`,
         status: this.tabActive

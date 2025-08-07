@@ -12,7 +12,7 @@
           </view>
         </view>
         <view class="labelwrap">
-          <view v-if="item.orderStatus === 10" class="label afterSale">退件</view>
+          <view v-if="item.orderStatus === '10'" class="label afterSale">退件</view>
           <view class="label">{{ item.billStatus | billStatusFilter }}</view>
         </view>
       </view>
@@ -28,7 +28,7 @@
           >
         </view>
       </view>
-      <view class="sendtime">发出时间：{{ item.orderCreateDate }}</view>
+      <view v-if="item.collectTime" class="sendtime">发出时间：{{ item.collectTime }}</view>
     </view>
     <view class="btnwrap">
       <view class="btntextwrap">
