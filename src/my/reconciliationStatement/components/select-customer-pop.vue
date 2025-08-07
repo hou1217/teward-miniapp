@@ -195,7 +195,7 @@ export default {
     clearSearchText() {
       this.account = ''
       this.pageNum = 1
-      this.getDataList()
+      this.downCallback()
     },
     getDataList() {
       uni.showLoading()
@@ -212,7 +212,7 @@ export default {
         .then(res => {
           uni.hideLoading({ noConflict: true })
           if (res.status) {
-            let content = this.listData
+            let content = this.customerList
             if (this.pageNum === 1) {
               content = []
               if (this.selectDefault && this.selectDefault.key) {
@@ -233,7 +233,7 @@ export default {
             setTimeout(() => {
               this.customerList = content
               console.log('getDataList===>', this.customerList, this.total)
-              this.mescroll.endByPage(this.customerList.length, this.total)
+              this.mescroll.endByPage(this.customerList.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           } else {
             uni.showToast({
@@ -242,7 +242,7 @@ export default {
               icon: 'none'
             })
             setTimeout(() => {
-              this.mescroll.endByPage(this.customerList.length, this.total)
+              this.mescroll.endByPage(this.customerList.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           }
         })
@@ -260,14 +260,14 @@ export default {
     onSearchCustomer() {
       this.pageNum = 1
       this.pageSize = 10
-      this.getDataList()
+      this.downCallback()
     },
     open() {
       console.log('open=======', this.selectDefault)
       this.$nextTick(() => {
         this.account = this.text
         this.$refs.sheetCustomer.open()
-        this.getDataList()
+        this.downCallback()
       })
     },
     close() {

@@ -91,16 +91,7 @@
               <view class="items_number_info_text">发货量</view>
             </view>
           </view>
-          <view
-            :class="
-              item.scalperEleAccountCustomerStatList &&
-              item.scalperEleAccountCustomerStatList.length > 0 &&
-              item.scalperEleAccountCustomerStatList.length < item.scalperEleAccountCustomerCount
-                ? ''
-                : 'no-sub'
-            "
-            class="items_sub_list"
-          >
+          <view class="items_sub_list">
             <view
               v-for="(item2, index2) in item.scalperEleAccountCustomerStatList"
               v-if="index2 <= 2 || (item.isClick && index2 > 2)"
@@ -218,7 +209,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 20 }, // 默认值
+        page: { num: 0, size: 5 }, // 默认值
         noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -276,7 +267,7 @@ export default {
   async onShow() {
     const res = await this.$handleUserLogin()
     if (!res) return
-    this.getDataList()
+    this.downCallback()
   },
   methods: {
     onHideMore(item) {
@@ -310,7 +301,9 @@ export default {
         .then(res => {
           if (res.status) {
             this.$nextTick(() => {
-              item.scalperEleAccountCustomerStatList.push(res.result.list || [])
+              item.scalperEleAccountCustomerStatList = item.scalperEleAccountCustomerStatList.concat(res.list || [])
+              console.log('onMore item===>', item)
+              console.log('onMore isLoading===>', this.listData)
             })
           } else {
             uni.showToast({
@@ -441,8 +434,8 @@ export default {
             content = content.concat(list)
             setTimeout(() => {
               this.listData = content
-              console.log('')
-              this.mescroll.endByPage(this.listData.length, this.total)
+              console.log('this.listData===》', this.listData)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           } else {
             uni.showToast({
@@ -468,19 +461,22 @@ export default {
       console.log(this.rangeValue)
       this.showCalendar = false
       // this.selectType = 1
-      this.getDataList()
+      this.pageNum = 1
+      this.downCallback()
     },
     reset() {
       this.btnList[3].label = '自定义'
       this.showCalendar = false
       this.selectType = 1
-      this.getDataList()
+      this.pageNum = 1
+      this.downCallback()
     },
     refreshFilterTime() {
       console.log(this.rangeValue)
       this.btnList[3].label = `${this.rangeValue[0]}~${this.rangeValue[1]}`
       this.showCalendar = false
-      this.getDataList()
+      this.pageNum = 1
+      this.downCallback()
     },
     maskClick() {},
     setRangeValue() {
@@ -496,7 +492,8 @@ export default {
         this.showCalendar = false
         this.selectType = item.type
         this.btnList[3].label = '自定义'
-        this.getDataList()
+        this.pageNum = 1
+        this.mescroll.resetUpScroll()
         //
       } else {
         this.selectType = item.type
@@ -523,9 +520,7 @@ export default {
       margin-bottom: 20rpx;
       .items_sub_list {
         padding-top: 20rpx;
-        &.no-sub {
-          padding-bottom: 20rpx;
-        }
+        padding-bottom: 20rpx;
         .more-btn {
           display: flex;
           align-items: center;

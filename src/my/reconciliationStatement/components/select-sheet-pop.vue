@@ -128,7 +128,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 20 }, // 默认值
+        page: { num: 0, size: 10 }, // 默认值
         noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -194,7 +194,7 @@ export default {
     clearSearchText() {
       this.account = ''
       this.pageNum = 1
-      this.getDataList()
+      this.downCallback()
     },
     getDataList() {
       uni.showLoading()
@@ -233,7 +233,7 @@ export default {
             setTimeout(() => {
               this.sheetList = content
               console.log('sheetList===>', this.sheetList)
-              this.mescroll.endByPage(this.sheetList.length, this.total)
+              this.mescroll.endByPage(this.sheetList.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           } else {
             uni.showToast({
@@ -242,7 +242,7 @@ export default {
               icon: 'none'
             })
             setTimeout(() => {
-              this.mescroll.endByPage(this.sheetList.length, this.total)
+              this.mescroll.endByPage(this.sheetList.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           }
         })
@@ -264,7 +264,7 @@ export default {
     },
     onSearchSheet() {
       this.pageNum = 1
-      this.getDataList()
+      this.downCallback()
     },
     open() {
       console.log('open=======', this.selectDefault)
@@ -272,7 +272,7 @@ export default {
         this.pageNum = 1
         this.account = this.text
         this.$refs.selectSheet.open()
-        this.getDataList()
+        this.downCallback()
       })
     },
     close() {
