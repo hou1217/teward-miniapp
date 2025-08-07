@@ -61,12 +61,7 @@
             >取消并回收</view
           >
           <view
-            v-if="
-              (list.agentStatus === 0 || list.agentStatus === 2) &&
-                !get_face &&
-                list.platformId !== 'LocalStore' &&
-                list.downOrderType !== 1
-            "
+            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.downOrderType !== 1"
             class="cont"
             @tap="submitSupplier"
             >提交给供货商</view

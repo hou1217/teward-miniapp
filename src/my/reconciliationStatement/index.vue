@@ -75,12 +75,12 @@
             <view class="number-total-number">{{ sendCount }}</view>
             <view class="number-total-text">发货量</view>
           </view>
-          <view v-if="sheetInfo || !customerInfo" class="line"></view>
-          <view v-if="sheetInfo && customerInfo" class="number-total-col">
+          <view class="line"></view>
+          <view v-if="customerInfo" class="number-total-col">
             <view class="number-total-number">{{ eleCount }}</view>
             <view class="number-total-text">发货电子面单</view>
           </view>
-          <view v-else-if="sheetInfo || !customerInfo" class="number-total-col">
+          <view v-else class="number-total-col">
             <view class="number-total-number">{{ customerCount }}</view>
             <view class="number-total-text">客户数量</view>
           </view>
