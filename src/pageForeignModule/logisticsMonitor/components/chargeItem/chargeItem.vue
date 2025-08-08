@@ -13,7 +13,7 @@
         </view>
         <view class="labelwrap">
           <view v-if="item.orderStatus === '10'" class="label afterSale">退件</view>
-          <view class="label">{{ item.billStatus | billStatusFilter }}</view>
+          <view v-if="item.billStatus" class="label">{{ item.billStatus | billStatusFilter }}</view>
         </view>
       </view>
       <view class="receiveinfo">
