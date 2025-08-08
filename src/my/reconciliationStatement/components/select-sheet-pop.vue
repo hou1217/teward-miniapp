@@ -322,6 +322,8 @@ export default {
     padding: 22rpx 40rpx;
     font-size: 28rpx;
     flex: 1;
+    position: relative;
+    z-index: 10;
   }
   .search-btn {
     font-size: 28rpx;
