@@ -49,22 +49,22 @@ export default {
       let orderStatusName = '-'
       switch (val) {
         case '0':
-          orderStatusName = '未处理'
+          orderStatusName = '待揽件'
           break
         case '1':
-          orderStatusName = '已分配网点'
+          orderStatusName = '收件'
           break
         case '2':
-          orderStatusName = '网点接单'
+          orderStatusName = '发件'
           break
         case '3':
-          orderStatusName = '揽件'
+          orderStatusName = '到件'
           break
         case '4':
           orderStatusName = '派件'
           break
         case 5:
-          orderStatusName = '入站'
+          orderStatusName = '待取件'
           break
         case '6':
           orderStatusName = '已签收'
