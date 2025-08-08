@@ -121,11 +121,11 @@ import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
-import { sumbitProxyOrder, cancelProxyOrder } from '@/utils/service'
+import { sumbitProxyOrder } from '@/utils/service'
 
 // import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
-import { deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
+import { cancelProxyOrderApi, deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
 import { list } from '../../service/data'
 
 const app = getApp()
@@ -429,12 +429,9 @@ export default {
         confirmColor: '#0659EE',
         success(res) {
           if (res.confirm) {
-            cancelProxyOrder({
-              // orderNo: that.list.id
-              cancelOrderRequest: JSON.stringify({
-                id: that.list.kdgjOrderId,
-                reason: '买家取消订单了'
-              })
+            cancelProxyOrderApi({
+              kdgjOrderId: that.list.kdgjOrderId,
+              reason: '买家取消订单了'
             }).then(res => {
               if (res.status) {
                 that.setData({
