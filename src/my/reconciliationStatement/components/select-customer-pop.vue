@@ -215,20 +215,27 @@ export default {
             let content = this.customerList
             if (this.pageNum === 1) {
               content = []
-              if (this.selectDefault && this.selectDefault.key) {
+              if (this.selectDefault && this.selectDefault.key && !this.account) {
                 content.push(this.selectDefault)
               }
             }
             let list = res.list || []
             this.total = res.total
-            list = list
-              .map(item => {
-                return {
-                  ...item,
-                  key: `${item.smbCustomerName}-${item.smbCustomerMobile}`
-                }
-              })
-              .filter(i => i.key !== this.selectDefault?.key)
+            list = !this.account
+              ? list
+                  .map(item => {
+                    return {
+                      ...item,
+                      key: `${item.smbCustomerName}-${item.smbCustomerMobile}`
+                    }
+                  })
+                  .filter(i => i.key !== this.selectDefault?.key)
+              : list.map(item => {
+                  return {
+                    ...item,
+                    key: `${item.smbCustomerName}-${item.smbCustomerMobile}`
+                  }
+                })
             content = content.concat(list)
             setTimeout(() => {
               this.customerList = content
