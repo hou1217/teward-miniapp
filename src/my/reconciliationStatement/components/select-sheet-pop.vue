@@ -14,21 +14,23 @@
     <template slot="content">
       <view class="content">
         <view class="search-wrap">
-          <input
-            v-model="account"
-            :focus="focus"
-            type="text"
-            class="query-input"
-            placeholder="请输入电子面单账号"
-            @focus="searchFocus"
-            @blur="searchBlur"
-          />
-          <image
-            v-if="account"
-            class="clear-icon"
-            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5ba793d2efae473ea5f162da968e311a.png"
-            @tap.prevent.stop="clearSearchText"
-          />
+          <view class="search-area">
+            <input
+              v-model="account"
+              :focus="focus"
+              type="text"
+              class="query-input"
+              placeholder="请输入电子面单账号"
+              @focus="searchFocus"
+              @blur="searchBlur"
+            />
+            <image
+              v-if="account"
+              class="clear-icon"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/5ba793d2efae473ea5f162da968e311a.png"
+              @tap.prevent.stop="clearSearchText"
+            />
+          </view>
           <view v-if="account || focus" class="search-btn" @tap="onSearchSheet">搜索</view>
         </view>
         <mescroll-uni
@@ -309,12 +311,17 @@ export default {
   align-items: center;
   border-bottom: 1rpx solid #f5f5f6;
   position: relative;
+  .search-area {
+    display: flex;
+    align-items: center;
+    border-radius: 44rpx;
+    background: #f2f3f5;
+    flex: 1;
+  }
   .clear-icon {
-    position: absolute;
-    right: 130rpx;
     width: 32rpx;
     height: 32rpx;
-    z-index: 100;
+    padding: 20rpx 32rpx;
   }
   .query-input {
     border-radius: 44rpx;
