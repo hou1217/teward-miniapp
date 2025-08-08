@@ -169,7 +169,7 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <view class="tui-dropdownlist" :class="[showCalendar ? 'tui-dropdownlist-show' : '']">
+    <view v-if="showCalendar" class="tui-dropdownlist tui-dropdownlist-show">
       <datetime-picker
         v-model="rangeValue"
         type="daterange"
@@ -464,7 +464,6 @@ export default {
       console.log(this.rangeValue)
       this.showCalendar = false
       // this.selectType = 1
-      this.getRangeValue()
       if (this.selectType === 4) {
         this.btnList[3].label = `${this.rangeValue[0]}~${this.rangeValue[1]}`
       }
@@ -475,7 +474,6 @@ export default {
       this.btnList[3].label = '自定义'
       this.showCalendar = false
       this.selectType = 1
-      this.getRangeValue()
       this.pageNum = 1
       this.downCallback()
     },
@@ -501,11 +499,8 @@ export default {
           preMonth + 1,
           0
         ).getDate()}`
-        this.$nextTick(() => {
-          this.rangeValue = [beginTime, endTime]
-          console.log('this.rangeValue===>2', this.rangeValue)
-          this.$forceUpdate()
-        })
+        this.rangeValue = JSON.parse(JSON.stringify([beginTime, endTime]))
+        console.log('this.rangeValue===>2', this.rangeValue)
       }
       if (this.selectType === 3) {
         // 创建一个新的日期对象，避免修改原始日期
@@ -520,34 +515,18 @@ export default {
           preMonth + 1,
           0
         ).getDate()}`
-        this.$nextTick(() => {
-          this.rangeValue = [beginTime, endTime]
-          console.log('this.rangeValue===>3', this.rangeValue)
-          this.$forceUpdate()
-        })
+        this.rangeValue = JSON.parse(JSON.stringify([beginTime, endTime]))
+        console.log('this.rangeValue===>3', this.rangeValue)
       }
       if (this.selectType === 1) {
         const year = new Date().getFullYear()
         const month = new Date().getMonth()
         const beginTime = `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01`
         const endTime = dayjs(new Date()).format('YYYY-MM-DD')
-        this.$nextTick(() => {
-          this.rangeValue = [beginTime, endTime]
-          console.log('this.rangeValue===>1', this.rangeValue)
-        })
+
+        this.rangeValue = JSON.parse(JSON.stringify([beginTime, endTime]))
+        console.log('this.rangeValue===>1', this.rangeValue)
       }
-    },
-    setRangeValue() {
-      const year = new Date().getFullYear()
-      const month = new Date().getMonth()
-      console.log(new Date().getDate())
-      this.rangeValue = [
-        `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01`,
-        `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-${new Date().getDate()}`
-      ]
-      this.btnList[3].label = `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01~${year}-${
-        month + 1 < 10 ? '0' : ''
-      }${month + 1}-${new Date().getDate()}`
     },
     onChangeTab(item) {
       if (item.type !== 4) {
@@ -555,17 +534,15 @@ export default {
         this.showCalendar = false
         this.selectType = item.type
         this.btnList[3].label = '自定义'
-        this.getRangeValue()
         this.pageNum = 1
         this.mescroll.resetUpScroll()
         //
       } else {
-        this.showCalendar = true
-        this.selectType = item.type
-        console.log('onChangeTab ===>', this.rangeValue)
-        if (!this.rangeValue || this.rangeValue.length === 0) {
-          this.setRangeValue()
-        }
+        this.$nextTick(() => {
+          this.getRangeValue()
+          this.selectType = item.type
+          this.showCalendar = true
+        })
       }
     }
   }

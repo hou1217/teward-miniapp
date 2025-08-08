@@ -502,7 +502,7 @@ export default {
     },
     onChangeTab(item) {
       if (item.type === 4) {
-        this.setRangeValue()
+        this.getRangeValue()
         this.timeType = item.type
         this.timeText = this.getTimeLabel()
       } else {
@@ -512,6 +512,49 @@ export default {
         this.timePopVisible = false
         this.selectTab = 1
         this.refreshOnLoad()
+      }
+    },
+    getRangeValue() {
+      if (this.timeType === 2) {
+        // 创建一个新的日期对象，避免修改原始日期
+        const previousMonthDate = new Date()
+        // 设置月份为前一个月
+        const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 1))
+        const preYear = pre.getFullYear()
+        const preMonth = pre.getMonth()
+        const beginTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-01`
+        const endTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-${new Date(
+          preYear,
+          preMonth + 1,
+          0
+        ).getDate()}`
+        this.rangeValue = JSON.parse(JSON.stringify([beginTime, endTime]))
+        console.log('this.rangeValue===>2', this.rangeValue)
+      }
+      if (this.timeType === 3) {
+        // 创建一个新的日期对象，避免修改原始日期
+        const previousMonthDate = new Date()
+        // 设置月份为前一个月
+        const pre = new Date(previousMonthDate.setMonth(previousMonthDate.getMonth() - 2))
+        const preYear = pre.getFullYear()
+        const preMonth = pre.getMonth()
+        const beginTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-01`
+        const endTime = `${preYear}-${preMonth + 1 < 10 ? '0' : ''}${preMonth + 1}-${new Date(
+          preYear,
+          preMonth + 1,
+          0
+        ).getDate()}`
+        this.rangeValue = JSON.parse(JSON.stringify([beginTime, endTime]))
+        console.log('this.rangeValue===>3', this.rangeValue)
+      }
+      if (this.timeType === 1) {
+        const year = new Date().getFullYear()
+        const month = new Date().getMonth()
+        const beginTime = `${year}-${month + 1 < 10 ? '0' : ''}${month + 1}-01`
+        const endTime = dayjs(new Date()).format('YYYY-MM-DD')
+
+        this.rangeValue = JSON.parse(JSON.stringify([beginTime, endTime]))
+        console.log('this.rangeValue===>1', this.rangeValue)
       }
     },
     showTimePop() {
