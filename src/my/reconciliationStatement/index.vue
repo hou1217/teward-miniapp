@@ -338,7 +338,10 @@ export default {
       })
     },
     getDataList() {
-      uni.showLoading()
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       const params = this.getParams()
       console.log('getDataList params===>', params)
       listScalperStatDetailApi(params).then(res => {

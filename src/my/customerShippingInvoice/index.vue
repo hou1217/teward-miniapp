@@ -412,7 +412,10 @@ export default {
       console.log('获取列表')
       const params = this.getParams()
       console.log('获取列表params ===>', params)
-      uni.showLoading()
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       pageScalperEleAccountStatApi(params)
         .then(res => {
           uni.hideLoading({ noConflict: true })
