@@ -2581,12 +2581,11 @@ export default {
 
 .icon-box2 {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 14rpx;
+  left: -10rpx;
   right: 30rpx;
-  width: 150rpx;
+  width: 40rpx;
   height: 100rpx;
-  line-height: 98rpx;
 }
 
 .img-box2 {
