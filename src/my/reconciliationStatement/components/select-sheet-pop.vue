@@ -199,7 +199,10 @@ export default {
       this.downCallback()
     },
     getDataList() {
-      uni.showLoading()
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       this.$emit('changeSearchText', this.account)
       pageScalperEleAccountApi({
         pageSize: this.pageSize,
