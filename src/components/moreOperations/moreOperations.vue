@@ -121,11 +121,14 @@ import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
-import { sumbitProxyOrder } from '@/utils/service'
-
 // import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
-import { cancelProxyOrderApi, deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
+import {
+  cancelProxyOrderApi,
+  submitProxyOrderApi,
+  deleteOrderAndRecycleBillCodeApi,
+  recycleBillCode
+} from '@/api/print/print'
 import { list } from '../../service/data'
 
 const app = getApp()
@@ -263,11 +266,9 @@ export default {
         return
       }
       uni.showLoading()
-      sumbitProxyOrder({
-        submitOrderRequest: JSON.stringify({
-          id: this.list.kdgjOrderId,
-          relationId: this.supplierItem.id
-        })
+      submitProxyOrderApi({
+        kdgjOrderIdList: [this.list.kdgjOrderId],
+        relationId: this.supplierItem.id
       }).then(res => {
         uni.hideLoading()
         if (res.status) {

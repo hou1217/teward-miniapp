@@ -24,6 +24,7 @@
               placeholder="请输入手机号后四位"
               @focus="searchFocus"
               @blur="searchBlur"
+              @confirm="onSearchCustomer"
             />
             <image
               v-if="account"
