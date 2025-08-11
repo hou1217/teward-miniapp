@@ -148,6 +148,7 @@
       <view v-if="timeType === 4" class="calendar-wrap">
         <datetime-picker
           v-model="rangeValue"
+          :maxDays="90"
           type="daterange"
           :end="getDay()"
           @input="refreshFilterTime"
@@ -850,11 +851,18 @@ export default {
               font-size: 32rpx;
               font-weight: 500;
               color: #1f2835;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              max-width: 350rpx;
             }
             .customer-mobile {
               font-size: 28rpx;
               padding-left: 16rpx;
               color: #999da3;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
             }
           }
           .address {
@@ -863,7 +871,10 @@ export default {
             color: #999da3;
             overflow: hidden;
             text-overflow: ellipsis;
-            white-space: nowrap;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            max-width: 600rpx;
           }
           .sheet-name {
             font-size: 32rpx;
@@ -877,6 +888,10 @@ export default {
           .sheet-account {
             font-size: 24rpx;
             color: #999da3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 600rpx;
           }
         }
       }
