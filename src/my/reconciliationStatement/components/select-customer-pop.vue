@@ -415,6 +415,12 @@ export default {
           font-size: 24rpx;
           padding-top: 8rpx;
           color: #999da3;
+          max-width: 660rpx;
+          overflow: hidden;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          text-overflow: ellipsis;
         }
       }
     }

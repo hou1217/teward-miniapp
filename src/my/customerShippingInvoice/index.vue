@@ -174,6 +174,7 @@
         v-model="rangeValue"
         type="daterange"
         :end="getDay()"
+        :max-days="90"
         @maskClick="maskClick"
         @input="refreshFilterTime"
         @reset="reset"
@@ -769,6 +770,7 @@ export default {
       color: rgba(0, 0, 0, 0.88);
       border: 1rpx solid #f2f3f5;
       margin-right: 20rpx;
+      margin-top: 2rpx;
       &.active {
         border: 1rpx solid #006aff;
         background: #e6f0ff;
