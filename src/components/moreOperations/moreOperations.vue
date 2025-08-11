@@ -61,12 +61,7 @@
             >取消并回收</view
           >
           <view
-            v-if="
-              (list.agentStatus === 0 || list.agentStatus === 2) &&
-                !get_face &&
-                list.platformId !== 'LocalStore' &&
-                list.downOrderType !== 1
-            "
+            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.downOrderType !== 1"
             class="cont"
             @tap="submitSupplier"
             >提交给供货商</view
@@ -126,11 +121,11 @@ import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
-import { sumbitProxyOrder, cancelProxyOrder } from '@/utils/service'
+import { sumbitProxyOrder } from '@/utils/service'
 
 // import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
-import { deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
+import { cancelProxyOrderApi, deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
 import { list } from '../../service/data'
 
 const app = getApp()
@@ -434,12 +429,9 @@ export default {
         confirmColor: '#0659EE',
         success(res) {
           if (res.confirm) {
-            cancelProxyOrder({
-              // orderNo: that.list.id
-              cancelOrderRequest: JSON.stringify({
-                id: that.list.kdgjOrderId,
-                reason: '买家取消订单了'
-              })
+            cancelProxyOrderApi({
+              kdgjOrderId: that.list.kdgjOrderId,
+              reason: '买家取消订单了'
             }).then(res => {
               if (res.status) {
                 that.setData({

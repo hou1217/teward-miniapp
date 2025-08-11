@@ -7,7 +7,7 @@
         mode="widthFix"
         lazy-load="false"
       ></image>
-      <text>参与“中通优惠寄”后需预充运费，用于优惠寄 活动的运费扣除，可提现</text>
+      <text>参与“中通优惠寄”后需预充运费，用于优惠寄活动的运费扣除，可提现</text>
     </view>
     <view class="bodywrap">
       <view class="contentinner">

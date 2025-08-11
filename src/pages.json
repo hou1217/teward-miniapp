@@ -990,6 +990,26 @@
       "root": "my",
       "pages": [
         {
+          "path": "reconciliationStatement/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "disableScroll": true,
+            "navigationBarTitleText": "对账账单"
+          }
+        },
+        {
+          "path": "customerShippingInvoice/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "disableScroll": true,
+            "navigationBarTitleText": "客户发货账单"
+          }
+        },
+        {
           "path": "returnToOrderResult/index",
           "style": {
             "navigationBarTextStyle": "black",
@@ -1609,6 +1629,19 @@
             "navigationBarBackgroundColor": "#FFF",
             "navigationBarTextStyle": "black",
             "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pageForeignModule",
+      "pages": [
+        {
+          "path": "logisticsMonitor/logisticsMonitor",
+          "style": {
+            "navigationBarTitleText": "发货物流监控",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
           }
         }
       ]

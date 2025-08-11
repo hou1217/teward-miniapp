@@ -49,6 +49,7 @@ export default {
     },
     createOrder() {
       this.$emit('createOrder')
+      this.close()
     }
   }
 }
