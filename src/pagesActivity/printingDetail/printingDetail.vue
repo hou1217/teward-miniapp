@@ -71,8 +71,8 @@
 import moreOperations from '@/components/moreOperations/moreOperations'
 import printDetail from '../components/printDetail/printDetail'
 import { getPriceApi } from '@/utils/service'
-import { cancelProxyOrderApi } from '@/api/print/print'
-import { selectOrderInfoV2 } from '@/api/print/print'
+import { cancelProxyOrderApi, selectOrderInfoV2 } from '@/api/print/print'
+
 import wxbarcode from '@/components/barcode/index'
 import { event } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
