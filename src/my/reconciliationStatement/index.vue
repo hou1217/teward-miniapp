@@ -148,9 +148,9 @@
       <view v-if="timeType === 4" class="calendar-wrap">
         <datetime-picker
           v-model="rangeValue"
-          :maxDays="90"
           type="daterange"
           :end="getDay()"
+          :start="getStartDay()"
           @input="refreshFilterTime"
           @reset="reset"
         />
@@ -584,6 +584,11 @@ export default {
         return `${this.rangeValue[0].substring(5, 10)}~${this.rangeValue[1].substring(5, 10)}`
       }
       return time.label
+    },
+    getStartDay() {
+      return dayjs(new Date())
+        .subtract(3, 'month')
+        .format('YYYY-MM-DD')
     },
     getDay() {
       return dayjs(new Date()).format('YYYY-MM-DD')
