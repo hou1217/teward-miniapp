@@ -70,8 +70,9 @@
 <script>
 import moreOperations from '@/components/moreOperations/moreOperations'
 import printDetail from '../components/printDetail/printDetail'
-import { cancelProxyOrder, getPriceApi } from '@/utils/service'
-import { selectOrderInfoV2 } from '@/api/print/print'
+import { getPriceApi } from '@/utils/service'
+import { cancelProxyOrderApi, selectOrderInfoV2 } from '@/api/print/print'
+
 import wxbarcode from '@/components/barcode/index'
 import { event } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -377,11 +378,9 @@ export default {
         confirmColor: '#0659EE',
         success(res) {
           if (res.confirm) {
-            cancelProxyOrder({
-              cancelOrderRequest: JSON.stringify({
-                id: that.orderInfo.id,
-                reason: '买家取消订单了'
-              })
+            cancelProxyOrderApi({
+              kdgjOrderId: that.orderInfo.id,
+              reason: '买家取消订单了'
             }).then(res => {
               if (res.status) {
                 uni.showToast({
