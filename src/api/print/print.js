@@ -191,3 +191,7 @@ export const senderAddressMatchApi = params => {
 export const cancelProxyOrderApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/order/cancelProxyOrder`, { data: params }, '1')
 }
+// 提交代理订单
+export const submitProxyOrderApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/order/submitProxyOrder`, { data: params }, '1')
+}
