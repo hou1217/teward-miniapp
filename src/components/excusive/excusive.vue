@@ -6,7 +6,7 @@
         <image mode="widthFix" class="item-img" :src="item.icon"></image>
         <text class="item-title">{{ item.title }}</text>
         <image
-          v-if="item.right && (item.key === 'mutilAfterSales' || item.key === 'logisticsMonitor' || item.key === 'kehufahuozhangdan')"
+          v-if="item.right && (item.key === 'mutilAfterSales')"
           mode="widthFix"
           class="list-item-dot"
           :src="item.rightTips"

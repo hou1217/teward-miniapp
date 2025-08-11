@@ -63,7 +63,7 @@ export default {
         case '4':
           orderStatusName = '派件'
           break
-        case 5:
+        case '5':
           orderStatusName = '待取件'
           break
         case '6':
