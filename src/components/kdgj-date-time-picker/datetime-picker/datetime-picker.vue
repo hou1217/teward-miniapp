@@ -266,6 +266,7 @@ export default {
           this.isEmitValue = false
           return
         }
+        console.log('initPicker===>', newVal)
         this.initPicker(newVal)
       }
     },

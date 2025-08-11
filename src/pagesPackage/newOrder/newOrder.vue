@@ -34,8 +34,10 @@
           </view>
         </view>
 
-        <view class="tips">“中通优惠寄”模式，需先充值；“网点线下”模式，可直接下单</view>
-        <view class="wallet-wrap">
+        <view class="tips" :class="downOrderType === 2 ? 'no-border' : ''"
+          >“中通优惠寄”模式，需先充值；“网点线下”模式，可直接下单</view
+        >
+        <view v-if="downOrderType === 1" class="wallet-wrap">
           <view class="wallet-money"
             >优惠寄运费余额: <text :class="freightMoney > 10 ? '' : 'warning-text'">￥{{ freightMoney }}</text></view
           >
@@ -3492,6 +3494,9 @@ export default {
     padding-top: 24rpx;
     padding-bottom: 20rpx;
     border-bottom: 1rpx solid #ebeced;
+    &.no-border {
+      border-bottom: none;
+    }
   }
 }
 .btn-list {

@@ -9,7 +9,6 @@ import iAccount from '@/components/account/index'
 import { saveUserMiniApp, wechatAuthBind, login } from '../../utils/service'
 import utils, { isMobile, event } from '@/utils/util'
 
-const app = getApp()
 export default {
   components: {
     iAccount

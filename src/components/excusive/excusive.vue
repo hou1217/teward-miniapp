@@ -6,7 +6,7 @@
         <image mode="widthFix" class="item-img" :src="item.icon"></image>
         <text class="item-title">{{ item.title }}</text>
         <image
-          v-if="item.right && item.key === 'mutilAfterSales'"
+          v-if="item.right && (item.key === 'mutilAfterSales' || item.key === 'logisticsMonitor' || item.key === 'kehufahuozhangdan')"
           mode="widthFix"
           class="list-item-dot"
           :src="item.rightTips"
@@ -17,6 +17,7 @@
           class="list-item-dot-two"
           :src="item.rightTips"
         ></image>
+        <image v-if="item.showNewIcon" mode="widthFix" class="list-item-dot-new" :src="item.rightTips"></image>
       </view>
     </view>
   </view>
@@ -84,11 +85,11 @@ export default {
       flex-direction: column;
       align-items: center;
       margin-top: 20rpx;
-      width: 140rpx;
+      width: 146rpx;
       height: 110rpx;
       position: relative;
       &:not(:nth-child(4n + 1)) {
-        margin-left: 31rpx;
+        margin-left: 22rpx;
       }
 
       .item-img {
@@ -112,6 +113,14 @@ export default {
         z-index: 20;
         top: -15rpx;
         right: 5rpx;
+      }
+      .list-item-dot-new {
+        position: absolute;
+        width: 38rpx;
+        height: 36rpx;
+        z-index: 20;
+        top: -15rpx;
+        right: 25rpx;
       }
       .list-item-dot-two {
         position: absolute;

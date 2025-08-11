@@ -12,6 +12,7 @@ import MyRouter from './modules/my.js'
 import ActivityRouter from './modules/pagesActivity.js'
 import PackageRouter from './modules/pagesPackage.js'
 import SafetyRouter from './modules/safety.js'
+import PageForeignModuleRouter from './modules/pageForeignModule'
 
 // 支持的平台key
 const PLATFORM_KEY = {
@@ -77,7 +78,8 @@ const subPackages = []
 let subs = {
   pagesPackage: PackageRouter,
   pagesActivity: ActivityRouter,
-  my: MyRouter
+  my: MyRouter,
+  pageForeignModule: PageForeignModuleRouter
 }
 if ([PLATFORM_KEY.MP_WEIXIN].includes(process.env.UNI_PLATFORM)) {
   subs = { ...subs, safety: SafetyRouter }
