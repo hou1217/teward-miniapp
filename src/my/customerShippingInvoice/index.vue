@@ -408,7 +408,7 @@ export default {
     },
     getStartDay() {
       return dayjs(new Date())
-        .subtract(3, 'month')
+        .subtract(90, 'day')
         .format('YYYY-MM-DD')
     },
     getDay() {
