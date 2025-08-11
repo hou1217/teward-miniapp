@@ -174,7 +174,7 @@
         v-model="rangeValue"
         type="daterange"
         :end="getDay()"
-        :max-days="90"
+        :start="getStartDay()"
         @maskClick="maskClick"
         @input="refreshFilterTime"
         @reset="reset"
@@ -405,6 +405,11 @@ export default {
     // 下拉刷新回调
     downCallback() {
       this.mescroll.resetUpScroll()
+    },
+    getStartDay() {
+      return dayjs(new Date())
+        .subtract(3, 'month')
+        .format('YYYY-MM-DD')
     },
     getDay() {
       return dayjs(new Date()).format('YYYY-MM-DD')
