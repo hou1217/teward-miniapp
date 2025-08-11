@@ -1868,7 +1868,9 @@ export default {
         if (status) {
           this.scalperInfo = result
         }
-      } catch (error) {}
+      } catch (error) {
+        console.log('error', error)
+      }
     }
   }
 }

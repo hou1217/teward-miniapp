@@ -109,8 +109,7 @@ export default {
         }
       },
       downOptions: {
-        auto: false,
-        isLock: true
+        auto: false
       },
       isBottom: 20,
       platform: '',
@@ -133,10 +132,16 @@ export default {
     if (action !== 'c_port') {
       loginRes = await this.$handleUserLogin()
     }
+    uni.showLoading({
+      title: '加载中...',
+      mask: true
+    })
     this.$nextTick(() => {
       if (loginRes) {
-        this.handleSearch()
+        this.mescroll.resetUpScroll()
         this.handlerSmbOrderSat()
+      } else {
+        uni.hideLoading()
       }
     })
   },
@@ -211,17 +216,20 @@ export default {
     },
     onChangeTab(num) {
       this.tabActive = num
+      this.pageNum = 1
       this.handleSearch()
     },
     // 刷新搜索条件
     handleSearch() {
-      this.mescroll.scrollTo(0)
-      this.mescroll.triggerDownScroll()
+      this.mescroll.resetUpScroll()
+      // this.mescroll.scrollTo(0)
+      // this.mescroll.triggerDownScroll()
     },
     refreshFilterTime(val) {
       if (!val) return
       console.log('val===》', val)
       this.$nextTick(() => {
+        this.pageNum = 1
         this.range = JSON.parse(JSON.stringify(val.rangeValue))
         this.handleSearch()
         this.handlerSmbOrderSat()
