@@ -273,6 +273,13 @@ export default {
         // 售后类型：退回操作
         this.submitReback()
       } else if (this.isShowPressAndsoon) {
+        if (!this.curOrderType) {
+          uni.showToast({
+            title: '请选择售后类型',
+            icon: 'none'
+          })
+          return
+        }
         // 售后类型：催件、查重、签到未收到、签收证明、派件上门
         this.submitPress()
       } else if (orderTypeParent === claim.enumKey) {

@@ -1,64 +1,64 @@
 <template>
-  <view v-if="isShow" class="zto-context-toast">
-    <text class="tip">{{ toastInfo.message }}</text>
+  <view v-if="visible" class="custom-toast" :class="type">
+    <image v-if="icon" :src="icon" class="toast-icon" />
+    <text class="toast-text">{{ message }}</text>
   </view>
 </template>
-
 <script>
 export default {
-  name: 'Toast',
+  name: 'ztoToast',
+  props: {},
   data() {
     return {
-      isShow: false,
-      toastInfo: {
-        message: '',
-        duration: 2000
-      }
+      type: '',
+      icon: '',
+      visible: false,
+      message: '',
+      timer: null
     }
   },
+  beforeDestroy() {
+    this.clearTimer() // 组件销毁前清除定时器
+  },
+  mounted() {
+    console.error('生成toast', this.$el)
+  },
   methods: {
-    /** *
-     * message: 提示文案
-     * duration: 展示时间
-     */
-    open(data) {
-      this.isShow = true
-      let obj = { duration: 2000, message: '' }
-      const isString = typeof data === 'string'
-      console.log('isString', isString)
-      console.log('data', data)
-      if (isString) {
-        obj.message = data
-      } else {
-        obj = { ...obj, ...data }
+    clearTimer() {
+      if (this.timer) {
+        clearTimeout(this.timer)
       }
-      console.log('obj', obj)
-      this.toastInfo = obj
-      setTimeout(() => {
-        this.isShow = false
-      }, obj.duration)
+    },
+    show(message, type = 'info', duration = 2000) {
+      this.message = message
+      this.type = type
+      this.visible = true
+      this.timer = setTimeout(() => {
+        this.visible = false
+        this.message = ''
+        this.type = ''
+      }, duration)
     }
   }
 }
 </script>
-
 <style lang="scss" scoped>
-.zto-context-toast {
+.custom-toast {
   position: fixed;
-  bottom: 50%;
+  top: 40%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
+  padding: 20rpx 40rpx;
   background: rgba(0, 0, 0, 0.7);
-  padding: 20rpx;
-  border-radius: 10rpx;
-  width: auto;
-  max-width: 60%;
-  text-align: center;
-  z-index: 999;
-  .tip {
-    font-size: 24rpx;
-    line-height: 28rpx;
-    color: #ffffff;
-  }
+  color: white;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  z-index: 9999;
+}
+.toast-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
 }
 </style>
