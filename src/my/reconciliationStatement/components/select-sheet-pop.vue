@@ -23,6 +23,7 @@
               placeholder="请输入电子面单账号"
               @focus="searchFocus"
               @blur="searchBlur"
+              @confirm="onSearchSheet"
             />
             <image
               v-if="account"
