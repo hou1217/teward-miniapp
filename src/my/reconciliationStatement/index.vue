@@ -851,15 +851,14 @@ export default {
         .customer-text {
           padding-left: 16rpx;
           font-size: 32rpx;
-          font-weight: 500;
           color: #1f2835;
           .customer-detail {
             display: flex;
             align-items: center;
             .customer-name {
               font-size: 32rpx;
-              font-weight: 500;
               color: #1f2835;
+              font-weight: 500;
               overflow: hidden;
               text-overflow: ellipsis;
               white-space: nowrap;
