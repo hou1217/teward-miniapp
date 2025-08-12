@@ -650,11 +650,15 @@ export default {
       console.log('showSheetPop ===>')
       this.searchParams = this.getParams()
       this.sheetPopVisible = true
+      this.customerPopVisible = false
+      this.timePopVisible = false
     },
     showCustomerPop() {
       console.log('showCustomerPop ===>', this.customerPopDefault)
       this.searchParams = this.getParams()
       this.customerPopVisible = true
+      this.sheetPopVisible = false
+      this.timePopVisible = false
     }
   }
 }
@@ -764,12 +768,12 @@ export default {
     }
   }
   .list {
-    padding: 17rpx 20rpx;
+    padding: 0 20rpx;
     .data-list {
       border-radius: 20rpx;
       background: #ffffff;
       .scroll-wrap {
-        height: calc(100vh - 600rpx);
+        max-height: calc(100vh - 600rpx);
       }
       .table-header {
         display: flex;
@@ -797,7 +801,7 @@ export default {
     }
   }
   .number-wrap {
-    padding: 14rpx 24rpx;
+    padding: 20rpx 24rpx;
     .number-info {
       border-radius: 24rpx;
       background: #e7f3ff;
@@ -838,7 +842,7 @@ export default {
         .platform-logo {
           width: 46rpx;
           height: 46rpx;
-          background-size: 42rpx 42rpx;
+          background-size: 45rpx 45rpx;
         }
         .customer-icon {
           width: 46rpx;

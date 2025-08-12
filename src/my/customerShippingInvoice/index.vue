@@ -2,28 +2,30 @@
   <view class="customer-shipping-invoice">
     <view class="header">
       <view class="header-col bkg1" @tap="onClickSheetShare">
-        <view class="header-col-text">面单共享</view>
-        <image
-          class="header-col-icon"
-          mode="aspectFit"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sheetShare.png"
-        />
+        <view class="flex-c">
+          <view class="header-col-text">面单共享</view>
+          <image
+            class="header-col-icon icon1"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sheetShare.png"
+          />
+        </view>
       </view>
       <view class="header-col bkg2" @tap="onCodeSearch">
-        <view class="header-col-text">单号查询</view>
-        <image
-          class="header-col-icon"
-          mode="aspectFit"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/codeSearch.png"
-        />
+        <view class="flex-c">
+          <view class="header-col-text">单号查询</view>
+          <image
+            class="header-col-icon"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/codeSearch.png"
+          />
+        </view>
       </view>
       <view class="header-col bkg3" @tap="onClickBill">
-        <view class="header-col-text">对账账单</view>
-        <image
-          class="header-col-icon"
-          mode="aspectFit"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/reconciliationStatement.png"
-        />
+        <view class="flex-c">
+          <view class="header-col-text">对账账单</view>
+          <image
+            class="header-col-icon"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/reconciliationStatement.png"
+        /></view>
       </view>
     </view>
     <view class="select-wrap">
@@ -556,6 +558,10 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.flex-c {
+  display: flex;
+  align-items: center;
+}
 .customer-shipping-invoice {
   background: #f5f8fc;
   padding: 20rpx;
@@ -671,7 +677,7 @@ export default {
           text-align: center;
           .items_number_info_num {
             font-size: 32rpx;
-            font-weight: 500;
+            font-weight: 600;
             color: #1f2835;
           }
           .items_number_info_text {
@@ -704,7 +710,7 @@ export default {
           .platform-logo {
             width: 46rpx;
             height: 46rpx;
-            background-size: 42rpx 42rpx;
+            background-size: 45rpx 45rpx;
           }
           .sheet_info {
             padding-left: 18rpx;
@@ -815,6 +821,9 @@ export default {
       .header-col-icon {
         width: 42rpx;
         height: 42rpx;
+        &.icon1 {
+          height: 50rpx;
+        }
       }
     }
   }
