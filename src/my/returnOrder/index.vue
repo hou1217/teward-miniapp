@@ -261,7 +261,6 @@ import FailedList from '@/my/components/returnScan/failed-list.vue'
 import duplicateGoodsModal from './components/duplicate-goods-modal.vue'
 import OperatePop from './components/operate-pop.vue'
 import searchGoodModal from './components/searchGoodModal.vue'
-import { filterEmoji } from '@/utils/regExps'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import ztoTooltip from '@/components/zto-tooltip/zto-tooltip.vue'
 import {AFTERSALE_LIST_MOCK, RESULT_MOCK} from './mock.js'
@@ -587,6 +586,7 @@ export default {
       if (list.length) list = list.reverse()
       const curOrder = list.find(item => !item.verifyGoodsStatus&&(!!item.aftersaleId || !!item.orderId))
       if (!curOrder) return
+      if (!curOrder.aftersaleGoodsList || curOrder.aftersaleGoodsList.length === 0 || !curOrder.aftersaleGoodsList[0].verifyGoodsId) return
       curOrder.platformLogo = curOrder.platformId ? this.PLATFORM_LOGO_OPTIONS[curOrder.platformId] : null
       if (curOrder && curOrder.aftersaleGoodsList && curOrder.aftersaleGoodsList.length) {
         this.onCheckGoods(curOrder)
