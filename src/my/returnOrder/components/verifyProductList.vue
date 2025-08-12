@@ -4,11 +4,11 @@
   <view class="verify-goods">
     <view class="flexRowBetween mrHor28 billInfo">
       <view
-        ><text>运单号:{{ value.returnBillCode }}</text>
+        ><text>运单号：{{ value.returnBillCode }}</text>
         <image :src="value.platformLogo" class="platformLogo" />
       </view>
-      <view v-if="value.aftersaleId" class="order-view">售后编号:{{ value.aftersaleId }}</view>
-      <view v-else class="order-view">订单编号:{{ value.orderId }}</view>
+      <view v-if="value.aftersaleId" class="order-view">售后编号：{{ value.aftersaleId }}</view>
+      <view v-else class="order-view">订单编号：{{ value.orderId }}</view>
     </view>
     <scroll-view
       ref="scrollView"
@@ -342,13 +342,11 @@ export default {
         let returnGoodsNumTotal = 0
         let defectiveGoodsNumTotal = 0
         this.goodList.forEach(item => {
-          if (item.returnGoodsNum > 0) {
-            verifyGoodsList.push({
-              verifyGoodsId: item.verifyGoodsId,
-              returnGoodsNum: item.returnGoodsNum || 0,
-              defectiveGoodsNum: item.defectiveGoodsNum || 0
-            })
-          }
+          verifyGoodsList.push({
+            verifyGoodsId: item.verifyGoodsId,
+            returnGoodsNum: item.returnGoodsNum || 0,
+            defectiveGoodsNum: item.defectiveGoodsNum || 0
+          })
           returnGoodsNumTotal += item.returnGoodsNum
           defectiveGoodsNumTotal += item.defectiveGoodsNum
         })

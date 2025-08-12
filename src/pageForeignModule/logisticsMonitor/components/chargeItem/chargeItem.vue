@@ -7,7 +7,7 @@
           <view class="copy" @tap.stop="copyCode(item.billCode)">
             <image
               class="copy-info"
-              src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/558ed273980544b6a0459ce4dc2f111b.png"
             ></image>
           </view>
         </view>
@@ -17,7 +17,7 @@
         </view>
       </view>
       <view class="receiveinfo">
-        <view class="recieveicon">收</view>
+        <view class="recieveicon"><text>收</text></view>
         <view class="adresswrap">
           <view class="userinfo">
             <text class="username">{{ item.receiveName }}</text>
