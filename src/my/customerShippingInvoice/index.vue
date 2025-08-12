@@ -5,8 +5,8 @@
         <view class="flex-c">
           <view class="header-col-text">面单共享</view>
           <image
-            class="header-col-icon icon1"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sheetShare.png"
+            class="header-col-icon"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sheetShare1.png"
           />
         </view>
       </view>
@@ -15,7 +15,7 @@
           <view class="header-col-text">单号查询</view>
           <image
             class="header-col-icon"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/codeSearch.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/codeSearch1.png"
           />
         </view>
       </view>
@@ -24,7 +24,7 @@
           <view class="header-col-text">对账账单</view>
           <image
             class="header-col-icon"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/reconciliationStatement.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/reconciliationStatement1.png"
         /></view>
       </view>
     </view>
@@ -819,11 +819,8 @@ export default {
         padding-right: 10rpx;
       }
       .header-col-icon {
-        width: 42rpx;
-        height: 42rpx;
-        &.icon1 {
-          height: 50rpx;
-        }
+        width: 50rpx;
+        height: 50rpx;
       }
     }
   }
