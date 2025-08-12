@@ -93,7 +93,7 @@
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
       <text v-if="item.aftersaleAmount != null" class="refund-amount gray-txt"
-        >退款金额：￥{{ item.aftersaleAmount || '' }}</text
+        >退款金额：￥{{ item.aftersaleAmount }}</text
       >
       <view class="flexRow">
         <view v-if="showOperatBtn && item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
@@ -108,9 +108,7 @@
       </view>
     </view>
     <view v-else class="action-bar">
-      <text v-if="item.orderAmount != null" class="refund-amount gray-txt"
-        >订单金额：￥{{ item.orderAmount || '' }}</text
-      >
+      <text v-if="item.orderAmount != null" class="refund-amount gray-txt">订单金额：￥{{ item.orderAmount }}</text>
       <view class="flexRow">
         <view v-if="item.aftersaleId || item.orderId" class="refuse-btn" @click="onVerifyGoods">
           <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>

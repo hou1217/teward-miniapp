@@ -59,6 +59,7 @@ export default {
 .scan-text {
   font-size: 24rpx;
   color: #1f2835;
+  white-space: nowrap;
 }
 .switch-view {
   transform: scale(0.55);
