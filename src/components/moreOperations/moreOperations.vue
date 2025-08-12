@@ -274,9 +274,11 @@ export default {
         if (res.status) {
           this.closeSupplierPopup()
           this.$emit('refresh', {
-            detail: ''
+            detail: {
+              refresh_current_page: true
+            }
           })
-          uni.navigateTo({
+          uni.redirectTo({
             url: `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=1&failNum=0`
           })
         } else {
