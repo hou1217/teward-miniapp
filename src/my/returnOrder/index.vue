@@ -1126,8 +1126,9 @@ export default {
       this.verifyGoodData = item
       this.$nextTick(() => { 
        this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
-       //  this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(this.AFTERSALE_LIST_MOCK)
       })
+      this.showOrderModal = false
+      this.onAudioPlay("verifyGoods")
     },
     // 切换tabtabtab----tab
     changePlatform(item) {
