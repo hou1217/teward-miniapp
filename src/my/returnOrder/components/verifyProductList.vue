@@ -4,7 +4,7 @@
   <view class="verify-goods">
     <view class="flexRowBetween mrHor28 billInfo">
       <view
-        ><text>运单号:{{ value.returnBillCode }}</text>
+        ><text>运单：{{ value.returnBillCode }}</text>
         <image :src="value.platformLogo" class="platformLogo" />
       </view>
       <view v-if="value.aftersaleId" class="order-view">售后编号：{{ value.aftersaleId }}</view>
