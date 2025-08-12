@@ -71,10 +71,10 @@ export default {
           type: DATA_TYPE.LAST_DAY,
           name: '昨天'
         },
-        {
-          type: DATA_TYPE.TODAY,
-          name: '今天'
-        },
+        // {
+        //   type: DATA_TYPE.TODAY,
+        //   name: '今天'
+        // },
         {
           type: DATA_TYPE.LAST_WEEK,
           name: '近7天'
@@ -101,7 +101,6 @@ export default {
   methods: {
     setTimeTab(type) {
       const obj = this.typeFilter(type, this.rangeValue)
-      console.log('obj', obj)
       this.$nextTick(() => {
         this.dateType = type
         this.rangeValue = JSON.parse(JSON.stringify(obj.date))
