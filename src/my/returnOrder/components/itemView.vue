@@ -73,7 +73,7 @@
     </view>
     <view v-if="item.aftersaleId || item.orderId" class="afterSale-info">
       <view v-if="item.verifyGoodsStatus">
-        <text class="gray-txt">验货结果:</text>
+        <text class="gray-txt">验货结果：</text>
         <text
           >收货商品数({{
             item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
