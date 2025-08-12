@@ -512,7 +512,6 @@ export default {
         event.trigger('REFRESH-PRINTING')
         return
       }
-
       event.trigger('REFRESH-PRINTING')
       uni.navigateBack({
         delta: 1
