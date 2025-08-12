@@ -342,13 +342,11 @@ export default {
         let returnGoodsNumTotal = 0
         let defectiveGoodsNumTotal = 0
         this.goodList.forEach(item => {
-          if (item.returnGoodsNum > 0) {
-            verifyGoodsList.push({
-              verifyGoodsId: item.verifyGoodsId,
-              returnGoodsNum: item.returnGoodsNum || 0,
-              defectiveGoodsNum: item.defectiveGoodsNum || 0
-            })
-          }
+          verifyGoodsList.push({
+            verifyGoodsId: item.verifyGoodsId,
+            returnGoodsNum: item.returnGoodsNum || 0,
+            defectiveGoodsNum: item.defectiveGoodsNum || 0
+          })
           returnGoodsNumTotal += item.returnGoodsNum
           defectiveGoodsNumTotal += item.defectiveGoodsNum
         })
