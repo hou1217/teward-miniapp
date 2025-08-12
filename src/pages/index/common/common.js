@@ -252,8 +252,8 @@ export const normal = {
     detail: '',
     url: '/pageForeignModule/logisticsMonitor/logisticsMonitor',
     eventId: 'logisticsMonitor',
-    right: true,
-    rightTips: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/54a1de9fa0ae4e5baa52882cad42a247.png'
+    showNewIcon: true,
+    rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png'
   }
 }
 
