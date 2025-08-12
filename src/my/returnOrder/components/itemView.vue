@@ -82,7 +82,7 @@
           }})</text
         >
         <text
-          >次品数({{
+          >&nbsp;次品数({{
             item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
               ? item.aftersaleGoodsList[0].defectiveGoodsNum
               : 0
