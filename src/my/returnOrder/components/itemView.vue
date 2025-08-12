@@ -110,7 +110,7 @@
     <view v-else class="action-bar">
       <text v-if="item.orderAmount != null" class="refund-amount gray-txt">订单金额：￥{{ item.orderAmount }}</text>
       <view class="flexRow">
-        <view v-if="item.aftersaleId || item.orderId" class="refuse-btn" @click="onVerifyGoods">
+        <view v-if="(item.aftersaleId || item.orderId) && item.aftersaleGoodsList && item.aftersaleGoodsList[0] && item.aftersaleGoodsList[0].verifyGoodsId" class="refuse-btn" @click="onVerifyGoods">
           <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
         </view>
       </view>
