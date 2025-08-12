@@ -81,8 +81,8 @@
               : 0
           }})</text
         >
-        <text
-          >&nbsp;次品数({{
+        <text class="ml10"
+          >次品数({{
             item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
               ? item.aftersaleGoodsList[0].defectiveGoodsNum
               : 0
@@ -381,6 +381,9 @@ export default {
   }
   .gray-txt {
     color: #999da3;
+  }
+  .ml10 {
+    margin-left: 10rpx;
   }
   .afterSale-info {
     display: flex;
