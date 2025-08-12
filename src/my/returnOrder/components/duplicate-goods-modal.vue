@@ -21,7 +21,7 @@
               <text class="value boldTxt">{{ goods.returnBillCode || '' }}</text>
             </view>
             <view class="info-item">
-              <text class="label boldTxt">退款金额</text>
+              <text class="label boldTxt">退款金额：</text>
               <text class="price boldTxt">¥{{ goods.aftersaleAmount || '' }}</text>
             </view>
           </view>

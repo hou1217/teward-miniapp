@@ -7,8 +7,8 @@
         ><text>运单号:{{ value.returnBillCode }}</text>
         <image :src="value.platformLogo" class="platformLogo" />
       </view>
-      <view v-if="value.aftersaleId" class="order-view">售后编号:{{ value.aftersaleId }}</view>
-      <view v-else class="order-view">订单编号:{{ value.orderId }}</view>
+      <view v-if="value.aftersaleId" class="order-view">售后编号：{{ value.aftersaleId }}</view>
+      <view v-else class="order-view">订单编号：{{ value.orderId }}</view>
     </view>
     <scroll-view
       ref="scrollView"
