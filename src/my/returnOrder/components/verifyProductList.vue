@@ -32,9 +32,11 @@
             <view class="text-info" :class="item.countClass">
               <view class="product-name">{{ item.title | goodName }}</view>
               <view class="meta-info">
-                <view v-if="item.skuPropertiesName" class="spec"
-                  >{{ item.skuPropertiesName || '' }} x{{ item.num }}</view
-                >
+                <view class="flexRow">
+                  <view v-if="item.skuPropertiesName" class="spec">{{ item.skuPropertiesName || '' }} </view
+                  ><text class="spec">x{{ item.num }}</text>
+                </view>
+
                 <view class="flexRowBetween flex-end">
                   <view class="flexCol">
                     <view v-if="item.shopOwnerSkuCode" class="after-sale-no"
@@ -178,7 +180,6 @@ export default {
     // 预览示例图片
     previewImage(index) {
       if (!this.imgList.length || !this.imgList[index]) return
-      console.log(this.imgList, '图片哈哈哈哈')
       this.isShowCustom = true
       this.curIdx = index
       // this.$emit('onPreview', this.imgList, index)
@@ -232,12 +233,12 @@ export default {
             title: '当前正在核验商品，请扫描商品编码，而非运单号',
             icon: 'none'
           })
-          return
+        } else {
+          uni.showToast({
+            title: '未匹配到商品，请核对编码是否正确',
+            icon: 'none'
+          })
         }
-        uni.showToast({
-          title: '未匹配到商品，请核对编码是否正确',
-          icon: 'none'
-        })
         this.$emit('onAudioPlay', 'noGoods')
       } else if (this.isMulitProdct.length > 1) {
         this.$nextTick(() => {
@@ -419,6 +420,10 @@ export default {
   .flexCol {
     display: flex;
     flex-direction: column;
+  }
+  .flexRow {
+    display: flex;
+    flex-direction: row;
   }
   .after-sale-card {
     background: #ffffff;
