@@ -46,40 +46,40 @@ export default {
   name: 'discountItem',
   filters: {
     billStatusFilter(val) {
-      let orderStatusName = '-'
+      let orderStatusName = ''
       switch (val) {
         case '0':
           orderStatusName = '待揽件'
           break
-        case '1':
-          orderStatusName = '收件'
+        case '1': // 收件
+          orderStatusName = '运输中'
           break
-        case '2':
-          orderStatusName = '发件'
+        case '2': // 发件
+          orderStatusName = '运输中'
           break
-        case '3':
-          orderStatusName = '到件'
+        case '3': // 到件
+          orderStatusName = '运输中'
           break
-        case '4':
-          orderStatusName = '派件'
+        case '4': // 派件
+          orderStatusName = '派件中'
           break
-        case '5':
-          orderStatusName = '待取件'
+        case '5': // 待取件
+          orderStatusName = '派件中'
           break
-        case '6':
+        case '6': // 已签收
           orderStatusName = '已签收'
           break
-        case '7':
-          orderStatusName = '退件'
+        case '7': // 退件
+          orderStatusName = '运输中'
           break
-        case '8':
-          orderStatusName = '退件签收'
+        case '8': // 退件签收
+          orderStatusName = '已签收'
           break
-        case '9':
-          orderStatusName = '问题件'
+        case '9': // 问题件
+          orderStatusName = '运输中'
           break
         default:
-          orderStatusName = '-'
+          orderStatusName = ''
           break
       }
       return orderStatusName
