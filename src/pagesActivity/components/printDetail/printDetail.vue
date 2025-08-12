@@ -549,9 +549,11 @@ export default {
       }
     },
     async handlePrintOrder() {
-      const res = await this.checkMoney()
-      console.log('checkMoney===>', res)
-      if (!res) return
+      if (this.orderInfo.downOrderType === 1) {
+        const res = await this.checkMoney()
+        console.log('checkMoney===>', res)
+        if (!res) return
+      }
       this.$emit('openEface', {
         data: this.lists,
         isGetMail: false,
