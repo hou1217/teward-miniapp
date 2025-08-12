@@ -22,6 +22,7 @@
               class="query-input"
               maxlength="4"
               placeholder="请输入手机号后四位"
+              placeholder-style="color: #C0C4CC;"
               @focus="searchFocus"
               @blur="searchBlur"
               @confirm="onSearchCustomer"
@@ -303,7 +304,6 @@ export default {
   background-color: #ffffff;
   display: flex;
   align-items: center;
-  border-bottom: 1rpx solid #f5f5f6;
   .search-area {
     display: flex;
     align-items: center;

@@ -21,6 +21,7 @@
               type="text"
               class="query-input"
               placeholder="请输入电子面单账号"
+              placeholder-style="color: #C0C4CC;"
               @focus="searchFocus"
               @blur="searchBlur"
               @confirm="onSearchSheet"
@@ -313,7 +314,6 @@ export default {
   background-color: #ffffff;
   display: flex;
   align-items: center;
-  border-bottom: 1rpx solid #f5f5f6;
   position: relative;
   .search-area {
     display: flex;

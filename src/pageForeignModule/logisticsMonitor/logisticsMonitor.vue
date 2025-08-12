@@ -238,7 +238,7 @@ export default {
     // 查看物流
     expressEvent(item) {
       console.log('item', item)
-      const { billCode, sendMobile, expressNo, recMobile } = item // 运单号为空不可跳
+      const { billCode, sendMobile, recMobile } = item // 运单号为空不可跳
       if (billCode) {
         uni.navigateTo({
           url: `/pagesPackage/orderWay/index?billCode=${billCode}&expressNo=ZTO&phone=${sendMobile || recMobile}`
@@ -278,8 +278,8 @@ export default {
   // 分享物流
   onShareAppMessage(options) {
     const shareObj = {
-      title: '订单轨迹',
-      path: '路径',
+      title: '中通快递小程序',
+      path: '',
       imgUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png'
     }
     if (options.from == 'button') {
@@ -290,6 +290,7 @@ export default {
         ''}&expressNo=ZTO&phone=${data.receiveMobile || ''}`
     } else {
       shareObj.path = '/pageForeignModule/logisticsMonitor/logisticsMonitor'
+      shareObj.imgUrl = ''
     }
     console.log('shareObj.path', shareObj) // 返回shareObj
 
