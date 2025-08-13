@@ -374,11 +374,7 @@ export default {
               confirmColor: '#0659EE'
             })
           } else {
-            uni.showToast({
-              title: '已为您对调带入原订单的收寄件人及商品信息，请核对是否正确',
-              icon: 'none',
-              mask: true
-            })
+            this.$refs.ztoToast.open('已为您对调带入原订单的收寄件人及商品信息，请核对是否正确')
           }
           this.isSearch = true
           this.send = {
