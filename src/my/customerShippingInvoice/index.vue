@@ -711,7 +711,7 @@ export default {
           .platform-logo {
             width: 46rpx;
             height: 46rpx;
-            background-size: 45rpx 45rpx;
+            background-size: 42rpx 42rpx;
           }
           .sheet_info {
             padding-left: 18rpx;
