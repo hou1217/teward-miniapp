@@ -219,6 +219,7 @@ export default {
       this.tabActive = num
       this.pageNum = 1
       this.handleSearch()
+      this.handlerSmbOrderSat()
     },
     // 刷新搜索条件
     handleSearch() {
