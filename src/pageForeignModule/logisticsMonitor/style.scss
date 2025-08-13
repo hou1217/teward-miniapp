@@ -19,22 +19,20 @@
   height: 248rpx;
   z-index: 999;
   .staticsWrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
-    padding: 20rpx 0;
-    white-space: nowrap;
-    overflow-x: auto;
+    padding: 20rpx;
+    box-sizing: border-box;
     .staticone {
       display: inline-block;
-      width: 176rpx;
+      width: 164rpx;
       height: 108rpx;
       border-radius: 20rpx;
       background: #E6F0FF;
-      margin-left: 20rpx;
       padding: 16rpx 0 9rpx;
       box-sizing: border-box;
-      &:nth-last-child(1){
-        margin-right: 20rpx;
-      }
       .num {
         width: 100%;
         text-align: center;
