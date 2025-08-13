@@ -2,7 +2,7 @@
 <!-- eslint-disable vue/no-parsing-error -->
 <template>
   <view class="container">
-    <custom-top ref="customNavBar" :title="isGoodChecking?'核验商品':'退货扫描'" @clickBackCallFn="onPageBack"></custom-top>
+    <custom-top ref="customNavBar" :showBack="!isGoodChecking" :title="isGoodChecking?'核验商品':'退货扫描'" @clickBackCallFn="onPageBack"></custom-top>
     <!-- 顶部标题 -->
 
     <!-- 扫码区域 -->
