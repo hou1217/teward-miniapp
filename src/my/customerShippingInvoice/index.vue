@@ -790,6 +790,7 @@ export default {
       }
       &.time-range {
         font-size: 20rpx;
+        min-height: 32rpx;
       }
     }
   }
