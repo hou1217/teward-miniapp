@@ -161,6 +161,7 @@ export default {
     // 下拉刷新回调
     downCallback() {
       this.mescroll.resetUpScroll()
+      this.handlerSmbOrderSat()
     },
     async getList() {
       uni.showLoading({
