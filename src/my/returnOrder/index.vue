@@ -1318,7 +1318,7 @@ export default {
   font-size: 20rpx;
   color: #1F2835;
   line-height: 36rpx;
-  padding: 5rpx 16rpx;
+  padding: 8rpx 20rpx;
   border-radius: 125rpx;
   background-color: #ffffff;
   &.active {
@@ -1327,7 +1327,7 @@ export default {
   }
 }
 .mrLR24 {
-  margin: 0 24rpx;
+  margin: 0 28rpx;
 }
 .bottom-action-bar {
   /* 固定定位 */

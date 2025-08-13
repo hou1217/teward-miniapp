@@ -388,6 +388,7 @@ export default {
   }
   .gray-txt {
     color: #999da3;
+    font-size: 24rpx;
   }
   .ml10 {
     margin-left: 10rpx;

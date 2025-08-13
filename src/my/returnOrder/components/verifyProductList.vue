@@ -446,7 +446,7 @@ export default {
         }
 
         .meta-info {
-          margin-top: 10rpx;
+          margin-top: 12rpx;
           display: flex;
           flex-direction: column;
           .spec {
