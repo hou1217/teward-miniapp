@@ -81,7 +81,7 @@
       width: 38rpx;
       height: 38rpx;
       color: #FFFFFF;
-      font-size: 18rpx;
+      font-size: 20rpx;
       margin-right: 20rpx;
       border: 2rpx solid #FFFFFF;
       box-shadow: 0px 4rpx 10rpx 0px #E8F6FF;
@@ -89,6 +89,7 @@
       text-align: center;
       border-radius: 50%;
       flex-shrink: 0;
+      font-weight: bold;
     }
     .adresswrap {
       width: 590rpx;
@@ -155,6 +156,9 @@
       overflow: hidden;
     }
     .btntextwrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 166rpx;
       height: 56rpx;
       border-radius: 28rpx;

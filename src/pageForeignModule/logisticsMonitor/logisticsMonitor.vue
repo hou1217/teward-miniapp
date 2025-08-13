@@ -161,6 +161,7 @@ export default {
     // 下拉刷新回调
     downCallback() {
       this.mescroll.resetUpScroll()
+      this.handlerSmbOrderSat()
     },
     async getList() {
       uni.showLoading({
@@ -218,6 +219,7 @@ export default {
       this.tabActive = num
       this.pageNum = 1
       this.handleSearch()
+      this.handlerSmbOrderSat()
     },
     // 刷新搜索条件
     handleSearch() {
@@ -278,7 +280,7 @@ export default {
   // 分享物流
   onShareAppMessage(options) {
     const shareObj = {
-      title: '中通快递管家小程序',
+      title: '中通快递管家',
       path: '',
       imgUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png'
     }
