@@ -49,7 +49,7 @@ export default {
       let orderStatusName = ''
       switch (val) {
         case '0':
-          orderStatusName = '待揽件'
+          orderStatusName = '待揽收'
           break
         case '1': // 收件
           orderStatusName = '运输中'
