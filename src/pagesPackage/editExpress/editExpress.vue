@@ -306,6 +306,7 @@
       @timeSelect="timeSelect"
       @close="closeTimePicker"
     ></zto-time-picker>
+    <zto-toast ref="ztoToast"></zto-toast>
   </block>
 </template>
 
@@ -1264,11 +1265,7 @@ export default {
         })
       } else {
         uni.hideLoading({ noConflict: true })
-        uni.showToast({
-          title: res.message,
-          icon: 'none',
-          mask: true
-        })
+        this.$refs.ztoToast.open(res.message)
       }
     },
     /**
