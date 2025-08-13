@@ -64,7 +64,7 @@ export default {
       DATA_TYPE,
       endDate: dayjs(new Date()).format('YYYY-MM-DD'),
       startDate: dayjs(new Date())
-        .add(-180, 'day')
+        .add(-90, 'day')
         .format('YYYY-MM-DD'),
       dateTypeList: [
         {
