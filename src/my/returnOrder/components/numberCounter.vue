@@ -188,9 +188,10 @@ export default {
 /* 中间数值显示样式，和设计稿匹配 */
 .counter-value {
   width: 60rpx;
+  height: 48rpx;
   text-align: center;
   font-size: 28rpx;
-  font-weight: 500;
+
   color: #1f2835; /* 数值颜色，按需求改 */
   line-height: 32px;
   background-color: #fafafa;
