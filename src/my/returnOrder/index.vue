@@ -92,7 +92,7 @@
           <view v-if="!!allList.length" class="bottom-action-bar" :style="{ minHeight: CLEAR_HEIGHT + 'rpx' }">
             <!-- 扫描状态文字 -->
             <text class="scan-text"
-              >绑定扫描人：<text v-if="scanUser" style="font-weight: 600;">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
+              >绑定扫描人：<text v-if="scanUser">{{ scanUser.length < 21 ? scanUser : scanUser.slice(0,20) + '...' || '' }}</text></text
             >
             <verify-switch :goodCheckSwitch="goodCheckSwitch" @onSwitchChange="onSwitchChange"></verify-switch>
             <!-- <text v-if="showOperatBtn" class="scan-tip">(以下包裹已登记)</text> -->
@@ -263,7 +263,6 @@ import OperatePop from './components/operate-pop.vue'
 import searchGoodModal from './components/searchGoodModal.vue'
 import { getPropertiesFromApollo } from '@/api/userInfo'
 import ztoTooltip from '@/components/zto-tooltip/zto-tooltip.vue'
-import {AFTERSALE_LIST_MOCK, RESULT_MOCK} from './mock.js'
 import verifySwitch from './components/verify-switch.vue'
 
 const EXPAND_HEIGHT = 68
@@ -298,8 +297,6 @@ export default {
   },
   data() {
     return {
-      AFTERSALE_LIST_MOCK,
-      RESULT_MOCK,
       EXPAND_HEIGHT,
       TAB_HEIGHT,
       CLEAR_HEIGHT,
@@ -591,10 +588,8 @@ export default {
       if (curOrder && curOrder.aftersaleGoodsList && curOrder.aftersaleGoodsList.length) {
         this.onCheckGoods(curOrder)
       }
-      if (this.playAudioTimer) clearTimeout(this.playAudioTimer)
-      this.playAudioTimer = setTimeout(() => {
-          this.onAudioPlay("verifyGoods")
-      }, 1000)   
+     
+      
     },
     // 不同售后单下不同平台的相同商品异常 提示弹窗
     isShowDuplModal(list = []) {
@@ -632,7 +627,7 @@ export default {
           }
         })
         if (isExist) {
-          scene = isExist
+          scene = 'repeat'
         } else {
           scene = isNew ? 'success' : 'registered'
         }
@@ -1053,9 +1048,7 @@ export default {
     },
     isExistFn(code) {
       const isExist = this.allList.find(item => item.rsOrderId === code)
-      if (isExist) {
-        // 播报重复语音播报 repeat
-        this.onAudioPlay('repeat')
+      if (isExist) {       
         return true
       }
       return false
@@ -1128,7 +1121,10 @@ export default {
        this.$refs && this.$refs.verifyGoodRef && this.$refs.verifyGoodRef.onSetGoodList(item.aftersaleGoodsList)
       })
       this.showOrderModal = false
-      this.onAudioPlay("verifyGoods")
+      if (this.playAudioTimer) clearTimeout(this.playAudioTimer)
+      this.playAudioTimer = setTimeout(() => {
+          this.onAudioPlay("verifyGoods")
+      }, 800)   
     },
     // 切换tabtabtab----tab
     changePlatform(item) {

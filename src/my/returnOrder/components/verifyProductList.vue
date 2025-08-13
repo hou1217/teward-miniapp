@@ -90,7 +90,6 @@
       @closeModal="closeModal"
     ></multi-product-popup>
     <zto-toast ref="toast"></zto-toast>
-    <preview-media v-model="isShowCustom" :sources="imgList" :current="curIdx" @input="handlePrev" />
   </view>
 </template>
 <script>
@@ -98,14 +97,12 @@ import numberCounter from './numberCounter.vue'
 import multiProductPopup from './multiProductPopup.vue'
 import { completeVerifyGoodsApi } from '@/api/orderWay/orderWay'
 import ztoToast from '@/components/zto-toast/zto-toast'
-import { PreviewMedia } from '@/components/preview-media/preview-media'
 
 export default {
   components: {
     numberCounter,
     multiProductPopup,
-    ztoToast,
-    PreviewMedia
+    ztoToast
   },
   filters: {
     goodName(val) {
@@ -139,7 +136,6 @@ export default {
   },
   data() {
     return {
-      isShowCustom: false,
       scanCode: '',
       defaultImg:
         'https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:65e94107535c45568a9a573b6cea1a62.png',
@@ -147,18 +143,10 @@ export default {
       RETURN_NUM: 'returnGoodsNum',
       DEF_NUM: 'defectiveGoodsNum',
       goodList: [],
-      innerTarget: null,
-      curIdx: 0
+      innerTarget: null
     }
   },
   computed: {
-    imgList() {
-      return (
-        this.goodList.map(item => {
-          return { url: item.picPath, type: 'image' }
-        }) || []
-      )
-    },
     isAllEmpty() {
       const that = this
       const validNull = that.goodList.length
@@ -169,24 +157,10 @@ export default {
       return validNull
     }
   },
-  watch: {
-    isShowCustom(val) {
-      this.emitStopScan(val)
-    }
-  },
+  watch: {},
 
   mounted() {},
   methods: {
-    // 预览示例图片
-    previewImage(index) {
-      if (!this.imgList.length || !this.imgList[index]) return
-      this.isShowCustom = true
-      this.curIdx = index
-      // this.$emit('onPreview', this.imgList, index)
-    },
-    handlePrev(open) {
-      this.isShowCustom = open
-    },
     openModal() {
       this.$emit('multiPopChange', true)
     },
