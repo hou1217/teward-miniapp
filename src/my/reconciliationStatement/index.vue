@@ -43,6 +43,10 @@
     </view>
     <view class="number-wrap">
       <view class="number-info">
+        <image
+          class="green-bkg"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/circle-right-icon.png"
+        />
         <view v-if="!sheetInfo && !customerInfo" class="customer-info">
           <image
             class="customer-icon"
@@ -807,6 +811,15 @@ export default {
       background: #e7f3ff;
       border: 2rpx solid #ffffff;
       padding: 30rpx 24rpx;
+      position: relative;
+      overflow: hidden;
+      .green-bkg {
+        position: absolute;
+        top: -52rpx;
+        right: -54rpx;
+        width: 221rpx;
+        height: 127rpx;
+      }
       .number-total-wrap {
         border-radius: 20rpx;
         background: linear-gradient(180deg, #f6fcff 0%, #ffffff 39%, #ffffff 100%);
@@ -842,7 +855,7 @@ export default {
         .platform-logo {
           width: 46rpx;
           height: 46rpx;
-          background-size: 45rpx 45rpx;
+          background-size: 42rpx 42rpx;
         }
         .customer-icon {
           width: 46rpx;

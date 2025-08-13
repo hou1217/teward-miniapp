@@ -5,8 +5,8 @@
         <view class="flex-c">
           <view class="header-col-text">面单共享</view>
           <image
-            class="header-col-icon icon1"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sheetShare.png"
+            class="header-col-icon"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/sheetShare1.png"
           />
         </view>
       </view>
@@ -15,7 +15,7 @@
           <view class="header-col-text">单号查询</view>
           <image
             class="header-col-icon"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/codeSearch.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/codeSearch1.png"
           />
         </view>
       </view>
@@ -24,7 +24,7 @@
           <view class="header-col-text">对账账单</view>
           <image
             class="header-col-icon"
-            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/reconciliationStatement.png"
+            src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/reconciliationStatement1.png"
         /></view>
       </view>
     </view>
@@ -104,7 +104,7 @@
               <view class="items_sub_list_col_left">
                 <image
                   class="send-icon"
-                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon.png"
+                  src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/send-icon-1.png"
                 />
                 <view class="sub_list_info">
                   <view class="person_info">
@@ -595,7 +595,7 @@ export default {
           }
         }
         .items_sub_list_col {
-          padding: 30rpx 24rpx 30rpx 0;
+          padding: 30rpx 24rpx 30rpx 24rpx;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -629,10 +629,11 @@ export default {
             display: flex;
             align-items: center;
             .send-icon {
-              width: 60rpx;
-              height: 60rpx;
+              width: 38rpx;
+              height: 38rpx;
             }
             .sub_list_info {
+              padding-left: 20rpx;
               .address {
                 padding-top: 8rpx;
                 font-size: 24rpx;
@@ -642,7 +643,7 @@ export default {
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
                 -webkit-box-orient: vertical;
-                max-width: 450rpx;
+                max-width: 400rpx;
               }
               .person_info {
                 display: flex;
@@ -710,7 +711,7 @@ export default {
           .platform-logo {
             width: 46rpx;
             height: 46rpx;
-            background-size: 45rpx 45rpx;
+            background-size: 42rpx 42rpx;
           }
           .sheet_info {
             padding-left: 18rpx;
@@ -800,7 +801,7 @@ export default {
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 20px;
+      border-radius: 20rpx;
       height: 104rpx;
       width: 226rpx;
       &.bkg1 {
@@ -819,11 +820,8 @@ export default {
         padding-right: 10rpx;
       }
       .header-col-icon {
-        width: 42rpx;
-        height: 42rpx;
-        &.icon1 {
-          height: 50rpx;
-        }
+        width: 70rpx;
+        height: 70rpx;
       }
     }
   }

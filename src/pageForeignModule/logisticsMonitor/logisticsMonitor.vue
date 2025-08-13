@@ -161,6 +161,7 @@ export default {
     // 下拉刷新回调
     downCallback() {
       this.mescroll.resetUpScroll()
+      this.handlerSmbOrderSat()
     },
     async getList() {
       uni.showLoading({
@@ -218,6 +219,7 @@ export default {
       this.tabActive = num
       this.pageNum = 1
       this.handleSearch()
+      this.handlerSmbOrderSat()
     },
     // 刷新搜索条件
     handleSearch() {
