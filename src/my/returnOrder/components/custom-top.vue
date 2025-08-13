@@ -9,6 +9,7 @@
       <!-- 左侧操作 -->
       <cover-view class="nav-left" :class="firstPage ? 'isHome' : ''" @click="handleNavigation">
         <cover-image
+          v-show="showBack"
           class="nav-icon"
           :class="!firstPage ? 'back' : ''"
           :src="
