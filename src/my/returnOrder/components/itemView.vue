@@ -60,26 +60,75 @@
       <view class="text-info">
         <view class="product-name">{{ item.aftersaleGoodsList | goodName }}</view>
         <view v-if="item.aftersaleGoodsList" class="meta-info">
+          <text v-if="item.aftersaleId || item.orderId" class="after-sale-no"
+            >{{ item.aftersaleGoodsList | skuPropertiesName }} x{{
+              item.aftersaleGoodsList[0] ? item.aftersaleGoodsList[0].num : 0
+            }}</text
+          >
           <text v-if="item.aftersaleId" class="after-sale-no">售后编号：{{ item.aftersaleId || '' }}</text>
+          <text v-else-if="item.orderId" class="after-sale-no">订单编号：{{ item.orderId || '' }}</text>
         </view>
         <view v-if="item.aftersaleRemark" class="remark-tag">已备注</view>
       </view>
     </view>
-
+    <view v-if="item.aftersaleId || item.orderId" class="afterSale-info">
+      <view v-if="item.verifyGoodsStatus">
+        <text class="gray-txt">验货结果：</text>
+        <text
+          >收货商品数({{
+            item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
+              ? item.aftersaleGoodsList[0].returnGoodsNum
+              : 0
+          }})</text
+        >
+        <text class="ml10"
+          >次品数({{
+            item.aftersaleGoodsList && item.aftersaleGoodsList.length > 0
+              ? item.aftersaleGoodsList[0].defectiveGoodsNum
+              : 0
+          }})</text
+        >
+      </view>
+    </view>
     <!-- 底部操作栏 -->
     <view v-if="item.aftersaleId" class="action-bar">
-      <text v-if="item.aftersaleAmount != null" class="refund-amount"
-        >退款金额：￥{{ item.aftersaleAmount || '' }}</text
+      <text v-if="item.aftersaleAmount != null" class="refund-amount gray-txt"
+        >退款金额：￥{{ item.aftersaleAmount }}</text
       >
-      <view v-if="showOperatBtn" class="flexRow">
-        <view v-if="item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
+      <view class="flexRow">
+        <view v-if="showOperatBtn && item.isShowRejectRefundBtn" class="reject-btn" @click="onRejectRefund">
           <text class="btn-text">拒绝退款</text>
         </view>
-        <view v-if="item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
+        <view v-if="showOperatBtn && item.isShowApproveRefundBtn" class="refuse-btn" @click="onApproveRefund">
           <text class="btn-text">同意退款</text>
+        </view>
+        <view v-if="item.aftersaleId || item.orderId" class="refuse-btn" @click="onVerifyGoods">
+          <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
         </view>
       </view>
     </view>
+    <view v-else class="action-bar">
+      <text v-if="item.orderAmount != null" class="refund-amount gray-txt">订单金额：￥{{ item.orderAmount }}</text>
+      <view class="flexRow">
+        <view
+          v-if="
+            (item.aftersaleId || item.orderId) &&
+              item.aftersaleGoodsList &&
+              item.aftersaleGoodsList[0] &&
+              item.aftersaleGoodsList[0].verifyGoodsId
+          "
+          class="refuse-btn"
+          @click="onVerifyGoods"
+        >
+          <text class="btn-text">{{ item.verifyGoodsStatus ? '重新验货' : '去验货' }}</text>
+        </view>
+      </view>
+    </view>
+    <img
+      v-if="item.verifyGoodsStatus"
+      src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:cd6f3217f5c141bbb8246c7aa8e408c3.png"
+      class="hasChecked"
+    />
   </view>
 </template>
 <script>
@@ -92,6 +141,12 @@ export default {
         return val && val[0].title && val[0].title.length > 17 ? `${val[0].title.slice(0, 17)}...` : val[0].title
       }
       return '未知商品'
+    },
+    skuPropertiesName(val) {
+      if (val && val.length) {
+        return val && val[0].skuPropertiesName
+      }
+      return ''
     }
   },
   props: {
@@ -104,6 +159,10 @@ export default {
       default: ''
     },
     showOperatBtn: {
+      type: Boolean,
+      default: false
+    },
+    goodCheckSwitch: {
       type: Boolean,
       default: false
     }
@@ -150,6 +209,9 @@ export default {
     },
     onRejectRefund() {
       this.$emit('onClickReject', [this.item])
+    },
+    onVerifyGoods() {
+      this.$emit('onClickCheck', this.item)
     }
   }
 }
@@ -161,6 +223,15 @@ export default {
   border-radius: 24rpx;
   padding: 16rpx 24rpx;
   margin: 0 20rpx 16rpx 20rpx;
+  position: relative;
+
+  .hasChecked {
+    width: 112rpx;
+    height: 112rpx;
+    position: absolute;
+    top: 40rpx;
+    right: 42rpx;
+  }
 
   .card-header {
     display: flex;
@@ -285,11 +356,17 @@ export default {
       .meta-info {
         margin-top: 10rpx;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+
+        align-items: flex-start;
         .after-sale-no {
           color: #999;
           font-size: 24rpx;
           margin-right: 16rpx;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          width: 420rpx;
         }
       }
       .remark-tag {
@@ -309,6 +386,19 @@ export default {
       }
     }
   }
+  .gray-txt {
+    color: #999da3;
+    font-size: 24rpx;
+  }
+  .ml10 {
+    margin-left: 10rpx;
+  }
+  .afterSale-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22rpx;
+    color: #333333;
+  }
 
   .action-bar {
     display: flex;
@@ -325,47 +415,15 @@ export default {
       flex-direction: row;
     }
     .reject-btn {
-      /* 尺寸与形状 */
-      width: 166rpx;
-      height: 56rpx;
-      border-radius: 44rpx; /* 椭圆形参数 */
-
-      /* 边框与背景 */
-      border: 2rpx solid #e0e0e0; /* 浅灰边框 */
-      background-color: #ffffff;
-
       /* 文字样式 */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      /* 交互效果 */
-      transition: all 0.3s;
-      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08); /* 立体阴影 */
 
       .btn-text {
-        color: #1f2835;
+        color: #eb2a33;
         font-size: 26rpx;
       }
     }
     .refuse-btn {
-      /* 尺寸与形状 */
-      width: 166rpx;
-      height: 56rpx;
-      border-radius: 44rpx; /* 椭圆形参数 */
-
-      /* 边框与背景 */
-      border: 2rpx solid #006aff; /* 浅灰边框 */
-      background-color: #ffffff;
-      margin-left: 32rpx;
-      /* 文字样式 */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      /* 交互效果 */
-      transition: all 0.3s;
-      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08); /* 立体阴影 */
+      margin-left: 24rpx;
 
       .btn-text {
         color: #006aff;

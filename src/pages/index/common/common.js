@@ -228,6 +228,32 @@ export const normal = {
     detail: '',
     url: '/my/returnOrder/index',
     eventId: 'toScan'
+  },
+  kehufahuozhangdan: {
+    key: 'kehufahuozhangdan',
+    mtjkey: 'kehufahuozhangdan',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/customer-send-bill.png',
+    title: '客户发货账单',
+    detail: '',
+    showNewIcon: true,
+    rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png',
+    url: '/my/customerShippingInvoice/index',
+    eventId: 'customerShippingInvoice'
+  },
+  logisticsMonitor: {
+    key: 'logisticsMonitor',
+    mtjkey: 'logisticsMonitor',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/64669c41b0c549a2a01f51a7a6e4a6a5.png',
+    title: '发货物流监控',
+    detail: '',
+    url: '/pageForeignModule/logisticsMonitor/logisticsMonitor',
+    eventId: 'logisticsMonitor',
+    showNewIcon: true,
+    rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png'
   }
 }
 

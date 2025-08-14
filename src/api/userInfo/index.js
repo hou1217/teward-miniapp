@@ -4,7 +4,7 @@
  * @Date: 2023-09-26 18:36:21
  */
 import { ENV_CONFIG } from '@/config/system'
-import { invokeAuthenticate, invokeAuthenticateMore, invokePermitNoOpenid } from '@/utils/service'
+import { invokeAuthenticate, invokeAuthenticateMore } from '@/utils/service'
 
 // 更换手机号
 export const switchMobile = params => {
@@ -47,4 +47,12 @@ export const getDefaultShopInfo = params => {
 // 获取apollo配置
 export const getPropertiesFromApollo = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getPropertiesFromApollo`, { data: params }, '1')
+}
+
+/**
+ * 黄牛业务判断接口
+ * @param params
+ */
+export const checkScalperApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/scalper/checkScalper`, { data: params }, '1')
 }

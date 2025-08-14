@@ -61,12 +61,7 @@
             >取消并回收</view
           >
           <view
-            v-if="
-              (list.agentStatus === 0 || list.agentStatus === 2) &&
-                !get_face &&
-                list.platformId !== 'LocalStore' &&
-                list.downOrderType !== 1
-            "
+            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.downOrderType !== 1"
             class="cont"
             @tap="submitSupplier"
             >提交给供货商</view
@@ -126,11 +121,14 @@ import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
-import { sumbitProxyOrder, cancelProxyOrder } from '@/utils/service'
-
 // import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
-import { deleteOrderAndRecycleBillCodeApi, recycleBillCode } from '@/api/print/print'
+import {
+  cancelProxyOrderApi,
+  submitProxyOrderApi,
+  deleteOrderAndRecycleBillCodeApi,
+  recycleBillCode
+} from '@/api/print/print'
 import { list } from '../../service/data'
 
 const app = getApp()
@@ -268,19 +266,19 @@ export default {
         return
       }
       uni.showLoading()
-      sumbitProxyOrder({
-        submitOrderRequest: JSON.stringify({
-          id: this.list.kdgjOrderId,
-          relationId: this.supplierItem.id
-        })
+      submitProxyOrderApi({
+        kdgjOrderIdList: [this.list.kdgjOrderId],
+        relationId: this.supplierItem.id
       }).then(res => {
         uni.hideLoading()
         if (res.status) {
           this.closeSupplierPopup()
           this.$emit('refresh', {
-            detail: ''
+            detail: {
+              refresh_current_page: true
+            }
           })
-          uni.navigateTo({
+          uni.redirectTo({
             url: `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=1&failNum=0`
           })
         } else {
@@ -434,12 +432,9 @@ export default {
         confirmColor: '#0659EE',
         success(res) {
           if (res.confirm) {
-            cancelProxyOrder({
-              // orderNo: that.list.id
-              cancelOrderRequest: JSON.stringify({
-                id: that.list.kdgjOrderId,
-                reason: '买家取消订单了'
-              })
+            cancelProxyOrderApi({
+              kdgjOrderId: that.list.kdgjOrderId,
+              reason: '买家取消订单了'
             }).then(res => {
               if (res.status) {
                 that.setData({

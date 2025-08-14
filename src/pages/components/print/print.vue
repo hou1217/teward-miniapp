@@ -398,8 +398,8 @@ import vanPopup from '@/components/popup/index'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
-import { wxGetUserInfo, login, sumbitProxyOrder } from '@/utils/service'
-import { deleteOrderAndRecycleBillCodeApi, getUserElectrialInfoMini } from '@/api/print/print'
+import { wxGetUserInfo, login } from '@/utils/service'
+import { deleteOrderAndRecycleBillCodeApi, getUserElectrialInfoMini, submitProxyOrderApi } from '@/api/print/print'
 import { pageAddress } from '@/api/address'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
@@ -949,11 +949,9 @@ export default {
 
       const bb = checkedOrder.map(async (item, index) => {
         if (item) {
-          await sumbitProxyOrder({
-            submitOrderRequest: JSON.stringify({
-              id: item.kdgjOrderId,
-              relationId: this.supplierItem.id
-            })
+          await submitProxyOrderApi({
+            kdgjOrderIdList: [item.kdgjOrderId],
+            relationId: this.supplierItem.id
           }).then(res => {
             if (res.status) {
               // console.log(res);
@@ -2581,12 +2579,11 @@ export default {
 
 .icon-box2 {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 14rpx;
+  left: -10rpx;
   right: 30rpx;
-  width: 150rpx;
+  width: 40rpx;
   height: 100rpx;
-  line-height: 98rpx;
 }
 
 .img-box2 {

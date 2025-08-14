@@ -95,6 +95,7 @@
         <view class="primary-btn" @tap="confirmOrder(true)">提交给商家</view>
       </view>
     </view>
+    <zto-toast ref="ztoToast"></zto-toast>
   </view>
 </template>
 <script>
@@ -277,11 +278,12 @@ export default {
             console.log('-------returnShipmentCreateOrderApi5:')
             msg = '下单成功'
           }
-          uni.showToast({
-            title: msg,
-            icon: 'none',
-            mask: true
-          })
+          this.$refs.ztoToast.open(msg)
+          // uni.showToast({
+          //   title: msg,
+          //   icon: 'none',
+          //   mask: true
+          // })
           if (this.autoPassAudit) {
             uni.openEmbeddedMiniProgram({
               appId: env.env !== 'pro' && env.env !== 'pre' ? 'wx2c0544a2707d8550' : 'wx7ddec43d9d27276a',
@@ -335,11 +337,12 @@ export default {
             })
             return
           }
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+          this.$refs.ztoToast.open(res.message)
+          // uni.showToast({
+          //   title: res.message,
+          //   icon: 'none',
+          //   mask: true
+          // })
         }
       })
     },
@@ -371,11 +374,7 @@ export default {
               confirmColor: '#0659EE'
             })
           } else {
-            uni.showToast({
-              title: '已为您对调带入原订单的收寄件人及商品信息，请核对是否正确',
-              icon: 'none',
-              mask: true
-            })
+            this.$refs.ztoToast.open('已为您对调带入原订单的收寄件人及商品信息，请核对是否正确')
           }
           this.isSearch = true
           this.send = {
@@ -400,11 +399,12 @@ export default {
           this.forwardBillCode = res.result.billCode
           this.forwardPlatformOrderId = res.result.platformOrderId
         } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+          this.$refs.ztoToast.open(res.message)
+          // uni.showToast({
+          //   title: res.message,
+          //   icon: 'none',
+          //   mask: true
+          // })
         }
       })
     },
@@ -421,11 +421,12 @@ export default {
           noConflict: true
         })
         if (!res.status) {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
+          this.$refs.ztoToast.open(res.message)
+          // uni.showToast({
+          //   title: res.message,
+          //   icon: 'none',
+          //   mask: true
+          // })
           this.recieve = {}
           return
         }

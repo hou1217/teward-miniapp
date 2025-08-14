@@ -1,15 +1,14 @@
-<!-- components/audio-player.vue -->
-<template>
-  <!-- 无UI组件，通过方法调用控制 -->
-</template>
-
+<!-- eslint-disable vue/valid-template-root -->
+<template> </template>
 <script>
 const audioMap = {
   success: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/登记成功.mp3',
   error: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Wrong.wav',
   repeat: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/Repeat.wav',
   noFind: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/未找到售后单.mp3',
-  registered: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/已登记.mp3'
+  registered: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/已登记.mp3',
+  noGoods: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/未匹配到商品.mp3',
+  verifyGoods: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/退货扫描/语音文件/请核验商品.mp3'
   // 更多场景...
 }
 
@@ -58,17 +57,19 @@ export default {
     const savedTempFiles = uni.getStorageSync('tempfileMap')
 
     if (savedTempFiles && typeof savedTempFiles === 'object' && Object.keys(savedTempFiles).length != 0) {
-      if (this.getSavedFileSuccess()) {
-        this.tempFilePathMap = savedTempFiles
-      } else {
-        this.downLoadFile()
-      }
+      this.getSavedFileSuccess(savedTempFiles).then(res => {
+        if (res) {
+          this.tempFilePathMap = savedTempFiles
+        } else {
+          this.downLoadFile()
+        }
+      })
     } else {
       this.downLoadFile()
     }
   },
   methods: {
-    async getSavedFileSuccess() {
+    async getSavedFileSuccess(tempFilePathMap) {
       const sourceKey = Object.keys(audioMap)
       let successNum = 0
       for (const item of sourceKey) {
@@ -76,7 +77,7 @@ export default {
           // eslint-disable-next-line no-await-in-loop
           const downRes = await new Promise((resolve, reject) => {
             uni.getFileSystemManager().getFileInfo({
-              filePath: this.tempFilePathMap[item],
+              filePath: tempFilePathMap[item],
               success: resolve,
               fail: reject
             })
@@ -89,7 +90,7 @@ export default {
           console.error('下载或保存失败:', item)
         }
       }
-      return successNum === 5
+      return successNum === 7
     },
     async downLoadFile() {
       const sourceKey = Object.keys(audioMap)

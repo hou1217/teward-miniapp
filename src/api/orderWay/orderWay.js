@@ -49,3 +49,12 @@ export const approveRefundApi = params => {
 export const rejectRefundApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/rs/rejectRefund`, { data: params }, '1')
 }
+// 获取运单规则接口
+export const getBillRuleApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getBillRuleConfig`, { data: params }, '1')
+}
+
+// 完成验货
+export const completeVerifyGoodsApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/rs/completeVerifyGoods`, { data: params }, '1')
+}

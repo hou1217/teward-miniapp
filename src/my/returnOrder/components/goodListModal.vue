@@ -20,19 +20,27 @@
               <text class="label boldTxt">运单号：</text>
               <text class="value boldTxt">{{ goods.returnBillCode || '' }}</text>
             </view>
-            <view class="info-item">
-              <text class="label boldTxt">退款金额</text>
+            <view v-if="goods.aftersaleId" class="info-item">
+              <text class="label boldTxt">退款金额：</text>
               <text class="price boldTxt">¥{{ goods.aftersaleAmount || '' }}</text>
+            </view>
+            <view v-else class="info-item">
+              <text class="label boldTxt">订单金额：</text>
+              <text class="price boldTxt">¥{{ goods.orderAmount || '' }}</text>
             </view>
           </view>
 
-          <view class="info-item">
+          <view v-if="goods.aftersaleId" class="info-item">
             <text class="label">售后状态：</text>
             <text class="value">{{ goods.aftersaleStatusDesc || '' }}</text>
           </view>
-          <view class="info-item">
+          <view v-if="goods.aftersaleId" class="info-item">
             <text class="label">售后编号：</text>
             <text class="value">{{ goods.aftersaleId || '' }}</text>
+          </view>
+          <view v-else class="info-item">
+            <text class="label">订单编号：</text>
+            <text class="value">{{ goods.orderId || '' }}</text>
           </view>
         </view>
 
@@ -74,7 +82,7 @@ export default {
     goods: {
       // 商品数据
       type: Object,
-      default: {}
+      default: () => {}
     }
   },
   data() {

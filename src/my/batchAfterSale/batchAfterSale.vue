@@ -50,6 +50,7 @@
 <script>
 import { robotRecognizeMessageApi, createWorkOrderApi, queryHeadquarterInterceptPriceApi } from '@/utils/afterSaleApi'
 import { debounce } from '../../utils/util'
+import { filterSpaceAll } from '@/utils/regExps'
 import Process from './process'
 import { accAdd } from '@/utils/math'
 import { interceptModal } from './interceptModal.vue'
@@ -126,6 +127,11 @@ export default {
         url: '/pagesActivity/freightRecharge/index'
       })
     },
+    onChange(e) {
+      const tel = e.detail.value
+      const analysisText = filterSpaceAll(tel)
+      this.$set(this, 'analysisText', analysisText)
+    },
     onInterModalConfirm() {
       this.interceptModalVisible = false
       if (this.freightMoney == 0 || this.firstPrice > this.freightMoney) {
@@ -137,6 +143,14 @@ export default {
     // 解析运单号
     robotRecognizeMessage: debounce(async function() {
       const that = this
+      const analysisText = filterSpaceAll(this.analysisText)
+      if (!analysisText) {
+        uni.showToast({
+          title: '请输入内容',
+          icon: 'none'
+        })
+        return
+      }
       try {
         const { status, message, result } = await robotRecognizeMessageApi({ message: this.analysisText })
         this.orderNoList = []
