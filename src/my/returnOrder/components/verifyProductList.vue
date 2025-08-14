@@ -204,7 +204,7 @@ export default {
       if (this.isMulitProdct.length === 0) {
         if (this.validBillCode(code)) {
           uni.showToast({
-            title: '当前正在核验商品，请扫描商品编码，而非运单号',
+            title: `当前正在核验商品，请扫描${this.scanTypeDesc}，而非运单号`,
             icon: 'none'
           })
         } else {
@@ -334,7 +334,7 @@ export default {
         const res = await completeVerifyGoodsApi(params)
         if (res && res.status) {
           uni.showToast({
-            title: '验收成功',
+            title: '验货成功',
             icon: 'success'
           })
           const newVal = {
