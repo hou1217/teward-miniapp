@@ -97,7 +97,12 @@ export default {
       return obj.text || '自定义'
     }
   },
-  created() {},
+  created() {
+    const obj = this.typeFilter(this.dateType, this.rangeValue)
+    this.$nextTick(() => {
+      this.rangeValue = JSON.parse(JSON.stringify(obj.date))
+    })
+  },
   methods: {
     setTimeTab(type) {
       const obj = this.typeFilter(type, this.rangeValue)
