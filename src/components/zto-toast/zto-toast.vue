@@ -45,7 +45,7 @@ export default {
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%,-50%);
+  transform: translate(-50%, -50%);
   padding: 22rpx 30rpx;
   background: rgba(0, 0, 0, 0.7);
   color: #ffffff;
