@@ -346,7 +346,7 @@ export default {
           }
           that.$emit('success', [newVal])
         } else {
-          that.$refs.toast.show(res.message)
+          that.$refs.toast.open(res.message)
         }
       } finally {
         this.emitStopScan(false)
