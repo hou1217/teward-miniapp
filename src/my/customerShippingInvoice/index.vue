@@ -268,6 +268,7 @@ export default {
   },
   onLoad(options) {},
   async onShow() {
+    getApp().globalData.zcatTrack('客户发货账单', '页面访问次数')
     const res = await this.$handleUserLogin()
     if (!res) return
     this.downCallback()
@@ -282,6 +283,7 @@ export default {
       }
     },
     onMore(item) {
+      getApp().globalData.zcatTrack('客户发货账单', '查看更多')
       if (!item.isClick) {
         this.$nextTick(() => {
           item.isClick = true
@@ -370,6 +372,7 @@ export default {
       })
     },
     onClickSheetBill(item) {
+      getApp().globalData.zcatTrack('客户发货账单', '查看账单')
       uni.navigateTo({
         url: `/my/reconciliationStatement/index?timeType=${this.selectType}&timeRange=${JSON.stringify(
           this.rangeValue
@@ -377,6 +380,7 @@ export default {
       })
     },
     onClickBill() {
+      getApp().globalData.zcatTrack('客户发货账单', '对账账单')
       uni.navigateTo({
         url: '/my/reconciliationStatement/index'
       })
@@ -385,11 +389,13 @@ export default {
      * 快递单号查询
      */
     onCodeSearch() {
+      getApp().globalData.zcatTrack('客户发货账单', '单号查询')
       uni.navigateTo({
         url: '/pagesPackage/queryOrderNum/queryOrderNum'
       })
     },
     onClickSheetShare() {
+      getApp().globalData.zcatTrack('客户发货账单', '面单共享')
       uni.navigateTo({
         url: '/my/shareSheetList/shareSheetList'
       })
