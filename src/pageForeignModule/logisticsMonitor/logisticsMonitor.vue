@@ -131,6 +131,9 @@ export default {
     let loginRes = true
     if (action !== 'c_port') {
       loginRes = await this.$handleUserLogin()
+      getApp().globalData.zcatTrack('物流监控页', '管家小程序来源访问量')
+    } else {
+      getApp().globalData.zcatTrack('物流监控页', 'c端来源访问量')
     }
     uni.showLoading({
       title: '加载中...',
@@ -145,7 +148,9 @@ export default {
       }
     })
   },
-  onShow() {},
+  onShow() {
+    getApp().globalData.zcatTrack('物流监控页', '页面访问次数')
+  },
   onUnload() {},
   methods: {
     // 初始方法
