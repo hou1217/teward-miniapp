@@ -1186,7 +1186,7 @@ export default {
      */
     async onOtherFuncItemTap(e) {
       const { mustLogin, url, title } = e
-       getApp().globalData.zcatTrack('常用工具', title)
+      getApp().globalData.zcatTrack('常用工具', title)
       if (mustLogin) {
         const res = await this.$handleUserLogin()
         if (res) {
