@@ -14,7 +14,7 @@ const ENV = {
 }
 exports.CON_ENV = ENV
 // 环境
-let env = ENV.TEST
+let env = ENV.PRO
 // #ifdef H5
 const origin = window && window.location && window.location.origin ? window.location.origin : ''
 if (origin === 'https://yundadan-uniapp-h5.zto.com') {
