@@ -454,6 +454,13 @@ export default {
               this.hasMobile = mobile || app.globalData.store.getters.mobile
               this.isRealName = isRealName
               this.tipsShow = this.closed ? false : !isRealName || !tags
+              const { wxNickName, wxHeadimage } = res.result
+              uni.setStorageSync('shareUserInfo', {
+                avatarUrl: wxHeadimage
+                  ? wxHeadimage
+                  : 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+                nickName: wxNickName ? wxNickName : '微信用户'
+              })
             })
             this.SET_IS_SHOP_VERSION_USER(!!(tags === 9 || tags === '9') && isRealName)
             console.log(this.isShopeVersionUser)

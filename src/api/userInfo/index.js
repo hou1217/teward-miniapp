@@ -56,3 +56,19 @@ export const getPropertiesFromApollo = params => {
 export const checkScalperApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/scalper/checkScalper`, { data: params }, '1')
 }
+
+/**
+ * 修改用户头像
+ * @param params
+ */
+export const updateCustomerAvatarGetUrlApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/updateCustomerAvatarGetUrl`, { data: params }, '1')
+}
+
+/**
+ * 修改用户昵称
+ * @param params
+ */
+export const updateCustomerNicknameApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/updateCustomerNickname`, { data: params }, '1')
+}
