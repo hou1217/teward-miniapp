@@ -133,10 +133,23 @@ export default {
       title: '加载中...',
       mask: true
     })
-    this.$nextTick(() => {
+    this.$nextTick(async () => {
       if (loginRes) {
+        await this.handlerSmbOrderSat()
+        let tabActive = 1
+        const { pendingCount, signedCount, returnedCount, allCount } = this.mountInfo
+        if (Number(returnedCount) > 0) {
+          tabActive = 3
+        } else if (Number(pendingCount) > 0) {
+          tabActive = 1
+        } else if (Number(signedCount) > 0) {
+          tabActive = 2
+        } else if (Number(allCount) > 0) {
+          tabActive = 0
+        }
+        this.tabActive = tabActive
+
         this.mescroll.resetUpScroll()
-        this.handlerSmbOrderSat()
       } else {
         uni.hideLoading()
       }
