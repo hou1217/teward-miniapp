@@ -136,7 +136,7 @@ export default {
     this.$nextTick(async () => {
       if (loginRes) {
         await this.handlerSmbOrderSat()
-        let tabActive = 1
+        let tabActive = 0
         const { pendingCount, signedCount, returnedCount, allCount } = this.mountInfo
         if (Number(returnedCount) > 0) {
           tabActive = 3
