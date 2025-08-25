@@ -204,7 +204,20 @@ export default {
       this.$emit('refreshFilterTime', { rangeValue: e })
     },
     reset() {
-      this.setTimeTab('last_week')
+      this.rangeValue = [
+        dayjs(new Date())
+          .add(-27, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ]
+      const obj = this.typeFilter(this.dateType, this.rangeValue)
+      this.$nextTick(() => {
+        this.showCanlender = false
+        this.rangeValue = JSON.parse(JSON.stringify(obj.date))
+        this.$emit('refreshFilterTime', { rangeValue: this.rangeValue })
+      })
     }
   }
 }
