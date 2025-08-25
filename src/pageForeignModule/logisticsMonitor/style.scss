@@ -16,7 +16,7 @@
   left: 0;
   top: 0;
   width: 750rpx;
-  height: 248rpx;
+  height: 238rpx;
   z-index: 999;
   .staticsWrap {
     display: flex;
@@ -24,6 +24,8 @@
     align-items: center;
     width: 100%;
     padding: 20rpx;
+    padding-bottom: 10rpx;
+    background: #FFFFFF;
     box-sizing: border-box;
     .staticone {
       display: inline-block;
