@@ -1,7 +1,7 @@
 <template>
   <view class="container discountWrap">
     <view class="topBox">
-      <view class="staticsWrap"> 
+      <view class="staticsWrap">
         <view class="staticone" :class="{ active: tabActive === 1 }" @tap="onChangeTab(1)">
           <view class="num">{{ mountInfo.pendingCount || '-' }}</view>
           <view class="text">待揽收</view>
