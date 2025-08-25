@@ -111,7 +111,7 @@ export default {
       isBottom: 20,
       platform: '',
       total: 0,
-      topH: 248,
+      topH: 238,
       action: null,
       mountInfo: {
         pendingCount: '-', // 待揽收数量
