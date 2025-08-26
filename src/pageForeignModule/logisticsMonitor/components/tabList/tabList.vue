@@ -52,15 +52,22 @@ export default {
   props: {
     timeType: {
       type: String,
-      default: 'last_week'
+      default: 'custom'
     }
   },
   data() {
     return {
       btnText: '自定义',
-      dateType: DATA_TYPE.LAST_WEEK,
+      dateType: DATA_TYPE.CUSTOMER,
       showCanlender: false,
-      rangeValue: [],
+      rangeValue: [
+        dayjs(new Date())
+          .add(-27, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ],
       DATA_TYPE,
       endDate: dayjs(new Date()).format('YYYY-MM-DD'),
       startDate: dayjs(new Date())
@@ -197,7 +204,20 @@ export default {
       this.$emit('refreshFilterTime', { rangeValue: e })
     },
     reset() {
-      this.setTimeTab('last_week')
+      this.rangeValue = [
+        dayjs(new Date())
+          .add(-27, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ]
+      const obj = this.typeFilter(this.dateType, this.rangeValue)
+      this.$nextTick(() => {
+        this.showCanlender = false
+        this.rangeValue = JSON.parse(JSON.stringify(obj.date))
+        this.$emit('refreshFilterTime', { rangeValue: this.rangeValue })
+      })
     }
   }
 }

@@ -1,11 +1,7 @@
 <template>
   <view class="container discountWrap">
     <view class="topBox">
-      <tab-list ref="tabListRef" :timeType="dateType" @refreshFilterTime="refreshFilterTime" @reset="reset"></tab-list>
-      <view
-        v-if="(mountInfo.allCount && Number(mountInfo.allCount) > 0) || Number(listData.length)"
-        class="staticsWrap"
-      >
+      <view class="staticsWrap">
         <view class="staticone" :class="{ active: tabActive === 1 }" @tap="onChangeTab(1)">
           <view class="num">{{ mountInfo.pendingCount || '-' }}</view>
           <view class="text">待揽收</view>
@@ -23,6 +19,7 @@
           <view class="text">全部</view>
         </view>
       </view>
+      <tab-list ref="tabListRef" :timeType="dateType" @refreshFilterTime="refreshFilterTime" @reset="reset"></tab-list>
     </view>
     <mescroll-uni
       ref="mescrollRef"
@@ -80,7 +77,7 @@ export default {
       dateType: 'last_week',
       range: [
         dayjs(new Date())
-          .add(-6, 'day')
+          .add(-27, 'day')
           .format('YYYY-MM-DD'),
         dayjs(new Date())
           .add(-1)
@@ -114,7 +111,7 @@ export default {
       isBottom: 20,
       platform: '',
       total: 0,
-      topH: 248,
+      topH: 238,
       action: null,
       mountInfo: {
         pendingCount: '-', // 待揽收数量
@@ -136,10 +133,23 @@ export default {
       title: '加载中...',
       mask: true
     })
-    this.$nextTick(() => {
+    this.$nextTick(async () => {
       if (loginRes) {
+        await this.handlerSmbOrderSat()
+        let tabActive = 0
+        const { pendingCount, signedCount, returnedCount, allCount } = this.mountInfo
+        if (Number(returnedCount) > 0) {
+          tabActive = 3
+        } else if (Number(pendingCount) > 0) {
+          tabActive = 1
+        } else if (Number(signedCount) > 0) {
+          tabActive = 2
+        } else if (Number(allCount) > 0) {
+          tabActive = 0
+        }
+        this.tabActive = tabActive
+
         this.mescroll.resetUpScroll()
-        this.handlerSmbOrderSat()
       } else {
         uni.hideLoading()
       }
