@@ -21,7 +21,7 @@
           <view class="name-phone">
             <!-- 昵称 -->
             <view v-if="!needLogin" class="name">
-              <text>{{ wxUser.nickName }}</text>
+              <view class="nickname">{{ wxUser.nickName }}</view>
               <image
                 mode="scaleToFill"
                 class="is-real"
@@ -949,6 +949,13 @@ export default {
   display: flex;
   align-items: center;
   color: #01112e;
+  .nickname {
+    display: block;
+    max-width: 350rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
 }
 .needLogin {
   margin-top: 10rpx;
