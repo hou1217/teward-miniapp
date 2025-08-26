@@ -260,6 +260,8 @@
         <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
+    <!-- 退货取回弹窗 -->
+    <return-order-pop v-if="returnOrderPopVisible" @close="handleCloseReturnOrderPop" />
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
@@ -302,6 +304,7 @@ import { BleUtil } from '@/service/blePrinter'
 import { queryHaoKuaiActApi } from '@/api/activity'
 import { tryGoToNewBill } from '@/utils/newBill'
 import { getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
+import ReturnOrderPop from './components/returnOrderPop.vue'
 
 const querystring = require('querystring')
 
@@ -309,6 +312,7 @@ const app = getApp()
 const bleUtil = new BleUtil()
 export default {
   components: {
+    ReturnOrderPop,
     ztoCustomTop,
     ztoAdvertising,
     ztoDoubble,
@@ -322,6 +326,7 @@ export default {
   mixins: [commonMixin],
   data() {
     return {
+      returnOrderPopVisible: false,
       hasOpenKeFu: false,
       activityVisible: false,
       pageName: 'home',
@@ -397,7 +402,8 @@ export default {
         normal.chakuaidi,
         normal.moban,
         normal.tifa,
-        normal.tuihuosaomiao
+        normal.tuihuosaomiao,
+        normal.tuihuoquhui
       ]
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
@@ -498,6 +504,9 @@ export default {
     })
   },
   methods: {
+    handleCloseReturnOrderPop() {
+      this.returnOrderPopVisible = false
+    },
     // 关闭下单引导
     closeSend() {
       this.stepSend = false
@@ -1189,6 +1198,13 @@ export default {
       getApp().globalData.zcatTrack('常用工具', title)
       if (mustLogin) {
         const res = await this.$handleUserLogin()
+        if (e.key === 'tuihuoquhui') {
+          console.log(uni.getStorageSync('hasKnowReturnOrder'))
+          if (!uni.getStorageSync('hasKnowReturnOrder')) {
+            this.returnOrderPopVisible = true
+            return
+          }
+        }
         if (res) {
           uni.navigateTo({
             url
