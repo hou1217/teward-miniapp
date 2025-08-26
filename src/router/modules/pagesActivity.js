@@ -259,9 +259,8 @@ export default [
       navigationBarTitleText: '退货取回',
       navigationBarBackgroundColor: '#006aff',
       usingComponents: {
-        "cell": "plugin://materialPlugin/cell"
+        cell: 'plugin://materialPlugin/cell'
       }
     }
-   
   }
 ]

@@ -11,18 +11,18 @@
       <yayun-alert></yayun-alert>
     </view>
     <!--    <view class="tips" v-else>淘宝与其他订单不能同时展示，请筛选淘宝店铺</view>-->
-    <view class="noLoginBox" v-if="isLogin">
+    <view v-if="isLogin" class="noLoginBox">
       <image src="https://fscdn.zto.com/fs41/M05/80/F9/CgRReWTr_jKAJHb6AAAQuqV2jTM034.png" class="loginBckIco"></image>
       <view class="loginText">请登录后查看订单详情</view>
       <button class="btn240" type="primary" @tap="handleUserAuth">登录</button>
     </view>
-    <view class="listCount" v-if="total > 0">共{{ total }}单</view>
-    <view class="info" v-for="(item, index) in lists" :key="index">
+    <view v-if="total > 0" class="listCount">共{{ total }}单</view>
+    <view v-for="(item, index) in lists" :key="index" class="info">
       <view v-if="!print && item.printCounts === 0" style="padding-top: 2rpx"></view>
       <view v-if="print || (!print && item.printCounts > 0)" :class="'send_box ' + (!print ? 'print_send_box' : '')">
-        <view class="icon-box1" v-if="print" :data-ind="index" @tap.stop.prevent="onSelect(item, index)">
-          <icon class="icon" type="circle" size="18" v-if="!checked[index]"></icon>
-          <icon class="icon" type="success" size="18" color="#0f92f4" v-if="checked[index]"></icon>
+        <view v-if="print" class="icon-box1" :data-ind="index" @tap.stop.prevent="onSelect(item, index)">
+          <icon v-if="!checked[index]" class="icon" type="circle" size="18"></icon>
+          <icon v-if="checked[index]" class="icon" type="success" size="18" color="#0f92f4"></icon>
         </view>
 
         <!-- 待打印 -->
@@ -30,12 +30,12 @@
         <!-- 已打印 -->
         <view v-else class="order_time">打印：{{ item.printDate || '' }} ({{ item.printCounts }} 次)</view>
 
-        <view class="send_name" v-if="item.senderNickName && item.plateFormID !== '淘宝订单'">
+        <view v-if="item.senderNickName && item.plateFormID !== '淘宝订单'" class="send_name">
           <text>来自：</text>
           <image :src="item.sendHeadPic" class="nickNamePic"></image>
           <text>{{ item.senderNickName }}</text>
         </view>
-        <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
+        <view v-if="item.plateFormID !== '线下订单'" class="plateFormID">{{ item.plateFormID }}</view>
         <image
           v-if="item.confirmStatus === 0"
           src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/612e98d3da71438dade6d7746e26334c.png"
@@ -44,8 +44,8 @@
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
       </view>
       <view
-        class="express_billcode"
         v-if="item.billInfo"
+        class="express_billcode"
         :data-value="item.billInfo.billCode"
         @tap.stop.prevent="copyValue(item.billInfo.billCode)"
       >
@@ -54,22 +54,22 @@
           <text :user-select="true">运单号：{{ item.billInfo.billCode }}</text>
           <text class="copy-img"></text>
         </view>
-        <view class="express_billcode-right" v-if="print">已取号</view>
-        <view class="express_billcode-right" v-if="!print && item.blProb === 1">问题件</view>
+        <view v-if="print" class="express_billcode-right">已取号</view>
+        <view v-if="!print && item.blProb === 1" class="express_billcode-right">问题件</view>
         <view
-          class="express_billcode-right"
           v-if="!print && item.billInfo && item.billInfo.billStatus === 1 && item.orderStatus === 2"
+          class="express_billcode-right"
           >待发货</view
         >
         <view
-          class="express_billcode-right"
           v-if="!print && item.billInfo && item.billInfo.billStatus === 1 && item.orderStatus === 3"
+          class="express_billcode-right"
           >待揽收</view
         >
-        <view class="express_billcode-right" v-if="!print && item.billInfo && item.billInfo.billStatus === 2"
+        <view v-if="!print && item.billInfo && item.billInfo.billStatus === 2" class="express_billcode-right"
           >运输中</view
         >
-        <view class="express_billcode-right" v-if="!print && item.billInfo && item.billInfo.billStatus === 3"
+        <view v-if="!print && item.billInfo && item.billInfo.billStatus === 3" class="express_billcode-right"
           >已签收</view
         >
       </view>
@@ -96,13 +96,13 @@
             >
           </view>
           <view class="increment-list-wrap">
-            <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
-              <view class="increment-column" v-for="item2 in item.billIncrementInfos" :key="item2.incrementType">{{
+            <view v-if="item.billInfo && item.billInfo.billCode" class="increment-list">
+              <view v-for="item2 in item.billIncrementInfos" :key="item2.incrementType" class="increment-column">{{
                 getIncrement(item2)
               }}</view>
             </view>
-            <view class="increment-list" v-else>
-              <view class="increment-column" v-for="item2 in item.orderIncrementInfos" :key="item2.incrementType">{{
+            <view v-else class="increment-list">
+              <view v-for="item2 in item.orderIncrementInfos" :key="item2.incrementType" class="increment-column">{{
                 getIncrement(item2)
               }}</view>
             </view>
@@ -149,15 +149,15 @@
             class="rec_more_image"
             :data-ind="index"
             :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
-            @tap.stop.prevent="onMore"
             src="https://fscdn.zto.com/fs41/M01/12/BF/CgRRbWTsKayAFszYAAABbZqJufE412.png"
+            @tap.stop.prevent="onMore"
           ></image>
         </view>
         <view v-if="item.confirmStatus === 0" class="orderItemOperation">
           <button
+            v-if="item.platformId !== 'Vdian' && item.platformId !== 'YouZan'"
             class="hobbyOperationBtn"
             @tap="cancelAndRecycleBillCode(item)"
-            v-if="item.platformId !== 'Vdian' && item.platformId !== 'YouZan'"
           >
             取消订单
           </button>
@@ -175,14 +175,13 @@
             售后
           </button>
           <button
-            class="hobbyOperationBtn"
             v-if="print && !item.billCode && item.downOrderType === 1 && item.pickupTimeType === 2"
+            class="hobbyOperationBtn"
             @tap="showNoBillCodeModifyTime(item, index)"
           >
             更改上门时间
           </button>
           <button
-            class="hobbyOperationBtn"
             v-if="
               print &&
                 !item.billCode &&
@@ -193,12 +192,12 @@
                 item.agentStatus !== 10 &&
                 item.platformId !== 'TaoBao'
             "
+            class="hobbyOperationBtn"
             @tap="showGetEface(item, index)"
           >
             获取面单
           </button>
           <button
-            class="hobbyOperationBtn"
             v-show="item.downOrderType !== 1"
             v-else-if="
               print &&
@@ -210,6 +209,7 @@
                 item.agentStatus !== 10 &&
                 item.platformId !== 'TaoBao'
             "
+            class="hobbyOperationBtn"
             @tap="submitCourierPrint(item)"
           >
             提交给快递员
@@ -223,7 +223,6 @@
             '已被:' + item.proxyName + '撤回'
           }}</view>
           <button
-            type="primary"
             v-if="
               print &&
                 item.platStatus !== '0' &&
@@ -231,6 +230,7 @@
                 item.agentStatus !== 3 &&
                 item.agentStatus !== 10
             "
+            type="primary"
             class="orderOperationBtn"
             :data-ind="index"
             @tap="singlePrint(item, index)"
@@ -238,37 +238,37 @@
             直接打印
           </button>
           <button v-if="!print && item.billCode" class="shareButton" open-type="share" :data-text="item">分享</button>
-          <view class="look_express" v-if="!print" :data-ind="index" @tap.stop.prevent="onExpress">查看物流</view>
+          <view v-if="!print" class="look_express" :data-ind="index" @tap.stop.prevent="onExpress">查看物流</view>
         </view>
       </view>
     </view>
     <view v-if="lists.length !== 0">
-      <view class="loadOver" v-if="loadOver">数据已加载完全</view>
-      <view class="loadOver" v-if="!loadOver">上拉加载更多...</view>
+      <view v-if="loadOver" class="loadOver">数据已加载完全</view>
+      <view v-if="!loadOver" class="loadOver">上拉加载更多...</view>
     </view>
 
-    <view class="btn-bottom" v-if="print && printAll >= 1">
+    <view v-if="print && printAll >= 1" class="btn-bottom">
       <view class="all_box">
         <view class="all" @tap="onSelectAll">
           <view class="icon-box2">
             <icon
+              v-if="lists.length == 0 || printAll != lists.length - status"
               class="icon_all"
               type="circle"
               size="18"
-              v-if="lists.length == 0 || printAll != lists.length - status"
             ></icon>
-            <icon class="icon_all" type="success" size="18" color="#0f92f4" v-else></icon>
+            <icon v-else class="icon_all" type="success" size="18" color="#0f92f4"></icon>
           </view>
           <text>全选</text>
         </view>
 
         <view class="noAll">
-          <text class="isAll" v-if="printAll !== 0">({{ printAll }})</text>
+          <text v-if="printAll !== 0" class="isAll">({{ printAll }})</text>
         </view>
       </view>
 
       <view class="hobby">
-        <view @tap="openHobby" class="hobbyBox">
+        <view class="hobbyBox" @tap="openHobby">
           <text>打印设置</text>
           <image
             class="image"
@@ -278,40 +278,40 @@
       </view>
 
       <view v-if="showSubmitCourier === '1'">
-        <button class="btn240" type="default" v-if="!printAll" v-show="item.downOrderType !== 1">提交给快递员</button>
+        <button v-if="!printAll" v-show="item.downOrderType !== 1" class="btn240" type="default">提交给快递员</button>
         <button
+          v-if="printAll"
+          v-show="item.downOrderType !== 1"
           class="btn240"
           type="primary"
-          v-if="printAll"
           @tap="submitCourierPrint('')"
-          v-show="item.downOrderType !== 1"
         >
           提交给快递员
         </button>
       </view>
 
       <view v-if="showSubmitCourier === '0'">
-        <button class="btn240" type="default" v-if="!printAll">直接打印</button>
-        <button class="btn240" type="primary" v-if="printAll" @tap="handlePrintOrder">直接打印</button>
+        <button v-if="!printAll" class="btn240" type="default">直接打印</button>
+        <button v-if="printAll" class="btn240" type="primary" @tap="handlePrintOrder">直接打印</button>
       </view>
 
       <view v-if="showSubmitCourier === '3'">
-        <button class="btn240" type="default" v-if="!printAll && !isShopVersionOrder" v-show="item.downOrderType !== 1">
+        <button v-if="!printAll && !isShopVersionOrder" v-show="item.downOrderType !== 1" class="btn240" type="default">
           提交给供货商
         </button>
         <button
-          class="btn240"
-          type="primary"
           v-if="printAll && !isShopVersionOrder"
           v-show="item.downOrderType !== 1"
+          class="btn240"
+          type="primary"
           @tap="handleSupplierPrintOrder"
         >
           提交给供货商
         </button>
       </view>
       <view v-if="canBatchPreBill && showSubmitCourier === '4'">
-        <button class="btn240" type="default" v-if="!printAll">获取面单</button>
-        <button class="btn240" type="primary" v-if="printAll" @tap="handleSubmitBillCode">获取面单</button>
+        <button v-if="!printAll" class="btn240" type="default">获取面单</button>
+        <button v-if="printAll" class="btn240" type="primary" @tap="handleSubmitBillCode">获取面单</button>
       </view>
       <!-- <view class="btnBottomMask" hidden="{{hobbyMaskShow}}"></view> -->
     </view>
@@ -326,12 +326,12 @@
     >
       <view class="PrinterTotol">
         <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
-        <text class="PrinterTotolText" @tap="submitToCourier" v-show="item.downOrderType !== 1">提交给快递员</text>
+        <text v-show="item.downOrderType !== 1" class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
         <text
-          class="PrinterTotolText"
           v-if="!isShopVersionOrder"
-          @tap="submitSupplierHobbySet"
           v-show="item.downOrderType !== 1"
+          class="PrinterTotolText"
+          @tap="submitSupplierHobbySet"
           >提交给供货商</text
         >
         <text v-if="canBatchPreBill" class="PrinterTotolText" @tap="submitBillCode">获取面单</text>
@@ -351,7 +351,7 @@
       <view class="authPrinterTotol">
         <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
           <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
@@ -396,7 +396,6 @@ import iIcon from '@/components/icon/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import vanPopup from '@/components/popup/index'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
-const utils = require('@/utils/util')
 
 import { wxGetUserInfo, login } from '@/utils/service'
 import { deleteOrderAndRecycleBillCodeApi, getUserElectrialInfoMini, submitProxyOrderApi } from '@/api/print/print'
@@ -406,6 +405,9 @@ import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import printOrder from '@/service/print'
 import { getDiscountBillActivityApi, getOrderOutPickUpStatusApi } from '@/api/billActivity/activityApi'
+
+const utils = require('@/utils/util')
+
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
 const app = getApp()
@@ -416,6 +418,44 @@ export default {
     yayunAlert
   },
   mixins: [safeStateMixin, printOrder],
+  props: {
+    print: {
+      type: Boolean,
+      default: true //  true: 待打印；false: 已打印
+    },
+    hobbyMaskShow: {
+      type: Boolean,
+      default: false // 偏好设置遮罩层开关
+    },
+    showSubmitCourier: {
+      type: String,
+      default: '0'
+    },
+    list: {
+      type: Array,
+      default: () => []
+    },
+    repeat: {
+      type: Boolean,
+      default: false
+    },
+    isLogin: {
+      type: Boolean,
+      default: true
+    },
+    supplierItem: {
+      type: Object,
+      default: null
+    },
+    searchValue: {
+      type: String,
+      default: ''
+    },
+    hideHasTol: {
+      type: Boolean,
+      default: false
+    }
+  },
   data() {
     return {
       inDiscountBillActivity: false,
@@ -436,37 +476,37 @@ export default {
       value: '',
       currentPage: 1,
 
-      //当前页
+      // 当前页
       currentTotal: -1,
 
-      //已展示信息数
+      // 已展示信息数
       total: 0,
 
       // 列表的总数
       pageSize: 10,
 
-      //每页显示信息数
+      // 每页显示信息数
       beforeDate: '',
 
-      //查询起始时间
+      // 查询起始时间
       afterDate: '',
 
-      //查询结束时间
+      // 查询结束时间
       shopName: [],
 
-      //选择查询的店铺
+      // 选择查询的店铺
       shopId: [],
 
-      //选择查询的店铺ID
+      // 选择查询的店铺ID
       shopList: [],
       platformId: '',
       shopIdList: [],
       orderIds: [],
 
-      //选中的要打印订单id
+      // 选中的要打印订单id
       loadOver: false,
 
-      //判断数据是否加载完全
+      // 判断数据是否加载完全
       length: 0,
 
       // 已打印中待发货个数
@@ -665,49 +705,74 @@ export default {
         YZKDBG: 'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
       },
       localIp: '',
-      choicePhoneList: [], //已选手机号
-      popType: '', //弹框类型
+      choicePhoneList: [], // 已选手机号
+      popType: '', // 弹框类型
       yayunAlertText: '',
       grayForHeadquarterIntercept:
         app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForHeadquarterIntercept
     }
   },
-  props: {
-    print: {
-      type: Boolean,
-      default: true //  true: 待打印；false: 已打印
-    },
-    hobbyMaskShow: {
-      type: Boolean,
-      default: false // 偏好设置遮罩层开关
-    },
+  watch: {
     showSubmitCourier: {
-      type: String,
-      default: '0'
+      handler(newValue, oldValue) {
+        this.setData({
+          showSubmitCourier: newValue
+        })
+      },
+
+      immediate: true
     },
+
     list: {
-      type: Array,
-      default: () => []
+      handler(newValue, oldValue) {
+        this.setData({
+          list: newValue
+        })
+      },
+
+      immediate: true,
+      deep: true
     },
+
     repeat: {
-      type: Boolean,
-      default: false
+      handler(newValue, oldValue) {
+        this.setData({
+          repeat: newValue
+        })
+      },
+
+      immediate: true
     },
+
     isLogin: {
-      type: Boolean,
-      default: true
+      handler(newValue, oldValue) {
+        this.setData({
+          isLogin: newValue
+        })
+      },
+
+      immediate: true
     },
+
     supplierItem: {
-      type: Object,
-      default: null
+      handler(newValue, oldValue) {
+        this.setData({
+          supplierItem: newValue
+        })
+      },
+
+      immediate: true,
+      deep: true
     },
+
     searchValue: {
-      type: String,
-      default: ''
-    },
-    hideHasTol: {
-      type: Boolean,
-      default: false
+      handler(newValue, oldValue) {
+        this.setData({
+          value: newValue
+        })
+      },
+
+      immediate: true
     }
   },
   async mounted() {
@@ -794,16 +859,15 @@ export default {
     getIncrement(item) {
       const incrementType = Number(item.incrementType)
       if (item.incrementValue && incrementType !== 15) {
-        return item.incrementName + '¥' + item.incrementValue
-      } else {
-        return item.incrementName
+        return `${item.incrementName}¥${item.incrementValue}`
       }
+      return item.incrementName
     },
 
     /**
      * 查询协议列表
      */
-    getEfaceList: async function() {
+    async getEfaceList() {
       const res = await getUserElectrialInfoMini({
         callChannel: 'miniApp'
       })
@@ -837,7 +901,7 @@ export default {
     },
 
     // 订单来源
-    formatOrder: function(e) {
+    formatOrder(e) {
       let orderFrom = ''
 
       if (!e) {
@@ -846,7 +910,7 @@ export default {
 
       this.orderFromOptions.forEach(item => {
         if (item.value === e) {
-          orderFrom = item.label + '订单'
+          orderFrom = `${item.label}订单`
         }
       })
       return orderFrom
@@ -859,7 +923,7 @@ export default {
       })
     },
 
-    getUserInfo: function(e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading()
         this.closeAuthPopup()
@@ -876,22 +940,22 @@ export default {
     },
 
     // 关闭供货商弹窗
-    closeSupplierPopup: function() {
+    closeSupplierPopup() {
       this.setData({
         supplierVisible: false
       })
     },
 
     // 关闭授权弹窗
-    closeAuthPopup: function() {
+    closeAuthPopup() {
       this.setData({
         authVisible: false
       })
     },
 
-    //MEIYU
+    // MEIYU
     // 确认提交给供货商
-    submitSupplierConfig: async function() {
+    async submitSupplierConfig() {
       if (!this.supplierItem) {
         uni.showToast({
           title: '请选择供货商',
@@ -902,12 +966,12 @@ export default {
       }
 
       this.closeSupplierPopup()
-      let checkedOrder = []
+      const checkedOrder = []
       let successCount = 0
       let failCount = 0
       let agentOrderCount = 0
       let courierOrderCount = 0
-      let that = this
+      const that = this
       this.checked.map((item, index) => {
         if (item) {
           if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
@@ -924,7 +988,7 @@ export default {
       // console.log(checkedOrder);
 
       if (courierOrderCount > 0) {
-        //提交给快递员的订单不能提交给供货商
+        // 提交给快递员的订单不能提交给供货商
         uni.showModal({
           title: '提示',
           content: '选择的订单已提交给快递员，不可提交给供货商',
@@ -936,7 +1000,7 @@ export default {
       }
 
       if (this.printAll === agentOrderCount) {
-        //提交给供货商的订单不能提交给供货商
+        // 提交给供货商的订单不能提交给供货商
         uni.showModal({
           title: '提示',
           content: '您的订单已提交给供货商，不可再次提交',
@@ -965,17 +1029,17 @@ export default {
       await Promise.all(bb)
       this.closeSupplierPopup()
       this.dataInitialization()
-      this.selectNoPrintOrderList() //提交成功落地页
+      this.selectNoPrintOrderList() // 提交成功落地页
 
       const url = `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount +
         agentOrderCount}`
       uni.navigateTo({
-        url: agentOrderCount > 0 ? url + '&errorMessage=已提交给供货商的订单不可再次提交给供货商' : url
+        url: agentOrderCount > 0 ? `${url}&errorMessage=已提交给供货商的订单不可再次提交给供货商` : url
       })
     },
 
     // 提交给供货商
-    handleSupplierPrintOrder: function() {
+    handleSupplierPrintOrder() {
       const list = []
       this.checked.map((item, index) => {
         if (item) {
@@ -999,12 +1063,12 @@ export default {
     },
 
     // 选择供货商
-    selectSupplier: function() {
+    selectSupplier() {
       uni.navigateTo({
         url: `/pagesPackage/agentModel/mySupplier/mySupplier`
       })
     },
-    //发起售后
+    // 发起售后
     createAfterSale(item) {
       uni.navigateTo({
         url: `${this.$urls.CREATE_AFTER_SALE}?billCode=${item.billCode}`
@@ -1092,7 +1156,8 @@ export default {
             }
           })
           return false
-        } else if (addressRes.list.length > 1) {
+        }
+        if (addressRes.list.length > 1) {
           if (!addressRes.list[0].isdefault) {
             uni.showModal({
               title: '提示',
@@ -1120,17 +1185,17 @@ export default {
         isBatchPrint: false
       })
     },
-    handleSubmitBillCode: async function(e) {
+    async handleSubmitBillCode(e) {
       this.getEface = false
-      let plate = []
-      let express = []
+      const plate = []
+      const express = []
       const ids = []
       const printData = []
-      let agentOrder = [] // 直接打印
-      let courierOrder = []
+      const agentOrder = [] // 直接打印
+      const courierOrder = []
       let plateFormId = ''
-      let platformIdList = []
-      let billCodeList = []
+      const platformIdList = []
+      const billCodeList = []
       // const incrementList = []
       if (this.printAll > this.batchPrintNum) {
         uni.showModal({
@@ -1199,16 +1264,16 @@ export default {
       })
     },
     // item直接打印
-    handlePrintOrder: async function(e) {
+    async handlePrintOrder(e) {
       this.getEface = false
-      let plate = []
-      let express = []
+      const plate = []
+      const express = []
       const ids = []
       const printData = []
-      let agentOrder = [] // 直接打印
-      let courierOrder = []
+      const agentOrder = [] // 直接打印
+      const courierOrder = []
       let plateFormId = ''
-      let platformIdList = []
+      const platformIdList = []
       // const incrementList = []
       if (this.printAll > this.batchPrintNum) {
         uni.showModal({
@@ -1268,7 +1333,7 @@ export default {
     },
 
     // 打开偏好设置弹窗（打印设置事件）
-    openHobby: function() {
+    openHobby() {
       const list = []
       this.checked.map((item, index) => {
         if (item) {
@@ -1286,14 +1351,14 @@ export default {
     /**
      * 关闭偏好设置弹框
      */
-    closeHobby: function() {
+    closeHobby() {
       this.setData({
         hobbyVisible: false
       })
     },
 
     // 直接打印
-    directPrint: function() {
+    directPrint() {
       var that = this
       that.setData({
         showSubmitCourier: '0'
@@ -1308,7 +1373,7 @@ export default {
       that.closeHobby()
     },
     // 偏好设置提交给供货商
-    submitSupplierHobbySet: function() {
+    submitSupplierHobbySet() {
       var that = this
       that.setData({
         showSubmitCourier: '3'
@@ -1317,7 +1382,7 @@ export default {
     },
 
     // 提交给快递员
-    submitToCourier: function() {
+    submitToCourier() {
       var that = this
 
       try {
@@ -1331,7 +1396,7 @@ export default {
     },
 
     // 更多
-    onMore: function(e) {
+    onMore(e) {
       const val = e.currentTarget.dataset
       const list = this.lists[val.ind]
       this.selectIndex = val.ind
@@ -1339,16 +1404,16 @@ export default {
         detail: {
           ind: val.ind,
           submit: val.submit,
-          eface: list.billCode ? true : false,
+          eface: !!list.billCode,
           repeat: this.repeat,
-          list: list,
+          list,
           canShowFaceBtn: true
         }
       })
     },
 
-    //获取打印发货订单列表
-    selectNoPrintOrderList: async function() {
+    // 获取打印发货订单列表
+    async selectNoPrintOrderList() {
       if (!app.globalData.store.getters.mobile) {
         return
       } // 判断数据是否加载完全
@@ -1382,7 +1447,7 @@ export default {
         const res = await queryStoreOrderMiniListApi(param)
 
         if (res.status) {
-          let array = res.result.list
+          const array = res.result.list
           const shopIds = this.shopIdList
           let len = this.length
           array.forEach((item, i) => {
@@ -1409,10 +1474,10 @@ export default {
             total: res.result.total,
             lists: this.currentPage === 1 ? array : this.lists.concat(array),
             currentTotal: this.currentTotal + array.length,
-            loadOver: this.currentTotal + array.length >= res.result.total ? true : false
+            loadOver: this.currentTotal + array.length >= res.result.total
           })
           this.$emit('empty', {
-            detail: res.result.total === 0 ? false : true
+            detail: res.result.total !== 0
           })
           uni.hideLoading()
           uni.stopPullDownRefresh()
@@ -1445,7 +1510,7 @@ export default {
     },
 
     // 时间范围查询
-    timeRangeEvent: function(e) {
+    timeRangeEvent(e) {
       const value = e.detail
       // console.log(value);
       this.setData({
@@ -1465,11 +1530,11 @@ export default {
     },
 
     // 取消订单
-    deleteEvent: async function(ids) {
+    async deleteEvent(ids) {
       const that = this
 
       try {
-        let res = await storeOrderDeleteApi({
+        const res = await storeOrderDeleteApi({
           kdgjOrderIdList: ids
         })
 
@@ -1496,14 +1561,14 @@ export default {
       }
     },
 
-    //页面相关事件处理函数--监听用户下拉动作
-    onPullDownRefreshEvent: function() {
+    // 页面相关事件处理函数--监听用户下拉动作
+    onPullDownRefreshEvent() {
       this.dataInitialization()
       this.selectNoPrintOrderList()
     },
 
     // 页面上拉触底事件的处理函数
-    onReachBottomEvent: function() {
+    onReachBottomEvent() {
       this.setData({
         currentPage: this.currentPage + 1
       })
@@ -1511,7 +1576,7 @@ export default {
     },
 
     // 查看详情
-    onDetail: function(e) {
+    onDetail(e) {
       this.$emit('detail', {
         detail: {
           list: this.lists[e.currentTarget.dataset.ind]
@@ -1520,17 +1585,17 @@ export default {
     },
 
     // 选择一项
-    onSelect: function(item, index) {
+    onSelect(item, index) {
       // const index = parseInt(e.currentTarget.dataset.ind);
       const _data = this
       const count = _data.checked[index] ? _data.printAll - 1 : _data.printAll + 1
-      this.checked[index] = _data.checked[index] ? false : true
+      this.checked[index] = !_data.checked[index]
 
       this.setData({
         printAll: count
       })
 
-      let choiceIndex = []
+      const choiceIndex = []
       if (this.checked && this.checked.length > 0) {
         this.checked.map((item, index) => {
           if (item) {
@@ -1538,7 +1603,7 @@ export default {
           }
         })
       }
-      let choicePhoneList = []
+      const choicePhoneList = []
       for (let i = 0; i < this.lists.length; i++) {
         for (let j = 0; j < choiceIndex.length; j++) {
           if (i === choiceIndex[j]) {
@@ -1551,7 +1616,7 @@ export default {
     },
 
     // 全选
-    onSelectAll: function() {
+    onSelectAll() {
       if (this.isSelect) {
         return
       }
@@ -1569,9 +1634,9 @@ export default {
         }
       })
 
-      let idList = []
-      let checkedList = []
-      let isCheck = bool === array.length ? false : true
+      const idList = []
+      const checkedList = []
+      const isCheck = bool !== array.length
       array.map((item, i) => {
         if (!_data.checked[i]) {
           idList[i] = item.id
@@ -1583,14 +1648,14 @@ export default {
       })
       this.setData({
         isSelect: false,
-        ['id']: idList,
-        ['checked']: checkedList,
+        id: idList,
+        checked: checkedList,
         printAll: bool === array.length ? 0 : array.length
       })
     },
 
     // 查看物流
-    onExpress: function(e) {
+    onExpress(e) {
       const index = parseInt(e.currentTarget.dataset.ind)
       const list = this.lists[index]
       const info = {
@@ -1607,8 +1672,8 @@ export default {
       })
     },
 
-    //数据初始化
-    dataInitialization: function() {
+    // 数据初始化
+    dataInitialization() {
       this.setData({
         length: 0,
         lists: [],
@@ -1621,9 +1686,7 @@ export default {
     },
 
     // 阻止滑动
-    catchtouchmove() {
-      return
-    },
+    catchtouchmove() {},
 
     copyValue(value) {
       utils.copyValue(value)
@@ -1648,70 +1711,7 @@ export default {
     }
   },
   /* 就是👇这句 记得加上 ❗️❗️ */
-  options: { styleIsolation: 'shared' },
-  watch: {
-    showSubmitCourier: {
-      handler: function(newValue, oldValue) {
-        this.setData({
-          showSubmitCourier: newValue
-        })
-      },
-
-      immediate: true
-    },
-
-    list: {
-      handler: function(newValue, oldValue) {
-        this.setData({
-          list: newValue
-        })
-      },
-
-      immediate: true,
-      deep: true
-    },
-
-    repeat: {
-      handler: function(newValue, oldValue) {
-        this.setData({
-          repeat: newValue
-        })
-      },
-
-      immediate: true
-    },
-
-    isLogin: {
-      handler: function(newValue, oldValue) {
-        this.setData({
-          isLogin: newValue
-        })
-      },
-
-      immediate: true
-    },
-
-    supplierItem: {
-      handler: function(newValue, oldValue) {
-        this.setData({
-          supplierItem: newValue
-        })
-      },
-
-      immediate: true,
-      deep: true
-    },
-
-    searchValue: {
-      handler: function(newValue, oldValue) {
-        this.setData({
-          value: newValue
-        })
-      },
-
-      immediate: true
-    }
-  }
+  options: { styleIsolation: 'shared' }
 }
 </script>
 <style scoped lang="scss">

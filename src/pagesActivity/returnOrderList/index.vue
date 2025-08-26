@@ -9,10 +9,9 @@
       @input="changeSearch"
     ></search-time-filter>
     <view style="padding: 300rpx 30px 30px 30px;">
-      <view class="btnwtrap"><cell url='https://work.weixin.qq.com/gm/06af0aa55871d2482c2d25da7b56f57d'/></view>
-      
+      <view class="btnwtrap"><cell url="https://work.weixin.qq.com/gm/06af0aa55871d2482c2d25da7b56f57d"/></view>
     </view>
-    
+
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
   </view>
@@ -231,7 +230,7 @@ export default {
   margin-top: 190rpx;
 }
 .btnwtrap {
-  border:1px solid  blue;
+  border: 1px solid blue;
   border-radius: 8rpx;
   overflow: hidden;
   padding: 0 30rpx 0 0;
