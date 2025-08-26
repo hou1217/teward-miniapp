@@ -949,7 +949,7 @@ export default {
   display: flex;
   align-items: center;
   color: #01112e;
-  .nickname{
+  .nickname {
     display: block;
     max-width: 350rpx;
     overflow: hidden;
