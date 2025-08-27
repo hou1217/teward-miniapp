@@ -8,69 +8,68 @@
       @handleSearch="searchEvent"
       @input="changeSearch"
     ></search-time-filter>
-    <view style="padding: 300rpx 30px 30px 30px;">
-      <view class="btnwtrap"><cell url="https://work.weixin.qq.com/gm/06af0aa55871d2482c2d25da7b56f57d"/></view>
-    </view>
-
-    <!-- 数据为空时 -->
-    <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
+    <mescroll-uni
+      ref="mescrollRef"
+      class="ini-wrapper"
+      page="returnOrder"
+      :up="upOptions"
+      :down="downOptions"
+      :top="topH"
+      :safearea="true"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+      @emptyclick="emptyclick"
+    >
+      <view class="totalOrder">共{{Number(listData.length)}}个订单</view>
+      <view v-if="Number(listData.length)" class="tab_list">
+        <view class="items_card">
+          <block v-for="(item, index) in listData" :key="index">
+            <charge-item
+              ref="orderItem"
+              :item="item"
+              @refreshTable="refreshTable"
+              @confrimOrder="confrimOrder"
+            ></charge-item>
+          </block>
+        </view>
+      </view>
+      <view v-else class="tab_list">
+        <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+      </view>
+    </mescroll-uni>
+    <confirm-dialog ref="confirmDialog" :order="operatOrder"></confirm-dialog>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
-import searchTimeFilter from '@/components/searchTimeFilter/searchTimeFilter'
+import chargeItem from './component/chargeItem/chargeItem'
+import searchTimeFilter from './component/searchTimeFilter'
+import { queryAppointmentOrderListApi } from '@/api/logisticsMonitorApi'
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import empty from '@/components/empty/empty'
-import { event, showTip } from '@/utils/util'
+import confirmDialog from './component/confirmDialog'
 
 const today = new Date()
 const app = getApp()
 export default {
   components: {
+    MescrollUni,
     searchTimeFilter,
-    empty
+    empty,
+    chargeItem,
+    confirmDialog
   },
   // 生命周期函数--监听页面加载
   data() {
     return {
-      orderInfo: {},
       timePickerVisible: false,
-      pageName: 'printing',
-      isCourier: false,
-      selectIncrement: null,
-      printPopVisible: false,
-      printData: [],
-      isGetMail: false,
-      isRepeat: false,
-      isBatchPrint: false,
-      btnList: [
-        {
-          name: '立即打印',
-          event: 'print',
-          active: true
-        }
-      ],
       isEmpty: true,
-
-      // 列表数据为空时显示提示信息
-      printFlag: true,
-
       timeRange: {},
-      showSubmitCourier: '1',
-
-      // 0：提交给快递员，1：直接打印，2：提交给供货商
-      refreshFlag: true,
-
       isLogin: false,
-
-      // 选择的供货商信息
-      supplierItem: null,
-
-      hobbyMaskShow: '',
-      value: '',
-      recMobile: '', // 收件人手机号
-      recPhone: '', // 收件人固话,
-      hasChecked: [],
       filterObj: {
         isFocus: false,
         search: '',
@@ -84,117 +83,70 @@ export default {
             .add(-30, 'day')
             .format('YYYY-MM-DD'),
           dayjs(today).format('YYYY-MM-DD')
-        ]
+        ],
+        shopId:[]
       },
-      btnInfo: {},
-      modifySource: ''
+      listData:[],
+      pageNum: 1,
+      pageSize: 10,
+      //  上拉加载配置
+      mescroll: null,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
+        page: { num: 0, size: 10 }, // 默认值
+        noMoreSize: 0, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 200, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      downOptions: {
+        auto: false
+      },
+      topH: 204,
+      isBottom: 20,
+      operatOrder:{}
     }
   },
   async onLoad(options) {
-    event.on('REFRESH-PRINTING', this.setRefreshFlag) // 获得组件
-    event.on('RESETFILTER', this.resetFilter) // 清空删选
-
-    // console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
-    this.moreOperations = this.$refs.moreOperations
-    this.printing = this.$refs.printing
-    this.searchTime = this.$refs.searchTimeFilter
-    // console.log(app.globalData.store.getters.userInfo);
-    this.setData({
-      isLogin: !app.globalData.store.getters.mobile,
-      hobbyMaskShow: uni.getStorageSync('hobby')
-    })
-    const loginRes = await this.$handleUserLogin(false)
-    this.isLogin = !loginRes
-    if (!loginRes) {
-      return
-    }
-    uni.setStorageSync('choicePhoneList', [])
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
+    this.mescroll.resetUpScroll()
   },
-  onShow() {
-    // this.selectIncrement = []
-    this.selectIncrement = uni.getStorageSync('selectIncrement') || []
-    console.log('onShow this.selectIncrement======', this.selectIncrement)
-    const pages = getCurrentPages()
-    const currPage = pages[pages.length - 1]
-    // if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
-    // } else {
-    //   this.supplierItem = currPage.data.supplierItem
-    // }
-    this.supplierItem = uni.getStorageSync('selectedSupplier') || null
-    if (currPage.data.refreshFlag == undefined || currPage.data.refreshFlag == '') {
-    } else {
-      this.refreshFlag = currPage.data.refreshFlag
-    }
-
-    this.onShowLoad()
-  },
-  onReady() {
-    this.refreshFlag = false
-    // 暂时屏蔽
-    this.searchTime.timeChuan({
-      date: this.filterObj.range
-    })
-    // this.searchTime.searchBlock({
-    //   curr: 3
-    // })
-    this.setData({
-      isLogin: !app.globalData.store.getters.mobile
-    })
-    uni.removeStorageSync('newOrder')
-  },
-  onUnload() {
-    app.globalData.isPrintOk = false
-  },
-  onHide() {
-    app.globalData.isPrintOk = false
-  },
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-    if (!app.globalData.store.getters.mobile) {
-      return
-    }
-    this.printing.getDiscountBillActivity()
-    this.printing.onPullDownRefreshEvent()
-  },
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-    this.printing.onReachBottomEvent()
-  },
+  onShow() {},
+  onReady() {},
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage(ops) {
-    let url = ''
-
-    if (ops.from === 'button') {
-      const billCode = ops.target.dataset.text // 来自页面内转发按钮
-
-      // console.log('ops.target', ops.target);
-      url = `/pages/index/index?billCode=${billCode}`
-    }
-
-    return {
-      title: `运单号：${billCode}`,
-      path: url,
-      imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
-      success(res) {
-        // console.log('res', res);
-      }
-    }
-  },
+  onShareAppMessage(ops) {},
   methods: {
+    // 初始方法
+    initData(mescroll) {
+      this.mescroll = mescroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      this.pageNum = page.num
+      this.pageSize = page.size
+      this.getList()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
     closeTimePicker() {
       this.timePickerVisible = false
     },
-    closePrintPop() {
-      this.printPopVisible = false
-    },
     changeSearch(e) {
-      // console.log('-----changeSearch:', e)
+      console.log('-----changeSearch:', e)
       this.filterObj = {
         ...this.filterObj,
         ...e
@@ -203,36 +155,97 @@ export default {
         this.filterObj = JSON.parse(JSON.stringify(this.filterObj))
       })
     },
+     async getList() {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
+      const {range, cooperationStatus, shopId, search} = this.filterObj
+      const params = {
+        billCodeList: [],
+        pageSize: this.pageSize,
+        current: this.pageNum,
+        orderStartDate: `${range[0]} 00:00:00`,
+        orderEndDate: `${range[1]} 23:59:59`
+      }
+      if(cooperationStatus === 0) params.confirmStatus = 0
+      if(shopId && shopId.length>0) params.shopIdList = shopId
+      if(search) params.billCodeList = [search]
+
+      try {
+        const { status, list, total, message } = await queryAppointmentOrderListApi(params)
+        if (status) {
+          if (list && list.length > 0) {
+            let content = this.listData
+            if (this.pageNum === 1) {
+              content = list
+            } else {
+              content = content.concat(list)
+            }
+            setTimeout(() => {
+              this.listData = content
+              this.mescroll.endBySize(list.length, total)
+            }, 500)
+          } else {
+            this.listData = []
+            this.mescroll.endBySize(0, 0)
+          }
+          this.total = total
+        } else {
+          this.$refs.ztoToast.open(message)
+          this.total = 0
+          uni.hideLoading()
+          this.mescroll.endBySize(0, 0)
+        }
+        uni.hideLoading()
+      } catch (error) {
+        uni.showToast({
+          title: '查询失败',
+          icon: 'none'
+        })
+        this.total = 0
+        uni.hideLoading()
+        this.mescroll.endBySize(0, 0)
+      }
+    },
     // 时间范围查询
     timeRangeEvent(e) {
-      this.printing.timeRangeEvent(e)
+      console.log('e', e)
+      const {beforeDate, afterDate, shopId, cooperationStatus} = e.detail
+      this.filterObj.range = [beforeDate, afterDate]
+      this.filterObj.shopId = shopId
+      this.filterObj.cooperationStatus = cooperationStatus
+      this.pageNum = 1
+      this.mescroll.resetUpScroll()
     },
-
     // 搜索框查询
     searchEvent(e) {
-      if (!app.globalData.store.getters.mobile) {
-        return
-      }
-      this.printing.setData({
-        value: this.filterObj.search
-      })
-      this.printing.dataInitialization()
-      this.printing.selectNoPrintOrderList()
+      this.pageNum = 1
+      this.mescroll.resetUpScroll()
     },
     resetFilter() {
       this.$refs.searchTimeFilter && this.$refs.searchTimeFilter.concelFilter()
+    },
+    confrimOrder(data){
+      console.log('data', data)
+      const {operatOrder, ...rest} = data
+      this.operatOrder = operatOrder
+      console.log('this.$refs.confirmDialog', this.$refs.confirmDialog)
+      this.$refs.confirmDialog.show(rest)
+    },
+    refreshTable(){
+      this.pageNum = 1
+      this.mescroll.resetUpScroll()
     }
   }
 }
 </script>
-<style scoped>
-.haokuaiView {
-  margin-top: 190rpx;
-}
-.btnwtrap {
-  border: 1px solid blue;
-  border-radius: 8rpx;
-  overflow: hidden;
-  padding: 0 30rpx 0 0;
+<style lang='scss' scoped>
+.totalOrder {
+  font-size: 24rpx;
+  color: #333333;
+  line-height: 32rpx;
+  width: 100%;
+  padding: 0 20rpx 20rpx;
 }
 </style>
