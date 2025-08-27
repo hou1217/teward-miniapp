@@ -64,6 +64,10 @@
         "version": "0.3.6",
         "provider": "wx069ba97219f66d99"
       },
+      "materialPlugin": {
+        "version": "1.0.12",
+        "provider": "wx4d2deeab3aed6e5a"
+      },
       "captcha": {
         "version": "1.3.4", //验证码微信小程序插件版本号，后续更新只需更改版本号
         "provider": "wxbf8483dfc5ac6817" //唯一值，小程序插件id，不可更改
