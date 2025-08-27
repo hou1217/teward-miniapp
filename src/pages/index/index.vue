@@ -261,7 +261,7 @@
       </view>
     </view>
     <!-- 退货取回弹窗 -->
-    <return-order-pop v-if="returnOrderPopVisible" @close="handleCloseReturnOrderPop" />
+    <return-order-pop v-if="returnOrderPopVisible" :url="returnUniUrl" @close="handleCloseReturnOrderPop" />
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
@@ -386,7 +386,8 @@ export default {
       scalperInfo: {
         isScalperCustomer: false, // 是否黄牛用户
         isScalperSmbCustomer: false // 是否黄牛小微商家
-      }
+      },
+      returnUniUrl: ''
     }
   },
   computed: {
@@ -504,6 +505,19 @@ export default {
     })
   },
   methods: {
+    getReturnUniUrl() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.returnSendCardUniappUrl'
+      }).then(res => {
+        if (res.status) {
+          this.$nextTick(() => {
+            this.returnUniUrl = res.result
+          })
+        } else {
+          this.returnUniUrl = ''
+        }
+      })
+    },
     handleCloseReturnOrderPop() {
       this.returnOrderPopVisible = false
     },
@@ -680,7 +694,7 @@ export default {
       // 状态共享。 加载上次使用的打印机信息
       const userLastPrinter = uni.getStorageSync('userLastPrinter')
       console.log('userLastPrinter: ', userLastPrinter)
-
+      this.getReturnUniUrl()
       if (app.globalData.store) {
         app.globalData.store.dispatch('setState', {
           userLastPrinter: uni.getStorageSync('userLastPrinter')

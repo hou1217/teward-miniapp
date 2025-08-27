@@ -330,6 +330,7 @@ view {
   width: 710rpx;
   border-radius: 24rpx;
   background: #fff;
+  margin: auto;
   /* box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1); */
   // border: 1rpx solid rgba(0, 0, 0, 0.1);
 }
@@ -356,7 +357,7 @@ view {
 
 .address .info {
   flex: 1;
-  padding: 30rpx 0;
+  padding: 30rpx 20rpx 30rpx 0;
 }
 
 .x-line {
@@ -382,13 +383,13 @@ view {
 }
 
 .name {
-  color: #333;
+  color: #000000;
   font-weight: 500;
   font-size: 32rpx;
 }
 
 .province {
-  color: #999;
+  color: #333333;
   font-size: 26rpx;
   margin-top: 14rpx;
 }

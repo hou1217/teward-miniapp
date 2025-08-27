@@ -2,11 +2,7 @@
   <van-popup :show="visible" custom-class="popup" position="center" @close="hideModal" @click-overlay="hideModal">
     <view class="return-order-pop">
       <view class="return-order-area">
-        <image
-          :show-menu-by-longpress="true"
-          class="return-order-image"
-          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:5145977dce8a4c159b8f4ce497a38b90.png"
-        ></image>
+        <image :show-menu-by-longpress="true" class="return-order-image" :src="url"></image>
       </view>
       <view class="go-order-btn" @tap="goOrder">已了解，去下单</view>
     </view>
@@ -18,6 +14,12 @@ import vanPopup from '@/components/popup/index.vue'
 export default {
   name: 'returnOrderPop',
   components: { vanPopup },
+  props: {
+    url: {
+      type: String,
+      default: ''
+    }
+  },
   data() {
     return {
       visible: false

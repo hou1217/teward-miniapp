@@ -506,7 +506,6 @@ export default {
         url: `/pagesActivity/newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
       })
     },
-
     /**
      * 选中一个收件人地址
      */
@@ -518,7 +517,6 @@ export default {
         this.editAddress(item)
         return
       }
-
       uni.setStorageSync('firstReceiveAddressBook', 'not')
       const checked = e.detail.checked
       // const item = e.currentTarget.dataset.item;
@@ -574,7 +572,7 @@ export default {
           district: item.district,
           address: item.address
         }
-        lastPage.$vm.getReceiverInfo(address)
+        lastPage && lastPage.$vm && lastPage.$vm.getReceiverInfo && lastPage.$vm.getReceiverInfo(address)
         uni.navigateBack({
           delta: 1
         })
