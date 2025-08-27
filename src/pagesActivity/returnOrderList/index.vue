@@ -23,7 +23,7 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
-      <view class="totalOrder">共{{Number(listData.length)}}个订单</view>
+      <view class="totalOrder">共{{ Number(listData.length) }}个订单</view>
       <view v-if="Number(listData.length)" class="tab_list">
         <view class="items_card">
           <block v-for="(item, index) in listData" :key="index">
@@ -84,9 +84,9 @@ export default {
             .format('YYYY-MM-DD'),
           dayjs(today).format('YYYY-MM-DD')
         ],
-        shopId:[]
+        shopId: []
       },
-      listData:[],
+      listData: [],
       pageNum: 1,
       pageSize: 10,
       //  上拉加载配置
@@ -113,7 +113,7 @@ export default {
       },
       topH: 204,
       isBottom: 20,
-      operatOrder:{}
+      operatOrder: {}
     }
   },
   async onLoad(options) {
@@ -155,12 +155,12 @@ export default {
         this.filterObj = JSON.parse(JSON.stringify(this.filterObj))
       })
     },
-     async getList() {
+    async getList() {
       uni.showLoading({
         title: '加载中...',
         mask: true
       })
-      const {range, cooperationStatus, shopId, search} = this.filterObj
+      const { range, cooperationStatus, shopId, search } = this.filterObj
       const params = {
         billCodeList: [],
         pageSize: this.pageSize,
@@ -168,9 +168,9 @@ export default {
         orderStartDate: `${range[0]} 00:00:00`,
         orderEndDate: `${range[1]} 23:59:59`
       }
-      if(cooperationStatus === 0) params.confirmStatus = 0
-      if(shopId && shopId.length>0) params.shopIdList = shopId
-      if(search) params.billCodeList = [search]
+      if (cooperationStatus === 0) params.confirmStatus = 0
+      if (shopId && shopId.length > 0) params.shopIdList = shopId
+      if (search) params.billCodeList = [search]
 
       try {
         const { status, list, total, message } = await queryAppointmentOrderListApi(params)
@@ -211,7 +211,7 @@ export default {
     // 时间范围查询
     timeRangeEvent(e) {
       console.log('e', e)
-      const {beforeDate, afterDate, shopId, cooperationStatus} = e.detail
+      const { beforeDate, afterDate, shopId, cooperationStatus } = e.detail
       this.filterObj.range = [beforeDate, afterDate]
       this.filterObj.shopId = shopId
       this.filterObj.cooperationStatus = cooperationStatus
@@ -226,21 +226,21 @@ export default {
     resetFilter() {
       this.$refs.searchTimeFilter && this.$refs.searchTimeFilter.concelFilter()
     },
-    confrimOrder(data){
+    confrimOrder(data) {
       console.log('data', data)
-      const {operatOrder, ...rest} = data
+      const { operatOrder, ...rest } = data
       this.operatOrder = operatOrder
       console.log('this.$refs.confirmDialog', this.$refs.confirmDialog)
       this.$refs.confirmDialog.show(rest)
     },
-    refreshTable(){
+    refreshTable() {
       this.pageNum = 1
       this.mescroll.resetUpScroll()
     }
   }
 }
 </script>
-<style lang='scss' scoped>
+<style lang="scss" scoped>
 .totalOrder {
   font-size: 24rpx;
   color: #333333;

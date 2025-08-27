@@ -6,22 +6,22 @@
           >下单时间：{{ item.orderDate }}<text v-if="item.confirmStatus === 0" class="awaiting">待确认</text></view
         >
         <view v-if="item.billCode" class="billcodewrap">
-        <view class="item-txt-wrap">
-          <image
-            class="expresslogo"
-            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7202f4d7445b4a7795f8cc57a681255c.png"
-            mode="widthFix"
-          ></image>
-          <view class="item-txt-code">运单号：{{ item.billCode ? item.billCode : '-' }}</view>
-          <view class="copy" @tap.stop="copyCode(item.billCode)">
+          <view class="item-txt-wrap">
             <image
-              class="copy-info"
-              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/558ed273980544b6a0459ce4dc2f111b.png"
+              class="expresslogo"
+              src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/named/7202f4d7445b4a7795f8cc57a681255c.png"
+              mode="widthFix"
             ></image>
+            <view class="item-txt-code">运单号：{{ item.billCode ? item.billCode : '-' }}</view>
+            <view class="copy" @tap.stop="copyCode(item.billCode)">
+              <image
+                class="copy-info"
+                src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/558ed273980544b6a0459ce4dc2f111b.png"
+              ></image>
+            </view>
           </view>
+          <view v-if="item.pickupCode" class="hasbigll">已取号</view>
         </view>
-         <view v-if="item.pickupCode" class="hasbigll">已取号</view>
-         </view>
       </view>
       <view class="receiveinfo">
         <view class="recieveicon"><text>寄</text></view>
@@ -41,8 +41,13 @@
             >“退货取回”的订单，您已关闭“自动确认”功能，需手动点击下方“确认下单”</view
           >
           <view v-if="item.pickupCode" class="tracknumber">
-            <text>取件码：{{item.pickupCode}}</text>
-            <text v-if="item.assignEmpName">取件快递员：{{item.assignEmpName}} <text v-if="item.assignEmpMobile" class="assignEmpMobile" @tap.stop="onCallPhone(item.assignEmpMobile)">{{item.assignEmpMobile}}</text></text>
+            <text>取件码：{{ item.pickupCode }}</text>
+            <text v-if="item.assignEmpName"
+              >取件快递员：{{ item.assignEmpName }}
+              <text v-if="item.assignEmpMobile" class="assignEmpMobile" @tap.stop="onCallPhone(item.assignEmpMobile)">{{
+                item.assignEmpMobile
+              }}</text></text
+            >
           </view>
         </view>
       </view>
@@ -187,14 +192,20 @@ export default {
       } catch (error) {}
     },
     showDayDialog(pickupTimeType, isOutDayPickUp, isOutSchedulePickUp, outDayPickUpLastTime, operatOrder) {
-      this.$emit('confrimOrder', { pickupTimeType, isOutDayPickUp, isOutSchedulePickUp, outDayPickUpLastTime, operatOrder })
+      this.$emit('confrimOrder', {
+        pickupTimeType,
+        isOutDayPickUp,
+        isOutSchedulePickUp,
+        outDayPickUpLastTime,
+        operatOrder
+      })
     },
     // 拨打电话
     onCallPhone(num) {
       if (num) {
         uni.makePhoneCall({ phoneNumber: num })
       }
-    },
+    }
   }
 }
 </script>

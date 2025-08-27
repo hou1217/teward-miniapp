@@ -481,7 +481,7 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
       const { result } = await listCustomerShopInfoWithCacheApi({})
-      if(result && result.length>0) {
+      if (result && result.length > 0) {
         this.shopList = result.filter(item => dayjs(item.overDate).isAfter(new Date()))
         this.shopIdList = result.map(ele => ele.shopId)
       }

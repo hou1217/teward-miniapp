@@ -7,7 +7,7 @@
       :isShowTitle="false"
       @confirm="confirmOrderGuide"
     >
-      <view class="confirmwrap-tebnr" slot="content">
+      <view slot="content" class="confirmwrap-tebnr">
         <view class="flex-row">
           <image
             class="title-image"
