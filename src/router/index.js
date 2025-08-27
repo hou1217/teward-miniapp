@@ -13,6 +13,7 @@ import ActivityRouter from './modules/pagesActivity.js'
 import PackageRouter from './modules/pagesPackage.js'
 import SafetyRouter from './modules/safety.js'
 import PageForeignModuleRouter from './modules/pageForeignModule'
+import Plugins from './plugins'
 
 // 支持的平台key
 const PLATFORM_KEY = {
@@ -87,10 +88,13 @@ if ([PLATFORM_KEY.MP_WEIXIN].includes(process.env.UNI_PLATFORM)) {
 Object.keys(subs).forEach(key => {
   const pages = getPagesByRoutes(subs[key])
   if (pages && pages.length > 0) {
-    subPackages.push({
+    const plgs = Plugins[key]
+    const rt = {
       root: key,
       pages
-    })
+    }
+    if (plgs) rt.plugins = plgs
+    subPackages.push(rt)
   }
 })
 

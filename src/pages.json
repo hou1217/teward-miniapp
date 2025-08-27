@@ -987,7 +987,13 @@
             "navigationBarTextStyle": "black"
           }
         }
-      ]
+      ],
+      "plugins": {
+        "materialPlugin": {
+          "version": "1.0.12",
+          "provider": "wx4d2deeab3aed6e5a"
+        }
+      }
     },
     {
       "root": "my",
