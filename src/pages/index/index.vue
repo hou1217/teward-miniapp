@@ -397,8 +397,7 @@ export default {
         normal.chakuaidi,
         normal.moban,
         normal.tifa,
-        normal.tuihuosaomiao,
-        normal.tuihuoquhui
+        normal.tuihuosaomiao
       ]
       if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
@@ -410,6 +409,9 @@ export default {
       if (this.scalperInfo.isScalperSmbCustomer) list.push(normal.logisticsMonitor)
       // 是否黄牛
       if (this.scalperInfo.isScalperCustomer) list.push(normal.kehufahuozhangdan)
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForMiniAppointmentOrder) {
+        list.push(normal.tuihuoquhui)
+      }
       return list
     },
     excusiveList() {
