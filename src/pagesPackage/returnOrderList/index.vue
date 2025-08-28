@@ -119,7 +119,7 @@ export default {
       orderInfo: {}
     }
   },
-  created(){
+  created() {
     this.onLoadClone()
   },
   onShow() {},
@@ -133,7 +133,7 @@ export default {
     initData(mescroll) {
       this.mescroll = mescroll
     },
-    async onLoadClone(){
+    async onLoadClone() {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
       this.mescroll.resetUpScroll()
