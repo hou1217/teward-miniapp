@@ -114,15 +114,13 @@ export default {
       downOptions: {
         auto: false
       },
-      topH: 204,
+      topH: 294,
       isBottom: 20,
       orderInfo: {}
     }
   },
-  async onLoad(options) {
-    const loginRes = await this.$handleUserLogin()
-    if (!loginRes) return
-    this.mescroll.resetUpScroll()
+  created(){
+    this.onLoadClone()
   },
   onShow() {},
   onReady() {},
@@ -134,6 +132,11 @@ export default {
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
+    },
+    async onLoadClone(){
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
+      this.mescroll.resetUpScroll()
     },
     // 上拉加载回调
     upCallback(page) {

@@ -266,12 +266,5 @@ export default [
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
     }
-  },
-  {
-    path: 'returnOrderList/index',
-    style: {
-      navigationBarTitleText: '退货取回',
-      navigationBarBackgroundColor: '#006aff'
-    }
   }
 ]

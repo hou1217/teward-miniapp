@@ -596,7 +596,7 @@ export default {
 .topBox {
   position: fixed;
   left: 0;
-  top: 0;
+  top: 90rpx;
   width: 750rpx;
   background: #fff;
   height: 184rpx;
