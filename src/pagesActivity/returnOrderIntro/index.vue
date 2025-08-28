@@ -41,7 +41,7 @@ export default {
           const freightMoney = res.result[0]?.freightMoney || 0
           if (freightMoney === 0) {
             uni.showModal({
-              title: '“管家钱包-优惠寄运费”余额不足',
+              title: '“优惠寄运费”余额不足',
               content: `钱包“优惠寄运费”余额充足才可下单\r\n当前余额 ¥${freightMoney}`,
               cancelText: '取消',
               confirmText: '立即充值',
