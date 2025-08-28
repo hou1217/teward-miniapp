@@ -62,7 +62,9 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  onShow() {
+    this.$refs.addReturnAndRetrievalOrder.onShowClone()
+  },
   /**
    * 生命周期函数--监听页面卸载
    */

@@ -485,23 +485,13 @@ export default {
         })
     }
   },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-    this.options = options
+  mounted() {
     this.refreshOnLoad()
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {},
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-    this.onShowClone3389()
-  },
   /**
    * 生命周期函数--监听页面卸载
    */
@@ -837,7 +827,7 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389() {
+    onShowClone() {
       // if (!app.globalData.store.getters.mobile) {
       //   return
       // }
@@ -1237,9 +1227,7 @@ export default {
                 if (res.confirm) {
                   //
                 } else if (res.cancel) {
-                  uni.switchTab({
-                    url: '/pages/printing/printing'
-                  })
+                  this.$emit('changeTab')
                 }
               }
             })
@@ -1302,7 +1290,7 @@ export default {
 
       login().then(() => {
         wxGetUserInfo().then(() => {
-          this.onShowClone3389({})
+          this.onShowClone({})
         })
         this.closeAuthPopup()
       })
