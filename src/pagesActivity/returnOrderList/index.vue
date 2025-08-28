@@ -31,7 +31,7 @@
               ref="orderItem"
               :item="item"
               @refreshTable="refreshTable"
-              @confrimOrder="confrimOrder"
+              @confrimOrder="sureOrder(item)"
             ></charge-item>
           </block>
         </view>
@@ -40,7 +40,14 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <confirm-dialog ref="confirmDialog" :order="operatOrder"></confirm-dialog>
+    <zto-reset-time-picker
+      v-if="timePickerVisible"
+      :pro="modifySource"
+      :order-info="orderInfo"
+      @close="closeTimePicker"
+      @refresh="refreshTable"
+      @confirmModify="confirmModify"
+    ></zto-reset-time-picker>
   </view>
 </template>
 
@@ -49,19 +56,15 @@ import dayjs from 'dayjs'
 import chargeItem from './component/chargeItem/chargeItem'
 import searchTimeFilter from './component/searchTimeFilter'
 import { queryAppointmentOrderListApi } from '@/api/logisticsMonitorApi'
+import { getPriceApi } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
-import empty from '@/components/empty/empty'
-import confirmDialog from './component/confirmDialog'
 
 const today = new Date()
-const app = getApp()
 export default {
   components: {
     MescrollUni,
     searchTimeFilter,
-    empty,
-    chargeItem,
-    confirmDialog
+    chargeItem
   },
   // 生命周期函数--监听页面加载
   data() {
@@ -113,7 +116,7 @@ export default {
       },
       topH: 204,
       isBottom: 20,
-      operatOrder: {}
+      orderInfo: {}
     }
   },
   async onLoad(options) {
@@ -168,7 +171,7 @@ export default {
         orderStartDate: `${range[0]} 00:00:00`,
         orderEndDate: `${range[1]} 23:59:59`
       }
-      if (cooperationStatus === 0) params.confirmStatus = 0
+      if (cooperationStatus === 1) params.cancelStatus = cooperationStatus
       if (shopId && shopId.length > 0) params.shopIdList = shopId
       if (search) params.billCodeList = [search]
 
@@ -236,6 +239,47 @@ export default {
     refreshTable() {
       this.pageNum = 1
       this.mescroll.resetUpScroll()
+    },
+    confirmModify() {
+      console.log('000')
+    },
+    async sureOrder(item) {
+      const des = await getPriceApi({
+        receiveProvince: item.receiver && item.receiver.recProvince,
+        receiveCity: item.receiver && item.receiver.recCity,
+        receiveDistrict: item.receiver && item.receiver.recCounty,
+        sendProvince: item.sender && item.sender.sendProvince,
+        sendCity: item.sender && item.sender.sendCity,
+        sendDistrict: item.sender && item.sender.sendCounty,
+        platformId: 'LocalStore',
+        pickupType: item.schedulePickUpTimeRangeType === 1 ? 1 : 2
+      })
+      if (des && des.status && des.result) {
+        const totalFeeCur = des.result.totalFee || 0
+        const freightBalance = des.result.freightBalance || 0
+        if (totalFeeCur > freightBalance) {
+          uni.showModal({
+            title: '“优惠寄运费”余额不足',
+            content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${freightBalance}`,
+            cancelText: '取消',
+            confirmText: '去充值',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success: res => {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: '/pagesActivity/freightRecharge/index'
+                })
+              } else if (res.cancel) {
+              }
+            }
+          })
+          return
+        }
+      }
+      this.modifySource = ''
+      this.orderInfo = { ...item, platformId: 'HeadquarterDiscount' }
+      this.timePickerVisible = true
     }
   }
 }
