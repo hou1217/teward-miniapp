@@ -6,6 +6,7 @@
         :show-menu-by-longpress="true"
         :src="bannerUrl || DEFAULT_BANNER"
         class="activity-rule-img"
+        @load="onImageLoaded"
       />
       <image
         mode="widthFix"
@@ -17,6 +18,17 @@
         src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/48cdfdeeee7d4a08a6c9bd17ddcd83c5.png"
         class="activity-info-img"
       />
+      <view v-if="showJoinGroupBtn" class="btn-wrap">
+        <image
+          class="bg"
+          src="https://fscdn.zto.com/GetPublicFile/clouddrive/s3:cloudm:clouddrive:1bef82ee1edb43c994bd4fed232146ed.png"
+        />
+        <cell
+          :contactTextBlod="false"
+          contactText="点击"
+          url="https://work.weixin.qq.com/gm/06af0aa55871d2482c2d25da7b56f57d"
+        />
+      </view>
     </view>
     <view class="page-footer">
       <view v-if="inDiscountBillActivity" class="not-join" plain @click="onNotJoin">
@@ -91,7 +103,8 @@ export default {
       DEFAULT_BANNER,
       isShowOrderGuide: false,
       btnList: [{ text: '我知道了', event: 'confirm' }],
-      bannerUrl: DEFAULT_BANNER
+      bannerUrl: DEFAULT_BANNER,
+      showJoinGroupBtn: false
       // inDiscountBillActivity: false
     }
   },
@@ -127,6 +140,9 @@ export default {
   },
   methods: {
     ...mapActions(['initDiscountBillActivityInfo']),
+    onImageLoaded() {
+      this.showJoinGroupBtn = true
+    },
     getPermission() {
       getHeadquarterPermissionApi({
         viewChannel: this.options.channel === 'ZTKDMINI' ? this.options.channel : ''
@@ -275,6 +291,7 @@ export default {
   width: 100%;
   min-height: 100vh;
   .page-content {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -290,6 +307,30 @@ export default {
       background-position: center;
       margin-bottom: 200rpx;
       margin-top: 20rpx;
+    }
+
+    .btn-wrap {
+      position: absolute;
+      left: 220rpx;
+      top: 430rpx;
+      width: 196rpx;
+      height: 48rpx;
+      image.bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 196rpx;
+        height: 48rpx;
+      }
+      ::v-deep {
+        .groupCell--wrapper,
+        .groupCell--icon_row.groupCell--group_chat_icon,
+        .groupCell--arrow,
+        .groupCell--nickname {
+          background-color: transparent;
+          opacity: 0;
+        }
+      }
     }
   }
 

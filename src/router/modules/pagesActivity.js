@@ -215,7 +215,10 @@ export default [
       navigationBarTitleText: '中通优惠寄',
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black',
-      enablePullDownRefresh: false
+      enablePullDownRefresh: false,
+      usingComponents: {
+        cell: 'plugin://materialPlugin/cell'
+      }
     }
   },
   {
