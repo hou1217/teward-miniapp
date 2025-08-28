@@ -125,15 +125,14 @@
     <view class="submit-bar">
 
       <view class="submit-bar-btn">
-        <view class="activity-detail">活动介绍</view>
+        <view class="activity-detail" @tap="goActivityIntro">活动介绍</view>
         <view
           v-if="canSubmit"
-          class="submit-btn"
-          :class="downOrderType === 1 ? 'youhuiji' : ''"
+          class="submit-btn youhuiji"
           @tap="saveOrder('save')"
         >下单</view
         >
-        <view v-else class="disable submit-btn" :class="downOrderType === 1 ? 'youhuiji' : ''">下单</view>
+        <view v-else class="disable submit-btn youhuiji">下单</view>
       </view>
     </view>
     <!-- 底部固定提交栏 -->
@@ -269,11 +268,6 @@ import {
 } from '@/api/returnOrder/returnOrder'
 
 const app = getApp()
-const helpUrl =
-  'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
-const utils = require('@/utils/util')
-
-const bleUtil = new BleUtil()
 const DAILY_ENUMS = {
   TODAY: 1, // 今天
   TOMORROW: 2 // 定时取
@@ -535,6 +529,11 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    goActivityIntro() {
+      uni.navigateTo({
+        url: '/pagesActivity/returnOrderIntro/index'
+      })
+    },
     getOrderDetail() {
       queryRecInfoByBillCodeOrOrderIdApi({
         keyword: this.billCode
@@ -1163,17 +1162,6 @@ export default {
         })
         return
       }
-      // const senderInfo = {
-      //   sendMan: this.send.name,
-      //   sendMobile:
-      //     app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
-      //       ? changeTel(this.send.phone)
-      //       : this.send.phone,
-      //   sendProvince: this.send.province,
-      //   sendCity: this.send.city,
-      //   sendCounty: this.send.district,
-      //   sendAddress: this.send.address
-      // } // 收件信息列表
 
       const recInfoList = this.receive.map(item => {
         return {

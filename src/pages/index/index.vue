@@ -260,8 +260,6 @@
         <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
-    <!-- 退货取回弹窗 -->
-    <return-order-pop v-if="returnOrderPopVisible" :url="returnUniUrl" @close="handleCloseReturnOrderPop" />
     <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
     </zto-handler-dialog>
     <zto-protocol-confirm ref="ztoProtocolConfirm" :pre="pageName"></zto-protocol-confirm>
@@ -304,7 +302,6 @@ import { BleUtil } from '@/service/blePrinter'
 import { queryHaoKuaiActApi } from '@/api/activity'
 import { tryGoToNewBill } from '@/utils/newBill'
 import { getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
-import ReturnOrderPop from './components/returnOrderPop.vue'
 
 const querystring = require('querystring')
 
@@ -312,7 +309,6 @@ const app = getApp()
 const bleUtil = new BleUtil()
 export default {
   components: {
-    ReturnOrderPop,
     ztoCustomTop,
     ztoAdvertising,
     ztoDoubble,
@@ -326,7 +322,6 @@ export default {
   mixins: [commonMixin],
   data() {
     return {
-      returnOrderPopVisible: false,
       hasOpenKeFu: false,
       activityVisible: false,
       pageName: 'home',
@@ -386,8 +381,7 @@ export default {
       scalperInfo: {
         isScalperCustomer: false, // 是否黄牛用户
         isScalperSmbCustomer: false // 是否黄牛小微商家
-      },
-      returnUniUrl: ''
+      }
     }
   },
   computed: {
@@ -505,22 +499,6 @@ export default {
     })
   },
   methods: {
-    getReturnUniUrl() {
-      getPropertiesFromApollo({
-        apolloKey: 'xcxgateway.returnSendCardUniappUrl'
-      }).then(res => {
-        if (res.status) {
-          this.$nextTick(() => {
-            this.returnUniUrl = res.result
-          })
-        } else {
-          this.returnUniUrl = ''
-        }
-      })
-    },
-    handleCloseReturnOrderPop() {
-      this.returnOrderPopVisible = false
-    },
     // 关闭下单引导
     closeSend() {
       this.stepSend = false
@@ -694,7 +672,6 @@ export default {
       // 状态共享。 加载上次使用的打印机信息
       const userLastPrinter = uni.getStorageSync('userLastPrinter')
       console.log('userLastPrinter: ', userLastPrinter)
-      this.getReturnUniUrl()
       if (app.globalData.store) {
         app.globalData.store.dispatch('setState', {
           userLastPrinter: uni.getStorageSync('userLastPrinter')
@@ -1215,7 +1192,9 @@ export default {
         if (e.key === 'tuihuoquhui') {
           console.log(uni.getStorageSync('hasKnowReturnOrder'))
           if (!uni.getStorageSync('hasKnowReturnOrder')) {
-            this.returnOrderPopVisible = true
+            uni.navigateTo({
+              url: '/pagesActivity/returnOrderIntro/index'
+            })
             return
           }
         }
