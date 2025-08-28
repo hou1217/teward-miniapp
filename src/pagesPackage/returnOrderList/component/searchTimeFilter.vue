@@ -680,10 +680,10 @@ export default {
 
 .tab {
   position: relative;
-  width: 750rpx;
-  height: 84rpx;
+  width: 100%;
+  height: 94rpx;
   box-sizing: border-box;
-  padding: 20rpx;
+  padding: 0 20rpx;
   display: flex;
   align-items: center;
   background: #fff;
