@@ -1,0 +1,275 @@
+.record-item {
+  position: relative;
+  margin: 0 20rpx;
+  padding: 20rpx 28rpx;
+  margin-bottom: 20rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-sizing: border-box;
+  .topView {
+    width: 100%;
+    .ordertime {
+      width: 100%;
+      font-size: 26rpx;
+      color: #999999;
+      .awaiting {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 92rpx;
+        height: 40rpx;
+        line-height: 28rpx;
+        border-radius: 0px 16rpx 0px 16rpx;
+        background: #FFF5E6;
+        padding: 6rpx 16rpx;
+        color: #FF8C00;
+        font-size: 20rpx;
+        text-align: center;
+        box-sizing: border-box;
+      }
+    }
+    .billcodewrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: #EBF4FF;
+      border-radius: 8rpx;
+      padding: 20rpx;
+      margin-top: 20rpx;
+      box-sizing: border-box;
+    }
+    .item-txt-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 80%;
+    }
+    .hasbigll {
+      color: #333333;
+      font-size: 26rpx;
+    }
+    .expresslogo {
+      width: 32rpx;
+      height: 32rpx;
+      margin-right: 15rpx;
+    }
+    .item-txt-code {
+      font-size: 24rpx;
+      line-height: 36rpx;
+      color: #5C626C;
+    }
+    .order-tag {
+      text-align: center;
+      border-radius: 4rpx;
+      background: #f1ebff;
+      color: #7433ff;
+      font-size: 22rpx;
+      padding: 7rpx 10rpx;
+      margin-top: 6rpx;
+      cursor: pointer;
+      width: 80rpx;
+      &.cancel {
+        background: #fdeaeb;
+        text-align: center;
+        font-size: 22rpx;
+        color: #eb2a33;
+      }
+    }
+    .copy {
+      width: 40rpx;
+      height: 30rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .copy-info {
+      width: 20rpx;
+      height: 20rpx;
+    }
+    .labelwrap {
+      width: auto;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      .label {
+        padding: 0 8rpx;
+        line-height: 38rpx;
+        font-size: 20rpx;
+        border: 1rpx solid #E0E1E3;
+        border-radius: 8rpx;
+        color: #5C626C;
+        &.afterSale {
+          color: #EB2A33;
+          border: 1rpx solid #EB2A33;
+          margin-right: 10rpx;
+        }
+      }
+    }
+  }
+  .receiveinfo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 20rpx;
+    .recieveicon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40rpx;
+      height: 40rpx;
+      color: #FFFFFF;
+      font-size: 20rpx;
+      margin-right: 20rpx;
+      border: 2rpx solid #FFFFFF;
+      box-shadow: 0px 4rpx 10rpx 0px #E8F6FF;
+      background: #006AFF;
+      text-align: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+      font-weight: bold;
+      margin-top: 25rpx;
+    }
+    .adresswrap {
+      width: 590rpx;
+      .userinfo {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        .username {
+         max-width: 360rpx;
+         line-height: 36rpx;
+         font-size: 28rpx;
+         font-weight: bold;
+         color: #1F2835;
+         margin-right: 12rpx;
+         overflow: hidden;
+         white-space: nowrap;
+         text-overflow: ellipsis;
+        }
+        .userphone {
+          font-size: 28rpx;
+          line-height: 42rpx;
+          color: #999DA3;
+        }
+      }
+      .useradress {
+        width: 100%;
+        font-size: 24rpx;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: #999DA3;
+        margin-top: 10rpx;
+      }
+    }
+    .notautoconfirm {
+      width: 100%;
+      background: #FDEAEB;
+      border-radius: 16rpx;
+      padding: 12rpx 24rpx;
+      line-height: 36rpx;
+      font-size: 22rpx;
+      color: #EB2A33;
+      margin-top: 20rpx;
+      box-sizing: border-box;
+    }
+    .tracknumber {
+      font-size: 24rpx;
+      color: #999DA3;
+      margin-top: 20rpx;
+      .assignEmpMobile {
+        color: #006AFF;
+      }
+    }
+  }
+  .sendtime {
+    display: inline-block;
+    width: auto;
+    font-size: 24rpx;
+    color: #999DA3;
+    margin-top: 20rpx;
+    border-radius: 8rpx;
+    padding: 6rpx 8rpx;
+    line-height: 24rx;
+    box-sizing: border-box;
+    border: 1px solid #7433FF;
+    color: #7433FF;
+    font-size: 20rpx;
+    margin-top: 20rpx;
+    text {
+      display: inline-block;
+      padding-left: 8rpx;
+      margin-left: 8rpx;
+      position: relative;
+      &::after{
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4rpx;
+        width: 2rpx;
+        height: 20rpx;
+        background: #7433FF;
+      }
+    }
+  }
+  .btnwrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    padding: 20rpx 0 0;
+    border-top: 1rpx solid #EBECED;
+    margin-top: 18rpx;
+    box-sizing: border-box;
+    .btntext {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 166rpx;
+      height: 56rpx;
+      border-radius: 28rpx;
+      border: 1rpx solid #E0E1E3;
+      text-align: center;
+      font-size: 26rpx;
+      color: #1F2835;
+      margin-left: 20rpx;
+      overflow: hidden;
+    }
+    .confirmbtn {
+      border: 0;
+      background: #006AFF;
+      color: #FFFFFF;
+    }
+    .btntextwrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 166rpx;
+      height: 56rpx;
+      border-radius: 28rpx;
+      border: 1rpx solid #E0E1E3;
+    }
+    .shareButton {
+      width: 100%;
+      height: 54rpx;
+      line-height: 54rpx;
+      font-size: 26rpx;
+      border: 0;
+      color: #1F2835;
+      background: none;
+      vertical-align: middle;
+      text-align: center;
+      padding: 0;
+      margin: 0;
+      &::after{
+        content: '';
+        border: none;
+      }
+    }
+  }
+}
+

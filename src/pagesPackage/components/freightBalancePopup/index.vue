@@ -10,7 +10,7 @@
 
       <view class="actionView">
         <view class="actionItem blueTxt" @click="recharge">立即充值</view>
-        <view class="actionItem" @click="createOrder">
+        <view v-if="orderType !== 'returnOrder'" class="actionItem" @click="createOrder">
           <view>先下单后充值</view>
           <text class="warn-tip">下单后订单先保存至待打印中，待充值后可分配业务员</text>
         </view>
@@ -25,7 +25,12 @@
 const app = getApp()
 export default {
   components: {},
-  props: {},
+  props: {
+    orderType: {
+      type: String,
+      default: ''
+    }
+  },
   data() {
     return {
       money: 0,

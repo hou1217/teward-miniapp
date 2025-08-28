@@ -1,5 +1,15 @@
 export default [
   {
+    path: 'newOrder/returnAndRetrievalOrder',
+    style: {
+      navigationBarTextStyle: 'black',
+      navigationBarBackgroundColor: '#FFF',
+      enablePullDownRefresh: false,
+      disableScroll: true,
+      navigationBarTitleText: '退货取回'
+    }
+  },
+  {
     path: 'center/page/buySheetHistory/index',
     style: {
       navigationBarBackgroundColor: '#fff',
