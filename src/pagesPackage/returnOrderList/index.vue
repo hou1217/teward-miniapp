@@ -78,12 +78,12 @@ export default {
         search: '',
         activeIndex: 1,
         selectH: 0,
-        btnText: '近31天',
-        dateType: 'last_month',
-        preDateType: 'last_month',
+        btnText: '近7天',
+        dateType: 'last_week',
+        preDateType: 'last_week',
         range: [
           dayjs(today)
-            .add(-30, 'day')
+            .add(-6, 'day')
             .format('YYYY-MM-DD'),
           dayjs(today).format('YYYY-MM-DD')
         ],
