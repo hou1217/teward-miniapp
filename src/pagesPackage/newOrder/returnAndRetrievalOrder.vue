@@ -34,16 +34,19 @@
         ref="addReturnAndRetrievalOrder"
         @changeTab="titleClick(1)"
       />
+      <return-order-list v-if="currentIndex === 1" ref="returnOrderList"></return-order-list>
     </view>
   </view>
 </template>
 
 <script>
 import AddReturnAndRetrievalOrder from './addReturnAndRetrievalOrder.vue'
+import ReturnOrderList from '../returnOrderList/index.vue'
 
 export default {
   components: {
-    AddReturnAndRetrievalOrder
+    AddReturnAndRetrievalOrder,
+    ReturnOrderList
   },
   data() {
     return {
@@ -62,7 +65,9 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  onShow() {
+    this.$refs.addReturnAndRetrievalOrder.onShowClone()
+  },
   /**
    * 生命周期函数--监听页面卸载
    */

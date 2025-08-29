@@ -63,7 +63,7 @@
 </template>
 <script>
 import { copyInfo } from '@/utils/util'
-import { getOrderOutPickUpStatusApi, proxyCustomerCancelOrderAndRecycleBillApi } from '@/api/logisticsMonitorApi'
+import { proxyCustomerCancelOrderAndRecycleBillApi } from '@/api/logisticsMonitorApi'
 
 export default {
   name: 'discountItem',
@@ -168,37 +168,8 @@ export default {
       } catch (error) {}
     },
     /// 确认下单
-    async onConfirmOrder(row) {
-      try {
-        const that = this
-        const params = {
-          platformId: 'HeadquarterDiscount',
-          orderId: row.kdgjOrderId
-        }
-        const { status, result, message } = await getOrderOutPickUpStatusApi(params)
-        if (status) {
-          const isOutDayPickUp = result.outDayPickUp // 是否当日取超时
-          const isOutSchedulePickUp = result.outSchedulePickUp // 是否定时取超时
-          const outDayPickUpLastTime = result.outDayPickUpLastTime // 当日取超时后，新的最后揽件时间
-          // 当日取
-          that.showDayDialog(row.pickupTimeType, isOutDayPickUp, isOutSchedulePickUp, outDayPickUpLastTime, row)
-        } else {
-          uni.showToast({
-            title: message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      } catch (error) {}
-    },
-    showDayDialog(pickupTimeType, isOutDayPickUp, isOutSchedulePickUp, outDayPickUpLastTime, operatOrder) {
-      this.$emit('confrimOrder', {
-        pickupTimeType,
-        isOutDayPickUp,
-        isOutSchedulePickUp,
-        outDayPickUpLastTime,
-        operatOrder
-      })
+    onConfirmOrder(row) {
+      this.$emit('confrimOrder')
     },
     // 拨打电话
     onCallPhone(num) {

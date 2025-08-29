@@ -1,5 +1,16 @@
 export default [
   {
+    path: 'returnOrderIntro/index',
+    style: {
+      navigationBarTitleText: '业务介绍页',
+      navigationBarBackgroundColor: '#fff',
+      navigationBarTextStyle: 'black',
+      enablePullDownRefresh: false,
+      disableScroll: true,
+      allowsBounceVertical: 'NO'
+    }
+  },
+  {
     path: 'owenSearch/index',
     style: {
       navigationBarTitleText: '客户自助查件',
@@ -254,13 +265,6 @@ export default [
       navigationBarTitleText: '寄件码下单',
       navigationBarBackgroundColor: '#fff',
       navigationBarTextStyle: 'black'
-    }
-  },
-  {
-    path: 'returnOrderList/index',
-    style: {
-      navigationBarTitleText: '退货取回',
-      navigationBarBackgroundColor: '#006aff'
     }
   }
 ]

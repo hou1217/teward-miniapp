@@ -6,8 +6,8 @@
         <view class="bill-code-wrap">
           <view class="input-area">
             <view class="order-number" :class="billCode ? '' : 'placeholder'">{{
-                billCode ? billCode : '输入原包裹订单/运单号，自动带入退货信息'
-              }}</view>
+              billCode ? billCode : '输入原包裹订单/运单号，自动带入退货信息'
+            }}</view>
             <image
               v-if="billCode"
               class="clear-icon"
@@ -15,15 +15,13 @@
               @tap="clearSearch"
             />
             <!--            <input v-model="id" class="id-input" placeholder="填写原购物订单号或运单号，可快速识别退货" />-->
-            <view class="search-btn" @tap="onCopyAndAnalysis">
-              <view>粘贴并识别</view></view
-            >
+            <view class="search-btn" @tap="onCopyAndAnalysis"> <view>粘贴并识别</view></view>
           </view>
         </view>
 
         <view class="wallet-wrap">
           <view class="wallet-money"
-          >优惠寄运费余额: <text :class="freightMoney > 10 ? '' : 'warning-text'">￥{{ freightMoney }}</text></view
+            >优惠寄运费余额: <text :class="freightMoney > 10 ? '' : 'warning-text'">￥{{ freightMoney }}</text></view
           >
           <view class="go-recharge-btn" @tap.prevent.stop="goRecharge">去充值</view>
         </view>
@@ -41,7 +39,9 @@
               <view v-if="send.name && send.phone" class="send-name">{{ send.name }}</view>
               <view v-if="send.name && send.phone" class="send-mobile">{{ send.phone }}</view>
             </view>
-            <view class="send-address" :class="send.province ? '' : 'no-send-text'">{{ send.province ? send.province + send.city + send.district + send.address : '点击输入客户上门取退件地址' }}</view>
+            <view class="send-address" :class="send.province ? '' : 'no-send-text'">{{
+              send.province ? send.province + send.city + send.district + send.address : '点击输入客户上门取退件地址'
+            }}</view>
           </view>
           <image
             src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/rectangle.png"
@@ -123,17 +123,10 @@
     </scroll-view>
     <!-- 底部固定提交栏 -->
     <view class="submit-bar">
-
       <view class="submit-bar-btn">
-        <view class="activity-detail">活动介绍</view>
-        <view
-          v-if="canSubmit"
-          class="submit-btn"
-          :class="downOrderType === 1 ? 'youhuiji' : ''"
-          @tap="saveOrder('save')"
-        >下单</view
-        >
-        <view v-else class="disable submit-btn" :class="downOrderType === 1 ? 'youhuiji' : ''">下单</view>
+        <view class="activity-detail" @tap="goActivityIntro">活动介绍</view>
+        <view v-if="canSubmit" class="submit-btn youhuiji" @tap="saveOrder(true)">下单</view>
+        <view v-else class="disable submit-btn youhuiji">下单</view>
       </view>
     </view>
     <!-- 底部固定提交栏 -->
@@ -170,18 +163,17 @@
             <text>详细地址：</text>
             <text
               :class="
-                  !(copyData && copyData.handle && copyData.handle.address) ||
-                  (copyData.handle.address &&
-                    (copyData.handle.address.length < 4 || copyData.handle.address.length > 50))
-                    ? 'errorcolor'
-                    : ''
-                "
-            >{{
+                !(copyData && copyData.handle && copyData.handle.address) ||
+                (copyData.handle.address && (copyData.handle.address.length < 4 || copyData.handle.address.length > 50))
+                  ? 'errorcolor'
+                  : ''
+              "
+              >{{
                 !(copyData && copyData.handle && copyData.handle.address)
                   ? '请输入详细地址'
                   : copyData.handle.address.length > 50 || 4 > copyData.handle.address.length
-                    ? '详细地址必须在4-50个汉字之间'
-                    : copyData.handle.address
+                  ? '详细地址必须在4-50个汉字之间'
+                  : copyData.handle.address
               }}</text
             >
           </view>
@@ -212,7 +204,6 @@
       </view>
     </van-popup>
     <privacy-pop></privacy-pop>
-    </zto-handler-dialog>
     <zto-time-picker
       v-if="timePickerVisible"
       :list="timeList"
@@ -238,12 +229,8 @@ import yayunAlert from '@/components/yayunAlert/yayunAlert.vue'
 import iIcon from '@/components/icon/index.vue'
 import iAddressCard from '../components/addressCard/index'
 import vanPopup from '@/components/popup/index.vue'
-import {
-  getDefaultSendAddress,
-  wxGetUserInfo,
-  login
-} from '@/utils/service'
-import { selectOrderInfoV2} from '@/api/print/print'
+import { getDefaultSendAddress, wxGetUserInfo, login } from '@/utils/service'
+import { selectOrderInfoV2 } from '@/api/print/print'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import {
   isBlank,
@@ -253,13 +240,9 @@ import {
   parseAddAddress,
   changeTel
 } from '@/utils/util'
-import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import {
-  canSupportTwoHourOrderApi,
-  getDiscountBillActivityApi
-} from '@/api/billActivity/activityApi'
+import { canSupportTwoHourOrderApi, getDiscountBillActivityApi } from '@/api/billActivity/activityApi'
 import { walletRegisterQueryApi } from '@/api/buySheet/buySheet'
 import ZtoTimePicker from '@/components/zto-time-picker/zto-time-picker.vue'
 import freightBalancePopup from '../components/freightBalancePopup'
@@ -269,11 +252,6 @@ import {
 } from '@/api/returnOrder/returnOrder'
 
 const app = getApp()
-const helpUrl =
-  'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
-const utils = require('@/utils/util')
-
-const bleUtil = new BleUtil()
 const DAILY_ENUMS = {
   TODAY: 1, // 今天
   TOMORROW: 2 // 定时取
@@ -491,23 +469,13 @@ export default {
         })
     }
   },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-    this.options = options
+  mounted() {
     this.refreshOnLoad()
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {},
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-    this.onShowClone3389()
-  },
   /**
    * 生命周期函数--监听页面卸载
    */
@@ -535,6 +503,11 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    goActivityIntro() {
+      uni.navigateTo({
+        url: '/pagesActivity/returnOrderIntro/index'
+      })
+    },
     getOrderDetail() {
       queryRecInfoByBillCodeOrOrderIdApi({
         keyword: this.billCode
@@ -583,13 +556,11 @@ export default {
         }
       })
     },
-    onCopyAndAnalysis(){
+    onCopyAndAnalysis() {
       uni.getClipboardData({
         success: copyText => {
           console.log('copyText', copyText)
-          if (
-            !copyText.data
-          ) {
+          if (!copyText.data) {
             uni.showToast({
               title: '没有需要解析的内容，请前去复制内容',
               icon: 'none',
@@ -616,13 +587,14 @@ export default {
     getReceiverInfo(item) {
       console.log(item)
       this.$nextTick(() => {
-        this.receive = [{
-          ...this.receive[0],
-          ...item
-        }]
+        this.receive = [
+          {
+            ...this.receive[0],
+            ...item
+          }
+        ]
         this.$forceUpdate()
       })
-
     },
     async refreshOnLoad() {
       if (!app.globalData.store.getters.mobile) {
@@ -788,7 +760,6 @@ export default {
             })
             if (children.length > 0 && item.value === DAILY_ENUMS.TODAY) {
               children.unshift({ label: '2小时内', value: 2 })
-            } else {
             }
             return {
               ...item,
@@ -838,7 +809,7 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389() {
+    onShowClone() {
       // if (!app.globalData.store.getters.mobile) {
       //   return
       // }
@@ -1069,7 +1040,7 @@ export default {
      * 绑定用户输入的备注
      */
     editRemark(e) {
-      const remark = `receive[${e.index}].remark`
+      // const remark = `receive[${e.index}].remark`
       this.receive[e.index].remark = e.detail.value
     },
 
@@ -1163,17 +1134,6 @@ export default {
         })
         return
       }
-      // const senderInfo = {
-      //   sendMan: this.send.name,
-      //   sendMobile:
-      //     app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
-      //       ? changeTel(this.send.phone)
-      //       : this.send.phone,
-      //   sendProvince: this.send.province,
-      //   sendCity: this.send.city,
-      //   sendCounty: this.send.district,
-      //   sendAddress: this.send.address
-      // } // 收件信息列表
 
       const recInfoList = this.receive.map(item => {
         return {
@@ -1186,11 +1146,13 @@ export default {
             phone: changeTel(item.phone),
             province: item.province
           },
-          goodsList: [{
-            name: item.goodsType,
-            num: item.packageCount,
-            detail: ''
-          }],
+          goodsList: [
+            {
+              name: item.goodsType,
+              num: item.packageCount,
+              detail: ''
+            }
+          ],
           count: 1,
           remark: item.remark,
           weight: item.weight
@@ -1206,11 +1168,15 @@ export default {
       const res = await proxyCustomerCreateOrderAndTakeBillApi({
         sender: this.send,
         receive: recInfoList[0],
-        orderChannel: '11',
         downOrderType: this.downOrderType,
         schedulePickUpTimeRangeType: this.schedulePickUpTimeRangeType,
         pickupOptionDateType: this.pickupOptionDateType,
-        validateForwardInfo
+        validateForwardInfo,
+        forwardPlatformId: this.forwardPlatformId,
+        forwardWeight: this.forwardWeight || null,
+        forwardShopId: this.forwardShopId,
+        forwardBillCode: this.forwardBillCode,
+        forwardPlatformOrderId: this.forwardPlatformOrderId
       }) // 标识已经收、寄件信息已经下过单了
 
       this.setData({
@@ -1249,9 +1215,7 @@ export default {
                 if (res.confirm) {
                   //
                 } else if (res.cancel) {
-                  uni.switchTab({
-                    url: '/pages/printing/printing'
-                  })
+                  this.$emit('changeTab')
                 }
               }
             })
@@ -1274,6 +1238,7 @@ export default {
                   url: '/pagesActivity/freightRecharge/index'
                 })
               } else if (res.cancel) {
+                console.log(res)
               }
             }
           })
@@ -1292,6 +1257,7 @@ export default {
               if (res.confirm) {
                 this.saveOrder(false)
               } else if (res.cancel) {
+                console.log(res)
               }
             }
           })
@@ -1314,7 +1280,7 @@ export default {
 
       login().then(() => {
         wxGetUserInfo().then(() => {
-          this.onShowClone3389({})
+          this.onShowClone({})
         })
         this.closeAuthPopup()
       })
@@ -1375,9 +1341,9 @@ export default {
               this.defaultTime =
                 orderInfo.downOrderType === 1
                   ? [
-                    orderInfo.pickupOptionDateType,
-                    `${orderInfo.pickupOptionDateType}-${orderInfo.schedulePickUpTimeRangeType}`
-                  ]
+                      orderInfo.pickupOptionDateType,
+                      `${orderInfo.pickupOptionDateType}-${orderInfo.schedulePickUpTimeRangeType}`
+                    ]
                   : []
               this.canSupportTwoHourOrder()
             }
@@ -1520,7 +1486,7 @@ export default {
       .no-send-text {
         font-size: 28rpx;
         font-weight: 500;
-        color: #999DA3;
+        color: #999da3;
         flex: 1;
       }
       .send-address {
@@ -1536,7 +1502,7 @@ export default {
         &.no-send-text {
           font-size: 24rpx;
           font-weight: normal;
-          color: #999DA3;
+          color: #999da3;
         }
       }
       .send-info {
@@ -1681,8 +1647,8 @@ export default {
   margin: 20rpx;
   padding: 30rpx 28rpx 24rpx 28rpx;
   border-radius: 16rpx;
-  background: linear-gradient(180deg, #DAEBFF 0%, #FFFFFF 35%);
-  border-image: linear-gradient(180deg, #FFFFFF 0%, #B0D1FF 100%) 1;
+  background: linear-gradient(180deg, #daebff 0%, #ffffff 35%);
+  border-image: linear-gradient(180deg, #ffffff 0%, #b0d1ff 100%) 1;
   backdrop-filter: blur(500rpx);
   position: relative;
   .label {
@@ -1699,7 +1665,7 @@ export default {
       justify-content: space-between;
       padding: 28rpx 14rpx;
       border-radius: 8rpx;
-      background: #F2F3F5;
+      background: #f2f3f5;
       .order-number {
         font-size: 32rpx;
         font-weight: 600;
@@ -1867,10 +1833,10 @@ export default {
   .activity-detail {
     font-size: 32rpx;
     font-weight: 500;
-    color: #006AFF;
+    color: #006aff;
     border-radius: 44rpx;
     padding: 25rpx 40rpx;
-    border: 2rpx solid #006AFF;
+    border: 2rpx solid #006aff;
   }
 }
 .back-image {
@@ -1889,7 +1855,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 2rpx solid #E6E6E6;
+  border-top: 2rpx solid #e6e6e6;
   .add-receive-single-image {
     width: 30rpx;
     height: 30rpx;
@@ -1898,7 +1864,7 @@ export default {
     padding-left: 12rpx;
     font-size: 24rpx;
     font-weight: 500;
-    color: #006AFF;
+    color: #006aff;
   }
   .add-receive-mul-text {
     padding-left: 12rpx;

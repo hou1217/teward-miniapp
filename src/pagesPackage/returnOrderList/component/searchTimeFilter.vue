@@ -165,7 +165,8 @@
 <script>
 import dayjs from 'dayjs'
 import datetimePicker from '@/components/kdgj-date-time-picker/datetime-picker/datetime-picker'
-import { listCustomerShopInfoWithCacheApi } from '@/api/logisticsMonitorApi'
+// import { listCustomerShopInfoWithCacheApi } from '@/api/logisticsMonitorApi'
+import { getShopsData } from '@/service/interface'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 
 const DATA_TYPE = {
@@ -194,7 +195,7 @@ export default {
     },
     normal: {
       type: String,
-      default: '输入运单号/订单号/收件人/手机号查询'
+      default: '输入运单号'
     }
   },
   data() {
@@ -250,11 +251,11 @@ export default {
       cooperationList: [
         {
           label: '全部',
-          value: 1
+          value: 99
         },
         {
           label: '已取消',
-          value: 0
+          value: 1
         }
       ],
       cooperationStatus: '',
@@ -480,10 +481,12 @@ export default {
       getApp().globalData.zcatTrack('待打印', '筛选')
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
-      const { result } = await listCustomerShopInfoWithCacheApi({})
-      if (result && result.length > 0) {
-        this.shopList = result.filter(item => dayjs(item.overDate).isAfter(new Date()))
-        this.shopIdList = result.map(ele => ele.shopId)
+      const list = await getShopsData('')
+      if (list) {
+        // this.shopList = result.filter(item => dayjs(item.overDate).isAfter(new Date()))
+        // this.shopIdList = result.map(ele => ele.shopId)
+        this.shopList = list.shopList.filter(item => dayjs(item.overDate).isAfter(new Date()))
+        this.shopIdList = list.shopIdList
       }
       const filterObj = this.filterObj
       filterObj.selectH = 397 * 2
@@ -593,7 +596,7 @@ export default {
 .topBox {
   position: fixed;
   left: 0;
-  top: 0;
+  top: 90rpx;
   width: 750rpx;
   background: #fff;
   height: 184rpx;
@@ -602,11 +605,11 @@ export default {
 .search-wrap {
   position: relative;
   width: 750rpx;
-  height: 100rpx;
+  height: 88rpx;
   box-sizing: border-box;
-  background: #006aff;
-  padding: 16rpx 16rpx;
+  padding: 20rpx 20rpx 0;
   display: flex;
+  background: #ffffff;
   z-index: 10;
   .search-input-wrap {
     position: relative;
@@ -615,7 +618,7 @@ export default {
     align-items: center;
     height: 68rpx;
     border-radius: 33rpx;
-    background-color: #fff;
+    background: #f2f3f5;
     overflow: hidden;
 
     .search {
@@ -670,17 +673,17 @@ export default {
     align-items: center;
     justify-content: center;
     font-size: 28rpx;
-    color: #fff;
+    color: #666666;
     margin-left: 10rpx;
   }
 }
 
 .tab {
   position: relative;
-  width: 750rpx;
-  height: 84rpx;
+  width: 100%;
+  height: 94rpx;
   box-sizing: border-box;
-  padding: 19rpx 20rpx;
+  padding: 0 20rpx;
   display: flex;
   align-items: center;
   background: #fff;
