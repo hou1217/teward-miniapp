@@ -443,7 +443,7 @@ export default {
       // console.log('----maskClick事件:', e)
     },
     refreshFilterTime(e) {
-      // console.log('----refreshFilterTime:', e)
+      console.log('----refreshFilterTime2:', e)
       if (!e) {
         return
       }
@@ -464,16 +464,17 @@ export default {
       const today = new Date()
       const date = [
         dayjs(today)
-          .add(-30, 'day')
+          .add(-6, 'day')
           .format('YYYY-MM-DD'),
         dayjs(today).format('YYYY-MM-DD')
       ]
       const filterObj = this.filterObj
-      filterObj.dateType = 'last_month'
+      filterObj.dateType = 'last_week'
       filterObj.range = date
       filterObj.selectH = 0
-      filterObj.btnText = '近31天'
+      filterObj.btnText = '近7天'
       filterObj.activeIndex = 1
+      console.log('this.filterObj', this.filterObj)
       this.$emit('input', filterObj)
       this.timeChuan({ date })
     },
@@ -919,7 +920,7 @@ export default {
 
 .tui-dropdownlist-mask {
   position: fixed;
-  top: 0;
+  top: 90rpx;
   left: 0;
   right: 0;
   bottom: 0;
