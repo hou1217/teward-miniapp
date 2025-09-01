@@ -60,7 +60,7 @@
         </view>
       </view>
       <!-- 收 -->
-      <block v-for="(item, index) in receive" :key="index">
+      <view v-for="(item, index) in receive" :key="index" style="margin-bottom: 20rpx">
         <i-address-card
           ref="receiveRef"
           :key="index"
@@ -77,7 +77,7 @@
           @confirm="chooseGoodsInfo"
           @showGoods="goObjectInfo"
         ></i-address-card>
-      </block>
+      </view>
 
       <view class="range-type-wrap">
         <text class="label">上门时间</text>
@@ -543,7 +543,7 @@ export default {
           if (res.result.goodInfos && res.result.goodInfos.length > 0) {
             this.receive[0].goodsType = res.result.goodInfos[0].title
             this.receive[0].packageCount = res.result.goodInfos[0].num
-            this.receive[0].weight = res.result.goodInfos[0].weight
+            this.receive[0].weight = res.result.goodInfos[0].weight || 0
             this.receive[0].picUrl = res.result.goodInfos[0].picPath
           }
           this.receive[0].remark = res.result.remark
@@ -631,7 +631,7 @@ export default {
           )
         } else {
           // 获取默认寄件人
-          this.getDefaultSendAddress()
+          // this.getDefaultSendAddress()
         }
       }
     },
@@ -1480,7 +1480,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .send-wrap {
-  margin: 0 20rpx;
+  margin: 20rpx;
   border-radius: 16rpx;
   background: #ffffff;
   width: 654rpx;
@@ -1989,7 +1989,7 @@ export default {
 }
 
 .receive {
-  margin: 20rpx;
+  margin: 0;
 }
 
 .receive-bar {

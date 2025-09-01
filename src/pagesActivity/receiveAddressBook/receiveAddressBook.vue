@@ -260,7 +260,11 @@ export default {
       mode: options.mode ? parseInt(options.mode) : 2,
       mobile: app.globalData.mobile ? app.globalData.mobile : ''
     })
-
+    if (this.mode === 13) {
+      uni.setNavigationBarTitle({
+        title: '寄件人地址簿'
+      })
+    }
     if (!app.globalData.store.getters.mobile) {
     }
 
