@@ -38,7 +38,7 @@
             退货取回<text>{{ item.pickupTimeTypeDesc }}（{{ item.takeParcelTime }}）</text>
           </view>
           <view v-if="item.confirmStatus === 0" class="notautoconfirm"
-            >“退货取回”的订单，您已关闭“自动确认”功能，需手动点击下方“确认下单”</view
+            >“退货取回”的订单，您已关闭“自动确认”功能或余额不足，需手动点击下方“确认下单”</view
           >
           <view v-if="item.pickupCode" class="tracknumber">
             <text class="pickCode">取件码：{{ item.pickupCode }}</text>
