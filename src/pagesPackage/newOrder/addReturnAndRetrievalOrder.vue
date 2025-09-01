@@ -544,6 +544,7 @@ export default {
             this.receive[0].goodsType = res.result.goodInfos[0].title
             this.receive[0].packageCount = res.result.goodInfos[0].num
             this.receive[0].weight = res.result.goodInfos[0].weight
+            this.receive[0].picUrl = res.result.goodInfos[0].picPath
           }
           this.receive[0].remark = res.result.remark
           this.forwardPlatformId = res.result.platformId
@@ -1158,7 +1159,8 @@ export default {
             {
               name: item.goodsType,
               num: item.packageCount,
-              detail: ''
+              detail: '',
+              picUrl: item.picUrl
             }
           ],
           count: 1,
