@@ -260,13 +260,13 @@ export const normal = {
     mtjkey: 'tuihuoquhui',
     mustLogin: true,
     checkNetwork: false,
-    icon: 'https://fscdn.zto.com/cloudm/dfs1407360564386406401/64669c41b0c549a2a01f51a7a6e4a6a5.png',
+    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/tuihuoquhui.png',
     title: '退货取回',
     detail: '',
     url: '/pagesPackage/newOrder/returnAndRetrievalOrder',
     eventId: 'tuihuoquhui',
     showNewIcon: true,
-    rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png'
+    rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/youhui.png'
   }
 }
 

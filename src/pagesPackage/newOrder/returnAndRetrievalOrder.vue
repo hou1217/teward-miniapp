@@ -93,9 +93,13 @@ export default {
       })
     },
     titleClick(index) {
+      if (this.currentIndex === index) return
       this.$nextTick(() => {
         this.currentIndex = index
         console.log(this.currentIndex)
+        if (this.currentIndex === 0) {
+          this.$refs.addReturnAndRetrievalOrder.onShowClone()
+        }
       })
     }
   }
