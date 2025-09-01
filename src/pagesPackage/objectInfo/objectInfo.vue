@@ -16,7 +16,7 @@
         ></goods-type-info>
       </template>
       <view class="goods-title">物品数量</view>
-      <view v-if="from !== 'modifyModel'" class="wcount marginOne">
+      <view v-if="from !== 'modifyModel' && orderType !== 'returnOrder'" class="wcount marginOne">
         <view class="baoguo">包裹数量</view>
         <view v-if="from === 'editExpress'" class="count">1<view class="dan">单</view></view>
         <view v-else class="count">
@@ -196,7 +196,8 @@ export default {
       isLogin: false,
       businessUserId: '',
       businessGrayBeef: false,
-      downOrderType: ''
+      downOrderType: '',
+      orderType: ''
     }
   },
   computed: {
@@ -262,7 +263,8 @@ export default {
         !businessUserId &&
         app.globalData.store.getters.grayMap &&
         app.globalData.store.getters.grayMap.printPackage &&
-        (from === 'editExpress' || from === 'newOrder')
+        (from === 'editExpress' || from === 'newOrder') &&
+        this.orderType !== 'returnOrder'
       )
     },
     isPrintPackageOtherShow() {
@@ -278,6 +280,7 @@ export default {
     this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
     this.businessUserId = options.businessUserId || ''
+    this.orderType = options.orderType || ''
     console.log('options===>', options)
     if (this.from === 'editExpress') {
       const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}

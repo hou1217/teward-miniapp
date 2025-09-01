@@ -69,6 +69,7 @@
           :address="item"
           :dataIndex="index"
           :downOrderType="downOrderType"
+          :isReturn="true"
           @info="toEditReceiveInfo"
           @book="toReceiveAddressBook"
           @delete="deleteReceive"
@@ -543,6 +544,7 @@ export default {
             this.receive[0].goodsType = res.result.goodInfos[0].title
             this.receive[0].packageCount = res.result.goodInfos[0].num
             this.receive[0].weight = res.result.goodInfos[0].weight
+            this.receive[0].picUrl = res.result.goodInfos[0].picPath
           }
           this.receive[0].remark = res.result.remark
           this.forwardPlatformId = res.result.platformId
@@ -830,7 +832,7 @@ export default {
       }
       console.log(this.send)
       uni.navigateTo({
-        url: `/pagesActivity/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=13&address=${encodeURIComponent(JSON.stringify(this.send))}`
       })
     },
 
@@ -844,9 +846,7 @@ export default {
       }
 
       uni.navigateTo({
-        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
-          JSON.stringify(this.send)
-        )}`
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=13'
       })
     },
 
@@ -1059,24 +1059,24 @@ export default {
         rec[index].weight = e.detail.weight
         rec[index].goodsType = e.detail.goodsType
         rec[index].packageCount = e.detail.packageCount
-        rec[index].daishouMoney = e.detail.daishouMoney
-        rec[index].baojiaMoney = e.detail.baojiaMoney
-        rec[index].daofuMoney = e.detail.daofuMoney
-        rec[index].packageCartonId = e.detail.packageCartonId
-        rec[index].packageCartonTxt = e.detail.packageCartonTxt
-        let remark = rec[index].remark || ''
-        const pinStr = '(纸箱+泡沫箱)'
-        if (remark.indexOf(pinStr) !== -1) {
-          const jieStr = this.removeBeforeSubstring(remark, pinStr)
-          if (e.detail.packageCartonId) {
-            remark = `${e.detail.packageCartonTxt} ${jieStr}`
-          } else {
-            remark = jieStr
-          }
-        } else if (e.detail.packageCartonId) {
-          remark = `${e.detail.packageCartonTxt} ${remark}`
-        }
-        rec[index].remark = remark
+        // rec[index].daishouMoney = e.detail.daishouMoney
+        // rec[index].baojiaMoney = e.detail.baojiaMoney
+        // rec[index].daofuMoney = e.detail.daofuMoney
+        // rec[index].packageCartonId = e.detail.packageCartonId
+        // rec[index].packageCartonTxt = e.detail.packageCartonTxt
+        // let remark = rec[index].remark || ''
+        // const pinStr = '(纸箱+泡沫箱)'
+        // if (remark.indexOf(pinStr) !== -1) {
+        //   const jieStr = this.removeBeforeSubstring(remark, pinStr)
+        //   if (e.detail.packageCartonId) {
+        //     remark = `${e.detail.packageCartonTxt} ${jieStr}`
+        //   } else {
+        //     remark = jieStr
+        //   }
+        // } else if (e.detail.packageCartonId) {
+        //   remark = `${e.detail.packageCartonTxt} ${remark}`
+        // }
+        // rec[index].remark = remark
         this.$nextTick(() => {
           this.setData({
             receive: rec
@@ -1102,6 +1102,15 @@ export default {
     async saveOrder(validateForwardInfo = true) {
       const loginResult = await this.$handleUserLogin()
       if (!loginResult) return
+      const reg = /^(\d{11})([-*])(\d{4})$|^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$/
+      if (!reg.test(this.send.phone)) {
+        uni.showToast({
+          title: '请填写正确格式的联系方式',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       if (this.downOrderType === 1 && !this.schedulePickUpTimeRangeType) {
         uni.showToast({
           title: '"中通优惠寄"订单请选择取件类型',
@@ -1150,7 +1159,8 @@ export default {
             {
               name: item.goodsType,
               num: item.packageCount,
-              detail: ''
+              detail: '',
+              picUrl: item.picUrl
             }
           ],
           count: 1,
@@ -1225,20 +1235,18 @@ export default {
         uni.hideLoading({ noConflict: true })
         if (res.statusCode === 802 || res.statusCode === '802') {
           uni.showModal({
-            title: '“管家钱包-优惠寄运费”余额不足',
-            content: '当前参与的“中通优惠寄”活动，需钱包“优惠寄运费”余额充足才可打单发货，现在去充值？',
+            title: '“优惠寄运费”余额不足',
+            content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${this.freightMoney}`,
             cancelText: '取消',
-            confirmText: '立即充值',
-            cancelColor: '#999DA3',
-            confirmColor: '#006AFF',
+            confirmText: '去充值',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
             success: res => {
               if (res.confirm) {
-                // 跳转充值
                 uni.navigateTo({
                   url: '/pagesActivity/freightRecharge/index'
                 })
               } else if (res.cancel) {
-                console.log(res)
               }
             }
           })
@@ -1387,7 +1395,7 @@ export default {
       }
       const index = e.index
       uni.navigateTo({
-        url: `/pagesActivity/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=14&index=${index}&address=${encodeURIComponent(
           JSON.stringify(this.receive[index])
         )}`
       })
@@ -1403,7 +1411,9 @@ export default {
       }
 
       uni.navigateTo({
-        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=10'
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=14&address=${encodeURIComponent(
+          JSON.stringify(this.send)
+        )}`
       })
     },
 
@@ -1457,7 +1467,7 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/objectInfo/objectInfo?from=newOrder&index=${index}&downOrderType=${
           this.downOrderType
-        }&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}`
+        }&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}&orderType=returnOrder`
       })
     }
   }
@@ -1568,8 +1578,9 @@ export default {
       height: 32rpx;
     }
     .search-btn {
-      font-size: 28rpx;
-      color: #2989ff;
+      font-size: 24px;
+      font-weight: 500;
+      color: #006aff;
       padding-left: 12rpx;
       display: flex;
       align-items: center;
@@ -1688,7 +1699,7 @@ export default {
       .search-btn {
         font-size: 24rpx;
         font-weight: 500;
-        color: #2989ff;
+        color: #006aff;
         padding-left: 20rpx;
         display: flex;
         align-items: center;
@@ -1835,7 +1846,7 @@ export default {
     font-weight: 500;
     color: #006aff;
     border-radius: 44rpx;
-    padding: 25rpx 40rpx;
+    padding: 20rpx 40rpx;
     border: 2rpx solid #006aff;
   }
 }
@@ -1855,7 +1866,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 2rpx solid #e6e6e6;
+  border-top: 1rpx solid #e6e6e6;
   .add-receive-single-image {
     width: 30rpx;
     height: 30rpx;
@@ -2153,7 +2164,7 @@ export default {
 .submit-bar .submit-btn,
 .printConfig .submit-btn {
   min-width: 210rpx;
-  padding: 26rpx 0;
+  padding: 21rpx 0;
   background: #0659ee;
   color: #fff;
   font-size: 34rpx;

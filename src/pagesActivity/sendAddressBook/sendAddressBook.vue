@@ -433,7 +433,7 @@ export default {
     async checkAddress(item) {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
-
+      console.log(this.mode)
       if (this.mode == 2) {
         this.editAddress(item)
         return
@@ -518,6 +518,8 @@ export default {
           address: item
         })
         uni.setStorageSync('invitationOrderSend', item)
+      } else if (this.mode === 14) {
+        lastPage && lastPage.$vm && lastPage.$vm.getReceiverInfo && lastPage.$vm.getReceiverInfo(item)
       }
 
       uni.navigateBack({

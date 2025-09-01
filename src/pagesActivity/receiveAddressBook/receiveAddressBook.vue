@@ -578,7 +578,22 @@ export default {
         })
         return
       }
-
+      if (this.mode === 13) {
+        const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+        const address = {
+          name: item.name,
+          phone: item.phone,
+          province: item.province,
+          city: item.city,
+          district: item.district,
+          address: item.address
+        }
+        lastPage && lastPage.$vm && lastPage.$vm.getSenderInfo && lastPage.$vm.getSenderInfo(address)
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
       if (checked) {
         checkedAddressList.push(item)
       } else {
