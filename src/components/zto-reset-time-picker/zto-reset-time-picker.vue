@@ -186,7 +186,6 @@ export default {
     } else {
       this.canSupportTwoHourOrder()
     }
-    
   },
   methods: {
     confirmOrder() {
@@ -251,7 +250,7 @@ export default {
             ? `${dayjs(res.result.outDayPickUpLastTime).format('YYYY-MM-DD HH:mm')}前`
             : this.orderInfo.takeParcelTime
           this.open()
-          if(this.isOutTime){
+          if (this.isOutTime) {
             this.canSupportTwoHourOrder()
           }
         } else {
