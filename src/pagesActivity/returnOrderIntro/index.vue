@@ -29,12 +29,20 @@ export default {
   },
   onShow() {},
   methods: {
-    onViewPrice() {
+    async onViewPrice() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
+        return
+      }
       uni.navigateTo({
         url: `/pagesActivity/activityQuoteList/index?channel=`
       })
     },
-    goOrder() {
+    async goOrder() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
+        return
+      }
       uni.setStorageSync('hasKnowReturnOrder', true)
       walletRegisterQueryApi({}).then(res => {
         if (res.status) {
