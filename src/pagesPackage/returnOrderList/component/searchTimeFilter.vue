@@ -5,7 +5,7 @@
         <view class="search">
           <image
             class="search-img"
-            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/9342122d542c43648b4098b862a89f78.pngg"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/9342122d542c43648b4098b862a89f78.png"
             mode="aspectFit"
           />
         </view>
@@ -258,7 +258,7 @@ export default {
           value: 1
         }
       ],
-      cooperationStatus: '',
+      cooperationStatus: 99,
       // 关联信息 0 无关联信息，1：代理提交的，2提交给供货商
       proxyStatus: ''
     }
