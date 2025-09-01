@@ -152,11 +152,11 @@ export default {
   }
   .return-order-area {
     position: absolute;
-    top: 975rpx;
-    right: 220rpx;
+    top: 987rpx;
+    right: 228rpx;
     .return-order-image {
-      width: 160rpx;
-      height: 160rpx;
+      width: 142rpx;
+      height: 142rpx;
     }
   }
 }
