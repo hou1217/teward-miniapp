@@ -5,7 +5,7 @@
         <view class="search">
           <image
             class="search-img"
-            src="https://fscdn.zto.com/fs41/M04/86/FF/CgRRbWUnqWSAGUK7AAAC0Kz3MAc392.png"
+            src="https://fscdn.zto.com/cloudm/dfs1407360564386406401/9342122d542c43648b4098b862a89f78.pngg"
             mode="aspectFit"
           />
         </view>

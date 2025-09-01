@@ -159,9 +159,7 @@
       .useradress {
         width: 100%;
         font-size: 24rpx;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        line-height: 30rpx;
         color: #999DA3;
         margin-top: 10rpx;
       }
@@ -181,6 +179,9 @@
       font-size: 24rpx;
       color: #999DA3;
       margin-top: 20rpx;
+      .pickCode {
+        margin-right: 12rpx;
+      }
       .assignEmpMobile {
         color: #006AFF;
       }
