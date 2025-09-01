@@ -1,8 +1,16 @@
 <template>
   <view class="return-order-intro">
-    <view class="return-order-area">
-      <image mode="widthFix" :show-menu-by-longpress="true" class="return-order-image" :src="returnUniUrl"></image>
-    </view>
+    <scroll-view scroll-y class="return-order-intro-wrap">
+      <image
+        mode="widthFix"
+        :show-menu-by-longpress="true"
+        class="return-order-intro-image"
+        src="https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/return-order-intro.png"
+      ></image>
+      <view class="return-order-area">
+        <image :show-menu-by-longpress="true" class="return-order-image" :src="returnUniUrl"></image>
+      </view>
+    </scroll-view>
     <!-- 底部固定提交栏 -->
     <view class="submit-bar">
       <view class="submit-bar-btn">
@@ -75,7 +83,7 @@ export default {
     },
     getReturnUniUrl() {
       getPropertiesFromApollo({
-        apolloKey: 'xcxgateway.returnSendCardUniappUrl'
+        apolloKey: 'xcxgateway.returnSendCardMiniUrl'
       }).then(res => {
         if (res.status) {
           this.$nextTick(() => {
@@ -91,16 +99,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.return-order-area {
-  background: linear-gradient(180deg, #a2d3ff 0%, #d1f8ff 90%);
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  .return-order-image {
-    width: 94%;
-  }
-}
 .submit-bar-btn {
   display: flex;
   align-items: center;
@@ -112,7 +110,7 @@ export default {
     font-weight: 500;
     color: #006aff;
     border-radius: 44rpx;
-    padding: 25rpx 40rpx;
+    padding: 20rpx 40rpx;
     border: 2rpx solid #006aff;
   }
   .submit-btn {
@@ -122,7 +120,7 @@ export default {
     font-weight: 500;
     color: #ffffff;
     border-radius: 44rpx;
-    padding: 25rpx 40rpx;
+    padding: 20rpx 40rpx;
     background: linear-gradient(94deg, #ff912a 3%, #ff8b20 98%);
     box-sizing: border-box;
     border: 1rpx solid;
@@ -135,11 +133,31 @@ export default {
   background: #fff;
   box-shadow: 0 0 8rpx 0 #e6e6e6;
   padding: 16rpx 32rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
 }
 .return-order-intro {
   width: 100%;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
+  height: 100%;
+  background-color: #d1f8ff;
+  position: relative;
+  .return-order-intro-wrap {
+    overflow: auto;
+    position: relative;
+    height: 100vh;
+    .return-order-intro-image {
+      width: 100%;
+    }
+  }
+  .return-order-area {
+    position: absolute;
+    top: 975rpx;
+    right: 220rpx;
+    .return-order-image {
+      width: 160rpx;
+      height: 160rpx;
+    }
+  }
 }
 </style>
