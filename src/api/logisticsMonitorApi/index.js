@@ -40,3 +40,8 @@ export const proxyCustomerCancelOrderAndRecycleBillApi = params => {
 export const orderConfirmApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/orderConfirm`, { data: params }, '1')
 }
+
+// 代客下单-取消
+export const proxyCustomerCancelOrderApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/proxyCustomerCancelOrder`, { data: params }, '1')
+}
