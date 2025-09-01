@@ -263,7 +263,7 @@ export default {
         if (totalFeeCur > freightBalance) {
           uni.showModal({
             title: '“优惠寄运费”余额不足',
-            content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${freightBalance}`,
+            content: `钱包“优惠寄运费”余额充足才可下单\r\n当前余额￥${freightBalance}`,
             cancelText: '取消',
             confirmText: '去充值',
             cancelColor: '#333333',
