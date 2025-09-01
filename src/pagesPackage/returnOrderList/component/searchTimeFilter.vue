@@ -525,7 +525,7 @@ export default {
         this.curr_shop = []
         this.paltformId = ''
         this.proxyStatus = ''
-        this.cooperationStatus = ''
+        this.cooperationStatus = 99
         const obj = this.typeFilter(this.dateType, this.rangeValue, this.selectH)
         const filterObj = this.filterObj
         filterObj.selectH = 0
