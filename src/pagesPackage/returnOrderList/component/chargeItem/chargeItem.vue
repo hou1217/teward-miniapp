@@ -63,7 +63,7 @@
 </template>
 <script>
 import { copyInfo } from '@/utils/util'
-import { proxyCustomerCancelOrderAndRecycleBillApi } from '@/api/logisticsMonitorApi'
+import { proxyCustomerCancelOrderAndRecycleBillApi, proxyCustomerCancelOrderApi } from '@/api/logisticsMonitorApi'
 
 export default {
   name: 'discountItem',
@@ -149,8 +149,10 @@ export default {
       })
     },
     async handleCancelOrder(row) {
+      let api = proxyCustomerCancelOrderAndRecycleBillApi
+      if (row.confirmStatus === 0) api = proxyCustomerCancelOrderApi
       try {
-        const { status, message } = await proxyCustomerCancelOrderAndRecycleBillApi({ orderId: row.kdgjOrderId })
+        const { status, message } = await api({ orderId: row.kdgjOrderId })
         if (status) {
           uni.showToast({
             title: '取消成功',
