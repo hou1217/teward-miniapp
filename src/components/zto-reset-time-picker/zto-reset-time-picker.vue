@@ -182,8 +182,10 @@ export default {
       this.getOrderOutPickUpStatus()
     } else if (this.pro !== 'noBillCodeModifyTime') {
       this.open()
+      this.canSupportTwoHourOrder()
+    } else {
+      this.canSupportTwoHourOrder()
     }
-    this.canSupportTwoHourOrder()
   },
   methods: {
     confirmOrder() {
@@ -248,6 +250,9 @@ export default {
             ? `${dayjs(res.result.outDayPickUpLastTime).format('YYYY-MM-DD HH:mm')}前`
             : this.orderInfo.takeParcelTime
           this.open()
+          if (this.isOutTime) {
+            this.canSupportTwoHourOrder()
+          }
         } else {
           uni.showToast({
             title: res.message,
