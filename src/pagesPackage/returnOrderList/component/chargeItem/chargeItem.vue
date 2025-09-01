@@ -150,7 +150,7 @@ export default {
     },
     async handleCancelOrder(row) {
       let api = proxyCustomerCancelOrderAndRecycleBillApi
-      if(row.confirmStatus === 0) api = proxyCustomerCancelOrderApi
+      if (row.confirmStatus === 0) api = proxyCustomerCancelOrderApi
       try {
         const { status, message } = await api({ orderId: row.kdgjOrderId })
         if (status) {
