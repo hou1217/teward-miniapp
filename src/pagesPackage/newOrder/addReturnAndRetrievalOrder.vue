@@ -1235,7 +1235,7 @@ export default {
         if (res.statusCode === 802 || res.statusCode === '802') {
           uni.showModal({
             title: '“优惠寄运费”余额不足',
-            content: `钱包“优惠寄运费”余额充足才可打单发货\r\n当前余额￥${this.freightMoney}`,
+            content: `钱包“优惠寄运费”余额充足才可下单\r\n当前余额￥${this.freightMoney}`,
             cancelText: '取消',
             confirmText: '去充值',
             cancelColor: '#333333',
