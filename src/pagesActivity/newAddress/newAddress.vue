@@ -16,6 +16,7 @@
           <item-top
             ref="itemTop"
             :isSender="isSender"
+            :mode="mode"
             :isShowBook="isShowBook"
             @getWxAddress="getAddress('wechat')"
           ></item-top>
@@ -408,6 +409,14 @@ export default {
           break
       }
     },
+    getReceiverInfo(address) {
+      this.address = { ...address }
+      this.SAddress = JSON.parse(JSON.stringify(this.address))
+    },
+    getSenderInfo(address) {
+      this.address = { ...address }
+      this.SAddress = JSON.parse(JSON.stringify(this.address))
+    },
     getCurrentData() {
       const pages = getCurrentPages()
       const currPage = pages[pages.length - 1]
@@ -510,6 +519,25 @@ export default {
     getAddress(type) {
       if (type === 'wechat') {
         // this.getAuthorizeInfo('address')
+        if (this.mode === 13) {
+          uni.navigateTo({
+            url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=13'
+          })
+          return
+          // uni.navigateTo({
+          //   url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=14&address=${encodeURIComponent(
+          //     JSON.stringify(this.address)
+          //   )}`
+          // })
+        }
+        if (this.mode === 14) {
+          uni.navigateTo({
+            url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=14&address=${encodeURIComponent(
+              JSON.stringify(this.address)
+            )}`
+          })
+          return
+        }
         if (this.isSender) {
           uni.navigateTo({
             url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=10&address=${encodeURIComponent(

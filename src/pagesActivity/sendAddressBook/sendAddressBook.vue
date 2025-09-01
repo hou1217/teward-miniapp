@@ -158,6 +158,11 @@ export default {
       address: options.address ? JSON.parse(decodeURIComponent(options.address)) : {},
       mode: options.mode ? parseInt(options.mode) : 2
     })
+    if (this.mode === 14) {
+      uni.setNavigationBarTitle({
+        title: '收件人地址簿'
+      })
+    }
   },
   /**
    * 生命周期函数--监听页面显示
