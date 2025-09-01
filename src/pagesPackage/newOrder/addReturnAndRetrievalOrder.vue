@@ -543,7 +543,7 @@ export default {
           if (res.result.goodInfos && res.result.goodInfos.length > 0) {
             this.receive[0].goodsType = res.result.goodInfos[0].title
             this.receive[0].packageCount = res.result.goodInfos[0].num
-            this.receive[0].weight = res.result.goodInfos[0].weight
+            this.receive[0].weight = res.result.goodInfos[0].weight || 0
             this.receive[0].picUrl = res.result.goodInfos[0].picPath
           }
           this.receive[0].remark = res.result.remark
@@ -631,7 +631,7 @@ export default {
           )
         } else {
           // 获取默认寄件人
-          this.getDefaultSendAddress()
+          // this.getDefaultSendAddress()
         }
       }
     },
