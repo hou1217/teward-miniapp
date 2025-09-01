@@ -631,7 +631,7 @@ export default {
           )
         } else {
           // 获取默认寄件人
-          // this.getDefaultSendAddress()
+          this.getDefaultSendAddress()
         }
       }
     },
@@ -1374,19 +1374,25 @@ export default {
       const res = await getDefaultSendAddress({})
 
       if (res.status) {
-        this.setData({
-          send: {
-            id: res.result.id,
-            name: res.result.senderName,
-            phone: res.result.senderPhone || res.result.senderMobilePhone,
-            province: res.result.senderProvince,
-            city: res.result.senderCity,
-            district: res.result.senderCountry,
-            address: res.result.senderAddr,
-            isDefault: res.result.isDefault === '1'
-          }
-        })
-        this.canSupportTwoHourOrder()
+        this.receive[0].name = res.result.senderName
+        this.receive[0].phone = res.result.senderPhone || res.result.senderMobilePhone
+        this.receive[0].province = res.result.senderProvince
+        this.receive[0].city = res.result.senderCity
+        this.receive[0].district = res.result.senderCountry
+        this.receive[0].address = res.result.senderAddr
+        // this.setData({
+        //   send: {
+        //     id: res.result.id,
+        //     name: res.result.senderName,
+        //     phone: res.result.senderPhone || res.result.senderMobilePhone,
+        //     province: res.result.senderProvince,
+        //     city: res.result.senderCity,
+        //     district: res.result.senderCountry,
+        //     address: res.result.senderAddr,
+        //     isDefault: res.result.isDefault === '1'
+        //   }
+        // })
+        // this.canSupportTwoHourOrder()
       }
     },
 
