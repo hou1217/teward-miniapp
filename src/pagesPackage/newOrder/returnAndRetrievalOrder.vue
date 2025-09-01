@@ -97,9 +97,6 @@ export default {
       this.$nextTick(() => {
         this.currentIndex = index
         console.log(this.currentIndex)
-        if (this.currentIndex === 0) {
-          this.$refs.addReturnAndRetrievalOrder.onShowClone()
-        }
       })
     }
   }

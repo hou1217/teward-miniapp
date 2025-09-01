@@ -603,6 +603,7 @@ export default {
         return
       }
       await this.getDiscountBillActivity()
+      this.getWalletRegisterQuery()
       console.log('options===>', this.options)
       if (this.options.info) {
         // 打印详情页面点击再寄一单进入该页面
@@ -637,7 +638,11 @@ export default {
     getWalletRegisterQuery() {
       walletRegisterQueryApi({}).then(res => {
         if (res.status) {
-          this.freightMoney = res.result[0]?.freightMoney || 0
+          this.$nextTick(() => {
+            this.freightMoney = res.result[0]?.freightMoney || 0
+            console.log('walletRegisterQueryApi', this.freightMoney)
+            this.$forceUpdate()
+          })
         }
       })
     },
@@ -815,8 +820,8 @@ export default {
       // if (!app.globalData.store.getters.mobile) {
       //   return
       // }
+      console.log('onShowClone===>')
       this.state = this.$store.getters
-      this.getWalletRegisterQuery()
       this.setData({
         canSubmit: this.validateOrderInfo()
       })
