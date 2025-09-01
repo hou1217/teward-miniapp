@@ -552,6 +552,7 @@ export default {
           this.forwardShopId = res.result.shopId
           this.forwardBillCode = res.result.billCode
           this.forwardPlatformOrderId = res.result.platformOrderId
+          this.canSubmit = this.validateOrderInfo()
           this.getSenderInfo(this.send)
         } else {
           this.$refs.ztoToast.open(res.message)
