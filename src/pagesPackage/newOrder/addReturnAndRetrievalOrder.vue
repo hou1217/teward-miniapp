@@ -1210,14 +1210,7 @@ export default {
           {
             submitResult: [],
             canSubmit: false,
-            receive: [
-              {
-                goodsType: '生活用品',
-                packageCount: 1,
-                weight: 1,
-                remark: ''
-              }
-            ]
+            send: {}
           },
           () => {
             uni.showModal({
