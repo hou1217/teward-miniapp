@@ -409,6 +409,9 @@ export default {
       if (this.scalperInfo.isScalperSmbCustomer) list.push(normal.logisticsMonitor)
       // 是否黄牛
       if (this.scalperInfo.isScalperCustomer) list.push(normal.kehufahuozhangdan)
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForMiniAppointmentOrder) {
+        list.push(normal.tuihuoquhui)
+      }
       return list
     },
     excusiveList() {
@@ -671,7 +674,6 @@ export default {
       // 状态共享。 加载上次使用的打印机信息
       const userLastPrinter = uni.getStorageSync('userLastPrinter')
       console.log('userLastPrinter: ', userLastPrinter)
-
       if (app.globalData.store) {
         app.globalData.store.dispatch('setState', {
           userLastPrinter: uni.getStorageSync('userLastPrinter')
@@ -1189,6 +1191,15 @@ export default {
       getApp().globalData.zcatTrack('常用工具', title)
       if (mustLogin) {
         const res = await this.$handleUserLogin()
+        if (e.key === 'tuihuoquhui') {
+          console.log(uni.getStorageSync('hasKnowReturnOrder'))
+          if (!uni.getStorageSync('hasKnowReturnOrder')) {
+            uni.navigateTo({
+              url: '/pagesActivity/returnOrderIntro/index'
+            })
+            return
+          }
+        }
         if (res) {
           uni.navigateTo({
             url

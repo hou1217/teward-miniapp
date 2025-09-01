@@ -15,14 +15,20 @@
         <view class="info" @tap.stop.prevent="onClickAddress">
           <view class="name ellipsis-1">
             <view v-if="objAddres.name">{{ objAddres.name + ' ' + objAddres.phone }}</view>
-            <view v-else class="tip1">{{ logoText == '寄' ? '填写寄件地址' : '填写收件地址' }}</view>
+            <view v-else class="tip1">{{
+              logoText == '寄' ? '填写寄件地址' : isReturn ? '填写退货仓收件地址' : '填写收件地址'
+            }}</view>
           </view>
           <view class="province ellipsis-2">
             <view v-if="objAddres && objAddres.province" class="ellipsis-2">{{
               objAddres.province + objAddres.city + objAddres.district + objAddres.address
             }}</view>
             <view v-else class="tip2">{{
-              logoText == '寄' ? '点击输入您的寄件地址' : '点击输入/粘贴至智能填写，自动识别'
+              logoText == '寄'
+                ? isReturn
+                  ? '点击输入您的退货仓收件地址'
+                  : '点击输入您的寄件地址'
+                : '点击输入/粘贴至智能填写，自动识别'
             }}</view>
           </view>
         </view>
@@ -93,6 +99,10 @@ export default {
     downOrderType: {
       type: Number,
       default: 0
+    },
+    isReturn: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -330,6 +340,7 @@ view {
   width: 710rpx;
   border-radius: 24rpx;
   background: #fff;
+  margin: auto;
   /* box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1); */
   // border: 1rpx solid rgba(0, 0, 0, 0.1);
 }
@@ -356,7 +367,7 @@ view {
 
 .address .info {
   flex: 1;
-  padding: 30rpx 0;
+  padding: 30rpx 20rpx 30rpx 0;
 }
 
 .x-line {
@@ -382,13 +393,13 @@ view {
 }
 
 .name {
-  color: #333;
+  color: #000000;
   font-weight: 500;
   font-size: 32rpx;
 }
 
 .province {
-  color: #999;
+  color: #333333;
   font-size: 26rpx;
   margin-top: 14rpx;
 }

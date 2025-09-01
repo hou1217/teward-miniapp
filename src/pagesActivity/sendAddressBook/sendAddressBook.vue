@@ -158,6 +158,11 @@ export default {
       address: options.address ? JSON.parse(decodeURIComponent(options.address)) : {},
       mode: options.mode ? parseInt(options.mode) : 2
     })
+    if (this.mode === 14) {
+      uni.setNavigationBarTitle({
+        title: '收件人地址簿'
+      })
+    }
   },
   /**
    * 生命周期函数--监听页面显示
@@ -433,7 +438,7 @@ export default {
     async checkAddress(item) {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
-
+      console.log(this.mode)
       if (this.mode == 2) {
         this.editAddress(item)
         return
@@ -518,6 +523,8 @@ export default {
           address: item
         })
         uni.setStorageSync('invitationOrderSend', item)
+      } else if (this.mode === 14) {
+        lastPage && lastPage.$vm && lastPage.$vm.getReceiverInfo && lastPage.$vm.getReceiverInfo(item)
       }
 
       uni.navigateBack({

@@ -17,7 +17,13 @@
           class="list-item-dot-two"
           :src="item.rightTips"
         ></image>
-        <image v-if="item.showNewIcon" mode="widthFix" class="list-item-dot-new" :src="item.rightTips"></image>
+        <image
+          v-if="item.showNewIcon"
+          mode="widthFix"
+          class="list-item-dot-new"
+          :class="item.key === 'tuihuoquhui' ? 'list-item-dot-yuohui' : ''"
+          :src="item.rightTips"
+        ></image>
       </view>
     </view>
   </view>
@@ -121,6 +127,10 @@ export default {
         z-index: 20;
         top: -15rpx;
         right: 25rpx;
+        &.list-item-dot-yuohui {
+          width: 56rpx;
+          right: 0;
+        }
       }
       .list-item-dot-two {
         position: absolute;
