@@ -1,7 +1,7 @@
 <template>
   <view class="form-item">
     <view class="item-wrap item-wrap-sp">
-      <view class="info">{{ isSender ? '寄件人信息' : '收件人信息' }} </view>
+      <view class="info">{{ mode === 13 || isSender ? '寄件人信息' : '收件人信息' }} </view>
       <view v-if="isShowBook" class="info-book" @tap="getWxAddress">
         <image
           class="info-book-img"
@@ -21,6 +21,10 @@ export default {
     isSender: {
       type: Boolean,
       default: false
+    },
+    mode: {
+      type: [Number, String],
+      default: ''
     },
     isShowBook: {
       type: Boolean,

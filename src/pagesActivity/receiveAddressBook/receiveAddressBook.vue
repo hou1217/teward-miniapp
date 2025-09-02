@@ -260,7 +260,11 @@ export default {
       mode: options.mode ? parseInt(options.mode) : 2,
       mobile: app.globalData.mobile ? app.globalData.mobile : ''
     })
-
+    if (this.mode === 13) {
+      uni.setNavigationBarTitle({
+        title: '寄件人地址簿'
+      })
+    }
     if (!app.globalData.store.getters.mobile) {
     }
 
@@ -506,7 +510,6 @@ export default {
         url: `/pagesActivity/newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
       })
     },
-
     /**
      * 选中一个收件人地址
      */
@@ -518,7 +521,6 @@ export default {
         this.editAddress(item)
         return
       }
-
       uni.setStorageSync('firstReceiveAddressBook', 'not')
       const checked = e.detail.checked
       // const item = e.currentTarget.dataset.item;
@@ -574,13 +576,28 @@ export default {
           district: item.district,
           address: item.address
         }
-        lastPage.$vm.getReceiverInfo(address)
+        lastPage && lastPage.$vm && lastPage.$vm.getReceiverInfo && lastPage.$vm.getReceiverInfo(address)
         uni.navigateBack({
           delta: 1
         })
         return
       }
-
+      if (this.mode === 13) {
+        const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+        const address = {
+          name: item.name,
+          phone: item.phone,
+          province: item.province,
+          city: item.city,
+          district: item.district,
+          address: item.address
+        }
+        lastPage && lastPage.$vm && lastPage.$vm.getSenderInfo && lastPage.$vm.getSenderInfo(address)
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
       if (checked) {
         checkedAddressList.push(item)
       } else {

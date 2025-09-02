@@ -16,6 +16,7 @@
           <item-top
             ref="itemTop"
             :isSender="isSender"
+            :mode="mode"
             :isShowBook="isShowBook"
             @getWxAddress="getAddress('wechat')"
           ></item-top>
@@ -394,9 +395,27 @@ export default {
           })
           this.saveAddress = false
           break
+        case 13:
+          uni.setNavigationBarTitle({
+            title: '编辑寄件人地址'
+          })
+          break
+        case 14:
+          uni.setNavigationBarTitle({
+            title: '编辑收件人地址'
+          })
+          break
         default:
           break
       }
+    },
+    getReceiverInfo(address) {
+      this.address = { ...address }
+      this.SAddress = JSON.parse(JSON.stringify(this.address))
+    },
+    getSenderInfo(address) {
+      this.address = { ...address }
+      this.SAddress = JSON.parse(JSON.stringify(this.address))
     },
     getCurrentData() {
       const pages = getCurrentPages()
@@ -500,6 +519,25 @@ export default {
     getAddress(type) {
       if (type === 'wechat') {
         // this.getAuthorizeInfo('address')
+        if (this.mode === 13) {
+          uni.navigateTo({
+            url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=13'
+          })
+          return
+          // uni.navigateTo({
+          //   url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=14&address=${encodeURIComponent(
+          //     JSON.stringify(this.address)
+          //   )}`
+          // })
+        }
+        if (this.mode === 14) {
+          uni.navigateTo({
+            url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=14&address=${encodeURIComponent(
+              JSON.stringify(this.address)
+            )}`
+          })
+          return
+        }
         if (this.isSender) {
           uni.navigateTo({
             url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=10&address=${encodeURIComponent(
@@ -958,6 +996,12 @@ export default {
           case 12:
             this.mode12()
             break
+          case 13:
+            this.mode13()
+            break
+          case 14:
+            this.mode14()
+            break
           default:
             break
         }
@@ -1316,6 +1360,49 @@ export default {
       }
 
       return true
+    },
+    // 编辑退货取回订单中的编辑寄件人
+    async mode13() {
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+      if (lastPage) {
+        if (this.address.id) {
+          delete this.address.id
+        }
+
+        if (this.saveAddress) {
+          const res = await this.saveReceiveAddress()
+
+          if (!res) {
+            return
+          }
+        }
+        lastPage && lastPage.$vm && lastPage.$vm.getSenderInfo && lastPage.$vm.getSenderInfo(this.address)
+      }
+      uni.navigateBack({
+        delta: 1
+      })
+    },
+    // 编辑退货取回订单中的编辑收件人人
+    async mode14() {
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+      if (lastPage) {
+        if (this.address.id) {
+          delete this.address.id
+        }
+
+        if (this.saveAddress) {
+          const res = await this.saveSendAddress(false)
+          if (!res) {
+            return
+          }
+        }
+        lastPage && lastPage.$vm && lastPage.$vm.getReceiverInfo && lastPage.$vm.getReceiverInfo(this.address)
+      }
+      uni.navigateBack({
+        delta: 1
+      })
     },
     // 更新寄件人地址簿
     async updateSendAddress(isdefault) {

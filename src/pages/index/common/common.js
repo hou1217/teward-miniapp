@@ -254,6 +254,19 @@ export const normal = {
     eventId: 'logisticsMonitor',
     showNewIcon: true,
     rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/new.png'
+  },
+  tuihuoquhui: {
+    key: 'tuihuoquhui',
+    mtjkey: 'tuihuoquhui',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/tuihuoquhui.png',
+    title: '退货取回',
+    detail: '',
+    url: '/pagesPackage/newOrder/returnAndRetrievalOrder',
+    eventId: 'tuihuoquhui',
+    showNewIcon: true,
+    rightTips: 'https://fscdn.zto.com/GetPublicFile/clouddrive/PRO_120/uni-app/youhui.png'
   }
 }
 
