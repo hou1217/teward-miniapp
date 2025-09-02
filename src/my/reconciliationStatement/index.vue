@@ -318,6 +318,7 @@ export default {
       params.smbCustomerMobile = this.customerInfo?.smbCustomerMobile || ''
       params.eleAccount = this.sheetInfo?.eleAccount || ''
       params.eleSiteCode = this.sheetInfo?.eleSiteCode || ''
+      if (this.customerInfo?.smbCustomerUID) params.smbCustomerUID = this.customerInfo.smbCustomerUID
       return params
     },
     getState() {
