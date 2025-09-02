@@ -50,14 +50,18 @@ export default {
   },
   data() {
     return {
-      currentIndex: 0
+      currentIndex: 0,
+      action: ''
     }
   },
   computed: {},
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {},
+  onLoad(options) {
+    const { action } = options
+    if (action) this.action = action
+  },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
@@ -67,6 +71,13 @@ export default {
    */
   onShow() {
     this.$refs.addReturnAndRetrievalOrder.onShowClone()
+    try {
+      if (this.action === 'h5') {
+        getApp().globalData.zcatTrack('小程序退货取回', 'h5')
+      } else {
+        getApp().globalData.zcatTrack('小程序退货取回', '首页入口')
+      }
+    } catch (error) {}
   },
   /**
    * 生命周期函数--监听页面卸载
